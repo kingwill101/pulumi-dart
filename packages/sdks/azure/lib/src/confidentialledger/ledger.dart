@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ledger_args.dart';
 import 'ledger_azuread_based_service_principal.dart';
 import 'ledger_certificate_based_security_principal.dart';
@@ -249,21 +250,31 @@ import 'ledger_state.dart';
 /// ```
 class Ledger extends pulumi.CustomResource {
   /// A list of `azureadBasedServicePrincipal` blocks as defined below.
-  late final pulumi.Output<List<LedgerAzureadBasedServicePrincipal>> azureadBasedServicePrincipals;
+  late final pulumi.Output<List<LedgerAzureadBasedServicePrincipal>>
+  azureadBasedServicePrincipals;
+
   /// A list of `certificateBasedSecurityPrincipal` blocks as defined below.
-  late final pulumi.Output<List<LedgerCertificateBasedSecurityPrincipal>?> certificateBasedSecurityPrincipals;
+  late final pulumi.Output<List<LedgerCertificateBasedSecurityPrincipal>?>
+  certificateBasedSecurityPrincipals;
+
   /// The Identity Service Endpoint for this Confidential Ledger.
   late final pulumi.Output<String> identityServiceEndpoint;
+
   /// The Endpoint for this Confidential Ledger.
   late final pulumi.Output<String> ledgerEndpoint;
+
   /// Specifies the type of Confidential Ledger. Possible values are `Private` and `Public`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> ledgerType;
+
   /// Specifies the supported Azure location where the Confidential Ledger exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of the Confidential Ledger. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Confidential Ledger exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the Confidential Ledger.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -271,25 +282,48 @@ class Ledger extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Ledger]. {@macro pulumi_confidentialledger_ledger_ledger_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Ledger(
-    String name, {
-    LedgerArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:confidentialledger/ledger:Ledger',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    azureadBasedServicePrincipals = registerOutput<List<LedgerAzureadBasedServicePrincipal>>('azureadBasedServicePrincipals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LedgerAzureadBasedServicePrincipal>(guardedValue, (value) => LedgerAzureadBasedServicePrincipal.fromMap((value as Map).cast<String, dynamic>())); });
-    certificateBasedSecurityPrincipals = registerOutput<List<LedgerCertificateBasedSecurityPrincipal>?>('certificateBasedSecurityPrincipals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LedgerCertificateBasedSecurityPrincipal>(guardedValue, (value) => LedgerCertificateBasedSecurityPrincipal.fromMap((value as Map).cast<String, dynamic>())); });
+  Ledger(String name, {LedgerArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:confidentialledger/ledger:Ledger',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
+    azureadBasedServicePrincipals =
+        registerOutput<List<LedgerAzureadBasedServicePrincipal>>(
+          'azureadBasedServicePrincipals',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LedgerAzureadBasedServicePrincipal.fromMap,
+            ),
+          ),
+        );
+    certificateBasedSecurityPrincipals =
+        registerOutput<List<LedgerCertificateBasedSecurityPrincipal>?>(
+          'certificateBasedSecurityPrincipals',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LedgerCertificateBasedSecurityPrincipal.fromMap,
+            ),
+          ),
+        );
     identityServiceEndpoint = registerOutput<String>('identityServiceEndpoint');
     ledgerEndpoint = registerOutput<String>('ledgerEndpoint');
     ledgerType = registerOutput<String>('ledgerType');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Ledger] resource's state with the given [name] and [id].
@@ -311,20 +345,46 @@ class Ledger extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:confidentialledger/ledger:Ledger',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    azureadBasedServicePrincipals = registerOutput<List<LedgerAzureadBasedServicePrincipal>>('azureadBasedServicePrincipals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LedgerAzureadBasedServicePrincipal>(guardedValue, (value) => LedgerAzureadBasedServicePrincipal.fromMap((value as Map).cast<String, dynamic>())); });
-    certificateBasedSecurityPrincipals = registerOutput<List<LedgerCertificateBasedSecurityPrincipal>?>('certificateBasedSecurityPrincipals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LedgerCertificateBasedSecurityPrincipal>(guardedValue, (value) => LedgerCertificateBasedSecurityPrincipal.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:confidentialledger/ledger:Ledger',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    azureadBasedServicePrincipals =
+        registerOutput<List<LedgerAzureadBasedServicePrincipal>>(
+          'azureadBasedServicePrincipals',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LedgerAzureadBasedServicePrincipal.fromMap,
+            ),
+          ),
+        );
+    certificateBasedSecurityPrincipals =
+        registerOutput<List<LedgerCertificateBasedSecurityPrincipal>?>(
+          'certificateBasedSecurityPrincipals',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LedgerCertificateBasedSecurityPrincipal.fromMap,
+            ),
+          ),
+        );
     identityServiceEndpoint = registerOutput<String>('identityServiceEndpoint');
     ledgerEndpoint = registerOutput<String>('ledgerEndpoint');
     ledgerType = registerOutput<String>('ledgerType');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Ledger] resource.
@@ -336,14 +396,40 @@ class Ledger extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    azureadBasedServicePrincipals = registerOutput<List<LedgerAzureadBasedServicePrincipal>>('azureadBasedServicePrincipals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LedgerAzureadBasedServicePrincipal>(guardedValue, (value) => LedgerAzureadBasedServicePrincipal.fromMap((value as Map).cast<String, dynamic>())); });
-    certificateBasedSecurityPrincipals = registerOutput<List<LedgerCertificateBasedSecurityPrincipal>?>('certificateBasedSecurityPrincipals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LedgerCertificateBasedSecurityPrincipal>(guardedValue, (value) => LedgerCertificateBasedSecurityPrincipal.fromMap((value as Map).cast<String, dynamic>())); });
+    azureadBasedServicePrincipals =
+        registerOutput<List<LedgerAzureadBasedServicePrincipal>>(
+          'azureadBasedServicePrincipals',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LedgerAzureadBasedServicePrincipal.fromMap,
+            ),
+          ),
+        );
+    certificateBasedSecurityPrincipals =
+        registerOutput<List<LedgerCertificateBasedSecurityPrincipal>?>(
+          'certificateBasedSecurityPrincipals',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LedgerCertificateBasedSecurityPrincipal.fromMap,
+            ),
+          ),
+        );
     identityServiceEndpoint = registerOutput<String>('identityServiceEndpoint');
     ledgerEndpoint = registerOutput<String>('ledgerEndpoint');
     ledgerType = registerOutput<String>('ledgerType');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

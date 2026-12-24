@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'env_group_attachment_args.dart';
 import 'env_group_attachment_state.dart';
 
@@ -36,11 +37,14 @@ class EnvGroupAttachment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The Apigee environment group associated with the Apigee environment,
   /// in the format `organizations/{{org_name}}/envgroups/{{envgroup_name}}`.
   late final pulumi.Output<String> envgroupId;
+
   /// The resource ID of the environment.
   late final pulumi.Output<String> environment;
+
   /// The name of the newly created  attachment (output parameter).
   late final pulumi.Output<String> name;
 
@@ -53,11 +57,11 @@ class EnvGroupAttachment extends pulumi.CustomResource {
     EnvGroupAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/envGroupAttachment:EnvGroupAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigee/envGroupAttachment:EnvGroupAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     envgroupId = registerOutput<String>('envgroupId');
     environment = registerOutput<String>('environment');
@@ -83,11 +87,11 @@ class EnvGroupAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/envGroupAttachment:EnvGroupAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/envGroupAttachment:EnvGroupAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     envgroupId = registerOutput<String>('envgroupId');
     environment = registerOutput<String>('environment');
@@ -106,6 +110,6 @@ class EnvGroupAttachment extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     envgroupId = registerOutput<String>('envgroupId');
     environment = registerOutput<String>('environment');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

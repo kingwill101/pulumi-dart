@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The authentication type to use.
-enum ImpalaAuthenticationType implements pulumi.PulumiEnum<String> {
+enum ImpalaAuthenticationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   anonymous("Anonymous"),
   sASLUsername("SASLUsername"),
   usernameAndPassword("UsernameAndPassword");
 
-  const ImpalaAuthenticationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ImpalaAuthenticationType fromValue(String value) {
-    for (final item in ImpalaAuthenticationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ImpalaAuthenticationType value: $value');
-  }
+  static ImpalaAuthenticationType fromValue(String value) => switch (value) {
+    "Anonymous" => .anonymous,
+    "SASLUsername" => .sASLUsername,
+    "UsernameAndPassword" => .usernameAndPassword,
+    _ => throw ArgumentError('Unknown ImpalaAuthenticationType value: $value'),
+  };
 }

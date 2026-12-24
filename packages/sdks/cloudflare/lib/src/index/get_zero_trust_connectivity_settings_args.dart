@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustConnectivitySettings.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_connectivity_settings_get_zero_trust_connectivity_settings_args_doc}
-class GetZeroTrustConnectivitySettingsArgs {
+class const GetZeroTrustConnectivitySettingsArgs({
   /// Cloudflare account ID
-  final pulumi.Input<String> accountId;
-
-  /// Creates a new [GetZeroTrustConnectivitySettingsArgs].
-  /// [accountId] Cloudflare account ID
-  const GetZeroTrustConnectivitySettingsArgs({
-    required this.accountId,
-  });
-
+  required final pulumi.Input<String> accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-    };
+    return <String, dynamic>{'accountId': accountId};
   }
 
-  factory GetZeroTrustConnectivitySettingsArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustConnectivitySettingsArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
     );
   }
 }

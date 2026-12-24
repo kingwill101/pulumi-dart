@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_folder_get_organization_policy_get_organization_policy_args_doc}
-class GetOrganizationPolicyArgs {
+class const GetOrganizationPolicyArgs({
   /// (Required) The name of the Constraint the Policy is configuring, for example, `serviceuser.services`. Check out the [complete list of available constraints](https://docs.cloud.google.com/resource-manager/docs/organization-policy/understanding-constraints#available_constraints).
-  final pulumi.Input<String> constraint;
+  required final pulumi.Input<String> constraint,
+
   /// The resource name of the folder to set the policy for. Its format is folders/{folder_id}.
-  final pulumi.Input<String> folder;
-
-  /// Creates a new [GetOrganizationPolicyArgs].
-  /// [constraint] (Required) The name of the Constraint the Policy is configuring, for example, `serviceuser.services`. Check out the [complete list of available constraints](https://docs.cloud.google.com/resource-manager/docs/organization-policy/understanding-constraints#available_constraints).
-  /// [folder] The resource name of the folder to set the policy for. Its format is folders/{folder_id}.
-  const GetOrganizationPolicyArgs({
-    required this.constraint,
-    required this.folder,
-  });
-
+  required final pulumi.Input<String> folder,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'constraint': constraint,
-      'folder': folder,
-    };
+    return <String, dynamic>{'constraint': constraint, 'folder': folder};
   }
 
-  factory GetOrganizationPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationPolicyArgs(
-      constraint: pulumi.Input.fromValue(map['constraint'] as String),
-      folder: pulumi.Input.fromValue(map['folder'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      constraint: pulumi.decodeInput(map['constraint'], pulumi.decodeString),
+      folder: pulumi.decodeInput(map['folder'], pulumi.decodeString),
     );
   }
 }

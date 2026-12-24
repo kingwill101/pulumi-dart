@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CrawlerJdbcTarget {
+class const CrawlerJdbcTarget({
   /// Name of the connection to use to connect to the JDBC target.
-  final pulumi.Input<String> connectionName;
+  required final pulumi.Input<String> connectionName,
+
   /// Specify a value of `RAWTYPES` or `COMMENTS` to enable additional metadata intable responses. `RAWTYPES` provides the native-level datatype. `COMMENTS` provides comments associated with a column or table in the database.
-  final pulumi.Input<List<String>?>? enableAdditionalMetadatas;
+  final pulumi.Input<List<String>?>? enableAdditionalMetadatas,
+
   /// List of glob patterns used to exclude from the crawl.
-  final pulumi.Input<List<String>?>? exclusions;
+  final pulumi.Input<List<String>?>? exclusions,
+
   /// Path of the JDBC target.
-  final pulumi.Input<String> path;
-
-  /// Creates a new [CrawlerJdbcTarget].
-  /// [connectionName] Name of the connection to use to connect to the JDBC target.
-  /// [enableAdditionalMetadatas] Specify a value of `RAWTYPES` or `COMMENTS` to enable additional metadata intable responses. `RAWTYPES` provides the native-level datatype. `COMMENTS` provides comments associated with a column or table in the database.
-  /// [exclusions] List of glob patterns used to exclude from the crawl.
-  /// [path] Path of the JDBC target.
-  const CrawlerJdbcTarget({
-    required this.connectionName,
-    this.enableAdditionalMetadatas,
-    this.exclusions,
-    required this.path,
-  });
-
+  required final pulumi.Input<String> path,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionName': connectionName,
@@ -33,12 +24,21 @@ class CrawlerJdbcTarget {
     };
   }
 
-  factory CrawlerJdbcTarget.fromMap(Map<String, dynamic> map) {
-    return CrawlerJdbcTarget(
-      connectionName: pulumi.Input.fromValue(map['connectionName'] as String),
-      enableAdditionalMetadatas: (() { final guardedValue = map['enableAdditionalMetadatas']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      exclusions: (() { final guardedValue = map['exclusions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      path: pulumi.Input.fromValue(map['path'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionName: pulumi.decodeInput(
+        map['connectionName'],
+        pulumi.decodeString,
+      ),
+      enableAdditionalMetadatas: pulumi.decodeOptionalInput(
+        map['enableAdditionalMetadatas'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      exclusions: pulumi.decodeOptionalInput(
+        map['exclusions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
     );
   }
 }

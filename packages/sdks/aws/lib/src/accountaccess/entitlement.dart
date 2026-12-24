@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'entitlement_args.dart';
 import 'entitlement_entitlement.dart';
 import 'entitlement_state.dart';
@@ -817,12 +818,15 @@ import 'entitlement_state.dart';
 class Entitlement extends pulumi.CustomResource {
   /// ARN of the parent Account Access Application. Forces replacement when changed.
   late final pulumi.Output<String> applicationArn;
+
   /// Entitlement configuration. See `entitlement` Block below.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<EntitlementEntitlement> entitlement;
+
   /// Service-assigned unique identifier for this Entitlement.
   late final pulumi.Output<String> entitlementId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -835,13 +839,17 @@ class Entitlement extends pulumi.CustomResource {
     EntitlementArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:accountaccess/entitlement:Entitlement',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:accountaccess/entitlement:Entitlement',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     applicationArn = registerOutput<String>('applicationArn');
-    entitlement = registerOutput<EntitlementEntitlement>('entitlement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntitlementEntitlement.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    entitlement = registerOutput<EntitlementEntitlement>(
+      'entitlement',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EntitlementEntitlement.fromMap),
+    );
     entitlementId = registerOutput<String>('entitlementId');
     region = registerOutput<String>('region');
   }
@@ -865,13 +873,17 @@ class Entitlement extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:accountaccess/entitlement:Entitlement',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:accountaccess/entitlement:Entitlement',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationArn = registerOutput<String>('applicationArn');
-    entitlement = registerOutput<EntitlementEntitlement>('entitlement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntitlementEntitlement.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    entitlement = registerOutput<EntitlementEntitlement>(
+      'entitlement',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EntitlementEntitlement.fromMap),
+    );
     entitlementId = registerOutput<String>('entitlementId');
     region = registerOutput<String>('region');
   }
@@ -886,7 +898,11 @@ class Entitlement extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     applicationArn = registerOutput<String>('applicationArn');
-    entitlement = registerOutput<EntitlementEntitlement>('entitlement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EntitlementEntitlement.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    entitlement = registerOutput<EntitlementEntitlement>(
+      'entitlement',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EntitlementEntitlement.fromMap),
+    );
     entitlementId = registerOutput<String>('entitlementId');
     region = registerOutput<String>('region');
   }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VMwareClusterDataplaneV2 {
+class const VMwareClusterDataplaneV2({
   /// Enable advanced networking which requires dataplaneV2Enabled to be set true.
-  final pulumi.Input<bool?>? advancedNetworking;
+  final pulumi.Input<bool?>? advancedNetworking,
+
   /// Enables Dataplane V2.
-  final pulumi.Input<bool?>? dataplaneV2Enabled;
+  final pulumi.Input<bool?>? dataplaneV2Enabled,
+
   /// Enable Dataplane V2 for clusters with Windows nodes.
-  final pulumi.Input<bool?>? windowsDataplaneV2Enabled;
-
-  /// Creates a new [VMwareClusterDataplaneV2].
-  /// [advancedNetworking] Enable advanced networking which requires dataplaneV2Enabled to be set true.
-  /// [dataplaneV2Enabled] Enables Dataplane V2.
-  /// [windowsDataplaneV2Enabled] Enable Dataplane V2 for clusters with Windows nodes.
-  const VMwareClusterDataplaneV2({
-    this.advancedNetworking,
-    this.dataplaneV2Enabled,
-    this.windowsDataplaneV2Enabled,
-  });
-
+  final pulumi.Input<bool?>? windowsDataplaneV2Enabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'advancedNetworking': ?advancedNetworking,
@@ -28,11 +20,20 @@ class VMwareClusterDataplaneV2 {
     };
   }
 
-  factory VMwareClusterDataplaneV2.fromMap(Map<String, dynamic> map) {
-    return VMwareClusterDataplaneV2(
-      advancedNetworking: (() { final guardedValue = map['advancedNetworking']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      dataplaneV2Enabled: (() { final guardedValue = map['dataplaneV2Enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      windowsDataplaneV2Enabled: (() { final guardedValue = map['windowsDataplaneV2Enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      advancedNetworking: pulumi.decodeOptionalInput(
+        map['advancedNetworking'],
+        pulumi.decodeBool,
+      ),
+      dataplaneV2Enabled: pulumi.decodeOptionalInput(
+        map['dataplaneV2Enabled'],
+        pulumi.decodeBool,
+      ),
+      windowsDataplaneV2Enabled: pulumi.decodeOptionalInput(
+        map['windowsDataplaneV2Enabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

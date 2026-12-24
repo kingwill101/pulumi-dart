@@ -6,23 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkersDeployment.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_workers_deployment_get_workers_deployment_args_doc}
-class GetWorkersDeploymentArgs {
+class const GetWorkersDeploymentArgs({
   /// Identifier.
-  final pulumi.Input<String> accountId;
-  final pulumi.Input<String> deploymentId;
+  required final pulumi.Input<String> accountId,
+  required final pulumi.Input<String> deploymentId,
+
   /// Name of the script.
-  final pulumi.Input<String> scriptName;
-
-  /// Creates a new [GetWorkersDeploymentArgs].
-  /// [accountId] Identifier.
-  /// [deploymentId] Required.
-  /// [scriptName] Name of the script.
-  const GetWorkersDeploymentArgs({
-    required this.accountId,
-    required this.deploymentId,
-    required this.scriptName,
-  });
-
+  required final pulumi.Input<String> scriptName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -31,11 +22,14 @@ class GetWorkersDeploymentArgs {
     };
   }
 
-  factory GetWorkersDeploymentArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkersDeploymentArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      deploymentId: pulumi.Input.fromValue(map['deploymentId'] as String),
-      scriptName: pulumi.Input.fromValue(map['scriptName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      deploymentId: pulumi.decodeInput(
+        map['deploymentId'],
+        pulumi.decodeString,
+      ),
+      scriptName: pulumi.decodeInput(map['scriptName'], pulumi.decodeString),
     );
   }
 }

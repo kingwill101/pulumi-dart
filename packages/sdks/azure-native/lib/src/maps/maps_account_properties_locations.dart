@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Data processing location.
-class MapsAccountPropertiesLocations {
+class const MapsAccountPropertiesLocations({
   /// The location name.
-  final pulumi.Input<String> locationName;
-
-  /// Creates a new [MapsAccountPropertiesLocations].
-  /// [locationName] The location name.
-  const MapsAccountPropertiesLocations({
-    required this.locationName,
-  });
-
+  required final pulumi.Input<String> locationName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'locationName': locationName,
-    };
+    return <String, dynamic>{'locationName': locationName};
   }
 
-  factory MapsAccountPropertiesLocations.fromMap(Map<String, dynamic> map) {
-    return MapsAccountPropertiesLocations(
-      locationName: pulumi.Input.fromValue(map['locationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      locationName: pulumi.decodeInput(
+        map['locationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

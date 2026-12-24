@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_gateway_target_args.dart';
 import 'agentcore_gateway_target_credential_provider_configuration.dart';
 import 'agentcore_gateway_target_metadata_configuration.dart';
@@ -2669,23 +2670,37 @@ import 'agentcore_gateway_target_timeouts.dart';
 /// ```
 class AgentcoreGatewayTarget extends pulumi.CustomResource {
   /// Configuration for authenticating requests to the target. Required when using `lambda`, `openApiSchema` and `smithyModel` in `mcp` block. If using `mcpServer` in `mcp` block with no authorization, it should not be specified. See `credentialProviderConfiguration` Block below.
-  late final pulumi.Output<AgentcoreGatewayTargetCredentialProviderConfiguration?> credentialProviderConfiguration;
+  late final pulumi.Output<
+    AgentcoreGatewayTargetCredentialProviderConfiguration?
+  >
+  credentialProviderConfiguration;
+
   /// Description of the gateway target.
   late final pulumi.Output<String?> description;
+
   /// Identifier of the gateway that this target belongs to.
   late final pulumi.Output<String> gatewayIdentifier;
+
   /// Configuration for HTTP header and query parameter propagation between the gateway and target servers. See `metadataConfiguration` Block below.
-  late final pulumi.Output<AgentcoreGatewayTargetMetadataConfiguration?> metadataConfiguration;
+  late final pulumi.Output<AgentcoreGatewayTargetMetadataConfiguration?>
+  metadataConfiguration;
+
   /// Name of the gateway target.
   late final pulumi.Output<String> name;
+
   /// Configuration for private connectivity from AgentCore Gateway to a resource inside your VPC. Traffic is routed through Amazon VPC Lattice and never traverses the public internet. See `privateEndpoint` Block below.
-  late final pulumi.Output<AgentcoreGatewayTargetPrivateEndpoint?> privateEndpoint;
+  late final pulumi.Output<AgentcoreGatewayTargetPrivateEndpoint?>
+  privateEndpoint;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration for the target endpoint. See `targetConfiguration` Block below.
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<AgentcoreGatewayTargetTargetConfiguration> targetConfiguration;
+  late final pulumi.Output<AgentcoreGatewayTargetTargetConfiguration>
+  targetConfiguration;
+
   /// Unique identifier of the gateway target.
   late final pulumi.Output<String> targetId;
   late final pulumi.Output<AgentcoreGatewayTargetTimeouts?> timeouts;
@@ -2699,21 +2714,54 @@ class AgentcoreGatewayTarget extends pulumi.CustomResource {
     AgentcoreGatewayTargetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreGatewayTarget:AgentcoreGatewayTarget',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    credentialProviderConfiguration = registerOutput<AgentcoreGatewayTargetCredentialProviderConfiguration?>('credentialProviderConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTargetCredentialProviderConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:bedrock/agentcoreGatewayTarget:AgentcoreGatewayTarget',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    credentialProviderConfiguration =
+        registerOutput<AgentcoreGatewayTargetCredentialProviderConfiguration?>(
+          'credentialProviderConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayTargetCredentialProviderConfiguration.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
     gatewayIdentifier = registerOutput<String>('gatewayIdentifier');
-    metadataConfiguration = registerOutput<AgentcoreGatewayTargetMetadataConfiguration?>('metadataConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTargetMetadataConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadataConfiguration =
+        registerOutput<AgentcoreGatewayTargetMetadataConfiguration?>(
+          'metadataConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayTargetMetadataConfiguration.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    privateEndpoint = registerOutput<AgentcoreGatewayTargetPrivateEndpoint?>('privateEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTargetPrivateEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateEndpoint = registerOutput<AgentcoreGatewayTargetPrivateEndpoint?>(
+      'privateEndpoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreGatewayTargetPrivateEndpoint.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    targetConfiguration = registerOutput<AgentcoreGatewayTargetTargetConfiguration>('targetConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTargetTargetConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetConfiguration =
+        registerOutput<AgentcoreGatewayTargetTargetConfiguration>(
+          'targetConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayTargetTargetConfiguration.fromMap,
+          ),
+        );
     targetId = registerOutput<String>('targetId');
-    timeouts = registerOutput<AgentcoreGatewayTargetTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTargetTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AgentcoreGatewayTargetTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreGatewayTargetTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [AgentcoreGatewayTarget] resource's state with the given [name] and [id].
@@ -2735,21 +2783,54 @@ class AgentcoreGatewayTarget extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreGatewayTarget:AgentcoreGatewayTarget',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    credentialProviderConfiguration = registerOutput<AgentcoreGatewayTargetCredentialProviderConfiguration?>('credentialProviderConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTargetCredentialProviderConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:bedrock/agentcoreGatewayTarget:AgentcoreGatewayTarget',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    credentialProviderConfiguration =
+        registerOutput<AgentcoreGatewayTargetCredentialProviderConfiguration?>(
+          'credentialProviderConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayTargetCredentialProviderConfiguration.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
     gatewayIdentifier = registerOutput<String>('gatewayIdentifier');
-    metadataConfiguration = registerOutput<AgentcoreGatewayTargetMetadataConfiguration?>('metadataConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTargetMetadataConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadataConfiguration =
+        registerOutput<AgentcoreGatewayTargetMetadataConfiguration?>(
+          'metadataConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayTargetMetadataConfiguration.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    privateEndpoint = registerOutput<AgentcoreGatewayTargetPrivateEndpoint?>('privateEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTargetPrivateEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateEndpoint = registerOutput<AgentcoreGatewayTargetPrivateEndpoint?>(
+      'privateEndpoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreGatewayTargetPrivateEndpoint.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    targetConfiguration = registerOutput<AgentcoreGatewayTargetTargetConfiguration>('targetConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTargetTargetConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetConfiguration =
+        registerOutput<AgentcoreGatewayTargetTargetConfiguration>(
+          'targetConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayTargetTargetConfiguration.fromMap,
+          ),
+        );
     targetId = registerOutput<String>('targetId');
-    timeouts = registerOutput<AgentcoreGatewayTargetTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTargetTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AgentcoreGatewayTargetTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreGatewayTargetTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AgentcoreGatewayTarget] resource.
@@ -2761,15 +2842,48 @@ class AgentcoreGatewayTarget extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    credentialProviderConfiguration = registerOutput<AgentcoreGatewayTargetCredentialProviderConfiguration?>('credentialProviderConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTargetCredentialProviderConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    credentialProviderConfiguration =
+        registerOutput<AgentcoreGatewayTargetCredentialProviderConfiguration?>(
+          'credentialProviderConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayTargetCredentialProviderConfiguration.fromMap,
+          ),
+        );
     description = registerOutput<String?>('description');
     gatewayIdentifier = registerOutput<String>('gatewayIdentifier');
-    metadataConfiguration = registerOutput<AgentcoreGatewayTargetMetadataConfiguration?>('metadataConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTargetMetadataConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    privateEndpoint = registerOutput<AgentcoreGatewayTargetPrivateEndpoint?>('privateEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTargetPrivateEndpoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadataConfiguration =
+        registerOutput<AgentcoreGatewayTargetMetadataConfiguration?>(
+          'metadataConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayTargetMetadataConfiguration.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
+    privateEndpoint = registerOutput<AgentcoreGatewayTargetPrivateEndpoint?>(
+      'privateEndpoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreGatewayTargetPrivateEndpoint.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    targetConfiguration = registerOutput<AgentcoreGatewayTargetTargetConfiguration>('targetConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTargetTargetConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    targetConfiguration =
+        registerOutput<AgentcoreGatewayTargetTargetConfiguration>(
+          'targetConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayTargetTargetConfiguration.fromMap,
+          ),
+        );
     targetId = registerOutput<String>('targetId');
-    timeouts = registerOutput<AgentcoreGatewayTargetTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTargetTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<AgentcoreGatewayTargetTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AgentcoreGatewayTargetTimeouts.fromMap,
+      ),
+    );
   }
 }

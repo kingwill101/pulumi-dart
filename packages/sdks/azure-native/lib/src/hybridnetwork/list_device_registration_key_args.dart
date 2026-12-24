@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listDeviceRegistrationKey.
 /// {@endtemplate}
 /// {@macro pulumi_hybridnetwork_list_device_registration_key_args_doc}
-class ListDeviceRegistrationKeyArgs {
+class const ListDeviceRegistrationKeyArgs({
   /// The name of the device resource.
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListDeviceRegistrationKeyArgs].
-  /// [deviceName] The name of the device resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListDeviceRegistrationKeyArgs({
-    required this.deviceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceName': deviceName,
@@ -27,10 +20,13 @@ class ListDeviceRegistrationKeyArgs {
     };
   }
 
-  factory ListDeviceRegistrationKeyArgs.fromMap(Map<String, dynamic> map) {
-    return ListDeviceRegistrationKeyArgs(
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

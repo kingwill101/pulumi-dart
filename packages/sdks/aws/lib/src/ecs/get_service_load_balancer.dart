@@ -1,37 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_service_load_balancer_advanced_configuration.dart';
 
-class GetServiceLoadBalancer {
+class const GetServiceLoadBalancer({
   /// Settings for Blue/Green deployment. See `advancedConfiguration` Block for details.
-  final pulumi.Input<List<GetServiceLoadBalancerAdvancedConfiguration>> advancedConfigurations;
+  required final pulumi.Input<List<GetServiceLoadBalancerAdvancedConfiguration>>
+  advancedConfigurations,
+
   /// Name of the container to associate with the load balancer.
-  final pulumi.Input<String> containerName;
+  required final pulumi.Input<String> containerName,
+
   /// Port on the container to associate with the load balancer.
-  final pulumi.Input<int> containerPort;
+  required final pulumi.Input<int> containerPort,
+
   /// Name of the load balancer.
-  final pulumi.Input<String> elbName;
+  required final pulumi.Input<String> elbName,
+
   /// ARN of the target group to associate with the load balancer.
-  final pulumi.Input<String> targetGroupArn;
-
-  /// Creates a new [GetServiceLoadBalancer].
-  /// [advancedConfigurations] Settings for Blue/Green deployment. See `advancedConfiguration` Block for details.
-  /// [containerName] Name of the container to associate with the load balancer.
-  /// [containerPort] Port on the container to associate with the load balancer.
-  /// [elbName] Name of the load balancer.
-  /// [targetGroupArn] ARN of the target group to associate with the load balancer.
-  const GetServiceLoadBalancer({
-    required this.advancedConfigurations,
-    required this.containerName,
-    required this.containerPort,
-    required this.elbName,
-    required this.targetGroupArn,
-  });
-
+  required final pulumi.Input<String> targetGroupArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'advancedConfigurations': pulumi.Input.mapInputValue<List<GetServiceLoadBalancerAdvancedConfiguration>, List<Map<String, dynamic>>>(advancedConfigurations, (value) => pulumi.Input.encodeList<GetServiceLoadBalancerAdvancedConfiguration, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'advancedConfigurations':
+          pulumi.Input.mapInputValue<
+            List<GetServiceLoadBalancerAdvancedConfiguration>,
+            List<Map<String, dynamic>>
+          >(
+            advancedConfigurations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetServiceLoadBalancerAdvancedConfiguration,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'containerName': containerName,
       'containerPort': containerPort,
       'elbName': elbName,
@@ -39,13 +42,25 @@ class GetServiceLoadBalancer {
     };
   }
 
-  factory GetServiceLoadBalancer.fromMap(Map<String, dynamic> map) {
-    return GetServiceLoadBalancer(
-      advancedConfigurations: pulumi.Input.fromValue(pulumi.Input.decodeList<GetServiceLoadBalancerAdvancedConfiguration>(map['advancedConfigurations']!, (value) => GetServiceLoadBalancerAdvancedConfiguration.fromMap((value as Map).cast<String, dynamic>()))),
-      containerName: pulumi.Input.fromValue(map['containerName'] as String),
-      containerPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['containerPort'])),
-      elbName: pulumi.Input.fromValue(map['elbName'] as String),
-      targetGroupArn: pulumi.Input.fromValue(map['targetGroupArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      advancedConfigurations: pulumi.decodeInput(
+        map['advancedConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetServiceLoadBalancerAdvancedConfiguration.fromMap,
+        ),
+      ),
+      containerName: pulumi.decodeInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      containerPort: pulumi.decodeInput(map['containerPort'], pulumi.decodeInt),
+      elbName: pulumi.decodeInput(map['elbName'], pulumi.decodeString),
+      targetGroupArn: pulumi.decodeInput(
+        map['targetGroupArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

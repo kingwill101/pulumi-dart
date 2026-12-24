@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ResArray.
 /// {@endtemplate}
 /// {@macro pulumi_index_res_array_args_doc}
-class ResArrayArgs {
-  final pulumi.Input<bool> value;
-
-  /// Creates a new [ResArrayArgs].
-  /// [value] Required.
-  const ResArrayArgs({
-    required this.value,
-  });
-
+class const ResArrayArgs({
+  required final pulumi.Input<bool> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'value': value,
     };
   }
 
-  factory ResArrayArgs.fromMap(Map<String, dynamic> map) {
-    return ResArrayArgs(
-      value: pulumi.Input.fromValue(map['value'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeInput(map['value'], pulumi.decodeBool),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'uptime_check_args.dart';
 import 'uptime_check_state.dart';
 
@@ -15,12 +16,16 @@ import 'uptime_check_state.dart';
 class UptimeCheck extends pulumi.CustomResource {
   /// A boolean value indicating whether the check is enabled/disabled.
   late final pulumi.Output<bool?> enabled;
+
   /// A human-friendly display name for the check.
   late final pulumi.Output<String> name;
+
   /// An array containing the selected regions to perform healthchecks from: "usEast", "usWest", "euWest", "seAsia"
   late final pulumi.Output<List<String>?> regions;
+
   /// The endpoint to perform healthchecks on.
   late final pulumi.Output<String> target;
+
   /// The type of health check to perform: 'ping' 'http' 'https'.
   late final pulumi.Output<String?> type;
 
@@ -33,14 +38,20 @@ class UptimeCheck extends pulumi.CustomResource {
     UptimeCheckArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/uptimeCheck:UptimeCheck',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/uptimeCheck:UptimeCheck',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     enabled = registerOutput<bool?>('enabled');
     this.name = registerOutput<String>('name');
-    regions = registerOutput<List<String>?>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>?>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     target = registerOutput<String>('target');
     type = registerOutput<String?>('type');
   }
@@ -64,14 +75,20 @@ class UptimeCheck extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/uptimeCheck:UptimeCheck',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/uptimeCheck:UptimeCheck',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     enabled = registerOutput<bool?>('enabled');
     this.name = registerOutput<String>('name');
-    regions = registerOutput<List<String>?>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>?>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     target = registerOutput<String>('target');
     type = registerOutput<String?>('type');
   }
@@ -86,8 +103,14 @@ class UptimeCheck extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     enabled = registerOutput<bool?>('enabled');
-    this.name = registerOutput<String>('name');
-    regions = registerOutput<List<String>?>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    regions = registerOutput<List<String>?>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     target = registerOutput<String>('target');
     type = registerOutput<String?>('type');
   }

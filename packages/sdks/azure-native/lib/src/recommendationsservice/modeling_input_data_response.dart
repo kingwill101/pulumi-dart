@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration to raw CDM data to be used as Modeling resource input.
-class ModelingInputDataResponse {
+class const ModelingInputDataResponse({
   /// Connection string to raw input data.
-  final pulumi.Input<String?>? connectionString;
-
-  /// Creates a new [ModelingInputDataResponse].
-  /// [connectionString] Connection string to raw input data.
-  const ModelingInputDataResponse({
-    this.connectionString,
-  });
-
+  final pulumi.Input<String?>? connectionString,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'connectionString': ?connectionString,
-    };
+    return <String, dynamic>{'connectionString': ?connectionString};
   }
 
-  factory ModelingInputDataResponse.fromMap(Map<String, dynamic> map) {
-    return ModelingInputDataResponse(
-      connectionString: (() { final guardedValue = map['connectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionString: pulumi.decodeOptionalInput(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

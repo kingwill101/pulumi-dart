@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'default_credit_specification_args.dart';
 import 'default_credit_specification_state.dart';
 import 'default_credit_specification_timeouts.dart';
@@ -131,8 +132,10 @@ import 'default_credit_specification_timeouts.dart';
 class DefaultCreditSpecification extends pulumi.CustomResource {
   /// Credit option for CPU usage of the instance family. Valid values: `standard`, `unlimited`.
   late final pulumi.Output<String> cpuCredits;
+
   /// Instance family. Valid values are `t2`, `t3`, `t3a`, `t4g`, `t8i`, `t9g`.
   late final pulumi.Output<String> instanceFamily;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<DefaultCreditSpecificationTimeouts?> timeouts;
@@ -146,15 +149,21 @@ class DefaultCreditSpecification extends pulumi.CustomResource {
     DefaultCreditSpecificationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/defaultCreditSpecification:DefaultCreditSpecification',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/defaultCreditSpecification:DefaultCreditSpecification',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     cpuCredits = registerOutput<String>('cpuCredits');
     instanceFamily = registerOutput<String>('instanceFamily');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<DefaultCreditSpecificationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DefaultCreditSpecificationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<DefaultCreditSpecificationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DefaultCreditSpecificationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [DefaultCreditSpecification] resource's state with the given [name] and [id].
@@ -176,15 +185,21 @@ class DefaultCreditSpecification extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/defaultCreditSpecification:DefaultCreditSpecification',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/defaultCreditSpecification:DefaultCreditSpecification',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cpuCredits = registerOutput<String>('cpuCredits');
     instanceFamily = registerOutput<String>('instanceFamily');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<DefaultCreditSpecificationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DefaultCreditSpecificationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<DefaultCreditSpecificationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DefaultCreditSpecificationTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DefaultCreditSpecification] resource.
@@ -199,6 +214,12 @@ class DefaultCreditSpecification extends pulumi.CustomResource {
     cpuCredits = registerOutput<String>('cpuCredits');
     instanceFamily = registerOutput<String>('instanceFamily');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<DefaultCreditSpecificationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DefaultCreditSpecificationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<DefaultCreditSpecificationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DefaultCreditSpecificationTimeouts.fromMap,
+      ),
+    );
   }
 }

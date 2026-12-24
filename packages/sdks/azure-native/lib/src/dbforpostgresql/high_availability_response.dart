@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class HighAvailabilityResponse {
   /// High availability mode for a server.
   final pulumi.Input<String?>? mode;
+
   /// Availability zone associated to the standby server created when high availability is set to SameZone or ZoneRedundant.
   final pulumi.Input<String?>? standbyAvailabilityZone;
+
   /// Possible states of the standby server created when high availability is set to SameZone or ZoneRedundant.
   final pulumi.Input<String> state;
 
@@ -15,11 +17,13 @@ class HighAvailabilityResponse {
   /// [mode] High availability mode for a server.
   /// [standbyAvailabilityZone] Availability zone associated to the standby server created when high availability is set to SameZone or ZoneRedundant.
   /// [state] Possible states of the standby server created when high availability is set to SameZone or ZoneRedundant.
-  HighAvailabilityResponse({
+  new({
     pulumi.Input<String?>? mode,
     pulumi.Input<String?>? standbyAvailabilityZone,
     required this.state,
-  }) : mode = mode ?? pulumi.Input.fromValue('Disabled'), standbyAvailabilityZone = standbyAvailabilityZone ?? pulumi.Input.fromValue('');
+  }) : mode = mode ?? pulumi.Input.fromValue('Disabled'),
+       standbyAvailabilityZone =
+           standbyAvailabilityZone ?? pulumi.Input.fromValue('');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -29,11 +33,14 @@ class HighAvailabilityResponse {
     };
   }
 
-  factory HighAvailabilityResponse.fromMap(Map<String, dynamic> map) {
-    return HighAvailabilityResponse(
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      standbyAvailabilityZone: (() { final guardedValue = map['standbyAvailabilityZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeString),
+      standbyAvailabilityZone: pulumi.decodeOptionalInput(
+        map['standbyAvailabilityZone'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AuthorizeVpcEndpointAccess.
 /// {@endtemplate}
 /// {@macro pulumi_opensearch_authorize_vpc_endpoint_access_authorize_vpc_endpoint_access_args_doc}
-class AuthorizeVpcEndpointAccessArgs {
+class const AuthorizeVpcEndpointAccessArgs({
   /// AWS account ID to grant access to.
-  final pulumi.Input<String> account;
+  required final pulumi.Input<String> account,
+
   /// Name of OpenSearch Service domain to provide access to.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [AuthorizeVpcEndpointAccessArgs].
-  /// [account] AWS account ID to grant access to.
-  /// [domainName] Name of OpenSearch Service domain to provide access to.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const AuthorizeVpcEndpointAccessArgs({
-    required this.account,
-    required this.domainName,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'account': account,
@@ -32,11 +24,11 @@ class AuthorizeVpcEndpointAccessArgs {
     };
   }
 
-  factory AuthorizeVpcEndpointAccessArgs.fromMap(Map<String, dynamic> map) {
-    return AuthorizeVpcEndpointAccessArgs(
-      account: pulumi.Input.fromValue(map['account'] as String),
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      account: pulumi.decodeInput(map['account'], pulumi.decodeString),
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

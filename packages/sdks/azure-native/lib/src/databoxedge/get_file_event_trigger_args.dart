@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFileEventTrigger.
 /// {@endtemplate}
 /// {@macro pulumi_databoxedge_get_file_event_trigger_args_doc}
-class GetFileEventTriggerArgs {
+class const GetFileEventTriggerArgs({
   /// The device name.
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// The trigger name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetFileEventTriggerArgs].
-  /// [deviceName] The device name.
-  /// [name] The trigger name.
-  /// [resourceGroupName] The resource group name.
-  const GetFileEventTriggerArgs({
-    required this.deviceName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceName': deviceName,
@@ -32,11 +24,14 @@ class GetFileEventTriggerArgs {
     };
   }
 
-  factory GetFileEventTriggerArgs.fromMap(Map<String, dynamic> map) {
-    return GetFileEventTriggerArgs(
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

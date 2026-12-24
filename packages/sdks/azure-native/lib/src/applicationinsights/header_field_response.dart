@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A header to add to the WebTest.
-class HeaderFieldResponse {
+class const HeaderFieldResponse({
   /// The name of the header.
-  final pulumi.Input<String?>? headerFieldName;
+  final pulumi.Input<String?>? headerFieldName,
+
   /// The value of the header.
-  final pulumi.Input<String?>? headerFieldValue;
-
-  /// Creates a new [HeaderFieldResponse].
-  /// [headerFieldName] The name of the header.
-  /// [headerFieldValue] The value of the header.
-  const HeaderFieldResponse({
-    this.headerFieldName,
-    this.headerFieldValue,
-  });
-
+  final pulumi.Input<String?>? headerFieldValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headerFieldName': ?headerFieldName,
@@ -24,10 +17,16 @@ class HeaderFieldResponse {
     };
   }
 
-  factory HeaderFieldResponse.fromMap(Map<String, dynamic> map) {
-    return HeaderFieldResponse(
-      headerFieldName: (() { final guardedValue = map['headerFieldName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      headerFieldValue: (() { final guardedValue = map['headerFieldValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerFieldName: pulumi.decodeOptionalInput(
+        map['headerFieldName'],
+        pulumi.decodeString,
+      ),
+      headerFieldValue: pulumi.decodeOptionalInput(
+        map['headerFieldValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

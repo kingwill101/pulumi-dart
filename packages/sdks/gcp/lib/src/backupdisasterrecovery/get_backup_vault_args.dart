@@ -6,27 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBackupVault.
 /// {@endtemplate}
 /// {@macro pulumi_backupdisasterrecovery_get_backup_vault_get_backup_vault_args_doc}
-class GetBackupVaultArgs {
+class const GetBackupVaultArgs({
   /// The id of Backup Vault resource.
   ///
   /// - - -
-  final pulumi.Input<String> backupVaultId;
+  required final pulumi.Input<String> backupVaultId,
+
   /// The location in which the Backup Vault resource belongs.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetBackupVaultArgs].
-  /// [backupVaultId] The id of Backup Vault resource.
-  /// [location] The location in which the Backup Vault resource belongs.
-  /// [project] The project in which the resource belongs. If it
-  const GetBackupVaultArgs({
-    required this.backupVaultId,
-    required this.location,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupVaultId': backupVaultId,
@@ -35,11 +27,14 @@ class GetBackupVaultArgs {
     };
   }
 
-  factory GetBackupVaultArgs.fromMap(Map<String, dynamic> map) {
-    return GetBackupVaultArgs(
-      backupVaultId: pulumi.Input.fromValue(map['backupVaultId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupVaultId: pulumi.decodeInput(
+        map['backupVaultId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,59 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// An device group resource belonging to a product resource.
-class DeviceGroupResponse {
+class const DeviceGroupResponse({
   /// Flag to define if the user allows for crash dump collection.
-  final pulumi.Input<String?>? allowCrashDumpsCollection;
+  final pulumi.Input<String?>? allowCrashDumpsCollection,
+
   /// Description of the device group.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Deployment status for the device group.
-  final pulumi.Input<bool> hasDeployment;
+  required final pulumi.Input<bool> hasDeployment,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The name of the resource
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Operating system feed type of the device group.
-  final pulumi.Input<String?>? osFeedType;
+  final pulumi.Input<String?>? osFeedType,
+
   /// The status of the last operation.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Regional data boundary for the device group.
-  final pulumi.Input<String?>? regionalDataBoundary;
+  final pulumi.Input<String?>? regionalDataBoundary,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final pulumi.Input<SystemDataResponse> systemData;
+  required final pulumi.Input<SystemDataResponse> systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Update policy of the device group.
-  final pulumi.Input<String?>? updatePolicy;
-
-  /// Creates a new [DeviceGroupResponse].
-  /// [allowCrashDumpsCollection] Flag to define if the user allows for crash dump collection.
-  /// [description] Description of the device group.
-  /// [hasDeployment] Deployment status for the device group.
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [name] The name of the resource
-  /// [osFeedType] Operating system feed type of the device group.
-  /// [provisioningState] The status of the last operation.
-  /// [regionalDataBoundary] Regional data boundary for the device group.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [updatePolicy] Update policy of the device group.
-  const DeviceGroupResponse({
-    this.allowCrashDumpsCollection,
-    this.description,
-    required this.hasDeployment,
-    required this.id,
-    required this.name,
-    this.osFeedType,
-    required this.provisioningState,
-    this.regionalDataBoundary,
-    required this.systemData,
-    required this.type,
-    this.updatePolicy,
-  });
-
+  final pulumi.Input<String?>? updatePolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowCrashDumpsCollection': ?allowCrashDumpsCollection,
@@ -64,25 +49,53 @@ class DeviceGroupResponse {
       'osFeedType': ?osFeedType,
       'provisioningState': provisioningState,
       'regionalDataBoundary': ?regionalDataBoundary,
-      'systemData': pulumi.Input.mapInputValue<SystemDataResponse, Map<String, dynamic>>(systemData, (value) => value.toMap()),
+      'systemData':
+          pulumi.Input.mapInputValue<SystemDataResponse, Map<String, dynamic>>(
+            systemData,
+            (value) => value.toMap(),
+          ),
       'type': type,
       'updatePolicy': ?updatePolicy,
     };
   }
 
-  factory DeviceGroupResponse.fromMap(Map<String, dynamic> map) {
-    return DeviceGroupResponse(
-      allowCrashDumpsCollection: (() { final guardedValue = map['allowCrashDumpsCollection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      hasDeployment: pulumi.Input.fromValue(map['hasDeployment'] as bool),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      osFeedType: (() { final guardedValue = map['osFeedType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      regionalDataBoundary: (() { final guardedValue = map['regionalDataBoundary']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      systemData: pulumi.Input.fromValue(SystemDataResponse.fromMap((map['systemData']! as Map).cast<String, dynamic>())),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      updatePolicy: (() { final guardedValue = map['updatePolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowCrashDumpsCollection: pulumi.decodeOptionalInput(
+        map['allowCrashDumpsCollection'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      hasDeployment: pulumi.decodeInput(
+        map['hasDeployment'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      osFeedType: pulumi.decodeOptionalInput(
+        map['osFeedType'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      regionalDataBoundary: pulumi.decodeOptionalInput(
+        map['regionalDataBoundary'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeObjectInput(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      updatePolicy: pulumi.decodeOptionalInput(
+        map['updatePolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

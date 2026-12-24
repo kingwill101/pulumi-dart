@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMachineExtension.
 /// {@endtemplate}
 /// {@macro pulumi_hybridcompute_get_machine_extension_args_doc}
-class GetMachineExtensionArgs {
+class const GetMachineExtensionArgs({
   /// The name of the machine extension.
-  final pulumi.Input<String> extensionName;
+  required final pulumi.Input<String> extensionName,
+
   /// The name of the machine containing the extension.
-  final pulumi.Input<String> machineName;
+  required final pulumi.Input<String> machineName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetMachineExtensionArgs].
-  /// [extensionName] The name of the machine extension.
-  /// [machineName] The name of the machine containing the extension.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetMachineExtensionArgs({
-    required this.extensionName,
-    required this.machineName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'extensionName': extensionName,
@@ -32,11 +24,17 @@ class GetMachineExtensionArgs {
     };
   }
 
-  factory GetMachineExtensionArgs.fromMap(Map<String, dynamic> map) {
-    return GetMachineExtensionArgs(
-      extensionName: pulumi.Input.fromValue(map['extensionName'] as String),
-      machineName: pulumi.Input.fromValue(map['machineName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      extensionName: pulumi.decodeInput(
+        map['extensionName'],
+        pulumi.decodeString,
+      ),
+      machineName: pulumi.decodeInput(map['machineName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

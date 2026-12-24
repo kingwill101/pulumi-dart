@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// CrossVersionObjectReference contains enough information to let you identify the referred resource.
-class CrossVersionObjectReferencePatchAutoscalingV2beta2 {
+class const CrossVersionObjectReferencePatchAutoscalingV2beta2({
   /// API version of the referent
-  final pulumi.Input<String?>? apiVersion;
+  final pulumi.Input<String?>? apiVersion,
+
   /// Kind of the referent; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds"
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Name of the referent; More info: http://kubernetes.io/docs/user-guide/identifiers#names
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [CrossVersionObjectReferencePatchAutoscalingV2beta2].
-  /// [apiVersion] API version of the referent
-  /// [kind] Kind of the referent; More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds"
-  /// [name] Name of the referent; More info: http://kubernetes.io/docs/user-guide/identifiers#names
-  const CrossVersionObjectReferencePatchAutoscalingV2beta2({
-    this.apiVersion,
-    this.kind,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiVersion': ?apiVersion,
@@ -29,11 +21,14 @@ class CrossVersionObjectReferencePatchAutoscalingV2beta2 {
     };
   }
 
-  factory CrossVersionObjectReferencePatchAutoscalingV2beta2.fromMap(Map<String, dynamic> map) {
-    return CrossVersionObjectReferencePatchAutoscalingV2beta2(
-      apiVersion: (() { final guardedValue = map['apiVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiVersion: pulumi.decodeOptionalInput(
+        map['apiVersion'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

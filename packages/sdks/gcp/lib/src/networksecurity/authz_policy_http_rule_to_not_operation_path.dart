@@ -2,40 +2,30 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AuthzPolicyHttpRuleToNotOperationPath {
+class const AuthzPolicyHttpRuleToNotOperationPath({
   /// The input string must have the substring specified here. Note: empty contains match is not allowed, please use regex instead.
   /// Examples:
   /// * abc matches the value xyz.abc.def
-  final pulumi.Input<String?>? contains;
+  final pulumi.Input<String?>? contains,
+
   /// The input string must match exactly the string specified here.
   /// Examples:
   /// * abc only matches the value abc.
-  final pulumi.Input<String?>? exact;
+  final pulumi.Input<String?>? exact,
+
   /// If true, indicates the exact/prefix/suffix/contains matching should be case insensitive. For example, the matcher data will match both input string Data and data if set to true.
-  final pulumi.Input<bool?>? ignoreCase;
+  final pulumi.Input<bool?>? ignoreCase,
+
   /// The input string must have the prefix specified here. Note: empty prefix is not allowed, please use regex instead.
   /// Examples:
   /// * abc matches the value abc.xyz
-  final pulumi.Input<String?>? prefix;
+  final pulumi.Input<String?>? prefix,
+
   /// The input string must have the suffix specified here. Note: empty prefix is not allowed, please use regex instead.
   /// Examples:
   /// * abc matches the value xyz.abc
-  final pulumi.Input<String?>? suffix;
-
-  /// Creates a new [AuthzPolicyHttpRuleToNotOperationPath].
-  /// [contains] The input string must have the substring specified here. Note: empty contains match is not allowed, please use regex instead.
-  /// [exact] The input string must match exactly the string specified here.
-  /// [ignoreCase] If true, indicates the exact/prefix/suffix/contains matching should be case insensitive. For example, the matcher data will match both input string Data and data if set to true.
-  /// [prefix] The input string must have the prefix specified here. Note: empty prefix is not allowed, please use regex instead.
-  /// [suffix] The input string must have the suffix specified here. Note: empty prefix is not allowed, please use regex instead.
-  const AuthzPolicyHttpRuleToNotOperationPath({
-    this.contains,
-    this.exact,
-    this.ignoreCase,
-    this.prefix,
-    this.suffix,
-  });
-
+  final pulumi.Input<String?>? suffix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contains': ?contains,
@@ -46,13 +36,19 @@ class AuthzPolicyHttpRuleToNotOperationPath {
     };
   }
 
-  factory AuthzPolicyHttpRuleToNotOperationPath.fromMap(Map<String, dynamic> map) {
-    return AuthzPolicyHttpRuleToNotOperationPath(
-      contains: (() { final guardedValue = map['contains']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      exact: (() { final guardedValue = map['exact']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ignoreCase: (() { final guardedValue = map['ignoreCase']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      suffix: (() { final guardedValue = map['suffix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contains: pulumi.decodeOptionalInput(
+        map['contains'],
+        pulumi.decodeString,
+      ),
+      exact: pulumi.decodeOptionalInput(map['exact'], pulumi.decodeString),
+      ignoreCase: pulumi.decodeOptionalInput(
+        map['ignoreCase'],
+        pulumi.decodeBool,
+      ),
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeString),
+      suffix: pulumi.decodeOptionalInput(map['suffix'], pulumi.decodeString),
     );
   }
 }

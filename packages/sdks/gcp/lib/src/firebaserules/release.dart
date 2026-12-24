@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'release_args.dart';
 import 'release_state.dart';
 
@@ -428,6 +429,7 @@ import 'release_state.dart';
 class Release extends pulumi.CustomResource {
   /// Output only. Time the release was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -435,18 +437,23 @@ class Release extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Disable the release to keep it from being served. The response code of NOT_FOUND will be given for executables generated from this Release.
   late final pulumi.Output<bool> disabled;
+
   /// Format: `projects/{project_id}/releases/{release_id}`\Firestore Rules Releases will **always** have the name 'cloud.firestore'
   late final pulumi.Output<String> name;
+
   /// The project for the resource
   late final pulumi.Output<String> project;
+
   /// Name of the `Ruleset` referred to by this `Release`. The `Ruleset` must exist for the `Release` to be created.
   ///
   ///
   ///
   /// - - -
   late final pulumi.Output<String> rulesetName;
+
   /// Output only. Time the release was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -459,11 +466,11 @@ class Release extends pulumi.CustomResource {
     ReleaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebaserules/release:Release',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:firebaserules/release:Release',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disabled = registerOutput<bool>('disabled');
@@ -492,11 +499,11 @@ class Release extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebaserules/release:Release',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firebaserules/release:Release',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disabled = registerOutput<bool>('disabled');
@@ -518,7 +525,7 @@ class Release extends pulumi.CustomResource {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disabled = registerOutput<bool>('disabled');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     rulesetName = registerOutput<String>('rulesetName');
     updateTime = registerOutput<String>('updateTime');

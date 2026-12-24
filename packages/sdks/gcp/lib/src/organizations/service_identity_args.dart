@@ -6,33 +6,26 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ServiceIdentity.
 /// {@endtemplate}
 /// {@macro pulumi_organizations_service_identity_service_identity_args_doc}
-class ServiceIdentityArgs {
+class const ServiceIdentityArgs({
   /// The organization in which the resource belongs.
-  final pulumi.Input<String> organization;
+  required final pulumi.Input<String> organization,
+
   /// The service to generate identity for.
   ///
   /// - - -
-  final pulumi.Input<String> service;
-
-  /// Creates a new [ServiceIdentityArgs].
-  /// [organization] The organization in which the resource belongs.
-  /// [service] The service to generate identity for.
-  const ServiceIdentityArgs({
-    required this.organization,
-    required this.service,
-  });
-
+  required final pulumi.Input<String> service,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'organization': organization,
-      'service': service,
-    };
+    return <String, dynamic>{'organization': organization, 'service': service};
   }
 
-  factory ServiceIdentityArgs.fromMap(Map<String, dynamic> map) {
-    return ServiceIdentityArgs(
-      organization: pulumi.Input.fromValue(map['organization'] as String),
-      service: pulumi.Input.fromValue(map['service'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organization: pulumi.decodeInput(
+        map['organization'],
+        pulumi.decodeString,
+      ),
+      service: pulumi.decodeInput(map['service'], pulumi.decodeString),
     );
   }
 }

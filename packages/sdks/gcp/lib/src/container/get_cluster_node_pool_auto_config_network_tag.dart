@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodePoolAutoConfigNetworkTag {
+class const GetClusterNodePoolAutoConfigNetworkTag({
   /// List of network tags applied to auto-provisioned node pools.
-  final pulumi.Input<List<String>> tags;
-
-  /// Creates a new [GetClusterNodePoolAutoConfigNetworkTag].
-  /// [tags] List of network tags applied to auto-provisioned node pools.
-  const GetClusterNodePoolAutoConfigNetworkTag({
-    required this.tags,
-  });
-
+  required final pulumi.Input<List<String>> tags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tags': tags,
-    };
+    return <String, dynamic>{'tags': tags};
   }
 
-  factory GetClusterNodePoolAutoConfigNetworkTag.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodePoolAutoConfigNetworkTag(
-      tags: pulumi.Input.fromValue((map['tags'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tags: pulumi.decodeInput(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

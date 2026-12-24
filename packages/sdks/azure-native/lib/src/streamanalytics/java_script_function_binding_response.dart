@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The binding to a JavaScript function.
-class JavaScriptFunctionBindingResponse {
+class const JavaScriptFunctionBindingResponse({
   /// The JavaScript code containing a single function definition. For example: 'function (x, y) { return x + y; }'
-  final pulumi.Input<String?>? script;
+  final pulumi.Input<String?>? script,
+
   /// Indicates the function binding type.
   /// Expected value is 'Microsoft.StreamAnalytics/JavascriptUdf'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [JavaScriptFunctionBindingResponse].
-  /// [script] The JavaScript code containing a single function definition. For example: 'function (x, y) { return x + y; }'
-  /// [type] Indicates the function binding type.
-  const JavaScriptFunctionBindingResponse({
-    this.script,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'script': ?script,
-      'type': type,
-    };
+    return <String, dynamic>{'script': ?script, 'type': type};
   }
 
-  factory JavaScriptFunctionBindingResponse.fromMap(Map<String, dynamic> map) {
-    return JavaScriptFunctionBindingResponse(
-      script: (() { final guardedValue = map['script']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      script: pulumi.decodeOptionalInput(map['script'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

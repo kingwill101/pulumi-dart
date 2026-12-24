@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetReservationResourceStatusSpecificSkuAllocation {
+class const GetReservationResourceStatusSpecificSkuAllocation({
   /// ID of the instance template used to populate reservation properties.
-  final pulumi.Input<String> sourceInstanceTemplateId;
+  required final pulumi.Input<String> sourceInstanceTemplateId,
+
   /// Per service utilization breakdown. The Key is the Google Cloud managed service name.
-  final pulumi.Input<Map<String, String>> utilizations;
-
-  /// Creates a new [GetReservationResourceStatusSpecificSkuAllocation].
-  /// [sourceInstanceTemplateId] ID of the instance template used to populate reservation properties.
-  /// [utilizations] Per service utilization breakdown. The Key is the Google Cloud managed service name.
-  const GetReservationResourceStatusSpecificSkuAllocation({
-    required this.sourceInstanceTemplateId,
-    required this.utilizations,
-  });
-
+  required final pulumi.Input<Map<String, String>> utilizations,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'sourceInstanceTemplateId': sourceInstanceTemplateId,
@@ -23,10 +16,16 @@ class GetReservationResourceStatusSpecificSkuAllocation {
     };
   }
 
-  factory GetReservationResourceStatusSpecificSkuAllocation.fromMap(Map<String, dynamic> map) {
-    return GetReservationResourceStatusSpecificSkuAllocation(
-      sourceInstanceTemplateId: pulumi.Input.fromValue(map['sourceInstanceTemplateId'] as String),
-      utilizations: pulumi.Input.fromValue((map['utilizations'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceInstanceTemplateId: pulumi.decodeInput(
+        map['sourceInstanceTemplateId'],
+        pulumi.decodeString,
+      ),
+      utilizations: pulumi.decodeInput(
+        map['utilizations'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

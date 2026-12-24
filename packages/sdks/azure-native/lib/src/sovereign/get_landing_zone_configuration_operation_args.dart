@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLandingZoneConfigurationOperation.
 /// {@endtemplate}
 /// {@macro pulumi_sovereign_get_landing_zone_configuration_operation_args_doc}
-class GetLandingZoneConfigurationOperationArgs {
+class const GetLandingZoneConfigurationOperationArgs({
   /// The landing zone account.
-  final pulumi.Input<String> landingZoneAccountName;
+  required final pulumi.Input<String> landingZoneAccountName,
+
   /// The landing zone configuration name
-  final pulumi.Input<String> landingZoneConfigurationName;
+  required final pulumi.Input<String> landingZoneConfigurationName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetLandingZoneConfigurationOperationArgs].
-  /// [landingZoneAccountName] The landing zone account.
-  /// [landingZoneConfigurationName] The landing zone configuration name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetLandingZoneConfigurationOperationArgs({
-    required this.landingZoneAccountName,
-    required this.landingZoneConfigurationName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'landingZoneAccountName': landingZoneAccountName,
@@ -32,11 +24,20 @@ class GetLandingZoneConfigurationOperationArgs {
     };
   }
 
-  factory GetLandingZoneConfigurationOperationArgs.fromMap(Map<String, dynamic> map) {
-    return GetLandingZoneConfigurationOperationArgs(
-      landingZoneAccountName: pulumi.Input.fromValue(map['landingZoneAccountName'] as String),
-      landingZoneConfigurationName: pulumi.Input.fromValue(map['landingZoneConfigurationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      landingZoneAccountName: pulumi.decodeInput(
+        map['landingZoneAccountName'],
+        pulumi.decodeString,
+      ),
+      landingZoneConfigurationName: pulumi.decodeInput(
+        map['landingZoneConfigurationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

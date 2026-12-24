@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_certificate_args.dart';
 import 'get_certificate_result.dart';
 import 'get_cluster_args.dart';
@@ -158,11 +159,13 @@ pulumi.Output<GetCertificateResult> getCertificateOutput(
   GetCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getCertificate:getCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getCertificate:getCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateResult.fromMap);
 }
 
 /// Provides information about an RDS cluster.
@@ -287,11 +290,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getCluster:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getCluster:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Information about an RDS cluster parameter group.
@@ -416,11 +421,13 @@ pulumi.Output<GetClusterParameterGroupResult> getClusterParameterGroupOutput(
   GetClusterParameterGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getClusterParameterGroup:getClusterParameterGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterParameterGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getClusterParameterGroup:getClusterParameterGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterParameterGroupResult.fromMap);
 }
 
 /// Use this data source to get information about a DB Cluster Snapshot for use when provisioning DB clusters.
@@ -682,11 +689,13 @@ pulumi.Output<GetClusterSnapshotResult> getClusterSnapshotOutput(
   GetClusterSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getClusterSnapshot:getClusterSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getClusterSnapshot:getClusterSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterSnapshotResult.fromMap);
 }
 
 /// Data source for managing an AWS RDS (Relational Database) Clusters.
@@ -846,11 +855,13 @@ pulumi.Output<GetClustersResult> getClustersOutput(
   GetClustersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getClusters:getClusters',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClustersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getClusters:getClusters',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClustersResult.fromMap);
 }
 
 /// Information about an RDS engine version.
@@ -1158,11 +1169,13 @@ pulumi.Output<GetEngineVersionResult> getEngineVersionOutput(
   GetEngineVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getEngineVersion:getEngineVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEngineVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getEngineVersion:getEngineVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEngineVersionResult.fromMap);
 }
 
 /// ## Example Usage
@@ -1416,11 +1429,13 @@ pulumi.Output<GetEventCategoriesResult> getEventCategoriesOutput(
   GetEventCategoriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getEventCategories:getEventCategories',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventCategoriesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getEventCategories:getEventCategories',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventCategoriesResult.fromMap);
 }
 
 /// Provides details about RDS events, as recorded in the RDS event stream. RDS
@@ -1589,11 +1604,13 @@ pulumi.Output<GetEventsResult> getEventsOutput(
   GetEventsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getEvents:getEvents',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getEvents:getEvents',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventsResult.fromMap);
 }
 
 /// Data source for managing an AWS RDS (Relational Database) Global Cluster.
@@ -1720,11 +1737,13 @@ pulumi.Output<GetGlobalClusterResult> getGlobalClusterOutput(
   GetGlobalClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getGlobalCluster:getGlobalCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlobalClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getGlobalCluster:getGlobalCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlobalClusterResult.fromMap);
 }
 
 /// Use this data source to get information about an RDS instance
@@ -1849,11 +1868,13 @@ pulumi.Output<GetInstanceResult> getInstanceOutput(
   GetInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getInstance:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getInstance:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceResult.fromMap);
 }
 
 /// Data source for listing RDS Database Instances.
@@ -2128,11 +2149,13 @@ pulumi.Output<GetInstancesResult> getInstancesOutput(
   GetInstancesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getInstances:getInstances',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstancesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getInstances:getInstances',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstancesResult.fromMap);
 }
 
 /// Information about RDS orderable DB instances and valid parameter combinations.
@@ -2478,11 +2501,13 @@ pulumi.Output<GetOrderableDbInstanceResult> getOrderableDbInstanceOutput(
   GetOrderableDbInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getOrderableDbInstance:getOrderableDbInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrderableDbInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getOrderableDbInstance:getOrderableDbInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrderableDbInstanceResult.fromMap);
 }
 
 /// Information about a database parameter group.
@@ -2607,11 +2632,13 @@ pulumi.Output<GetParameterGroupResult> getParameterGroupOutput(
   GetParameterGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getParameterGroup:getParameterGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetParameterGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getParameterGroup:getParameterGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetParameterGroupResult.fromMap);
 }
 
 /// Use this data source to get information about a DB Proxy.
@@ -2736,11 +2763,13 @@ pulumi.Output<GetProxyResult> getProxyOutput(
   GetProxyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getProxy:getProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProxyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getProxy:getProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProxyResult.fromMap);
 }
 
 /// Information about a single RDS Reserved Instance Offering.
@@ -2889,15 +2918,18 @@ Future<GetReservedInstanceOfferingResult> getReservedInstanceOffering(
   return GetReservedInstanceOfferingResult.fromMap(result);
 }
 
-pulumi.Output<GetReservedInstanceOfferingResult> getReservedInstanceOfferingOutput(
+pulumi.Output<GetReservedInstanceOfferingResult>
+getReservedInstanceOfferingOutput(
   GetReservedInstanceOfferingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getReservedInstanceOffering:getReservedInstanceOffering',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReservedInstanceOfferingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getReservedInstanceOffering:getReservedInstanceOffering',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReservedInstanceOfferingResult.fromMap);
 }
 
 /// Use this data source to get information about a DB Snapshot for use when provisioning DB instances
@@ -3188,11 +3220,13 @@ pulumi.Output<GetSnapshotResult> getSnapshotOutput(
   GetSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getSnapshot:getSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getSnapshot:getSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotResult.fromMap);
 }
 
 /// Provides details about an AWS RDS (Relational Database) Snapshots.
@@ -3455,11 +3489,13 @@ pulumi.Output<GetSnapshotsResult> getSnapshotsOutput(
   GetSnapshotsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getSnapshots:getSnapshots',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getSnapshots:getSnapshots',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotsResult.fromMap);
 }
 
 /// Use this data source to get information about an RDS subnet group.
@@ -3584,9 +3620,11 @@ pulumi.Output<GetSubnetGroupResult> getSubnetGroupOutput(
   GetSubnetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:rds/getSubnetGroup:getSubnetGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubnetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:rds/getSubnetGroup:getSubnetGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubnetGroupResult.fromMap);
 }

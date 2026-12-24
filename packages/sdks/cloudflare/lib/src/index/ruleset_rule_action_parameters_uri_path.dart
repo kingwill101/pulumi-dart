@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RulesetRuleActionParametersUriPath {
+class const RulesetRuleActionParametersUriPath({
   /// An expression that evaluates to a value to rewrite the URI path to.
-  final pulumi.Input<String?>? expression;
+  final pulumi.Input<String?>? expression,
+
   /// A value to rewrite the URI path to.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [RulesetRuleActionParametersUriPath].
-  /// [expression] An expression that evaluates to a value to rewrite the URI path to.
-  /// [value] A value to rewrite the URI path to.
-  const RulesetRuleActionParametersUriPath({
-    this.expression,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expression': ?expression,
-      'value': ?value,
-    };
+    return <String, dynamic>{'expression': ?expression, 'value': ?value};
   }
 
-  factory RulesetRuleActionParametersUriPath.fromMap(Map<String, dynamic> map) {
-    return RulesetRuleActionParametersUriPath(
-      expression: (() { final guardedValue = map['expression']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expression: pulumi.decodeOptionalInput(
+        map['expression'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

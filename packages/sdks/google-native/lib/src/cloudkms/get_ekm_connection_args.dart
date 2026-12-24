@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEkmConnection.
 /// {@endtemplate}
 /// {@macro pulumi_cloudkms_v1_get_ekm_connection_args_doc}
-class GetEkmConnectionArgs {
-  final pulumi.Input<String> ekmConnectionId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetEkmConnectionArgs].
-  /// [ekmConnectionId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetEkmConnectionArgs({
-    required this.ekmConnectionId,
-    required this.location,
-    this.project,
-  });
-
+class const GetEkmConnectionArgs({
+  required final pulumi.Input<String> ekmConnectionId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ekmConnectionId': ekmConnectionId,
@@ -29,11 +19,14 @@ class GetEkmConnectionArgs {
     };
   }
 
-  factory GetEkmConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetEkmConnectionArgs(
-      ekmConnectionId: pulumi.Input.fromValue(map['ekmConnectionId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ekmConnectionId: pulumi.decodeInput(
+        map['ekmConnectionId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

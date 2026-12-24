@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'magic_network_monitoring_rule_args.dart';
 import 'magic_network_monitoring_rule_state.dart';
 
@@ -198,27 +199,36 @@ import 'magic_network_monitoring_rule_state.dart';
 /// ```
 class MagicNetworkMonitoringRule extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// Toggle on if you would like Cloudflare to automatically advertise the IP Prefixes within the rule via Magic Transit when the rule is triggered. Only available for users of Magic Transit.
   late final pulumi.Output<bool> automaticAdvertisement;
+
   /// The number of bits per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum.
   late final pulumi.Output<double?> bandwidthThreshold;
+
   /// The amount of time that the rule threshold must be exceeded to send an alert notification. The final value must be equivalent to one of the following 8 values ["1m","5m","10m","15m","20m","30m","45m","60m"].
   /// Available values: "1m", "5m", "10m", "15m", "20m", "30m", "45m", "60m".
   late final pulumi.Output<String> duration;
+
   /// The name of the rule. Must be unique. Supports characters A-Z, a-z, 0-9, underscore (_), dash (-), period (.), and tilde (~). You can’t have a space in the rule name. Max 256 characters.
   late final pulumi.Output<String> name;
+
   /// The number of packets per second for the rule. When this value is exceeded for the set duration, an alert notification is sent. Minimum of 1 and no maximum.
   late final pulumi.Output<double?> packetThreshold;
+
   /// Prefix match type to be applied for a prefix auto advertisement when using an advancedDdos rule.
   /// Available values: "exact", "subnet", "supernet".
   late final pulumi.Output<String?> prefixMatch;
   late final pulumi.Output<List<String>> prefixes;
+
   /// MNM rule type.
   /// Available values: "threshold", "zscore", "advancedDdos".
   late final pulumi.Output<String> type;
+
   /// Level of sensitivity set for zscore rules.
   /// Available values: "low", "medium", "high".
   late final pulumi.Output<String?> zscoreSensitivity;
+
   /// Target of the zscore rule analysis.
   /// Available values: "bits", "packets".
   late final pulumi.Output<String?> zscoreTarget;
@@ -232,11 +242,11 @@ class MagicNetworkMonitoringRule extends pulumi.CustomResource {
     MagicNetworkMonitoringRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicNetworkMonitoringRule:MagicNetworkMonitoringRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/magicNetworkMonitoringRule:MagicNetworkMonitoringRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     automaticAdvertisement = registerOutput<bool>('automaticAdvertisement');
     bandwidthThreshold = registerOutput<double?>('bandwidthThreshold');
@@ -244,7 +254,13 @@ class MagicNetworkMonitoringRule extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     packetThreshold = registerOutput<double?>('packetThreshold');
     prefixMatch = registerOutput<String?>('prefixMatch');
-    prefixes = registerOutput<List<String>>('prefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    prefixes = registerOutput<List<String>>(
+      'prefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     zscoreSensitivity = registerOutput<String?>('zscoreSensitivity');
     zscoreTarget = registerOutput<String?>('zscoreTarget');
@@ -269,11 +285,11 @@ class MagicNetworkMonitoringRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/magicNetworkMonitoringRule:MagicNetworkMonitoringRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/magicNetworkMonitoringRule:MagicNetworkMonitoringRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     automaticAdvertisement = registerOutput<bool>('automaticAdvertisement');
     bandwidthThreshold = registerOutput<double?>('bandwidthThreshold');
@@ -281,7 +297,13 @@ class MagicNetworkMonitoringRule extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     packetThreshold = registerOutput<double?>('packetThreshold');
     prefixMatch = registerOutput<String?>('prefixMatch');
-    prefixes = registerOutput<List<String>>('prefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    prefixes = registerOutput<List<String>>(
+      'prefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     zscoreSensitivity = registerOutput<String?>('zscoreSensitivity');
     zscoreTarget = registerOutput<String?>('zscoreTarget');
@@ -300,10 +322,16 @@ class MagicNetworkMonitoringRule extends pulumi.CustomResource {
     automaticAdvertisement = registerOutput<bool>('automaticAdvertisement');
     bandwidthThreshold = registerOutput<double?>('bandwidthThreshold');
     duration = registerOutput<String>('duration');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     packetThreshold = registerOutput<double?>('packetThreshold');
     prefixMatch = registerOutput<String?>('prefixMatch');
-    prefixes = registerOutput<List<String>>('prefixes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    prefixes = registerOutput<List<String>>(
+      'prefixes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     zscoreSensitivity = registerOutput<String?>('zscoreSensitivity');
     zscoreTarget = registerOutput<String?>('zscoreTarget');

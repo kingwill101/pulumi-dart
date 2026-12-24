@@ -1,13 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_reasoning_engine_iam_member_condition.dart';
 
 /// Input properties used for looking up and filtering AiReasoningEngineIamMember resources.
-class AiReasoningEngineIamMemberState {
-  final pulumi.Input<AiReasoningEngineIamMemberCondition?>? condition;
+class const AiReasoningEngineIamMemberState({
+  final pulumi.Input<AiReasoningEngineIamMemberCondition?>? condition,
+
   /// (Computed) The etag of the IAM policy.
-  final pulumi.Input<String?>? etag;
+  final pulumi.Input<String?>? etag,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -20,42 +23,32 @@ class AiReasoningEngineIamMemberState {
   /// * **projectEditor:projectid**: Editors of the given project. For example, "projectEditor:my-example-project"
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **Federated identities**: One or more federated identities in a workload or workforce identity pool, workload running on GKE, etc. Refer to the [Principal identifiers documentation](https://cloud.google.com/iam/docs/principal-identifiers#allow) for examples of targets and valid configuration. For example, "principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/joe@example.com"
-  final pulumi.Input<String?>? member;
+  final pulumi.Input<String?>? member,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String?>? reasoningEngine;
+  final pulumi.Input<String?>? reasoningEngine,
+
   /// The region of the reasoning engine. eg us-central1 Used to find the parent resource to bind the IAM policy to. If not specified,
   /// the value will be parsed from the identifier of the parent resource. If no region is provided in the parent identifier and no
   /// region is specified, it is taken from the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The role that should be applied. Only one
   /// `gcp.vertex.AiReasoningEngineIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String?>? role;
-
-  /// Creates a new [AiReasoningEngineIamMemberState].
-  /// [condition] Optional.
-  /// [etag] (Computed) The etag of the IAM policy.
-  /// [member] Identities that will be granted the privilege in `role`.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [reasoningEngine] Used to find the parent resource to bind the IAM policy to
-  /// [region] The region of the reasoning engine. eg us-central1 Used to find the parent resource to bind the IAM policy to. If not specified,
-  /// [role] The role that should be applied. Only one
-  const AiReasoningEngineIamMemberState({
-    this.condition,
-    this.etag,
-    this.member,
-    this.project,
-    this.reasoningEngine,
-    this.region,
-    this.role,
-  });
-
+  final pulumi.Input<String?>? role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': ?pulumi.Input.mapOptionalInputValue<AiReasoningEngineIamMemberCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            AiReasoningEngineIamMemberCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'etag': ?etag,
       'member': ?member,
       'project': ?project,
@@ -65,15 +58,21 @@ class AiReasoningEngineIamMemberState {
     };
   }
 
-  factory AiReasoningEngineIamMemberState.fromMap(Map<String, dynamic> map) {
-    return AiReasoningEngineIamMemberState(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AiReasoningEngineIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      member: (() { final guardedValue = map['member']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      reasoningEngine: (() { final guardedValue = map['reasoningEngine']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        AiReasoningEngineIamMemberCondition.fromMap,
+      ),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      member: pulumi.decodeOptionalInput(map['member'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      reasoningEngine: pulumi.decodeOptionalInput(
+        map['reasoningEngine'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustGatewayPolicyRuleSettingsBlockPage {
+class const ZeroTrustGatewayPolicyRuleSettingsBlockPage({
   /// Specify whether to pass the context information as query parameters.
-  final pulumi.Input<bool?>? includeContext;
+  final pulumi.Input<bool?>? includeContext,
+
   /// Specify the URI to which the user is redirected.
-  final pulumi.Input<String> targetUri;
-
-  /// Creates a new [ZeroTrustGatewayPolicyRuleSettingsBlockPage].
-  /// [includeContext] Specify whether to pass the context information as query parameters.
-  /// [targetUri] Specify the URI to which the user is redirected.
-  const ZeroTrustGatewayPolicyRuleSettingsBlockPage({
-    this.includeContext,
-    required this.targetUri,
-  });
-
+  required final pulumi.Input<String> targetUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'includeContext': ?includeContext,
@@ -23,10 +16,13 @@ class ZeroTrustGatewayPolicyRuleSettingsBlockPage {
     };
   }
 
-  factory ZeroTrustGatewayPolicyRuleSettingsBlockPage.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustGatewayPolicyRuleSettingsBlockPage(
-      includeContext: (() { final guardedValue = map['includeContext']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      targetUri: pulumi.Input.fromValue(map['targetUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      includeContext: pulumi.decodeOptionalInput(
+        map['includeContext'],
+        pulumi.decodeBool,
+      ),
+      targetUri: pulumi.decodeInput(map['targetUri'], pulumi.decodeString),
     );
   }
 }

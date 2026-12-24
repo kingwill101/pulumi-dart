@@ -6,48 +6,34 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SecurityConnector.
 /// {@endtemplate}
 /// {@macro pulumi_security_security_connector_args_doc}
-class SecurityConnectorArgs {
+class const SecurityConnectorArgs({
   /// The security connector environment data.
-  final pulumi.Input<dynamic>? environmentData;
+  final pulumi.Input<dynamic>? environmentData,
+
   /// The multi cloud resource's cloud name.
-  final pulumi.Input<dynamic>? environmentName;
+  final pulumi.Input<dynamic>? environmentName,
+
   /// The multi cloud resource identifier (account id in case of AWS connector, project number in case of GCP connector).
-  final pulumi.Input<String?>? hierarchyIdentifier;
+  final pulumi.Input<String?>? hierarchyIdentifier,
+
   /// Kind of the resource
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// A collection of offerings for the security connector.
-  final pulumi.Input<List<dynamic>?>? offerings;
+  final pulumi.Input<List<dynamic>?>? offerings,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The security connector name.
-  final pulumi.Input<String?>? securityConnectorName;
+  final pulumi.Input<String?>? securityConnectorName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [SecurityConnectorArgs].
-  /// [environmentData] The security connector environment data.
-  /// [environmentName] The multi cloud resource's cloud name.
-  /// [hierarchyIdentifier] The multi cloud resource identifier (account id in case of AWS connector, project number in case of GCP connector).
-  /// [kind] Kind of the resource
-  /// [location] The geo-location where the resource lives
-  /// [offerings] A collection of offerings for the security connector.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [securityConnectorName] The security connector name.
-  /// [tags] Resource tags.
-  const SecurityConnectorArgs({
-    this.environmentData,
-    this.environmentName,
-    this.hierarchyIdentifier,
-    this.kind,
-    this.location,
-    this.offerings,
-    required this.resourceGroupName,
-    this.securityConnectorName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentData': ?environmentData,
@@ -62,17 +48,41 @@ class SecurityConnectorArgs {
     };
   }
 
-  factory SecurityConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return SecurityConnectorArgs(
-      environmentData: (() { final guardedValue = map['environmentData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      environmentName: (() { final guardedValue = map['environmentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      hierarchyIdentifier: (() { final guardedValue = map['hierarchyIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      offerings: (() { final guardedValue = map['offerings']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      securityConnectorName: (() { final guardedValue = map['securityConnectorName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentData: pulumi.decodeOptionalInput(
+        map['environmentData'],
+        (value) => value,
+      ),
+      environmentName: pulumi.decodeOptionalInput(
+        map['environmentName'],
+        (value) => value,
+      ),
+      hierarchyIdentifier: pulumi.decodeOptionalInput(
+        map['hierarchyIdentifier'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      offerings: pulumi.decodeOptionalInput(
+        map['offerings'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      securityConnectorName: pulumi.decodeOptionalInput(
+        map['securityConnectorName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

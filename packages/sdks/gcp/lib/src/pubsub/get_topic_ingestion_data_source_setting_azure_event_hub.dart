@@ -2,42 +2,30 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTopicIngestionDataSourceSettingAzureEventHub {
+class const GetTopicIngestionDataSourceSettingAzureEventHub({
   /// The Azure event hub client ID to use for ingestion.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The Azure event hub to ingest data from.
-  final pulumi.Input<String> eventHub;
+  required final pulumi.Input<String> eventHub,
+
   /// The GCP service account to be used for Federated Identity authentication
   /// with Azure (via a 'AssumeRoleWithWebIdentity' call for the provided
   /// role).
-  final pulumi.Input<String> gcpServiceAccount;
+  required final pulumi.Input<String> gcpServiceAccount,
+
   /// The Azure event hub namespace to ingest data from.
-  final pulumi.Input<String> namespace;
+  required final pulumi.Input<String> namespace,
+
   /// The name of the resource group within an Azure subscription.
-  final pulumi.Input<String> resourceGroup;
+  required final pulumi.Input<String> resourceGroup,
+
   /// The Azure event hub subscription ID to use for ingestion.
-  final pulumi.Input<String> subscriptionId;
+  required final pulumi.Input<String> subscriptionId,
+
   /// The Azure event hub tenant ID to use for ingestion.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [GetTopicIngestionDataSourceSettingAzureEventHub].
-  /// [clientId] The Azure event hub client ID to use for ingestion.
-  /// [eventHub] The Azure event hub to ingest data from.
-  /// [gcpServiceAccount] The GCP service account to be used for Federated Identity authentication
-  /// [namespace] The Azure event hub namespace to ingest data from.
-  /// [resourceGroup] The name of the resource group within an Azure subscription.
-  /// [subscriptionId] The Azure event hub subscription ID to use for ingestion.
-  /// [tenantId] The Azure event hub tenant ID to use for ingestion.
-  const GetTopicIngestionDataSourceSettingAzureEventHub({
-    required this.clientId,
-    required this.eventHub,
-    required this.gcpServiceAccount,
-    required this.namespace,
-    required this.resourceGroup,
-    required this.subscriptionId,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -50,15 +38,24 @@ class GetTopicIngestionDataSourceSettingAzureEventHub {
     };
   }
 
-  factory GetTopicIngestionDataSourceSettingAzureEventHub.fromMap(Map<String, dynamic> map) {
-    return GetTopicIngestionDataSourceSettingAzureEventHub(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      eventHub: pulumi.Input.fromValue(map['eventHub'] as String),
-      gcpServiceAccount: pulumi.Input.fromValue(map['gcpServiceAccount'] as String),
-      namespace: pulumi.Input.fromValue(map['namespace'] as String),
-      resourceGroup: pulumi.Input.fromValue(map['resourceGroup'] as String),
-      subscriptionId: pulumi.Input.fromValue(map['subscriptionId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      eventHub: pulumi.decodeInput(map['eventHub'], pulumi.decodeString),
+      gcpServiceAccount: pulumi.decodeInput(
+        map['gcpServiceAccount'],
+        pulumi.decodeString,
+      ),
+      namespace: pulumi.decodeInput(map['namespace'], pulumi.decodeString),
+      resourceGroup: pulumi.decodeInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

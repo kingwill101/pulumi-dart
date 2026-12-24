@@ -3,48 +3,34 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering DatastoreFileshare resources.
-class DatastoreFileshareState {
+class const DatastoreFileshareState({
   /// The access key of the Storage Account. Conflicts with `sharedAccessSignature`.
-  final pulumi.Input<String?>? accountKey;
+  final pulumi.Input<String?>? accountKey,
+
   /// Text used to describe the asset. Changing this forces a new Machine Learning DataStore to be created.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Indicate whether this Machines Learning DataStore is the default for the Workspace.
-  final pulumi.Input<bool?>? isDefault;
+  final pulumi.Input<bool?>? isDefault,
+
   /// The name of the Machine Learning DataStore. Changing this forces a new Machine Learning DataStore to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies which identity to use when retrieving data from the specified source. Defaults to `None`. Possible values are `None`, `WorkspaceSystemAssignedIdentity` and `WorkspaceUserAssignedIdentity`.
-  final pulumi.Input<String?>? serviceDataIdentity;
+  final pulumi.Input<String?>? serviceDataIdentity,
+
   /// The Shared Access Signature of the Storage Account. Conflicts with `accountKey`.
-  final pulumi.Input<String?>? sharedAccessSignature;
+  final pulumi.Input<String?>? sharedAccessSignature,
+
   /// The ID of the Storage Account File Share. Changing this forces a new Machine Learning DataStore to be created.
-  final pulumi.Input<String?>? storageFileshareId;
+  final pulumi.Input<String?>? storageFileshareId,
+
   /// A mapping of tags which should be assigned to the Machine Learning DataStore. Changing this forces a new Machine Learning DataStore to be created.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The ID of the Machine Learning Workspace. Changing this forces a new Machine Learning DataStore to be created.
-  final pulumi.Input<String?>? workspaceId;
-
-  /// Creates a new [DatastoreFileshareState].
-  /// [accountKey] The access key of the Storage Account. Conflicts with `sharedAccessSignature`.
-  /// [description] Text used to describe the asset. Changing this forces a new Machine Learning DataStore to be created.
-  /// [isDefault] Indicate whether this Machines Learning DataStore is the default for the Workspace.
-  /// [name] The name of the Machine Learning DataStore. Changing this forces a new Machine Learning DataStore to be created.
-  /// [serviceDataIdentity] Specifies which identity to use when retrieving data from the specified source. Defaults to `None`. Possible values are `None`, `WorkspaceSystemAssignedIdentity` and `WorkspaceUserAssignedIdentity`.
-  /// [sharedAccessSignature] The Shared Access Signature of the Storage Account. Conflicts with `accountKey`.
-  /// [storageFileshareId] The ID of the Storage Account File Share. Changing this forces a new Machine Learning DataStore to be created.
-  /// [tags] A mapping of tags which should be assigned to the Machine Learning DataStore. Changing this forces a new Machine Learning DataStore to be created.
-  /// [workspaceId] The ID of the Machine Learning Workspace. Changing this forces a new Machine Learning DataStore to be created.
-  const DatastoreFileshareState({
-    this.accountKey,
-    this.description,
-    this.isDefault,
-    this.name,
-    this.serviceDataIdentity,
-    this.sharedAccessSignature,
-    this.storageFileshareId,
-    this.tags,
-    this.workspaceId,
-  });
-
+  final pulumi.Input<String?>? workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountKey': ?accountKey,
@@ -59,17 +45,41 @@ class DatastoreFileshareState {
     };
   }
 
-  factory DatastoreFileshareState.fromMap(Map<String, dynamic> map) {
-    return DatastoreFileshareState(
-      accountKey: (() { final guardedValue = map['accountKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isDefault: (() { final guardedValue = map['isDefault']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceDataIdentity: (() { final guardedValue = map['serviceDataIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sharedAccessSignature: (() { final guardedValue = map['sharedAccessSignature']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageFileshareId: (() { final guardedValue = map['storageFileshareId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      workspaceId: (() { final guardedValue = map['workspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountKey: pulumi.decodeOptionalInput(
+        map['accountKey'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      isDefault: pulumi.decodeOptionalInput(
+        map['isDefault'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      serviceDataIdentity: pulumi.decodeOptionalInput(
+        map['serviceDataIdentity'],
+        pulumi.decodeString,
+      ),
+      sharedAccessSignature: pulumi.decodeOptionalInput(
+        map['sharedAccessSignature'],
+        pulumi.decodeString,
+      ),
+      storageFileshareId: pulumi.decodeOptionalInput(
+        map['storageFileshareId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      workspaceId: pulumi.decodeOptionalInput(
+        map['workspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

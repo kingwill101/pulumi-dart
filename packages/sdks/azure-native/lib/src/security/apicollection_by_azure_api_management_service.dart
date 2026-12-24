@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'apicollection_by_azure_api_management_service_args.dart';
 import 'system_data_response.dart';
 
@@ -153,30 +154,43 @@ import 'system_data_response.dart';
 class APICollectionByAzureApiManagementService extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The base URI for this API collection. All endpoints of this API collection extend this base URI.
   late final pulumi.Output<String> baseUrl;
+
   /// The resource Id of the resource from where this API collection was discovered.
   late final pulumi.Output<String> discoveredVia;
+
   /// The display name of the API collection.
   late final pulumi.Output<String> displayName;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The number of API endpoints discovered in this API collection.
   late final pulumi.Output<double> numberOfApiEndpoints;
+
   /// The number of API endpoints in this API collection which are exposing sensitive data in their requests and/or responses.
   late final pulumi.Output<double> numberOfApiEndpointsWithSensitiveDataExposed;
+
   /// The number of API endpoints in this API collection for which API traffic from the internet was observed.
   late final pulumi.Output<double> numberOfExternalApiEndpoints;
+
   /// The number of API endpoints in this API collection that have not received any API traffic in the last 30 days.
   late final pulumi.Output<double> numberOfInactiveApiEndpoints;
+
   /// The number of API endpoints in this API collection that are unauthenticated.
   late final pulumi.Output<double> numberOfUnauthenticatedApiEndpoints;
+
   /// Gets the provisioning state of the API collection.
   late final pulumi.Output<String> provisioningState;
+
   /// The highest priority sensitivity label from Microsoft Purview in this API collection.
   late final pulumi.Output<String> sensitivityLabel;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -189,24 +203,36 @@ class APICollectionByAzureApiManagementService extends pulumi.CustomResource {
     APICollectionByAzureApiManagementServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:security:APICollectionByAzureApiManagementService',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:security:APICollectionByAzureApiManagementService',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     baseUrl = registerOutput<String>('baseUrl');
     discoveredVia = registerOutput<String>('discoveredVia');
     displayName = registerOutput<String>('displayName');
     this.name = registerOutput<String>('name');
     numberOfApiEndpoints = registerOutput<double>('numberOfApiEndpoints');
-    numberOfApiEndpointsWithSensitiveDataExposed = registerOutput<double>('numberOfApiEndpointsWithSensitiveDataExposed');
-    numberOfExternalApiEndpoints = registerOutput<double>('numberOfExternalApiEndpoints');
-    numberOfInactiveApiEndpoints = registerOutput<double>('numberOfInactiveApiEndpoints');
-    numberOfUnauthenticatedApiEndpoints = registerOutput<double>('numberOfUnauthenticatedApiEndpoints');
+    numberOfApiEndpointsWithSensitiveDataExposed = registerOutput<double>(
+      'numberOfApiEndpointsWithSensitiveDataExposed',
+    );
+    numberOfExternalApiEndpoints = registerOutput<double>(
+      'numberOfExternalApiEndpoints',
+    );
+    numberOfInactiveApiEndpoints = registerOutput<double>(
+      'numberOfInactiveApiEndpoints',
+    );
+    numberOfUnauthenticatedApiEndpoints = registerOutput<double>(
+      'numberOfUnauthenticatedApiEndpoints',
+    );
     provisioningState = registerOutput<String>('provisioningState');
     sensitivityLabel = registerOutput<String>('sensitivityLabel');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -223,15 +249,27 @@ class APICollectionByAzureApiManagementService extends pulumi.CustomResource {
     baseUrl = registerOutput<String>('baseUrl');
     discoveredVia = registerOutput<String>('discoveredVia');
     displayName = registerOutput<String>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     numberOfApiEndpoints = registerOutput<double>('numberOfApiEndpoints');
-    numberOfApiEndpointsWithSensitiveDataExposed = registerOutput<double>('numberOfApiEndpointsWithSensitiveDataExposed');
-    numberOfExternalApiEndpoints = registerOutput<double>('numberOfExternalApiEndpoints');
-    numberOfInactiveApiEndpoints = registerOutput<double>('numberOfInactiveApiEndpoints');
-    numberOfUnauthenticatedApiEndpoints = registerOutput<double>('numberOfUnauthenticatedApiEndpoints');
+    numberOfApiEndpointsWithSensitiveDataExposed = registerOutput<double>(
+      'numberOfApiEndpointsWithSensitiveDataExposed',
+    );
+    numberOfExternalApiEndpoints = registerOutput<double>(
+      'numberOfExternalApiEndpoints',
+    );
+    numberOfInactiveApiEndpoints = registerOutput<double>(
+      'numberOfInactiveApiEndpoints',
+    );
+    numberOfUnauthenticatedApiEndpoints = registerOutput<double>(
+      'numberOfUnauthenticatedApiEndpoints',
+    );
     provisioningState = registerOutput<String>('provisioningState');
     sensitivityLabel = registerOutput<String>('sensitivityLabel');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

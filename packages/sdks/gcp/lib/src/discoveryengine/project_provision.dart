@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'project_provision_args.dart';
 import 'project_provision_saas_params.dart';
 import 'project_provision_state.dart';
@@ -640,16 +641,20 @@ class ProjectProvision extends pulumi.CustomResource {
   /// Set to `true` to specify that the caller has read and consents to the
   /// [Terms for data use](https://cloud.google.com/retail/data-use-terms).
   late final pulumi.Output<bool?> acceptDataUseTerms;
+
   /// The version of the [Terms for data use](https://cloud.google.com/retail/data-use-terms)
   /// that the caller has read and consents to. An acceptable version is `2022-11-23`,
   /// and this may change over time.
   late final pulumi.Output<String?> dataUseTermsVersion;
+
   /// The geographic location in which to provision the project, such as
   /// `global`, `us`, or `eu`.
   late final pulumi.Output<String?> location;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The Gemini Enterprise experience that the project is provisioned for.
   /// `PROVISION_INTENT_SOBI` provisions the project for the new Gemini Enterprise
   /// experience, and `PROVISION_INTENT_LEGACY` provisions it for the classic
@@ -660,6 +665,7 @@ class ProjectProvision extends pulumi.CustomResource {
   /// project that uses the classic experience for the new experience.
   /// Possible values are: `PROVISION_INTENT_SOBI`, `PROVISION_INTENT_LEGACY`.
   late final pulumi.Output<String?> provisionIntent;
+
   /// Parameters for Gemini Enterprise (Agentspace) provisioning.
   /// Structure is documented below.
   late final pulumi.Output<ProjectProvisionSaasParams?> saasParams;
@@ -673,17 +679,21 @@ class ProjectProvision extends pulumi.CustomResource {
     ProjectProvisionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:discoveryengine/projectProvision:ProjectProvision',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:discoveryengine/projectProvision:ProjectProvision',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     acceptDataUseTerms = registerOutput<bool?>('acceptDataUseTerms');
     dataUseTermsVersion = registerOutput<String?>('dataUseTermsVersion');
     location = registerOutput<String?>('location');
     project = registerOutput<String>('project');
     provisionIntent = registerOutput<String?>('provisionIntent');
-    saasParams = registerOutput<ProjectProvisionSaasParams?>('saasParams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectProvisionSaasParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    saasParams = registerOutput<ProjectProvisionSaasParams?>(
+      'saasParams',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ProjectProvisionSaasParams.fromMap),
+    );
   }
 
   /// Gets an existing [ProjectProvision] resource's state with the given [name] and [id].
@@ -705,17 +715,21 @@ class ProjectProvision extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:discoveryengine/projectProvision:ProjectProvision',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:discoveryengine/projectProvision:ProjectProvision',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     acceptDataUseTerms = registerOutput<bool?>('acceptDataUseTerms');
     dataUseTermsVersion = registerOutput<String?>('dataUseTermsVersion');
     location = registerOutput<String?>('location');
     project = registerOutput<String>('project');
     provisionIntent = registerOutput<String?>('provisionIntent');
-    saasParams = registerOutput<ProjectProvisionSaasParams?>('saasParams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectProvisionSaasParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    saasParams = registerOutput<ProjectProvisionSaasParams?>(
+      'saasParams',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ProjectProvisionSaasParams.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ProjectProvision] resource.
@@ -732,6 +746,10 @@ class ProjectProvision extends pulumi.CustomResource {
     location = registerOutput<String?>('location');
     project = registerOutput<String>('project');
     provisionIntent = registerOutput<String?>('provisionIntent');
-    saasParams = registerOutput<ProjectProvisionSaasParams?>('saasParams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectProvisionSaasParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    saasParams = registerOutput<ProjectProvisionSaasParams?>(
+      'saasParams',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ProjectProvisionSaasParams.fromMap),
+    );
   }
 }

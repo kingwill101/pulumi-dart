@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Access mode on the association.
-enum AssociationAccessMode implements pulumi.PulumiEnum<String> {
+enum AssociationAccessMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueLearning("Learning"),
   valueEnforced("Enforced"),
   valueAudit("Audit");
 
-  const AssociationAccessMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AssociationAccessMode fromValue(String value) {
-    for (final item in AssociationAccessMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AssociationAccessMode value: $value');
-  }
+  static AssociationAccessMode fromValue(String value) => switch (value) {
+    "Learning" => .valueLearning,
+    "Enforced" => .valueEnforced,
+    "Audit" => .valueAudit,
+    _ => throw ArgumentError('Unknown AssociationAccessMode value: $value'),
+  };
 }

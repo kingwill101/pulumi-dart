@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipeTargetParametersStepFunctionStateMachineParameters {
+class const PipeTargetParametersStepFunctionStateMachineParameters({
   /// Whether to invoke the function synchronously or asynchronously. Valid Values: REQUEST_RESPONSE, FIRE_AND_FORGET.
-  final pulumi.Input<String> invocationType;
-
-  /// Creates a new [PipeTargetParametersStepFunctionStateMachineParameters].
-  /// [invocationType] Whether to invoke the function synchronously or asynchronously. Valid Values: REQUEST_RESPONSE, FIRE_AND_FORGET.
-  const PipeTargetParametersStepFunctionStateMachineParameters({
-    required this.invocationType,
-  });
-
+  required final pulumi.Input<String> invocationType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'invocationType': invocationType,
-    };
+    return <String, dynamic>{'invocationType': invocationType};
   }
 
-  factory PipeTargetParametersStepFunctionStateMachineParameters.fromMap(Map<String, dynamic> map) {
-    return PipeTargetParametersStepFunctionStateMachineParameters(
-      invocationType: pulumi.Input.fromValue(map['invocationType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      invocationType: pulumi.decodeInput(
+        map['invocationType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

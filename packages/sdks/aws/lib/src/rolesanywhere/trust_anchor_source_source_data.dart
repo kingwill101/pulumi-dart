@@ -2,19 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TrustAnchorSourceSourceData {
+class const TrustAnchorSourceSourceData({
   /// The ARN of an ACM Private Certificate Authority.
-  final pulumi.Input<String?>? acmPcaArn;
-  final pulumi.Input<String?>? x509CertificateData;
-
-  /// Creates a new [TrustAnchorSourceSourceData].
-  /// [acmPcaArn] The ARN of an ACM Private Certificate Authority.
-  /// [x509CertificateData] Optional.
-  const TrustAnchorSourceSourceData({
-    this.acmPcaArn,
-    this.x509CertificateData,
-  });
-
+  final pulumi.Input<String?>? acmPcaArn,
+  final pulumi.Input<String?>? x509CertificateData,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acmPcaArn': ?acmPcaArn,
@@ -22,10 +14,16 @@ class TrustAnchorSourceSourceData {
     };
   }
 
-  factory TrustAnchorSourceSourceData.fromMap(Map<String, dynamic> map) {
-    return TrustAnchorSourceSourceData(
-      acmPcaArn: (() { final guardedValue = map['acmPcaArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      x509CertificateData: (() { final guardedValue = map['x509CertificateData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acmPcaArn: pulumi.decodeOptionalInput(
+        map['acmPcaArn'],
+        pulumi.decodeString,
+      ),
+      x509CertificateData: pulumi.decodeOptionalInput(
+        map['x509CertificateData'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

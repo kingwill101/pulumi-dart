@@ -1,39 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getAcl.
-class GetAclResult {
+class const GetAclResult({
   /// ARN of the ACL.
-  final String? arn;
+  final String? arn,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Minimum engine version supported by the ACL.
-  final String? minimumEngineVersion;
-  final String? name;
-  final String? region;
+  final String? minimumEngineVersion,
+  final String? name,
+  final String? region,
+
   /// Map of tags assigned to the ACL.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Set of MemoryDB user names included in this ACL.
-  final List<String>? userNames;
-
-  /// Creates a new [GetAclResult].
-  /// [arn] ARN of the ACL.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [minimumEngineVersion] Minimum engine version supported by the ACL.
-  /// [name] Optional.
-  /// [region] Optional.
-  /// [tags] Map of tags assigned to the ACL.
-  /// [userNames] Set of MemoryDB user names included in this ACL.
-  const GetAclResult({
-    this.arn,
-    this.id,
-    this.minimumEngineVersion,
-    this.name,
-    this.region,
-    this.tags,
-    this.userNames,
-  });
-
+  final List<String>? userNames,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -46,15 +33,24 @@ class GetAclResult {
     };
   }
 
-  factory GetAclResult.fromMap(Map<String, dynamic> map) {
-    return GetAclResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      minimumEngineVersion: (() { final guardedValue = map['minimumEngineVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      userNames: (() { final guardedValue = map['userNames']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      minimumEngineVersion: pulumi.decodeOptional(
+        map['minimumEngineVersion'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      userNames: pulumi.decodeOptional(
+        map['userNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

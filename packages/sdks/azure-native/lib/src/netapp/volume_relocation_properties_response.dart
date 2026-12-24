@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Volume relocation properties
-class VolumeRelocationPropertiesResponse {
+class const VolumeRelocationPropertiesResponse({
   /// Has relocation finished and is ready to be cleaned up
-  final pulumi.Input<bool> readyToBeFinalized;
+  required final pulumi.Input<bool> readyToBeFinalized,
+
   /// Has relocation been requested for this volume
-  final pulumi.Input<bool?>? relocationRequested;
-
-  /// Creates a new [VolumeRelocationPropertiesResponse].
-  /// [readyToBeFinalized] Has relocation finished and is ready to be cleaned up
-  /// [relocationRequested] Has relocation been requested for this volume
-  const VolumeRelocationPropertiesResponse({
-    required this.readyToBeFinalized,
-    this.relocationRequested,
-  });
-
+  final pulumi.Input<bool?>? relocationRequested,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'readyToBeFinalized': readyToBeFinalized,
@@ -24,10 +17,16 @@ class VolumeRelocationPropertiesResponse {
     };
   }
 
-  factory VolumeRelocationPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return VolumeRelocationPropertiesResponse(
-      readyToBeFinalized: pulumi.Input.fromValue(map['readyToBeFinalized'] as bool),
-      relocationRequested: (() { final guardedValue = map['relocationRequested']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      readyToBeFinalized: pulumi.decodeInput(
+        map['readyToBeFinalized'],
+        pulumi.decodeBool,
+      ),
+      relocationRequested: pulumi.decodeOptionalInput(
+        map['relocationRequested'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

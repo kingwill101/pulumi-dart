@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApiShieldOperationSchemasLearned {
+class const GetApiShieldOperationSchemasLearned({
   /// OpenAPI parameter objects describing path, query, header, or cookie parameters.
-  final pulumi.Input<List<Map<String, String>>> parameters;
+  required final pulumi.Input<List<Map<String, String>>> parameters,
+
   /// OpenAPI request body object describing the expected request payload.
-  final pulumi.Input<Map<String, String>> requestBody;
-
-  /// Creates a new [GetApiShieldOperationSchemasLearned].
-  /// [parameters] OpenAPI parameter objects describing path, query, header, or cookie parameters.
-  /// [requestBody] OpenAPI request body object describing the expected request payload.
-  const GetApiShieldOperationSchemasLearned({
-    required this.parameters,
-    required this.requestBody,
-  });
-
+  required final pulumi.Input<Map<String, String>> requestBody,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'parameters': parameters,
@@ -23,10 +16,19 @@ class GetApiShieldOperationSchemasLearned {
     };
   }
 
-  factory GetApiShieldOperationSchemasLearned.fromMap(Map<String, dynamic> map) {
-    return GetApiShieldOperationSchemasLearned(
-      parameters: pulumi.Input.fromValue(pulumi.Input.decodeList<Map<String, String>>(map['parameters']!, (value) => (value as Map).cast<String, String>())),
-      requestBody: pulumi.Input.fromValue((map['requestBody'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parameters: pulumi.decodeInput(
+        map['parameters'],
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+      requestBody: pulumi.decodeInput(
+        map['requestBody'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

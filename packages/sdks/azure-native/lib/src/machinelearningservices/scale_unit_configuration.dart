@@ -6,16 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ScaleUnitConfiguration {
   /// Gets or sets a value indicating whether PublicEgress is disabled.
   final pulumi.Input<bool?>? disablePublicEgress;
+
   /// Gets or sets a list of Registry sources that will be used to confirm identity, storage, ACR.
   final pulumi.Input<List<String>?>? registries;
 
   /// Creates a new [ScaleUnitConfiguration].
   /// [disablePublicEgress] Gets or sets a value indicating whether PublicEgress is disabled.
   /// [registries] Gets or sets a list of Registry sources that will be used to confirm identity, storage, ACR.
-  ScaleUnitConfiguration({
-    pulumi.Input<bool?>? disablePublicEgress,
-    this.registries,
-  }) : disablePublicEgress = disablePublicEgress ?? pulumi.Input.fromValue(false);
+  new({pulumi.Input<bool?>? disablePublicEgress, this.registries})
+    : disablePublicEgress =
+          disablePublicEgress ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -24,10 +24,16 @@ class ScaleUnitConfiguration {
     };
   }
 
-  factory ScaleUnitConfiguration.fromMap(Map<String, dynamic> map) {
-    return ScaleUnitConfiguration(
-      disablePublicEgress: (() { final guardedValue = map['disablePublicEgress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      registries: (() { final guardedValue = map['registries']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disablePublicEgress: pulumi.decodeOptionalInput(
+        map['disablePublicEgress'],
+        pulumi.decodeBool,
+      ),
+      registries: pulumi.decodeOptionalInput(
+        map['registries'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'frontdoor_custom_domain_association_args.dart';
 import 'frontdoor_custom_domain_association_state.dart';
 
@@ -860,6 +861,7 @@ import 'frontdoor_custom_domain_association_state.dart';
 class FrontdoorCustomDomainAssociation extends pulumi.CustomResource {
   /// The ID of the Front Door Custom Domain that should be managed by the association resource. Changing this forces a new association resource to be created.
   late final pulumi.Output<String> cdnFrontdoorCustomDomainId;
+
   /// One or more IDs of the Front Door Route to which the Front Door Custom Domain is associated with.
   ///
   /// &gt; **Note:** This should include all of the Front Door Route resources that the Front Door Custom Domain is associated with. If the list of Front Door Routes is not complete you will receive the service side error `This resource is still associated with a route. Please delete the association with the route first before deleting this resource` when you attempt to `destroy`/`delete` your Front Door Custom Domain.
@@ -874,13 +876,21 @@ class FrontdoorCustomDomainAssociation extends pulumi.CustomResource {
     FrontdoorCustomDomainAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/frontdoorCustomDomainAssociation:FrontdoorCustomDomainAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    cdnFrontdoorCustomDomainId = registerOutput<String>('cdnFrontdoorCustomDomainId');
-    cdnFrontdoorRouteIds = registerOutput<List<String>>('cdnFrontdoorRouteIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:cdn/frontdoorCustomDomainAssociation:FrontdoorCustomDomainAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    cdnFrontdoorCustomDomainId = registerOutput<String>(
+      'cdnFrontdoorCustomDomainId',
+    );
+    cdnFrontdoorRouteIds = registerOutput<List<String>>(
+      'cdnFrontdoorRouteIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [FrontdoorCustomDomainAssociation] resource's state with the given [name] and [id].
@@ -902,13 +912,21 @@ class FrontdoorCustomDomainAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/frontdoorCustomDomainAssociation:FrontdoorCustomDomainAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    cdnFrontdoorCustomDomainId = registerOutput<String>('cdnFrontdoorCustomDomainId');
-    cdnFrontdoorRouteIds = registerOutput<List<String>>('cdnFrontdoorRouteIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:cdn/frontdoorCustomDomainAssociation:FrontdoorCustomDomainAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    cdnFrontdoorCustomDomainId = registerOutput<String>(
+      'cdnFrontdoorCustomDomainId',
+    );
+    cdnFrontdoorRouteIds = registerOutput<List<String>>(
+      'cdnFrontdoorRouteIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FrontdoorCustomDomainAssociation] resource.
@@ -920,7 +938,15 @@ class FrontdoorCustomDomainAssociation extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    cdnFrontdoorCustomDomainId = registerOutput<String>('cdnFrontdoorCustomDomainId');
-    cdnFrontdoorRouteIds = registerOutput<List<String>>('cdnFrontdoorRouteIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    cdnFrontdoorCustomDomainId = registerOutput<String>(
+      'cdnFrontdoorCustomDomainId',
+    );
+    cdnFrontdoorRouteIds = registerOutput<List<String>>(
+      'cdnFrontdoorRouteIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

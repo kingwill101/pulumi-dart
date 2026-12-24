@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_feed_args.dart';
 import 'organization_feed_condition.dart';
 import 'organization_feed_feed_output_config.dart';
@@ -385,16 +386,19 @@ class OrganizationFeed extends pulumi.CustomResource {
   /// exported to the feed. For example: //compute.googleapis.com/projects/my_project_123/zones/zone1/instances/instance1.
   /// See https://cloud.google.com/apis/design/resourceNames#fullResourceName for more info.
   late final pulumi.Output<List<String>?> assetNames;
+
   /// A list of types of the assets to receive updates. You must specify either or both of assetNames
   /// and assetTypes. Only asset updates matching specified assetNames and assetTypes are exported to
   /// the feed. For example: "compute.googleapis.com/Disk"
   /// See https://cloud.google.com/asset-inventory/docs/supported-asset-types for a list of all
   /// supported asset types.
   late final pulumi.Output<List<String>?> assetTypes;
+
   /// The project whose identity will be used when sending messages to the
   /// destination pubsub topic. It also specifies the project for API
   /// enablement check, quota, and billing.
   late final pulumi.Output<String> billingProject;
+
   /// A condition which determines whether an asset update should be published. If specified, an asset
   /// will be returned only when the expression evaluates to true. When set, expression field
   /// must be a valid CEL expression on a TemporalAsset with name temporal_asset. Example: a Feed with
@@ -402,9 +406,11 @@ class OrganizationFeed extends pulumi.CustomResource {
   /// condition are optional.
   /// Structure is documented below.
   late final pulumi.Output<OrganizationFeedCondition?> condition;
+
   /// Asset content type. If not specified, no content but the asset name and type will be returned.
   /// Possible values are: `CONTENT_TYPE_UNSPECIFIED`, `RESOURCE`, `IAM_POLICY`, `ORG_POLICY`, `OS_INVENTORY`, `ACCESS_POLICY`.
   late final pulumi.Output<String?> contentType;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -412,13 +418,17 @@ class OrganizationFeed extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// This is the client-assigned asset feed identifier and it needs to be unique under a specific parent.
   late final pulumi.Output<String> feedId;
+
   /// Output configuration for asset feed destination.
   /// Structure is documented below.
   late final pulumi.Output<OrganizationFeedFeedOutputConfig> feedOutputConfig;
+
   /// The format will be organizations/{organization_number}/feeds/{client-assigned_feed_identifier}.
   late final pulumi.Output<String> name;
+
   /// The organization this feed should be created in.
   late final pulumi.Output<String> orgId;
 
@@ -431,19 +441,41 @@ class OrganizationFeed extends pulumi.CustomResource {
     OrganizationFeedArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudasset/organizationFeed:OrganizationFeed',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    assetNames = registerOutput<List<String>?>('assetNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    assetTypes = registerOutput<List<String>?>('assetTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:cloudasset/organizationFeed:OrganizationFeed',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    assetNames = registerOutput<List<String>?>(
+      'assetNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    assetTypes = registerOutput<List<String>?>(
+      'assetTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     billingProject = registerOutput<String>('billingProject');
-    condition = registerOutput<OrganizationFeedCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationFeedCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<OrganizationFeedCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OrganizationFeedCondition.fromMap),
+    );
     contentType = registerOutput<String?>('contentType');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     feedId = registerOutput<String>('feedId');
-    feedOutputConfig = registerOutput<OrganizationFeedFeedOutputConfig>('feedOutputConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationFeedFeedOutputConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    feedOutputConfig = registerOutput<OrganizationFeedFeedOutputConfig>(
+      'feedOutputConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationFeedFeedOutputConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
   }
@@ -467,19 +499,41 @@ class OrganizationFeed extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudasset/organizationFeed:OrganizationFeed',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    assetNames = registerOutput<List<String>?>('assetNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    assetTypes = registerOutput<List<String>?>('assetTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:cloudasset/organizationFeed:OrganizationFeed',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    assetNames = registerOutput<List<String>?>(
+      'assetNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    assetTypes = registerOutput<List<String>?>(
+      'assetTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     billingProject = registerOutput<String>('billingProject');
-    condition = registerOutput<OrganizationFeedCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationFeedCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<OrganizationFeedCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OrganizationFeedCondition.fromMap),
+    );
     contentType = registerOutput<String?>('contentType');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     feedId = registerOutput<String>('feedId');
-    feedOutputConfig = registerOutput<OrganizationFeedFeedOutputConfig>('feedOutputConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationFeedFeedOutputConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    feedOutputConfig = registerOutput<OrganizationFeedFeedOutputConfig>(
+      'feedOutputConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationFeedFeedOutputConfig.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
   }
@@ -493,15 +547,37 @@ class OrganizationFeed extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    assetNames = registerOutput<List<String>?>('assetNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    assetTypes = registerOutput<List<String>?>('assetTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    assetNames = registerOutput<List<String>?>(
+      'assetNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    assetTypes = registerOutput<List<String>?>(
+      'assetTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     billingProject = registerOutput<String>('billingProject');
-    condition = registerOutput<OrganizationFeedCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationFeedCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<OrganizationFeedCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OrganizationFeedCondition.fromMap),
+    );
     contentType = registerOutput<String?>('contentType');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     feedId = registerOutput<String>('feedId');
-    feedOutputConfig = registerOutput<OrganizationFeedFeedOutputConfig>('feedOutputConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationFeedFeedOutputConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    feedOutputConfig = registerOutput<OrganizationFeedFeedOutputConfig>(
+      'feedOutputConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        OrganizationFeedFeedOutputConfig.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GuestPoliciesRecipeInstallStepRpmInstallation {
+class const GuestPoliciesRecipeInstallStepRpmInstallation({
   /// The id of the relevant artifact in the recipe.
-  final pulumi.Input<String> artifactId;
-
-  /// Creates a new [GuestPoliciesRecipeInstallStepRpmInstallation].
-  /// [artifactId] The id of the relevant artifact in the recipe.
-  const GuestPoliciesRecipeInstallStepRpmInstallation({
-    required this.artifactId,
-  });
-
+  required final pulumi.Input<String> artifactId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'artifactId': artifactId,
-    };
+    return <String, dynamic>{'artifactId': artifactId};
   }
 
-  factory GuestPoliciesRecipeInstallStepRpmInstallation.fromMap(Map<String, dynamic> map) {
-    return GuestPoliciesRecipeInstallStepRpmInstallation(
-      artifactId: pulumi.Input.fromValue(map['artifactId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      artifactId: pulumi.decodeInput(map['artifactId'], pulumi.decodeString),
     );
   }
 }

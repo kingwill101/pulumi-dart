@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScaleSetOsProfileWindowsConfigWinrm {
+class const ScaleSetOsProfileWindowsConfigWinrm({
   /// Specifies URL of the certificate with which new Virtual Machines is provisioned.
-  final pulumi.Input<String?>? certificateUrl;
+  final pulumi.Input<String?>? certificateUrl,
+
   /// Specifies the protocol of listener
-  final pulumi.Input<String> protocol;
-
-  /// Creates a new [ScaleSetOsProfileWindowsConfigWinrm].
-  /// [certificateUrl] Specifies URL of the certificate with which new Virtual Machines is provisioned.
-  /// [protocol] Specifies the protocol of listener
-  const ScaleSetOsProfileWindowsConfigWinrm({
-    this.certificateUrl,
-    required this.protocol,
-  });
-
+  required final pulumi.Input<String> protocol,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateUrl': ?certificateUrl,
@@ -23,10 +16,13 @@ class ScaleSetOsProfileWindowsConfigWinrm {
     };
   }
 
-  factory ScaleSetOsProfileWindowsConfigWinrm.fromMap(Map<String, dynamic> map) {
-    return ScaleSetOsProfileWindowsConfigWinrm(
-      certificateUrl: (() { final guardedValue = map['certificateUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protocol: pulumi.Input.fromValue(map['protocol'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateUrl: pulumi.decodeOptionalInput(
+        map['certificateUrl'],
+        pulumi.decodeString,
+      ),
+      protocol: pulumi.decodeInput(map['protocol'], pulumi.decodeString),
     );
   }
 }

@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ManagedCertificate.
 /// {@endtemplate}
 /// {@macro pulumi_index_managed_certificate_managed_certificate_args_doc}
-class ManagedCertificateArgs {
+class const ManagedCertificateArgs({
   /// Domain names for which a certificate
   /// should be obtained.
-  final pulumi.Input<List<String>> domainNames;
+  required final pulumi.Input<List<String>> domainNames,
+
   /// User-defined labels (key-value pairs) the
   /// certificate should be created with.
-  final pulumi.Input<Map<String, String>?>? labels;
+  final pulumi.Input<Map<String, String>?>? labels,
+
   /// Name of the Certificate.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ManagedCertificateArgs].
-  /// [domainNames] Domain names for which a certificate
-  /// [labels] User-defined labels (key-value pairs) the
-  /// [name] Name of the Certificate.
-  const ManagedCertificateArgs({
-    required this.domainNames,
-    this.labels,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainNames': domainNames,
@@ -34,11 +26,17 @@ class ManagedCertificateArgs {
     };
   }
 
-  factory ManagedCertificateArgs.fromMap(Map<String, dynamic> map) {
-    return ManagedCertificateArgs(
-      domainNames: pulumi.Input.fromValue((map['domainNames'] as List).cast<String>()),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainNames: pulumi.decodeInput(
+        map['domainNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

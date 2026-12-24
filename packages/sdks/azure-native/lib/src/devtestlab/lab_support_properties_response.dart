@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of a lab's support banner
-class LabSupportPropertiesResponse {
+class const LabSupportPropertiesResponse({
   /// Is the lab support banner active/enabled at this time?
-  final pulumi.Input<String?>? enabled;
+  final pulumi.Input<String?>? enabled,
+
   /// The markdown text (if any) that this lab displays in the UI. If left empty/null, nothing will be shown.
-  final pulumi.Input<String?>? markdown;
-
-  /// Creates a new [LabSupportPropertiesResponse].
-  /// [enabled] Is the lab support banner active/enabled at this time?
-  /// [markdown] The markdown text (if any) that this lab displays in the UI. If left empty/null, nothing will be shown.
-  const LabSupportPropertiesResponse({
-    this.enabled,
-    this.markdown,
-  });
-
+  final pulumi.Input<String?>? markdown,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-      'markdown': ?markdown,
-    };
+    return <String, dynamic>{'enabled': ?enabled, 'markdown': ?markdown};
   }
 
-  factory LabSupportPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return LabSupportPropertiesResponse(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      markdown: (() { final guardedValue = map['markdown']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeString),
+      markdown: pulumi.decodeOptionalInput(
+        map['markdown'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

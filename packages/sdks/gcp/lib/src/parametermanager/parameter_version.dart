@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'parameter_version_args.dart';
 import 'parameter_version_state.dart';
 
@@ -1085,8 +1086,10 @@ import 'parameter_version_state.dart';
 class ParameterVersion extends pulumi.CustomResource {
   /// The time at which the Parameter Version was created.
   late final pulumi.Output<String> createTime;
+
   /// The integrity checksum of the payload. If provided, the server will verify that the checksum matches the payload. If not provided, the server will generate the checksum.
   late final pulumi.Output<String> dataCrc32c;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1094,21 +1097,28 @@ class ParameterVersion extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The current state of Parameter Version. This field is only applicable for updating Parameter Version.
   late final pulumi.Output<bool?> disabled;
+
   /// The resource name of the Cloud KMS CryptoKeyVersion used to decrypt parameter version payload. Format
   /// `projects/{{project}}/locations/global/keyRings/{{key_ring}}/cryptoKeys/{{crypto_key}}/cryptoKeyVersions/{{crypto_key_version}}`
   late final pulumi.Output<String> kmsKeyVersion;
+
   /// The resource name of the Parameter Version. Format:
   /// `projects/{{project}}/locations/global/parameters/{{parameter_id}}/versions/{{parameter_version_id}}`
   late final pulumi.Output<String> name;
+
   /// Parameter Manager Parameter resource.
   late final pulumi.Output<String> parameter;
+
   /// The Parameter data.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
   late final pulumi.Output<String> parameterData;
+
   /// Version ID of the Parameter Version Resource. This must be unique within the Parameter.
   late final pulumi.Output<String> parameterVersionId;
+
   /// The time at which the Parameter Version was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -1121,12 +1131,12 @@ class ParameterVersion extends pulumi.CustomResource {
     ParameterVersionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:parametermanager/parameterVersion:ParameterVersion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['parameterData'],
-        ) {
+         'gcp:parametermanager/parameterVersion:ParameterVersion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['parameterData'],
+       ) {
     createTime = registerOutput<String>('createTime');
     dataCrc32c = registerOutput<String>('dataCrc32c');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -1158,11 +1168,11 @@ class ParameterVersion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:parametermanager/parameterVersion:ParameterVersion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:parametermanager/parameterVersion:ParameterVersion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     dataCrc32c = registerOutput<String>('dataCrc32c');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -1182,7 +1192,7 @@ class ParameterVersion extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['parameterData'],
+        additionalSecretOutputs: const ['parameterData'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
@@ -1190,7 +1200,7 @@ class ParameterVersion extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disabled = registerOutput<bool?>('disabled');
     kmsKeyVersion = registerOutput<String>('kmsKeyVersion');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parameter = registerOutput<String>('parameter');
     parameterData = registerOutput<String>('parameterData', isSecret: true);
     parameterVersionId = registerOutput<String>('parameterVersionId');

@@ -1,30 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getApplication.
-class GetApplicationResult {
+class const GetApplicationResult({
   /// ARN of the Application.
-  final String? arn;
+  final String? arn,
+
   /// Description of the Application.
-  final String? description;
-  final String? id;
-  final String? name;
-  final String? region;
-
-  /// Creates a new [GetApplicationResult].
-  /// [arn] ARN of the Application.
-  /// [description] Description of the Application.
-  /// [id] Optional.
-  /// [name] Optional.
-  /// [region] Optional.
-  const GetApplicationResult({
-    this.arn,
-    this.description,
-    this.id,
-    this.name,
-    this.region,
-  });
-
+  final String? description,
+  final String? id,
+  final String? name,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -35,13 +23,16 @@ class GetApplicationResult {
     };
   }
 
-  factory GetApplicationResult.fromMap(Map<String, dynamic> map) {
-    return GetApplicationResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

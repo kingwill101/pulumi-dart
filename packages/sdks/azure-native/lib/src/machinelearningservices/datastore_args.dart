@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Datastore.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_datastore_args_doc}
-class DatastoreArgs {
+class const DatastoreArgs({
   /// Datastore name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// [Required] Additional attributes of the entity.
-  final pulumi.Input<dynamic> properties;
+  required final pulumi.Input<dynamic> properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Flag to skip validation.
-  final pulumi.Input<bool?>? skipValidation;
+  final pulumi.Input<bool?>? skipValidation,
+
   /// Azure Machine Learning Workspace Name
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [DatastoreArgs].
-  /// [name] Datastore name.
-  /// [properties] [Required] Additional attributes of the entity.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [skipValidation] Flag to skip validation.
-  /// [workspaceName] Azure Machine Learning Workspace Name
-  const DatastoreArgs({
-    this.name,
-    required this.properties,
-    required this.resourceGroupName,
-    this.skipValidation,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -42,13 +32,22 @@ class DatastoreArgs {
     };
   }
 
-  factory DatastoreArgs.fromMap(Map<String, dynamic> map) {
-    return DatastoreArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: pulumi.Input.fromValue(map['properties']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      skipValidation: (() { final guardedValue = map['skipValidation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeInput(map['properties'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      skipValidation: pulumi.decodeOptionalInput(
+        map['skipValidation'],
+        pulumi.decodeBool,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -95,7 +95,6 @@ class DigitaloceanConfig {
   }
 
   bool get tokenIsSecret => _isSecret('token');
-
 }
 
 const config = DigitaloceanConfig();

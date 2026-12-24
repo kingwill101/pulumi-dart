@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_ipam_args.dart';
 import 'vpc_ipam_operating_region.dart';
 import 'vpc_ipam_state.dart';
@@ -332,32 +333,46 @@ import 'vpc_ipam_state.dart';
 class VpcIpam extends pulumi.CustomResource {
   /// ARN of IPAM
   late final pulumi.Output<String> arn;
+
   /// Whether to quickly delete an IPAM, private scopes, pools in private scopes, and any allocations in the pools in private scopes.
   late final pulumi.Output<bool?> cascade;
+
   /// IPAM's default resource discovery association ID.
   late final pulumi.Output<String> defaultResourceDiscoveryAssociationId;
+
   /// IPAM's default resource discovery ID.
   late final pulumi.Output<String> defaultResourceDiscoveryId;
+
   /// Description for the IPAM.
   late final pulumi.Output<String?> description;
+
   /// Whether to use your own GUA ranges as private IPv6 addresses. Default: `false`.
   late final pulumi.Output<bool?> enablePrivateGua;
+
   /// AWS account that is charged for active IP addresses managed in IPAM. Valid values are `ipam-owner` (default) and `resource-owner`.
   late final pulumi.Output<String> meteredAccount;
+
   /// Locales that can be chosen when you create pools. Locale is the Region where you want to make an IPAM pool available for allocations. You can only create pools with locales that match the operating Regions of the IPAM. You can only create VPCs from a pool whose locale matches the VPC's Region. You specify a region using the regionName parameter. You **must** set your provider block region as an operating_region.
   late final pulumi.Output<List<VpcIpamOperatingRegion>> operatingRegions;
+
   /// ID of the IPAM's private scope. A scope is a top-level container in IPAM. Each scope represents an IP-independent network. Scopes enable you to represent networks where you have overlapping IP space. When you create an IPAM, IPAM automatically creates two scopes: public and private. The private scope is intended for private IP space. The public scope is intended for all internet-routable IP space.
   late final pulumi.Output<String> privateDefaultScopeId;
+
   /// ID of the IPAM's public scope. A scope is a top-level container in IPAM. Each scope represents an IP-independent network. Scopes enable you to represent networks where you have overlapping IP space. When you create an IPAM, IPAM automatically creates two scopes: public and private. The private scope is intended for private IP space. The public scope is intended for all internet-routable IP space.
   late final pulumi.Output<String> publicDefaultScopeId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Number of scopes in the IPAM.
   late final pulumi.Output<int> scopeCount;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// specifies the IPAM tier. Valid options include `free` and `advanced`. Default is `advanced`.
   late final pulumi.Output<String?> tier;
 
@@ -370,25 +385,48 @@ class VpcIpam extends pulumi.CustomResource {
     VpcIpamArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcIpam:VpcIpam',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/vpcIpam:VpcIpam',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     cascade = registerOutput<bool?>('cascade');
-    defaultResourceDiscoveryAssociationId = registerOutput<String>('defaultResourceDiscoveryAssociationId');
-    defaultResourceDiscoveryId = registerOutput<String>('defaultResourceDiscoveryId');
+    defaultResourceDiscoveryAssociationId = registerOutput<String>(
+      'defaultResourceDiscoveryAssociationId',
+    );
+    defaultResourceDiscoveryId = registerOutput<String>(
+      'defaultResourceDiscoveryId',
+    );
     description = registerOutput<String?>('description');
     enablePrivateGua = registerOutput<bool?>('enablePrivateGua');
     meteredAccount = registerOutput<String>('meteredAccount');
-    operatingRegions = registerOutput<List<VpcIpamOperatingRegion>>('operatingRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcIpamOperatingRegion>(guardedValue, (value) => VpcIpamOperatingRegion.fromMap((value as Map).cast<String, dynamic>())); });
+    operatingRegions = registerOutput<List<VpcIpamOperatingRegion>>(
+      'operatingRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VpcIpamOperatingRegion.fromMap),
+      ),
+    );
     privateDefaultScopeId = registerOutput<String>('privateDefaultScopeId');
     publicDefaultScopeId = registerOutput<String>('publicDefaultScopeId');
     region = registerOutput<String>('region');
     scopeCount = registerOutput<int>('scopeCount');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String?>('tier');
   }
 
@@ -411,25 +449,48 @@ class VpcIpam extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcIpam:VpcIpam',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/vpcIpam:VpcIpam',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     cascade = registerOutput<bool?>('cascade');
-    defaultResourceDiscoveryAssociationId = registerOutput<String>('defaultResourceDiscoveryAssociationId');
-    defaultResourceDiscoveryId = registerOutput<String>('defaultResourceDiscoveryId');
+    defaultResourceDiscoveryAssociationId = registerOutput<String>(
+      'defaultResourceDiscoveryAssociationId',
+    );
+    defaultResourceDiscoveryId = registerOutput<String>(
+      'defaultResourceDiscoveryId',
+    );
     description = registerOutput<String?>('description');
     enablePrivateGua = registerOutput<bool?>('enablePrivateGua');
     meteredAccount = registerOutput<String>('meteredAccount');
-    operatingRegions = registerOutput<List<VpcIpamOperatingRegion>>('operatingRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcIpamOperatingRegion>(guardedValue, (value) => VpcIpamOperatingRegion.fromMap((value as Map).cast<String, dynamic>())); });
+    operatingRegions = registerOutput<List<VpcIpamOperatingRegion>>(
+      'operatingRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VpcIpamOperatingRegion.fromMap),
+      ),
+    );
     privateDefaultScopeId = registerOutput<String>('privateDefaultScopeId');
     publicDefaultScopeId = registerOutput<String>('publicDefaultScopeId');
     region = registerOutput<String>('region');
     scopeCount = registerOutput<int>('scopeCount');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String?>('tier');
   }
 
@@ -444,18 +505,41 @@ class VpcIpam extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     cascade = registerOutput<bool?>('cascade');
-    defaultResourceDiscoveryAssociationId = registerOutput<String>('defaultResourceDiscoveryAssociationId');
-    defaultResourceDiscoveryId = registerOutput<String>('defaultResourceDiscoveryId');
+    defaultResourceDiscoveryAssociationId = registerOutput<String>(
+      'defaultResourceDiscoveryAssociationId',
+    );
+    defaultResourceDiscoveryId = registerOutput<String>(
+      'defaultResourceDiscoveryId',
+    );
     description = registerOutput<String?>('description');
     enablePrivateGua = registerOutput<bool?>('enablePrivateGua');
     meteredAccount = registerOutput<String>('meteredAccount');
-    operatingRegions = registerOutput<List<VpcIpamOperatingRegion>>('operatingRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpcIpamOperatingRegion>(guardedValue, (value) => VpcIpamOperatingRegion.fromMap((value as Map).cast<String, dynamic>())); });
+    operatingRegions = registerOutput<List<VpcIpamOperatingRegion>>(
+      'operatingRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VpcIpamOperatingRegion.fromMap),
+      ),
+    );
     privateDefaultScopeId = registerOutput<String>('privateDefaultScopeId');
     publicDefaultScopeId = registerOutput<String>('publicDefaultScopeId');
     region = registerOutput<String>('region');
     scopeCount = registerOutput<int>('scopeCount');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String?>('tier');
   }
 }

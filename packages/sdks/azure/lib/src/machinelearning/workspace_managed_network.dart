@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkspaceManagedNetwork {
+class const WorkspaceManagedNetwork({
   /// The isolation mode of the Machine Learning Workspace. Possible values are `Disabled`, `AllowOnlyApprovedOutbound`, and `AllowInternetOutbound`.
-  final pulumi.Input<String?>? isolationMode;
+  final pulumi.Input<String?>? isolationMode,
+
   /// Set to trigger the provisioning of the managed VNet with the default options when creating a Machine Learning Workspace with the managed VNet enabled. Defaults to `false`. Changing this forces a new resource to be created.
-  final pulumi.Input<bool?>? provisionOnCreationEnabled;
-
-  /// Creates a new [WorkspaceManagedNetwork].
-  /// [isolationMode] The isolation mode of the Machine Learning Workspace. Possible values are `Disabled`, `AllowOnlyApprovedOutbound`, and `AllowInternetOutbound`.
-  /// [provisionOnCreationEnabled] Set to trigger the provisioning of the managed VNet with the default options when creating a Machine Learning Workspace with the managed VNet enabled. Defaults to `false`. Changing this forces a new resource to be created.
-  const WorkspaceManagedNetwork({
-    this.isolationMode,
-    this.provisionOnCreationEnabled,
-  });
-
+  final pulumi.Input<bool?>? provisionOnCreationEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'isolationMode': ?isolationMode,
@@ -23,10 +16,16 @@ class WorkspaceManagedNetwork {
     };
   }
 
-  factory WorkspaceManagedNetwork.fromMap(Map<String, dynamic> map) {
-    return WorkspaceManagedNetwork(
-      isolationMode: (() { final guardedValue = map['isolationMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisionOnCreationEnabled: (() { final guardedValue = map['provisionOnCreationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isolationMode: pulumi.decodeOptionalInput(
+        map['isolationMode'],
+        pulumi.decodeString,
+      ),
+      provisionOnCreationEnabled: pulumi.decodeOptionalInput(
+        map['provisionOnCreationEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

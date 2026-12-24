@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Batch compute resources associated with the task.
-class GoogleCloudDataplexV1TaskInfrastructureSpecBatchComputeResourcesResponse {
+class const GoogleCloudDataplexV1TaskInfrastructureSpecBatchComputeResourcesResponse({
   /// Optional. Total number of job executors. Executor Count should be between 2 and 100. Default=2
-  final pulumi.Input<int> executorsCount;
+  required final pulumi.Input<int> executorsCount,
+
   /// Optional. Max configurable executors. If max_executors_count &gt; executors_count, then auto-scaling is enabled. Max Executor Count should be between 2 and 1000. Default=1000
-  final pulumi.Input<int> maxExecutorsCount;
-
-  /// Creates a new [GoogleCloudDataplexV1TaskInfrastructureSpecBatchComputeResourcesResponse].
-  /// [executorsCount] Optional. Total number of job executors. Executor Count should be between 2 and 100. Default=2
-  /// [maxExecutorsCount] Optional. Max configurable executors. If max_executors_count &gt; executors_count, then auto-scaling is enabled. Max Executor Count should be between 2 and 1000. Default=1000
-  const GoogleCloudDataplexV1TaskInfrastructureSpecBatchComputeResourcesResponse({
-    required this.executorsCount,
-    required this.maxExecutorsCount,
-  });
-
+  required final pulumi.Input<int> maxExecutorsCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'executorsCount': executorsCount,
@@ -24,10 +17,16 @@ class GoogleCloudDataplexV1TaskInfrastructureSpecBatchComputeResourcesResponse {
     };
   }
 
-  factory GoogleCloudDataplexV1TaskInfrastructureSpecBatchComputeResourcesResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDataplexV1TaskInfrastructureSpecBatchComputeResourcesResponse(
-      executorsCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['executorsCount'])),
-      maxExecutorsCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxExecutorsCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      executorsCount: pulumi.decodeInput(
+        map['executorsCount'],
+        pulumi.decodeInt,
+      ),
+      maxExecutorsCount: pulumi.decodeInput(
+        map['maxExecutorsCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

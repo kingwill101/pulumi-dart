@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Compute information of a server.
-class Sku {
+class const Sku({
   /// Name by which is known a given compute size assigned to a server.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Tier of the compute assigned to a server.
-  final pulumi.Input<dynamic> tier;
-
-  /// Creates a new [Sku].
-  /// [name] Name by which is known a given compute size assigned to a server.
-  /// [tier] Tier of the compute assigned to a server.
-  const Sku({
-    required this.name,
-    required this.tier,
-  });
-
+  required final pulumi.Input<dynamic> tier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'tier': tier,
-    };
+    return <String, dynamic>{'name': name, 'tier': tier};
   }
 
-  factory Sku.fromMap(Map<String, dynamic> map) {
-    return Sku(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      tier: pulumi.Input.fromValue(map['tier']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      tier: pulumi.decodeInput(map['tier'], (value) => value),
     );
   }
 }

@@ -6,27 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WorkspaceConnection.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_workspace_connection_args_doc}
-class WorkspaceConnectionArgs {
+class const WorkspaceConnectionArgs({
   /// Friendly name of the workspace connection
-  final pulumi.Input<String?>? connectionName;
-  final pulumi.Input<dynamic> properties;
+  final pulumi.Input<String?>? connectionName,
+  required final pulumi.Input<dynamic> properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Azure Machine Learning Workspace Name
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [WorkspaceConnectionArgs].
-  /// [connectionName] Friendly name of the workspace connection
-  /// [properties] Required.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] Azure Machine Learning Workspace Name
-  const WorkspaceConnectionArgs({
-    this.connectionName,
-    required this.properties,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionName': ?connectionName,
@@ -36,12 +26,21 @@ class WorkspaceConnectionArgs {
     };
   }
 
-  factory WorkspaceConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return WorkspaceConnectionArgs(
-      connectionName: (() { final guardedValue = map['connectionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: pulumi.Input.fromValue(map['properties']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionName: pulumi.decodeOptionalInput(
+        map['connectionName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeInput(map['properties'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

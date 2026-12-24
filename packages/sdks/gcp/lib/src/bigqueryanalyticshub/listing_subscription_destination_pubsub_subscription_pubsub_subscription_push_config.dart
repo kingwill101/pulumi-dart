@@ -1,10 +1,11 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'listing_subscription_destination_pubsub_subscription_pubsub_subscription_push_config_no_wrapper.dart';
 import 'listing_subscription_destination_pubsub_subscription_pubsub_subscription_push_config_oidc_token.dart';
 
-class ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfig {
+class const ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfig({
   /// Endpoint configuration attributes that can be used to control different aspects of the message delivery.
   /// The only currently supported attribute is `x-goog-version`, which you can use to change the format of the
   /// pushed message. This attribute indicates the version of the data expected by the endpoint. This controls
@@ -14,45 +15,64 @@ class ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConf
   /// will always return a valid version, even if the subscription was created without this attribute.
   /// The only supported values for the `x-goog-version` attribute are: `v1beta1`: uses the push format
   /// defined in the v1beta1 Pub/Sub API. `v1` or `v1beta2`: uses the push format defined in the v1 Pub/Sub API.
-  final pulumi.Input<Map<String, String>?>? attributes;
+  final pulumi.Input<Map<String, String>?>? attributes,
+
   /// When set, the payload to the push endpoint is not wrapped.
   /// Structure is documented below.
-  final pulumi.Input<ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfigNoWrapper?>? noWrapper;
+  final pulumi.Input<
+    ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfigNoWrapper?
+  >?
+  noWrapper,
+
   /// If specified, Pub/Sub will generate and attach an OIDC JWT token as an
   /// Authorization header in the HTTP request for every pushed message.
   /// Structure is documented below.
-  final pulumi.Input<ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfigOidcToken?>? oidcToken;
+  final pulumi.Input<
+    ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfigOidcToken?
+  >?
+  oidcToken,
+
   /// A URL locating the endpoint to which messages should be pushed.
   /// For example, a Webhook endpoint might use `https://example.com/push`.
-  final pulumi.Input<String?>? pushEndpoint;
-
-  /// Creates a new [ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfig].
-  /// [attributes] Endpoint configuration attributes that can be used to control different aspects of the message delivery.
-  /// [noWrapper] When set, the payload to the push endpoint is not wrapped.
-  /// [oidcToken] If specified, Pub/Sub will generate and attach an OIDC JWT token as an
-  /// [pushEndpoint] A URL locating the endpoint to which messages should be pushed.
-  const ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfig({
-    this.attributes,
-    this.noWrapper,
-    this.oidcToken,
-    this.pushEndpoint,
-  });
-
+  final pulumi.Input<String?>? pushEndpoint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attributes': ?attributes,
-      'noWrapper': ?pulumi.Input.mapOptionalInputValue<ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfigNoWrapper, Map<String, dynamic>>(noWrapper, (value) => value.toMap()),
-      'oidcToken': ?pulumi.Input.mapOptionalInputValue<ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfigOidcToken, Map<String, dynamic>>(oidcToken, (value) => value.toMap()),
+      'noWrapper':
+          ?pulumi.Input.mapOptionalInputValue<
+            ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfigNoWrapper,
+            Map<String, dynamic>
+          >(noWrapper, (value) => value.toMap()),
+      'oidcToken':
+          ?pulumi.Input.mapOptionalInputValue<
+            ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfigOidcToken,
+            Map<String, dynamic>
+          >(oidcToken, (value) => value.toMap()),
       'pushEndpoint': ?pushEndpoint,
     };
   }
 
-  factory ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfig.fromMap(Map<String, dynamic> map) {
-    return ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfig(
-      attributes: (() { final guardedValue = map['attributes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      noWrapper: (() { final guardedValue = map['noWrapper']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfigNoWrapper.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      oidcToken: (() { final guardedValue = map['oidcToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfigOidcToken.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      pushEndpoint: (() { final guardedValue = map['pushEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributes: pulumi.decodeOptionalInput(
+        map['attributes'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      noWrapper: pulumi.decodeOptionalObjectInput(
+        map['noWrapper'],
+        ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfigNoWrapper
+            .fromMap,
+      ),
+      oidcToken: pulumi.decodeOptionalObjectInput(
+        map['oidcToken'],
+        ListingSubscriptionDestinationPubsubSubscriptionPubsubSubscriptionPushConfigOidcToken
+            .fromMap,
+      ),
+      pushEndpoint: pulumi.decodeOptionalInput(
+        map['pushEndpoint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

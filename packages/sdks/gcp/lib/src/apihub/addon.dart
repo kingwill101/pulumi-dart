@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'addon_args.dart';
 import 'addon_config.dart';
 import 'addon_state.dart';
@@ -1275,28 +1276,39 @@ import 'addon_state.dart';
 class Addon extends pulumi.CustomResource {
   /// The ID of the addon.
   late final pulumi.Output<String> addonId;
+
   /// The Vertex AI region where the BoostSpec Gemini model calls run for this API Hub instance.
   late final pulumi.Output<String> boostSpecGeminiRegionId;
+
   /// The configuration of the addon.
   /// Structure is documented below.
   late final pulumi.Output<AddonConfig> config;
+
   /// The time at which the addon was created.
   late final pulumi.Output<String> createTime;
+
   /// The data source on which the addon operates.
   late final pulumi.Output<String> dataSource;
+
   /// The description of the addon.
   late final pulumi.Output<String> description;
+
   /// The display name of the addon.
   late final pulumi.Output<String> displayName;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. The name of the addon. Format: `projects/{project}/locations/{location}/addons/{addon}`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The state of the addon.
   late final pulumi.Output<String> state;
+
   /// The time at which the addon was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -1304,19 +1316,19 @@ class Addon extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Addon]. {@macro pulumi_apihub_addon_addon_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Addon(
-    String name, {
-    AddonArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:apihub/addon:Addon',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Addon(String name, {AddonArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:apihub/addon:Addon',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     addonId = registerOutput<String>('addonId');
     boostSpecGeminiRegionId = registerOutput<String>('boostSpecGeminiRegionId');
-    config = registerOutput<AddonConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AddonConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<AddonConfig>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AddonConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     dataSource = registerOutput<String>('dataSource');
     description = registerOutput<String>('description');
@@ -1347,14 +1359,17 @@ class Addon extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apihub/addon:Addon',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apihub/addon:Addon',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     addonId = registerOutput<String>('addonId');
     boostSpecGeminiRegionId = registerOutput<String>('boostSpecGeminiRegionId');
-    config = registerOutput<AddonConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AddonConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<AddonConfig>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AddonConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     dataSource = registerOutput<String>('dataSource');
     description = registerOutput<String>('description');
@@ -1377,13 +1392,16 @@ class Addon extends pulumi.CustomResource {
       ) {
     addonId = registerOutput<String>('addonId');
     boostSpecGeminiRegionId = registerOutput<String>('boostSpecGeminiRegionId');
-    config = registerOutput<AddonConfig>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AddonConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<AddonConfig>(
+      'config',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AddonConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     dataSource = registerOutput<String>('dataSource');
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');

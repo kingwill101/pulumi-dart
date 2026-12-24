@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainFeaturesCapabilitiesMacOverride {
+class const DomainFeaturesCapabilitiesMacOverride({
   /// Sets the state of the capability to wake from an alarm.
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [DomainFeaturesCapabilitiesMacOverride].
-  /// [state] Sets the state of the capability to wake from an alarm.
-  const DomainFeaturesCapabilitiesMacOverride({
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': ?state,
-    };
+    return <String, dynamic>{'state': ?state};
   }
 
-  factory DomainFeaturesCapabilitiesMacOverride.fromMap(Map<String, dynamic> map) {
-    return DomainFeaturesCapabilitiesMacOverride(
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

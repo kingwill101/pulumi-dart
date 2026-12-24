@@ -6,31 +6,27 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGlobalNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_networkmanager_get_global_network_get_global_network_args_doc}
-class GetGlobalNetworkArgs {
+class const GetGlobalNetworkArgs({
   /// ID of the specific global network to retrieve.
-  final pulumi.Input<String> globalNetworkId;
+  required final pulumi.Input<String> globalNetworkId,
+
   /// Map of resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetGlobalNetworkArgs].
-  /// [globalNetworkId] ID of the specific global network to retrieve.
-  /// [tags] Map of resource tags.
-  const GetGlobalNetworkArgs({
-    required this.globalNetworkId,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'globalNetworkId': globalNetworkId,
-      'tags': ?tags,
-    };
+    return <String, dynamic>{'globalNetworkId': globalNetworkId, 'tags': ?tags};
   }
 
-  factory GetGlobalNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return GetGlobalNetworkArgs(
-      globalNetworkId: pulumi.Input.fromValue(map['globalNetworkId'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      globalNetworkId: pulumi.decodeInput(
+        map['globalNetworkId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

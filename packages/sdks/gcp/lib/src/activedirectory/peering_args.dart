@@ -6,52 +6,39 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Peering.
 /// {@endtemplate}
 /// {@macro pulumi_activedirectory_peering_peering_args_doc}
-class PeeringArgs {
+class const PeeringArgs({
   /// The full names of the Google Compute Engine networks to which the instance is connected. Caller needs to make sure that CIDR subnets do not overlap between networks, else peering creation will fail.
-  final pulumi.Input<String> authorizedNetwork;
+  required final pulumi.Input<String> authorizedNetwork,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// Full domain resource path for the Managed AD Domain involved in peering. The resource path should be in the form projects/{projectId}/locations/global/domains/{domainName}
-  final pulumi.Input<String> domainResource;
+  required final pulumi.Input<String> domainResource,
+
   /// Resource labels that can contain user-provided metadata
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
-  final pulumi.Input<Map<String, String>?>? labels;
+  final pulumi.Input<Map<String, String>?>? labels,
+
   /// (Required)
-  final pulumi.Input<String> peeringId;
+  required final pulumi.Input<String> peeringId,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The current state of this Peering.
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// Additional information about the current status of this peering, if available.
-  final pulumi.Input<String?>? statusMessage;
-
-  /// Creates a new [PeeringArgs].
-  /// [authorizedNetwork] The full names of the Google Compute Engine networks to which the instance is connected. Caller needs to make sure that CIDR subnets do not overlap between networks, else peering creation will fail.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [domainResource] Full domain resource path for the Managed AD Domain involved in peering. The resource path should be in the form projects/{projectId}/locations/global/domains/{domainName}
-  /// [labels] Resource labels that can contain user-provided metadata
-  /// [peeringId] (Required)
-  /// [project] The ID of the project in which the resource belongs.
-  /// [status] The current state of this Peering.
-  /// [statusMessage] Additional information about the current status of this peering, if available.
-  const PeeringArgs({
-    required this.authorizedNetwork,
-    this.deletionPolicy,
-    required this.domainResource,
-    this.labels,
-    required this.peeringId,
-    this.project,
-    this.status,
-    this.statusMessage,
-  });
-
+  final pulumi.Input<String?>? statusMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizedNetwork': authorizedNetwork,
@@ -65,16 +52,31 @@ class PeeringArgs {
     };
   }
 
-  factory PeeringArgs.fromMap(Map<String, dynamic> map) {
-    return PeeringArgs(
-      authorizedNetwork: pulumi.Input.fromValue(map['authorizedNetwork'] as String),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domainResource: pulumi.Input.fromValue(map['domainResource'] as String),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      peeringId: pulumi.Input.fromValue(map['peeringId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      statusMessage: (() { final guardedValue = map['statusMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizedNetwork: pulumi.decodeInput(
+        map['authorizedNetwork'],
+        pulumi.decodeString,
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      domainResource: pulumi.decodeInput(
+        map['domainResource'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      peeringId: pulumi.decodeInput(map['peeringId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      statusMessage: pulumi.decodeOptionalInput(
+        map['statusMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

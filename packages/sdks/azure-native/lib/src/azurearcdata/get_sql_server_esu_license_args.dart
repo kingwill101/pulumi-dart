@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSqlServerEsuLicense.
 /// {@endtemplate}
 /// {@macro pulumi_azurearcdata_get_sql_server_esu_license_args_doc}
-class GetSqlServerEsuLicenseArgs {
+class const GetSqlServerEsuLicenseArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of SQL Server ESU License
-  final pulumi.Input<String> sqlServerEsuLicenseName;
-
-  /// Creates a new [GetSqlServerEsuLicenseArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sqlServerEsuLicenseName] Name of SQL Server ESU License
-  const GetSqlServerEsuLicenseArgs({
-    required this.resourceGroupName,
-    required this.sqlServerEsuLicenseName,
-  });
-
+  required final pulumi.Input<String> sqlServerEsuLicenseName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSqlServerEsuLicenseArgs {
     };
   }
 
-  factory GetSqlServerEsuLicenseArgs.fromMap(Map<String, dynamic> map) {
-    return GetSqlServerEsuLicenseArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sqlServerEsuLicenseName: pulumi.Input.fromValue(map['sqlServerEsuLicenseName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sqlServerEsuLicenseName: pulumi.decodeInput(
+        map['sqlServerEsuLicenseName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

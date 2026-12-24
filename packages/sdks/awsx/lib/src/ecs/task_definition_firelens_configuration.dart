@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TaskDefinitionFirelensConfiguration {
-  final pulumi.Input<dynamic>? options;
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [TaskDefinitionFirelensConfiguration].
-  /// [options] Optional.
-  /// [type] Optional.
-  const TaskDefinitionFirelensConfiguration({
-    this.options,
-    this.type,
-  });
-
+class const TaskDefinitionFirelensConfiguration({
+  final pulumi.Input<dynamic>? options,
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'options': ?options,
-      'type': ?type,
-    };
+    return <String, dynamic>{'options': ?options, 'type': ?type};
   }
 
-  factory TaskDefinitionFirelensConfiguration.fromMap(Map<String, dynamic> map) {
-    return TaskDefinitionFirelensConfiguration(
-      options: (() { final guardedValue = map['options']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      options: pulumi.decodeOptionalInput(map['options'], (value) => value),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

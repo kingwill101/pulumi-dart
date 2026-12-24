@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentPromptVariantTemplateConfigurationTextCachePoint {
+class const AgentPromptVariantTemplateConfigurationTextCachePoint({
   /// Cache point type. Valid values: `default`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [AgentPromptVariantTemplateConfigurationTextCachePoint].
-  /// [type] Cache point type. Valid values: `default`.
-  const AgentPromptVariantTemplateConfigurationTextCachePoint({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory AgentPromptVariantTemplateConfigurationTextCachePoint.fromMap(Map<String, dynamic> map) {
-    return AgentPromptVariantTemplateConfigurationTextCachePoint(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

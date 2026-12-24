@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_application_args.dart';
 import 'get_application_result.dart';
 import 'get_hosted_zone_args.dart';
@@ -151,11 +152,13 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
   GetApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:elasticbeanstalk/getApplication:getApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:elasticbeanstalk/getApplication:getApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationResult.fromMap);
 }
 
 /// Use this data source to get the ID of an [elastic beanstalk hosted zone](http://docs.aws.amazon.com/general/latest/gr/rande.html#elasticbeanstalk_region).
@@ -270,11 +273,13 @@ pulumi.Output<GetHostedZoneResult> getHostedZoneOutput(
   GetHostedZoneArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:elasticbeanstalk/getHostedZone:getHostedZone',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHostedZoneResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:elasticbeanstalk/getHostedZone:getHostedZone',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHostedZoneResult.fromMap);
 }
 
 /// Use this data source to get the name of a elastic beanstalk solution stack.
@@ -406,9 +411,11 @@ pulumi.Output<GetSolutionStackResult> getSolutionStackOutput(
   GetSolutionStackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:elasticbeanstalk/getSolutionStack:getSolutionStack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSolutionStackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:elasticbeanstalk/getSolutionStack:getSolutionStack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSolutionStackResult.fromMap);
 }

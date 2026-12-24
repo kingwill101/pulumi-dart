@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPagesProjectsResultDeploymentConfigsPreviewAiBindings {
-  final pulumi.Input<String> projectId;
-
-  /// Creates a new [GetPagesProjectsResultDeploymentConfigsPreviewAiBindings].
-  /// [projectId] Required.
-  const GetPagesProjectsResultDeploymentConfigsPreviewAiBindings({
-    required this.projectId,
-  });
-
+class const GetPagesProjectsResultDeploymentConfigsPreviewAiBindings({
+  required final pulumi.Input<String> projectId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'projectId': projectId,
-    };
+    return <String, dynamic>{'projectId': projectId};
   }
 
-  factory GetPagesProjectsResultDeploymentConfigsPreviewAiBindings.fromMap(Map<String, dynamic> map) {
-    return GetPagesProjectsResultDeploymentConfigsPreviewAiBindings(
-      projectId: pulumi.Input.fromValue(map['projectId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      projectId: pulumi.decodeInput(map['projectId'], pulumi.decodeString),
     );
   }
 }

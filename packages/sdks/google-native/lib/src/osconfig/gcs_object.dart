@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Cloud Storage object representation.
-class GcsObject {
+class const GcsObject({
   /// Bucket of the Cloud Storage object.
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// Generation number of the Cloud Storage object. This is used to ensure that the ExecStep specified by this PatchJob does not change.
-  final pulumi.Input<String> generationNumber;
+  required final pulumi.Input<String> generationNumber,
+
   /// Name of the Cloud Storage object.
-  final pulumi.Input<String> object_;
-
-  /// Creates a new [GcsObject].
-  /// [bucket] Bucket of the Cloud Storage object.
-  /// [generationNumber] Generation number of the Cloud Storage object. This is used to ensure that the ExecStep specified by this PatchJob does not change.
-  /// [object_] Name of the Cloud Storage object.
-  const GcsObject({
-    required this.bucket,
-    required this.generationNumber,
-    required this.object_,
-  });
-
+  required final pulumi.Input<String> object_,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -29,11 +21,14 @@ class GcsObject {
     };
   }
 
-  factory GcsObject.fromMap(Map<String, dynamic> map) {
-    return GcsObject(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      generationNumber: pulumi.Input.fromValue(map['generationNumber'] as String),
-      object_: pulumi.Input.fromValue(map['object'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      generationNumber: pulumi.decodeInput(
+        map['generationNumber'],
+        pulumi.decodeString,
+      ),
+      object_: pulumi.decodeInput(map['object'], pulumi.decodeString),
     );
   }
 }

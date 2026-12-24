@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_vdm_attributes_args.dart';
 import 'account_vdm_attributes_dashboard_attributes.dart';
 import 'account_vdm_attributes_guardian_attributes.dart';
@@ -167,11 +168,16 @@ import 'account_vdm_attributes_state.dart';
 /// ```
 class AccountVdmAttributes extends pulumi.CustomResource {
   /// Additional settings for your VDM configuration as applicable to the Dashboard.
-  late final pulumi.Output<AccountVdmAttributesDashboardAttributes> dashboardAttributes;
+  late final pulumi.Output<AccountVdmAttributesDashboardAttributes>
+  dashboardAttributes;
+
   /// Additional settings for your VDM configuration as applicable to the Guardian.
-  late final pulumi.Output<AccountVdmAttributesGuardianAttributes> guardianAttributes;
+  late final pulumi.Output<AccountVdmAttributesGuardianAttributes>
+  guardianAttributes;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of your VDM configuration. Valid values: `ENABLED`, `DISABLED`.
   ///
   /// The following arguments are optional:
@@ -186,13 +192,26 @@ class AccountVdmAttributes extends pulumi.CustomResource {
     AccountVdmAttributesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/accountVdmAttributes:AccountVdmAttributes',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    dashboardAttributes = registerOutput<AccountVdmAttributesDashboardAttributes>('dashboardAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountVdmAttributesDashboardAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    guardianAttributes = registerOutput<AccountVdmAttributesGuardianAttributes>('guardianAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountVdmAttributesGuardianAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:sesv2/accountVdmAttributes:AccountVdmAttributes',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    dashboardAttributes =
+        registerOutput<AccountVdmAttributesDashboardAttributes>(
+          'dashboardAttributes',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccountVdmAttributesDashboardAttributes.fromMap,
+          ),
+        );
+    guardianAttributes = registerOutput<AccountVdmAttributesGuardianAttributes>(
+      'guardianAttributes',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountVdmAttributesGuardianAttributes.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     vdmEnabled = registerOutput<String>('vdmEnabled');
   }
@@ -216,13 +235,26 @@ class AccountVdmAttributes extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/accountVdmAttributes:AccountVdmAttributes',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    dashboardAttributes = registerOutput<AccountVdmAttributesDashboardAttributes>('dashboardAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountVdmAttributesDashboardAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    guardianAttributes = registerOutput<AccountVdmAttributesGuardianAttributes>('guardianAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountVdmAttributesGuardianAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:sesv2/accountVdmAttributes:AccountVdmAttributes',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    dashboardAttributes =
+        registerOutput<AccountVdmAttributesDashboardAttributes>(
+          'dashboardAttributes',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccountVdmAttributesDashboardAttributes.fromMap,
+          ),
+        );
+    guardianAttributes = registerOutput<AccountVdmAttributesGuardianAttributes>(
+      'guardianAttributes',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountVdmAttributesGuardianAttributes.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     vdmEnabled = registerOutput<String>('vdmEnabled');
   }
@@ -236,8 +268,21 @@ class AccountVdmAttributes extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    dashboardAttributes = registerOutput<AccountVdmAttributesDashboardAttributes>('dashboardAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountVdmAttributesDashboardAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    guardianAttributes = registerOutput<AccountVdmAttributesGuardianAttributes>('guardianAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountVdmAttributesGuardianAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dashboardAttributes =
+        registerOutput<AccountVdmAttributesDashboardAttributes>(
+          'dashboardAttributes',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccountVdmAttributesDashboardAttributes.fromMap,
+          ),
+        );
+    guardianAttributes = registerOutput<AccountVdmAttributesGuardianAttributes>(
+      'guardianAttributes',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountVdmAttributesGuardianAttributes.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     vdmEnabled = registerOutput<String>('vdmEnabled');
   }

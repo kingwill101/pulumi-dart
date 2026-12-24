@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firmware_args.dart';
 import 'status_message_response.dart';
 import 'system_data_response.dart';
@@ -365,28 +366,40 @@ import 'system_data_response.dart';
 class Firmware extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// User-specified description of the firmware.
   late final pulumi.Output<String?> description;
+
   /// File name for a firmware that user uploaded.
   late final pulumi.Output<String?> fileName;
+
   /// File size of the uploaded firmware image.
   late final pulumi.Output<double?> fileSize;
+
   /// Firmware model.
   late final pulumi.Output<String?> model;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Provisioning state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The status of firmware scan.
   late final pulumi.Output<String?> status;
+
   /// A list of errors or other messages generated during firmware analysis
   late final pulumi.Output<List<StatusMessageResponse>?> statusMessages;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Firmware vendor.
   late final pulumi.Output<String?> vendor;
+
   /// Firmware version.
   late final pulumi.Output<String?> version;
 
@@ -399,11 +412,11 @@ class Firmware extends pulumi.CustomResource {
     FirmwareArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:iotfirmwaredefense:Firmware',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:iotfirmwaredefense:Firmware',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
     fileName = registerOutput<String?>('fileName');
@@ -412,8 +425,19 @@ class Firmware extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     status = registerOutput<String?>('status');
-    statusMessages = registerOutput<List<StatusMessageResponse>?>('statusMessages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StatusMessageResponse>(guardedValue, (value) => StatusMessageResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    statusMessages = registerOutput<List<StatusMessageResponse>?>(
+      'statusMessages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, StatusMessageResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     vendor = registerOutput<String?>('vendor');
     version = registerOutput<String?>('version');
@@ -433,11 +457,22 @@ class Firmware extends pulumi.CustomResource {
     fileName = registerOutput<String?>('fileName');
     fileSize = registerOutput<double?>('fileSize');
     model = registerOutput<String?>('model');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     status = registerOutput<String?>('status');
-    statusMessages = registerOutput<List<StatusMessageResponse>?>('statusMessages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StatusMessageResponse>(guardedValue, (value) => StatusMessageResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    statusMessages = registerOutput<List<StatusMessageResponse>?>(
+      'statusMessages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, StatusMessageResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     vendor = registerOutput<String?>('vendor');
     version = registerOutput<String?>('version');

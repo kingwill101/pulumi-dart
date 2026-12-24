@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Rule used to validate strings.
-class EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleStringRegex {
+class const EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleStringRegex({
   /// Whether the regex matcher is applied exclusively (if true, matching values will be rejected).
-  final pulumi.Input<bool?>? exclusive;
+  final pulumi.Input<bool?>? exclusive,
+
   /// The regex applied to the input value(s).
-  final pulumi.Input<String?>? regex;
-
-  /// Creates a new [EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleStringRegex].
-  /// [exclusive] Whether the regex matcher is applied exclusively (if true, matching values will be rejected).
-  /// [regex] The regex applied to the input value(s).
-  const EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleStringRegex({
-    this.exclusive,
-    this.regex,
-  });
-
+  final pulumi.Input<String?>? regex,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'exclusive': ?exclusive,
-      'regex': ?regex,
-    };
+    return <String, dynamic>{'exclusive': ?exclusive, 'regex': ?regex};
   }
 
-  factory EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleStringRegex.fromMap(Map<String, dynamic> map) {
-    return EnterpriseCrmEventbusProtoParamSpecEntryValidationRuleStringRegex(
-      exclusive: (() { final guardedValue = map['exclusive']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      regex: (() { final guardedValue = map['regex']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exclusive: pulumi.decodeOptionalInput(
+        map['exclusive'],
+        pulumi.decodeBool,
+      ),
+      regex: pulumi.decodeOptionalInput(map['regex'], pulumi.decodeString),
     );
   }
 }

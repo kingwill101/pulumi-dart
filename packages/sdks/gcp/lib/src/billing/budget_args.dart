@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'budget_all_updates_rule.dart';
 import 'budget_amount.dart';
 import 'budget_budget_filter.dart';
@@ -10,83 +11,113 @@ import 'budget_threshold_rule.dart';
 /// The set of arguments for Budget.
 /// {@endtemplate}
 /// {@macro pulumi_billing_budget_budget_args_doc}
-class BudgetArgs {
+class const BudgetArgs({
   /// Defines notifications that are sent on every update to the
   /// billing account's spend, regardless of the thresholds defined
   /// using threshold rules.
   /// Structure is documented below.
-  final pulumi.Input<BudgetAllUpdatesRule?>? allUpdatesRule;
+  final pulumi.Input<BudgetAllUpdatesRule?>? allUpdatesRule,
+
   /// The budgeted amount for each usage period.
   /// Structure is documented below.
-  final pulumi.Input<BudgetAmount> amount;
+  required final pulumi.Input<BudgetAmount> amount,
+
   /// ID of the billing account to set a budget on.
-  final pulumi.Input<String> billingAccount;
+  required final pulumi.Input<String> billingAccount,
+
   /// Filters that define which resources are used to compute the actual
   /// spend against the budget.
   /// Structure is documented below.
-  final pulumi.Input<BudgetBudgetFilter?>? budgetFilter;
+  final pulumi.Input<BudgetBudgetFilter?>? budgetFilter,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// User data for display name in UI. Must be &lt;= 60 chars.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The ownership scope of the budget. The ownership scope and users'
   /// IAM permissions determine who has full access to the budget's data.
   /// Possible values are: `OWNERSHIP_SCOPE_UNSPECIFIED`, `ALL_USERS`, `BILLING_ACCOUNT`.
-  final pulumi.Input<String?>? ownershipScope;
+  final pulumi.Input<String?>? ownershipScope,
+
   /// Rules that trigger alerts (notifications of thresholds being
   /// crossed) when spend exceeds the specified percentages of the
   /// budget.
   /// Structure is documented below.
-  final pulumi.Input<List<BudgetThresholdRule>?>? thresholdRules;
-
-  /// Creates a new [BudgetArgs].
-  /// [allUpdatesRule] Defines notifications that are sent on every update to the
-  /// [amount] The budgeted amount for each usage period.
-  /// [billingAccount] ID of the billing account to set a budget on.
-  /// [budgetFilter] Filters that define which resources are used to compute the actual
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [displayName] User data for display name in UI. Must be &lt;= 60 chars.
-  /// [ownershipScope] The ownership scope of the budget. The ownership scope and users'
-  /// [thresholdRules] Rules that trigger alerts (notifications of thresholds being
-  const BudgetArgs({
-    this.allUpdatesRule,
-    required this.amount,
-    required this.billingAccount,
-    this.budgetFilter,
-    this.deletionPolicy,
-    this.displayName,
-    this.ownershipScope,
-    this.thresholdRules,
-  });
-
+  final pulumi.Input<List<BudgetThresholdRule>?>? thresholdRules,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'allUpdatesRule': ?pulumi.Input.mapOptionalInputValue<BudgetAllUpdatesRule, Map<String, dynamic>>(allUpdatesRule, (value) => value.toMap()),
-      'amount': pulumi.Input.mapInputValue<BudgetAmount, Map<String, dynamic>>(amount, (value) => value.toMap()),
+      'allUpdatesRule':
+          ?pulumi.Input.mapOptionalInputValue<
+            BudgetAllUpdatesRule,
+            Map<String, dynamic>
+          >(allUpdatesRule, (value) => value.toMap()),
+      'amount': pulumi.Input.mapInputValue<BudgetAmount, Map<String, dynamic>>(
+        amount,
+        (value) => value.toMap(),
+      ),
       'billingAccount': billingAccount,
-      'budgetFilter': ?pulumi.Input.mapOptionalInputValue<BudgetBudgetFilter, Map<String, dynamic>>(budgetFilter, (value) => value.toMap()),
+      'budgetFilter':
+          ?pulumi.Input.mapOptionalInputValue<
+            BudgetBudgetFilter,
+            Map<String, dynamic>
+          >(budgetFilter, (value) => value.toMap()),
       'deletionPolicy': ?deletionPolicy,
       'displayName': ?displayName,
       'ownershipScope': ?ownershipScope,
-      'thresholdRules': ?pulumi.Input.mapOptionalInputValue<List<BudgetThresholdRule>, List<Map<String, dynamic>>>(thresholdRules, (value) => pulumi.Input.encodeList<BudgetThresholdRule, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'thresholdRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<BudgetThresholdRule>,
+            List<Map<String, dynamic>>
+          >(
+            thresholdRules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  BudgetThresholdRule,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory BudgetArgs.fromMap(Map<String, dynamic> map) {
-    return BudgetArgs(
-      allUpdatesRule: (() { final guardedValue = map['allUpdatesRule']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BudgetAllUpdatesRule.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      amount: pulumi.Input.fromValue(BudgetAmount.fromMap((map['amount']! as Map).cast<String, dynamic>())),
-      billingAccount: pulumi.Input.fromValue(map['billingAccount'] as String),
-      budgetFilter: (() { final guardedValue = map['budgetFilter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BudgetBudgetFilter.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ownershipScope: (() { final guardedValue = map['ownershipScope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      thresholdRules: (() { final guardedValue = map['thresholdRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<BudgetThresholdRule>(guardedValue, (value) => BudgetThresholdRule.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allUpdatesRule: pulumi.decodeOptionalObjectInput(
+        map['allUpdatesRule'],
+        BudgetAllUpdatesRule.fromMap,
+      ),
+      amount: pulumi.decodeObjectInput(map['amount'], BudgetAmount.fromMap),
+      billingAccount: pulumi.decodeInput(
+        map['billingAccount'],
+        pulumi.decodeString,
+      ),
+      budgetFilter: pulumi.decodeOptionalObjectInput(
+        map['budgetFilter'],
+        BudgetBudgetFilter.fromMap,
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      ownershipScope: pulumi.decodeOptionalInput(
+        map['ownershipScope'],
+        pulumi.decodeString,
+      ),
+      thresholdRules: pulumi.decodeOptionalInput(
+        map['thresholdRules'],
+        (value) => pulumi.decodeObjectList(value, BudgetThresholdRule.fromMap),
+      ),
     );
   }
 }

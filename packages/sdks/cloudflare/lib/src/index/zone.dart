@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zone_account.dart';
 import 'zone_args.dart';
 import 'zone_meta.dart';
@@ -217,56 +218,77 @@ import 'zone_tenant_unit.dart';
 /// ```
 class Zone extends pulumi.CustomResource {
   late final pulumi.Output<ZoneAccount> account;
+
   /// The last time proof of ownership was detected and the zone was made
   /// active.
   late final pulumi.Output<String> activatedOn;
+
   /// Allows the customer to use a custom apex.
   /// *Tenants Only Configuration*.
   late final pulumi.Output<String> cnameSuffix;
+
   /// When the zone was created.
   late final pulumi.Output<String> createdOn;
+
   /// The interval (in seconds) from when development mode expires
   /// (positive integer) or last expired (negative integer) for the
   /// domain. If development mode has never been enabled, this value is 0.
   late final pulumi.Output<double> developmentMode;
+
   /// Metadata about the zone.
   late final pulumi.Output<ZoneMeta> meta;
+
   /// When the zone was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// The domain name. Per [RFC 1035](https://datatracker.ietf.org/doc/html/rfc1035#section-2.3.4) the overall zone name can be up to 253 characters, with each segment ("label") not exceeding 63 characters.
   late final pulumi.Output<String> name;
+
   /// The name servers Cloudflare assigns to a zone.
   late final pulumi.Output<List<String>> nameServers;
+
   /// DNS host at the time of switching to Cloudflare.
   late final pulumi.Output<String> originalDnshost;
+
   /// Original name servers before moving to Cloudflare.
   late final pulumi.Output<List<String>> originalNameServers;
+
   /// Registrar for the domain at the time of switching to Cloudflare.
   late final pulumi.Output<String> originalRegistrar;
+
   /// The owner of the zone.
   late final pulumi.Output<ZoneOwner> owner;
+
   /// Indicates whether the zone is only using Cloudflare DNS services. A
   /// true value means the zone will not receive security or performance
   /// benefits.
   late final pulumi.Output<bool> paused;
+
   /// Legacy permissions based on legacy user membership information.
   late final pulumi.Output<List<String>> permissions;
+
   /// A Zones subscription information.
   late final pulumi.Output<ZonePlan> plan;
+
   /// The zone status on Cloudflare.
   /// Available values: "initializing", "pending", "active", "moved".
   late final pulumi.Output<String> status;
+
   /// The root organizational unit that this zone belongs to (such as a tenant or organization).
   late final pulumi.Output<ZoneTenant> tenant;
+
   /// The immediate parent organizational unit that this zone belongs to (such as under a tenant or sub-organization).
   late final pulumi.Output<ZoneTenantUnit> tenantUnit;
+
   /// A full zone implies that DNS is hosted with Cloudflare. A partial zone is
   /// typically a partner-hosted zone or a CNAME setup.
   /// Available values: "full", "partial", "secondary", "internal".
   late final pulumi.Output<String> type;
+
   /// An array of domains used for custom name servers. This is only
   /// available for Business and Enterprise plans.
   late final pulumi.Output<List<String>> vanityNameServers;
+
   /// Verification key for partial zone setup.
   late final pulumi.Output<String> verificationKey;
 
@@ -274,37 +296,77 @@ class Zone extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Zone]. {@macro pulumi_index_zone_zone_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Zone(
-    String name, {
-    ZoneArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'cloudflare:index/zone:Zone',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    account = registerOutput<ZoneAccount>('account', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneAccount.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+  Zone(String name, {ZoneArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'cloudflare:index/zone:Zone',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+      ) {
+    account = registerOutput<ZoneAccount>(
+      'account',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZoneAccount.fromMap),
+    );
     activatedOn = registerOutput<String>('activatedOn');
     cnameSuffix = registerOutput<String>('cnameSuffix');
     createdOn = registerOutput<String>('createdOn');
     developmentMode = registerOutput<double>('developmentMode');
-    meta = registerOutput<ZoneMeta>('meta', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    meta = registerOutput<ZoneMeta>(
+      'meta',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZoneMeta.fromMap),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     originalDnshost = registerOutput<String>('originalDnshost');
-    originalNameServers = registerOutput<List<String>>('originalNameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    originalNameServers = registerOutput<List<String>>(
+      'originalNameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     originalRegistrar = registerOutput<String>('originalRegistrar');
-    owner = registerOutput<ZoneOwner>('owner', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneOwner.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    owner = registerOutput<ZoneOwner>(
+      'owner',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZoneOwner.fromMap),
+    );
     paused = registerOutput<bool>('paused');
-    permissions = registerOutput<List<String>>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    plan = registerOutput<ZonePlan>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZonePlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    permissions = registerOutput<List<String>>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    plan = registerOutput<ZonePlan>(
+      'plan',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZonePlan.fromMap),
+    );
     status = registerOutput<String>('status');
-    tenant = registerOutput<ZoneTenant>('tenant', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneTenant.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tenantUnit = registerOutput<ZoneTenantUnit>('tenantUnit', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneTenantUnit.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tenant = registerOutput<ZoneTenant>(
+      'tenant',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZoneTenant.fromMap),
+    );
+    tenantUnit = registerOutput<ZoneTenantUnit>(
+      'tenantUnit',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZoneTenantUnit.fromMap),
+    );
     type = registerOutput<String>('type');
-    vanityNameServers = registerOutput<List<String>>('vanityNameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vanityNameServers = registerOutput<List<String>>(
+      'vanityNameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     verificationKey = registerOutput<String>('verificationKey');
   }
 
@@ -327,32 +389,75 @@ class Zone extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zone:Zone',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    account = registerOutput<ZoneAccount>('account', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneAccount.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'cloudflare:index/zone:Zone',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    account = registerOutput<ZoneAccount>(
+      'account',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZoneAccount.fromMap),
+    );
     activatedOn = registerOutput<String>('activatedOn');
     cnameSuffix = registerOutput<String>('cnameSuffix');
     createdOn = registerOutput<String>('createdOn');
     developmentMode = registerOutput<double>('developmentMode');
-    meta = registerOutput<ZoneMeta>('meta', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    meta = registerOutput<ZoneMeta>(
+      'meta',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZoneMeta.fromMap),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     originalDnshost = registerOutput<String>('originalDnshost');
-    originalNameServers = registerOutput<List<String>>('originalNameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    originalNameServers = registerOutput<List<String>>(
+      'originalNameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     originalRegistrar = registerOutput<String>('originalRegistrar');
-    owner = registerOutput<ZoneOwner>('owner', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneOwner.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    owner = registerOutput<ZoneOwner>(
+      'owner',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZoneOwner.fromMap),
+    );
     paused = registerOutput<bool>('paused');
-    permissions = registerOutput<List<String>>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    plan = registerOutput<ZonePlan>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZonePlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    permissions = registerOutput<List<String>>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    plan = registerOutput<ZonePlan>(
+      'plan',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZonePlan.fromMap),
+    );
     status = registerOutput<String>('status');
-    tenant = registerOutput<ZoneTenant>('tenant', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneTenant.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tenantUnit = registerOutput<ZoneTenantUnit>('tenantUnit', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneTenantUnit.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tenant = registerOutput<ZoneTenant>(
+      'tenant',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZoneTenant.fromMap),
+    );
+    tenantUnit = registerOutput<ZoneTenantUnit>(
+      'tenantUnit',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZoneTenantUnit.fromMap),
+    );
     type = registerOutput<String>('type');
-    vanityNameServers = registerOutput<List<String>>('vanityNameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vanityNameServers = registerOutput<List<String>>(
+      'vanityNameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     verificationKey = registerOutput<String>('verificationKey');
   }
 
@@ -365,27 +470,70 @@ class Zone extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    account = registerOutput<ZoneAccount>('account', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneAccount.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    account = registerOutput<ZoneAccount>(
+      'account',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZoneAccount.fromMap),
+    );
     activatedOn = registerOutput<String>('activatedOn');
     cnameSuffix = registerOutput<String>('cnameSuffix');
     createdOn = registerOutput<String>('createdOn');
     developmentMode = registerOutput<double>('developmentMode');
-    meta = registerOutput<ZoneMeta>('meta', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    meta = registerOutput<ZoneMeta>(
+      'meta',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZoneMeta.fromMap),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String>('name');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     originalDnshost = registerOutput<String>('originalDnshost');
-    originalNameServers = registerOutput<List<String>>('originalNameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    originalNameServers = registerOutput<List<String>>(
+      'originalNameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     originalRegistrar = registerOutput<String>('originalRegistrar');
-    owner = registerOutput<ZoneOwner>('owner', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneOwner.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    owner = registerOutput<ZoneOwner>(
+      'owner',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZoneOwner.fromMap),
+    );
     paused = registerOutput<bool>('paused');
-    permissions = registerOutput<List<String>>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    plan = registerOutput<ZonePlan>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZonePlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    permissions = registerOutput<List<String>>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    plan = registerOutput<ZonePlan>(
+      'plan',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZonePlan.fromMap),
+    );
     status = registerOutput<String>('status');
-    tenant = registerOutput<ZoneTenant>('tenant', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneTenant.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tenantUnit = registerOutput<ZoneTenantUnit>('tenantUnit', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZoneTenantUnit.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tenant = registerOutput<ZoneTenant>(
+      'tenant',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ZoneTenant.fromMap),
+    );
+    tenantUnit = registerOutput<ZoneTenantUnit>(
+      'tenantUnit',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZoneTenantUnit.fromMap),
+    );
     type = registerOutput<String>('type');
-    vanityNameServers = registerOutput<List<String>>('vanityNameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vanityNameServers = registerOutput<List<String>>(
+      'vanityNameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     verificationKey = registerOutput<String>('verificationKey');
   }
 }

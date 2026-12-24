@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A main principal.
-class MainPrincipal {
+class const MainPrincipal({
   /// Application Id of the main principal.
-  final pulumi.Input<String?>? applicationId;
+  final pulumi.Input<String?>? applicationId,
+
   /// Login name of the main principal.
-  final pulumi.Input<String?>? login;
+  final pulumi.Input<String?>? login,
+
   /// Object Id of the main principal.
-  final pulumi.Input<String?>? objectId;
+  final pulumi.Input<String?>? objectId,
+
   /// Principal type of the main principal.
-  final pulumi.Input<dynamic>? principalType;
+  final pulumi.Input<dynamic>? principalType,
+
   /// Tenant Id of the main principal.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [MainPrincipal].
-  /// [applicationId] Application Id of the main principal.
-  /// [login] Login name of the main principal.
-  /// [objectId] Object Id of the main principal.
-  /// [principalType] Principal type of the main principal.
-  /// [tenantId] Tenant Id of the main principal.
-  const MainPrincipal({
-    this.applicationId,
-    this.login,
-    this.objectId,
-    this.principalType,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': ?applicationId,
@@ -39,13 +29,25 @@ class MainPrincipal {
     };
   }
 
-  factory MainPrincipal.fromMap(Map<String, dynamic> map) {
-    return MainPrincipal(
-      applicationId: (() { final guardedValue = map['applicationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      login: (() { final guardedValue = map['login']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalType: (() { final guardedValue = map['principalType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeOptionalInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      login: pulumi.decodeOptionalInput(map['login'], pulumi.decodeString),
+      objectId: pulumi.decodeOptionalInput(
+        map['objectId'],
+        pulumi.decodeString,
+      ),
+      principalType: pulumi.decodeOptionalInput(
+        map['principalType'],
+        (value) => value,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

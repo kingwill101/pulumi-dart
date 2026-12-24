@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSqlVirtualMachine.
 /// {@endtemplate}
 /// {@macro pulumi_sqlvirtualmachine_get_sql_virtual_machine_args_doc}
-class GetSqlVirtualMachineArgs {
+class const GetSqlVirtualMachineArgs({
   /// The child resources to include in the response.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the SQL virtual machine.
-  final pulumi.Input<String> sqlVirtualMachineName;
-
-  /// Creates a new [GetSqlVirtualMachineArgs].
-  /// [expand] The child resources to include in the response.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sqlVirtualMachineName] Name of the SQL virtual machine.
-  const GetSqlVirtualMachineArgs({
-    this.expand,
-    required this.resourceGroupName,
-    required this.sqlVirtualMachineName,
-  });
-
+  required final pulumi.Input<String> sqlVirtualMachineName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -32,11 +24,17 @@ class GetSqlVirtualMachineArgs {
     };
   }
 
-  factory GetSqlVirtualMachineArgs.fromMap(Map<String, dynamic> map) {
-    return GetSqlVirtualMachineArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sqlVirtualMachineName: pulumi.Input.fromValue(map['sqlVirtualMachineName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sqlVirtualMachineName: pulumi.decodeInput(
+        map['sqlVirtualMachineName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Currency to report prices in.
-enum Currency implements pulumi.PulumiEnum<String> {
+enum Currency(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUnknown("Unknown"),
   valueUSD("USD"),
   valueDKK("DKK"),
@@ -29,16 +30,33 @@ enum Currency implements pulumi.PulumiEnum<String> {
   valueAUD("AUD"),
   valueCNY("CNY");
 
-  const Currency(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Currency fromValue(String value) {
-    for (final item in Currency.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Currency value: $value');
-  }
+  static Currency fromValue(String value) => switch (value) {
+    "Unknown" => .valueUnknown,
+    "USD" => .valueUSD,
+    "DKK" => .valueDKK,
+    "CAD" => .valueCAD,
+    "IDR" => .valueIDR,
+    "JPY" => .valueJPY,
+    "KRW" => .valueKRW,
+    "NZD" => .valueNZD,
+    "NOK" => .valueNOK,
+    "RUB" => .valueRUB,
+    "SAR" => .valueSAR,
+    "ZAR" => .valueZAR,
+    "SEK" => .valueSEK,
+    "TRY" => .valueTRY,
+    "GBP" => .valueGBP,
+    "MXN" => .valueMXN,
+    "MYR" => .valueMYR,
+    "INR" => .valueINR,
+    "HKD" => .valueHKD,
+    "BRL" => .valueBRL,
+    "TWD" => .valueTWD,
+    "EUR" => .valueEUR,
+    "CHF" => .valueCHF,
+    "ARS" => .valueARS,
+    "AUD" => .valueAUD,
+    "CNY" => .valueCNY,
+    _ => throw ArgumentError('Unknown Currency value: $value'),
+  };
 }

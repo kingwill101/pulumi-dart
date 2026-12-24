@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A matching criteria which matches routes based on route prefix, community, and AS path.
-class Criterion {
+class const Criterion({
   /// List of AS paths which this criteria matches.
-  final pulumi.Input<List<String>?>? asPath;
+  final pulumi.Input<List<String>?>? asPath,
+
   /// List of BGP communities which this criteria matches.
-  final pulumi.Input<List<String>?>? community;
+  final pulumi.Input<List<String>?>? community,
+
   /// Match condition to apply RouteMap rules.
-  final pulumi.Input<dynamic>? matchCondition;
+  final pulumi.Input<dynamic>? matchCondition,
+
   /// List of route prefixes which this criteria matches.
-  final pulumi.Input<List<String>?>? routePrefix;
-
-  /// Creates a new [Criterion].
-  /// [asPath] List of AS paths which this criteria matches.
-  /// [community] List of BGP communities which this criteria matches.
-  /// [matchCondition] Match condition to apply RouteMap rules.
-  /// [routePrefix] List of route prefixes which this criteria matches.
-  const Criterion({
-    this.asPath,
-    this.community,
-    this.matchCondition,
-    this.routePrefix,
-  });
-
+  final pulumi.Input<List<String>?>? routePrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'asPath': ?asPath,
@@ -34,12 +25,24 @@ class Criterion {
     };
   }
 
-  factory Criterion.fromMap(Map<String, dynamic> map) {
-    return Criterion(
-      asPath: (() { final guardedValue = map['asPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      community: (() { final guardedValue = map['community']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      matchCondition: (() { final guardedValue = map['matchCondition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      routePrefix: (() { final guardedValue = map['routePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      asPath: pulumi.decodeOptionalInput(
+        map['asPath'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      community: pulumi.decodeOptionalInput(
+        map['community'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      matchCondition: pulumi.decodeOptionalInput(
+        map['matchCondition'],
+        (value) => value,
+      ),
+      routePrefix: pulumi.decodeOptionalInput(
+        map['routePrefix'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

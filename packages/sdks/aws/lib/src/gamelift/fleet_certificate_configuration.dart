@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FleetCertificateConfiguration {
+class const FleetCertificateConfiguration({
   /// Whether a TLS/SSL certificate is generated for a fleet. Valid values are `DISABLED` and `GENERATED`. Default value is `DISABLED`.
-  final pulumi.Input<String?>? certificateType;
-
-  /// Creates a new [FleetCertificateConfiguration].
-  /// [certificateType] Whether a TLS/SSL certificate is generated for a fleet. Valid values are `DISABLED` and `GENERATED`. Default value is `DISABLED`.
-  const FleetCertificateConfiguration({
-    this.certificateType,
-  });
-
+  final pulumi.Input<String?>? certificateType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'certificateType': ?certificateType,
-    };
+    return <String, dynamic>{'certificateType': ?certificateType};
   }
 
-  factory FleetCertificateConfiguration.fromMap(Map<String, dynamic> map) {
-    return FleetCertificateConfiguration(
-      certificateType: (() { final guardedValue = map['certificateType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateType: pulumi.decodeOptionalInput(
+        map['certificateType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

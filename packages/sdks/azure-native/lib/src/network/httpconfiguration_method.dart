@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The HTTP method to use.
-enum HTTPConfigurationMethod implements pulumi.PulumiEnum<String> {
+enum HTTPConfigurationMethod(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueGet("Get"),
   valuePost("Post");
 
-  const HTTPConfigurationMethod(this.wireValue);
-  @override
-  final String wireValue;
-
-  static HTTPConfigurationMethod fromValue(String value) {
-    for (final item in HTTPConfigurationMethod.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown HTTPConfigurationMethod value: $value');
-  }
+  static HTTPConfigurationMethod fromValue(String value) => switch (value) {
+    "Get" => .valueGet,
+    "Post" => .valuePost,
+    _ => throw ArgumentError('Unknown HTTPConfigurationMethod value: $value'),
+  };
 }

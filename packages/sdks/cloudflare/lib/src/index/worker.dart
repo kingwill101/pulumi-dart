@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'worker_args.dart';
 import 'worker_observability.dart';
 import 'worker_previews_base_config.dart';
@@ -805,28 +806,40 @@ import 'worker_tail_consumer.dart';
 class Worker extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// When the Worker was created.
   late final pulumi.Output<String> createdOn;
+
   /// When the Worker's most recent deployment was created. `null` if the Worker has never been deployed.
   late final pulumi.Output<String> deployedOn;
+
   /// If true, delete the Worker even when other Workers still reference it. Service bindings in those Workers may be left broken. Durable Object namespaces implemented by the deleted Worker are deleted even if other Workers reference them.
   late final pulumi.Output<bool?> force;
+
   /// Whether logpush is enabled for the Worker.
   late final pulumi.Output<bool> logpush;
+
   /// Name of the Worker.
   late final pulumi.Output<String> name;
+
   /// Observability settings for the Worker.
   late final pulumi.Output<WorkerObservability> observability;
+
   /// Template configuration used when creating new Previews for this Worker.
   late final pulumi.Output<WorkerPreviewsBaseConfig> previewsBaseConfig;
+
   /// Other resources that reference the Worker and depend on it existing.
   late final pulumi.Output<WorkerReferences> references;
+
   /// Subdomain settings for the Worker.
   late final pulumi.Output<WorkerSubdomain> subdomain;
+
   /// Tags associated with the Worker.
   late final pulumi.Output<List<String>> tags;
+
   /// Other Workers that should consume logs from the Worker.
   late final pulumi.Output<List<WorkerTailConsumer>> tailConsumers;
+
   /// When the Worker was most recently updated.
   late final pulumi.Output<String> updatedOn;
 
@@ -834,28 +847,53 @@ class Worker extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Worker]. {@macro pulumi_index_worker_worker_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Worker(
-    String name, {
-    WorkerArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'cloudflare:index/worker:Worker',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+  Worker(String name, {WorkerArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'cloudflare:index/worker:Worker',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+      ) {
     accountId = registerOutput<String>('accountId');
     createdOn = registerOutput<String>('createdOn');
     deployedOn = registerOutput<String>('deployedOn');
     force = registerOutput<bool?>('force');
     logpush = registerOutput<bool>('logpush');
     this.name = registerOutput<String>('name');
-    observability = registerOutput<WorkerObservability>('observability', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerObservability.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    previewsBaseConfig = registerOutput<WorkerPreviewsBaseConfig>('previewsBaseConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPreviewsBaseConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    references = registerOutput<WorkerReferences>('references', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerReferences.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subdomain = registerOutput<WorkerSubdomain>('subdomain', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerSubdomain.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<List<String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tailConsumers = registerOutput<List<WorkerTailConsumer>>('tailConsumers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerTailConsumer>(guardedValue, (value) => WorkerTailConsumer.fromMap((value as Map).cast<String, dynamic>())); });
+    observability = registerOutput<WorkerObservability>(
+      'observability',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerObservability.fromMap),
+    );
+    previewsBaseConfig = registerOutput<WorkerPreviewsBaseConfig>(
+      'previewsBaseConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerPreviewsBaseConfig.fromMap),
+    );
+    references = registerOutput<WorkerReferences>(
+      'references',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerReferences.fromMap),
+    );
+    subdomain = registerOutput<WorkerSubdomain>(
+      'subdomain',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerSubdomain.fromMap),
+    );
+    tags = registerOutput<List<String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tailConsumers = registerOutput<List<WorkerTailConsumer>>(
+      'tailConsumers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WorkerTailConsumer.fromMap),
+      ),
+    );
     updatedOn = registerOutput<String>('updatedOn');
   }
 
@@ -878,23 +916,51 @@ class Worker extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/worker:Worker',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/worker:Worker',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdOn = registerOutput<String>('createdOn');
     deployedOn = registerOutput<String>('deployedOn');
     force = registerOutput<bool?>('force');
     logpush = registerOutput<bool>('logpush');
     this.name = registerOutput<String>('name');
-    observability = registerOutput<WorkerObservability>('observability', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerObservability.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    previewsBaseConfig = registerOutput<WorkerPreviewsBaseConfig>('previewsBaseConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPreviewsBaseConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    references = registerOutput<WorkerReferences>('references', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerReferences.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subdomain = registerOutput<WorkerSubdomain>('subdomain', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerSubdomain.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<List<String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tailConsumers = registerOutput<List<WorkerTailConsumer>>('tailConsumers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerTailConsumer>(guardedValue, (value) => WorkerTailConsumer.fromMap((value as Map).cast<String, dynamic>())); });
+    observability = registerOutput<WorkerObservability>(
+      'observability',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerObservability.fromMap),
+    );
+    previewsBaseConfig = registerOutput<WorkerPreviewsBaseConfig>(
+      'previewsBaseConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerPreviewsBaseConfig.fromMap),
+    );
+    references = registerOutput<WorkerReferences>(
+      'references',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerReferences.fromMap),
+    );
+    subdomain = registerOutput<WorkerSubdomain>(
+      'subdomain',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerSubdomain.fromMap),
+    );
+    tags = registerOutput<List<String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tailConsumers = registerOutput<List<WorkerTailConsumer>>(
+      'tailConsumers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WorkerTailConsumer.fromMap),
+      ),
+    );
     updatedOn = registerOutput<String>('updatedOn');
   }
 
@@ -912,13 +978,41 @@ class Worker extends pulumi.CustomResource {
     deployedOn = registerOutput<String>('deployedOn');
     force = registerOutput<bool?>('force');
     logpush = registerOutput<bool>('logpush');
-    this.name = registerOutput<String>('name');
-    observability = registerOutput<WorkerObservability>('observability', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerObservability.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    previewsBaseConfig = registerOutput<WorkerPreviewsBaseConfig>('previewsBaseConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerPreviewsBaseConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    references = registerOutput<WorkerReferences>('references', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerReferences.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    subdomain = registerOutput<WorkerSubdomain>('subdomain', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerSubdomain.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<List<String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tailConsumers = registerOutput<List<WorkerTailConsumer>>('tailConsumers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerTailConsumer>(guardedValue, (value) => WorkerTailConsumer.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    observability = registerOutput<WorkerObservability>(
+      'observability',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerObservability.fromMap),
+    );
+    previewsBaseConfig = registerOutput<WorkerPreviewsBaseConfig>(
+      'previewsBaseConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerPreviewsBaseConfig.fromMap),
+    );
+    references = registerOutput<WorkerReferences>(
+      'references',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerReferences.fromMap),
+    );
+    subdomain = registerOutput<WorkerSubdomain>(
+      'subdomain',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerSubdomain.fromMap),
+    );
+    tags = registerOutput<List<String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tailConsumers = registerOutput<List<WorkerTailConsumer>>(
+      'tailConsumers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WorkerTailConsumer.fromMap),
+      ),
+    );
     updatedOn = registerOutput<String>('updatedOn');
   }
 }

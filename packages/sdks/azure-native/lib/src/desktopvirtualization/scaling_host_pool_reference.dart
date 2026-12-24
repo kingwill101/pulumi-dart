@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Scaling plan reference to hostpool.
-class ScalingHostPoolReference {
+class const ScalingHostPoolReference({
   /// Arm path of referenced hostpool.
-  final pulumi.Input<String?>? hostPoolArmPath;
+  final pulumi.Input<String?>? hostPoolArmPath,
+
   /// Is the scaling plan enabled for this hostpool.
-  final pulumi.Input<bool?>? scalingPlanEnabled;
-
-  /// Creates a new [ScalingHostPoolReference].
-  /// [hostPoolArmPath] Arm path of referenced hostpool.
-  /// [scalingPlanEnabled] Is the scaling plan enabled for this hostpool.
-  const ScalingHostPoolReference({
-    this.hostPoolArmPath,
-    this.scalingPlanEnabled,
-  });
-
+  final pulumi.Input<bool?>? scalingPlanEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostPoolArmPath': ?hostPoolArmPath,
@@ -24,10 +17,16 @@ class ScalingHostPoolReference {
     };
   }
 
-  factory ScalingHostPoolReference.fromMap(Map<String, dynamic> map) {
-    return ScalingHostPoolReference(
-      hostPoolArmPath: (() { final guardedValue = map['hostPoolArmPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scalingPlanEnabled: (() { final guardedValue = map['scalingPlanEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostPoolArmPath: pulumi.decodeOptionalInput(
+        map['hostPoolArmPath'],
+        pulumi.decodeString,
+      ),
+      scalingPlanEnabled: pulumi.decodeOptionalInput(
+        map['scalingPlanEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

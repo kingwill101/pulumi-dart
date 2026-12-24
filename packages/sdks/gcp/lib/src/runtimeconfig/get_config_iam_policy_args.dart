@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfigIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_runtimeconfig_get_config_iam_policy_get_config_iam_policy_args_doc}
-class GetConfigIamPolicyArgs {
+class const GetConfigIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> config;
+  required final pulumi.Input<String> config,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetConfigIamPolicyArgs].
-  /// [config] Used to find the parent resource to bind the IAM policy to
-  /// [project] The ID of the project in which the resource belongs.
-  const GetConfigIamPolicyArgs({
-    required this.config,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'config': config,
-      'project': ?project,
-    };
+    return <String, dynamic>{'config': config, 'project': ?project};
   }
 
-  factory GetConfigIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigIamPolicyArgs(
-      config: pulumi.Input.fromValue(map['config'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      config: pulumi.decodeInput(map['config'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

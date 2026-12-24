@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InvoiceUnitRule {
+class const InvoiceUnitRule({
   /// Set of AWS account IDs included in this invoice unit.
-  final pulumi.Input<List<String>> linkedAccounts;
-
-  /// Creates a new [InvoiceUnitRule].
-  /// [linkedAccounts] Set of AWS account IDs included in this invoice unit.
-  const InvoiceUnitRule({
-    required this.linkedAccounts,
-  });
-
+  required final pulumi.Input<List<String>> linkedAccounts,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'linkedAccounts': linkedAccounts,
-    };
+    return <String, dynamic>{'linkedAccounts': linkedAccounts};
   }
 
-  factory InvoiceUnitRule.fromMap(Map<String, dynamic> map) {
-    return InvoiceUnitRule(
-      linkedAccounts: pulumi.Input.fromValue((map['linkedAccounts'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      linkedAccounts: pulumi.decodeInput(
+        map['linkedAccounts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

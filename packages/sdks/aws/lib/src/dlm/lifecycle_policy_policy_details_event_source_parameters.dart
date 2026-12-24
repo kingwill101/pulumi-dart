@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LifecyclePolicyPolicyDetailsEventSourceParameters {
+class const LifecyclePolicyPolicyDetailsEventSourceParameters({
   /// The snapshot description that can trigger the policy. The description pattern is specified using a regular expression. The policy runs only if a snapshot with a description that matches the specified pattern is shared with your account.
-  final pulumi.Input<String> descriptionRegex;
+  required final pulumi.Input<String> descriptionRegex,
+
   /// The type of event. Currently, only `shareSnapshot` events are supported.
-  final pulumi.Input<String> eventType;
+  required final pulumi.Input<String> eventType,
+
   /// The IDs of the AWS accounts that can trigger policy by sharing snapshots with your account. The policy only runs if one of the specified AWS accounts shares a snapshot with your account.
-  final pulumi.Input<List<String>> snapshotOwners;
-
-  /// Creates a new [LifecyclePolicyPolicyDetailsEventSourceParameters].
-  /// [descriptionRegex] The snapshot description that can trigger the policy. The description pattern is specified using a regular expression. The policy runs only if a snapshot with a description that matches the specified pattern is shared with your account.
-  /// [eventType] The type of event. Currently, only `shareSnapshot` events are supported.
-  /// [snapshotOwners] The IDs of the AWS accounts that can trigger policy by sharing snapshots with your account. The policy only runs if one of the specified AWS accounts shares a snapshot with your account.
-  const LifecyclePolicyPolicyDetailsEventSourceParameters({
-    required this.descriptionRegex,
-    required this.eventType,
-    required this.snapshotOwners,
-  });
-
+  required final pulumi.Input<List<String>> snapshotOwners,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'descriptionRegex': descriptionRegex,
@@ -28,11 +20,17 @@ class LifecyclePolicyPolicyDetailsEventSourceParameters {
     };
   }
 
-  factory LifecyclePolicyPolicyDetailsEventSourceParameters.fromMap(Map<String, dynamic> map) {
-    return LifecyclePolicyPolicyDetailsEventSourceParameters(
-      descriptionRegex: pulumi.Input.fromValue(map['descriptionRegex'] as String),
-      eventType: pulumi.Input.fromValue(map['eventType'] as String),
-      snapshotOwners: pulumi.Input.fromValue((map['snapshotOwners'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      descriptionRegex: pulumi.decodeInput(
+        map['descriptionRegex'],
+        pulumi.decodeString,
+      ),
+      eventType: pulumi.decodeInput(map['eventType'], pulumi.decodeString),
+      snapshotOwners: pulumi.decodeInput(
+        map['snapshotOwners'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

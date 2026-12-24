@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'express_route_connection_response.dart';
 import 'express_route_gateway_args.dart';
 import 'express_route_gateway_properties_response_auto_scale_configuration.dart';
@@ -223,24 +224,38 @@ import 'virtual_hub_id_response.dart';
 class ExpressRouteGateway extends pulumi.CustomResource {
   /// Configures this gateway to accept traffic from non Virtual WAN networks.
   late final pulumi.Output<bool?> allowNonVirtualWanTraffic;
+
   /// Configuration for auto scaling.
-  late final pulumi.Output<ExpressRouteGatewayPropertiesResponseAutoScaleConfiguration?> autoScaleConfiguration;
+  late final pulumi.Output<
+    ExpressRouteGatewayPropertiesResponseAutoScaleConfiguration?
+  >
+  autoScaleConfiguration;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// List of ExpressRoute connections to the ExpressRoute gateway.
-  late final pulumi.Output<List<ExpressRouteConnectionResponse>?> expressRouteConnections;
+  late final pulumi.Output<List<ExpressRouteConnectionResponse>?>
+  expressRouteConnections;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the express route gateway resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
+
   /// The Virtual Hub where the ExpressRoute gateway is or will be deployed.
   late final pulumi.Output<VirtualHubIdResponse> virtualHub;
 
@@ -253,22 +268,53 @@ class ExpressRouteGateway extends pulumi.CustomResource {
     ExpressRouteGatewayArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:ExpressRouteGateway',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowNonVirtualWanTraffic = registerOutput<bool?>('allowNonVirtualWanTraffic');
-    autoScaleConfiguration = registerOutput<ExpressRouteGatewayPropertiesResponseAutoScaleConfiguration?>('autoScaleConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExpressRouteGatewayPropertiesResponseAutoScaleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure-native:network:ExpressRouteGateway',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowNonVirtualWanTraffic = registerOutput<bool?>(
+      'allowNonVirtualWanTraffic',
+    );
+    autoScaleConfiguration =
+        registerOutput<
+          ExpressRouteGatewayPropertiesResponseAutoScaleConfiguration?
+        >(
+          'autoScaleConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ExpressRouteGatewayPropertiesResponseAutoScaleConfiguration.fromMap,
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
-    expressRouteConnections = registerOutput<List<ExpressRouteConnectionResponse>?>('expressRouteConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressRouteConnectionResponse>(guardedValue, (value) => ExpressRouteConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    expressRouteConnections =
+        registerOutput<List<ExpressRouteConnectionResponse>?>(
+          'expressRouteConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ExpressRouteConnectionResponse.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    virtualHub = registerOutput<VirtualHubIdResponse>('virtualHub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualHubIdResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualHub = registerOutput<VirtualHubIdResponse>(
+      'virtualHub',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualHubIdResponse.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ExpressRouteGateway] resource.
@@ -280,16 +326,47 @@ class ExpressRouteGateway extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowNonVirtualWanTraffic = registerOutput<bool?>('allowNonVirtualWanTraffic');
-    autoScaleConfiguration = registerOutput<ExpressRouteGatewayPropertiesResponseAutoScaleConfiguration?>('autoScaleConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExpressRouteGatewayPropertiesResponseAutoScaleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allowNonVirtualWanTraffic = registerOutput<bool?>(
+      'allowNonVirtualWanTraffic',
+    );
+    autoScaleConfiguration =
+        registerOutput<
+          ExpressRouteGatewayPropertiesResponseAutoScaleConfiguration?
+        >(
+          'autoScaleConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ExpressRouteGatewayPropertiesResponseAutoScaleConfiguration.fromMap,
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
-    expressRouteConnections = registerOutput<List<ExpressRouteConnectionResponse>?>('expressRouteConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressRouteConnectionResponse>(guardedValue, (value) => ExpressRouteConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    expressRouteConnections =
+        registerOutput<List<ExpressRouteConnectionResponse>?>(
+          'expressRouteConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ExpressRouteConnectionResponse.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    virtualHub = registerOutput<VirtualHubIdResponse>('virtualHub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualHubIdResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualHub = registerOutput<VirtualHubIdResponse>(
+      'virtualHub',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VirtualHubIdResponse.fromMap),
+    );
   }
 }

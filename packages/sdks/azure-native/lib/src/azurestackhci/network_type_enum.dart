@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the network
-enum NetworkTypeEnum implements pulumi.PulumiEnum<String> {
+enum NetworkTypeEnum(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNAT("NAT"),
   valueTransparent("Transparent"),
   valueL2Bridge("L2Bridge"),
@@ -12,16 +13,16 @@ enum NetworkTypeEnum implements pulumi.PulumiEnum<String> {
   valueInternal("Internal"),
   valueMirrored("Mirrored");
 
-  const NetworkTypeEnum(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NetworkTypeEnum fromValue(String value) {
-    for (final item in NetworkTypeEnum.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NetworkTypeEnum value: $value');
-  }
+  static NetworkTypeEnum fromValue(String value) => switch (value) {
+    "NAT" => .valueNAT,
+    "Transparent" => .valueTransparent,
+    "L2Bridge" => .valueL2Bridge,
+    "L2Tunnel" => .valueL2Tunnel,
+    "ICS" => .valueICS,
+    "Private" => .valuePrivate,
+    "Overlay" => .valueOverlay,
+    "Internal" => .valueInternal,
+    "Mirrored" => .valueMirrored,
+    _ => throw ArgumentError('Unknown NetworkTypeEnum value: $value'),
+  };
 }

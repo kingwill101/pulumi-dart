@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustDnsLocationMaxTtl {
+class const GetZeroTrustDnsLocationMaxTtl({
   /// `inherit` uses the account `maxTtlSecs`. `override` uses this location's `ttlSecs`. `disabled` leaves returned TTLs unchanged.
   /// Available values: "inherit", "override", "disabled".
-  final pulumi.Input<String> mode;
+  required final pulumi.Input<String> mode,
+
   /// Location-specific cap on DNS response TTLs, in seconds. Required when `mode` is `override`. Must be omitted when `mode` is `inherit` or `disabled`.
-  final pulumi.Input<int> ttlSecs;
-
-  /// Creates a new [GetZeroTrustDnsLocationMaxTtl].
-  /// [mode] `inherit` uses the account `maxTtlSecs`. `override` uses this location's `ttlSecs`. `disabled` leaves returned TTLs unchanged.
-  /// [ttlSecs] Location-specific cap on DNS response TTLs, in seconds. Required when `mode` is `override`. Must be omitted when `mode` is `inherit` or `disabled`.
-  const GetZeroTrustDnsLocationMaxTtl({
-    required this.mode,
-    required this.ttlSecs,
-  });
-
+  required final pulumi.Input<int> ttlSecs,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': mode,
-      'ttlSecs': ttlSecs,
-    };
+    return <String, dynamic>{'mode': mode, 'ttlSecs': ttlSecs};
   }
 
-  factory GetZeroTrustDnsLocationMaxTtl.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDnsLocationMaxTtl(
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-      ttlSecs: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['ttlSecs'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeInput(map['mode'], pulumi.decodeString),
+      ttlSecs: pulumi.decodeInput(map['ttlSecs'], pulumi.decodeInt),
     );
   }
 }

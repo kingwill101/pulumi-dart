@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGroup.
 /// {@endtemplate}
 /// {@macro pulumi_migrationcenter_v1alpha1_get_group_migrationcenter_v1alpha1_args_doc}
-class GetGroupMigrationcenterV1alpha1Args {
-  final pulumi.Input<String> groupId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetGroupMigrationcenterV1alpha1Args].
-  /// [groupId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetGroupMigrationcenterV1alpha1Args({
-    required this.groupId,
-    required this.location,
-    this.project,
-  });
-
+class const GetGroupMigrationcenterV1alpha1Args({
+  required final pulumi.Input<String> groupId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupId': groupId,
@@ -29,11 +19,11 @@ class GetGroupMigrationcenterV1alpha1Args {
     };
   }
 
-  factory GetGroupMigrationcenterV1alpha1Args.fromMap(Map<String, dynamic> map) {
-    return GetGroupMigrationcenterV1alpha1Args(
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

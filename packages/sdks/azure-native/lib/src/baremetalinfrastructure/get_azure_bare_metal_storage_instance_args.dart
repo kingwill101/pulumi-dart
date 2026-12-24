@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAzureBareMetalStorageInstance.
 /// {@endtemplate}
 /// {@macro pulumi_baremetalinfrastructure_get_azure_bare_metal_storage_instance_args_doc}
-class GetAzureBareMetalStorageInstanceArgs {
+class const GetAzureBareMetalStorageInstanceArgs({
   /// Name of the Azure Bare Metal Storage Instance, also known as the ResourceName.
-  final pulumi.Input<String> azureBareMetalStorageInstanceName;
+  required final pulumi.Input<String> azureBareMetalStorageInstanceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAzureBareMetalStorageInstanceArgs].
-  /// [azureBareMetalStorageInstanceName] Name of the Azure Bare Metal Storage Instance, also known as the ResourceName.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAzureBareMetalStorageInstanceArgs({
-    required this.azureBareMetalStorageInstanceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureBareMetalStorageInstanceName': azureBareMetalStorageInstanceName,
@@ -27,10 +20,16 @@ class GetAzureBareMetalStorageInstanceArgs {
     };
   }
 
-  factory GetAzureBareMetalStorageInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetAzureBareMetalStorageInstanceArgs(
-      azureBareMetalStorageInstanceName: pulumi.Input.fromValue(map['azureBareMetalStorageInstanceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureBareMetalStorageInstanceName: pulumi.decodeInput(
+        map['azureBareMetalStorageInstanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

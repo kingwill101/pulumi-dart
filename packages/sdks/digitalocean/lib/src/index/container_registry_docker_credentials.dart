@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'container_registry_docker_credentials_args.dart';
 import 'container_registry_docker_credentials_state.dart';
 
@@ -474,12 +475,16 @@ import 'container_registry_docker_credentials_state.dart';
 class ContainerRegistryDockerCredentials extends pulumi.CustomResource {
   /// The date and time the registry access token will expire.
   late final pulumi.Output<String> credentialExpirationTime;
+
   /// Credentials for the container registry.
   late final pulumi.Output<String> dockerCredentials;
+
   /// The amount of time to pass before the Docker credentials expire in seconds. Defaults to 1576800000, or roughly 50 years. Must be greater than 0 and less than 1576800000.
   late final pulumi.Output<int?> expirySeconds;
+
   /// The name of the container registry.
   late final pulumi.Output<String> registryName;
+
   /// Allow for write access to the container registry. Defaults to false.
   late final pulumi.Output<bool?> write;
 
@@ -492,14 +497,19 @@ class ContainerRegistryDockerCredentials extends pulumi.CustomResource {
     ContainerRegistryDockerCredentialsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/containerRegistryDockerCredentials:ContainerRegistryDockerCredentials',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-          additionalSecretOutputs: const ['dockerCredentials'],
-        ) {
-    credentialExpirationTime = registerOutput<String>('credentialExpirationTime');
-    dockerCredentials = registerOutput<String>('dockerCredentials', isSecret: true);
+         'digitalocean:index/containerRegistryDockerCredentials:ContainerRegistryDockerCredentials',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+         additionalSecretOutputs: const ['dockerCredentials'],
+       ) {
+    credentialExpirationTime = registerOutput<String>(
+      'credentialExpirationTime',
+    );
+    dockerCredentials = registerOutput<String>(
+      'dockerCredentials',
+      isSecret: true,
+    );
     expirySeconds = registerOutput<int?>('expirySeconds');
     registryName = registerOutput<String>('registryName');
     write = registerOutput<bool?>('write');
@@ -524,13 +534,18 @@ class ContainerRegistryDockerCredentials extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/containerRegistryDockerCredentials:ContainerRegistryDockerCredentials',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    credentialExpirationTime = registerOutput<String>('credentialExpirationTime');
-    dockerCredentials = registerOutput<String>('dockerCredentials', isSecret: true);
+         'digitalocean:index/containerRegistryDockerCredentials:ContainerRegistryDockerCredentials',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    credentialExpirationTime = registerOutput<String>(
+      'credentialExpirationTime',
+    );
+    dockerCredentials = registerOutput<String>(
+      'dockerCredentials',
+      isSecret: true,
+    );
     expirySeconds = registerOutput<int?>('expirySeconds');
     registryName = registerOutput<String>('registryName');
     write = registerOutput<bool?>('write');
@@ -543,11 +558,16 @@ class ContainerRegistryDockerCredentials extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['dockerCredentials'],
+        additionalSecretOutputs: const ['dockerCredentials'],
         isResourceReference: true,
       ) {
-    credentialExpirationTime = registerOutput<String>('credentialExpirationTime');
-    dockerCredentials = registerOutput<String>('dockerCredentials', isSecret: true);
+    credentialExpirationTime = registerOutput<String>(
+      'credentialExpirationTime',
+    );
+    dockerCredentials = registerOutput<String>(
+      'dockerCredentials',
+      isSecret: true,
+    );
     expirySeconds = registerOutput<int?>('expirySeconds');
     registryName = registerOutput<String>('registryName');
     write = registerOutput<bool?>('write');

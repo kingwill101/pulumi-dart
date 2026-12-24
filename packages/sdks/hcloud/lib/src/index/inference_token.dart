@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'inference_token_args.dart';
 import 'inference_token_cost_cap.dart';
 import 'inference_token_state.dart';
@@ -212,14 +213,19 @@ import 'inference_token_state.dart';
 class InferenceToken extends pulumi.CustomResource {
   /// Monthly cost cap of the Inference Token.
   late final pulumi.Output<InferenceTokenCostCap> costCap;
+
   /// Name of the Inference Token Type.
   late final pulumi.Output<String> inferenceTokenType;
+
   /// Key of the Inference Token.
   late final pulumi.Output<String> key;
+
   /// Prefix of the Inference Token key.
   late final pulumi.Output<String> keyPrefix;
+
   /// User-defined [labels](https://docs.hetzner.cloud/reference/cloud#labels) (key-value pairs) for the resource.
   late final pulumi.Output<Map<String, String>> labels;
+
   /// Name of the Inference Token.
   late final pulumi.Output<String> name;
 
@@ -232,17 +238,27 @@ class InferenceToken extends pulumi.CustomResource {
     InferenceTokenArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/inferenceToken:InferenceToken',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-          additionalSecretOutputs: const ['key'],
-        ) {
-    costCap = registerOutput<InferenceTokenCostCap>('costCap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InferenceTokenCostCap.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'hcloud:index/inferenceToken:InferenceToken',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+         additionalSecretOutputs: const ['key'],
+       ) {
+    costCap = registerOutput<InferenceTokenCostCap>(
+      'costCap',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InferenceTokenCostCap.fromMap),
+    );
     inferenceTokenType = registerOutput<String>('inferenceTokenType');
     key = registerOutput<String>('key', isSecret: true);
     keyPrefix = registerOutput<String>('keyPrefix');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -265,16 +281,26 @@ class InferenceToken extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/inferenceToken:InferenceToken',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    costCap = registerOutput<InferenceTokenCostCap>('costCap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InferenceTokenCostCap.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'hcloud:index/inferenceToken:InferenceToken',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    costCap = registerOutput<InferenceTokenCostCap>(
+      'costCap',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InferenceTokenCostCap.fromMap),
+    );
     inferenceTokenType = registerOutput<String>('inferenceTokenType');
     key = registerOutput<String>('key', isSecret: true);
     keyPrefix = registerOutput<String>('keyPrefix');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -285,14 +311,24 @@ class InferenceToken extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['key'],
+        additionalSecretOutputs: const ['key'],
         isResourceReference: true,
       ) {
-    costCap = registerOutput<InferenceTokenCostCap>('costCap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InferenceTokenCostCap.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    costCap = registerOutput<InferenceTokenCostCap>(
+      'costCap',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InferenceTokenCostCap.fromMap),
+    );
     inferenceTokenType = registerOutput<String>('inferenceTokenType');
     key = registerOutput<String>('key', isSecret: true);
     keyPrefix = registerOutput<String>('keyPrefix');
-    labels = registerOutput<Map<String, String>>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    labels = registerOutput<Map<String, String>>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
   }
 }

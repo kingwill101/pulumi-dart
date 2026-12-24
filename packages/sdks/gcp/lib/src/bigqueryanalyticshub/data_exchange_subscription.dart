@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_exchange_subscription_args.dart';
 import 'data_exchange_subscription_destination_dataset.dart';
 import 'data_exchange_subscription_linked_dataset_map.dart';
@@ -731,14 +732,19 @@ import 'data_exchange_subscription_state.dart';
 class DataExchangeSubscription extends pulumi.CustomResource {
   /// Timestamp when the subscription was created.
   late final pulumi.Output<String> creationTime;
+
   /// Output only. Resource name of the source Data Exchange. e.g. projects/123/locations/us/dataExchanges/456
   late final pulumi.Output<String> dataExchange;
+
   /// The ID of the data exchange. Must contain only Unicode letters, numbers (0-9), underscores (_). Should not use characters that require URL-escaping, or characters outside of ASCII, spaces.
   late final pulumi.Output<String> dataExchangeId;
+
   /// The name of the location of the Data Exchange.
   late final pulumi.Output<String> dataExchangeLocation;
+
   /// The ID of the Google Cloud project where the Data Exchange is located.
   late final pulumi.Output<String> dataExchangeProject;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -746,45 +752,63 @@ class DataExchangeSubscription extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// BigQuery destination dataset to create for the subscriber.
   /// Structure is documented below.
-  late final pulumi.Output<DataExchangeSubscriptionDestinationDataset?> destinationDataset;
+  late final pulumi.Output<DataExchangeSubscriptionDestinationDataset?>
+  destinationDataset;
+
   /// Timestamp when the subscription was last modified.
   late final pulumi.Output<String> lastModifyTime;
+
   /// Output only. Map of listing resource names to associated linked resource,
   /// e.g. projects/123/locations/us/dataExchanges/456/listings/789 &gt; projects/123/datasets/my_dataset
   /// For Data Exchange subscriptions, this map may contain multiple entries if the Data Exchange has multiple listings.
   /// Structure is documented below.
-  late final pulumi.Output<List<DataExchangeSubscriptionLinkedDatasetMap>> linkedDatasetMaps;
+  late final pulumi.Output<List<DataExchangeSubscriptionLinkedDatasetMap>>
+  linkedDatasetMaps;
+
   /// Output only. Linked resources created in the subscription. Only contains values if state = STATE_ACTIVE.
   /// Structure is documented below.
-  late final pulumi.Output<List<DataExchangeSubscriptionLinkedResource>> linkedResources;
+  late final pulumi.Output<List<DataExchangeSubscriptionLinkedResource>>
+  linkedResources;
+
   /// The geographic location where the Subscription (and its linked dataset) should reside.
   /// This is the subscriber's desired location for the created resources.
   /// See https://cloud.google.com/bigquery/docs/locations for supported locations.
   late final pulumi.Output<String> location;
+
   /// Output only. By default, false. If true, the Subscriber agreed to the email sharing mandate that is enabled for DataExchange/Listing.
   late final pulumi.Output<bool> logLinkedDatasetQueryUserEmail;
+
   /// The resource name of the subscription. e.g. "projects/myproject/locations/us/subscriptions/123"
   late final pulumi.Output<String> name;
+
   /// Display name of the project of this subscription.
   late final pulumi.Output<String> organizationDisplayName;
+
   /// Organization of the project this subscription belongs to.
   late final pulumi.Output<String> organizationId;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Controls when the subscription is automatically refreshed by the provider.
   /// * `ON_READ`: Default value if not specified. The subscription will be refreshed every time Terraform performs a read operation (e.g., `pulumi preview`, `pulumi up`, `terraform refresh`). This ensures the state is always up-to-date.
   /// * `ON_STALE`: The subscription will only be refreshed when its reported `state` (an output-only field from the API) is `STATE_STALE` during a Terraform read operation.
   /// * `NEVER`: The provider will not automatically refresh the subscription.
   late final pulumi.Output<String?> refreshPolicy;
+
   /// Listing shared asset type.
   late final pulumi.Output<String> resourceType;
+
   /// Current state of the subscription.
   late final pulumi.Output<String> state;
+
   /// Email of the subscriber.
   late final pulumi.Output<String?> subscriberContact;
+
   /// Name of the subscription to create.
   late final pulumi.Output<String> subscriptionId;
 
@@ -797,23 +821,52 @@ class DataExchangeSubscription extends pulumi.CustomResource {
     DataExchangeSubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigqueryanalyticshub/dataExchangeSubscription:DataExchangeSubscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:bigqueryanalyticshub/dataExchangeSubscription:DataExchangeSubscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     creationTime = registerOutput<String>('creationTime');
     dataExchange = registerOutput<String>('dataExchange');
     dataExchangeId = registerOutput<String>('dataExchangeId');
     dataExchangeLocation = registerOutput<String>('dataExchangeLocation');
     dataExchangeProject = registerOutput<String>('dataExchangeProject');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    destinationDataset = registerOutput<DataExchangeSubscriptionDestinationDataset?>('destinationDataset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataExchangeSubscriptionDestinationDataset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationDataset =
+        registerOutput<DataExchangeSubscriptionDestinationDataset?>(
+          'destinationDataset',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataExchangeSubscriptionDestinationDataset.fromMap,
+          ),
+        );
     lastModifyTime = registerOutput<String>('lastModifyTime');
-    linkedDatasetMaps = registerOutput<List<DataExchangeSubscriptionLinkedDatasetMap>>('linkedDatasetMaps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataExchangeSubscriptionLinkedDatasetMap>(guardedValue, (value) => DataExchangeSubscriptionLinkedDatasetMap.fromMap((value as Map).cast<String, dynamic>())); });
-    linkedResources = registerOutput<List<DataExchangeSubscriptionLinkedResource>>('linkedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataExchangeSubscriptionLinkedResource>(guardedValue, (value) => DataExchangeSubscriptionLinkedResource.fromMap((value as Map).cast<String, dynamic>())); });
+    linkedDatasetMaps =
+        registerOutput<List<DataExchangeSubscriptionLinkedDatasetMap>>(
+          'linkedDatasetMaps',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataExchangeSubscriptionLinkedDatasetMap.fromMap,
+            ),
+          ),
+        );
+    linkedResources =
+        registerOutput<List<DataExchangeSubscriptionLinkedResource>>(
+          'linkedResources',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataExchangeSubscriptionLinkedResource.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String>('location');
-    logLinkedDatasetQueryUserEmail = registerOutput<bool>('logLinkedDatasetQueryUserEmail');
+    logLinkedDatasetQueryUserEmail = registerOutput<bool>(
+      'logLinkedDatasetQueryUserEmail',
+    );
     this.name = registerOutput<String>('name');
     organizationDisplayName = registerOutput<String>('organizationDisplayName');
     organizationId = registerOutput<String>('organizationId');
@@ -844,23 +897,52 @@ class DataExchangeSubscription extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigqueryanalyticshub/dataExchangeSubscription:DataExchangeSubscription',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:bigqueryanalyticshub/dataExchangeSubscription:DataExchangeSubscription',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     creationTime = registerOutput<String>('creationTime');
     dataExchange = registerOutput<String>('dataExchange');
     dataExchangeId = registerOutput<String>('dataExchangeId');
     dataExchangeLocation = registerOutput<String>('dataExchangeLocation');
     dataExchangeProject = registerOutput<String>('dataExchangeProject');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    destinationDataset = registerOutput<DataExchangeSubscriptionDestinationDataset?>('destinationDataset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataExchangeSubscriptionDestinationDataset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationDataset =
+        registerOutput<DataExchangeSubscriptionDestinationDataset?>(
+          'destinationDataset',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataExchangeSubscriptionDestinationDataset.fromMap,
+          ),
+        );
     lastModifyTime = registerOutput<String>('lastModifyTime');
-    linkedDatasetMaps = registerOutput<List<DataExchangeSubscriptionLinkedDatasetMap>>('linkedDatasetMaps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataExchangeSubscriptionLinkedDatasetMap>(guardedValue, (value) => DataExchangeSubscriptionLinkedDatasetMap.fromMap((value as Map).cast<String, dynamic>())); });
-    linkedResources = registerOutput<List<DataExchangeSubscriptionLinkedResource>>('linkedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataExchangeSubscriptionLinkedResource>(guardedValue, (value) => DataExchangeSubscriptionLinkedResource.fromMap((value as Map).cast<String, dynamic>())); });
+    linkedDatasetMaps =
+        registerOutput<List<DataExchangeSubscriptionLinkedDatasetMap>>(
+          'linkedDatasetMaps',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataExchangeSubscriptionLinkedDatasetMap.fromMap,
+            ),
+          ),
+        );
+    linkedResources =
+        registerOutput<List<DataExchangeSubscriptionLinkedResource>>(
+          'linkedResources',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataExchangeSubscriptionLinkedResource.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String>('location');
-    logLinkedDatasetQueryUserEmail = registerOutput<bool>('logLinkedDatasetQueryUserEmail');
+    logLinkedDatasetQueryUserEmail = registerOutput<bool>(
+      'logLinkedDatasetQueryUserEmail',
+    );
     this.name = registerOutput<String>('name');
     organizationDisplayName = registerOutput<String>('organizationDisplayName');
     organizationId = registerOutput<String>('organizationId');
@@ -887,13 +969,42 @@ class DataExchangeSubscription extends pulumi.CustomResource {
     dataExchangeLocation = registerOutput<String>('dataExchangeLocation');
     dataExchangeProject = registerOutput<String>('dataExchangeProject');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    destinationDataset = registerOutput<DataExchangeSubscriptionDestinationDataset?>('destinationDataset', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataExchangeSubscriptionDestinationDataset.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destinationDataset =
+        registerOutput<DataExchangeSubscriptionDestinationDataset?>(
+          'destinationDataset',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DataExchangeSubscriptionDestinationDataset.fromMap,
+          ),
+        );
     lastModifyTime = registerOutput<String>('lastModifyTime');
-    linkedDatasetMaps = registerOutput<List<DataExchangeSubscriptionLinkedDatasetMap>>('linkedDatasetMaps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataExchangeSubscriptionLinkedDatasetMap>(guardedValue, (value) => DataExchangeSubscriptionLinkedDatasetMap.fromMap((value as Map).cast<String, dynamic>())); });
-    linkedResources = registerOutput<List<DataExchangeSubscriptionLinkedResource>>('linkedResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataExchangeSubscriptionLinkedResource>(guardedValue, (value) => DataExchangeSubscriptionLinkedResource.fromMap((value as Map).cast<String, dynamic>())); });
+    linkedDatasetMaps =
+        registerOutput<List<DataExchangeSubscriptionLinkedDatasetMap>>(
+          'linkedDatasetMaps',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataExchangeSubscriptionLinkedDatasetMap.fromMap,
+            ),
+          ),
+        );
+    linkedResources =
+        registerOutput<List<DataExchangeSubscriptionLinkedResource>>(
+          'linkedResources',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataExchangeSubscriptionLinkedResource.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String>('location');
-    logLinkedDatasetQueryUserEmail = registerOutput<bool>('logLinkedDatasetQueryUserEmail');
-    this.name = registerOutput<String>('name');
+    logLinkedDatasetQueryUserEmail = registerOutput<bool>(
+      'logLinkedDatasetQueryUserEmail',
+    );
+    name = registerOutput<String>('name');
     organizationDisplayName = registerOutput<String>('organizationDisplayName');
     organizationId = registerOutput<String>('organizationId');
     project = registerOutput<String>('project');

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessPolicyIncludeEmailDomain {
+class const ZeroTrustAccessPolicyIncludeEmailDomain({
   /// The email domain to match.
-  final pulumi.Input<String> domain;
-
-  /// Creates a new [ZeroTrustAccessPolicyIncludeEmailDomain].
-  /// [domain] The email domain to match.
-  const ZeroTrustAccessPolicyIncludeEmailDomain({
-    required this.domain,
-  });
-
+  required final pulumi.Input<String> domain,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domain': domain,
-    };
+    return <String, dynamic>{'domain': domain};
   }
 
-  factory ZeroTrustAccessPolicyIncludeEmailDomain.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessPolicyIncludeEmailDomain(
-      domain: pulumi.Input.fromValue(map['domain'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(domain: pulumi.decodeInput(map['domain'], pulumi.decodeString));
   }
 }

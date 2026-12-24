@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Day of the week to run assessment.
-enum AssessmentDayOfWeek implements pulumi.PulumiEnum<String> {
+enum AssessmentDayOfWeek(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueMonday("Monday"),
   valueTuesday("Tuesday"),
   valueWednesday("Wednesday"),
@@ -10,16 +11,14 @@ enum AssessmentDayOfWeek implements pulumi.PulumiEnum<String> {
   valueSaturday("Saturday"),
   valueSunday("Sunday");
 
-  const AssessmentDayOfWeek(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AssessmentDayOfWeek fromValue(String value) {
-    for (final item in AssessmentDayOfWeek.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AssessmentDayOfWeek value: $value');
-  }
+  static AssessmentDayOfWeek fromValue(String value) => switch (value) {
+    "Monday" => .valueMonday,
+    "Tuesday" => .valueTuesday,
+    "Wednesday" => .valueWednesday,
+    "Thursday" => .valueThursday,
+    "Friday" => .valueFriday,
+    "Saturday" => .valueSaturday,
+    "Sunday" => .valueSunday,
+    _ => throw ArgumentError('Unknown AssessmentDayOfWeek value: $value'),
+  };
 }

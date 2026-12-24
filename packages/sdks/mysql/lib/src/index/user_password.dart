@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_password_args.dart';
 import 'user_password_state.dart';
 
@@ -161,12 +162,16 @@ import 'user_password_state.dart';
 class UserPassword extends pulumi.CustomResource {
   /// The encrypted password, base64 encoded.
   late final pulumi.Output<String> encryptedPassword;
+
   /// The source host of the user. Defaults to `localhost`.
   late final pulumi.Output<String?> host;
+
   /// The fingerprint of the PGP key used to encrypt the password
   late final pulumi.Output<String> keyFingerprint;
+
   /// Either a base-64 encoded PGP public key, or a keybase username in the form `keybase:some_person_that_exists`.
   late final pulumi.Output<String> pgpKey;
+
   /// The IAM user to associate with this access key.
   late final pulumi.Output<String> user;
 
@@ -179,11 +184,11 @@ class UserPassword extends pulumi.CustomResource {
     UserPasswordArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'mysql:index/userPassword:UserPassword',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '3.3.4').merge(options),
-        ) {
+         'mysql:index/userPassword:UserPassword',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '3.3.4').merge(options),
+       ) {
     encryptedPassword = registerOutput<String>('encryptedPassword');
     host = registerOutput<String?>('host');
     keyFingerprint = registerOutput<String>('keyFingerprint');
@@ -210,11 +215,11 @@ class UserPassword extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'mysql:index/userPassword:UserPassword',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'mysql:index/userPassword:UserPassword',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     encryptedPassword = registerOutput<String>('encryptedPassword');
     host = registerOutput<String?>('host');
     keyFingerprint = registerOutput<String>('keyFingerprint');

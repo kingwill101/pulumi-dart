@@ -1,35 +1,40 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'canary_response.dart';
 import 'standard_response.dart';
 
 /// Strategy contains deployment strategy information.
-class StrategyResponse {
+class const StrategyResponse({
   /// Canary deployment strategy provides progressive percentage based deployments to a Target.
-  final pulumi.Input<CanaryResponse> canary;
+  required final pulumi.Input<CanaryResponse> canary,
+
   /// Standard deployment strategy executes a single deploy and allows verifying the deployment.
-  final pulumi.Input<StandardResponse> standard;
-
-  /// Creates a new [StrategyResponse].
-  /// [canary] Canary deployment strategy provides progressive percentage based deployments to a Target.
-  /// [standard] Standard deployment strategy executes a single deploy and allows verifying the deployment.
-  const StrategyResponse({
-    required this.canary,
-    required this.standard,
-  });
-
+  required final pulumi.Input<StandardResponse> standard,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'canary': pulumi.Input.mapInputValue<CanaryResponse, Map<String, dynamic>>(canary, (value) => value.toMap()),
-      'standard': pulumi.Input.mapInputValue<StandardResponse, Map<String, dynamic>>(standard, (value) => value.toMap()),
+      'canary':
+          pulumi.Input.mapInputValue<CanaryResponse, Map<String, dynamic>>(
+            canary,
+            (value) => value.toMap(),
+          ),
+      'standard':
+          pulumi.Input.mapInputValue<StandardResponse, Map<String, dynamic>>(
+            standard,
+            (value) => value.toMap(),
+          ),
     };
   }
 
-  factory StrategyResponse.fromMap(Map<String, dynamic> map) {
-    return StrategyResponse(
-      canary: pulumi.Input.fromValue(CanaryResponse.fromMap((map['canary']! as Map).cast<String, dynamic>())),
-      standard: pulumi.Input.fromValue(StandardResponse.fromMap((map['standard']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      canary: pulumi.decodeObjectInput(map['canary'], CanaryResponse.fromMap),
+      standard: pulumi.decodeObjectInput(
+        map['standard'],
+        StandardResponse.fromMap,
+      ),
     );
   }
 }

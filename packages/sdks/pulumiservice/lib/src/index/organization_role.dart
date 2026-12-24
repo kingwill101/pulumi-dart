@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_role_args.dart';
 
 /// A custom (fine-grained) role defined on a Pulumi Cloud organization. Custom roles allow precise permission control beyond the built-in `admin` / `member` / `billing-manager` roles. Assign them to members via the `OrganizationMember.roleId` field or to teams via `TeamRoleAssignment`.
@@ -1293,10 +1294,13 @@ import 'organization_role_args.dart';
 class OrganizationRole extends pulumi.CustomResource {
   /// Human-readable description of what the role grants.
   late final pulumi.Output<String?> description;
+
   /// The role's display name, up to 100 bytes. Must be unique within the organization. If omitted, Pulumi generates a name from the resource's logical name plus a random suffix, or follows the stack's [autonaming configuration](https://www.pulumi.com/docs/iac/concepts/resources/names/#autonaming).
   late final pulumi.Output<String> name;
+
   /// The Pulumi Cloud organization name.
   late final pulumi.Output<String> organizationName;
+
   /// The role's permission descriptor tree.
   ///
   /// **Build this with the helper functions.** They construct the tree for you and validate it before anything reaches Pulumi Cloud:
@@ -1310,10 +1314,13 @@ class OrganizationRole extends pulumi.CustomResource {
   ///
   /// Note: the helpers' output requires pulumi 3.235.0 or later (pulumi/pulumi#22834). Earlier runtimes drop part of it at the SDK boundary; the Python SDK pins the minimum runtime version automatically.
   late final pulumi.Output<Map<String, dynamic>> permissions;
+
   /// The resource type the role's permissions apply to. Defaults to `global` (the org-wide role that can be assigned to members and teams). Other valid values: `stack`, `environment`, `insights-account`.
   late final pulumi.Output<String?> resourceType;
+
   /// The unique identifier of the custom role.
   late final pulumi.Output<String> roleId;
+
   /// The service-maintained version number that increments on every update.
   late final pulumi.Output<int> version;
 
@@ -1326,15 +1333,22 @@ class OrganizationRole extends pulumi.CustomResource {
     OrganizationRoleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:index:OrganizationRole',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(replaceOnChanges: ['organizationName']).merge(options),
-        ) {
+         'pulumiservice:index:OrganizationRole',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(replaceOnChanges: ['organizationName'])
+             .merge(options),
+       ) {
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     organizationName = registerOutput<String>('organizationName');
-    permissions = registerOutput<Map<String, dynamic>>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, dynamic>(); });
+    permissions = registerOutput<Map<String, dynamic>>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+    );
     resourceType = registerOutput<String?>('resourceType');
     roleId = registerOutput<String>('roleId');
     version = registerOutput<int>('version');
@@ -1350,9 +1364,15 @@ class OrganizationRole extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organizationName = registerOutput<String>('organizationName');
-    permissions = registerOutput<Map<String, dynamic>>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, dynamic>(); });
+    permissions = registerOutput<Map<String, dynamic>>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+    );
     resourceType = registerOutput<String?>('resourceType');
     roleId = registerOutput<String>('roleId');
     version = registerOutput<int>('version');

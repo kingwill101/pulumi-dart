@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Metadata of the data record
-class TopicMetadataEntity {
+class const TopicMetadataEntity({
   /// Resource name of the record
-  final pulumi.Input<String?>? resourceName;
+  final pulumi.Input<String?>? resourceName,
+
   /// Self lookup url
-  final pulumi.Input<String?>? self;
-
-  /// Creates a new [TopicMetadataEntity].
-  /// [resourceName] Resource name of the record
-  /// [self] Self lookup url
-  const TopicMetadataEntity({
-    this.resourceName,
-    this.self,
-  });
-
+  final pulumi.Input<String?>? self,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceName': ?resourceName,
-      'self': ?self,
-    };
+    return <String, dynamic>{'resourceName': ?resourceName, 'self': ?self};
   }
 
-  factory TopicMetadataEntity.fromMap(Map<String, dynamic> map) {
-    return TopicMetadataEntity(
-      resourceName: (() { final guardedValue = map['resourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      self: (() { final guardedValue = map['self']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceName: pulumi.decodeOptionalInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      self: pulumi.decodeOptionalInput(map['self'], pulumi.decodeString),
     );
   }
 }

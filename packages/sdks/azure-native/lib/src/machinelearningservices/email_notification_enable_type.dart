@@ -1,21 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enum to determine the email notification type.
-enum EmailNotificationEnableType implements pulumi.PulumiEnum<String> {
+enum EmailNotificationEnableType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   jobCompleted("JobCompleted"),
   jobFailed("JobFailed"),
   jobCancelled("JobCancelled");
 
-  const EmailNotificationEnableType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EmailNotificationEnableType fromValue(String value) {
-    for (final item in EmailNotificationEnableType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EmailNotificationEnableType value: $value');
-  }
+  static EmailNotificationEnableType fromValue(String value) => switch (value) {
+    "JobCompleted" => .jobCompleted,
+    "JobFailed" => .jobFailed,
+    "JobCancelled" => .jobCancelled,
+    _ => throw ArgumentError(
+      'Unknown EmailNotificationEnableType value: $value',
+    ),
+  };
 }

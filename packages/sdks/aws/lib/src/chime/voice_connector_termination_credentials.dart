@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'voice_connector_termination_credentials_args.dart';
 import 'voice_connector_termination_credentials_credential.dart';
 import 'voice_connector_termination_credentials_state.dart';
@@ -298,9 +299,12 @@ import 'voice_connector_termination_credentials_state.dart';
 /// ```
 class VoiceConnectorTerminationCredentials extends pulumi.CustomResource {
   /// List of termination SIP credentials.
-  late final pulumi.Output<List<VoiceConnectorTerminationCredentialsCredential>> credentials;
+  late final pulumi.Output<List<VoiceConnectorTerminationCredentialsCredential>>
+  credentials;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Amazon Chime Voice Connector ID.
   late final pulumi.Output<String> voiceConnectorId;
 
@@ -313,12 +317,22 @@ class VoiceConnectorTerminationCredentials extends pulumi.CustomResource {
     VoiceConnectorTerminationCredentialsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/voiceConnectorTerminationCredentials:VoiceConnectorTerminationCredentials',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    credentials = registerOutput<List<VoiceConnectorTerminationCredentialsCredential>>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VoiceConnectorTerminationCredentialsCredential>(guardedValue, (value) => VoiceConnectorTerminationCredentialsCredential.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:chime/voiceConnectorTerminationCredentials:VoiceConnectorTerminationCredentials',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    credentials =
+        registerOutput<List<VoiceConnectorTerminationCredentialsCredential>>(
+          'credentials',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VoiceConnectorTerminationCredentialsCredential.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
     voiceConnectorId = registerOutput<String>('voiceConnectorId');
   }
@@ -342,12 +356,22 @@ class VoiceConnectorTerminationCredentials extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/voiceConnectorTerminationCredentials:VoiceConnectorTerminationCredentials',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    credentials = registerOutput<List<VoiceConnectorTerminationCredentialsCredential>>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VoiceConnectorTerminationCredentialsCredential>(guardedValue, (value) => VoiceConnectorTerminationCredentialsCredential.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:chime/voiceConnectorTerminationCredentials:VoiceConnectorTerminationCredentials',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    credentials =
+        registerOutput<List<VoiceConnectorTerminationCredentialsCredential>>(
+          'credentials',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VoiceConnectorTerminationCredentialsCredential.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
     voiceConnectorId = registerOutput<String>('voiceConnectorId');
   }
@@ -361,7 +385,17 @@ class VoiceConnectorTerminationCredentials extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    credentials = registerOutput<List<VoiceConnectorTerminationCredentialsCredential>>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VoiceConnectorTerminationCredentialsCredential>(guardedValue, (value) => VoiceConnectorTerminationCredentialsCredential.fromMap((value as Map).cast<String, dynamic>())); });
+    credentials =
+        registerOutput<List<VoiceConnectorTerminationCredentialsCredential>>(
+          'credentials',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VoiceConnectorTerminationCredentialsCredential.fromMap,
+            ),
+          ),
+        );
     region = registerOutput<String>('region');
     voiceConnectorId = registerOutput<String>('voiceConnectorId');
   }

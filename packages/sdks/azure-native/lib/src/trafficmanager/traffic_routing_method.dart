@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The traffic routing method of the Traffic Manager profile.
-enum TrafficRoutingMethod implements pulumi.PulumiEnum<String> {
+enum TrafficRoutingMethod(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   performance("Performance"),
   priority("Priority"),
   weighted("Weighted"),
@@ -9,16 +10,13 @@ enum TrafficRoutingMethod implements pulumi.PulumiEnum<String> {
   multiValue("MultiValue"),
   subnet("Subnet");
 
-  const TrafficRoutingMethod(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TrafficRoutingMethod fromValue(String value) {
-    for (final item in TrafficRoutingMethod.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TrafficRoutingMethod value: $value');
-  }
+  static TrafficRoutingMethod fromValue(String value) => switch (value) {
+    "Performance" => .performance,
+    "Priority" => .priority,
+    "Weighted" => .weighted,
+    "Geographic" => .geographic,
+    "MultiValue" => .multiValue,
+    "Subnet" => .subnet,
+    _ => throw ArgumentError('Unknown TrafficRoutingMethod value: $value'),
+  };
 }

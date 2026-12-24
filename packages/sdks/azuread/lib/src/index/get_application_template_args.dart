@@ -6,22 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApplicationTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_application_template_get_application_template_args_doc}
-class GetApplicationTemplateArgs {
+class const GetApplicationTemplateArgs({
   /// Specifies the display name of the templated application.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Specifies the ID of the templated application.
   ///
   /// &gt; One of `templateId` or `displayName` must be specified.
-  final pulumi.Input<String?>? templateId;
-
-  /// Creates a new [GetApplicationTemplateArgs].
-  /// [displayName] Specifies the display name of the templated application.
-  /// [templateId] Specifies the ID of the templated application.
-  const GetApplicationTemplateArgs({
-    this.displayName,
-    this.templateId,
-  });
-
+  final pulumi.Input<String?>? templateId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -29,10 +22,16 @@ class GetApplicationTemplateArgs {
     };
   }
 
-  factory GetApplicationTemplateArgs.fromMap(Map<String, dynamic> map) {
-    return GetApplicationTemplateArgs(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      templateId: (() { final guardedValue = map['templateId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      templateId: pulumi.decodeOptionalInput(
+        map['templateId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

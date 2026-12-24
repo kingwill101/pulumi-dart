@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hyperdrive_config_args.dart';
 import 'hyperdrive_config_caching.dart';
 import 'hyperdrive_config_mtls.dart';
@@ -292,20 +293,28 @@ class HyperdriveConfig extends pulumi.CustomResource {
   /// Define configurations using a unique string identifier.
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<HyperdriveConfigCaching?> caching;
+
   /// Defines the creation time of the Hyperdrive configuration.
   late final pulumi.Output<String> createdOn;
+
   /// Selects a PlanetScale database and provisions credentials managed by Cloudflare when creating a Hyperdrive configuration. The Cloudflare account must already be linked to PlanetScale in the Hyperdrive dashboard. The selection is returned as read-only metadata and cannot be changed with replace or update operations.
   late final pulumi.Output<String?> integration;
+
   /// Defines the last modified time of the Hyperdrive configuration.
   late final pulumi.Output<String> modifiedOn;
+
   /// mTLS configuration for the origin connection. Cannot be used with VPC Service origins; TLS must be managed on the VPC Service.
   late final pulumi.Output<HyperdriveConfigMtls?> mtls;
+
   /// The name of the Hyperdrive configuration. Used to identify the configuration in the Cloudflare dashboard and API.
   late final pulumi.Output<String> name;
+
   /// Combines database connection fields with exactly one supported network location.
   late final pulumi.Output<HyperdriveConfigOrigin?> origin;
+
   /// The (soft) maximum number of connections the Hyperdrive is allowed to make to the origin database.
   late final pulumi.Output<int?> originConnectionLimit;
+
   /// Defines the last time the Hyperdrive connection pool was explicitly restarted via the restart endpoint. Omitted if the pool has never been explicitly restarted.
   late final pulumi.Output<String> restartedOn;
 
@@ -318,19 +327,31 @@ class HyperdriveConfig extends pulumi.CustomResource {
     HyperdriveConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/hyperdriveConfig:HyperdriveConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/hyperdriveConfig:HyperdriveConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    caching = registerOutput<HyperdriveConfigCaching?>('caching', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperdriveConfigCaching.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    caching = registerOutput<HyperdriveConfigCaching?>(
+      'caching',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HyperdriveConfigCaching.fromMap),
+    );
     createdOn = registerOutput<String>('createdOn');
     integration = registerOutput<String?>('integration');
     modifiedOn = registerOutput<String>('modifiedOn');
-    mtls = registerOutput<HyperdriveConfigMtls?>('mtls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperdriveConfigMtls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mtls = registerOutput<HyperdriveConfigMtls?>(
+      'mtls',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HyperdriveConfigMtls.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    origin = registerOutput<HyperdriveConfigOrigin?>('origin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperdriveConfigOrigin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    origin = registerOutput<HyperdriveConfigOrigin?>(
+      'origin',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HyperdriveConfigOrigin.fromMap),
+    );
     originConnectionLimit = registerOutput<int?>('originConnectionLimit');
     restartedOn = registerOutput<String>('restartedOn');
   }
@@ -354,19 +375,31 @@ class HyperdriveConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/hyperdriveConfig:HyperdriveConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/hyperdriveConfig:HyperdriveConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    caching = registerOutput<HyperdriveConfigCaching?>('caching', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperdriveConfigCaching.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    caching = registerOutput<HyperdriveConfigCaching?>(
+      'caching',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HyperdriveConfigCaching.fromMap),
+    );
     createdOn = registerOutput<String>('createdOn');
     integration = registerOutput<String?>('integration');
     modifiedOn = registerOutput<String>('modifiedOn');
-    mtls = registerOutput<HyperdriveConfigMtls?>('mtls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperdriveConfigMtls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mtls = registerOutput<HyperdriveConfigMtls?>(
+      'mtls',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HyperdriveConfigMtls.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    origin = registerOutput<HyperdriveConfigOrigin?>('origin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperdriveConfigOrigin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    origin = registerOutput<HyperdriveConfigOrigin?>(
+      'origin',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HyperdriveConfigOrigin.fromMap),
+    );
     originConnectionLimit = registerOutput<int?>('originConnectionLimit');
     restartedOn = registerOutput<String>('restartedOn');
   }
@@ -381,13 +414,25 @@ class HyperdriveConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    caching = registerOutput<HyperdriveConfigCaching?>('caching', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperdriveConfigCaching.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    caching = registerOutput<HyperdriveConfigCaching?>(
+      'caching',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HyperdriveConfigCaching.fromMap),
+    );
     createdOn = registerOutput<String>('createdOn');
     integration = registerOutput<String?>('integration');
     modifiedOn = registerOutput<String>('modifiedOn');
-    mtls = registerOutput<HyperdriveConfigMtls?>('mtls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperdriveConfigMtls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    origin = registerOutput<HyperdriveConfigOrigin?>('origin', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HyperdriveConfigOrigin.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mtls = registerOutput<HyperdriveConfigMtls?>(
+      'mtls',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HyperdriveConfigMtls.fromMap),
+    );
+    name = registerOutput<String>('name');
+    origin = registerOutput<HyperdriveConfigOrigin?>(
+      'origin',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HyperdriveConfigOrigin.fromMap),
+    );
     originConnectionLimit = registerOutput<int?>('originConnectionLimit');
     restartedOn = registerOutput<String>('restartedOn');
   }

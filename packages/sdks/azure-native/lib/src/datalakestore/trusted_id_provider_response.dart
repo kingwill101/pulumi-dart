@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Data Lake Store trusted identity provider information.
-class TrustedIdProviderResponse {
+class const TrustedIdProviderResponse({
   /// The resource identifier.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The URL of this trusted identity provider.
-  final pulumi.Input<String> idProvider;
+  required final pulumi.Input<String> idProvider,
+
   /// The resource name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The resource type.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [TrustedIdProviderResponse].
-  /// [id] The resource identifier.
-  /// [idProvider] The URL of this trusted identity provider.
-  /// [name] The resource name.
-  /// [type] The resource type.
-  const TrustedIdProviderResponse({
-    required this.id,
-    required this.idProvider,
-    required this.name,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -34,12 +25,12 @@ class TrustedIdProviderResponse {
     };
   }
 
-  factory TrustedIdProviderResponse.fromMap(Map<String, dynamic> map) {
-    return TrustedIdProviderResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      idProvider: pulumi.Input.fromValue(map['idProvider'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      idProvider: pulumi.decodeInput(map['idProvider'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

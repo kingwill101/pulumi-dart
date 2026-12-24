@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_provider_args.dart';
 import 'data_provider_settings.dart';
 import 'data_provider_state.dart';
@@ -378,24 +379,33 @@ import 'data_provider_state.dart';
 class DataProvider extends pulumi.CustomResource {
   /// ARN of the data provider.
   late final pulumi.Output<String> arn;
+
   /// Creation time of the data provider in RFC3339 format.
   late final pulumi.Output<String> creationTime;
+
   /// Description of the data provider.
   late final pulumi.Output<String?> description;
+
   /// Database engine for the data provider. Valid values: `aurora`, `aurora-postgresql`, `db2`, `db2-zos`, `docdb`, `mariadb`, `mongodb`, `mysql`, `oracle`, `postgres`, `redshift`, `sqlserver`, and `sybase`. Use `aurora` for Amazon Aurora MySQL-Compatible Edition.
   late final pulumi.Output<String> engine;
+
   /// Name of the data provider. AWS generates a name when omitted.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Database connection settings. Configure exactly one block matching `engine`. See `settings` Block below.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<DataProviderSettings> settings;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Whether to create a virtual data provider, which does not require a connection to a database. Defaults to `false`.
   late final pulumi.Output<bool> virtual;
 
@@ -408,20 +418,36 @@ class DataProvider extends pulumi.CustomResource {
     DataProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dms/dataProvider:DataProvider',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:dms/dataProvider:DataProvider',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
     engine = registerOutput<String>('engine');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    settings = registerOutput<DataProviderSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataProviderSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    settings = registerOutput<DataProviderSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataProviderSettings.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtual = registerOutput<bool>('virtual');
   }
 
@@ -444,20 +470,36 @@ class DataProvider extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dms/dataProvider:DataProvider',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:dms/dataProvider:DataProvider',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
     engine = registerOutput<String>('engine');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    settings = registerOutput<DataProviderSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataProviderSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    settings = registerOutput<DataProviderSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataProviderSettings.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtual = registerOutput<bool>('virtual');
   }
 
@@ -474,11 +516,27 @@ class DataProvider extends pulumi.CustomResource {
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
     engine = registerOutput<String>('engine');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    settings = registerOutput<DataProviderSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataProviderSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    settings = registerOutput<DataProviderSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataProviderSettings.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     virtual = registerOutput<bool>('virtual');
   }
 }

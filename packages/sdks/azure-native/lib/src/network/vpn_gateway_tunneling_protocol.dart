@@ -1,20 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VPN protocol enabled for the VpnServerConfiguration.
-enum VpnGatewayTunnelingProtocol implements pulumi.PulumiEnum<String> {
+enum VpnGatewayTunnelingProtocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueIkeV2("IkeV2"),
   valueOpenVPN("OpenVPN");
 
-  const VpnGatewayTunnelingProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static VpnGatewayTunnelingProtocol fromValue(String value) {
-    for (final item in VpnGatewayTunnelingProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown VpnGatewayTunnelingProtocol value: $value');
-  }
+  static VpnGatewayTunnelingProtocol fromValue(String value) => switch (value) {
+    "IkeV2" => .valueIkeV2,
+    "OpenVPN" => .valueOpenVPN,
+    _ => throw ArgumentError(
+      'Unknown VpnGatewayTunnelingProtocol value: $value',
+    ),
+  };
 }

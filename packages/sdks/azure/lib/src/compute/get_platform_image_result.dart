@@ -1,32 +1,17 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getPlatformImage.
-class GetPlatformImageResult {
+class const GetPlatformImageResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? location;
-  final String? offer;
-  final String? publisher;
-  final String? sku;
-  final String? version;
-
-  /// Creates a new [GetPlatformImageResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [location] Optional.
-  /// [offer] Optional.
-  /// [publisher] Optional.
-  /// [sku] Optional.
-  /// [version] Optional.
-  const GetPlatformImageResult({
-    this.id,
-    this.location,
-    this.offer,
-    this.publisher,
-    this.sku,
-    this.version,
-  });
-
+  final String? id,
+  final String? location,
+  final String? offer,
+  final String? publisher,
+  final String? sku,
+  final String? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -38,14 +23,14 @@ class GetPlatformImageResult {
     };
   }
 
-  factory GetPlatformImageResult.fromMap(Map<String, dynamic> map) {
-    return GetPlatformImageResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      offer: (() { final guardedValue = map['offer']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publisher: (() { final guardedValue = map['publisher']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      offer: pulumi.decodeOptional(map['offer'], pulumi.decodeString),
+      publisher: pulumi.decodeOptional(map['publisher'], pulumi.decodeString),
+      sku: pulumi.decodeOptional(map['sku'], pulumi.decodeString),
+      version: pulumi.decodeOptional(map['version'], pulumi.decodeString),
     );
   }
 }

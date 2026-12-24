@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Address prefix type.
-enum AddressPrefixType implements pulumi.PulumiEnum<String> {
+enum AddressPrefixType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueIPPrefix("IPPrefix"),
   valueServiceTag("ServiceTag");
 
-  const AddressPrefixType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AddressPrefixType fromValue(String value) {
-    for (final item in AddressPrefixType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AddressPrefixType value: $value');
-  }
+  static AddressPrefixType fromValue(String value) => switch (value) {
+    "IPPrefix" => .valueIPPrefix,
+    "ServiceTag" => .valueServiceTag,
+    _ => throw ArgumentError('Unknown AddressPrefixType value: $value'),
+  };
 }

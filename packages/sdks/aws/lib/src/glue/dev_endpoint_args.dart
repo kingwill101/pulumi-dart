@@ -6,76 +6,55 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DevEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_glue_dev_endpoint_dev_endpoint_args_doc}
-class DevEndpointArgs {
+class const DevEndpointArgs({
   /// Map of arguments used to configure the endpoint.
-  final pulumi.Input<Map<String, String>?>? arguments;
+  final pulumi.Input<Map<String, String>?>? arguments,
+
   /// Path to one or more Java Jars in an S3 bucket that should be loaded in this endpoint.
-  final pulumi.Input<String?>? extraJarsS3Path;
+  final pulumi.Input<String?>? extraJarsS3Path,
+
   /// Path(s) to one or more Python libraries in an S3 bucket that should be loaded in this endpoint. Multiple values must be complete paths separated by a comma.
-  final pulumi.Input<String?>? extraPythonLibsS3Path;
+  final pulumi.Input<String?>? extraPythonLibsS3Path,
+
   /// Specifies the versions of Python and Apache Spark to use. Defaults to AWS Glue version 0.9.
-  final pulumi.Input<String?>? glueVersion;
+  final pulumi.Input<String?>? glueVersion,
+
   /// Name of this endpoint. It must be unique in your account.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Number of AWS Glue Data Processing Units (DPUs) to allocate to this endpoint. Conflicts with `workerType`.
-  final pulumi.Input<int?>? numberOfNodes;
+  final pulumi.Input<int?>? numberOfNodes,
+
   /// Number of workers of a defined worker type that are allocated to this endpoint. This field is available only when you choose worker type G.1X or G.2X.
-  final pulumi.Input<int?>? numberOfWorkers;
+  final pulumi.Input<int?>? numberOfWorkers,
+
   /// Public key to be used by this endpoint for authentication.
-  final pulumi.Input<String?>? publicKey;
+  final pulumi.Input<String?>? publicKey,
+
   /// List of public keys to be used by this endpoint for authentication.
-  final pulumi.Input<List<String>?>? publicKeys;
+  final pulumi.Input<List<String>?>? publicKeys,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// IAM role for this endpoint.
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// Name of the Security Configuration structure to be used with this endpoint.
-  final pulumi.Input<String?>? securityConfiguration;
+  final pulumi.Input<String?>? securityConfiguration,
+
   /// Security group IDs for the security groups to be used by this endpoint.
-  final pulumi.Input<List<String>?>? securityGroupIds;
+  final pulumi.Input<List<String>?>? securityGroupIds,
+
   /// Subnet ID for the new endpoint to use.
-  final pulumi.Input<String?>? subnetId;
+  final pulumi.Input<String?>? subnetId,
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Type of predefined worker that is allocated to this endpoint. Accepts a value of Standard, G.1X, or G.2X.
-  final pulumi.Input<String?>? workerType;
-
-  /// Creates a new [DevEndpointArgs].
-  /// [arguments] Map of arguments used to configure the endpoint.
-  /// [extraJarsS3Path] Path to one or more Java Jars in an S3 bucket that should be loaded in this endpoint.
-  /// [extraPythonLibsS3Path] Path(s) to one or more Python libraries in an S3 bucket that should be loaded in this endpoint. Multiple values must be complete paths separated by a comma.
-  /// [glueVersion] Specifies the versions of Python and Apache Spark to use. Defaults to AWS Glue version 0.9.
-  /// [name] Name of this endpoint. It must be unique in your account.
-  /// [numberOfNodes] Number of AWS Glue Data Processing Units (DPUs) to allocate to this endpoint. Conflicts with `workerType`.
-  /// [numberOfWorkers] Number of workers of a defined worker type that are allocated to this endpoint. This field is available only when you choose worker type G.1X or G.2X.
-  /// [publicKey] Public key to be used by this endpoint for authentication.
-  /// [publicKeys] List of public keys to be used by this endpoint for authentication.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [roleArn] IAM role for this endpoint.
-  /// [securityConfiguration] Name of the Security Configuration structure to be used with this endpoint.
-  /// [securityGroupIds] Security group IDs for the security groups to be used by this endpoint.
-  /// [subnetId] Subnet ID for the new endpoint to use.
-  /// [tags] Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [workerType] Type of predefined worker that is allocated to this endpoint. Accepts a value of Standard, G.1X, or G.2X.
-  const DevEndpointArgs({
-    this.arguments,
-    this.extraJarsS3Path,
-    this.extraPythonLibsS3Path,
-    this.glueVersion,
-    this.name,
-    this.numberOfNodes,
-    this.numberOfWorkers,
-    this.publicKey,
-    this.publicKeys,
-    this.region,
-    required this.roleArn,
-    this.securityConfiguration,
-    this.securityGroupIds,
-    this.subnetId,
-    this.tags,
-    this.workerType,
-  });
-
+  final pulumi.Input<String?>? workerType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arguments': ?arguments,
@@ -97,24 +76,63 @@ class DevEndpointArgs {
     };
   }
 
-  factory DevEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return DevEndpointArgs(
-      arguments: (() { final guardedValue = map['arguments']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      extraJarsS3Path: (() { final guardedValue = map['extraJarsS3Path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      extraPythonLibsS3Path: (() { final guardedValue = map['extraPythonLibsS3Path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      glueVersion: (() { final guardedValue = map['glueVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      numberOfNodes: (() { final guardedValue = map['numberOfNodes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      numberOfWorkers: (() { final guardedValue = map['numberOfWorkers']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      publicKey: (() { final guardedValue = map['publicKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicKeys: (() { final guardedValue = map['publicKeys']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      securityConfiguration: (() { final guardedValue = map['securityConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityGroupIds: (() { final guardedValue = map['securityGroupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subnetId: (() { final guardedValue = map['subnetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      workerType: (() { final guardedValue = map['workerType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arguments: pulumi.decodeOptionalInput(
+        map['arguments'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      extraJarsS3Path: pulumi.decodeOptionalInput(
+        map['extraJarsS3Path'],
+        pulumi.decodeString,
+      ),
+      extraPythonLibsS3Path: pulumi.decodeOptionalInput(
+        map['extraPythonLibsS3Path'],
+        pulumi.decodeString,
+      ),
+      glueVersion: pulumi.decodeOptionalInput(
+        map['glueVersion'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      numberOfNodes: pulumi.decodeOptionalInput(
+        map['numberOfNodes'],
+        pulumi.decodeInt,
+      ),
+      numberOfWorkers: pulumi.decodeOptionalInput(
+        map['numberOfWorkers'],
+        pulumi.decodeInt,
+      ),
+      publicKey: pulumi.decodeOptionalInput(
+        map['publicKey'],
+        pulumi.decodeString,
+      ),
+      publicKeys: pulumi.decodeOptionalInput(
+        map['publicKeys'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      securityConfiguration: pulumi.decodeOptionalInput(
+        map['securityConfiguration'],
+        pulumi.decodeString,
+      ),
+      securityGroupIds: pulumi.decodeOptionalInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetId: pulumi.decodeOptionalInput(
+        map['subnetId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      workerType: pulumi.decodeOptionalInput(
+        map['workerType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

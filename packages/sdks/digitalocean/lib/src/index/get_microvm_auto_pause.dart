@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMicrovmAutoPause {
+class const GetMicrovmAutoPause({
   /// Whether auto-pause is enabled.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// How long the MicroVM must be idle before it pauses.
-  final pulumi.Input<String> idleTimeout;
-
-  /// Creates a new [GetMicrovmAutoPause].
-  /// [enabled] Whether auto-pause is enabled.
-  /// [idleTimeout] How long the MicroVM must be idle before it pauses.
-  const GetMicrovmAutoPause({
-    required this.enabled,
-    required this.idleTimeout,
-  });
-
+  required final pulumi.Input<String> idleTimeout,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-      'idleTimeout': idleTimeout,
-    };
+    return <String, dynamic>{'enabled': enabled, 'idleTimeout': idleTimeout};
   }
 
-  factory GetMicrovmAutoPause.fromMap(Map<String, dynamic> map) {
-    return GetMicrovmAutoPause(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      idleTimeout: pulumi.Input.fromValue(map['idleTimeout'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      idleTimeout: pulumi.decodeInput(map['idleTimeout'], pulumi.decodeString),
     );
   }
 }

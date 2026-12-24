@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustGatewaySettingsSettingsBodyScanning {
+class const ZeroTrustGatewaySettingsSettingsBodyScanning({
   /// Specify the inspection mode as either `deep` or `shallow`.
   /// Available values: "deep", "shallow".
-  final pulumi.Input<String?>? inspectionMode;
-
-  /// Creates a new [ZeroTrustGatewaySettingsSettingsBodyScanning].
-  /// [inspectionMode] Specify the inspection mode as either `deep` or `shallow`.
-  const ZeroTrustGatewaySettingsSettingsBodyScanning({
-    this.inspectionMode,
-  });
-
+  final pulumi.Input<String?>? inspectionMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'inspectionMode': ?inspectionMode,
-    };
+    return <String, dynamic>{'inspectionMode': ?inspectionMode};
   }
 
-  factory ZeroTrustGatewaySettingsSettingsBodyScanning.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustGatewaySettingsSettingsBodyScanning(
-      inspectionMode: (() { final guardedValue = map['inspectionMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inspectionMode: pulumi.decodeOptionalInput(
+        map['inspectionMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

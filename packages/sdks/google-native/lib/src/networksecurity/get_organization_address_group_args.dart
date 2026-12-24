@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationAddressGroup.
 /// {@endtemplate}
 /// {@macro pulumi_networksecurity_v1_get_organization_address_group_args_doc}
-class GetOrganizationAddressGroupArgs {
-  final pulumi.Input<String> addressGroupId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetOrganizationAddressGroupArgs].
-  /// [addressGroupId] Required.
-  /// [location] Required.
-  /// [organizationId] Required.
-  const GetOrganizationAddressGroupArgs({
-    required this.addressGroupId,
-    required this.location,
-    required this.organizationId,
-  });
-
+class const GetOrganizationAddressGroupArgs({
+  required final pulumi.Input<String> addressGroupId,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressGroupId': addressGroupId,
@@ -29,11 +19,17 @@ class GetOrganizationAddressGroupArgs {
     };
   }
 
-  factory GetOrganizationAddressGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationAddressGroupArgs(
-      addressGroupId: pulumi.Input.fromValue(map['addressGroupId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressGroupId: pulumi.decodeInput(
+        map['addressGroupId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

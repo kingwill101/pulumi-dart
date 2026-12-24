@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRestorableDatabaseAccounts.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_get_restorable_database_accounts_get_restorable_database_accounts_args_doc}
-class GetRestorableDatabaseAccountsArgs {
+class const GetRestorableDatabaseAccountsArgs({
   /// The location where the Cosmos DB Database Account.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The name of this Cosmos DB Database Account.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetRestorableDatabaseAccountsArgs].
-  /// [location] The location where the Cosmos DB Database Account.
-  /// [name] The name of this Cosmos DB Database Account.
-  const GetRestorableDatabaseAccountsArgs({
-    required this.location,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-      'name': name,
-    };
+    return <String, dynamic>{'location': location, 'name': name};
   }
 
-  factory GetRestorableDatabaseAccountsArgs.fromMap(Map<String, dynamic> map) {
-    return GetRestorableDatabaseAccountsArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

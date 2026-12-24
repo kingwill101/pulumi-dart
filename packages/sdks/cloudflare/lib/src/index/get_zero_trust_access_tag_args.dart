@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustAccessTag.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_access_tag_get_zero_trust_access_tag_args_doc}
-class GetZeroTrustAccessTagArgs {
+class const GetZeroTrustAccessTagArgs({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// The name of the tag
-  final pulumi.Input<String> tagName;
-
-  /// Creates a new [GetZeroTrustAccessTagArgs].
-  /// [accountId] Identifier.
-  /// [tagName] The name of the tag
-  const GetZeroTrustAccessTagArgs({
-    this.accountId,
-    required this.tagName,
-  });
-
+  required final pulumi.Input<String> tagName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-      'tagName': tagName,
-    };
+    return <String, dynamic>{'accountId': ?accountId, 'tagName': tagName};
   }
 
-  factory GetZeroTrustAccessTagArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessTagArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tagName: pulumi.Input.fromValue(map['tagName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      tagName: pulumi.decodeInput(map['tagName'], pulumi.decodeString),
     );
   }
 }

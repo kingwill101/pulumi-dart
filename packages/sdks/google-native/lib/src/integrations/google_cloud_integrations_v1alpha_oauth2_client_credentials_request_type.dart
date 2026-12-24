@@ -1,22 +1,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represent how to pass parameters to fetch access token
-enum GoogleCloudIntegrationsV1alphaOAuth2ClientCredentialsRequestType implements pulumi.PulumiEnum<String> {
+enum GoogleCloudIntegrationsV1alphaOAuth2ClientCredentialsRequestType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   requestTypeUnspecified("REQUEST_TYPE_UNSPECIFIED"),
   requestBody("REQUEST_BODY"),
   queryParameters("QUERY_PARAMETERS"),
   encodedHeader("ENCODED_HEADER");
 
-  const GoogleCloudIntegrationsV1alphaOAuth2ClientCredentialsRequestType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudIntegrationsV1alphaOAuth2ClientCredentialsRequestType fromValue(String value) {
-    for (final item in GoogleCloudIntegrationsV1alphaOAuth2ClientCredentialsRequestType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudIntegrationsV1alphaOAuth2ClientCredentialsRequestType value: $value');
-  }
+  static GoogleCloudIntegrationsV1alphaOAuth2ClientCredentialsRequestType
+  fromValue(String value) => switch (value) {
+    "REQUEST_TYPE_UNSPECIFIED" => .requestTypeUnspecified,
+    "REQUEST_BODY" => .requestBody,
+    "QUERY_PARAMETERS" => .queryParameters,
+    "ENCODED_HEADER" => .encodedHeader,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudIntegrationsV1alphaOAuth2ClientCredentialsRequestType value: $value',
+    ),
+  };
 }

@@ -2,33 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AuthorityConfigX509ConfigCaOptions {
+class const AuthorityConfigX509ConfigCaOptions({
   /// When true, the "CA" in Basic Constraints extension will be set to true.
-  final pulumi.Input<bool> isCa;
+  required final pulumi.Input<bool> isCa,
+
   /// Refers to the "path length constraint" in Basic Constraints extension. For a CA certificate, this value describes the depth of
   /// subordinate CA certificates that are allowed. If this value is less than 0, the request will fail. Setting the value to 0
   /// requires setting `zeroMaxIssuerPathLength = true`.
-  final pulumi.Input<int?>? maxIssuerPathLength;
+  final pulumi.Input<int?>? maxIssuerPathLength,
+
   /// When true, the "CA" in Basic Constraints extension will be set to false.
   /// If both `isCa` and `nonCa` are unset, the extension will be omitted from the CA certificate.
-  final pulumi.Input<bool?>? nonCa;
+  final pulumi.Input<bool?>? nonCa,
+
   /// When true, the "path length constraint" in Basic Constraints extension will be set to 0.
   /// If both `maxIssuerPathLength` and `zeroMaxIssuerPathLength` are unset,
   /// the max path length will be omitted from the CA certificate.
-  final pulumi.Input<bool?>? zeroMaxIssuerPathLength;
-
-  /// Creates a new [AuthorityConfigX509ConfigCaOptions].
-  /// [isCa] When true, the "CA" in Basic Constraints extension will be set to true.
-  /// [maxIssuerPathLength] Refers to the "path length constraint" in Basic Constraints extension. For a CA certificate, this value describes the depth of
-  /// [nonCa] When true, the "CA" in Basic Constraints extension will be set to false.
-  /// [zeroMaxIssuerPathLength] When true, the "path length constraint" in Basic Constraints extension will be set to 0.
-  const AuthorityConfigX509ConfigCaOptions({
-    required this.isCa,
-    this.maxIssuerPathLength,
-    this.nonCa,
-    this.zeroMaxIssuerPathLength,
-  });
-
+  final pulumi.Input<bool?>? zeroMaxIssuerPathLength,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'isCa': isCa,
@@ -38,12 +29,18 @@ class AuthorityConfigX509ConfigCaOptions {
     };
   }
 
-  factory AuthorityConfigX509ConfigCaOptions.fromMap(Map<String, dynamic> map) {
-    return AuthorityConfigX509ConfigCaOptions(
-      isCa: pulumi.Input.fromValue(map['isCa'] as bool),
-      maxIssuerPathLength: (() { final guardedValue = map['maxIssuerPathLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      nonCa: (() { final guardedValue = map['nonCa']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      zeroMaxIssuerPathLength: (() { final guardedValue = map['zeroMaxIssuerPathLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isCa: pulumi.decodeInput(map['isCa'], pulumi.decodeBool),
+      maxIssuerPathLength: pulumi.decodeOptionalInput(
+        map['maxIssuerPathLength'],
+        pulumi.decodeInt,
+      ),
+      nonCa: pulumi.decodeOptionalInput(map['nonCa'], pulumi.decodeBool),
+      zeroMaxIssuerPathLength: pulumi.decodeOptionalInput(
+        map['zeroMaxIssuerPathLength'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

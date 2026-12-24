@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Immutable. The execution client
-enum EthereumDetailsExecutionClient implements pulumi.PulumiEnum<String> {
+enum EthereumDetailsExecutionClient(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   executionClientUnspecified("EXECUTION_CLIENT_UNSPECIFIED"),
   geth("GETH"),
   erigon("ERIGON");
 
-  const EthereumDetailsExecutionClient(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EthereumDetailsExecutionClient fromValue(String value) {
-    for (final item in EthereumDetailsExecutionClient.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EthereumDetailsExecutionClient value: $value');
-  }
+  static EthereumDetailsExecutionClient fromValue(String value) =>
+      switch (value) {
+        "EXECUTION_CLIENT_UNSPECIFIED" => .executionClientUnspecified,
+        "GETH" => .geth,
+        "ERIGON" => .erigon,
+        _ => throw ArgumentError(
+          'Unknown EthereumDetailsExecutionClient value: $value',
+        ),
+      };
 }

@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnvironmentEntry.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_environment_entry_args_doc}
-class GetEnvironmentEntryArgs {
-  final pulumi.Input<String> entryId;
-  final pulumi.Input<String> environmentId;
-  final pulumi.Input<String> keyvaluemapId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetEnvironmentEntryArgs].
-  /// [entryId] Required.
-  /// [environmentId] Required.
-  /// [keyvaluemapId] Required.
-  /// [organizationId] Required.
-  const GetEnvironmentEntryArgs({
-    required this.entryId,
-    required this.environmentId,
-    required this.keyvaluemapId,
-    required this.organizationId,
-  });
-
+class const GetEnvironmentEntryArgs({
+  required final pulumi.Input<String> entryId,
+  required final pulumi.Input<String> environmentId,
+  required final pulumi.Input<String> keyvaluemapId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'entryId': entryId,
@@ -33,12 +21,21 @@ class GetEnvironmentEntryArgs {
     };
   }
 
-  factory GetEnvironmentEntryArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnvironmentEntryArgs(
-      entryId: pulumi.Input.fromValue(map['entryId'] as String),
-      environmentId: pulumi.Input.fromValue(map['environmentId'] as String),
-      keyvaluemapId: pulumi.Input.fromValue(map['keyvaluemapId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entryId: pulumi.decodeInput(map['entryId'], pulumi.decodeString),
+      environmentId: pulumi.decodeInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      keyvaluemapId: pulumi.decodeInput(
+        map['keyvaluemapId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

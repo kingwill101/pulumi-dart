@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering VpcSecurityGroupRulesExclusive resources.
-class VpcSecurityGroupRulesExclusiveState {
+class const VpcSecurityGroupRulesExclusiveState({
   /// Egress rule IDs.
-  final pulumi.Input<List<String>?>? egressRuleIds;
+  final pulumi.Input<List<String>?>? egressRuleIds,
+
   /// Ingress rule IDs.
-  final pulumi.Input<List<String>?>? ingressRuleIds;
+  final pulumi.Input<List<String>?>? ingressRuleIds,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the security group.
-  final pulumi.Input<String?>? securityGroupId;
-
-  /// Creates a new [VpcSecurityGroupRulesExclusiveState].
-  /// [egressRuleIds] Egress rule IDs.
-  /// [ingressRuleIds] Ingress rule IDs.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [securityGroupId] ID of the security group.
-  const VpcSecurityGroupRulesExclusiveState({
-    this.egressRuleIds,
-    this.ingressRuleIds,
-    this.region,
-    this.securityGroupId,
-  });
-
+  final pulumi.Input<String?>? securityGroupId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'egressRuleIds': ?egressRuleIds,
@@ -34,12 +25,21 @@ class VpcSecurityGroupRulesExclusiveState {
     };
   }
 
-  factory VpcSecurityGroupRulesExclusiveState.fromMap(Map<String, dynamic> map) {
-    return VpcSecurityGroupRulesExclusiveState(
-      egressRuleIds: (() { final guardedValue = map['egressRuleIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ingressRuleIds: (() { final guardedValue = map['ingressRuleIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityGroupId: (() { final guardedValue = map['securityGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      egressRuleIds: pulumi.decodeOptionalInput(
+        map['egressRuleIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ingressRuleIds: pulumi.decodeOptionalInput(
+        map['ingressRuleIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      securityGroupId: pulumi.decodeOptionalInput(
+        map['securityGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

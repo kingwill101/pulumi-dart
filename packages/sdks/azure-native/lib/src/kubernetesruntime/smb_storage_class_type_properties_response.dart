@@ -3,37 +3,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of SMB StorageClass
-class SmbStorageClassTypePropertiesResponse {
+class const SmbStorageClassTypePropertiesResponse({
   /// Server domain
-  final pulumi.Input<String?>? domain;
+  final pulumi.Input<String?>? domain,
+
   /// Server password
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// SMB Source
-  final pulumi.Input<String> source;
+  required final pulumi.Input<String> source,
+
   /// Sub directory under share. If the sub directory doesn't exist, driver will create it
-  final pulumi.Input<String?>? subDir;
+  final pulumi.Input<String?>? subDir,
+
   /// Type of a storage class
   /// Expected value is 'SMB'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Server username
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [SmbStorageClassTypePropertiesResponse].
-  /// [domain] Server domain
-  /// [password] Server password
-  /// [source] SMB Source
-  /// [subDir] Sub directory under share. If the sub directory doesn't exist, driver will create it
-  /// [type] Type of a storage class
-  /// [username] Server username
-  const SmbStorageClassTypePropertiesResponse({
-    this.domain,
-    this.password,
-    required this.source,
-    this.subDir,
-    required this.type,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domain': ?domain,
@@ -45,14 +34,20 @@ class SmbStorageClassTypePropertiesResponse {
     };
   }
 
-  factory SmbStorageClassTypePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SmbStorageClassTypePropertiesResponse(
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      source: pulumi.Input.fromValue(map['source'] as String),
-      subDir: (() { final guardedValue = map['subDir']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domain: pulumi.decodeOptionalInput(map['domain'], pulumi.decodeString),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      source: pulumi.decodeInput(map['source'], pulumi.decodeString),
+      subDir: pulumi.decodeOptionalInput(map['subDir'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

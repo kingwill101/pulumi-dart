@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustDlpPredefinedProfileEntry {
-  final pulumi.Input<bool> enabled;
-  final pulumi.Input<String> id;
-
-  /// Creates a new [ZeroTrustDlpPredefinedProfileEntry].
-  /// [enabled] Required.
-  /// [id] Required.
-  const ZeroTrustDlpPredefinedProfileEntry({
-    required this.enabled,
-    required this.id,
-  });
-
+class const ZeroTrustDlpPredefinedProfileEntry({
+  required final pulumi.Input<bool> enabled,
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-      'id': id,
-    };
+    return <String, dynamic>{'enabled': enabled, 'id': id};
   }
 
-  factory ZeroTrustDlpPredefinedProfileEntry.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustDlpPredefinedProfileEntry(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      id: pulumi.Input.fromValue(map['id'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
     );
   }
 }

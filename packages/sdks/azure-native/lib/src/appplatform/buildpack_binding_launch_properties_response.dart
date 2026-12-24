@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Buildpack Binding Launch Properties
-class BuildpackBindingLaunchPropertiesResponse {
+class const BuildpackBindingLaunchPropertiesResponse({
   /// Non-sensitive properties for launchProperties
-  final pulumi.Input<Map<String, String>?>? properties;
+  final pulumi.Input<Map<String, String>?>? properties,
+
   /// Sensitive properties for launchProperties
-  final pulumi.Input<Map<String, String>?>? secrets;
-
-  /// Creates a new [BuildpackBindingLaunchPropertiesResponse].
-  /// [properties] Non-sensitive properties for launchProperties
-  /// [secrets] Sensitive properties for launchProperties
-  const BuildpackBindingLaunchPropertiesResponse({
-    this.properties,
-    this.secrets,
-  });
-
+  final pulumi.Input<Map<String, String>?>? secrets,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'properties': ?properties,
-      'secrets': ?secrets,
-    };
+    return <String, dynamic>{'properties': ?properties, 'secrets': ?secrets};
   }
 
-  factory BuildpackBindingLaunchPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return BuildpackBindingLaunchPropertiesResponse(
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      secrets: (() { final guardedValue = map['secrets']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      secrets: pulumi.decodeOptionalInput(
+        map['secrets'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

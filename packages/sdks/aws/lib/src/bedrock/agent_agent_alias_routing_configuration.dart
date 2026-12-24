@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentAgentAliasRoutingConfiguration {
+class const AgentAgentAliasRoutingConfiguration({
   /// Version of the agent with which the alias is associated.
-  final pulumi.Input<String> agentVersion;
+  required final pulumi.Input<String> agentVersion,
+
   /// ARN of the Provisioned Throughput assigned to the agent alias.
-  final pulumi.Input<String> provisionedThroughput;
-
-  /// Creates a new [AgentAgentAliasRoutingConfiguration].
-  /// [agentVersion] Version of the agent with which the alias is associated.
-  /// [provisionedThroughput] ARN of the Provisioned Throughput assigned to the agent alias.
-  const AgentAgentAliasRoutingConfiguration({
-    required this.agentVersion,
-    required this.provisionedThroughput,
-  });
-
+  required final pulumi.Input<String> provisionedThroughput,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentVersion': agentVersion,
@@ -23,10 +16,16 @@ class AgentAgentAliasRoutingConfiguration {
     };
   }
 
-  factory AgentAgentAliasRoutingConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentAgentAliasRoutingConfiguration(
-      agentVersion: pulumi.Input.fromValue(map['agentVersion'] as String),
-      provisionedThroughput: pulumi.Input.fromValue(map['provisionedThroughput'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentVersion: pulumi.decodeInput(
+        map['agentVersion'],
+        pulumi.decodeString,
+      ),
+      provisionedThroughput: pulumi.decodeInput(
+        map['provisionedThroughput'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

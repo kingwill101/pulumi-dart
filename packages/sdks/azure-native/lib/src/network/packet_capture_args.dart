@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'packet_capture_filter.dart';
 import 'packet_capture_machine_scope.dart';
 import 'packet_capture_settings.dart';
@@ -14,28 +15,40 @@ import 'packet_capture_target_type.dart';
 class PacketCaptureArgs {
   /// Number of bytes captured per packet, the remaining bytes are truncated.
   final pulumi.Input<double?>? bytesToCapturePerPacket;
+
   /// The capture setting holds the 'FileCount', 'FileSizeInBytes', 'SessionTimeLimitInSeconds' values.
   final pulumi.Input<PacketCaptureSettings?>? captureSettings;
+
   /// This continuous capture is a nullable boolean, which can hold 'null', 'true' or 'false' value. If we do not pass this parameter, it would be consider as 'null', default value is 'null'.
   final pulumi.Input<bool?>? continuousCapture;
+
   /// A list of packet capture filters.
   final pulumi.Input<List<PacketCaptureFilter>?>? filters;
+
   /// The name of the network watcher.
   final pulumi.Input<String> networkWatcherName;
+
   /// The name of the packet capture session.
   final pulumi.Input<String?>? packetCaptureName;
+
   /// The name of the resource group.
   final pulumi.Input<String> resourceGroupName;
+
   /// A list of AzureVMSS instances which can be included or excluded to run packet capture. If both included and excluded are empty, then the packet capture will run on all instances of AzureVMSS.
   final pulumi.Input<PacketCaptureMachineScope?>? scope;
+
   /// The storage location for a packet capture session.
   final pulumi.Input<PacketCaptureStorageLocation> storageLocation;
+
   /// The ID of the targeted resource, only AzureVM and AzureVMSS as target type are currently supported.
   final pulumi.Input<String> target;
+
   /// Target type of the resource provided.
   final pulumi.Input<PacketCaptureTargetType?>? targetType;
+
   /// Maximum duration of the capture session in seconds.
   final pulumi.Input<int?>? timeLimitInSeconds;
+
   /// Maximum size of the capture output.
   final pulumi.Input<double?>? totalBytesPerSession;
 
@@ -53,7 +66,7 @@ class PacketCaptureArgs {
   /// [targetType] Target type of the resource provided.
   /// [timeLimitInSeconds] Maximum duration of the capture session in seconds.
   /// [totalBytesPerSession] Maximum size of the capture output.
-  PacketCaptureArgs({
+  new({
     pulumi.Input<double?>? bytesToCapturePerPacket,
     this.captureSettings,
     this.continuousCapture,
@@ -67,41 +80,108 @@ class PacketCaptureArgs {
     this.targetType,
     pulumi.Input<int?>? timeLimitInSeconds,
     pulumi.Input<double?>? totalBytesPerSession,
-  }) : bytesToCapturePerPacket = bytesToCapturePerPacket ?? pulumi.Input.fromValue(0), timeLimitInSeconds = timeLimitInSeconds ?? pulumi.Input.fromValue(18000), totalBytesPerSession = totalBytesPerSession ?? pulumi.Input.fromValue(1.073741824e+09);
+  }) : bytesToCapturePerPacket =
+           bytesToCapturePerPacket ?? pulumi.Input.fromValue(0),
+       timeLimitInSeconds = timeLimitInSeconds ?? pulumi.Input.fromValue(18000),
+       totalBytesPerSession =
+           totalBytesPerSession ?? pulumi.Input.fromValue(1.073741824e+09);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bytesToCapturePerPacket': ?bytesToCapturePerPacket,
-      'captureSettings': ?pulumi.Input.mapOptionalInputValue<PacketCaptureSettings, Map<String, dynamic>>(captureSettings, (value) => value.toMap()),
+      'captureSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            PacketCaptureSettings,
+            Map<String, dynamic>
+          >(captureSettings, (value) => value.toMap()),
       'continuousCapture': ?continuousCapture,
-      'filters': ?pulumi.Input.mapOptionalInputValue<List<PacketCaptureFilter>, List<Map<String, dynamic>>>(filters, (value) => pulumi.Input.encodeList<PacketCaptureFilter, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'filters':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<PacketCaptureFilter>,
+            List<Map<String, dynamic>>
+          >(
+            filters,
+            (value) =>
+                pulumi.Input.encodeList<
+                  PacketCaptureFilter,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'networkWatcherName': networkWatcherName,
       'packetCaptureName': ?packetCaptureName,
       'resourceGroupName': resourceGroupName,
-      'scope': ?pulumi.Input.mapOptionalInputValue<PacketCaptureMachineScope, Map<String, dynamic>>(scope, (value) => value.toMap()),
-      'storageLocation': pulumi.Input.mapInputValue<PacketCaptureStorageLocation, Map<String, dynamic>>(storageLocation, (value) => value.toMap()),
+      'scope':
+          ?pulumi.Input.mapOptionalInputValue<
+            PacketCaptureMachineScope,
+            Map<String, dynamic>
+          >(scope, (value) => value.toMap()),
+      'storageLocation':
+          pulumi.Input.mapInputValue<
+            PacketCaptureStorageLocation,
+            Map<String, dynamic>
+          >(storageLocation, (value) => value.toMap()),
       'target': target,
-      'targetType': ?pulumi.Input.mapOptionalInputValue<PacketCaptureTargetType, String>(targetType, (value) => value.wireValue),
+      'targetType':
+          ?pulumi.Input.mapOptionalInputValue<PacketCaptureTargetType, String>(
+            targetType,
+            (value) => value.wireValue,
+          ),
       'timeLimitInSeconds': ?timeLimitInSeconds,
       'totalBytesPerSession': ?totalBytesPerSession,
     };
   }
 
-  factory PacketCaptureArgs.fromMap(Map<String, dynamic> map) {
-    return PacketCaptureArgs(
-      bytesToCapturePerPacket: (() { final guardedValue = map['bytesToCapturePerPacket']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      captureSettings: (() { final guardedValue = map['captureSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PacketCaptureSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      continuousCapture: (() { final guardedValue = map['continuousCapture']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<PacketCaptureFilter>(guardedValue, (value) => PacketCaptureFilter.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      networkWatcherName: pulumi.Input.fromValue(map['networkWatcherName'] as String),
-      packetCaptureName: (() { final guardedValue = map['packetCaptureName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PacketCaptureMachineScope.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      storageLocation: pulumi.Input.fromValue(PacketCaptureStorageLocation.fromMap((map['storageLocation']! as Map).cast<String, dynamic>())),
-      target: pulumi.Input.fromValue(map['target'] as String),
-      targetType: (() { final guardedValue = map['targetType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PacketCaptureTargetType.fromValue(guardedValue as String)); })(),
-      timeLimitInSeconds: (() { final guardedValue = map['timeLimitInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      totalBytesPerSession: (() { final guardedValue = map['totalBytesPerSession']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bytesToCapturePerPacket: pulumi.decodeOptionalInput(
+        map['bytesToCapturePerPacket'],
+        pulumi.decodeNumber,
+      ),
+      captureSettings: pulumi.decodeOptionalObjectInput(
+        map['captureSettings'],
+        PacketCaptureSettings.fromMap,
+      ),
+      continuousCapture: pulumi.decodeOptionalInput(
+        map['continuousCapture'],
+        pulumi.decodeBool,
+      ),
+      filters: pulumi.decodeOptionalInput(
+        map['filters'],
+        (value) => pulumi.decodeObjectList(value, PacketCaptureFilter.fromMap),
+      ),
+      networkWatcherName: pulumi.decodeInput(
+        map['networkWatcherName'],
+        pulumi.decodeString,
+      ),
+      packetCaptureName: pulumi.decodeOptionalInput(
+        map['packetCaptureName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeOptionalObjectInput(
+        map['scope'],
+        PacketCaptureMachineScope.fromMap,
+      ),
+      storageLocation: pulumi.decodeObjectInput(
+        map['storageLocation'],
+        PacketCaptureStorageLocation.fromMap,
+      ),
+      target: pulumi.decodeInput(map['target'], pulumi.decodeString),
+      targetType: pulumi.decodeEnumOptionalInput(
+        map['targetType'],
+        PacketCaptureTargetType.fromValue,
+      ),
+      timeLimitInSeconds: pulumi.decodeOptionalInput(
+        map['timeLimitInSeconds'],
+        pulumi.decodeInt,
+      ),
+      totalBytesPerSession: pulumi.decodeOptionalInput(
+        map['totalBytesPerSession'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_sql_server_args.dart';
 import 'get_sql_server_registration_args.dart';
 import 'get_sql_server_registration_result.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetSqlServerResult> getSqlServerOutput(
   GetSqlServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredata:getSqlServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredata:getSqlServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlServerResult.fromMap);
 }
 
 /// Gets a SQL Server registration.
@@ -55,9 +58,11 @@ pulumi.Output<GetSqlServerRegistrationResult> getSqlServerRegistrationOutput(
   GetSqlServerRegistrationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azuredata:getSqlServerRegistration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlServerRegistrationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azuredata:getSqlServerRegistration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlServerRegistrationResult.fromMap);
 }

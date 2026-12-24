@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionHeader {
+class const WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionHeader({
   /// Values in the response header with the specified name that indicate a failed login attempt.
-  final pulumi.Input<List<String>> failureValues;
+  required final pulumi.Input<List<String>> failureValues,
+
   /// Name of the header to match against. The name must be an exact match, including case.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Values in the response header with the specified name that indicate a successful login attempt.
-  final pulumi.Input<List<String>> successValues;
-
-  /// Creates a new [WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionHeader].
-  /// [failureValues] Values in the response header with the specified name that indicate a failed login attempt.
-  /// [name] Name of the header to match against. The name must be an exact match, including case.
-  /// [successValues] Values in the response header with the specified name that indicate a successful login attempt.
-  const WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionHeader({
-    required this.failureValues,
-    required this.name,
-    required this.successValues,
-  });
-
+  required final pulumi.Input<List<String>> successValues,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'failureValues': failureValues,
@@ -28,11 +20,17 @@ class WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManage
     };
   }
 
-  factory WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionHeader.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleGroupAssociationManagedRuleGroupManagedRuleGroupConfigsAwsManagedRulesAtpRuleSetResponseInspectionHeader(
-      failureValues: pulumi.Input.fromValue((map['failureValues'] as List).cast<String>()),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      successValues: pulumi.Input.fromValue((map['successValues'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failureValues: pulumi.decodeInput(
+        map['failureValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      successValues: pulumi.decodeInput(
+        map['successValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

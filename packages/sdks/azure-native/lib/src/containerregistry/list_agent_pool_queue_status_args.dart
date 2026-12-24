@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listAgentPoolQueueStatus.
 /// {@endtemplate}
 /// {@macro pulumi_containerregistry_list_agent_pool_queue_status_args_doc}
-class ListAgentPoolQueueStatusArgs {
+class const ListAgentPoolQueueStatusArgs({
   /// The name of the agent pool.
-  final pulumi.Input<String> agentPoolName;
+  required final pulumi.Input<String> agentPoolName,
+
   /// The name of the container registry.
-  final pulumi.Input<String> registryName;
+  required final pulumi.Input<String> registryName,
+
   /// The name of the resource group to which the container registry belongs.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListAgentPoolQueueStatusArgs].
-  /// [agentPoolName] The name of the agent pool.
-  /// [registryName] The name of the container registry.
-  /// [resourceGroupName] The name of the resource group to which the container registry belongs.
-  const ListAgentPoolQueueStatusArgs({
-    required this.agentPoolName,
-    required this.registryName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentPoolName': agentPoolName,
@@ -32,11 +24,20 @@ class ListAgentPoolQueueStatusArgs {
     };
   }
 
-  factory ListAgentPoolQueueStatusArgs.fromMap(Map<String, dynamic> map) {
-    return ListAgentPoolQueueStatusArgs(
-      agentPoolName: pulumi.Input.fromValue(map['agentPoolName'] as String),
-      registryName: pulumi.Input.fromValue(map['registryName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentPoolName: pulumi.decodeInput(
+        map['agentPoolName'],
+        pulumi.decodeString,
+      ),
+      registryName: pulumi.decodeInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

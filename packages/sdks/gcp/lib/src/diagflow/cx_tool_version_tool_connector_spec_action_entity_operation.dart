@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CxToolVersionToolConnectorSpecActionEntityOperation {
+class const CxToolVersionToolConnectorSpecActionEntityOperation({
   /// ID of the entity.
-  final pulumi.Input<String> entityId;
+  required final pulumi.Input<String> entityId,
+
   /// The operation to perform on the entity.
   /// Possible values are: `LIST`, `CREATE`, `UPDATE`, `DELETE`, `GET`.
-  final pulumi.Input<String> operation;
-
-  /// Creates a new [CxToolVersionToolConnectorSpecActionEntityOperation].
-  /// [entityId] ID of the entity.
-  /// [operation] The operation to perform on the entity.
-  const CxToolVersionToolConnectorSpecActionEntityOperation({
-    required this.entityId,
-    required this.operation,
-  });
-
+  required final pulumi.Input<String> operation,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'entityId': entityId,
-      'operation': operation,
-    };
+    return <String, dynamic>{'entityId': entityId, 'operation': operation};
   }
 
-  factory CxToolVersionToolConnectorSpecActionEntityOperation.fromMap(Map<String, dynamic> map) {
-    return CxToolVersionToolConnectorSpecActionEntityOperation(
-      entityId: pulumi.Input.fromValue(map['entityId'] as String),
-      operation: pulumi.Input.fromValue(map['operation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entityId: pulumi.decodeInput(map['entityId'], pulumi.decodeString),
+      operation: pulumi.decodeInput(map['operation'], pulumi.decodeString),
     );
   }
 }

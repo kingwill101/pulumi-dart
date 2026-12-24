@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_application_args.dart';
 import 'get_application_result.dart';
 import 'get_gateway_args.dart';
@@ -36,11 +37,13 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
   GetApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabricmesh:getApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabricmesh:getApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationResult.fromMap);
 }
 
 /// Gets the information about the gateway resource with the given name. The information include the description and other properties of the gateway.
@@ -65,11 +68,13 @@ pulumi.Output<GetGatewayResult> getGatewayOutput(
   GetGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabricmesh:getGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabricmesh:getGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGatewayResult.fromMap);
 }
 
 /// Gets the information about the network resource with the given name. The information include the description and other properties of the network.
@@ -94,11 +99,13 @@ pulumi.Output<GetNetworkResult> getNetworkOutput(
   GetNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabricmesh:getNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabricmesh:getNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkResult.fromMap);
 }
 
 /// Gets the information about the secret resource with the given name. The information include the description and other properties of the secret.
@@ -123,11 +130,13 @@ pulumi.Output<GetSecretResult> getSecretOutput(
   GetSecretArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabricmesh:getSecret',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabricmesh:getSecret',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretResult.fromMap);
 }
 
 /// Get the information about the specified named secret value resources. The information does not include the actual value of the secret.
@@ -152,11 +161,13 @@ pulumi.Output<GetSecretValueResult> getSecretValueOutput(
   GetSecretValueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabricmesh:getSecretValue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecretValueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabricmesh:getSecretValue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecretValueResult.fromMap);
 }
 
 /// Gets the information about the volume resource with the given name. The information include the description and other properties of the volume.
@@ -181,11 +192,13 @@ pulumi.Output<GetVolumeResult> getVolumeOutput(
   GetVolumeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabricmesh:getVolume',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabricmesh:getVolume',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeResult.fromMap);
 }
 
 /// Lists the decrypted value of the specified named value of the secret resource. This is a privileged operation.
@@ -210,9 +223,11 @@ pulumi.Output<ListSecretValueResult> listSecretValueOutput(
   ListSecretValueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:servicefabricmesh:listSecretValue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListSecretValueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:servicefabricmesh:listSecretValue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListSecretValueResult.fromMap);
 }

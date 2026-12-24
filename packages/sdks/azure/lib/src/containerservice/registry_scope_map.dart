@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'registry_scope_map_args.dart';
 import 'registry_scope_map_state.dart';
 
@@ -319,12 +320,16 @@ import 'registry_scope_map_state.dart';
 class RegistryScopeMap extends pulumi.CustomResource {
   /// A list of actions to attach to the scope map (e.g. `repo/content/read`, `repo2/content/delete`).
   late final pulumi.Output<List<String>> actions;
+
   /// The name of the Container Registry. Changing this forces a new resource to be created.
   late final pulumi.Output<String> containerRegistryName;
+
   /// The description of the Container Registry.
   late final pulumi.Output<String?> description;
+
   /// Specifies the name of the scope map. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group in which to create the Container Registry token. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -337,12 +342,18 @@ class RegistryScopeMap extends pulumi.CustomResource {
     RegistryScopeMapArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/registryScopeMap:RegistryScopeMap',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    actions = registerOutput<List<String>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:containerservice/registryScopeMap:RegistryScopeMap',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    actions = registerOutput<List<String>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     containerRegistryName = registerOutput<String>('containerRegistryName');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
@@ -368,12 +379,18 @@ class RegistryScopeMap extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/registryScopeMap:RegistryScopeMap',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actions = registerOutput<List<String>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:containerservice/registryScopeMap:RegistryScopeMap',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actions = registerOutput<List<String>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     containerRegistryName = registerOutput<String>('containerRegistryName');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
@@ -389,10 +406,16 @@ class RegistryScopeMap extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actions = registerOutput<List<String>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    actions = registerOutput<List<String>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     containerRegistryName = registerOutput<String>('containerRegistryName');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
 }

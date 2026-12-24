@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSourceEventBridgeConfig {
+class const DataSourceEventBridgeConfig({
   /// ARN for the EventBridge bus.
-  final pulumi.Input<String> eventBusArn;
-
-  /// Creates a new [DataSourceEventBridgeConfig].
-  /// [eventBusArn] ARN for the EventBridge bus.
-  const DataSourceEventBridgeConfig({
-    required this.eventBusArn,
-  });
-
+  required final pulumi.Input<String> eventBusArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'eventBusArn': eventBusArn,
-    };
+    return <String, dynamic>{'eventBusArn': eventBusArn};
   }
 
-  factory DataSourceEventBridgeConfig.fromMap(Map<String, dynamic> map) {
-    return DataSourceEventBridgeConfig(
-      eventBusArn: pulumi.Input.fromValue(map['eventBusArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventBusArn: pulumi.decodeInput(map['eventBusArn'], pulumi.decodeString),
     );
   }
 }

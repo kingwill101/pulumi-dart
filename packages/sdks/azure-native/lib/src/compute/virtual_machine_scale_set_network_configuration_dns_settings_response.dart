@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes a virtual machines scale sets network configuration's DNS settings.
-class VirtualMachineScaleSetNetworkConfigurationDnsSettingsResponse {
+class const VirtualMachineScaleSetNetworkConfigurationDnsSettingsResponse({
   /// List of DNS servers IP addresses
-  final pulumi.Input<List<String>?>? dnsServers;
-
-  /// Creates a new [VirtualMachineScaleSetNetworkConfigurationDnsSettingsResponse].
-  /// [dnsServers] List of DNS servers IP addresses
-  const VirtualMachineScaleSetNetworkConfigurationDnsSettingsResponse({
-    this.dnsServers,
-  });
-
+  final pulumi.Input<List<String>?>? dnsServers,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dnsServers': ?dnsServers,
-    };
+    return <String, dynamic>{'dnsServers': ?dnsServers};
   }
 
-  factory VirtualMachineScaleSetNetworkConfigurationDnsSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return VirtualMachineScaleSetNetworkConfigurationDnsSettingsResponse(
-      dnsServers: (() { final guardedValue = map['dnsServers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsServers: pulumi.decodeOptionalInput(
+        map['dnsServers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

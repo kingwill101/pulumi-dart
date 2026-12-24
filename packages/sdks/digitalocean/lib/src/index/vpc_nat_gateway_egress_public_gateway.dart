@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VpcNatGatewayEgressPublicGateway {
+class const VpcNatGatewayEgressPublicGateway({
   /// IPv4 address. On create, set this to an unassigned BYOIP on the account in the same region. When omitted, a system-allocated reserved IP is provisioned.
-  final pulumi.Input<String?>? ipv4;
-
-  /// Creates a new [VpcNatGatewayEgressPublicGateway].
-  /// [ipv4] IPv4 address. On create, set this to an unassigned BYOIP on the account in the same region. When omitted, a system-allocated reserved IP is provisioned.
-  const VpcNatGatewayEgressPublicGateway({
-    this.ipv4,
-  });
-
+  final pulumi.Input<String?>? ipv4,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipv4': ?ipv4,
-    };
+    return <String, dynamic>{'ipv4': ?ipv4};
   }
 
-  factory VpcNatGatewayEgressPublicGateway.fromMap(Map<String, dynamic> map) {
-    return VpcNatGatewayEgressPublicGateway(
-      ipv4: (() { final guardedValue = map['ipv4']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipv4: pulumi.decodeOptionalInput(map['ipv4'], pulumi.decodeString),
     );
   }
 }

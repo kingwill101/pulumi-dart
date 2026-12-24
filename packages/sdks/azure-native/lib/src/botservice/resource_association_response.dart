@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information about resource association
-class ResourceAssociationResponse {
+class const ResourceAssociationResponse({
   /// Access Mode of the resource association
-  final pulumi.Input<String?>? accessMode;
+  final pulumi.Input<String?>? accessMode,
+
   /// Name of the resource association
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ResourceAssociationResponse].
-  /// [accessMode] Access Mode of the resource association
-  /// [name] Name of the resource association
-  const ResourceAssociationResponse({
-    this.accessMode,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accessMode': ?accessMode,
-      'name': ?name,
-    };
+    return <String, dynamic>{'accessMode': ?accessMode, 'name': ?name};
   }
 
-  factory ResourceAssociationResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceAssociationResponse(
-      accessMode: (() { final guardedValue = map['accessMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessMode: pulumi.decodeOptionalInput(
+        map['accessMode'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

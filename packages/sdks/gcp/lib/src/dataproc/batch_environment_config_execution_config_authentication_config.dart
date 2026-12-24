@@ -2,26 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BatchEnvironmentConfigExecutionConfigAuthenticationConfig {
+class const BatchEnvironmentConfigExecutionConfigAuthenticationConfig({
   /// Authentication type for the user workload running in containers.
   /// Possible values are: `SERVICE_ACCOUNT`, `END_USER_CREDENTIALS`.
-  final pulumi.Input<String?>? userWorkloadAuthenticationType;
-
-  /// Creates a new [BatchEnvironmentConfigExecutionConfigAuthenticationConfig].
-  /// [userWorkloadAuthenticationType] Authentication type for the user workload running in containers.
-  const BatchEnvironmentConfigExecutionConfigAuthenticationConfig({
-    this.userWorkloadAuthenticationType,
-  });
-
+  final pulumi.Input<String?>? userWorkloadAuthenticationType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'userWorkloadAuthenticationType': ?userWorkloadAuthenticationType,
     };
   }
 
-  factory BatchEnvironmentConfigExecutionConfigAuthenticationConfig.fromMap(Map<String, dynamic> map) {
-    return BatchEnvironmentConfigExecutionConfigAuthenticationConfig(
-      userWorkloadAuthenticationType: (() { final guardedValue = map['userWorkloadAuthenticationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      userWorkloadAuthenticationType: pulumi.decodeOptionalInput(
+        map['userWorkloadAuthenticationType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

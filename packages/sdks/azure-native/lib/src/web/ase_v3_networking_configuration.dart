@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Full view of networking configuration for an ASE.
-class AseV3NetworkingConfiguration {
+class const AseV3NetworkingConfiguration({
   /// Property to enable and disable new private endpoint connection creation on ASE
-  final pulumi.Input<bool?>? allowNewPrivateEndpointConnections;
+  final pulumi.Input<bool?>? allowNewPrivateEndpointConnections,
+
   /// Property to enable and disable FTP on ASEV3
-  final pulumi.Input<bool?>? ftpEnabled;
+  final pulumi.Input<bool?>? ftpEnabled,
+
   /// Customer provided Inbound IP Address. Only able to be set on Ase create.
-  final pulumi.Input<String?>? inboundIpAddressOverride;
+  final pulumi.Input<String?>? inboundIpAddressOverride,
+
   /// Kind of resource.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Property to enable and disable Remote Debug on ASEV3
-  final pulumi.Input<bool?>? remoteDebugEnabled;
-
-  /// Creates a new [AseV3NetworkingConfiguration].
-  /// [allowNewPrivateEndpointConnections] Property to enable and disable new private endpoint connection creation on ASE
-  /// [ftpEnabled] Property to enable and disable FTP on ASEV3
-  /// [inboundIpAddressOverride] Customer provided Inbound IP Address. Only able to be set on Ase create.
-  /// [kind] Kind of resource.
-  /// [remoteDebugEnabled] Property to enable and disable Remote Debug on ASEV3
-  const AseV3NetworkingConfiguration({
-    this.allowNewPrivateEndpointConnections,
-    this.ftpEnabled,
-    this.inboundIpAddressOverride,
-    this.kind,
-    this.remoteDebugEnabled,
-  });
-
+  final pulumi.Input<bool?>? remoteDebugEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowNewPrivateEndpointConnections': ?allowNewPrivateEndpointConnections,
@@ -39,13 +29,25 @@ class AseV3NetworkingConfiguration {
     };
   }
 
-  factory AseV3NetworkingConfiguration.fromMap(Map<String, dynamic> map) {
-    return AseV3NetworkingConfiguration(
-      allowNewPrivateEndpointConnections: (() { final guardedValue = map['allowNewPrivateEndpointConnections']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      ftpEnabled: (() { final guardedValue = map['ftpEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      inboundIpAddressOverride: (() { final guardedValue = map['inboundIpAddressOverride']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      remoteDebugEnabled: (() { final guardedValue = map['remoteDebugEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowNewPrivateEndpointConnections: pulumi.decodeOptionalInput(
+        map['allowNewPrivateEndpointConnections'],
+        pulumi.decodeBool,
+      ),
+      ftpEnabled: pulumi.decodeOptionalInput(
+        map['ftpEnabled'],
+        pulumi.decodeBool,
+      ),
+      inboundIpAddressOverride: pulumi.decodeOptionalInput(
+        map['inboundIpAddressOverride'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      remoteDebugEnabled: pulumi.decodeOptionalInput(
+        map['remoteDebugEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

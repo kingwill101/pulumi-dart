@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustGatewaySettingsSettingsHostSelector {
+class const GetZeroTrustGatewaySettingsSettingsHostSelector({
   /// Specify whether to enable filtering via hosts for egress policies.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetZeroTrustGatewaySettingsSettingsHostSelector].
-  /// [enabled] Specify whether to enable filtering via hosts for egress policies.
-  const GetZeroTrustGatewaySettingsSettingsHostSelector({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetZeroTrustGatewaySettingsSettingsHostSelector.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustGatewaySettingsSettingsHostSelector(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

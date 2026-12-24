@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelEncoderSettingsAudioDescriptionCodecSettingsWavSettings {
+class const ChannelEncoderSettingsAudioDescriptionCodecSettingsWavSettings({
   /// Bits per sample.
-  final pulumi.Input<double?>? bitDepth;
+  final pulumi.Input<double?>? bitDepth,
+
   /// WAV coding mode.
-  final pulumi.Input<String?>? codingMode;
+  final pulumi.Input<String?>? codingMode,
+
   /// Sample rate in Hz.
-  final pulumi.Input<double?>? sampleRate;
-
-  /// Creates a new [ChannelEncoderSettingsAudioDescriptionCodecSettingsWavSettings].
-  /// [bitDepth] Bits per sample.
-  /// [codingMode] WAV coding mode.
-  /// [sampleRate] Sample rate in Hz.
-  const ChannelEncoderSettingsAudioDescriptionCodecSettingsWavSettings({
-    this.bitDepth,
-    this.codingMode,
-    this.sampleRate,
-  });
-
+  final pulumi.Input<double?>? sampleRate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bitDepth': ?bitDepth,
@@ -28,11 +20,20 @@ class ChannelEncoderSettingsAudioDescriptionCodecSettingsWavSettings {
     };
   }
 
-  factory ChannelEncoderSettingsAudioDescriptionCodecSettingsWavSettings.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsAudioDescriptionCodecSettingsWavSettings(
-      bitDepth: (() { final guardedValue = map['bitDepth']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      codingMode: (() { final guardedValue = map['codingMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sampleRate: (() { final guardedValue = map['sampleRate']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bitDepth: pulumi.decodeOptionalInput(
+        map['bitDepth'],
+        pulumi.decodeNumber,
+      ),
+      codingMode: pulumi.decodeOptionalInput(
+        map['codingMode'],
+        pulumi.decodeString,
+      ),
+      sampleRate: pulumi.decodeOptionalInput(
+        map['sampleRate'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

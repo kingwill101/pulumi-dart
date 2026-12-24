@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'trail_advanced_event_selector.dart';
 import 'trail_args.dart';
 import 'trail_event_selector.dart';
@@ -2340,49 +2341,71 @@ import 'trail_state.dart';
 /// ```
 class Trail extends pulumi.CustomResource {
   /// Specifies an advanced event selector for enabling data event logging. Fields documented below. Conflicts with `eventSelector`.
-  late final pulumi.Output<List<TrailAdvancedEventSelector>?> advancedEventSelectors;
+  late final pulumi.Output<List<TrailAdvancedEventSelector>?>
+  advancedEventSelectors;
+
   /// ARN of the trail.
   late final pulumi.Output<String> arn;
+
   /// Log group name using an ARN that represents the log group to which CloudTrail logs will be delivered. Note that CloudTrail requires the Log Stream wildcard.
   late final pulumi.Output<String?> cloudWatchLogsGroupArn;
+
   /// Role for the CloudWatch Logs endpoint to assume to write to a user’s log group.
   late final pulumi.Output<String?> cloudWatchLogsRoleArn;
+
   /// Whether log file integrity validation is enabled. Defaults to `false`.
   late final pulumi.Output<bool?> enableLogFileValidation;
+
   /// Enables logging for the trail. When set to `true`, logging is started by calling the [`StartLogging`](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_StartLogging.html) API. When set to `false`, logging is stopped by calling the [`StopLogging`](https://docs.aws.amazon.com/awscloudtrail/latest/APIReference/API_StopLogging.html) API. Defaults to `true`.
   late final pulumi.Output<bool?> enableLogging;
+
   /// Specifies an event selector for enabling data event logging. Fields documented below. Please note the [CloudTrail limits](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/WhatIsCloudTrail-Limits.html) when configuring these. Conflicts with `advancedEventSelector`.
   late final pulumi.Output<List<TrailEventSelector>?> eventSelectors;
+
   /// Region in which the trail was created.
   late final pulumi.Output<String> homeRegion;
+
   /// Whether the trail is publishing events from global services such as IAM to the log files. Defaults to `true`.
   late final pulumi.Output<bool?> includeGlobalServiceEvents;
+
   /// Configuration block for identifying unusual operational activity. See details below.
   late final pulumi.Output<List<TrailInsightSelector>?> insightSelectors;
+
   /// Whether the trail is created in the current region or in all regions. Defaults to `false`.
   late final pulumi.Output<bool?> isMultiRegionTrail;
+
   /// Whether the trail is an AWS Organizations trail. Organization trails log events for the master account and all member accounts. Can only be created in the organization master account. Defaults to `false`.
   late final pulumi.Output<bool?> isOrganizationTrail;
+
   /// KMS key ARN to use to encrypt the logs delivered by CloudTrail.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// Name of the trail.
   late final pulumi.Output<String> name;
+
   /// Whether CloudTrail logs events it generates when delivering log files to the trail's destinations, such as Amazon S3 and CloudWatch Logs. Set to `false` to suppress these events. See [Recursive logging](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-trail-recursive-logging.html) for details. If not specified, defaults to `true`.
   late final pulumi.Output<bool> recursiveLogging;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Name of the S3 bucket designated for publishing log files.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> s3BucketName;
+
   /// S3 key prefix that follows the name of the bucket you have designated for log file delivery.
   late final pulumi.Output<String?> s3KeyPrefix;
+
   /// ARN of the Amazon SNS topic that CloudTrail uses to send notifications when log files are delivered.
   late final pulumi.Output<String> snsTopicArn;
+
   /// Name of the Amazon SNS topic defined for notification of log file delivery. Specify the SNS topic ARN if it resides in another region.
   late final pulumi.Output<String?> snsTopicName;
+
   /// Map of tags to assign to the trail. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -2390,26 +2413,44 @@ class Trail extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Trail]. {@macro pulumi_cloudtrail_trail_trail_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Trail(
-    String name, {
-    TrailArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:cloudtrail/trail:Trail',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    advancedEventSelectors = registerOutput<List<TrailAdvancedEventSelector>?>('advancedEventSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrailAdvancedEventSelector>(guardedValue, (value) => TrailAdvancedEventSelector.fromMap((value as Map).cast<String, dynamic>())); });
+  Trail(String name, {TrailArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:cloudtrail/trail:Trail',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
+    advancedEventSelectors = registerOutput<List<TrailAdvancedEventSelector>?>(
+      'advancedEventSelectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TrailAdvancedEventSelector.fromMap),
+      ),
+    );
     arn = registerOutput<String>('arn');
     cloudWatchLogsGroupArn = registerOutput<String?>('cloudWatchLogsGroupArn');
     cloudWatchLogsRoleArn = registerOutput<String?>('cloudWatchLogsRoleArn');
     enableLogFileValidation = registerOutput<bool?>('enableLogFileValidation');
     enableLogging = registerOutput<bool?>('enableLogging');
-    eventSelectors = registerOutput<List<TrailEventSelector>?>('eventSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrailEventSelector>(guardedValue, (value) => TrailEventSelector.fromMap((value as Map).cast<String, dynamic>())); });
+    eventSelectors = registerOutput<List<TrailEventSelector>?>(
+      'eventSelectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TrailEventSelector.fromMap),
+      ),
+    );
     homeRegion = registerOutput<String>('homeRegion');
-    includeGlobalServiceEvents = registerOutput<bool?>('includeGlobalServiceEvents');
-    insightSelectors = registerOutput<List<TrailInsightSelector>?>('insightSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrailInsightSelector>(guardedValue, (value) => TrailInsightSelector.fromMap((value as Map).cast<String, dynamic>())); });
+    includeGlobalServiceEvents = registerOutput<bool?>(
+      'includeGlobalServiceEvents',
+    );
+    insightSelectors = registerOutput<List<TrailInsightSelector>?>(
+      'insightSelectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TrailInsightSelector.fromMap),
+      ),
+    );
     isMultiRegionTrail = registerOutput<bool?>('isMultiRegionTrail');
     isOrganizationTrail = registerOutput<bool?>('isOrganizationTrail');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
@@ -2420,8 +2461,20 @@ class Trail extends pulumi.CustomResource {
     s3KeyPrefix = registerOutput<String?>('s3KeyPrefix');
     snsTopicArn = registerOutput<String>('snsTopicArn');
     snsTopicName = registerOutput<String?>('snsTopicName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Trail] resource's state with the given [name] and [id].
@@ -2443,21 +2496,42 @@ class Trail extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudtrail/trail:Trail',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    advancedEventSelectors = registerOutput<List<TrailAdvancedEventSelector>?>('advancedEventSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrailAdvancedEventSelector>(guardedValue, (value) => TrailAdvancedEventSelector.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:cloudtrail/trail:Trail',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    advancedEventSelectors = registerOutput<List<TrailAdvancedEventSelector>?>(
+      'advancedEventSelectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TrailAdvancedEventSelector.fromMap),
+      ),
+    );
     arn = registerOutput<String>('arn');
     cloudWatchLogsGroupArn = registerOutput<String?>('cloudWatchLogsGroupArn');
     cloudWatchLogsRoleArn = registerOutput<String?>('cloudWatchLogsRoleArn');
     enableLogFileValidation = registerOutput<bool?>('enableLogFileValidation');
     enableLogging = registerOutput<bool?>('enableLogging');
-    eventSelectors = registerOutput<List<TrailEventSelector>?>('eventSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrailEventSelector>(guardedValue, (value) => TrailEventSelector.fromMap((value as Map).cast<String, dynamic>())); });
+    eventSelectors = registerOutput<List<TrailEventSelector>?>(
+      'eventSelectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TrailEventSelector.fromMap),
+      ),
+    );
     homeRegion = registerOutput<String>('homeRegion');
-    includeGlobalServiceEvents = registerOutput<bool?>('includeGlobalServiceEvents');
-    insightSelectors = registerOutput<List<TrailInsightSelector>?>('insightSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrailInsightSelector>(guardedValue, (value) => TrailInsightSelector.fromMap((value as Map).cast<String, dynamic>())); });
+    includeGlobalServiceEvents = registerOutput<bool?>(
+      'includeGlobalServiceEvents',
+    );
+    insightSelectors = registerOutput<List<TrailInsightSelector>?>(
+      'insightSelectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TrailInsightSelector.fromMap),
+      ),
+    );
     isMultiRegionTrail = registerOutput<bool?>('isMultiRegionTrail');
     isOrganizationTrail = registerOutput<bool?>('isOrganizationTrail');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
@@ -2468,8 +2542,20 @@ class Trail extends pulumi.CustomResource {
     s3KeyPrefix = registerOutput<String?>('s3KeyPrefix');
     snsTopicArn = registerOutput<String>('snsTopicArn');
     snsTopicName = registerOutput<String?>('snsTopicName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Trail] resource.
@@ -2481,27 +2567,60 @@ class Trail extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    advancedEventSelectors = registerOutput<List<TrailAdvancedEventSelector>?>('advancedEventSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrailAdvancedEventSelector>(guardedValue, (value) => TrailAdvancedEventSelector.fromMap((value as Map).cast<String, dynamic>())); });
+    advancedEventSelectors = registerOutput<List<TrailAdvancedEventSelector>?>(
+      'advancedEventSelectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TrailAdvancedEventSelector.fromMap),
+      ),
+    );
     arn = registerOutput<String>('arn');
     cloudWatchLogsGroupArn = registerOutput<String?>('cloudWatchLogsGroupArn');
     cloudWatchLogsRoleArn = registerOutput<String?>('cloudWatchLogsRoleArn');
     enableLogFileValidation = registerOutput<bool?>('enableLogFileValidation');
     enableLogging = registerOutput<bool?>('enableLogging');
-    eventSelectors = registerOutput<List<TrailEventSelector>?>('eventSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrailEventSelector>(guardedValue, (value) => TrailEventSelector.fromMap((value as Map).cast<String, dynamic>())); });
+    eventSelectors = registerOutput<List<TrailEventSelector>?>(
+      'eventSelectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TrailEventSelector.fromMap),
+      ),
+    );
     homeRegion = registerOutput<String>('homeRegion');
-    includeGlobalServiceEvents = registerOutput<bool?>('includeGlobalServiceEvents');
-    insightSelectors = registerOutput<List<TrailInsightSelector>?>('insightSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrailInsightSelector>(guardedValue, (value) => TrailInsightSelector.fromMap((value as Map).cast<String, dynamic>())); });
+    includeGlobalServiceEvents = registerOutput<bool?>(
+      'includeGlobalServiceEvents',
+    );
+    insightSelectors = registerOutput<List<TrailInsightSelector>?>(
+      'insightSelectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TrailInsightSelector.fromMap),
+      ),
+    );
     isMultiRegionTrail = registerOutput<bool?>('isMultiRegionTrail');
     isOrganizationTrail = registerOutput<bool?>('isOrganizationTrail');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     recursiveLogging = registerOutput<bool>('recursiveLogging');
     region = registerOutput<String>('region');
     s3BucketName = registerOutput<String>('s3BucketName');
     s3KeyPrefix = registerOutput<String?>('s3KeyPrefix');
     snsTopicArn = registerOutput<String>('snsTopicArn');
     snsTopicName = registerOutput<String?>('snsTopicName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

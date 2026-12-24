@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EncryptionProtector.
 /// {@endtemplate}
 /// {@macro pulumi_sql_encryption_protector_args_doc}
-class EncryptionProtectorArgs {
+class const EncryptionProtectorArgs({
   /// Key auto rotation opt-in flag. Either true or false.
-  final pulumi.Input<bool?>? autoRotationEnabled;
+  final pulumi.Input<bool?>? autoRotationEnabled,
+
   /// The name of the encryption protector to be updated.
-  final pulumi.Input<String?>? encryptionProtectorName;
+  final pulumi.Input<String?>? encryptionProtectorName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server key.
-  final pulumi.Input<String?>? serverKeyName;
+  final pulumi.Input<String?>? serverKeyName,
+
   /// The encryption protector type like 'ServiceManaged', 'AzureKeyVault'.
-  final pulumi.Input<dynamic> serverKeyType;
+  required final pulumi.Input<dynamic> serverKeyType,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
-
-  /// Creates a new [EncryptionProtectorArgs].
-  /// [autoRotationEnabled] Key auto rotation opt-in flag. Either true or false.
-  /// [encryptionProtectorName] The name of the encryption protector to be updated.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [serverKeyName] The name of the server key.
-  /// [serverKeyType] The encryption protector type like 'ServiceManaged', 'AzureKeyVault'.
-  /// [serverName] The name of the server.
-  const EncryptionProtectorArgs({
-    this.autoRotationEnabled,
-    this.encryptionProtectorName,
-    required this.resourceGroupName,
-    this.serverKeyName,
-    required this.serverKeyType,
-    required this.serverName,
-  });
-
+  required final pulumi.Input<String> serverName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoRotationEnabled': ?autoRotationEnabled,
@@ -47,14 +36,26 @@ class EncryptionProtectorArgs {
     };
   }
 
-  factory EncryptionProtectorArgs.fromMap(Map<String, dynamic> map) {
-    return EncryptionProtectorArgs(
-      autoRotationEnabled: (() { final guardedValue = map['autoRotationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      encryptionProtectorName: (() { final guardedValue = map['encryptionProtectorName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverKeyName: (() { final guardedValue = map['serverKeyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverKeyType: pulumi.Input.fromValue(map['serverKeyType']),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoRotationEnabled: pulumi.decodeOptionalInput(
+        map['autoRotationEnabled'],
+        pulumi.decodeBool,
+      ),
+      encryptionProtectorName: pulumi.decodeOptionalInput(
+        map['encryptionProtectorName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverKeyName: pulumi.decodeOptionalInput(
+        map['serverKeyName'],
+        pulumi.decodeString,
+      ),
+      serverKeyType: pulumi.decodeInput(map['serverKeyType'], (value) => value),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
     );
   }
 }

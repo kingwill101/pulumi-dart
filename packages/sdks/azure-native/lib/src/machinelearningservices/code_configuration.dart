@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for a scoring code asset.
-class CodeConfiguration {
+class const CodeConfiguration({
   /// ARM resource ID of the code asset.
-  final pulumi.Input<String?>? codeId;
+  final pulumi.Input<String?>? codeId,
+
   /// [Required] The script to execute on startup. eg. "score.py"
-  final pulumi.Input<String> scoringScript;
-
-  /// Creates a new [CodeConfiguration].
-  /// [codeId] ARM resource ID of the code asset.
-  /// [scoringScript] [Required] The script to execute on startup. eg. "score.py"
-  const CodeConfiguration({
-    this.codeId,
-    required this.scoringScript,
-  });
-
+  required final pulumi.Input<String> scoringScript,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'codeId': ?codeId,
-      'scoringScript': scoringScript,
-    };
+    return <String, dynamic>{'codeId': ?codeId, 'scoringScript': scoringScript};
   }
 
-  factory CodeConfiguration.fromMap(Map<String, dynamic> map) {
-    return CodeConfiguration(
-      codeId: (() { final guardedValue = map['codeId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scoringScript: pulumi.Input.fromValue(map['scoringScript'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      codeId: pulumi.decodeOptionalInput(map['codeId'], pulumi.decodeString),
+      scoringScript: pulumi.decodeInput(
+        map['scoringScript'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describe the destination for traffic to be routed to.
-class TlsRouteRouteDestinationResponse {
+class const TlsRouteRouteDestinationResponse({
   /// The URL of a BackendService to route traffic to.
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// Optional. Specifies the proportion of requests forwareded to the backend referenced by the service_name field. This is computed as: - weight/Sum(weights in destinations) Weights in all destinations does not need to sum up to 100.
-  final pulumi.Input<int> weight;
-
-  /// Creates a new [TlsRouteRouteDestinationResponse].
-  /// [serviceName] The URL of a BackendService to route traffic to.
-  /// [weight] Optional. Specifies the proportion of requests forwareded to the backend referenced by the service_name field. This is computed as: - weight/Sum(weights in destinations) Weights in all destinations does not need to sum up to 100.
-  const TlsRouteRouteDestinationResponse({
-    required this.serviceName,
-    required this.weight,
-  });
-
+  required final pulumi.Input<int> weight,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serviceName': serviceName,
-      'weight': weight,
-    };
+    return <String, dynamic>{'serviceName': serviceName, 'weight': weight};
   }
 
-  factory TlsRouteRouteDestinationResponse.fromMap(Map<String, dynamic> map) {
-    return TlsRouteRouteDestinationResponse(
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      weight: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['weight'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      weight: pulumi.decodeInput(map['weight'], pulumi.decodeInt),
     );
   }
 }

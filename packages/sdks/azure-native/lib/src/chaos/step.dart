@@ -1,34 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'branch.dart';
 
 /// Model that represents a step in the Experiment resource.
-class Step {
+class const Step({
   /// List of branches.
-  final pulumi.Input<List<Branch>> branches;
+  required final pulumi.Input<List<Branch>> branches,
+
   /// String of the step name.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [Step].
-  /// [branches] List of branches.
-  /// [name] String of the step name.
-  const Step({
-    required this.branches,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'branches': pulumi.Input.mapInputValue<List<Branch>, List<Map<String, dynamic>>>(branches, (value) => pulumi.Input.encodeList<Branch, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'branches':
+          pulumi.Input.mapInputValue<List<Branch>, List<Map<String, dynamic>>>(
+            branches,
+            (value) => pulumi.Input.encodeList<Branch, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
       'name': name,
     };
   }
 
-  factory Step.fromMap(Map<String, dynamic> map) {
-    return Step(
-      branches: pulumi.Input.fromValue(pulumi.Input.decodeList<Branch>(map['branches']!, (value) => Branch.fromMap((value as Map).cast<String, dynamic>()))),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      branches: pulumi.decodeInput(
+        map['branches'],
+        (value) => pulumi.decodeObjectList(value, Branch.fromMap),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

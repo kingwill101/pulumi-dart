@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum EnterpriseCrmEventbusProtoTaskMetadataCategory implements pulumi.PulumiEnum<String> {
+enum EnterpriseCrmEventbusProtoTaskMetadataCategory(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   unspecifiedCategory("UNSPECIFIED_CATEGORY"),
   custom("CUSTOM"),
   flowControl("FLOW_CONTROL"),
@@ -12,16 +14,21 @@ enum EnterpriseCrmEventbusProtoTaskMetadataCategory implements pulumi.PulumiEnum
   customTaskTemplate("CUSTOM_TASK_TEMPLATE"),
   taskRecommendations("TASK_RECOMMENDATIONS");
 
-  const EnterpriseCrmEventbusProtoTaskMetadataCategory(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnterpriseCrmEventbusProtoTaskMetadataCategory fromValue(String value) {
-    for (final item in EnterpriseCrmEventbusProtoTaskMetadataCategory.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnterpriseCrmEventbusProtoTaskMetadataCategory value: $value');
-  }
+  static EnterpriseCrmEventbusProtoTaskMetadataCategory fromValue(
+    String value,
+  ) => switch (value) {
+    "UNSPECIFIED_CATEGORY" => .unspecifiedCategory,
+    "CUSTOM" => .custom,
+    "FLOW_CONTROL" => .flowControl,
+    "DATA_MANIPULATION" => .dataManipulation,
+    "SCRIPTING" => .scripting,
+    "CONNECTOR" => .connector,
+    "HIDDEN" => .hidden,
+    "CLOUD_SYSTEMS" => .cloudSystems,
+    "CUSTOM_TASK_TEMPLATE" => .customTaskTemplate,
+    "TASK_RECOMMENDATIONS" => .taskRecommendations,
+    _ => throw ArgumentError(
+      'Unknown EnterpriseCrmEventbusProtoTaskMetadataCategory value: $value',
+    ),
+  };
 }

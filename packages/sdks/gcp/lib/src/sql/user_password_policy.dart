@@ -1,51 +1,69 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_password_policy_status.dart';
 
-class UserPasswordPolicy {
+class const UserPasswordPolicy({
   /// Number of failed attempts allowed before the user get locked.
-  final pulumi.Input<int?>? allowedFailedAttempts;
+  final pulumi.Input<int?>? allowedFailedAttempts,
+
   /// If true, the check that will lock user after too many failed login attempts will be enabled.
-  final pulumi.Input<bool?>? enableFailedAttemptsCheck;
+  final pulumi.Input<bool?>? enableFailedAttemptsCheck,
+
   /// If true, the user must specify the current password before changing the password. This flag is supported only for MySQL.
-  final pulumi.Input<bool?>? enablePasswordVerification;
+  final pulumi.Input<bool?>? enablePasswordVerification,
+
   /// Password expiration duration with one week grace period.
-  final pulumi.Input<String?>? passwordExpirationDuration;
+  final pulumi.Input<String?>? passwordExpirationDuration,
+
   /// The password status of the user. Structure is documented below.
-  final pulumi.Input<List<UserPasswordPolicyStatus>?>? statuses;
-
-  /// Creates a new [UserPasswordPolicy].
-  /// [allowedFailedAttempts] Number of failed attempts allowed before the user get locked.
-  /// [enableFailedAttemptsCheck] If true, the check that will lock user after too many failed login attempts will be enabled.
-  /// [enablePasswordVerification] If true, the user must specify the current password before changing the password. This flag is supported only for MySQL.
-  /// [passwordExpirationDuration] Password expiration duration with one week grace period.
-  /// [statuses] The password status of the user. Structure is documented below.
-  const UserPasswordPolicy({
-    this.allowedFailedAttempts,
-    this.enableFailedAttemptsCheck,
-    this.enablePasswordVerification,
-    this.passwordExpirationDuration,
-    this.statuses,
-  });
-
+  final pulumi.Input<List<UserPasswordPolicyStatus>?>? statuses,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedFailedAttempts': ?allowedFailedAttempts,
       'enableFailedAttemptsCheck': ?enableFailedAttemptsCheck,
       'enablePasswordVerification': ?enablePasswordVerification,
       'passwordExpirationDuration': ?passwordExpirationDuration,
-      'statuses': ?pulumi.Input.mapOptionalInputValue<List<UserPasswordPolicyStatus>, List<Map<String, dynamic>>>(statuses, (value) => pulumi.Input.encodeList<UserPasswordPolicyStatus, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'statuses':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<UserPasswordPolicyStatus>,
+            List<Map<String, dynamic>>
+          >(
+            statuses,
+            (value) =>
+                pulumi.Input.encodeList<
+                  UserPasswordPolicyStatus,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory UserPasswordPolicy.fromMap(Map<String, dynamic> map) {
-    return UserPasswordPolicy(
-      allowedFailedAttempts: (() { final guardedValue = map['allowedFailedAttempts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      enableFailedAttemptsCheck: (() { final guardedValue = map['enableFailedAttemptsCheck']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enablePasswordVerification: (() { final guardedValue = map['enablePasswordVerification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      passwordExpirationDuration: (() { final guardedValue = map['passwordExpirationDuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      statuses: (() { final guardedValue = map['statuses']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<UserPasswordPolicyStatus>(guardedValue, (value) => UserPasswordPolicyStatus.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedFailedAttempts: pulumi.decodeOptionalInput(
+        map['allowedFailedAttempts'],
+        pulumi.decodeInt,
+      ),
+      enableFailedAttemptsCheck: pulumi.decodeOptionalInput(
+        map['enableFailedAttemptsCheck'],
+        pulumi.decodeBool,
+      ),
+      enablePasswordVerification: pulumi.decodeOptionalInput(
+        map['enablePasswordVerification'],
+        pulumi.decodeBool,
+      ),
+      passwordExpirationDuration: pulumi.decodeOptionalInput(
+        map['passwordExpirationDuration'],
+        pulumi.decodeString,
+      ),
+      statuses: pulumi.decodeOptionalInput(
+        map['statuses'],
+        (value) =>
+            pulumi.decodeObjectList(value, UserPasswordPolicyStatus.fromMap),
+      ),
     );
   }
 }

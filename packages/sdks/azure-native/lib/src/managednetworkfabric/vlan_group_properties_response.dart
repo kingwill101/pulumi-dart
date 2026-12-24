@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Vlan group properties.
-class VlanGroupPropertiesResponse {
+class const VlanGroupPropertiesResponse({
   /// Vlan group name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// List of vlans.
-  final pulumi.Input<List<String>?>? vlans;
-
-  /// Creates a new [VlanGroupPropertiesResponse].
-  /// [name] Vlan group name.
-  /// [vlans] List of vlans.
-  const VlanGroupPropertiesResponse({
-    this.name,
-    this.vlans,
-  });
-
+  final pulumi.Input<List<String>?>? vlans,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'vlans': ?vlans,
-    };
+    return <String, dynamic>{'name': ?name, 'vlans': ?vlans};
   }
 
-  factory VlanGroupPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return VlanGroupPropertiesResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vlans: (() { final guardedValue = map['vlans']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      vlans: pulumi.decodeOptionalInput(
+        map['vlans'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

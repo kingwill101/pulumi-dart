@@ -1,45 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getPeering.
-class GetPeeringManagedidentitiesV1beta1Result {
+class const GetPeeringManagedidentitiesV1beta1Result({
   /// The full names of the Google Compute Engine [networks](/compute/docs/networks-and-firewalls#networks) to which the instance is connected. Caller needs to make sure that CIDR subnets do not overlap between networks, else peering creation will fail.
-  final String? authorizedNetwork;
+  final String? authorizedNetwork,
+
   /// The time the instance was created.
-  final String? createTime;
+  final String? createTime,
+
   /// Full domain resource path for the Managed AD Domain involved in peering. The resource path should be in the form: `projects/{project_id}/locations/global/domains/{domain_name}`
-  final String? domainResource;
+  final String? domainResource,
+
   /// Optional. Resource labels to represent user provided metadata.
-  final Map<String, String>? labels;
+  final Map<String, String>? labels,
+
   /// Unique name of the peering in this scope including projects and location using the form: `projects/{project_id}/locations/global/peerings/{peering_id}`.
-  final String? name;
+  final String? name,
+
   /// The current state of this Peering.
-  final String? state;
+  final String? state,
+
   /// Additional information about the current status of this peering, if available.
-  final String? statusMessage;
+  final String? statusMessage,
+
   /// Last update time.
-  final String? updateTime;
-
-  /// Creates a new [GetPeeringManagedidentitiesV1beta1Result].
-  /// [authorizedNetwork] The full names of the Google Compute Engine [networks](/compute/docs/networks-and-firewalls#networks) to which the instance is connected. Caller needs to make sure that CIDR subnets do not overlap between networks, else peering creation will fail.
-  /// [createTime] The time the instance was created.
-  /// [domainResource] Full domain resource path for the Managed AD Domain involved in peering. The resource path should be in the form: `projects/{project_id}/locations/global/domains/{domain_name}`
-  /// [labels] Optional. Resource labels to represent user provided metadata.
-  /// [name] Unique name of the peering in this scope including projects and location using the form: `projects/{project_id}/locations/global/peerings/{peering_id}`.
-  /// [state] The current state of this Peering.
-  /// [statusMessage] Additional information about the current status of this peering, if available.
-  /// [updateTime] Last update time.
-  const GetPeeringManagedidentitiesV1beta1Result({
-    this.authorizedNetwork,
-    this.createTime,
-    this.domainResource,
-    this.labels,
-    this.name,
-    this.state,
-    this.statusMessage,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authorizedNetwork': ?authorizedNetwork,
@@ -53,16 +41,28 @@ class GetPeeringManagedidentitiesV1beta1Result {
     };
   }
 
-  factory GetPeeringManagedidentitiesV1beta1Result.fromMap(Map<String, dynamic> map) {
-    return GetPeeringManagedidentitiesV1beta1Result(
-      authorizedNetwork: (() { final guardedValue = map['authorizedNetwork']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      domainResource: (() { final guardedValue = map['domainResource']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      statusMessage: (() { final guardedValue = map['statusMessage']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizedNetwork: pulumi.decodeOptional(
+        map['authorizedNetwork'],
+        pulumi.decodeString,
+      ),
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      domainResource: pulumi.decodeOptional(
+        map['domainResource'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      statusMessage: pulumi.decodeOptional(
+        map['statusMessage'],
+        pulumi.decodeString,
+      ),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

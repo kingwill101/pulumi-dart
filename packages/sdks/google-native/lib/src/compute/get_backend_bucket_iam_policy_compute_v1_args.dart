@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBackendBucketIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_compute_v1_get_backend_bucket_iam_policy_compute_v1_args_doc}
-class GetBackendBucketIamPolicyComputeV1Args {
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> resource;
-
-  /// Creates a new [GetBackendBucketIamPolicyComputeV1Args].
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  /// [resource] Required.
-  const GetBackendBucketIamPolicyComputeV1Args({
-    this.optionsRequestedPolicyVersion,
-    this.project,
-    required this.resource,
-  });
-
+class const GetBackendBucketIamPolicyComputeV1Args({
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> resource,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'optionsRequestedPolicyVersion': ?optionsRequestedPolicyVersion,
@@ -29,11 +19,14 @@ class GetBackendBucketIamPolicyComputeV1Args {
     };
   }
 
-  factory GetBackendBucketIamPolicyComputeV1Args.fromMap(Map<String, dynamic> map) {
-    return GetBackendBucketIamPolicyComputeV1Args(
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resource: pulumi.Input.fromValue(map['resource'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      resource: pulumi.decodeInput(map['resource'], pulumi.decodeString),
     );
   }
 }

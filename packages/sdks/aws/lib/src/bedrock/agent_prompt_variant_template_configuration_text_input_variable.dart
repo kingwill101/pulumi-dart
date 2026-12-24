@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentPromptVariantTemplateConfigurationTextInputVariable {
+class const AgentPromptVariantTemplateConfigurationTextInputVariable({
   /// Name of the variable.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [AgentPromptVariantTemplateConfigurationTextInputVariable].
-  /// [name] Name of the variable.
-  const AgentPromptVariantTemplateConfigurationTextInputVariable({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory AgentPromptVariantTemplateConfigurationTextInputVariable.fromMap(Map<String, dynamic> map) {
-    return AgentPromptVariantTemplateConfigurationTextInputVariable(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

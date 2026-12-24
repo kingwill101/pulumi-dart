@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rate_limit_action.dart';
 import 'rate_limit_args.dart';
 import 'rate_limit_match.dart';
@@ -351,14 +352,19 @@ import 'rate_limit_state.dart';
 class RateLimit extends pulumi.CustomResource {
   /// The action to perform when the threshold of matched traffic within the configured period is exceeded.
   late final pulumi.Output<RateLimitAction> action;
+
   /// Determines which traffic the rate limit counts towards the threshold.
   late final pulumi.Output<RateLimitMatch> match;
+
   /// The time in seconds (an integer value) to count matching traffic. If the count exceeds the configured threshold within this period, Cloudflare will perform the configured action.
   late final pulumi.Output<double> period;
+
   /// Defines the unique identifier of the rate limit.
   late final pulumi.Output<String?> rateLimitId;
+
   /// The threshold that will trigger the configured mitigation action. Configure this value along with the `period` property to establish a threshold per period.
   late final pulumi.Output<double> threshold;
+
   /// Defines an identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -371,13 +377,21 @@ class RateLimit extends pulumi.CustomResource {
     RateLimitArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/rateLimit:RateLimit',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    action = registerOutput<RateLimitAction>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RateLimitAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    match = registerOutput<RateLimitMatch>('match', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RateLimitMatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'cloudflare:index/rateLimit:RateLimit',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    action = registerOutput<RateLimitAction>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RateLimitAction.fromMap),
+    );
+    match = registerOutput<RateLimitMatch>(
+      'match',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RateLimitMatch.fromMap),
+    );
     period = registerOutput<double>('period');
     rateLimitId = registerOutput<String?>('rateLimitId');
     threshold = registerOutput<double>('threshold');
@@ -403,13 +417,21 @@ class RateLimit extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/rateLimit:RateLimit',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    action = registerOutput<RateLimitAction>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RateLimitAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    match = registerOutput<RateLimitMatch>('match', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RateLimitMatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'cloudflare:index/rateLimit:RateLimit',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    action = registerOutput<RateLimitAction>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RateLimitAction.fromMap),
+    );
+    match = registerOutput<RateLimitMatch>(
+      'match',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RateLimitMatch.fromMap),
+    );
     period = registerOutput<double>('period');
     rateLimitId = registerOutput<String?>('rateLimitId');
     threshold = registerOutput<double>('threshold');
@@ -425,8 +447,16 @@ class RateLimit extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    action = registerOutput<RateLimitAction>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RateLimitAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    match = registerOutput<RateLimitMatch>('match', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RateLimitMatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    action = registerOutput<RateLimitAction>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RateLimitAction.fromMap),
+    );
+    match = registerOutput<RateLimitMatch>(
+      'match',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RateLimitMatch.fromMap),
+    );
     period = registerOutput<double>('period');
     rateLimitId = registerOutput<String?>('rateLimitId');
     threshold = registerOutput<double>('threshold');

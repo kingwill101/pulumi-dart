@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Function.
 /// {@endtemplate}
 /// {@macro pulumi_streamanalytics_function_args_doc}
-class FunctionArgs {
+class const FunctionArgs({
   /// The name of the function.
-  final pulumi.Input<String?>? functionName;
+  final pulumi.Input<String?>? functionName,
+
   /// The name of the streaming job.
-  final pulumi.Input<String> jobName;
+  required final pulumi.Input<String> jobName,
+
   /// Resource name
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The properties that are associated with a function.
-  final pulumi.Input<dynamic>? properties;
+  final pulumi.Input<dynamic>? properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [FunctionArgs].
-  /// [functionName] The name of the function.
-  /// [jobName] The name of the streaming job.
-  /// [name] Resource name
-  /// [properties] The properties that are associated with a function.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const FunctionArgs({
-    this.functionName,
-    required this.jobName,
-    this.name,
-    this.properties,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'functionName': ?functionName,
@@ -42,13 +32,22 @@ class FunctionArgs {
     };
   }
 
-  factory FunctionArgs.fromMap(Map<String, dynamic> map) {
-    return FunctionArgs(
-      functionName: (() { final guardedValue = map['functionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      jobName: pulumi.Input.fromValue(map['jobName'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      functionName: pulumi.decodeOptionalInput(
+        map['functionName'],
+        pulumi.decodeString,
+      ),
+      jobName: pulumi.decodeInput(map['jobName'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

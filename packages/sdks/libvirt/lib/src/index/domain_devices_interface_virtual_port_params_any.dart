@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesInterfaceVirtualPortParamsAny {
+class const DomainDevicesInterfaceVirtualPortParamsAny({
   /// Sets the instance ID for the virtual port parameter.
-  final pulumi.Input<String?>? instanceId;
+  final pulumi.Input<String?>? instanceId,
+
   /// Specifies the interface ID for the virtual port parameter.
-  final pulumi.Input<String?>? interfaceId;
+  final pulumi.Input<String?>? interfaceId,
+
   /// Identifies the manager ID associated with the virtual port parameter.
-  final pulumi.Input<double?>? managerId;
+  final pulumi.Input<double?>? managerId,
+
   /// Sets the profile ID for the virtual port parameter.
-  final pulumi.Input<String?>? profileId;
+  final pulumi.Input<String?>? profileId,
+
   /// Specifies the type ID for the virtual port parameter.
-  final pulumi.Input<double?>? typeId;
+  final pulumi.Input<double?>? typeId,
+
   /// Indicates the version of the type ID for the virtual port parameter.
-  final pulumi.Input<double?>? typeIdVersion;
-
-  /// Creates a new [DomainDevicesInterfaceVirtualPortParamsAny].
-  /// [instanceId] Sets the instance ID for the virtual port parameter.
-  /// [interfaceId] Specifies the interface ID for the virtual port parameter.
-  /// [managerId] Identifies the manager ID associated with the virtual port parameter.
-  /// [profileId] Sets the profile ID for the virtual port parameter.
-  /// [typeId] Specifies the type ID for the virtual port parameter.
-  /// [typeIdVersion] Indicates the version of the type ID for the virtual port parameter.
-  const DomainDevicesInterfaceVirtualPortParamsAny({
-    this.instanceId,
-    this.interfaceId,
-    this.managerId,
-    this.profileId,
-    this.typeId,
-    this.typeIdVersion,
-  });
-
+  final pulumi.Input<double?>? typeIdVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceId': ?instanceId,
@@ -43,14 +32,29 @@ class DomainDevicesInterfaceVirtualPortParamsAny {
     };
   }
 
-  factory DomainDevicesInterfaceVirtualPortParamsAny.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesInterfaceVirtualPortParamsAny(
-      instanceId: (() { final guardedValue = map['instanceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      interfaceId: (() { final guardedValue = map['interfaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managerId: (() { final guardedValue = map['managerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      profileId: (() { final guardedValue = map['profileId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      typeId: (() { final guardedValue = map['typeId']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      typeIdVersion: (() { final guardedValue = map['typeIdVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceId: pulumi.decodeOptionalInput(
+        map['instanceId'],
+        pulumi.decodeString,
+      ),
+      interfaceId: pulumi.decodeOptionalInput(
+        map['interfaceId'],
+        pulumi.decodeString,
+      ),
+      managerId: pulumi.decodeOptionalInput(
+        map['managerId'],
+        pulumi.decodeNumber,
+      ),
+      profileId: pulumi.decodeOptionalInput(
+        map['profileId'],
+        pulumi.decodeString,
+      ),
+      typeId: pulumi.decodeOptionalInput(map['typeId'], pulumi.decodeNumber),
+      typeIdVersion: pulumi.decodeOptionalInput(
+        map['typeIdVersion'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

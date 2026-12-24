@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkerVersionsResultBindingSimple {
+class const GetWorkerVersionsResultBindingSimple({
   /// The limit (requests per period).
-  final pulumi.Input<double> limit;
+  required final pulumi.Input<double> limit,
+
   /// Duration in seconds to apply the mitigation action after the rate limit is exceeded. Valid values are 0 (disabled), 10, or multiples of 60 up to 86400. Must be greater than or equal to the period when non-zero.
-  final pulumi.Input<int> mitigationTimeout;
+  required final pulumi.Input<int> mitigationTimeout,
+
   /// The period in seconds.
-  final pulumi.Input<int> period;
-
-  /// Creates a new [GetWorkerVersionsResultBindingSimple].
-  /// [limit] The limit (requests per period).
-  /// [mitigationTimeout] Duration in seconds to apply the mitigation action after the rate limit is exceeded. Valid values are 0 (disabled), 10, or multiples of 60 up to 86400. Must be greater than or equal to the period when non-zero.
-  /// [period] The period in seconds.
-  const GetWorkerVersionsResultBindingSimple({
-    required this.limit,
-    required this.mitigationTimeout,
-    required this.period,
-  });
-
+  required final pulumi.Input<int> period,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'limit': limit,
@@ -28,11 +20,14 @@ class GetWorkerVersionsResultBindingSimple {
     };
   }
 
-  factory GetWorkerVersionsResultBindingSimple.fromMap(Map<String, dynamic> map) {
-    return GetWorkerVersionsResultBindingSimple(
-      limit: pulumi.Input.fromValue((map['limit'] as num).toDouble()),
-      mitigationTimeout: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['mitigationTimeout'])),
-      period: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['period'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      limit: pulumi.decodeInput(map['limit'], pulumi.decodeNumber),
+      mitigationTimeout: pulumi.decodeInput(
+        map['mitigationTimeout'],
+        pulumi.decodeInt,
+      ),
+      period: pulumi.decodeInput(map['period'], pulumi.decodeInt),
     );
   }
 }

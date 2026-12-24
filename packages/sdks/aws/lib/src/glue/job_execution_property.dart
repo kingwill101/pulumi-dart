@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobExecutionProperty {
+class const JobExecutionProperty({
   /// Maximum number of concurrent runs allowed for a job. The default is 1.
-  final pulumi.Input<int?>? maxConcurrentRuns;
-
-  /// Creates a new [JobExecutionProperty].
-  /// [maxConcurrentRuns] Maximum number of concurrent runs allowed for a job. The default is 1.
-  const JobExecutionProperty({
-    this.maxConcurrentRuns,
-  });
-
+  final pulumi.Input<int?>? maxConcurrentRuns,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxConcurrentRuns': ?maxConcurrentRuns,
-    };
+    return <String, dynamic>{'maxConcurrentRuns': ?maxConcurrentRuns};
   }
 
-  factory JobExecutionProperty.fromMap(Map<String, dynamic> map) {
-    return JobExecutionProperty(
-      maxConcurrentRuns: (() { final guardedValue = map['maxConcurrentRuns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxConcurrentRuns: pulumi.decodeOptionalInput(
+        map['maxConcurrentRuns'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ShareInfoElementResponse {
+class const ShareInfoElementResponse({
   /// A relative URI containing the ID of the VM that has the disk attached.
-  final pulumi.Input<String> vmUri;
-
-  /// Creates a new [ShareInfoElementResponse].
-  /// [vmUri] A relative URI containing the ID of the VM that has the disk attached.
-  const ShareInfoElementResponse({
-    required this.vmUri,
-  });
-
+  required final pulumi.Input<String> vmUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'vmUri': vmUri,
-    };
+    return <String, dynamic>{'vmUri': vmUri};
   }
 
-  factory ShareInfoElementResponse.fromMap(Map<String, dynamic> map) {
-    return ShareInfoElementResponse(
-      vmUri: pulumi.Input.fromValue(map['vmUri'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(vmUri: pulumi.decodeInput(map['vmUri'], pulumi.decodeString));
   }
 }

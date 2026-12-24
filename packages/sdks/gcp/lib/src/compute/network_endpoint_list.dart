@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_endpoint_list_args.dart';
 import 'network_endpoint_list_network_endpoint.dart';
 import 'network_endpoint_list_state.dart';
@@ -819,16 +820,21 @@ class NetworkEndpointList extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The network endpoint group these endpoints are part of.
   late final pulumi.Output<String> networkEndpointGroup;
+
   /// The network endpoints to be added to the enclosing network endpoint group
   /// (NEG). Each endpoint specifies an IP address and port, along with
   /// additional information depending on the NEG type.
   /// Structure is documented below.
-  late final pulumi.Output<List<NetworkEndpointListNetworkEndpoint>?> networkEndpoints;
+  late final pulumi.Output<List<NetworkEndpointListNetworkEndpoint>?>
+  networkEndpoints;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Zone where the containing network endpoint group is located.
   late final pulumi.Output<String> zone;
 
@@ -841,14 +847,24 @@ class NetworkEndpointList extends pulumi.CustomResource {
     NetworkEndpointListArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/networkEndpointList:NetworkEndpointList',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/networkEndpointList:NetworkEndpointList',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     networkEndpointGroup = registerOutput<String>('networkEndpointGroup');
-    networkEndpoints = registerOutput<List<NetworkEndpointListNetworkEndpoint>?>('networkEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkEndpointListNetworkEndpoint>(guardedValue, (value) => NetworkEndpointListNetworkEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    networkEndpoints =
+        registerOutput<List<NetworkEndpointListNetworkEndpoint>?>(
+          'networkEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkEndpointListNetworkEndpoint.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
     zone = registerOutput<String>('zone');
   }
@@ -872,14 +888,24 @@ class NetworkEndpointList extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/networkEndpointList:NetworkEndpointList',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/networkEndpointList:NetworkEndpointList',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     networkEndpointGroup = registerOutput<String>('networkEndpointGroup');
-    networkEndpoints = registerOutput<List<NetworkEndpointListNetworkEndpoint>?>('networkEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkEndpointListNetworkEndpoint>(guardedValue, (value) => NetworkEndpointListNetworkEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    networkEndpoints =
+        registerOutput<List<NetworkEndpointListNetworkEndpoint>?>(
+          'networkEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkEndpointListNetworkEndpoint.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
     zone = registerOutput<String>('zone');
   }
@@ -895,7 +921,17 @@ class NetworkEndpointList extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     networkEndpointGroup = registerOutput<String>('networkEndpointGroup');
-    networkEndpoints = registerOutput<List<NetworkEndpointListNetworkEndpoint>?>('networkEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkEndpointListNetworkEndpoint>(guardedValue, (value) => NetworkEndpointListNetworkEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    networkEndpoints =
+        registerOutput<List<NetworkEndpointListNetworkEndpoint>?>(
+          'networkEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkEndpointListNetworkEndpoint.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
     zone = registerOutput<String>('zone');
   }

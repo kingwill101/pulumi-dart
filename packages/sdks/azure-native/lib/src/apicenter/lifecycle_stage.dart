@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Current lifecycle stage of the API.
-enum LifecycleStage implements pulumi.PulumiEnum<String> {
+enum LifecycleStage(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   design("design"),
   development("development"),
   testing("testing"),
@@ -10,16 +11,14 @@ enum LifecycleStage implements pulumi.PulumiEnum<String> {
   deprecated("deprecated"),
   retired("retired");
 
-  const LifecycleStage(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LifecycleStage fromValue(String value) {
-    for (final item in LifecycleStage.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LifecycleStage value: $value');
-  }
+  static LifecycleStage fromValue(String value) => switch (value) {
+    "design" => .design,
+    "development" => .development,
+    "testing" => .testing,
+    "preview" => .preview,
+    "production" => .production,
+    "deprecated" => .deprecated,
+    "retired" => .retired,
+    _ => throw ArgumentError('Unknown LifecycleStage value: $value'),
+  };
 }

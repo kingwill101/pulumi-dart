@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MonitoringScheduleMonitoringScheduleConfigMonitoringJobDefinitionBaselineStatisticsResource {
+class const MonitoringScheduleMonitoringScheduleConfigMonitoringJobDefinitionBaselineStatisticsResource({
   /// URI that identifies the Amazon S3 storage location where Amazon SageMaker AI saves the results of a monitoring job.
-  final pulumi.Input<String?>? s3Uri;
-
-  /// Creates a new [MonitoringScheduleMonitoringScheduleConfigMonitoringJobDefinitionBaselineStatisticsResource].
-  /// [s3Uri] URI that identifies the Amazon S3 storage location where Amazon SageMaker AI saves the results of a monitoring job.
-  const MonitoringScheduleMonitoringScheduleConfigMonitoringJobDefinitionBaselineStatisticsResource({
-    this.s3Uri,
-  });
-
+  final pulumi.Input<String?>? s3Uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      's3Uri': ?s3Uri,
-    };
+    return <String, dynamic>{'s3Uri': ?s3Uri};
   }
 
-  factory MonitoringScheduleMonitoringScheduleConfigMonitoringJobDefinitionBaselineStatisticsResource.fromMap(Map<String, dynamic> map) {
-    return MonitoringScheduleMonitoringScheduleConfigMonitoringJobDefinitionBaselineStatisticsResource(
-      s3Uri: (() { final guardedValue = map['s3Uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      s3Uri: pulumi.decodeOptionalInput(map['s3Uri'], pulumi.decodeString),
     );
   }
 }

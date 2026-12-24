@@ -6,34 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ProtectedFileShare.
 /// {@endtemplate}
 /// {@macro pulumi_backup_protected_file_share_protected_file_share_args_doc}
-class ProtectedFileShareArgs {
+class const ProtectedFileShareArgs({
   /// Specifies the ID of the backup policy to use. The policy must be an Azure File Share backup policy. Other types are not supported.
-  final pulumi.Input<String> backupPolicyId;
+  required final pulumi.Input<String> backupPolicyId,
+
   /// Specifies the name of the Recovery Services Vault to use. Changing this forces a new resource to be created.
-  final pulumi.Input<String> recoveryVaultName;
+  required final pulumi.Input<String> recoveryVaultName,
+
   /// The name of the resource group in which to create the Azure Backup Protected File Share. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Specifies the name of the file share to backup. Changing this forces a new resource to be created.
-  final pulumi.Input<String> sourceFileShareName;
+  required final pulumi.Input<String> sourceFileShareName,
+
   /// Specifies the ID of the storage account of the file share to backup. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** The storage account must already be registered with the recovery vault in order to backup shares within the account. You can use the `azure.backup.ContainerStorageAccount` resource or the [Register-AzRecoveryServicesBackupContainer PowerShell cmdlet](https://docs.microsoft.com/powershell/module/az.recoveryservices/register-azrecoveryservicesbackupcontainer?view=azps-3.2.0) to register a storage account with a vault. When using the `azure.backup.ContainerStorageAccount` resource to register, you can use `dependsOn` to explicitly declare the dependency. It will make sure that the registration is completed before creating the `azure.backup.ProtectedFileShare` resource.
-  final pulumi.Input<String> sourceStorageAccountId;
-
-  /// Creates a new [ProtectedFileShareArgs].
-  /// [backupPolicyId] Specifies the ID of the backup policy to use. The policy must be an Azure File Share backup policy. Other types are not supported.
-  /// [recoveryVaultName] Specifies the name of the Recovery Services Vault to use. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group in which to create the Azure Backup Protected File Share. Changing this forces a new resource to be created.
-  /// [sourceFileShareName] Specifies the name of the file share to backup. Changing this forces a new resource to be created.
-  /// [sourceStorageAccountId] Specifies the ID of the storage account of the file share to backup. Changing this forces a new resource to be created.
-  const ProtectedFileShareArgs({
-    required this.backupPolicyId,
-    required this.recoveryVaultName,
-    required this.resourceGroupName,
-    required this.sourceFileShareName,
-    required this.sourceStorageAccountId,
-  });
-
+  required final pulumi.Input<String> sourceStorageAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupPolicyId': backupPolicyId,
@@ -44,13 +34,28 @@ class ProtectedFileShareArgs {
     };
   }
 
-  factory ProtectedFileShareArgs.fromMap(Map<String, dynamic> map) {
-    return ProtectedFileShareArgs(
-      backupPolicyId: pulumi.Input.fromValue(map['backupPolicyId'] as String),
-      recoveryVaultName: pulumi.Input.fromValue(map['recoveryVaultName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sourceFileShareName: pulumi.Input.fromValue(map['sourceFileShareName'] as String),
-      sourceStorageAccountId: pulumi.Input.fromValue(map['sourceStorageAccountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupPolicyId: pulumi.decodeInput(
+        map['backupPolicyId'],
+        pulumi.decodeString,
+      ),
+      recoveryVaultName: pulumi.decodeInput(
+        map['recoveryVaultName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sourceFileShareName: pulumi.decodeInput(
+        map['sourceFileShareName'],
+        pulumi.decodeString,
+      ),
+      sourceStorageAccountId: pulumi.decodeInput(
+        map['sourceStorageAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

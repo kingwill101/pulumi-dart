@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'first_party_app_definition_response.dart';
 import 'gallery_app_definition_response.dart';
 import 'inplace_upgrade_osinfo_response.dart';
@@ -717,48 +718,73 @@ import 'test_response.dart';
 class Package extends pulumi.CustomResource {
   /// Application name
   late final pulumi.Output<String> applicationName;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The file path of the package.
   late final pulumi.Output<String?> blobPath;
+
   /// The id of draft package. Used to create or update this package from a draft package.
   late final pulumi.Output<String?> draftPackageId;
+
   /// The list of first party applications to test along with user application.
-  late final pulumi.Output<List<FirstPartyAppDefinitionResponse>?> firstPartyApps;
+  late final pulumi.Output<List<FirstPartyAppDefinitionResponse>?>
+  firstPartyApps;
+
   /// The flighting ring for feature update.
   late final pulumi.Output<String?> flightingRing;
+
   /// The list of gallery apps to test along with user application.
   late final pulumi.Output<List<GalleryAppDefinitionResponse>> galleryApps;
+
   /// Specifies the baseline os and target os for inplace upgrade.
   late final pulumi.Output<InplaceUpgradeOSInfoResponse?> inplaceUpgradeOSPair;
+
   /// The metadata of Intune enrollment.
-  late final pulumi.Output<IntuneEnrollmentMetadataResponse?> intuneEnrollmentMetadata;
+  late final pulumi.Output<IntuneEnrollmentMetadataResponse?>
+  intuneEnrollmentMetadata;
+
   /// Flag showing that whether the package is enabled. It doesn't schedule test for package which is not enabled.
   late final pulumi.Output<bool> isEnabled;
+
   /// The UTC timestamp when the package was last modified.
   late final pulumi.Output<String> lastModifiedTime;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The status of the package.
   late final pulumi.Output<String> packageStatus;
+
   /// The provisioning state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies the target OSs of specific OS Update types.
   late final pulumi.Output<List<TargetOSInfoResponse>?> targetOSList;
+
   /// OOB, functional or flow driven. Mapped to the data in 'tests' property.
   late final pulumi.Output<List<String>> testTypes;
+
   /// The detailed test information.
   late final pulumi.Output<List<TestResponse>?> tests;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The validation results. There's validation on package when it's created or updated.
-  late final pulumi.Output<List<PackageValidationResultResponse>> validationResults;
+  late final pulumi.Output<List<PackageValidationResultResponse>>
+  validationResults;
+
   /// Application version
   late final pulumi.Output<String> version;
 
@@ -771,33 +797,101 @@ class Package extends pulumi.CustomResource {
     PackageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:testbase:Package',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:testbase:Package',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationName = registerOutput<String>('applicationName');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     blobPath = registerOutput<String?>('blobPath');
     draftPackageId = registerOutput<String?>('draftPackageId');
-    firstPartyApps = registerOutput<List<FirstPartyAppDefinitionResponse>?>('firstPartyApps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirstPartyAppDefinitionResponse>(guardedValue, (value) => FirstPartyAppDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    firstPartyApps = registerOutput<List<FirstPartyAppDefinitionResponse>?>(
+      'firstPartyApps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FirstPartyAppDefinitionResponse.fromMap,
+        ),
+      ),
+    );
     flightingRing = registerOutput<String?>('flightingRing');
-    galleryApps = registerOutput<List<GalleryAppDefinitionResponse>>('galleryApps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GalleryAppDefinitionResponse>(guardedValue, (value) => GalleryAppDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    inplaceUpgradeOSPair = registerOutput<InplaceUpgradeOSInfoResponse?>('inplaceUpgradeOSPair', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InplaceUpgradeOSInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    intuneEnrollmentMetadata = registerOutput<IntuneEnrollmentMetadataResponse?>('intuneEnrollmentMetadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntuneEnrollmentMetadataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    galleryApps = registerOutput<List<GalleryAppDefinitionResponse>>(
+      'galleryApps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GalleryAppDefinitionResponse.fromMap,
+        ),
+      ),
+    );
+    inplaceUpgradeOSPair = registerOutput<InplaceUpgradeOSInfoResponse?>(
+      'inplaceUpgradeOSPair',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InplaceUpgradeOSInfoResponse.fromMap,
+      ),
+    );
+    intuneEnrollmentMetadata =
+        registerOutput<IntuneEnrollmentMetadataResponse?>(
+          'intuneEnrollmentMetadata',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntuneEnrollmentMetadataResponse.fromMap,
+          ),
+        );
     isEnabled = registerOutput<bool>('isEnabled');
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     packageStatus = registerOutput<String>('packageStatus');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetOSList = registerOutput<List<TargetOSInfoResponse>?>('targetOSList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetOSInfoResponse>(guardedValue, (value) => TargetOSInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    testTypes = registerOutput<List<String>>('testTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tests = registerOutput<List<TestResponse>?>('tests', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TestResponse>(guardedValue, (value) => TestResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetOSList = registerOutput<List<TargetOSInfoResponse>?>(
+      'targetOSList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TargetOSInfoResponse.fromMap),
+      ),
+    );
+    testTypes = registerOutput<List<String>>(
+      'testTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tests = registerOutput<List<TestResponse>?>(
+      'tests',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TestResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
-    validationResults = registerOutput<List<PackageValidationResultResponse>>('validationResults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PackageValidationResultResponse>(guardedValue, (value) => PackageValidationResultResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    validationResults = registerOutput<List<PackageValidationResultResponse>>(
+      'validationResults',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PackageValidationResultResponse.fromMap,
+        ),
+      ),
+    );
     version = registerOutput<String>('version');
   }
 
@@ -814,24 +908,92 @@ class Package extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     blobPath = registerOutput<String?>('blobPath');
     draftPackageId = registerOutput<String?>('draftPackageId');
-    firstPartyApps = registerOutput<List<FirstPartyAppDefinitionResponse>?>('firstPartyApps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirstPartyAppDefinitionResponse>(guardedValue, (value) => FirstPartyAppDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    firstPartyApps = registerOutput<List<FirstPartyAppDefinitionResponse>?>(
+      'firstPartyApps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FirstPartyAppDefinitionResponse.fromMap,
+        ),
+      ),
+    );
     flightingRing = registerOutput<String?>('flightingRing');
-    galleryApps = registerOutput<List<GalleryAppDefinitionResponse>>('galleryApps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GalleryAppDefinitionResponse>(guardedValue, (value) => GalleryAppDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    inplaceUpgradeOSPair = registerOutput<InplaceUpgradeOSInfoResponse?>('inplaceUpgradeOSPair', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InplaceUpgradeOSInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    intuneEnrollmentMetadata = registerOutput<IntuneEnrollmentMetadataResponse?>('intuneEnrollmentMetadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IntuneEnrollmentMetadataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    galleryApps = registerOutput<List<GalleryAppDefinitionResponse>>(
+      'galleryApps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          GalleryAppDefinitionResponse.fromMap,
+        ),
+      ),
+    );
+    inplaceUpgradeOSPair = registerOutput<InplaceUpgradeOSInfoResponse?>(
+      'inplaceUpgradeOSPair',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InplaceUpgradeOSInfoResponse.fromMap,
+      ),
+    );
+    intuneEnrollmentMetadata =
+        registerOutput<IntuneEnrollmentMetadataResponse?>(
+          'intuneEnrollmentMetadata',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            IntuneEnrollmentMetadataResponse.fromMap,
+          ),
+        );
     isEnabled = registerOutput<bool>('isEnabled');
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     packageStatus = registerOutput<String>('packageStatus');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetOSList = registerOutput<List<TargetOSInfoResponse>?>('targetOSList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetOSInfoResponse>(guardedValue, (value) => TargetOSInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    testTypes = registerOutput<List<String>>('testTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tests = registerOutput<List<TestResponse>?>('tests', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TestResponse>(guardedValue, (value) => TestResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetOSList = registerOutput<List<TargetOSInfoResponse>?>(
+      'targetOSList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TargetOSInfoResponse.fromMap),
+      ),
+    );
+    testTypes = registerOutput<List<String>>(
+      'testTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tests = registerOutput<List<TestResponse>?>(
+      'tests',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TestResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
-    validationResults = registerOutput<List<PackageValidationResultResponse>>('validationResults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PackageValidationResultResponse>(guardedValue, (value) => PackageValidationResultResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    validationResults = registerOutput<List<PackageValidationResultResponse>>(
+      'validationResults',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PackageValidationResultResponse.fromMap,
+        ),
+      ),
+    );
     version = registerOutput<String>('version');
   }
 }

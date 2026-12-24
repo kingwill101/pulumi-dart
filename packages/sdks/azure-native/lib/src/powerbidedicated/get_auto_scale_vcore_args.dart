@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAutoScaleVCore.
 /// {@endtemplate}
 /// {@macro pulumi_powerbidedicated_get_auto_scale_vcore_args_doc}
-class GetAutoScaleVCoreArgs {
+class const GetAutoScaleVCoreArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the auto scale v-core. It must be a minimum of 3 characters, and a maximum of 63.
-  final pulumi.Input<String> vcoreName;
-
-  /// Creates a new [GetAutoScaleVCoreArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [vcoreName] The name of the auto scale v-core. It must be a minimum of 3 characters, and a maximum of 63.
-  const GetAutoScaleVCoreArgs({
-    required this.resourceGroupName,
-    required this.vcoreName,
-  });
-
+  required final pulumi.Input<String> vcoreName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetAutoScaleVCoreArgs {
     };
   }
 
-  factory GetAutoScaleVCoreArgs.fromMap(Map<String, dynamic> map) {
-    return GetAutoScaleVCoreArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vcoreName: pulumi.Input.fromValue(map['vcoreName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vcoreName: pulumi.decodeInput(map['vcoreName'], pulumi.decodeString),
     );
   }
 }

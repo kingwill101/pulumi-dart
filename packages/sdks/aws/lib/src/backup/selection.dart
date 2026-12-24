@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'selection_args.dart';
 import 'selection_condition.dart';
 import 'selection_selection_tag.dart';
@@ -1073,18 +1074,25 @@ import 'selection_state.dart';
 class Selection extends pulumi.CustomResource {
   /// Condition-based filters used to specify sets of resources for a backup plan. See below for details.
   late final pulumi.Output<List<SelectionCondition>> conditions;
+
   /// ARN of the IAM role that AWS Backup uses to authenticate when restoring and backing up the target resource. See the [AWS Backup Developer Guide](https://docs.aws.amazon.com/aws-backup/latest/devguide/access-control.html#managed-policies) for additional information about using AWS managed policies or creating custom policies attached to the IAM role.
   late final pulumi.Output<String> iamRoleArn;
+
   /// Display name of a resource selection document.
   late final pulumi.Output<String> name;
+
   /// Array of strings that either contain ARNs or match patterns of resources to exclude from a backup plan.
   late final pulumi.Output<List<String>> notResources;
+
   /// Backup plan ID to be associated with the selection of resources.
   late final pulumi.Output<String> planId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Array of strings that either contain ARNs or match patterns of resources to assign to a backup plan.
   late final pulumi.Output<List<String>?> resources;
+
   /// Tag-based conditions used to specify a set of resources to assign to a backup plan. See below for details.
   late final pulumi.Output<List<SelectionSelectionTag>?> selectionTags;
 
@@ -1097,19 +1105,44 @@ class Selection extends pulumi.CustomResource {
     SelectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:backup/selection:Selection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    conditions = registerOutput<List<SelectionCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SelectionCondition>(guardedValue, (value) => SelectionCondition.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:backup/selection:Selection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    conditions = registerOutput<List<SelectionCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SelectionCondition.fromMap),
+      ),
+    );
     iamRoleArn = registerOutput<String>('iamRoleArn');
     this.name = registerOutput<String>('name');
-    notResources = registerOutput<List<String>>('notResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    notResources = registerOutput<List<String>>(
+      'notResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     planId = registerOutput<String>('planId');
     region = registerOutput<String>('region');
-    resources = registerOutput<List<String>?>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    selectionTags = registerOutput<List<SelectionSelectionTag>?>('selectionTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SelectionSelectionTag>(guardedValue, (value) => SelectionSelectionTag.fromMap((value as Map).cast<String, dynamic>())); });
+    resources = registerOutput<List<String>?>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    selectionTags = registerOutput<List<SelectionSelectionTag>?>(
+      'selectionTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SelectionSelectionTag.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Selection] resource's state with the given [name] and [id].
@@ -1131,19 +1164,44 @@ class Selection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:backup/selection:Selection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    conditions = registerOutput<List<SelectionCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SelectionCondition>(guardedValue, (value) => SelectionCondition.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:backup/selection:Selection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    conditions = registerOutput<List<SelectionCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SelectionCondition.fromMap),
+      ),
+    );
     iamRoleArn = registerOutput<String>('iamRoleArn');
     this.name = registerOutput<String>('name');
-    notResources = registerOutput<List<String>>('notResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    notResources = registerOutput<List<String>>(
+      'notResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     planId = registerOutput<String>('planId');
     region = registerOutput<String>('region');
-    resources = registerOutput<List<String>?>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    selectionTags = registerOutput<List<SelectionSelectionTag>?>('selectionTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SelectionSelectionTag>(guardedValue, (value) => SelectionSelectionTag.fromMap((value as Map).cast<String, dynamic>())); });
+    resources = registerOutput<List<String>?>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    selectionTags = registerOutput<List<SelectionSelectionTag>?>(
+      'selectionTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SelectionSelectionTag.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Selection] resource.
@@ -1155,13 +1213,38 @@ class Selection extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    conditions = registerOutput<List<SelectionCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SelectionCondition>(guardedValue, (value) => SelectionCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    conditions = registerOutput<List<SelectionCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SelectionCondition.fromMap),
+      ),
+    );
     iamRoleArn = registerOutput<String>('iamRoleArn');
-    this.name = registerOutput<String>('name');
-    notResources = registerOutput<List<String>>('notResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    notResources = registerOutput<List<String>>(
+      'notResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     planId = registerOutput<String>('planId');
     region = registerOutput<String>('region');
-    resources = registerOutput<List<String>?>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    selectionTags = registerOutput<List<SelectionSelectionTag>?>('selectionTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SelectionSelectionTag>(guardedValue, (value) => SelectionSelectionTag.fromMap((value as Map).cast<String, dynamic>())); });
+    resources = registerOutput<List<String>?>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    selectionTags = registerOutput<List<SelectionSelectionTag>?>(
+      'selectionTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, SelectionSelectionTag.fromMap),
+      ),
+    );
   }
 }

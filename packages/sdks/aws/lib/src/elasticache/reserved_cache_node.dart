@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'reserved_cache_node_args.dart';
 import 'reserved_cache_node_recurring_charge.dart';
 import 'reserved_cache_node_state.dart';
@@ -193,40 +194,56 @@ import 'reserved_cache_node_timeouts.dart';
 class ReservedCacheNode extends pulumi.CustomResource {
   /// ARN for the reserved cache node.
   late final pulumi.Output<String> arn;
+
   /// Number of cache node instances to reserve.
   /// Default value is `1`.
   late final pulumi.Output<int> cacheNodeCount;
+
   /// Node type for the reserved cache nodes.
   late final pulumi.Output<String> cacheNodeType;
+
   /// Duration of the reservation as an RFC3339 duration.
   late final pulumi.Output<String> duration;
+
   /// Customer-specified identifier to track this reservation.
   /// If not specified, AWS will assign a random ID.
   late final pulumi.Output<String> elasticacheReservedCacheNodeId;
+
   /// Fixed price charged for this reserved cache node.
   late final pulumi.Output<double> fixedPrice;
+
   /// Offering type of this reserved cache node.
   late final pulumi.Output<String> offeringType;
+
   /// Engine type for the reserved cache node.
   late final pulumi.Output<String> productDescription;
+
   /// Recurring price charged to run this reserved cache node.
-  late final pulumi.Output<List<ReservedCacheNodeRecurringCharge>> recurringCharges;
+  late final pulumi.Output<List<ReservedCacheNodeRecurringCharge>>
+  recurringCharges;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the reserved cache node offering to purchase.
   /// To determine an `reservedCacheNodesOfferingId`, see the `aws.elasticache.getReservedCacheNodeOffering` data source.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> reservedCacheNodesOfferingId;
+
   /// Time the reservation started.
   late final pulumi.Output<String> startTime;
+
   /// State of the reserved cache node.
   late final pulumi.Output<String> state;
+
   /// Map of tags to assign to the reservation. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<ReservedCacheNodeTimeouts?> timeouts;
+
   /// Hourly price charged for this reserved cache node.
   late final pulumi.Output<double> usagePrice;
 
@@ -239,27 +256,56 @@ class ReservedCacheNode extends pulumi.CustomResource {
     ReservedCacheNodeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elasticache/reservedCacheNode:ReservedCacheNode',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:elasticache/reservedCacheNode:ReservedCacheNode',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     cacheNodeCount = registerOutput<int>('cacheNodeCount');
     cacheNodeType = registerOutput<String>('cacheNodeType');
     duration = registerOutput<String>('duration');
-    elasticacheReservedCacheNodeId = registerOutput<String>('elasticacheReservedCacheNodeId');
+    elasticacheReservedCacheNodeId = registerOutput<String>(
+      'elasticacheReservedCacheNodeId',
+    );
     fixedPrice = registerOutput<double>('fixedPrice');
     offeringType = registerOutput<String>('offeringType');
     productDescription = registerOutput<String>('productDescription');
-    recurringCharges = registerOutput<List<ReservedCacheNodeRecurringCharge>>('recurringCharges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReservedCacheNodeRecurringCharge>(guardedValue, (value) => ReservedCacheNodeRecurringCharge.fromMap((value as Map).cast<String, dynamic>())); });
+    recurringCharges = registerOutput<List<ReservedCacheNodeRecurringCharge>>(
+      'recurringCharges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ReservedCacheNodeRecurringCharge.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    reservedCacheNodesOfferingId = registerOutput<String>('reservedCacheNodesOfferingId');
+    reservedCacheNodesOfferingId = registerOutput<String>(
+      'reservedCacheNodesOfferingId',
+    );
     startTime = registerOutput<String>('startTime');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ReservedCacheNodeTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReservedCacheNodeTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ReservedCacheNodeTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReservedCacheNodeTimeouts.fromMap),
+    );
     usagePrice = registerOutput<double>('usagePrice');
   }
 
@@ -282,27 +328,56 @@ class ReservedCacheNode extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elasticache/reservedCacheNode:ReservedCacheNode',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:elasticache/reservedCacheNode:ReservedCacheNode',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     cacheNodeCount = registerOutput<int>('cacheNodeCount');
     cacheNodeType = registerOutput<String>('cacheNodeType');
     duration = registerOutput<String>('duration');
-    elasticacheReservedCacheNodeId = registerOutput<String>('elasticacheReservedCacheNodeId');
+    elasticacheReservedCacheNodeId = registerOutput<String>(
+      'elasticacheReservedCacheNodeId',
+    );
     fixedPrice = registerOutput<double>('fixedPrice');
     offeringType = registerOutput<String>('offeringType');
     productDescription = registerOutput<String>('productDescription');
-    recurringCharges = registerOutput<List<ReservedCacheNodeRecurringCharge>>('recurringCharges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReservedCacheNodeRecurringCharge>(guardedValue, (value) => ReservedCacheNodeRecurringCharge.fromMap((value as Map).cast<String, dynamic>())); });
+    recurringCharges = registerOutput<List<ReservedCacheNodeRecurringCharge>>(
+      'recurringCharges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ReservedCacheNodeRecurringCharge.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    reservedCacheNodesOfferingId = registerOutput<String>('reservedCacheNodesOfferingId');
+    reservedCacheNodesOfferingId = registerOutput<String>(
+      'reservedCacheNodesOfferingId',
+    );
     startTime = registerOutput<String>('startTime');
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ReservedCacheNodeTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReservedCacheNodeTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ReservedCacheNodeTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReservedCacheNodeTimeouts.fromMap),
+    );
     usagePrice = registerOutput<double>('usagePrice');
   }
 
@@ -319,18 +394,47 @@ class ReservedCacheNode extends pulumi.CustomResource {
     cacheNodeCount = registerOutput<int>('cacheNodeCount');
     cacheNodeType = registerOutput<String>('cacheNodeType');
     duration = registerOutput<String>('duration');
-    elasticacheReservedCacheNodeId = registerOutput<String>('elasticacheReservedCacheNodeId');
+    elasticacheReservedCacheNodeId = registerOutput<String>(
+      'elasticacheReservedCacheNodeId',
+    );
     fixedPrice = registerOutput<double>('fixedPrice');
     offeringType = registerOutput<String>('offeringType');
     productDescription = registerOutput<String>('productDescription');
-    recurringCharges = registerOutput<List<ReservedCacheNodeRecurringCharge>>('recurringCharges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReservedCacheNodeRecurringCharge>(guardedValue, (value) => ReservedCacheNodeRecurringCharge.fromMap((value as Map).cast<String, dynamic>())); });
+    recurringCharges = registerOutput<List<ReservedCacheNodeRecurringCharge>>(
+      'recurringCharges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ReservedCacheNodeRecurringCharge.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    reservedCacheNodesOfferingId = registerOutput<String>('reservedCacheNodesOfferingId');
+    reservedCacheNodesOfferingId = registerOutput<String>(
+      'reservedCacheNodesOfferingId',
+    );
     startTime = registerOutput<String>('startTime');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ReservedCacheNodeTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReservedCacheNodeTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ReservedCacheNodeTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReservedCacheNodeTimeouts.fromMap),
+    );
     usagePrice = registerOutput<double>('usagePrice');
   }
 }

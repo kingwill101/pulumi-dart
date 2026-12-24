@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedPrivateEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_dashboard_get_managed_private_endpoint_args_doc}
-class GetManagedPrivateEndpointArgs {
+class const GetManagedPrivateEndpointArgs({
   /// The managed private endpoint name of Azure Managed Grafana.
-  final pulumi.Input<String> managedPrivateEndpointName;
+  required final pulumi.Input<String> managedPrivateEndpointName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The workspace name of Azure Managed Grafana.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetManagedPrivateEndpointArgs].
-  /// [managedPrivateEndpointName] The managed private endpoint name of Azure Managed Grafana.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] The workspace name of Azure Managed Grafana.
-  const GetManagedPrivateEndpointArgs({
-    required this.managedPrivateEndpointName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managedPrivateEndpointName': managedPrivateEndpointName,
@@ -32,11 +24,20 @@ class GetManagedPrivateEndpointArgs {
     };
   }
 
-  factory GetManagedPrivateEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedPrivateEndpointArgs(
-      managedPrivateEndpointName: pulumi.Input.fromValue(map['managedPrivateEndpointName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedPrivateEndpointName: pulumi.decodeInput(
+        map['managedPrivateEndpointName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

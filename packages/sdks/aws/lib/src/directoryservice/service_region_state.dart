@@ -1,43 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_region_vpc_settings.dart';
 
 /// Input properties used for looking up and filtering ServiceRegion resources.
-class ServiceRegionState {
+class const ServiceRegionState({
   /// The number of domain controllers desired in the replicated directory. Minimum value of `2`.
-  final pulumi.Input<int?>? desiredNumberOfDomainControllers;
+  final pulumi.Input<int?>? desiredNumberOfDomainControllers,
+
   /// The identifier of the directory to which you want to add Region replication.
-  final pulumi.Input<String?>? directoryId;
+  final pulumi.Input<String?>? directoryId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The name of the Region where you want to add domain controllers for replication.
-  final pulumi.Input<String?>? regionName;
+  final pulumi.Input<String?>? regionName,
+
   /// Map of tags to assign to this resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+
   /// VPC information in the replicated Region. Detailed below.
-  final pulumi.Input<ServiceRegionVpcSettings?>? vpcSettings;
-
-  /// Creates a new [ServiceRegionState].
-  /// [desiredNumberOfDomainControllers] The number of domain controllers desired in the replicated directory. Minimum value of `2`.
-  /// [directoryId] The identifier of the directory to which you want to add Region replication.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [regionName] The name of the Region where you want to add domain controllers for replication.
-  /// [tags] Map of tags to assign to this resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [vpcSettings] VPC information in the replicated Region. Detailed below.
-  const ServiceRegionState({
-    this.desiredNumberOfDomainControllers,
-    this.directoryId,
-    this.region,
-    this.regionName,
-    this.tags,
-    this.tagsAll,
-    this.vpcSettings,
-  });
-
+  final pulumi.Input<ServiceRegionVpcSettings?>? vpcSettings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'desiredNumberOfDomainControllers': ?desiredNumberOfDomainControllers,
@@ -46,19 +35,41 @@ class ServiceRegionState {
       'regionName': ?regionName,
       'tags': ?tags,
       'tagsAll': ?tagsAll,
-      'vpcSettings': ?pulumi.Input.mapOptionalInputValue<ServiceRegionVpcSettings, Map<String, dynamic>>(vpcSettings, (value) => value.toMap()),
+      'vpcSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            ServiceRegionVpcSettings,
+            Map<String, dynamic>
+          >(vpcSettings, (value) => value.toMap()),
     };
   }
 
-  factory ServiceRegionState.fromMap(Map<String, dynamic> map) {
-    return ServiceRegionState(
-      desiredNumberOfDomainControllers: (() { final guardedValue = map['desiredNumberOfDomainControllers']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      directoryId: (() { final guardedValue = map['directoryId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regionName: (() { final guardedValue = map['regionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      vpcSettings: (() { final guardedValue = map['vpcSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ServiceRegionVpcSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      desiredNumberOfDomainControllers: pulumi.decodeOptionalInput(
+        map['desiredNumberOfDomainControllers'],
+        pulumi.decodeInt,
+      ),
+      directoryId: pulumi.decodeOptionalInput(
+        map['directoryId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      regionName: pulumi.decodeOptionalInput(
+        map['regionName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      vpcSettings: pulumi.decodeOptionalObjectInput(
+        map['vpcSettings'],
+        ServiceRegionVpcSettings.fromMap,
+      ),
     );
   }
 }

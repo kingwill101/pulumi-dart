@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScheduledActionTargetActionPauseCluster {
+class const ScheduledActionTargetActionPauseCluster({
   /// The identifier of the cluster to be paused.
-  final pulumi.Input<String> clusterIdentifier;
-
-  /// Creates a new [ScheduledActionTargetActionPauseCluster].
-  /// [clusterIdentifier] The identifier of the cluster to be paused.
-  const ScheduledActionTargetActionPauseCluster({
-    required this.clusterIdentifier,
-  });
-
+  required final pulumi.Input<String> clusterIdentifier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'clusterIdentifier': clusterIdentifier,
-    };
+    return <String, dynamic>{'clusterIdentifier': clusterIdentifier};
   }
 
-  factory ScheduledActionTargetActionPauseCluster.fromMap(Map<String, dynamic> map) {
-    return ScheduledActionTargetActionPauseCluster(
-      clusterIdentifier: pulumi.Input.fromValue(map['clusterIdentifier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterIdentifier: pulumi.decodeInput(
+        map['clusterIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

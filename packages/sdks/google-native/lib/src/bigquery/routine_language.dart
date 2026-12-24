@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. Defaults to "SQL" if remote_function_options field is absent, not set otherwise.
-enum RoutineLanguage implements pulumi.PulumiEnum<String> {
+enum RoutineLanguage(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   languageUnspecified("LANGUAGE_UNSPECIFIED"),
   sql("SQL"),
   javascript("JAVASCRIPT"),
@@ -9,16 +10,13 @@ enum RoutineLanguage implements pulumi.PulumiEnum<String> {
   java("JAVA"),
   scala("SCALA");
 
-  const RoutineLanguage(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RoutineLanguage fromValue(String value) {
-    for (final item in RoutineLanguage.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RoutineLanguage value: $value');
-  }
+  static RoutineLanguage fromValue(String value) => switch (value) {
+    "LANGUAGE_UNSPECIFIED" => .languageUnspecified,
+    "SQL" => .sql,
+    "JAVASCRIPT" => .javascript,
+    "PYTHON" => .python,
+    "JAVA" => .java,
+    "SCALA" => .scala,
+    _ => throw ArgumentError('Unknown RoutineLanguage value: $value'),
+  };
 }

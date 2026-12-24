@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// State of the Membership resource.
-class MembershipStateResponseGkehubV1beta1 {
+class const MembershipStateResponseGkehubV1beta1({
   /// The current state of the Membership resource.
-  final pulumi.Input<String> code;
-  /// This field is never set by the Hub Service.
-  final pulumi.Input<String> description;
-  /// This field is never set by the Hub Service.
-  final pulumi.Input<String> updateTime;
+  required final pulumi.Input<String> code,
 
-  /// Creates a new [MembershipStateResponseGkehubV1beta1].
-  /// [code] The current state of the Membership resource.
-  /// [description] This field is never set by the Hub Service.
-  /// [updateTime] This field is never set by the Hub Service.
-  const MembershipStateResponseGkehubV1beta1({
-    required this.code,
-    required this.description,
-    required this.updateTime,
-  });
+  /// This field is never set by the Hub Service.
+  required final pulumi.Input<String> description,
 
+  /// This field is never set by the Hub Service.
+  required final pulumi.Input<String> updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'code': code,
@@ -29,11 +21,11 @@ class MembershipStateResponseGkehubV1beta1 {
     };
   }
 
-  factory MembershipStateResponseGkehubV1beta1.fromMap(Map<String, dynamic> map) {
-    return MembershipStateResponseGkehubV1beta1(
-      code: pulumi.Input.fromValue(map['code'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      updateTime: pulumi.Input.fromValue(map['updateTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeInput(map['code'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      updateTime: pulumi.decodeInput(map['updateTime'], pulumi.decodeString),
     );
   }
 }

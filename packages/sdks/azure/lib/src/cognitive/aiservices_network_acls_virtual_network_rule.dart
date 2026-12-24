@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AIServicesNetworkAclsVirtualNetworkRule {
+class const AIServicesNetworkAclsVirtualNetworkRule({
   /// Whether to ignore a missing Virtual Network Service Endpoint or not. Default to `false`.
-  final pulumi.Input<bool?>? ignoreMissingVnetServiceEndpoint;
+  final pulumi.Input<bool?>? ignoreMissingVnetServiceEndpoint,
+
   /// The ID of the subnet which should be able to access this AI Services Account.
-  final pulumi.Input<String> subnetId;
-
-  /// Creates a new [AIServicesNetworkAclsVirtualNetworkRule].
-  /// [ignoreMissingVnetServiceEndpoint] Whether to ignore a missing Virtual Network Service Endpoint or not. Default to `false`.
-  /// [subnetId] The ID of the subnet which should be able to access this AI Services Account.
-  const AIServicesNetworkAclsVirtualNetworkRule({
-    this.ignoreMissingVnetServiceEndpoint,
-    required this.subnetId,
-  });
-
+  required final pulumi.Input<String> subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ignoreMissingVnetServiceEndpoint': ?ignoreMissingVnetServiceEndpoint,
@@ -23,10 +16,13 @@ class AIServicesNetworkAclsVirtualNetworkRule {
     };
   }
 
-  factory AIServicesNetworkAclsVirtualNetworkRule.fromMap(Map<String, dynamic> map) {
-    return AIServicesNetworkAclsVirtualNetworkRule(
-      ignoreMissingVnetServiceEndpoint: (() { final guardedValue = map['ignoreMissingVnetServiceEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ignoreMissingVnetServiceEndpoint: pulumi.decodeOptionalInput(
+        map['ignoreMissingVnetServiceEndpoint'],
+        pulumi.decodeBool,
+      ),
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
     );
   }
 }

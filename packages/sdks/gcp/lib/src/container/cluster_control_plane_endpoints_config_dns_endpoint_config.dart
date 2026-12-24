@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterControlPlaneEndpointsConfigDnsEndpointConfig {
+class const ClusterControlPlaneEndpointsConfigDnsEndpointConfig({
   /// Controls whether user traffic is allowed over this endpoint. Note that GCP-managed services may still use the endpoint even if this is false.
-  final pulumi.Input<bool?>? allowExternalTraffic;
+  final pulumi.Input<bool?>? allowExternalTraffic,
+
   /// Controls whether the k8s certs auth is allowed via Dns.
-  final pulumi.Input<bool?>? enableK8sCertsViaDns;
+  final pulumi.Input<bool?>? enableK8sCertsViaDns,
+
   /// Controls whether the k8s token auth is allowed via Dns.
-  final pulumi.Input<bool?>? enableK8sTokensViaDns;
+  final pulumi.Input<bool?>? enableK8sTokensViaDns,
+
   /// The cluster's DNS endpoint.
-  final pulumi.Input<String?>? endpoint;
-
-  /// Creates a new [ClusterControlPlaneEndpointsConfigDnsEndpointConfig].
-  /// [allowExternalTraffic] Controls whether user traffic is allowed over this endpoint. Note that GCP-managed services may still use the endpoint even if this is false.
-  /// [enableK8sCertsViaDns] Controls whether the k8s certs auth is allowed via Dns.
-  /// [enableK8sTokensViaDns] Controls whether the k8s token auth is allowed via Dns.
-  /// [endpoint] The cluster's DNS endpoint.
-  const ClusterControlPlaneEndpointsConfigDnsEndpointConfig({
-    this.allowExternalTraffic,
-    this.enableK8sCertsViaDns,
-    this.enableK8sTokensViaDns,
-    this.endpoint,
-  });
-
+  final pulumi.Input<String?>? endpoint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowExternalTraffic': ?allowExternalTraffic,
@@ -33,12 +24,24 @@ class ClusterControlPlaneEndpointsConfigDnsEndpointConfig {
     };
   }
 
-  factory ClusterControlPlaneEndpointsConfigDnsEndpointConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterControlPlaneEndpointsConfigDnsEndpointConfig(
-      allowExternalTraffic: (() { final guardedValue = map['allowExternalTraffic']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableK8sCertsViaDns: (() { final guardedValue = map['enableK8sCertsViaDns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableK8sTokensViaDns: (() { final guardedValue = map['enableK8sTokensViaDns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowExternalTraffic: pulumi.decodeOptionalInput(
+        map['allowExternalTraffic'],
+        pulumi.decodeBool,
+      ),
+      enableK8sCertsViaDns: pulumi.decodeOptionalInput(
+        map['enableK8sCertsViaDns'],
+        pulumi.decodeBool,
+      ),
+      enableK8sTokensViaDns: pulumi.decodeOptionalInput(
+        map['enableK8sTokensViaDns'],
+        pulumi.decodeBool,
+      ),
+      endpoint: pulumi.decodeOptionalInput(
+        map['endpoint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

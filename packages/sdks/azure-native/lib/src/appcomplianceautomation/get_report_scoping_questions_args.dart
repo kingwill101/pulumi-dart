@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReportScopingQuestions.
 /// {@endtemplate}
 /// {@macro pulumi_appcomplianceautomation_get_report_scoping_questions_args_doc}
-class GetReportScopingQuestionsArgs {
+class const GetReportScopingQuestionsArgs({
   /// Report Name.
-  final pulumi.Input<String> reportName;
-
-  /// Creates a new [GetReportScopingQuestionsArgs].
-  /// [reportName] Report Name.
-  const GetReportScopingQuestionsArgs({
-    required this.reportName,
-  });
-
+  required final pulumi.Input<String> reportName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'reportName': reportName,
-    };
+    return <String, dynamic>{'reportName': reportName};
   }
 
-  factory GetReportScopingQuestionsArgs.fromMap(Map<String, dynamic> map) {
-    return GetReportScopingQuestionsArgs(
-      reportName: pulumi.Input.fromValue(map['reportName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      reportName: pulumi.decodeInput(map['reportName'], pulumi.decodeString),
     );
   }
 }

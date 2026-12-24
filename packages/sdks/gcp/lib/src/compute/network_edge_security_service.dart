@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_edge_security_service_args.dart';
 import 'network_edge_security_service_params.dart';
 import 'network_edge_security_service_state.dart';
@@ -157,6 +158,7 @@ import 'network_edge_security_service_state.dart';
 class NetworkEdgeSecurityService extends pulumi.CustomResource {
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -164,27 +166,37 @@ class NetworkEdgeSecurityService extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Free-text description of the resource.
   late final pulumi.Output<String?> description;
+
   /// Fingerprint of this resource. A hash of the contents stored in this object. This field is used in optimistic locking. This field will be ignored when inserting a NetworkEdgeSecurityService.
   /// An up-to-date fingerprint must be provided in order to update the NetworkEdgeSecurityService, otherwise the request will fail with error 412 conditionNotMet.
   late final pulumi.Output<String> fingerprint;
+
   /// Name of the resource. Provided by the client when the resource is created.
   late final pulumi.Output<String> name;
+
   /// Additional params passed with the request, but not persisted as part of resource payload
   /// Structure is documented below.
   late final pulumi.Output<NetworkEdgeSecurityServiceParams?> params;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The region of the gateway security policy.
   late final pulumi.Output<String?> region;
+
   /// The resource URL for the network edge security service associated with this network edge security service.
   late final pulumi.Output<String?> securityPolicy;
+
   /// Server-defined URL for the resource.
   late final pulumi.Output<String> selfLink;
+
   /// Server-defined URL for this resource with the resource id.
   late final pulumi.Output<String> selfLinkWithServiceId;
+
   /// The unique identifier for the resource. This identifier is defined by the server.
   late final pulumi.Output<String> serviceId;
 
@@ -197,17 +209,23 @@ class NetworkEdgeSecurityService extends pulumi.CustomResource {
     NetworkEdgeSecurityServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/networkEdgeSecurityService:NetworkEdgeSecurityService',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/networkEdgeSecurityService:NetworkEdgeSecurityService',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     fingerprint = registerOutput<String>('fingerprint');
     this.name = registerOutput<String>('name');
-    params = registerOutput<NetworkEdgeSecurityServiceParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkEdgeSecurityServiceParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<NetworkEdgeSecurityServiceParams?>(
+      'params',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkEdgeSecurityServiceParams.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
     securityPolicy = registerOutput<String?>('securityPolicy');
@@ -235,17 +253,23 @@ class NetworkEdgeSecurityService extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/networkEdgeSecurityService:NetworkEdgeSecurityService',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/networkEdgeSecurityService:NetworkEdgeSecurityService',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     fingerprint = registerOutput<String>('fingerprint');
     this.name = registerOutput<String>('name');
-    params = registerOutput<NetworkEdgeSecurityServiceParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkEdgeSecurityServiceParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<NetworkEdgeSecurityServiceParams?>(
+      'params',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkEdgeSecurityServiceParams.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
     securityPolicy = registerOutput<String?>('securityPolicy');
@@ -267,8 +291,14 @@ class NetworkEdgeSecurityService extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     fingerprint = registerOutput<String>('fingerprint');
-    this.name = registerOutput<String>('name');
-    params = registerOutput<NetworkEdgeSecurityServiceParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkEdgeSecurityServiceParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    params = registerOutput<NetworkEdgeSecurityServiceParams?>(
+      'params',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkEdgeSecurityServiceParams.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String?>('region');
     securityPolicy = registerOutput<String?>('securityPolicy');

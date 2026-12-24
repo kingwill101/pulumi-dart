@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering SpacesBucketPolicy resources.
-class SpacesBucketPolicyState {
+class const SpacesBucketPolicyState({
   /// The name of the bucket to which to apply the policy.
-  final pulumi.Input<String?>? bucket;
+  final pulumi.Input<String?>? bucket,
+
   /// The text of the policy.
-  final pulumi.Input<String?>? policy;
+  final pulumi.Input<String?>? policy,
+
   /// The region where the bucket resides.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [SpacesBucketPolicyState].
-  /// [bucket] The name of the bucket to which to apply the policy.
-  /// [policy] The text of the policy.
-  /// [region] The region where the bucket resides.
-  const SpacesBucketPolicyState({
-    this.bucket,
-    this.policy,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': ?bucket,
@@ -29,11 +21,11 @@ class SpacesBucketPolicyState {
     };
   }
 
-  factory SpacesBucketPolicyState.fromMap(Map<String, dynamic> map) {
-    return SpacesBucketPolicyState(
-      bucket: (() { final guardedValue = map['bucket']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policy: (() { final guardedValue = map['policy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeOptionalInput(map['bucket'], pulumi.decodeString),
+      policy: pulumi.decodeOptionalInput(map['policy'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

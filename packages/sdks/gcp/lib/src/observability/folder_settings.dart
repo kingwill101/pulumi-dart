@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'folder_settings_args.dart';
 import 'folder_settings_state.dart';
 
@@ -713,14 +714,19 @@ import 'folder_settings_state.dart';
 class FolderSettings extends pulumi.CustomResource {
   /// The default storage location for new resources, e.g. buckets. Only valid for global location.
   late final pulumi.Output<String?> defaultStorageLocation;
+
   /// The folder ID.
   late final pulumi.Output<String> folder;
+
   /// The default Cloud KMS key to use for new resources. Only valid for regional locations.
   late final pulumi.Output<String?> kmsKeyName;
+
   /// The location of the settings.
   late final pulumi.Output<String> location;
+
   /// The resource name of the settings.
   late final pulumi.Output<String> name;
+
   /// The service account used by Cloud Observability for this folder.
   late final pulumi.Output<String> serviceAccountId;
 
@@ -733,11 +739,11 @@ class FolderSettings extends pulumi.CustomResource {
     FolderSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:observability/folderSettings:FolderSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:observability/folderSettings:FolderSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     defaultStorageLocation = registerOutput<String?>('defaultStorageLocation');
     folder = registerOutput<String>('folder');
     kmsKeyName = registerOutput<String?>('kmsKeyName');
@@ -765,11 +771,11 @@ class FolderSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:observability/folderSettings:FolderSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:observability/folderSettings:FolderSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     defaultStorageLocation = registerOutput<String?>('defaultStorageLocation');
     folder = registerOutput<String>('folder');
     kmsKeyName = registerOutput<String?>('kmsKeyName');
@@ -791,7 +797,7 @@ class FolderSettings extends pulumi.CustomResource {
     folder = registerOutput<String>('folder');
     kmsKeyName = registerOutput<String?>('kmsKeyName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     serviceAccountId = registerOutput<String>('serviceAccountId');
   }
 }

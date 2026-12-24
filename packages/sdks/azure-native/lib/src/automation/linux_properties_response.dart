@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Linux specific update configuration.
-class LinuxPropertiesResponse {
+class const LinuxPropertiesResponse({
   /// packages excluded from the software update configuration.
-  final pulumi.Input<List<String>?>? excludedPackageNameMasks;
+  final pulumi.Input<List<String>?>? excludedPackageNameMasks,
+
   /// Update classifications included in the software update configuration.
-  final pulumi.Input<String?>? includedPackageClassifications;
+  final pulumi.Input<String?>? includedPackageClassifications,
+
   /// packages included from the software update configuration.
-  final pulumi.Input<List<String>?>? includedPackageNameMasks;
+  final pulumi.Input<List<String>?>? includedPackageNameMasks,
+
   /// Reboot setting for the software update configuration.
-  final pulumi.Input<String?>? rebootSetting;
-
-  /// Creates a new [LinuxPropertiesResponse].
-  /// [excludedPackageNameMasks] packages excluded from the software update configuration.
-  /// [includedPackageClassifications] Update classifications included in the software update configuration.
-  /// [includedPackageNameMasks] packages included from the software update configuration.
-  /// [rebootSetting] Reboot setting for the software update configuration.
-  const LinuxPropertiesResponse({
-    this.excludedPackageNameMasks,
-    this.includedPackageClassifications,
-    this.includedPackageNameMasks,
-    this.rebootSetting,
-  });
-
+  final pulumi.Input<String?>? rebootSetting,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'excludedPackageNameMasks': ?excludedPackageNameMasks,
@@ -34,12 +25,24 @@ class LinuxPropertiesResponse {
     };
   }
 
-  factory LinuxPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return LinuxPropertiesResponse(
-      excludedPackageNameMasks: (() { final guardedValue = map['excludedPackageNameMasks']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      includedPackageClassifications: (() { final guardedValue = map['includedPackageClassifications']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      includedPackageNameMasks: (() { final guardedValue = map['includedPackageNameMasks']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      rebootSetting: (() { final guardedValue = map['rebootSetting']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      excludedPackageNameMasks: pulumi.decodeOptionalInput(
+        map['excludedPackageNameMasks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      includedPackageClassifications: pulumi.decodeOptionalInput(
+        map['includedPackageClassifications'],
+        pulumi.decodeString,
+      ),
+      includedPackageNameMasks: pulumi.decodeOptionalInput(
+        map['includedPackageNameMasks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      rebootSetting: pulumi.decodeOptionalInput(
+        map['rebootSetting'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SharePoint data type connection.
-class OfficeDataConnectorDataTypesSharePoint {
+class const OfficeDataConnectorDataTypesSharePoint({
   /// Describe whether this data type connection is enabled or not.
-  final pulumi.Input<dynamic> state;
-
-  /// Creates a new [OfficeDataConnectorDataTypesSharePoint].
-  /// [state] Describe whether this data type connection is enabled or not.
-  const OfficeDataConnectorDataTypesSharePoint({
-    required this.state,
-  });
-
+  required final pulumi.Input<dynamic> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': state,
-    };
+    return <String, dynamic>{'state': state};
   }
 
-  factory OfficeDataConnectorDataTypesSharePoint.fromMap(Map<String, dynamic> map) {
-    return OfficeDataConnectorDataTypesSharePoint(
-      state: pulumi.Input.fromValue(map['state']),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(state: pulumi.decodeInput(map['state'], (value) => value));
   }
 }

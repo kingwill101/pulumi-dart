@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_multi_region_properties.dart';
 import 'cluster_timeouts.dart';
 
@@ -8,62 +9,75 @@ import 'cluster_timeouts.dart';
 /// The set of arguments for Cluster.
 /// {@endtemplate}
 /// {@macro pulumi_dsql_cluster_cluster_args_doc}
-class ClusterArgs {
+class const ClusterArgs({
   /// Whether deletion protection is enabled in this cluster.
   /// Default value is `false`.
-  final pulumi.Input<bool?>? deletionProtectionEnabled;
+  final pulumi.Input<bool?>? deletionProtectionEnabled,
+
   /// Destroys cluster even if `deletionProtectionEnabled` is set to `true`.
   /// Default value is `false`.
-  final pulumi.Input<bool?>? forceDestroy;
+  final pulumi.Input<bool?>? forceDestroy,
+
   /// The ARN of the AWS KMS key that encrypts data in the DSQL Cluster, or `"AWS_OWNED_KMS_KEY"`.
-  final pulumi.Input<String?>? kmsEncryptionKey;
+  final pulumi.Input<String?>? kmsEncryptionKey,
+
   /// Multi-region properties of the DSQL Cluster.
-  final pulumi.Input<ClusterMultiRegionProperties?>? multiRegionProperties;
+  final pulumi.Input<ClusterMultiRegionProperties?>? multiRegionProperties,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Set of tags to be associated with the AWS DSQL Cluster resource.
-  final pulumi.Input<Map<String, String>?>? tags;
-  final pulumi.Input<ClusterTimeouts?>? timeouts;
-
-  /// Creates a new [ClusterArgs].
-  /// [deletionProtectionEnabled] Whether deletion protection is enabled in this cluster.
-  /// [forceDestroy] Destroys cluster even if `deletionProtectionEnabled` is set to `true`.
-  /// [kmsEncryptionKey] The ARN of the AWS KMS key that encrypts data in the DSQL Cluster, or `"AWS_OWNED_KMS_KEY"`.
-  /// [multiRegionProperties] Multi-region properties of the DSQL Cluster.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Set of tags to be associated with the AWS DSQL Cluster resource.
-  /// [timeouts] Optional.
-  const ClusterArgs({
-    this.deletionProtectionEnabled,
-    this.forceDestroy,
-    this.kmsEncryptionKey,
-    this.multiRegionProperties,
-    this.region,
-    this.tags,
-    this.timeouts,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+  final pulumi.Input<ClusterTimeouts?>? timeouts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deletionProtectionEnabled': ?deletionProtectionEnabled,
       'forceDestroy': ?forceDestroy,
       'kmsEncryptionKey': ?kmsEncryptionKey,
-      'multiRegionProperties': ?pulumi.Input.mapOptionalInputValue<ClusterMultiRegionProperties, Map<String, dynamic>>(multiRegionProperties, (value) => value.toMap()),
+      'multiRegionProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterMultiRegionProperties,
+            Map<String, dynamic>
+          >(multiRegionProperties, (value) => value.toMap()),
       'region': ?region,
       'tags': ?tags,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<ClusterTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
     };
   }
 
-  factory ClusterArgs.fromMap(Map<String, dynamic> map) {
-    return ClusterArgs(
-      deletionProtectionEnabled: (() { final guardedValue = map['deletionProtectionEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      forceDestroy: (() { final guardedValue = map['forceDestroy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      kmsEncryptionKey: (() { final guardedValue = map['kmsEncryptionKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      multiRegionProperties: (() { final guardedValue = map['multiRegionProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterMultiRegionProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deletionProtectionEnabled: pulumi.decodeOptionalInput(
+        map['deletionProtectionEnabled'],
+        pulumi.decodeBool,
+      ),
+      forceDestroy: pulumi.decodeOptionalInput(
+        map['forceDestroy'],
+        pulumi.decodeBool,
+      ),
+      kmsEncryptionKey: pulumi.decodeOptionalInput(
+        map['kmsEncryptionKey'],
+        pulumi.decodeString,
+      ),
+      multiRegionProperties: pulumi.decodeOptionalObjectInput(
+        map['multiRegionProperties'],
+        ClusterMultiRegionProperties.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        ClusterTimeouts.fromMap,
+      ),
     );
   }
 }

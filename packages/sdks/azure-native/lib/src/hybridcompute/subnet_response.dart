@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the subnet.
-class SubnetResponse {
+class const SubnetResponse({
   /// Represents address prefix.
-  final pulumi.Input<String?>? addressPrefix;
-
-  /// Creates a new [SubnetResponse].
-  /// [addressPrefix] Represents address prefix.
-  const SubnetResponse({
-    this.addressPrefix,
-  });
-
+  final pulumi.Input<String?>? addressPrefix,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'addressPrefix': ?addressPrefix,
-    };
+    return <String, dynamic>{'addressPrefix': ?addressPrefix};
   }
 
-  factory SubnetResponse.fromMap(Map<String, dynamic> map) {
-    return SubnetResponse(
-      addressPrefix: (() { final guardedValue = map['addressPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefix: pulumi.decodeOptionalInput(
+        map['addressPrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

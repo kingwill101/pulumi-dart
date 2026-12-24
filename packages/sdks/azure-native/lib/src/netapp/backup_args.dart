@@ -9,18 +9,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class BackupArgs {
   /// The name of the NetApp account
   final pulumi.Input<String> accountName;
+
   /// The name of the backup
   final pulumi.Input<String?>? backupName;
+
   /// The name of the Backup Vault
   final pulumi.Input<String> backupVaultName;
+
   /// Label for backup
   final pulumi.Input<String?>? label;
+
   /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
+
   /// The name of the snapshot
   final pulumi.Input<String?>? snapshotName;
+
   /// Manual backup an already existing snapshot. This will always be false for scheduled backups and true/false for manual backups
   final pulumi.Input<bool?>? useExistingSnapshot;
+
   /// ResourceId used to identify the Volume
   final pulumi.Input<String> volumeResourceId;
 
@@ -33,7 +40,7 @@ class BackupArgs {
   /// [snapshotName] The name of the snapshot
   /// [useExistingSnapshot] Manual backup an already existing snapshot. This will always be false for scheduled backups and true/false for manual backups
   /// [volumeResourceId] ResourceId used to identify the Volume
-  BackupArgs({
+  new({
     required this.accountName,
     this.backupName,
     required this.backupVaultName,
@@ -42,7 +49,8 @@ class BackupArgs {
     this.snapshotName,
     pulumi.Input<bool?>? useExistingSnapshot,
     required this.volumeResourceId,
-  }) : useExistingSnapshot = useExistingSnapshot ?? pulumi.Input.fromValue(false);
+  }) : useExistingSnapshot =
+           useExistingSnapshot ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -57,16 +65,34 @@ class BackupArgs {
     };
   }
 
-  factory BackupArgs.fromMap(Map<String, dynamic> map) {
-    return BackupArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      backupName: (() { final guardedValue = map['backupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      backupVaultName: pulumi.Input.fromValue(map['backupVaultName'] as String),
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      snapshotName: (() { final guardedValue = map['snapshotName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      useExistingSnapshot: (() { final guardedValue = map['useExistingSnapshot']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      volumeResourceId: pulumi.Input.fromValue(map['volumeResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      backupName: pulumi.decodeOptionalInput(
+        map['backupName'],
+        pulumi.decodeString,
+      ),
+      backupVaultName: pulumi.decodeInput(
+        map['backupVaultName'],
+        pulumi.decodeString,
+      ),
+      label: pulumi.decodeOptionalInput(map['label'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      snapshotName: pulumi.decodeOptionalInput(
+        map['snapshotName'],
+        pulumi.decodeString,
+      ),
+      useExistingSnapshot: pulumi.decodeOptionalInput(
+        map['useExistingSnapshot'],
+        pulumi.decodeBool,
+      ),
+      volumeResourceId: pulumi.decodeInput(
+        map['volumeResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

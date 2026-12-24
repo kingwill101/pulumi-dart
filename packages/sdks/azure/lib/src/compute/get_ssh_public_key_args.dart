@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSshPublicKey.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_ssh_public_key_get_ssh_public_key_args_doc}
-class GetSshPublicKeyArgs {
+class const GetSshPublicKeyArgs({
   /// The name of this SSH Public Key.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the SSH Public Key exists.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// A mapping of tags which should be assigned to the SSH Public Key.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetSshPublicKeyArgs].
-  /// [name] The name of this SSH Public Key.
-  /// [resourceGroupName] The name of the Resource Group where the SSH Public Key exists.
-  /// [tags] A mapping of tags which should be assigned to the SSH Public Key.
-  const GetSshPublicKeyArgs({
-    required this.name,
-    required this.resourceGroupName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,17 @@ class GetSshPublicKeyArgs {
     };
   }
 
-  factory GetSshPublicKeyArgs.fromMap(Map<String, dynamic> map) {
-    return GetSshPublicKeyArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

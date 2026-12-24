@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'teams_account_args.dart';
 import 'teams_account_settings.dart';
 import 'teams_account_state.dart';
@@ -680,6 +681,7 @@ class TeamsAccount extends pulumi.CustomResource {
   /// Specify the Cloudflare account identifier.
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
+
   /// Specify account settings.
   late final pulumi.Output<TeamsAccountSettings?> settings;
   late final pulumi.Output<String> updatedAt;
@@ -693,14 +695,18 @@ class TeamsAccount extends pulumi.CustomResource {
     TeamsAccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/teamsAccount:TeamsAccount',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/teamsAccount:TeamsAccount',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    settings = registerOutput<TeamsAccountSettings?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TeamsAccountSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<TeamsAccountSettings?>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TeamsAccountSettings.fromMap),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -723,14 +729,18 @@ class TeamsAccount extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/teamsAccount:TeamsAccount',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/teamsAccount:TeamsAccount',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    settings = registerOutput<TeamsAccountSettings?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TeamsAccountSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<TeamsAccountSettings?>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TeamsAccountSettings.fromMap),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -745,7 +755,11 @@ class TeamsAccount extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    settings = registerOutput<TeamsAccountSettings?>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TeamsAccountSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<TeamsAccountSettings?>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TeamsAccountSettings.fromMap),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

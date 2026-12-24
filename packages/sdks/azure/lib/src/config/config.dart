@@ -1,7 +1,9 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'dart:convert';
+
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'enhanced_validation.dart';
 import 'features.dart';
 
@@ -25,11 +27,15 @@ class AzureConfig {
     return raw;
   }
 
-  bool get adoPipelineServiceConnectionIdIsSecret => _isSecret('adoPipelineServiceConnectionId');
+  bool get adoPipelineServiceConnectionIdIsSecret =>
+      _isSecret('adoPipelineServiceConnectionId');
 
   List<String>? get auxiliaryTenantIds {
     final raw = _raw('auxiliaryTenantIds');
-    return (() { final guardedValue = raw; if (guardedValue == null) return null; return (jsonDecode(guardedValue) as List).cast<String>(); })();
+    return pulumi.decodeOptional(
+      raw,
+      (value) => pulumi.decodeList(jsonDecode(value), pulumi.decodeString),
+    );
   }
 
   bool get auxiliaryTenantIdsIsSecret => _isSecret('auxiliaryTenantIds');
@@ -48,7 +54,8 @@ class AzureConfig {
     return raw;
   }
 
-  bool get clientCertificatePasswordIsSecret => _isSecret('clientCertificatePassword');
+  bool get clientCertificatePasswordIsSecret =>
+      _isSecret('clientCertificatePassword');
 
   /// The path to the Client Certificate associated with the Service Principal for use when authenticating as a Service Principal using a Client Certificate.
   String? get clientCertificatePath {
@@ -96,7 +103,8 @@ class AzureConfig {
     return (raw).toBool();
   }
 
-  bool get disableCorrelationRequestIdIsSecret => _isSecret('disableCorrelationRequestId');
+  bool get disableCorrelationRequestIdIsSecret =>
+      _isSecret('disableCorrelationRequestId');
 
   /// This will disable the Terraform Partner ID which is used if a custom `partnerId` isn't specified.
   bool? get disableTerraformPartnerId {
@@ -104,11 +112,16 @@ class AzureConfig {
     return (raw).toBool();
   }
 
-  bool get disableTerraformPartnerIdIsSecret => _isSecret('disableTerraformPartnerId');
+  bool get disableTerraformPartnerIdIsSecret =>
+      _isSecret('disableTerraformPartnerId');
 
   EnhancedValidation? get enhancedValidation {
     final raw = _raw('enhancedValidation');
-    return (() { final guardedValue = raw; if (guardedValue == null) return null; return EnhancedValidation.fromMap((jsonDecode(guardedValue) as Map).cast<String, dynamic>()); })();
+    return pulumi.decodeOptional(
+      raw,
+      (value) =>
+          pulumi.decodeObject(jsonDecode(value), EnhancedValidation.fromMap),
+    );
   }
 
   bool get enhancedValidationIsSecret => _isSecret('enhancedValidation');
@@ -123,7 +136,10 @@ class AzureConfig {
 
   Features? get features {
     final raw = _raw('features');
-    return (() { final guardedValue = raw; if (guardedValue == null) return null; return Features.fromMap((jsonDecode(guardedValue) as Map).cast<String, dynamic>()); })();
+    return pulumi.decodeOptional(
+      raw,
+      (value) => pulumi.decodeObject(jsonDecode(value), Features.fromMap),
+    );
   }
 
   bool get featuresIsSecret => _isSecret('features');
@@ -205,15 +221,20 @@ class AzureConfig {
     return raw;
   }
 
-  bool get resourceProviderRegistrationsIsSecret => _isSecret('resourceProviderRegistrations');
+  bool get resourceProviderRegistrationsIsSecret =>
+      _isSecret('resourceProviderRegistrations');
 
   /// A list of Resource Providers to explicitly register for the subscription, in addition to those specified by the `resourceProviderRegistrations` property.
   List<String>? get resourceProvidersToRegisters {
     final raw = _raw('resourceProvidersToRegisters');
-    return (() { final guardedValue = raw; if (guardedValue == null) return null; return (jsonDecode(guardedValue) as List).cast<String>(); })();
+    return pulumi.decodeOptional(
+      raw,
+      (value) => pulumi.decodeList(jsonDecode(value), pulumi.decodeString),
+    );
   }
 
-  bool get resourceProvidersToRegistersIsSecret => _isSecret('resourceProvidersToRegisters');
+  bool get resourceProvidersToRegistersIsSecret =>
+      _isSecret('resourceProvidersToRegisters');
 
   /// Should the AzureRM Provider skip registering all of the Resource Providers that it supports, if they're not already registered?
   bool? get skipProviderRegistration {
@@ -221,7 +242,8 @@ class AzureConfig {
     return (raw).toBool();
   }
 
-  bool get skipProviderRegistrationIsSecret => _isSecret('skipProviderRegistration');
+  bool get skipProviderRegistrationIsSecret =>
+      _isSecret('skipProviderRegistration');
 
   /// Should the AzureRM Provider use Azure AD Authentication when accessing the Storage Data Plane APIs?
   bool? get storageUseAzuread {
@@ -253,7 +275,8 @@ class AzureConfig {
     return (raw).toBool();
   }
 
-  bool get useAksWorkloadIdentityIsSecret => _isSecret('useAksWorkloadIdentity');
+  bool get useAksWorkloadIdentityIsSecret =>
+      _isSecret('useAksWorkloadIdentity');
 
   /// Allow Azure CLI to be used for Authentication.
   bool? get useCli {
@@ -278,7 +301,6 @@ class AzureConfig {
   }
 
   bool get useOidcIsSecret => _isSecret('useOidc');
-
 }
 
 const config = AzureConfig();

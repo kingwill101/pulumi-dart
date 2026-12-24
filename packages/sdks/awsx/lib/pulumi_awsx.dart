@@ -100,15 +100,21 @@ class _EcrModuleNamespace {
 
 class _EcsModuleNamespace {
   _EcsModuleNamespace();
-  final ApplicationLoadBalancerAttachment = module_ecs.ApplicationLoadBalancerAttachment.new;
-  final ApplicationLoadBalancerAttachmentArgs = module_ecs.ApplicationLoadBalancerAttachment.new;
+  final ApplicationLoadBalancerAttachment =
+      module_ecs.ApplicationLoadBalancerAttachment.new;
+  final ApplicationLoadBalancerAttachmentArgs =
+      module_ecs.ApplicationLoadBalancerAttachment.new;
   final ApplicationProtocol = module_ecs.ApplicationProtocol.values;
-  final ApplicationProtocolVersion = module_ecs.ApplicationProtocolVersion.values;
-  final AvailabilityZoneRebalancing = module_ecs.AvailabilityZoneRebalancing.values;
+  final ApplicationProtocolVersion =
+      module_ecs.ApplicationProtocolVersion.values;
+  final AvailabilityZoneRebalancing =
+      module_ecs.AvailabilityZoneRebalancing.values;
   final AwsvpcPortMapping = module_ecs.AwsvpcPortMapping.new;
   final AwsvpcPortMappingArgs = module_ecs.AwsvpcPortMapping.new;
-  final BlueGreenDeploymentStrategy = module_ecs.BlueGreenDeploymentStrategy.new;
-  final BlueGreenDeploymentStrategyArgs = module_ecs.BlueGreenDeploymentStrategy.new;
+  final BlueGreenDeploymentStrategy =
+      module_ecs.BlueGreenDeploymentStrategy.new;
+  final BlueGreenDeploymentStrategyArgs =
+      module_ecs.BlueGreenDeploymentStrategy.new;
   final CanaryDeploymentStrategy = module_ecs.CanaryDeploymentStrategy.new;
   final CanaryDeploymentStrategyArgs = module_ecs.CanaryDeploymentStrategy.new;
   final CapacityAllocation = module_ecs.CapacityAllocation.new;
@@ -119,7 +125,8 @@ class _EcsModuleNamespace {
   final ContainerDefinitionArgs = module_ecs.ContainerDefinition.new;
   final ContainerDependency = module_ecs.ContainerDependency.new;
   final ContainerDependencyArgs = module_ecs.ContainerDependency.new;
-  final ContainerDependencyCondition = module_ecs.ContainerDependencyCondition.values;
+  final ContainerDependencyCondition =
+      module_ecs.ContainerDependencyCondition.values;
   final ContainerHealthCheck = module_ecs.ContainerHealthCheck.new;
   final ContainerHealthCheckArgs = module_ecs.ContainerHealthCheck.new;
   final ContainerLogging = module_ecs.ContainerLogging.new;
@@ -140,14 +147,18 @@ class _EcsModuleNamespace {
   final EnvironmentVariableArgs = module_ecs.EnvironmentVariable.new;
   final FargateCredentialSpec = module_ecs.FargateCredentialSpec.new;
   final FargateCredentialSpecArgs = module_ecs.FargateCredentialSpec.new;
-  final FargateCredentialSpecConfig = module_ecs.FargateCredentialSpecConfig.new;
-  final FargateCredentialSpecConfigArgs = module_ecs.FargateCredentialSpecConfig.new;
+  final FargateCredentialSpecConfig =
+      module_ecs.FargateCredentialSpecConfig.new;
+  final FargateCredentialSpecConfigArgs =
+      module_ecs.FargateCredentialSpecConfig.new;
   final FargateService = module_ecs.FargateService.new;
   final FargateServiceArgs = module_ecs.FargateServiceArgs.new;
   final FargateServiceCapacity = module_ecs.FargateServiceCapacity.new;
   final FargateServiceCapacityArgs = module_ecs.FargateServiceCapacity.new;
-  final FargateServiceTaskDefinition = module_ecs.FargateServiceTaskDefinition.new;
-  final FargateServiceTaskDefinitionArgs = module_ecs.FargateServiceTaskDefinition.new;
+  final FargateServiceTaskDefinition =
+      module_ecs.FargateServiceTaskDefinition.new;
+  final FargateServiceTaskDefinitionArgs =
+      module_ecs.FargateServiceTaskDefinition.new;
   final FargateTaskDefinition = module_ecs.FargateTaskDefinition.new;
   final FargateTaskDefinitionArgs = module_ecs.FargateTaskDefinitionArgs.new;
   final HeaderCondition = module_ecs.HeaderCondition.new;
@@ -166,15 +177,18 @@ class _EcsModuleNamespace {
   final PortMappingProtocol = module_ecs.PortMappingProtocol.values;
   final ProgressiveLambdaHook = module_ecs.ProgressiveLambdaHook.new;
   final ProgressiveLambdaHookArgs = module_ecs.ProgressiveLambdaHook.new;
-  final ProgressiveLambdaLifecycleStage = module_ecs.ProgressiveLambdaLifecycleStage.values;
+  final ProgressiveLambdaLifecycleStage =
+      module_ecs.ProgressiveLambdaLifecycleStage.values;
   final ProgressivePauseHook = module_ecs.ProgressivePauseHook.new;
   final ProgressivePauseHookArgs = module_ecs.ProgressivePauseHook.new;
-  final ProgressivePauseLifecycleStage = module_ecs.ProgressivePauseLifecycleStage.values;
+  final ProgressivePauseLifecycleStage =
+      module_ecs.ProgressivePauseLifecycleStage.values;
   final PropagateTags = module_ecs.PropagateTags.values;
   final QueryStringCondition = module_ecs.QueryStringCondition.new;
   final QueryStringConditionArgs = module_ecs.QueryStringCondition.new;
   final RollingDeploymentStrategy = module_ecs.RollingDeploymentStrategy.new;
-  final RollingDeploymentStrategyArgs = module_ecs.RollingDeploymentStrategy.new;
+  final RollingDeploymentStrategyArgs =
+      module_ecs.RollingDeploymentStrategy.new;
   final RollingLambdaHook = module_ecs.RollingLambdaHook.new;
   final RollingLambdaHookArgs = module_ecs.RollingLambdaHook.new;
   final RollingPauseHook = module_ecs.RollingPauseHook.new;
@@ -188,9 +202,12 @@ class _EcsModuleNamespace {
   final ServiceCapacityProvider = module_ecs.ServiceCapacityProvider.new;
   final ServiceCapacityProviderArgs = module_ecs.ServiceCapacityProvider.new;
   final ServiceDeploymentStrategy = module_ecs.ServiceDeploymentStrategy.new;
-  final ServiceDeploymentStrategyArgs = module_ecs.ServiceDeploymentStrategy.new;
-  final ServiceLoadBalancerAttachment = module_ecs.ServiceLoadBalancerAttachment.new;
-  final ServiceLoadBalancerAttachmentArgs = module_ecs.ServiceLoadBalancerAttachment.new;
+  final ServiceDeploymentStrategyArgs =
+      module_ecs.ServiceDeploymentStrategy.new;
+  final ServiceLoadBalancerAttachment =
+      module_ecs.ServiceLoadBalancerAttachment.new;
+  final ServiceLoadBalancerAttachmentArgs =
+      module_ecs.ServiceLoadBalancerAttachment.new;
   final StringMatch = module_ecs.StringMatch.new;
   final StringMatchArgs = module_ecs.StringMatch.new;
   final SystemControl = module_ecs.SystemControl.new;
@@ -200,41 +217,65 @@ class _EcsModuleNamespace {
   final TaskCompatibility = module_ecs.TaskCompatibility.values;
   final TaskDefinition = module_ecs.TaskDefinition.new;
   final TaskDefinitionArgs = module_ecs.TaskDefinitionArgs.new;
-  final TaskDefinitionContainerDefinition = module_ecs.TaskDefinitionContainerDefinition.new;
-  final TaskDefinitionContainerDefinitionArgs = module_ecs.TaskDefinitionContainerDefinition.new;
-  final TaskDefinitionContainerDependency = module_ecs.TaskDefinitionContainerDependency.new;
-  final TaskDefinitionContainerDependencyArgs = module_ecs.TaskDefinitionContainerDependency.new;
+  final TaskDefinitionContainerDefinition =
+      module_ecs.TaskDefinitionContainerDefinition.new;
+  final TaskDefinitionContainerDefinitionArgs =
+      module_ecs.TaskDefinitionContainerDefinition.new;
+  final TaskDefinitionContainerDependency =
+      module_ecs.TaskDefinitionContainerDependency.new;
+  final TaskDefinitionContainerDependencyArgs =
+      module_ecs.TaskDefinitionContainerDependency.new;
   final TaskDefinitionDevice = module_ecs.TaskDefinitionDevice.new;
   final TaskDefinitionDeviceArgs = module_ecs.TaskDefinitionDevice.new;
-  final TaskDefinitionEnvironmentFile = module_ecs.TaskDefinitionEnvironmentFile.new;
-  final TaskDefinitionEnvironmentFileArgs = module_ecs.TaskDefinitionEnvironmentFile.new;
-  final TaskDefinitionFirelensConfiguration = module_ecs.TaskDefinitionFirelensConfiguration.new;
-  final TaskDefinitionFirelensConfigurationArgs = module_ecs.TaskDefinitionFirelensConfiguration.new;
+  final TaskDefinitionEnvironmentFile =
+      module_ecs.TaskDefinitionEnvironmentFile.new;
+  final TaskDefinitionEnvironmentFileArgs =
+      module_ecs.TaskDefinitionEnvironmentFile.new;
+  final TaskDefinitionFirelensConfiguration =
+      module_ecs.TaskDefinitionFirelensConfiguration.new;
+  final TaskDefinitionFirelensConfigurationArgs =
+      module_ecs.TaskDefinitionFirelensConfiguration.new;
   final TaskDefinitionHealthCheck = module_ecs.TaskDefinitionHealthCheck.new;
-  final TaskDefinitionHealthCheckArgs = module_ecs.TaskDefinitionHealthCheck.new;
+  final TaskDefinitionHealthCheckArgs =
+      module_ecs.TaskDefinitionHealthCheck.new;
   final TaskDefinitionHostEntry = module_ecs.TaskDefinitionHostEntry.new;
   final TaskDefinitionHostEntryArgs = module_ecs.TaskDefinitionHostEntry.new;
-  final TaskDefinitionKernelCapabilities = module_ecs.TaskDefinitionKernelCapabilities.new;
-  final TaskDefinitionKernelCapabilitiesArgs = module_ecs.TaskDefinitionKernelCapabilities.new;
+  final TaskDefinitionKernelCapabilities =
+      module_ecs.TaskDefinitionKernelCapabilities.new;
+  final TaskDefinitionKernelCapabilitiesArgs =
+      module_ecs.TaskDefinitionKernelCapabilities.new;
   final TaskDefinitionKeyValuePair = module_ecs.TaskDefinitionKeyValuePair.new;
-  final TaskDefinitionKeyValuePairArgs = module_ecs.TaskDefinitionKeyValuePair.new;
-  final TaskDefinitionLinuxParameters = module_ecs.TaskDefinitionLinuxParameters.new;
-  final TaskDefinitionLinuxParametersArgs = module_ecs.TaskDefinitionLinuxParameters.new;
-  final TaskDefinitionLogConfiguration = module_ecs.TaskDefinitionLogConfiguration.new;
-  final TaskDefinitionLogConfigurationArgs = module_ecs.TaskDefinitionLogConfiguration.new;
+  final TaskDefinitionKeyValuePairArgs =
+      module_ecs.TaskDefinitionKeyValuePair.new;
+  final TaskDefinitionLinuxParameters =
+      module_ecs.TaskDefinitionLinuxParameters.new;
+  final TaskDefinitionLinuxParametersArgs =
+      module_ecs.TaskDefinitionLinuxParameters.new;
+  final TaskDefinitionLogConfiguration =
+      module_ecs.TaskDefinitionLogConfiguration.new;
+  final TaskDefinitionLogConfigurationArgs =
+      module_ecs.TaskDefinitionLogConfiguration.new;
   final TaskDefinitionMountPoint = module_ecs.TaskDefinitionMountPoint.new;
   final TaskDefinitionMountPointArgs = module_ecs.TaskDefinitionMountPoint.new;
   final TaskDefinitionPortMapping = module_ecs.TaskDefinitionPortMapping.new;
-  final TaskDefinitionPortMappingAppProtocol = module_ecs.TaskDefinitionPortMappingAppProtocol.values;
-  final TaskDefinitionPortMappingArgs = module_ecs.TaskDefinitionPortMapping.new;
-  final TaskDefinitionRepositoryCredentials = module_ecs.TaskDefinitionRepositoryCredentials.new;
-  final TaskDefinitionRepositoryCredentialsArgs = module_ecs.TaskDefinitionRepositoryCredentials.new;
-  final TaskDefinitionResourceRequirement = module_ecs.TaskDefinitionResourceRequirement.new;
-  final TaskDefinitionResourceRequirementArgs = module_ecs.TaskDefinitionResourceRequirement.new;
+  final TaskDefinitionPortMappingAppProtocol =
+      module_ecs.TaskDefinitionPortMappingAppProtocol.values;
+  final TaskDefinitionPortMappingArgs =
+      module_ecs.TaskDefinitionPortMapping.new;
+  final TaskDefinitionRepositoryCredentials =
+      module_ecs.TaskDefinitionRepositoryCredentials.new;
+  final TaskDefinitionRepositoryCredentialsArgs =
+      module_ecs.TaskDefinitionRepositoryCredentials.new;
+  final TaskDefinitionResourceRequirement =
+      module_ecs.TaskDefinitionResourceRequirement.new;
+  final TaskDefinitionResourceRequirementArgs =
+      module_ecs.TaskDefinitionResourceRequirement.new;
   final TaskDefinitionSecret = module_ecs.TaskDefinitionSecret.new;
   final TaskDefinitionSecretArgs = module_ecs.TaskDefinitionSecret.new;
-  final TaskDefinitionSystemControl = module_ecs.TaskDefinitionSystemControl.new;
-  final TaskDefinitionSystemControlArgs = module_ecs.TaskDefinitionSystemControl.new;
+  final TaskDefinitionSystemControl =
+      module_ecs.TaskDefinitionSystemControl.new;
+  final TaskDefinitionSystemControlArgs =
+      module_ecs.TaskDefinitionSystemControl.new;
   final TaskDefinitionTmpfs = module_ecs.TaskDefinitionTmpfs.new;
   final TaskDefinitionTmpfsArgs = module_ecs.TaskDefinitionTmpfs.new;
   final TaskDefinitionUlimit = module_ecs.TaskDefinitionUlimit.new;
@@ -261,7 +302,8 @@ class _LambdaModuleNamespace {
   final WebFunctionEndpointArgs = module_lambda.WebFunctionEndpointArgs.new;
   final WebFunctionEndpointType = module_lambda.WebFunctionEndpointType.values;
   final WebFunctionRevisionWeight = module_lambda.WebFunctionRevisionWeight.new;
-  final WebFunctionRevisionWeightArgs = module_lambda.WebFunctionRevisionWeight.new;
+  final WebFunctionRevisionWeightArgs =
+      module_lambda.WebFunctionRevisionWeight.new;
   final WebFunctionRuntime = module_lambda.WebFunctionRuntime.values;
 }
 

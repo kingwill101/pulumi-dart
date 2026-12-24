@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBucketReplicationConfigurationRuleDestinationReplicationTimeTime {
+class const GetBucketReplicationConfigurationRuleDestinationReplicationTimeTime({
   /// Time in minutes.
-  final pulumi.Input<int> minutes;
-
-  /// Creates a new [GetBucketReplicationConfigurationRuleDestinationReplicationTimeTime].
-  /// [minutes] Time in minutes.
-  const GetBucketReplicationConfigurationRuleDestinationReplicationTimeTime({
-    required this.minutes,
-  });
-
+  required final pulumi.Input<int> minutes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'minutes': minutes,
-    };
+    return <String, dynamic>{'minutes': minutes};
   }
 
-  factory GetBucketReplicationConfigurationRuleDestinationReplicationTimeTime.fromMap(Map<String, dynamic> map) {
-    return GetBucketReplicationConfigurationRuleDestinationReplicationTimeTime(
-      minutes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minutes'])),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(minutes: pulumi.decodeInput(map['minutes'], pulumi.decodeInt));
   }
 }

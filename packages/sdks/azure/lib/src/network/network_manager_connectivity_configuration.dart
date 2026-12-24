@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_manager_connectivity_configuration_applies_to_group.dart';
 import 'network_manager_connectivity_configuration_args.dart';
 import 'network_manager_connectivity_configuration_hub.dart';
@@ -551,27 +552,40 @@ import 'network_manager_connectivity_configuration_state.dart';
 /// ```
 class NetworkManagerConnectivityConfiguration extends pulumi.CustomResource {
   /// One or more `appliesToGroup` blocks as defined below.
-  late final pulumi.Output<List<NetworkManagerConnectivityConfigurationAppliesToGroup>> appliesToGroups;
+  late final pulumi.Output<
+    List<NetworkManagerConnectivityConfigurationAppliesToGroup>
+  >
+  appliesToGroups;
+
   /// Whether connected group address overlap is enabled. Defaults to `true`.
   ///
   /// &gt; **Note:** Changing `connectedGroupAddressOverlapEnabled` from `true` to `false` forces a new Network Manager Connectivity Configuration to be created because the Azure API does not support this modification.
   late final pulumi.Output<bool?> connectedGroupAddressOverlapEnabled;
+
   /// Specifies the scale of private endpoints allowed in the connected group. Possible values are `Standard` and `HighScale`. Defaults to `Standard`.
   late final pulumi.Output<String?> connectedGroupPrivateEndpointsScale;
+
   /// Specifies the connectivity topology type. Possible values are `HubAndSpoke` and `Mesh`.
   late final pulumi.Output<String> connectivityTopology;
+
   /// Indicates whether to remove current existing Virtual Network Peering in the Connectivity Configuration affected scope. Possible values are `true` and `false`.
   late final pulumi.Output<bool?> deleteExistingPeeringEnabled;
+
   /// A description of the Connectivity Configuration.
   late final pulumi.Output<String?> description;
+
   /// Indicates whether to global mesh is supported. Possible values are `true` and `false`.
   late final pulumi.Output<bool?> globalMeshEnabled;
+
   /// A `hub` block as defined below.
   late final pulumi.Output<NetworkManagerConnectivityConfigurationHub?> hub;
+
   /// Specifies the name which should be used for this Network Manager Connectivity Configuration. Changing this forces a new Network Manager Connectivity Configuration to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the ID of the Network Manager. Changing this forces a new Network Manager Connectivity Configuration to be created.
   late final pulumi.Output<String> networkManagerId;
+
   /// Whether peering enforcement is enabled. Defaults to `false`.
   late final pulumi.Output<bool?> peeringEnforcementEnabled;
 
@@ -584,22 +598,48 @@ class NetworkManagerConnectivityConfiguration extends pulumi.CustomResource {
     NetworkManagerConnectivityConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkManagerConnectivityConfiguration:NetworkManagerConnectivityConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    appliesToGroups = registerOutput<List<NetworkManagerConnectivityConfigurationAppliesToGroup>>('appliesToGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkManagerConnectivityConfigurationAppliesToGroup>(guardedValue, (value) => NetworkManagerConnectivityConfigurationAppliesToGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    connectedGroupAddressOverlapEnabled = registerOutput<bool?>('connectedGroupAddressOverlapEnabled');
-    connectedGroupPrivateEndpointsScale = registerOutput<String?>('connectedGroupPrivateEndpointsScale');
+         'azure:network/networkManagerConnectivityConfiguration:NetworkManagerConnectivityConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    appliesToGroups =
+        registerOutput<
+          List<NetworkManagerConnectivityConfigurationAppliesToGroup>
+        >(
+          'appliesToGroups',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkManagerConnectivityConfigurationAppliesToGroup.fromMap,
+            ),
+          ),
+        );
+    connectedGroupAddressOverlapEnabled = registerOutput<bool?>(
+      'connectedGroupAddressOverlapEnabled',
+    );
+    connectedGroupPrivateEndpointsScale = registerOutput<String?>(
+      'connectedGroupPrivateEndpointsScale',
+    );
     connectivityTopology = registerOutput<String>('connectivityTopology');
-    deleteExistingPeeringEnabled = registerOutput<bool?>('deleteExistingPeeringEnabled');
+    deleteExistingPeeringEnabled = registerOutput<bool?>(
+      'deleteExistingPeeringEnabled',
+    );
     description = registerOutput<String?>('description');
     globalMeshEnabled = registerOutput<bool?>('globalMeshEnabled');
-    hub = registerOutput<NetworkManagerConnectivityConfigurationHub?>('hub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkManagerConnectivityConfigurationHub.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hub = registerOutput<NetworkManagerConnectivityConfigurationHub?>(
+      'hub',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkManagerConnectivityConfigurationHub.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     networkManagerId = registerOutput<String>('networkManagerId');
-    peeringEnforcementEnabled = registerOutput<bool?>('peeringEnforcementEnabled');
+    peeringEnforcementEnabled = registerOutput<bool?>(
+      'peeringEnforcementEnabled',
+    );
   }
 
   /// Gets an existing [NetworkManagerConnectivityConfiguration] resource's state with the given [name] and [id].
@@ -621,22 +661,48 @@ class NetworkManagerConnectivityConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkManagerConnectivityConfiguration:NetworkManagerConnectivityConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    appliesToGroups = registerOutput<List<NetworkManagerConnectivityConfigurationAppliesToGroup>>('appliesToGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkManagerConnectivityConfigurationAppliesToGroup>(guardedValue, (value) => NetworkManagerConnectivityConfigurationAppliesToGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    connectedGroupAddressOverlapEnabled = registerOutput<bool?>('connectedGroupAddressOverlapEnabled');
-    connectedGroupPrivateEndpointsScale = registerOutput<String?>('connectedGroupPrivateEndpointsScale');
+         'azure:network/networkManagerConnectivityConfiguration:NetworkManagerConnectivityConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    appliesToGroups =
+        registerOutput<
+          List<NetworkManagerConnectivityConfigurationAppliesToGroup>
+        >(
+          'appliesToGroups',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkManagerConnectivityConfigurationAppliesToGroup.fromMap,
+            ),
+          ),
+        );
+    connectedGroupAddressOverlapEnabled = registerOutput<bool?>(
+      'connectedGroupAddressOverlapEnabled',
+    );
+    connectedGroupPrivateEndpointsScale = registerOutput<String?>(
+      'connectedGroupPrivateEndpointsScale',
+    );
     connectivityTopology = registerOutput<String>('connectivityTopology');
-    deleteExistingPeeringEnabled = registerOutput<bool?>('deleteExistingPeeringEnabled');
+    deleteExistingPeeringEnabled = registerOutput<bool?>(
+      'deleteExistingPeeringEnabled',
+    );
     description = registerOutput<String?>('description');
     globalMeshEnabled = registerOutput<bool?>('globalMeshEnabled');
-    hub = registerOutput<NetworkManagerConnectivityConfigurationHub?>('hub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkManagerConnectivityConfigurationHub.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hub = registerOutput<NetworkManagerConnectivityConfigurationHub?>(
+      'hub',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkManagerConnectivityConfigurationHub.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     networkManagerId = registerOutput<String>('networkManagerId');
-    peeringEnforcementEnabled = registerOutput<bool?>('peeringEnforcementEnabled');
+    peeringEnforcementEnabled = registerOutput<bool?>(
+      'peeringEnforcementEnabled',
+    );
   }
 
   /// Creates a typed reference to an existing [NetworkManagerConnectivityConfiguration] resource.
@@ -648,16 +714,42 @@ class NetworkManagerConnectivityConfiguration extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    appliesToGroups = registerOutput<List<NetworkManagerConnectivityConfigurationAppliesToGroup>>('appliesToGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkManagerConnectivityConfigurationAppliesToGroup>(guardedValue, (value) => NetworkManagerConnectivityConfigurationAppliesToGroup.fromMap((value as Map).cast<String, dynamic>())); });
-    connectedGroupAddressOverlapEnabled = registerOutput<bool?>('connectedGroupAddressOverlapEnabled');
-    connectedGroupPrivateEndpointsScale = registerOutput<String?>('connectedGroupPrivateEndpointsScale');
+    appliesToGroups =
+        registerOutput<
+          List<NetworkManagerConnectivityConfigurationAppliesToGroup>
+        >(
+          'appliesToGroups',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              NetworkManagerConnectivityConfigurationAppliesToGroup.fromMap,
+            ),
+          ),
+        );
+    connectedGroupAddressOverlapEnabled = registerOutput<bool?>(
+      'connectedGroupAddressOverlapEnabled',
+    );
+    connectedGroupPrivateEndpointsScale = registerOutput<String?>(
+      'connectedGroupPrivateEndpointsScale',
+    );
     connectivityTopology = registerOutput<String>('connectivityTopology');
-    deleteExistingPeeringEnabled = registerOutput<bool?>('deleteExistingPeeringEnabled');
+    deleteExistingPeeringEnabled = registerOutput<bool?>(
+      'deleteExistingPeeringEnabled',
+    );
     description = registerOutput<String?>('description');
     globalMeshEnabled = registerOutput<bool?>('globalMeshEnabled');
-    hub = registerOutput<NetworkManagerConnectivityConfigurationHub?>('hub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkManagerConnectivityConfigurationHub.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    hub = registerOutput<NetworkManagerConnectivityConfigurationHub?>(
+      'hub',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NetworkManagerConnectivityConfigurationHub.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     networkManagerId = registerOutput<String>('networkManagerId');
-    peeringEnforcementEnabled = registerOutput<bool?>('peeringEnforcementEnabled');
+    peeringEnforcementEnabled = registerOutput<bool?>(
+      'peeringEnforcementEnabled',
+    );
   }
 }

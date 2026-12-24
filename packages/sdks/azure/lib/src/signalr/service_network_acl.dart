@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_network_acl_args.dart';
 import 'service_network_acl_private_endpoint.dart';
 import 'service_network_acl_public_network.dart';
@@ -553,10 +554,14 @@ import 'service_network_acl_state.dart';
 class ServiceNetworkAcl extends pulumi.CustomResource {
   /// The default action to control the network access when no other rule matches. Possible values are `Allow` and `Deny`.
   late final pulumi.Output<String> defaultAction;
+
   /// A `privateEndpoint` block as defined below.
-  late final pulumi.Output<List<ServiceNetworkAclPrivateEndpoint>?> privateEndpoints;
+  late final pulumi.Output<List<ServiceNetworkAclPrivateEndpoint>?>
+  privateEndpoints;
+
   /// A `publicNetwork` block as defined below.
   late final pulumi.Output<ServiceNetworkAclPublicNetwork> publicNetwork;
+
   /// The ID of the SignalR service. Changing this forces a new resource to be created.
   late final pulumi.Output<String> signalrServiceId;
 
@@ -569,14 +574,29 @@ class ServiceNetworkAcl extends pulumi.CustomResource {
     ServiceNetworkAclArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:signalr/serviceNetworkAcl:ServiceNetworkAcl',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:signalr/serviceNetworkAcl:ServiceNetworkAcl',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     defaultAction = registerOutput<String>('defaultAction');
-    privateEndpoints = registerOutput<List<ServiceNetworkAclPrivateEndpoint>?>('privateEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceNetworkAclPrivateEndpoint>(guardedValue, (value) => ServiceNetworkAclPrivateEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    publicNetwork = registerOutput<ServiceNetworkAclPublicNetwork>('publicNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceNetworkAclPublicNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateEndpoints = registerOutput<List<ServiceNetworkAclPrivateEndpoint>?>(
+      'privateEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ServiceNetworkAclPrivateEndpoint.fromMap,
+        ),
+      ),
+    );
+    publicNetwork = registerOutput<ServiceNetworkAclPublicNetwork>(
+      'publicNetwork',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceNetworkAclPublicNetwork.fromMap,
+      ),
+    );
     signalrServiceId = registerOutput<String>('signalrServiceId');
   }
 
@@ -599,14 +619,29 @@ class ServiceNetworkAcl extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:signalr/serviceNetworkAcl:ServiceNetworkAcl',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:signalr/serviceNetworkAcl:ServiceNetworkAcl',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     defaultAction = registerOutput<String>('defaultAction');
-    privateEndpoints = registerOutput<List<ServiceNetworkAclPrivateEndpoint>?>('privateEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceNetworkAclPrivateEndpoint>(guardedValue, (value) => ServiceNetworkAclPrivateEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    publicNetwork = registerOutput<ServiceNetworkAclPublicNetwork>('publicNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceNetworkAclPublicNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateEndpoints = registerOutput<List<ServiceNetworkAclPrivateEndpoint>?>(
+      'privateEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ServiceNetworkAclPrivateEndpoint.fromMap,
+        ),
+      ),
+    );
+    publicNetwork = registerOutput<ServiceNetworkAclPublicNetwork>(
+      'publicNetwork',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceNetworkAclPublicNetwork.fromMap,
+      ),
+    );
     signalrServiceId = registerOutput<String>('signalrServiceId');
   }
 
@@ -620,8 +655,23 @@ class ServiceNetworkAcl extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     defaultAction = registerOutput<String>('defaultAction');
-    privateEndpoints = registerOutput<List<ServiceNetworkAclPrivateEndpoint>?>('privateEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceNetworkAclPrivateEndpoint>(guardedValue, (value) => ServiceNetworkAclPrivateEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    publicNetwork = registerOutput<ServiceNetworkAclPublicNetwork>('publicNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServiceNetworkAclPublicNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateEndpoints = registerOutput<List<ServiceNetworkAclPrivateEndpoint>?>(
+      'privateEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ServiceNetworkAclPrivateEndpoint.fromMap,
+        ),
+      ),
+    );
+    publicNetwork = registerOutput<ServiceNetworkAclPublicNetwork>(
+      'publicNetwork',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServiceNetworkAclPublicNetwork.fromMap,
+      ),
+    );
     signalrServiceId = registerOutput<String>('signalrServiceId');
   }
 }

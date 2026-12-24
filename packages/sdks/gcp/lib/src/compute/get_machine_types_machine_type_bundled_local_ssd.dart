@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetMachineTypesMachineTypeBundledLocalSsd {
+class const GetMachineTypesMachineTypeBundledLocalSsd({
   /// (Beta) The default disk interface if the interface is not specified.
-  final pulumi.Input<String> defaultInterface;
+  required final pulumi.Input<String> defaultInterface,
+
   /// (Beta) The number of partitions.
-  final pulumi.Input<int> partitionCount;
-
-  /// Creates a new [GetMachineTypesMachineTypeBundledLocalSsd].
-  /// [defaultInterface] (Beta) The default disk interface if the interface is not specified.
-  /// [partitionCount] (Beta) The number of partitions.
-  const GetMachineTypesMachineTypeBundledLocalSsd({
-    required this.defaultInterface,
-    required this.partitionCount,
-  });
-
+  required final pulumi.Input<int> partitionCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultInterface': defaultInterface,
@@ -23,10 +16,16 @@ class GetMachineTypesMachineTypeBundledLocalSsd {
     };
   }
 
-  factory GetMachineTypesMachineTypeBundledLocalSsd.fromMap(Map<String, dynamic> map) {
-    return GetMachineTypesMachineTypeBundledLocalSsd(
-      defaultInterface: pulumi.Input.fromValue(map['defaultInterface'] as String),
-      partitionCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['partitionCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultInterface: pulumi.decodeInput(
+        map['defaultInterface'],
+        pulumi.decodeString,
+      ),
+      partitionCount: pulumi.decodeInput(
+        map['partitionCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

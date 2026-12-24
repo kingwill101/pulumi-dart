@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkspaceTableCustomLogColumn {
+class const WorkspaceTableCustomLogColumn({
   /// The description of the column.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The display name of the column.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Specifies the name of the column.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The data type of the column. Possible values are `boolean`, `dateTime`, `dynamic`, `guid`, `int`, `long`, `real`, and `string`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [WorkspaceTableCustomLogColumn].
-  /// [description] The description of the column.
-  /// [displayName] The display name of the column.
-  /// [name] Specifies the name of the column.
-  /// [type] The data type of the column. Possible values are `boolean`, `dateTime`, `dynamic`, `guid`, `int`, `long`, `real`, and `string`.
-  const WorkspaceTableCustomLogColumn({
-    this.description,
-    this.displayName,
-    required this.name,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -33,12 +24,18 @@ class WorkspaceTableCustomLogColumn {
     };
   }
 
-  factory WorkspaceTableCustomLogColumn.fromMap(Map<String, dynamic> map) {
-    return WorkspaceTableCustomLogColumn(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

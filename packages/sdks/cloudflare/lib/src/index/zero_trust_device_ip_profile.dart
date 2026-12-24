@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_device_ip_profile_args.dart';
 import 'zero_trust_device_ip_profile_state.dart';
 
@@ -163,20 +164,28 @@ import 'zero_trust_device_ip_profile_state.dart';
 /// ```
 class ZeroTrustDeviceIpProfile extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// The RFC3339Nano timestamp when the Device IP profile was created.
   late final pulumi.Output<String> createdAt;
+
   /// An optional description of the Device IP profile.
   late final pulumi.Output<String?> description;
+
   /// Whether the Device IP profile will be applied to matching devices.
   late final pulumi.Output<bool> enabled;
+
   /// The wirefilter expression to match registrations. Available values: "identity.name", "identity.email", "identity.groups.id", "identity.groups.name", "identity.groups.email", "identity.saml_attributes".
   late final pulumi.Output<String> match;
+
   /// A user-friendly name for the Device IP profile.
   late final pulumi.Output<String> name;
+
   /// The precedence of the Device IP profile. Lower values indicate higher precedence. Device IP profile will be evaluated in ascending order of this field.
   late final pulumi.Output<int> precedence;
+
   /// The ID of the Subnet.
   late final pulumi.Output<String> subnetId;
+
   /// The RFC3339Nano timestamp when the Device IP profile was last updated.
   late final pulumi.Output<String> updatedAt;
 
@@ -189,11 +198,11 @@ class ZeroTrustDeviceIpProfile extends pulumi.CustomResource {
     ZeroTrustDeviceIpProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDeviceIpProfile:ZeroTrustDeviceIpProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustDeviceIpProfile:ZeroTrustDeviceIpProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
@@ -224,11 +233,11 @@ class ZeroTrustDeviceIpProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustDeviceIpProfile:ZeroTrustDeviceIpProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustDeviceIpProfile:ZeroTrustDeviceIpProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
@@ -254,7 +263,7 @@ class ZeroTrustDeviceIpProfile extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     enabled = registerOutput<bool>('enabled');
     match = registerOutput<String>('match');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     precedence = registerOutput<int>('precedence');
     subnetId = registerOutput<String>('subnetId');
     updatedAt = registerOutput<String>('updatedAt');

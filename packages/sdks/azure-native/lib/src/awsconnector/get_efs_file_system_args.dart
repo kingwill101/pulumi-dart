@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEfsFileSystem.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_efs_file_system_args_doc}
-class GetEfsFileSystemArgs {
+class const GetEfsFileSystemArgs({
   /// Name of EfsFileSystem
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetEfsFileSystemArgs].
-  /// [name] Name of EfsFileSystem
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetEfsFileSystemArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetEfsFileSystemArgs {
     };
   }
 
-  factory GetEfsFileSystemArgs.fromMap(Map<String, dynamic> map) {
-    return GetEfsFileSystemArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

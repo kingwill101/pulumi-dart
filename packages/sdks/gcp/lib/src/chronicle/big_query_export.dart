@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'big_query_export_args.dart';
 import 'big_query_export_entity_graph_settings.dart';
 import 'big_query_export_ioc_matches_settings.dart';
@@ -448,31 +449,44 @@ class BigQueryExport extends pulumi.CustomResource {
   /// The BigQueryExportPackage entitled for the Chronicle instance.
   /// Possible values are: `BIG_QUERY_EXPORT_PACKAGE_BYOBQ`, `BIG_QUERY_EXPORT_PACKAGE_ADVANCED`.
   late final pulumi.Output<String> bigQueryExportPackage;
+
   /// The export settings for a data source.
   /// Structure is documented below.
-  late final pulumi.Output<BigQueryExportEntityGraphSettings> entityGraphSettings;
+  late final pulumi.Output<BigQueryExportEntityGraphSettings>
+  entityGraphSettings;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> instance;
+
   /// The export settings for a data source.
   /// Structure is documented below.
   late final pulumi.Output<BigQueryExportIocMatchesSettings> iocMatchesSettings;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the BigQueryExport.
   /// Format:
   /// projects/{project}/locations/{location}/instances/{instance}/bigQueryExport
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Whether the BigQueryExport has been provisioned for the Chronicle instance.
   late final pulumi.Output<bool> provisioned;
+
   /// The export settings for a data source.
   /// Structure is documented below.
-  late final pulumi.Output<BigQueryExportRuleDetectionsSettings> ruleDetectionsSettings;
+  late final pulumi.Output<BigQueryExportRuleDetectionsSettings>
+  ruleDetectionsSettings;
+
   /// The export settings for a data source.
   /// Structure is documented below.
-  late final pulumi.Output<BigQueryExportUdmEventsAggregatesSettings> udmEventsAggregatesSettings;
+  late final pulumi.Output<BigQueryExportUdmEventsAggregatesSettings>
+  udmEventsAggregatesSettings;
+
   /// The export settings for a data source.
   /// Structure is documented below.
   late final pulumi.Output<BigQueryExportUdmEventsSettings> udmEventsSettings;
@@ -486,22 +500,54 @@ class BigQueryExport extends pulumi.CustomResource {
     BigQueryExportArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/bigQueryExport:BigQueryExport',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/bigQueryExport:BigQueryExport',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     bigQueryExportPackage = registerOutput<String>('bigQueryExportPackage');
-    entityGraphSettings = registerOutput<BigQueryExportEntityGraphSettings>('entityGraphSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BigQueryExportEntityGraphSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    entityGraphSettings = registerOutput<BigQueryExportEntityGraphSettings>(
+      'entityGraphSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BigQueryExportEntityGraphSettings.fromMap,
+      ),
+    );
     instance = registerOutput<String>('instance');
-    iocMatchesSettings = registerOutput<BigQueryExportIocMatchesSettings>('iocMatchesSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BigQueryExportIocMatchesSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    iocMatchesSettings = registerOutput<BigQueryExportIocMatchesSettings>(
+      'iocMatchesSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BigQueryExportIocMatchesSettings.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     provisioned = registerOutput<bool>('provisioned');
-    ruleDetectionsSettings = registerOutput<BigQueryExportRuleDetectionsSettings>('ruleDetectionsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BigQueryExportRuleDetectionsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    udmEventsAggregatesSettings = registerOutput<BigQueryExportUdmEventsAggregatesSettings>('udmEventsAggregatesSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BigQueryExportUdmEventsAggregatesSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    udmEventsSettings = registerOutput<BigQueryExportUdmEventsSettings>('udmEventsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BigQueryExportUdmEventsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleDetectionsSettings =
+        registerOutput<BigQueryExportRuleDetectionsSettings>(
+          'ruleDetectionsSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            BigQueryExportRuleDetectionsSettings.fromMap,
+          ),
+        );
+    udmEventsAggregatesSettings =
+        registerOutput<BigQueryExportUdmEventsAggregatesSettings>(
+          'udmEventsAggregatesSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            BigQueryExportUdmEventsAggregatesSettings.fromMap,
+          ),
+        );
+    udmEventsSettings = registerOutput<BigQueryExportUdmEventsSettings>(
+      'udmEventsSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BigQueryExportUdmEventsSettings.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [BigQueryExport] resource's state with the given [name] and [id].
@@ -523,22 +569,54 @@ class BigQueryExport extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/bigQueryExport:BigQueryExport',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/bigQueryExport:BigQueryExport',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bigQueryExportPackage = registerOutput<String>('bigQueryExportPackage');
-    entityGraphSettings = registerOutput<BigQueryExportEntityGraphSettings>('entityGraphSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BigQueryExportEntityGraphSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    entityGraphSettings = registerOutput<BigQueryExportEntityGraphSettings>(
+      'entityGraphSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BigQueryExportEntityGraphSettings.fromMap,
+      ),
+    );
     instance = registerOutput<String>('instance');
-    iocMatchesSettings = registerOutput<BigQueryExportIocMatchesSettings>('iocMatchesSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BigQueryExportIocMatchesSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    iocMatchesSettings = registerOutput<BigQueryExportIocMatchesSettings>(
+      'iocMatchesSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BigQueryExportIocMatchesSettings.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     provisioned = registerOutput<bool>('provisioned');
-    ruleDetectionsSettings = registerOutput<BigQueryExportRuleDetectionsSettings>('ruleDetectionsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BigQueryExportRuleDetectionsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    udmEventsAggregatesSettings = registerOutput<BigQueryExportUdmEventsAggregatesSettings>('udmEventsAggregatesSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BigQueryExportUdmEventsAggregatesSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    udmEventsSettings = registerOutput<BigQueryExportUdmEventsSettings>('udmEventsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BigQueryExportUdmEventsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleDetectionsSettings =
+        registerOutput<BigQueryExportRuleDetectionsSettings>(
+          'ruleDetectionsSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            BigQueryExportRuleDetectionsSettings.fromMap,
+          ),
+        );
+    udmEventsAggregatesSettings =
+        registerOutput<BigQueryExportUdmEventsAggregatesSettings>(
+          'udmEventsAggregatesSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            BigQueryExportUdmEventsAggregatesSettings.fromMap,
+          ),
+        );
+    udmEventsSettings = registerOutput<BigQueryExportUdmEventsSettings>(
+      'udmEventsSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BigQueryExportUdmEventsSettings.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [BigQueryExport] resource.
@@ -551,15 +629,47 @@ class BigQueryExport extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     bigQueryExportPackage = registerOutput<String>('bigQueryExportPackage');
-    entityGraphSettings = registerOutput<BigQueryExportEntityGraphSettings>('entityGraphSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BigQueryExportEntityGraphSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    entityGraphSettings = registerOutput<BigQueryExportEntityGraphSettings>(
+      'entityGraphSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BigQueryExportEntityGraphSettings.fromMap,
+      ),
+    );
     instance = registerOutput<String>('instance');
-    iocMatchesSettings = registerOutput<BigQueryExportIocMatchesSettings>('iocMatchesSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BigQueryExportIocMatchesSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    iocMatchesSettings = registerOutput<BigQueryExportIocMatchesSettings>(
+      'iocMatchesSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BigQueryExportIocMatchesSettings.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     provisioned = registerOutput<bool>('provisioned');
-    ruleDetectionsSettings = registerOutput<BigQueryExportRuleDetectionsSettings>('ruleDetectionsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BigQueryExportRuleDetectionsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    udmEventsAggregatesSettings = registerOutput<BigQueryExportUdmEventsAggregatesSettings>('udmEventsAggregatesSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BigQueryExportUdmEventsAggregatesSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    udmEventsSettings = registerOutput<BigQueryExportUdmEventsSettings>('udmEventsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BigQueryExportUdmEventsSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleDetectionsSettings =
+        registerOutput<BigQueryExportRuleDetectionsSettings>(
+          'ruleDetectionsSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            BigQueryExportRuleDetectionsSettings.fromMap,
+          ),
+        );
+    udmEventsAggregatesSettings =
+        registerOutput<BigQueryExportUdmEventsAggregatesSettings>(
+          'udmEventsAggregatesSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            BigQueryExportUdmEventsAggregatesSettings.fromMap,
+          ),
+        );
+    udmEventsSettings = registerOutput<BigQueryExportUdmEventsSettings>(
+      'udmEventsSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BigQueryExportUdmEventsSettings.fromMap,
+      ),
+    );
   }
 }

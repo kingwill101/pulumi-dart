@@ -3,70 +3,52 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering LinkedServiceDataLakeStorageGen2 resources.
-class LinkedServiceDataLakeStorageGen2State {
+class const LinkedServiceDataLakeStorageGen2State({
   /// A map of additional properties to associate with the Data Factory Linked Service.
   ///
   /// The following supported arguments are specific to Data Lake Storage Gen2 Linked Service:
-  final pulumi.Input<Map<String, String>?>? additionalProperties;
+  final pulumi.Input<Map<String, String>?>? additionalProperties,
+
   /// List of tags that can be used for describing the Data Factory Linked Service.
-  final pulumi.Input<List<String>?>? annotations;
+  final pulumi.Input<List<String>?>? annotations,
+
   /// The Data Factory ID in which to associate the Linked Service with. Changing this forces a new resource.
-  final pulumi.Input<String?>? dataFactoryId;
+  final pulumi.Input<String?>? dataFactoryId,
+
   /// The description for the Data Factory Linked Service.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The integration runtime reference to associate with the Data Factory Linked Service.
-  final pulumi.Input<String?>? integrationRuntimeName;
+  final pulumi.Input<String?>? integrationRuntimeName,
+
   /// Specifies the name of the Data Factory Linked Service. Changing this forces a new resource to be created. Must be unique within a data factory. See the [Microsoft documentation](https://docs.microsoft.com/azure/data-factory/naming-rules) for all restrictions.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// A map of parameters to associate with the Data Factory Linked Service.
-  final pulumi.Input<Map<String, String>?>? parameters;
+  final pulumi.Input<Map<String, String>?>? parameters,
+
   /// The service principal id with which to authenticate against the Azure Data Lake Storage Gen2 account. Incompatible with `storageAccountKey` and `useManagedIdentity`.
-  final pulumi.Input<String?>? servicePrincipalId;
+  final pulumi.Input<String?>? servicePrincipalId,
+
   /// The service principal key with which to authenticate against the Azure Data Lake Storage Gen2 account.
-  final pulumi.Input<String?>? servicePrincipalKey;
+  final pulumi.Input<String?>? servicePrincipalKey,
+
   /// The Storage Account Key with which to authenticate against the Azure Data Lake Storage Gen2 account. Incompatible with `servicePrincipalId`, `servicePrincipalKey`, `tenant` and `useManagedIdentity`.
-  final pulumi.Input<String?>? storageAccountKey;
+  final pulumi.Input<String?>? storageAccountKey,
+
   /// The tenant id or name in which the service principal exists to authenticate against the Azure Data Lake Storage Gen2 account.
   ///
   /// &gt; **Note:** If `servicePrincipalId` is used, `servicePrincipalKey` and `tenant` are also required.
-  final pulumi.Input<String?>? tenant;
+  final pulumi.Input<String?>? tenant,
+
   /// The endpoint for the Azure Data Lake Storage Gen2 service.
   ///
   /// &gt; **Note:** Users should specify only one of the following three authentication strategies: storage account key, managed identity, service principal.
-  final pulumi.Input<String?>? url;
+  final pulumi.Input<String?>? url,
+
   /// Whether to use the Data Factory's managed identity to authenticate against the Azure Data Lake Storage Gen2 account. Incompatible with `servicePrincipalId`, `servicePrincipalKey`, `tenant` and `storageAccountKey`.
-  final pulumi.Input<bool?>? useManagedIdentity;
-
-  /// Creates a new [LinkedServiceDataLakeStorageGen2State].
-  /// [additionalProperties] A map of additional properties to associate with the Data Factory Linked Service.
-  /// [annotations] List of tags that can be used for describing the Data Factory Linked Service.
-  /// [dataFactoryId] The Data Factory ID in which to associate the Linked Service with. Changing this forces a new resource.
-  /// [description] The description for the Data Factory Linked Service.
-  /// [integrationRuntimeName] The integration runtime reference to associate with the Data Factory Linked Service.
-  /// [name] Specifies the name of the Data Factory Linked Service. Changing this forces a new resource to be created. Must be unique within a data factory. See the [Microsoft documentation](https://docs.microsoft.com/azure/data-factory/naming-rules) for all restrictions.
-  /// [parameters] A map of parameters to associate with the Data Factory Linked Service.
-  /// [servicePrincipalId] The service principal id with which to authenticate against the Azure Data Lake Storage Gen2 account. Incompatible with `storageAccountKey` and `useManagedIdentity`.
-  /// [servicePrincipalKey] The service principal key with which to authenticate against the Azure Data Lake Storage Gen2 account.
-  /// [storageAccountKey] The Storage Account Key with which to authenticate against the Azure Data Lake Storage Gen2 account. Incompatible with `servicePrincipalId`, `servicePrincipalKey`, `tenant` and `useManagedIdentity`.
-  /// [tenant] The tenant id or name in which the service principal exists to authenticate against the Azure Data Lake Storage Gen2 account.
-  /// [url] The endpoint for the Azure Data Lake Storage Gen2 service.
-  /// [useManagedIdentity] Whether to use the Data Factory's managed identity to authenticate against the Azure Data Lake Storage Gen2 account. Incompatible with `servicePrincipalId`, `servicePrincipalKey`, `tenant` and `storageAccountKey`.
-  const LinkedServiceDataLakeStorageGen2State({
-    this.additionalProperties,
-    this.annotations,
-    this.dataFactoryId,
-    this.description,
-    this.integrationRuntimeName,
-    this.name,
-    this.parameters,
-    this.servicePrincipalId,
-    this.servicePrincipalKey,
-    this.storageAccountKey,
-    this.tenant,
-    this.url,
-    this.useManagedIdentity,
-  });
-
+  final pulumi.Input<bool?>? useManagedIdentity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalProperties': ?additionalProperties,
@@ -85,21 +67,51 @@ class LinkedServiceDataLakeStorageGen2State {
     };
   }
 
-  factory LinkedServiceDataLakeStorageGen2State.fromMap(Map<String, dynamic> map) {
-    return LinkedServiceDataLakeStorageGen2State(
-      additionalProperties: (() { final guardedValue = map['additionalProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      dataFactoryId: (() { final guardedValue = map['dataFactoryId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      integrationRuntimeName: (() { final guardedValue = map['integrationRuntimeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      servicePrincipalId: (() { final guardedValue = map['servicePrincipalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      servicePrincipalKey: (() { final guardedValue = map['servicePrincipalKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountKey: (() { final guardedValue = map['storageAccountKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenant: (() { final guardedValue = map['tenant']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      useManagedIdentity: (() { final guardedValue = map['useManagedIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalProperties: pulumi.decodeOptionalInput(
+        map['additionalProperties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      dataFactoryId: pulumi.decodeOptionalInput(
+        map['dataFactoryId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      integrationRuntimeName: pulumi.decodeOptionalInput(
+        map['integrationRuntimeName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      servicePrincipalId: pulumi.decodeOptionalInput(
+        map['servicePrincipalId'],
+        pulumi.decodeString,
+      ),
+      servicePrincipalKey: pulumi.decodeOptionalInput(
+        map['servicePrincipalKey'],
+        pulumi.decodeString,
+      ),
+      storageAccountKey: pulumi.decodeOptionalInput(
+        map['storageAccountKey'],
+        pulumi.decodeString,
+      ),
+      tenant: pulumi.decodeOptionalInput(map['tenant'], pulumi.decodeString),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
+      useManagedIdentity: pulumi.decodeOptionalInput(
+        map['useManagedIdentity'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -2,27 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterAddonsConfigNetworkPolicyConfig {
+class const ClusterAddonsConfigNetworkPolicyConfig({
   /// Whether the cluster disables default in-node sNAT rules. In-node sNAT rules will be disabled when defaultSnatStatus is disabled.When disabled is set to false, default IP masquerade rules will be applied to the nodes to prevent sNAT on cluster internal traffic
   ///
   /// &lt;a name="nestedClusterTelemetry"&gt;&lt;/a&gt;The `clusterTelemetry` block supports
-  final pulumi.Input<bool> disabled;
-
-  /// Creates a new [ClusterAddonsConfigNetworkPolicyConfig].
-  /// [disabled] Whether the cluster disables default in-node sNAT rules. In-node sNAT rules will be disabled when defaultSnatStatus is disabled.When disabled is set to false, default IP masquerade rules will be applied to the nodes to prevent sNAT on cluster internal traffic
-  const ClusterAddonsConfigNetworkPolicyConfig({
-    required this.disabled,
-  });
-
+  required final pulumi.Input<bool> disabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'disabled': disabled,
-    };
+    return <String, dynamic>{'disabled': disabled};
   }
 
-  factory ClusterAddonsConfigNetworkPolicyConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterAddonsConfigNetworkPolicyConfig(
-      disabled: pulumi.Input.fromValue(map['disabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disabled: pulumi.decodeInput(map['disabled'], pulumi.decodeBool),
     );
   }
 }

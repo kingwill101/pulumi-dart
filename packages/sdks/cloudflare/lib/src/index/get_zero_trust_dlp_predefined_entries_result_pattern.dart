@@ -2,30 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustDlpPredefinedEntriesResultPattern {
-  final pulumi.Input<String> regex;
+class const GetZeroTrustDlpPredefinedEntriesResultPattern({
+  required final pulumi.Input<String> regex,
+
   /// Available values: "luhn".
-  final pulumi.Input<String> validation;
-
-  /// Creates a new [GetZeroTrustDlpPredefinedEntriesResultPattern].
-  /// [regex] Required.
-  /// [validation] Available values: "luhn".
-  const GetZeroTrustDlpPredefinedEntriesResultPattern({
-    required this.regex,
-    required this.validation,
-  });
-
+  required final pulumi.Input<String> validation,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'regex': regex,
-      'validation': validation,
-    };
+    return <String, dynamic>{'regex': regex, 'validation': validation};
   }
 
-  factory GetZeroTrustDlpPredefinedEntriesResultPattern.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDlpPredefinedEntriesResultPattern(
-      regex: pulumi.Input.fromValue(map['regex'] as String),
-      validation: pulumi.Input.fromValue(map['validation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      regex: pulumi.decodeInput(map['regex'], pulumi.decodeString),
+      validation: pulumi.decodeInput(map['validation'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AnalystAgentPersonaArtifactsConfigSlideGenerationOptionsSlideExampleResourceRawFileResource {
+class const AnalystAgentPersonaArtifactsConfigSlideGenerationOptionsSlideExampleResourceRawFileResource({
   /// The raw file content.
-  final pulumi.Input<String> fileContent;
+  required final pulumi.Input<String> fileContent,
+
   /// The title of the file.
-  final pulumi.Input<String> fileTitle;
+  required final pulumi.Input<String> fileTitle,
+
   /// The mime type of the file.
-  final pulumi.Input<String> mimeType;
-
-  /// Creates a new [AnalystAgentPersonaArtifactsConfigSlideGenerationOptionsSlideExampleResourceRawFileResource].
-  /// [fileContent] The raw file content.
-  /// [fileTitle] The title of the file.
-  /// [mimeType] The mime type of the file.
-  const AnalystAgentPersonaArtifactsConfigSlideGenerationOptionsSlideExampleResourceRawFileResource({
-    required this.fileContent,
-    required this.fileTitle,
-    required this.mimeType,
-  });
-
+  required final pulumi.Input<String> mimeType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fileContent': fileContent,
@@ -28,11 +20,11 @@ class AnalystAgentPersonaArtifactsConfigSlideGenerationOptionsSlideExampleResour
     };
   }
 
-  factory AnalystAgentPersonaArtifactsConfigSlideGenerationOptionsSlideExampleResourceRawFileResource.fromMap(Map<String, dynamic> map) {
-    return AnalystAgentPersonaArtifactsConfigSlideGenerationOptionsSlideExampleResourceRawFileResource(
-      fileContent: pulumi.Input.fromValue(map['fileContent'] as String),
-      fileTitle: pulumi.Input.fromValue(map['fileTitle'] as String),
-      mimeType: pulumi.Input.fromValue(map['mimeType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fileContent: pulumi.decodeInput(map['fileContent'], pulumi.decodeString),
+      fileTitle: pulumi.decodeInput(map['fileTitle'], pulumi.decodeString),
+      mimeType: pulumi.decodeInput(map['mimeType'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SingleNodeVirtualInstanceSingleServerConfigurationVirtualMachineConfigurationOsProfile {
+class const SingleNodeVirtualInstanceSingleServerConfigurationVirtualMachineConfigurationOsProfile({
   /// The name of the administrator account. Changing this forces a new resource to be created.
-  final pulumi.Input<String> adminUsername;
+  required final pulumi.Input<String> adminUsername,
+
   /// The SSH public key that is used to authenticate with the Virtual Machine. Changing this forces a new resource to be created.
-  final pulumi.Input<String> sshPrivateKey;
+  required final pulumi.Input<String> sshPrivateKey,
+
   /// The SSH private key that is used to authenticate with the Virtual Machine. Changing this forces a new resource to be created.
-  final pulumi.Input<String> sshPublicKey;
-
-  /// Creates a new [SingleNodeVirtualInstanceSingleServerConfigurationVirtualMachineConfigurationOsProfile].
-  /// [adminUsername] The name of the administrator account. Changing this forces a new resource to be created.
-  /// [sshPrivateKey] The SSH public key that is used to authenticate with the Virtual Machine. Changing this forces a new resource to be created.
-  /// [sshPublicKey] The SSH private key that is used to authenticate with the Virtual Machine. Changing this forces a new resource to be created.
-  const SingleNodeVirtualInstanceSingleServerConfigurationVirtualMachineConfigurationOsProfile({
-    required this.adminUsername,
-    required this.sshPrivateKey,
-    required this.sshPublicKey,
-  });
-
+  required final pulumi.Input<String> sshPublicKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adminUsername': adminUsername,
@@ -28,11 +20,20 @@ class SingleNodeVirtualInstanceSingleServerConfigurationVirtualMachineConfigurat
     };
   }
 
-  factory SingleNodeVirtualInstanceSingleServerConfigurationVirtualMachineConfigurationOsProfile.fromMap(Map<String, dynamic> map) {
-    return SingleNodeVirtualInstanceSingleServerConfigurationVirtualMachineConfigurationOsProfile(
-      adminUsername: pulumi.Input.fromValue(map['adminUsername'] as String),
-      sshPrivateKey: pulumi.Input.fromValue(map['sshPrivateKey'] as String),
-      sshPublicKey: pulumi.Input.fromValue(map['sshPublicKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminUsername: pulumi.decodeInput(
+        map['adminUsername'],
+        pulumi.decodeString,
+      ),
+      sshPrivateKey: pulumi.decodeInput(
+        map['sshPrivateKey'],
+        pulumi.decodeString,
+      ),
+      sshPublicKey: pulumi.decodeInput(
+        map['sshPublicKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

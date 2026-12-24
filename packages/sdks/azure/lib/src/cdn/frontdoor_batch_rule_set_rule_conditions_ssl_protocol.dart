@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FrontdoorBatchRuleSetRuleConditionsSslProtocol {
+class const FrontdoorBatchRuleSetRuleConditionsSslProtocol({
   /// A condition operator. Possible values are `Equal` and `NotEqual`.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// A list of one or more SSL protocol values. Possible values are `TLSv1`, `TLSv1.1`, and `TLSv1.2`.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [FrontdoorBatchRuleSetRuleConditionsSslProtocol].
-  /// [operator] A condition operator. Possible values are `Equal` and `NotEqual`.
-  /// [values] A list of one or more SSL protocol values. Possible values are `TLSv1`, `TLSv1.1`, and `TLSv1.2`.
-  const FrontdoorBatchRuleSetRuleConditionsSslProtocol({
-    required this.operator,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'operator': operator,
-      'values': values,
-    };
+    return <String, dynamic>{'operator': operator, 'values': values};
   }
 
-  factory FrontdoorBatchRuleSetRuleConditionsSslProtocol.fromMap(Map<String, dynamic> map) {
-    return FrontdoorBatchRuleSetRuleConditionsSslProtocol(
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

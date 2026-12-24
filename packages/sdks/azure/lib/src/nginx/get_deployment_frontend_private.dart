@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDeploymentFrontendPrivate {
+class const GetDeploymentFrontendPrivate({
   /// The method of allocating the private IP to the NGINX Deployment.
-  final pulumi.Input<String> allocationMethod;
+  required final pulumi.Input<String> allocationMethod,
+
   /// The list of Public IP Resource IDs for this NGINX Deployment.
-  final pulumi.Input<String> ipAddress;
+  required final pulumi.Input<String> ipAddress,
+
   /// The subnet resource ID of the NGINX Deployment.
-  final pulumi.Input<String> subnetId;
-
-  /// Creates a new [GetDeploymentFrontendPrivate].
-  /// [allocationMethod] The method of allocating the private IP to the NGINX Deployment.
-  /// [ipAddress] The list of Public IP Resource IDs for this NGINX Deployment.
-  /// [subnetId] The subnet resource ID of the NGINX Deployment.
-  const GetDeploymentFrontendPrivate({
-    required this.allocationMethod,
-    required this.ipAddress,
-    required this.subnetId,
-  });
-
+  required final pulumi.Input<String> subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allocationMethod': allocationMethod,
@@ -28,11 +20,14 @@ class GetDeploymentFrontendPrivate {
     };
   }
 
-  factory GetDeploymentFrontendPrivate.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentFrontendPrivate(
-      allocationMethod: pulumi.Input.fromValue(map['allocationMethod'] as String),
-      ipAddress: pulumi.Input.fromValue(map['ipAddress'] as String),
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allocationMethod: pulumi.decodeInput(
+        map['allocationMethod'],
+        pulumi.decodeString,
+      ),
+      ipAddress: pulumi.decodeInput(map['ipAddress'], pulumi.decodeString),
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
     );
   }
 }

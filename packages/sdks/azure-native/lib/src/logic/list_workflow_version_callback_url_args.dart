@@ -1,45 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'key_type.dart';
 
 /// {@template pulumi_logic_list_workflow_version_callback_url_args_doc}
 /// Arguments for listWorkflowVersionCallbackUrl.
 /// {@endtemplate}
 /// {@macro pulumi_logic_list_workflow_version_callback_url_args_doc}
-class ListWorkflowVersionCallbackUrlArgs {
+class const ListWorkflowVersionCallbackUrlArgs({
   /// The key type.
-  final pulumi.Input<KeyType?>? keyType;
+  final pulumi.Input<KeyType?>? keyType,
+
   /// The expiry time.
-  final pulumi.Input<String?>? notAfter;
+  final pulumi.Input<String?>? notAfter,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The workflow trigger name.
-  final pulumi.Input<String> triggerName;
+  required final pulumi.Input<String> triggerName,
+
   /// The workflow versionId.
-  final pulumi.Input<String> versionId;
+  required final pulumi.Input<String> versionId,
+
   /// The workflow name.
-  final pulumi.Input<String> workflowName;
-
-  /// Creates a new [ListWorkflowVersionCallbackUrlArgs].
-  /// [keyType] The key type.
-  /// [notAfter] The expiry time.
-  /// [resourceGroupName] The resource group name.
-  /// [triggerName] The workflow trigger name.
-  /// [versionId] The workflow versionId.
-  /// [workflowName] The workflow name.
-  const ListWorkflowVersionCallbackUrlArgs({
-    this.keyType,
-    this.notAfter,
-    required this.resourceGroupName,
-    required this.triggerName,
-    required this.versionId,
-    required this.workflowName,
-  });
-
+  required final pulumi.Input<String> workflowName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'keyType': ?pulumi.Input.mapOptionalInputValue<KeyType, String>(keyType, (value) => value.wireValue),
+      'keyType': ?pulumi.Input.mapOptionalInputValue<KeyType, String>(
+        keyType,
+        (value) => value.wireValue,
+      ),
       'notAfter': ?notAfter,
       'resourceGroupName': resourceGroupName,
       'triggerName': triggerName,
@@ -48,14 +41,26 @@ class ListWorkflowVersionCallbackUrlArgs {
     };
   }
 
-  factory ListWorkflowVersionCallbackUrlArgs.fromMap(Map<String, dynamic> map) {
-    return ListWorkflowVersionCallbackUrlArgs(
-      keyType: (() { final guardedValue = map['keyType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(KeyType.fromValue(guardedValue as String)); })(),
-      notAfter: (() { final guardedValue = map['notAfter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      triggerName: pulumi.Input.fromValue(map['triggerName'] as String),
-      versionId: pulumi.Input.fromValue(map['versionId'] as String),
-      workflowName: pulumi.Input.fromValue(map['workflowName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyType: pulumi.decodeEnumOptionalInput(
+        map['keyType'],
+        KeyType.fromValue,
+      ),
+      notAfter: pulumi.decodeOptionalInput(
+        map['notAfter'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      triggerName: pulumi.decodeInput(map['triggerName'], pulumi.decodeString),
+      versionId: pulumi.decodeInput(map['versionId'], pulumi.decodeString),
+      workflowName: pulumi.decodeInput(
+        map['workflowName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

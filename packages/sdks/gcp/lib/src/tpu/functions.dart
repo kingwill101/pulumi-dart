@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_v2_accelerator_types_args.dart';
 import 'get_v2_accelerator_types_result.dart';
 import 'get_v2_runtime_versions_args.dart';
@@ -283,11 +284,13 @@ pulumi.Output<GetV2AcceleratorTypesResult> getV2AcceleratorTypesOutput(
   GetV2AcceleratorTypesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:tpu/getV2AcceleratorTypes:getV2AcceleratorTypes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetV2AcceleratorTypesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:tpu/getV2AcceleratorTypes:getV2AcceleratorTypes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetV2AcceleratorTypesResult.fromMap);
 }
 
 /// Get runtime versions available for a project. For more information see the [official documentation](https://cloud.google.com/tpu/docs/) and [API](https://cloud.google.com/tpu/docs/reference/rest/v2/projects.locations.runtimeVersions).
@@ -544,9 +547,11 @@ pulumi.Output<GetV2RuntimeVersionsResult> getV2RuntimeVersionsOutput(
   GetV2RuntimeVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:tpu/getV2RuntimeVersions:getV2RuntimeVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetV2RuntimeVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:tpu/getV2RuntimeVersions:getV2RuntimeVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetV2RuntimeVersionsResult.fromMap);
 }

@@ -1,32 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listGatewayKeys.
-class ListGatewayKeysResult {
+class const ListGatewayKeysResult({
   /// Primary gateway key.
-  final String? primary;
+  final String? primary,
+
   /// Secondary gateway key.
-  final String? secondary;
-
-  /// Creates a new [ListGatewayKeysResult].
-  /// [primary] Primary gateway key.
-  /// [secondary] Secondary gateway key.
-  const ListGatewayKeysResult({
-    this.primary,
-    this.secondary,
-  });
-
+  final String? secondary,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'primary': ?primary,
-      'secondary': ?secondary,
-    };
+    return <String, dynamic>{'primary': ?primary, 'secondary': ?secondary};
   }
 
-  factory ListGatewayKeysResult.fromMap(Map<String, dynamic> map) {
-    return ListGatewayKeysResult(
-      primary: (() { final guardedValue = map['primary']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secondary: (() { final guardedValue = map['secondary']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      primary: pulumi.decodeOptional(map['primary'], pulumi.decodeString),
+      secondary: pulumi.decodeOptional(map['secondary'], pulumi.decodeString),
     );
   }
 }

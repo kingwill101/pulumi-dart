@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum JobType implements pulumi.PulumiEnum<String> {
+enum JobType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   oNETIME("ONE_TIME"),
   sCHEDULED("SCHEDULED");
 
-  const JobType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobType fromValue(String value) {
-    for (final item in JobType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobType value: $value');
-  }
+  static JobType fromValue(String value) => switch (value) {
+    "ONE_TIME" => .oNETIME,
+    "SCHEDULED" => .sCHEDULED,
+    _ => throw ArgumentError('Unknown JobType value: $value'),
+  };
 }

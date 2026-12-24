@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWebAppSiteExtensionSlot.
 /// {@endtemplate}
 /// {@macro pulumi_web_get_web_app_site_extension_slot_args_doc}
-class GetWebAppSiteExtensionSlotArgs {
+class const GetWebAppSiteExtensionSlotArgs({
   /// Site name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Site extension name.
-  final pulumi.Input<String> siteExtensionId;
+  required final pulumi.Input<String> siteExtensionId,
+
   /// Name of the deployment slot. If a slot is not specified, the API uses the production slot.
-  final pulumi.Input<String> slot;
-
-  /// Creates a new [GetWebAppSiteExtensionSlotArgs].
-  /// [name] Site name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [siteExtensionId] Site extension name.
-  /// [slot] Name of the deployment slot. If a slot is not specified, the API uses the production slot.
-  const GetWebAppSiteExtensionSlotArgs({
-    required this.name,
-    required this.resourceGroupName,
-    required this.siteExtensionId,
-    required this.slot,
-  });
-
+  required final pulumi.Input<String> slot,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -37,12 +28,18 @@ class GetWebAppSiteExtensionSlotArgs {
     };
   }
 
-  factory GetWebAppSiteExtensionSlotArgs.fromMap(Map<String, dynamic> map) {
-    return GetWebAppSiteExtensionSlotArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      siteExtensionId: pulumi.Input.fromValue(map['siteExtensionId'] as String),
-      slot: pulumi.Input.fromValue(map['slot'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      siteExtensionId: pulumi.decodeInput(
+        map['siteExtensionId'],
+        pulumi.decodeString,
+      ),
+      slot: pulumi.decodeInput(map['slot'], pulumi.decodeString),
     );
   }
 }

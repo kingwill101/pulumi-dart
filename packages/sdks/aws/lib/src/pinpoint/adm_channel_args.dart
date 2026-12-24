@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AdmChannel.
 /// {@endtemplate}
 /// {@macro pulumi_pinpoint_adm_channel_adm_channel_args_doc}
-class AdmChannelArgs {
+class const AdmChannelArgs({
   /// Application ID.
-  final pulumi.Input<String> applicationId;
+  required final pulumi.Input<String> applicationId,
+
   /// Client ID (part of OAuth Credentials) obtained via Amazon Developer Account.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// Client Secret (part of OAuth Credentials) obtained via Amazon Developer Account.
-  final pulumi.Input<String> clientSecret;
+  required final pulumi.Input<String> clientSecret,
+
   /// Whether to enable the channel. Defaults to `true`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [AdmChannelArgs].
-  /// [applicationId] Application ID.
-  /// [clientId] Client ID (part of OAuth Credentials) obtained via Amazon Developer Account.
-  /// [clientSecret] Client Secret (part of OAuth Credentials) obtained via Amazon Developer Account.
-  /// [enabled] Whether to enable the channel. Defaults to `true`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const AdmChannelArgs({
-    required this.applicationId,
-    required this.clientId,
-    required this.clientSecret,
-    this.enabled,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': applicationId,
@@ -42,13 +32,19 @@ class AdmChannelArgs {
     };
   }
 
-  factory AdmChannelArgs.fromMap(Map<String, dynamic> map) {
-    return AdmChannelArgs(
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecret: pulumi.Input.fromValue(map['clientSecret'] as String),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecret: pulumi.decodeInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

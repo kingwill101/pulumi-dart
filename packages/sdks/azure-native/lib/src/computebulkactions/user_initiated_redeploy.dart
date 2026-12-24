@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies Redeploy related Scheduled Event related configurations.
-class UserInitiatedRedeploy {
+class const UserInitiatedRedeploy({
   /// Specifies Redeploy Scheduled Event related configurations.
-  final pulumi.Input<bool?>? automaticallyApprove;
-
-  /// Creates a new [UserInitiatedRedeploy].
-  /// [automaticallyApprove] Specifies Redeploy Scheduled Event related configurations.
-  const UserInitiatedRedeploy({
-    this.automaticallyApprove,
-  });
-
+  final pulumi.Input<bool?>? automaticallyApprove,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'automaticallyApprove': ?automaticallyApprove,
-    };
+    return <String, dynamic>{'automaticallyApprove': ?automaticallyApprove};
   }
 
-  factory UserInitiatedRedeploy.fromMap(Map<String, dynamic> map) {
-    return UserInitiatedRedeploy(
-      automaticallyApprove: (() { final guardedValue = map['automaticallyApprove']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automaticallyApprove: pulumi.decodeOptionalInput(
+        map['automaticallyApprove'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

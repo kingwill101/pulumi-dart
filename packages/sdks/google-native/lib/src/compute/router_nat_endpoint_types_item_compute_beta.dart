@@ -1,20 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum RouterNatEndpointTypesItemComputeBeta implements pulumi.PulumiEnum<String> {
+enum RouterNatEndpointTypesItemComputeBeta(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   endpointTypeManagedProxyLb("ENDPOINT_TYPE_MANAGED_PROXY_LB"),
   endpointTypeSwg("ENDPOINT_TYPE_SWG"),
   endpointTypeVm("ENDPOINT_TYPE_VM");
 
-  const RouterNatEndpointTypesItemComputeBeta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RouterNatEndpointTypesItemComputeBeta fromValue(String value) {
-    for (final item in RouterNatEndpointTypesItemComputeBeta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RouterNatEndpointTypesItemComputeBeta value: $value');
-  }
+  static RouterNatEndpointTypesItemComputeBeta fromValue(String value) =>
+      switch (value) {
+        "ENDPOINT_TYPE_MANAGED_PROXY_LB" => .endpointTypeManagedProxyLb,
+        "ENDPOINT_TYPE_SWG" => .endpointTypeSwg,
+        "ENDPOINT_TYPE_VM" => .endpointTypeVm,
+        _ => throw ArgumentError(
+          'Unknown RouterNatEndpointTypesItemComputeBeta value: $value',
+        ),
+      };
 }

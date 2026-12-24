@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityAssessmentMetadataPropertiesResponseResponsePublishDates {
-  final pulumi.Input<String?>? gA;
-  final pulumi.Input<String> public;
-
-  /// Creates a new [SecurityAssessmentMetadataPropertiesResponseResponsePublishDates].
-  /// [gA] Optional.
-  /// [public] Required.
-  const SecurityAssessmentMetadataPropertiesResponseResponsePublishDates({
-    this.gA,
-    required this.public,
-  });
-
+class const SecurityAssessmentMetadataPropertiesResponseResponsePublishDates({
+  final pulumi.Input<String?>? gA,
+  required final pulumi.Input<String> public,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'gA': ?gA,
-      'public': public,
-    };
+    return <String, dynamic>{'gA': ?gA, 'public': public};
   }
 
-  factory SecurityAssessmentMetadataPropertiesResponseResponsePublishDates.fromMap(Map<String, dynamic> map) {
-    return SecurityAssessmentMetadataPropertiesResponseResponsePublishDates(
-      gA: (() { final guardedValue = map['gA']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      public: pulumi.Input.fromValue(map['public'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gA: pulumi.decodeOptionalInput(map['gA'], pulumi.decodeString),
+      public: pulumi.decodeInput(map['public'], pulumi.decodeString),
     );
   }
 }

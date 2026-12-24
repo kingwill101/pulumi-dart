@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_role_definition_args.dart';
 import 'get_role_definition_result.dart';
 
@@ -285,9 +286,11 @@ pulumi.Output<GetRoleDefinitionResult> getRoleDefinitionOutput(
   GetRoleDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:role/getRoleDefinition:getRoleDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRoleDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:role/getRoleDefinition:getRoleDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRoleDefinitionResult.fromMap);
 }

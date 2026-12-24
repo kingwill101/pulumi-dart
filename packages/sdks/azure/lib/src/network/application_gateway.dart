@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_gateway_args.dart';
 import 'application_gateway_authentication_certificate.dart';
 import 'application_gateway_autoscale_configuration.dart';
@@ -818,90 +819,142 @@ import 'application_gateway_waf_configuration.dart';
 /// ```
 class ApplicationGateway extends pulumi.CustomResource {
   /// One or more `authenticationCertificate` blocks as defined below.
-  late final pulumi.Output<List<ApplicationGatewayAuthenticationCertificate>?> authenticationCertificates;
+  late final pulumi.Output<List<ApplicationGatewayAuthenticationCertificate>?>
+  authenticationCertificates;
+
   /// An `autoscaleConfiguration` block as defined below.
-  late final pulumi.Output<ApplicationGatewayAutoscaleConfiguration?> autoscaleConfiguration;
+  late final pulumi.Output<ApplicationGatewayAutoscaleConfiguration?>
+  autoscaleConfiguration;
+
   /// One or more `backendAddressPool` blocks as defined below.
-  late final pulumi.Output<List<ApplicationGatewayBackendAddressPool>> backendAddressPools;
+  late final pulumi.Output<List<ApplicationGatewayBackendAddressPool>>
+  backendAddressPools;
+
   /// One or more `backendHttpSettings` blocks as defined below.
   ///
   /// &gt; **Note:** At least one of `backendHttpSettings` or `backend` must be specified.
-  late final pulumi.Output<List<ApplicationGatewayBackendHttpSetting>?> backendHttpSettings;
+  late final pulumi.Output<List<ApplicationGatewayBackendHttpSetting>?>
+  backendHttpSettings;
+
   /// One or more `backend` blocks as defined below.
   ///
   /// &gt; **Note:** At least one of `backendHttpSettings` or `backend` must be specified.
   late final pulumi.Output<List<ApplicationGatewayBackend>?> backends;
+
   /// One or more `customErrorConfiguration` blocks as defined below.
-  late final pulumi.Output<List<ApplicationGatewayCustomErrorConfiguration>?> customErrorConfigurations;
+  late final pulumi.Output<List<ApplicationGatewayCustomErrorConfiguration>?>
+  customErrorConfigurations;
   late final pulumi.Output<bool> enableHttp2;
+
   /// Is FIPS enabled on the Application Gateway?
   late final pulumi.Output<bool?> fipsEnabled;
+
   /// The ID of the Web Application Firewall Policy.
   late final pulumi.Output<String?> firewallPolicyId;
+
   /// Is the Firewall Policy associated with the Application Gateway?
   late final pulumi.Output<bool?> forceFirewallPolicyAssociation;
+
   /// One or more `frontendIpConfiguration` blocks as defined below.
-  late final pulumi.Output<List<ApplicationGatewayFrontendIpConfiguration>> frontendIpConfigurations;
+  late final pulumi.Output<List<ApplicationGatewayFrontendIpConfiguration>>
+  frontendIpConfigurations;
+
   /// One or more `frontendPort` blocks as defined below.
   late final pulumi.Output<List<ApplicationGatewayFrontendPort>> frontendPorts;
+
   /// One or more `gatewayIpConfiguration` blocks as defined below.
-  late final pulumi.Output<List<ApplicationGatewayGatewayIpConfiguration>> gatewayIpConfigurations;
+  late final pulumi.Output<List<ApplicationGatewayGatewayIpConfiguration>>
+  gatewayIpConfigurations;
+
   /// A `global` block as defined below.
   late final pulumi.Output<ApplicationGatewayGlobal?> global;
+
   /// Is HTTP2 enabled on the application gateway resource? Defaults to `false`.
   late final pulumi.Output<bool> http2Enabled;
+
   /// One or more `httpListener` blocks as defined below.
   ///
   /// &gt; **Note:** At least one of `httpListener` or `listener` must be specified.
   late final pulumi.Output<List<ApplicationGatewayHttpListener>?> httpListeners;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<ApplicationGatewayIdentity?> identity;
+
   /// One or more `listener` blocks as defined below.
   ///
   /// &gt; **Note:** At least one of `httpListener` or `listener` must be specified.
   late final pulumi.Output<List<ApplicationGatewayListener>?> listeners;
+
   /// The Azure region where the Application Gateway should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the Application Gateway. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A list of `privateEndpointConnection` blocks as defined below.
-  late final pulumi.Output<List<ApplicationGatewayPrivateEndpointConnection>> privateEndpointConnections;
+  late final pulumi.Output<List<ApplicationGatewayPrivateEndpointConnection>>
+  privateEndpointConnections;
+
   /// One or more `privateLinkConfiguration` blocks as defined below.
-  late final pulumi.Output<List<ApplicationGatewayPrivateLinkConfiguration>?> privateLinkConfigurations;
+  late final pulumi.Output<List<ApplicationGatewayPrivateLinkConfiguration>?>
+  privateLinkConfigurations;
+
   /// One or more `probe` blocks as defined below.
   late final pulumi.Output<List<ApplicationGatewayProbe>?> probes;
+
   /// One or more `redirectConfiguration` blocks as defined below.
-  late final pulumi.Output<List<ApplicationGatewayRedirectConfiguration>?> redirectConfigurations;
+  late final pulumi.Output<List<ApplicationGatewayRedirectConfiguration>?>
+  redirectConfigurations;
+
   /// One or more `requestRoutingRule` blocks as defined below.
   ///
   /// &gt; **Note:** At least one of `requestRoutingRule` or `routingRule` must be specified.
-  late final pulumi.Output<List<ApplicationGatewayRequestRoutingRule>?> requestRoutingRules;
+  late final pulumi.Output<List<ApplicationGatewayRequestRoutingRule>?>
+  requestRoutingRules;
+
   /// The name of the resource group in which to the Application Gateway should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// One or more `rewriteRuleSet` blocks as defined below. Only valid for v2 WAF and Standard SKUs.
-  late final pulumi.Output<List<ApplicationGatewayRewriteRuleSet>?> rewriteRuleSets;
+  late final pulumi.Output<List<ApplicationGatewayRewriteRuleSet>?>
+  rewriteRuleSets;
+
   /// One or more `routingRule` blocks as defined below.
   ///
   /// &gt; **Note:** At least one of `requestRoutingRule` or `routingRule` must be specified.
   late final pulumi.Output<List<ApplicationGatewayRoutingRule>?> routingRules;
+
   /// A `sku` block as defined below.
   late final pulumi.Output<ApplicationGatewaySku> sku;
+
   /// One or more `sslCertificate` blocks as defined below.
-  late final pulumi.Output<List<ApplicationGatewaySslCertificate>?> sslCertificates;
+  late final pulumi.Output<List<ApplicationGatewaySslCertificate>?>
+  sslCertificates;
+
   /// a `sslPolicy` block as defined below.
   late final pulumi.Output<ApplicationGatewaySslPolicy> sslPolicy;
+
   /// One or more `sslProfile` blocks as defined below.
   late final pulumi.Output<List<ApplicationGatewaySslProfile>?> sslProfiles;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// One or more `trustedClientCertificate` blocks as defined below.
-  late final pulumi.Output<List<ApplicationGatewayTrustedClientCertificate>?> trustedClientCertificates;
+  late final pulumi.Output<List<ApplicationGatewayTrustedClientCertificate>?>
+  trustedClientCertificates;
+
   /// One or more `trustedRootCertificate` blocks as defined below.
-  late final pulumi.Output<List<ApplicationGatewayTrustedRootCertificate>?> trustedRootCertificates;
+  late final pulumi.Output<List<ApplicationGatewayTrustedRootCertificate>?>
+  trustedRootCertificates;
+
   /// One or more `urlPathMap` blocks as defined below.
   late final pulumi.Output<List<ApplicationGatewayUrlPathMap>?> urlPathMaps;
+
   /// A `wafConfiguration` block as defined below.
-  late final pulumi.Output<ApplicationGatewayWafConfiguration?> wafConfiguration;
+  late final pulumi.Output<ApplicationGatewayWafConfiguration?>
+  wafConfiguration;
+
   /// Specifies a list of Availability Zones in which this Application Gateway should be located. Changing this forces a new Application Gateway to be created.
   ///
   /// &gt; **Note:** Availability Zones are not supported in all regions at this time, please check the [official documentation](https://docs.microsoft.com/azure/availability-zones/az-overview) for more information. They are also only supported for [v2 SKUs](https://docs.microsoft.com/azure/application-gateway/application-gateway-autoscaling-zone-redundant)
@@ -916,49 +969,296 @@ class ApplicationGateway extends pulumi.CustomResource {
     ApplicationGatewayArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/applicationGateway:ApplicationGateway',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    authenticationCertificates = registerOutput<List<ApplicationGatewayAuthenticationCertificate>?>('authenticationCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayAuthenticationCertificate>(guardedValue, (value) => ApplicationGatewayAuthenticationCertificate.fromMap((value as Map).cast<String, dynamic>())); });
-    autoscaleConfiguration = registerOutput<ApplicationGatewayAutoscaleConfiguration?>('autoscaleConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewayAutoscaleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backendAddressPools = registerOutput<List<ApplicationGatewayBackendAddressPool>>('backendAddressPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayBackendAddressPool>(guardedValue, (value) => ApplicationGatewayBackendAddressPool.fromMap((value as Map).cast<String, dynamic>())); });
-    backendHttpSettings = registerOutput<List<ApplicationGatewayBackendHttpSetting>?>('backendHttpSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayBackendHttpSetting>(guardedValue, (value) => ApplicationGatewayBackendHttpSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    backends = registerOutput<List<ApplicationGatewayBackend>?>('backends', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayBackend>(guardedValue, (value) => ApplicationGatewayBackend.fromMap((value as Map).cast<String, dynamic>())); });
-    customErrorConfigurations = registerOutput<List<ApplicationGatewayCustomErrorConfiguration>?>('customErrorConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayCustomErrorConfiguration>(guardedValue, (value) => ApplicationGatewayCustomErrorConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:network/applicationGateway:ApplicationGateway',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    authenticationCertificates =
+        registerOutput<List<ApplicationGatewayAuthenticationCertificate>?>(
+          'authenticationCertificates',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayAuthenticationCertificate.fromMap,
+            ),
+          ),
+        );
+    autoscaleConfiguration =
+        registerOutput<ApplicationGatewayAutoscaleConfiguration?>(
+          'autoscaleConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationGatewayAutoscaleConfiguration.fromMap,
+          ),
+        );
+    backendAddressPools =
+        registerOutput<List<ApplicationGatewayBackendAddressPool>>(
+          'backendAddressPools',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayBackendAddressPool.fromMap,
+            ),
+          ),
+        );
+    backendHttpSettings =
+        registerOutput<List<ApplicationGatewayBackendHttpSetting>?>(
+          'backendHttpSettings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayBackendHttpSetting.fromMap,
+            ),
+          ),
+        );
+    backends = registerOutput<List<ApplicationGatewayBackend>?>(
+      'backends',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationGatewayBackend.fromMap),
+      ),
+    );
+    customErrorConfigurations =
+        registerOutput<List<ApplicationGatewayCustomErrorConfiguration>?>(
+          'customErrorConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayCustomErrorConfiguration.fromMap,
+            ),
+          ),
+        );
     enableHttp2 = registerOutput<bool>('enableHttp2');
     fipsEnabled = registerOutput<bool?>('fipsEnabled');
     firewallPolicyId = registerOutput<String?>('firewallPolicyId');
-    forceFirewallPolicyAssociation = registerOutput<bool?>('forceFirewallPolicyAssociation');
-    frontendIpConfigurations = registerOutput<List<ApplicationGatewayFrontendIpConfiguration>>('frontendIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayFrontendIpConfiguration>(guardedValue, (value) => ApplicationGatewayFrontendIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    frontendPorts = registerOutput<List<ApplicationGatewayFrontendPort>>('frontendPorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayFrontendPort>(guardedValue, (value) => ApplicationGatewayFrontendPort.fromMap((value as Map).cast<String, dynamic>())); });
-    gatewayIpConfigurations = registerOutput<List<ApplicationGatewayGatewayIpConfiguration>>('gatewayIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayGatewayIpConfiguration>(guardedValue, (value) => ApplicationGatewayGatewayIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    global = registerOutput<ApplicationGatewayGlobal?>('global', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewayGlobal.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    forceFirewallPolicyAssociation = registerOutput<bool?>(
+      'forceFirewallPolicyAssociation',
+    );
+    frontendIpConfigurations =
+        registerOutput<List<ApplicationGatewayFrontendIpConfiguration>>(
+          'frontendIpConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayFrontendIpConfiguration.fromMap,
+            ),
+          ),
+        );
+    frontendPorts = registerOutput<List<ApplicationGatewayFrontendPort>>(
+      'frontendPorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayFrontendPort.fromMap,
+        ),
+      ),
+    );
+    gatewayIpConfigurations =
+        registerOutput<List<ApplicationGatewayGatewayIpConfiguration>>(
+          'gatewayIpConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayGatewayIpConfiguration.fromMap,
+            ),
+          ),
+        );
+    global = registerOutput<ApplicationGatewayGlobal?>(
+      'global',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationGatewayGlobal.fromMap),
+    );
     http2Enabled = registerOutput<bool>('http2Enabled');
-    httpListeners = registerOutput<List<ApplicationGatewayHttpListener>?>('httpListeners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayHttpListener>(guardedValue, (value) => ApplicationGatewayHttpListener.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<ApplicationGatewayIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewayIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    listeners = registerOutput<List<ApplicationGatewayListener>?>('listeners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayListener>(guardedValue, (value) => ApplicationGatewayListener.fromMap((value as Map).cast<String, dynamic>())); });
+    httpListeners = registerOutput<List<ApplicationGatewayHttpListener>?>(
+      'httpListeners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayHttpListener.fromMap,
+        ),
+      ),
+    );
+    identity = registerOutput<ApplicationGatewayIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationGatewayIdentity.fromMap),
+    );
+    listeners = registerOutput<List<ApplicationGatewayListener>?>(
+      'listeners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationGatewayListener.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    privateEndpointConnections = registerOutput<List<ApplicationGatewayPrivateEndpointConnection>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayPrivateEndpointConnection>(guardedValue, (value) => ApplicationGatewayPrivateEndpointConnection.fromMap((value as Map).cast<String, dynamic>())); });
-    privateLinkConfigurations = registerOutput<List<ApplicationGatewayPrivateLinkConfiguration>?>('privateLinkConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayPrivateLinkConfiguration>(guardedValue, (value) => ApplicationGatewayPrivateLinkConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    probes = registerOutput<List<ApplicationGatewayProbe>?>('probes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayProbe>(guardedValue, (value) => ApplicationGatewayProbe.fromMap((value as Map).cast<String, dynamic>())); });
-    redirectConfigurations = registerOutput<List<ApplicationGatewayRedirectConfiguration>?>('redirectConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayRedirectConfiguration>(guardedValue, (value) => ApplicationGatewayRedirectConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    requestRoutingRules = registerOutput<List<ApplicationGatewayRequestRoutingRule>?>('requestRoutingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayRequestRoutingRule>(guardedValue, (value) => ApplicationGatewayRequestRoutingRule.fromMap((value as Map).cast<String, dynamic>())); });
+    privateEndpointConnections =
+        registerOutput<List<ApplicationGatewayPrivateEndpointConnection>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayPrivateEndpointConnection.fromMap,
+            ),
+          ),
+        );
+    privateLinkConfigurations =
+        registerOutput<List<ApplicationGatewayPrivateLinkConfiguration>?>(
+          'privateLinkConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayPrivateLinkConfiguration.fromMap,
+            ),
+          ),
+        );
+    probes = registerOutput<List<ApplicationGatewayProbe>?>(
+      'probes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationGatewayProbe.fromMap),
+      ),
+    );
+    redirectConfigurations =
+        registerOutput<List<ApplicationGatewayRedirectConfiguration>?>(
+          'redirectConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayRedirectConfiguration.fromMap,
+            ),
+          ),
+        );
+    requestRoutingRules =
+        registerOutput<List<ApplicationGatewayRequestRoutingRule>?>(
+          'requestRoutingRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayRequestRoutingRule.fromMap,
+            ),
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rewriteRuleSets = registerOutput<List<ApplicationGatewayRewriteRuleSet>?>('rewriteRuleSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayRewriteRuleSet>(guardedValue, (value) => ApplicationGatewayRewriteRuleSet.fromMap((value as Map).cast<String, dynamic>())); });
-    routingRules = registerOutput<List<ApplicationGatewayRoutingRule>?>('routingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayRoutingRule>(guardedValue, (value) => ApplicationGatewayRoutingRule.fromMap((value as Map).cast<String, dynamic>())); });
-    sku = registerOutput<ApplicationGatewaySku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewaySku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sslCertificates = registerOutput<List<ApplicationGatewaySslCertificate>?>('sslCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewaySslCertificate>(guardedValue, (value) => ApplicationGatewaySslCertificate.fromMap((value as Map).cast<String, dynamic>())); });
-    sslPolicy = registerOutput<ApplicationGatewaySslPolicy>('sslPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewaySslPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sslProfiles = registerOutput<List<ApplicationGatewaySslProfile>?>('sslProfiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewaySslProfile>(guardedValue, (value) => ApplicationGatewaySslProfile.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    trustedClientCertificates = registerOutput<List<ApplicationGatewayTrustedClientCertificate>?>('trustedClientCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayTrustedClientCertificate>(guardedValue, (value) => ApplicationGatewayTrustedClientCertificate.fromMap((value as Map).cast<String, dynamic>())); });
-    trustedRootCertificates = registerOutput<List<ApplicationGatewayTrustedRootCertificate>?>('trustedRootCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayTrustedRootCertificate>(guardedValue, (value) => ApplicationGatewayTrustedRootCertificate.fromMap((value as Map).cast<String, dynamic>())); });
-    urlPathMaps = registerOutput<List<ApplicationGatewayUrlPathMap>?>('urlPathMaps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayUrlPathMap>(guardedValue, (value) => ApplicationGatewayUrlPathMap.fromMap((value as Map).cast<String, dynamic>())); });
-    wafConfiguration = registerOutput<ApplicationGatewayWafConfiguration?>('wafConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewayWafConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    rewriteRuleSets = registerOutput<List<ApplicationGatewayRewriteRuleSet>?>(
+      'rewriteRuleSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayRewriteRuleSet.fromMap,
+        ),
+      ),
+    );
+    routingRules = registerOutput<List<ApplicationGatewayRoutingRule>?>(
+      'routingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayRoutingRule.fromMap,
+        ),
+      ),
+    );
+    sku = registerOutput<ApplicationGatewaySku>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationGatewaySku.fromMap),
+    );
+    sslCertificates = registerOutput<List<ApplicationGatewaySslCertificate>?>(
+      'sslCertificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewaySslCertificate.fromMap,
+        ),
+      ),
+    );
+    sslPolicy = registerOutput<ApplicationGatewaySslPolicy>(
+      'sslPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationGatewaySslPolicy.fromMap),
+    );
+    sslProfiles = registerOutput<List<ApplicationGatewaySslProfile>?>(
+      'sslProfiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewaySslProfile.fromMap,
+        ),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    trustedClientCertificates =
+        registerOutput<List<ApplicationGatewayTrustedClientCertificate>?>(
+          'trustedClientCertificates',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayTrustedClientCertificate.fromMap,
+            ),
+          ),
+        );
+    trustedRootCertificates =
+        registerOutput<List<ApplicationGatewayTrustedRootCertificate>?>(
+          'trustedRootCertificates',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayTrustedRootCertificate.fromMap,
+            ),
+          ),
+        );
+    urlPathMaps = registerOutput<List<ApplicationGatewayUrlPathMap>?>(
+      'urlPathMaps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayUrlPathMap.fromMap,
+        ),
+      ),
+    );
+    wafConfiguration = registerOutput<ApplicationGatewayWafConfiguration?>(
+      'wafConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationGatewayWafConfiguration.fromMap,
+      ),
+    );
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ApplicationGateway] resource's state with the given [name] and [id].
@@ -980,49 +1280,296 @@ class ApplicationGateway extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/applicationGateway:ApplicationGateway',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    authenticationCertificates = registerOutput<List<ApplicationGatewayAuthenticationCertificate>?>('authenticationCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayAuthenticationCertificate>(guardedValue, (value) => ApplicationGatewayAuthenticationCertificate.fromMap((value as Map).cast<String, dynamic>())); });
-    autoscaleConfiguration = registerOutput<ApplicationGatewayAutoscaleConfiguration?>('autoscaleConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewayAutoscaleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backendAddressPools = registerOutput<List<ApplicationGatewayBackendAddressPool>>('backendAddressPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayBackendAddressPool>(guardedValue, (value) => ApplicationGatewayBackendAddressPool.fromMap((value as Map).cast<String, dynamic>())); });
-    backendHttpSettings = registerOutput<List<ApplicationGatewayBackendHttpSetting>?>('backendHttpSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayBackendHttpSetting>(guardedValue, (value) => ApplicationGatewayBackendHttpSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    backends = registerOutput<List<ApplicationGatewayBackend>?>('backends', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayBackend>(guardedValue, (value) => ApplicationGatewayBackend.fromMap((value as Map).cast<String, dynamic>())); });
-    customErrorConfigurations = registerOutput<List<ApplicationGatewayCustomErrorConfiguration>?>('customErrorConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayCustomErrorConfiguration>(guardedValue, (value) => ApplicationGatewayCustomErrorConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:network/applicationGateway:ApplicationGateway',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    authenticationCertificates =
+        registerOutput<List<ApplicationGatewayAuthenticationCertificate>?>(
+          'authenticationCertificates',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayAuthenticationCertificate.fromMap,
+            ),
+          ),
+        );
+    autoscaleConfiguration =
+        registerOutput<ApplicationGatewayAutoscaleConfiguration?>(
+          'autoscaleConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationGatewayAutoscaleConfiguration.fromMap,
+          ),
+        );
+    backendAddressPools =
+        registerOutput<List<ApplicationGatewayBackendAddressPool>>(
+          'backendAddressPools',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayBackendAddressPool.fromMap,
+            ),
+          ),
+        );
+    backendHttpSettings =
+        registerOutput<List<ApplicationGatewayBackendHttpSetting>?>(
+          'backendHttpSettings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayBackendHttpSetting.fromMap,
+            ),
+          ),
+        );
+    backends = registerOutput<List<ApplicationGatewayBackend>?>(
+      'backends',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationGatewayBackend.fromMap),
+      ),
+    );
+    customErrorConfigurations =
+        registerOutput<List<ApplicationGatewayCustomErrorConfiguration>?>(
+          'customErrorConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayCustomErrorConfiguration.fromMap,
+            ),
+          ),
+        );
     enableHttp2 = registerOutput<bool>('enableHttp2');
     fipsEnabled = registerOutput<bool?>('fipsEnabled');
     firewallPolicyId = registerOutput<String?>('firewallPolicyId');
-    forceFirewallPolicyAssociation = registerOutput<bool?>('forceFirewallPolicyAssociation');
-    frontendIpConfigurations = registerOutput<List<ApplicationGatewayFrontendIpConfiguration>>('frontendIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayFrontendIpConfiguration>(guardedValue, (value) => ApplicationGatewayFrontendIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    frontendPorts = registerOutput<List<ApplicationGatewayFrontendPort>>('frontendPorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayFrontendPort>(guardedValue, (value) => ApplicationGatewayFrontendPort.fromMap((value as Map).cast<String, dynamic>())); });
-    gatewayIpConfigurations = registerOutput<List<ApplicationGatewayGatewayIpConfiguration>>('gatewayIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayGatewayIpConfiguration>(guardedValue, (value) => ApplicationGatewayGatewayIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    global = registerOutput<ApplicationGatewayGlobal?>('global', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewayGlobal.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    forceFirewallPolicyAssociation = registerOutput<bool?>(
+      'forceFirewallPolicyAssociation',
+    );
+    frontendIpConfigurations =
+        registerOutput<List<ApplicationGatewayFrontendIpConfiguration>>(
+          'frontendIpConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayFrontendIpConfiguration.fromMap,
+            ),
+          ),
+        );
+    frontendPorts = registerOutput<List<ApplicationGatewayFrontendPort>>(
+      'frontendPorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayFrontendPort.fromMap,
+        ),
+      ),
+    );
+    gatewayIpConfigurations =
+        registerOutput<List<ApplicationGatewayGatewayIpConfiguration>>(
+          'gatewayIpConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayGatewayIpConfiguration.fromMap,
+            ),
+          ),
+        );
+    global = registerOutput<ApplicationGatewayGlobal?>(
+      'global',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationGatewayGlobal.fromMap),
+    );
     http2Enabled = registerOutput<bool>('http2Enabled');
-    httpListeners = registerOutput<List<ApplicationGatewayHttpListener>?>('httpListeners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayHttpListener>(guardedValue, (value) => ApplicationGatewayHttpListener.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<ApplicationGatewayIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewayIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    listeners = registerOutput<List<ApplicationGatewayListener>?>('listeners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayListener>(guardedValue, (value) => ApplicationGatewayListener.fromMap((value as Map).cast<String, dynamic>())); });
+    httpListeners = registerOutput<List<ApplicationGatewayHttpListener>?>(
+      'httpListeners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayHttpListener.fromMap,
+        ),
+      ),
+    );
+    identity = registerOutput<ApplicationGatewayIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationGatewayIdentity.fromMap),
+    );
+    listeners = registerOutput<List<ApplicationGatewayListener>?>(
+      'listeners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationGatewayListener.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    privateEndpointConnections = registerOutput<List<ApplicationGatewayPrivateEndpointConnection>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayPrivateEndpointConnection>(guardedValue, (value) => ApplicationGatewayPrivateEndpointConnection.fromMap((value as Map).cast<String, dynamic>())); });
-    privateLinkConfigurations = registerOutput<List<ApplicationGatewayPrivateLinkConfiguration>?>('privateLinkConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayPrivateLinkConfiguration>(guardedValue, (value) => ApplicationGatewayPrivateLinkConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    probes = registerOutput<List<ApplicationGatewayProbe>?>('probes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayProbe>(guardedValue, (value) => ApplicationGatewayProbe.fromMap((value as Map).cast<String, dynamic>())); });
-    redirectConfigurations = registerOutput<List<ApplicationGatewayRedirectConfiguration>?>('redirectConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayRedirectConfiguration>(guardedValue, (value) => ApplicationGatewayRedirectConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    requestRoutingRules = registerOutput<List<ApplicationGatewayRequestRoutingRule>?>('requestRoutingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayRequestRoutingRule>(guardedValue, (value) => ApplicationGatewayRequestRoutingRule.fromMap((value as Map).cast<String, dynamic>())); });
+    privateEndpointConnections =
+        registerOutput<List<ApplicationGatewayPrivateEndpointConnection>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayPrivateEndpointConnection.fromMap,
+            ),
+          ),
+        );
+    privateLinkConfigurations =
+        registerOutput<List<ApplicationGatewayPrivateLinkConfiguration>?>(
+          'privateLinkConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayPrivateLinkConfiguration.fromMap,
+            ),
+          ),
+        );
+    probes = registerOutput<List<ApplicationGatewayProbe>?>(
+      'probes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationGatewayProbe.fromMap),
+      ),
+    );
+    redirectConfigurations =
+        registerOutput<List<ApplicationGatewayRedirectConfiguration>?>(
+          'redirectConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayRedirectConfiguration.fromMap,
+            ),
+          ),
+        );
+    requestRoutingRules =
+        registerOutput<List<ApplicationGatewayRequestRoutingRule>?>(
+          'requestRoutingRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayRequestRoutingRule.fromMap,
+            ),
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rewriteRuleSets = registerOutput<List<ApplicationGatewayRewriteRuleSet>?>('rewriteRuleSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayRewriteRuleSet>(guardedValue, (value) => ApplicationGatewayRewriteRuleSet.fromMap((value as Map).cast<String, dynamic>())); });
-    routingRules = registerOutput<List<ApplicationGatewayRoutingRule>?>('routingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayRoutingRule>(guardedValue, (value) => ApplicationGatewayRoutingRule.fromMap((value as Map).cast<String, dynamic>())); });
-    sku = registerOutput<ApplicationGatewaySku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewaySku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sslCertificates = registerOutput<List<ApplicationGatewaySslCertificate>?>('sslCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewaySslCertificate>(guardedValue, (value) => ApplicationGatewaySslCertificate.fromMap((value as Map).cast<String, dynamic>())); });
-    sslPolicy = registerOutput<ApplicationGatewaySslPolicy>('sslPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewaySslPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sslProfiles = registerOutput<List<ApplicationGatewaySslProfile>?>('sslProfiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewaySslProfile>(guardedValue, (value) => ApplicationGatewaySslProfile.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    trustedClientCertificates = registerOutput<List<ApplicationGatewayTrustedClientCertificate>?>('trustedClientCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayTrustedClientCertificate>(guardedValue, (value) => ApplicationGatewayTrustedClientCertificate.fromMap((value as Map).cast<String, dynamic>())); });
-    trustedRootCertificates = registerOutput<List<ApplicationGatewayTrustedRootCertificate>?>('trustedRootCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayTrustedRootCertificate>(guardedValue, (value) => ApplicationGatewayTrustedRootCertificate.fromMap((value as Map).cast<String, dynamic>())); });
-    urlPathMaps = registerOutput<List<ApplicationGatewayUrlPathMap>?>('urlPathMaps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayUrlPathMap>(guardedValue, (value) => ApplicationGatewayUrlPathMap.fromMap((value as Map).cast<String, dynamic>())); });
-    wafConfiguration = registerOutput<ApplicationGatewayWafConfiguration?>('wafConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewayWafConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    rewriteRuleSets = registerOutput<List<ApplicationGatewayRewriteRuleSet>?>(
+      'rewriteRuleSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayRewriteRuleSet.fromMap,
+        ),
+      ),
+    );
+    routingRules = registerOutput<List<ApplicationGatewayRoutingRule>?>(
+      'routingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayRoutingRule.fromMap,
+        ),
+      ),
+    );
+    sku = registerOutput<ApplicationGatewaySku>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationGatewaySku.fromMap),
+    );
+    sslCertificates = registerOutput<List<ApplicationGatewaySslCertificate>?>(
+      'sslCertificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewaySslCertificate.fromMap,
+        ),
+      ),
+    );
+    sslPolicy = registerOutput<ApplicationGatewaySslPolicy>(
+      'sslPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationGatewaySslPolicy.fromMap),
+    );
+    sslProfiles = registerOutput<List<ApplicationGatewaySslProfile>?>(
+      'sslProfiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewaySslProfile.fromMap,
+        ),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    trustedClientCertificates =
+        registerOutput<List<ApplicationGatewayTrustedClientCertificate>?>(
+          'trustedClientCertificates',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayTrustedClientCertificate.fromMap,
+            ),
+          ),
+        );
+    trustedRootCertificates =
+        registerOutput<List<ApplicationGatewayTrustedRootCertificate>?>(
+          'trustedRootCertificates',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayTrustedRootCertificate.fromMap,
+            ),
+          ),
+        );
+    urlPathMaps = registerOutput<List<ApplicationGatewayUrlPathMap>?>(
+      'urlPathMaps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayUrlPathMap.fromMap,
+        ),
+      ),
+    );
+    wafConfiguration = registerOutput<ApplicationGatewayWafConfiguration?>(
+      'wafConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationGatewayWafConfiguration.fromMap,
+      ),
+    );
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ApplicationGateway] resource.
@@ -1034,43 +1581,290 @@ class ApplicationGateway extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    authenticationCertificates = registerOutput<List<ApplicationGatewayAuthenticationCertificate>?>('authenticationCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayAuthenticationCertificate>(guardedValue, (value) => ApplicationGatewayAuthenticationCertificate.fromMap((value as Map).cast<String, dynamic>())); });
-    autoscaleConfiguration = registerOutput<ApplicationGatewayAutoscaleConfiguration?>('autoscaleConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewayAutoscaleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backendAddressPools = registerOutput<List<ApplicationGatewayBackendAddressPool>>('backendAddressPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayBackendAddressPool>(guardedValue, (value) => ApplicationGatewayBackendAddressPool.fromMap((value as Map).cast<String, dynamic>())); });
-    backendHttpSettings = registerOutput<List<ApplicationGatewayBackendHttpSetting>?>('backendHttpSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayBackendHttpSetting>(guardedValue, (value) => ApplicationGatewayBackendHttpSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    backends = registerOutput<List<ApplicationGatewayBackend>?>('backends', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayBackend>(guardedValue, (value) => ApplicationGatewayBackend.fromMap((value as Map).cast<String, dynamic>())); });
-    customErrorConfigurations = registerOutput<List<ApplicationGatewayCustomErrorConfiguration>?>('customErrorConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayCustomErrorConfiguration>(guardedValue, (value) => ApplicationGatewayCustomErrorConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    authenticationCertificates =
+        registerOutput<List<ApplicationGatewayAuthenticationCertificate>?>(
+          'authenticationCertificates',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayAuthenticationCertificate.fromMap,
+            ),
+          ),
+        );
+    autoscaleConfiguration =
+        registerOutput<ApplicationGatewayAutoscaleConfiguration?>(
+          'autoscaleConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationGatewayAutoscaleConfiguration.fromMap,
+          ),
+        );
+    backendAddressPools =
+        registerOutput<List<ApplicationGatewayBackendAddressPool>>(
+          'backendAddressPools',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayBackendAddressPool.fromMap,
+            ),
+          ),
+        );
+    backendHttpSettings =
+        registerOutput<List<ApplicationGatewayBackendHttpSetting>?>(
+          'backendHttpSettings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayBackendHttpSetting.fromMap,
+            ),
+          ),
+        );
+    backends = registerOutput<List<ApplicationGatewayBackend>?>(
+      'backends',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationGatewayBackend.fromMap),
+      ),
+    );
+    customErrorConfigurations =
+        registerOutput<List<ApplicationGatewayCustomErrorConfiguration>?>(
+          'customErrorConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayCustomErrorConfiguration.fromMap,
+            ),
+          ),
+        );
     enableHttp2 = registerOutput<bool>('enableHttp2');
     fipsEnabled = registerOutput<bool?>('fipsEnabled');
     firewallPolicyId = registerOutput<String?>('firewallPolicyId');
-    forceFirewallPolicyAssociation = registerOutput<bool?>('forceFirewallPolicyAssociation');
-    frontendIpConfigurations = registerOutput<List<ApplicationGatewayFrontendIpConfiguration>>('frontendIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayFrontendIpConfiguration>(guardedValue, (value) => ApplicationGatewayFrontendIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    frontendPorts = registerOutput<List<ApplicationGatewayFrontendPort>>('frontendPorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayFrontendPort>(guardedValue, (value) => ApplicationGatewayFrontendPort.fromMap((value as Map).cast<String, dynamic>())); });
-    gatewayIpConfigurations = registerOutput<List<ApplicationGatewayGatewayIpConfiguration>>('gatewayIpConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayGatewayIpConfiguration>(guardedValue, (value) => ApplicationGatewayGatewayIpConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    global = registerOutput<ApplicationGatewayGlobal?>('global', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewayGlobal.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    forceFirewallPolicyAssociation = registerOutput<bool?>(
+      'forceFirewallPolicyAssociation',
+    );
+    frontendIpConfigurations =
+        registerOutput<List<ApplicationGatewayFrontendIpConfiguration>>(
+          'frontendIpConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayFrontendIpConfiguration.fromMap,
+            ),
+          ),
+        );
+    frontendPorts = registerOutput<List<ApplicationGatewayFrontendPort>>(
+      'frontendPorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayFrontendPort.fromMap,
+        ),
+      ),
+    );
+    gatewayIpConfigurations =
+        registerOutput<List<ApplicationGatewayGatewayIpConfiguration>>(
+          'gatewayIpConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayGatewayIpConfiguration.fromMap,
+            ),
+          ),
+        );
+    global = registerOutput<ApplicationGatewayGlobal?>(
+      'global',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationGatewayGlobal.fromMap),
+    );
     http2Enabled = registerOutput<bool>('http2Enabled');
-    httpListeners = registerOutput<List<ApplicationGatewayHttpListener>?>('httpListeners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayHttpListener>(guardedValue, (value) => ApplicationGatewayHttpListener.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<ApplicationGatewayIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewayIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    listeners = registerOutput<List<ApplicationGatewayListener>?>('listeners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayListener>(guardedValue, (value) => ApplicationGatewayListener.fromMap((value as Map).cast<String, dynamic>())); });
+    httpListeners = registerOutput<List<ApplicationGatewayHttpListener>?>(
+      'httpListeners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayHttpListener.fromMap,
+        ),
+      ),
+    );
+    identity = registerOutput<ApplicationGatewayIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationGatewayIdentity.fromMap),
+    );
+    listeners = registerOutput<List<ApplicationGatewayListener>?>(
+      'listeners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationGatewayListener.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    privateEndpointConnections = registerOutput<List<ApplicationGatewayPrivateEndpointConnection>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayPrivateEndpointConnection>(guardedValue, (value) => ApplicationGatewayPrivateEndpointConnection.fromMap((value as Map).cast<String, dynamic>())); });
-    privateLinkConfigurations = registerOutput<List<ApplicationGatewayPrivateLinkConfiguration>?>('privateLinkConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayPrivateLinkConfiguration>(guardedValue, (value) => ApplicationGatewayPrivateLinkConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    probes = registerOutput<List<ApplicationGatewayProbe>?>('probes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayProbe>(guardedValue, (value) => ApplicationGatewayProbe.fromMap((value as Map).cast<String, dynamic>())); });
-    redirectConfigurations = registerOutput<List<ApplicationGatewayRedirectConfiguration>?>('redirectConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayRedirectConfiguration>(guardedValue, (value) => ApplicationGatewayRedirectConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    requestRoutingRules = registerOutput<List<ApplicationGatewayRequestRoutingRule>?>('requestRoutingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayRequestRoutingRule>(guardedValue, (value) => ApplicationGatewayRequestRoutingRule.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    privateEndpointConnections =
+        registerOutput<List<ApplicationGatewayPrivateEndpointConnection>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayPrivateEndpointConnection.fromMap,
+            ),
+          ),
+        );
+    privateLinkConfigurations =
+        registerOutput<List<ApplicationGatewayPrivateLinkConfiguration>?>(
+          'privateLinkConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayPrivateLinkConfiguration.fromMap,
+            ),
+          ),
+        );
+    probes = registerOutput<List<ApplicationGatewayProbe>?>(
+      'probes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationGatewayProbe.fromMap),
+      ),
+    );
+    redirectConfigurations =
+        registerOutput<List<ApplicationGatewayRedirectConfiguration>?>(
+          'redirectConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayRedirectConfiguration.fromMap,
+            ),
+          ),
+        );
+    requestRoutingRules =
+        registerOutput<List<ApplicationGatewayRequestRoutingRule>?>(
+          'requestRoutingRules',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayRequestRoutingRule.fromMap,
+            ),
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rewriteRuleSets = registerOutput<List<ApplicationGatewayRewriteRuleSet>?>('rewriteRuleSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayRewriteRuleSet>(guardedValue, (value) => ApplicationGatewayRewriteRuleSet.fromMap((value as Map).cast<String, dynamic>())); });
-    routingRules = registerOutput<List<ApplicationGatewayRoutingRule>?>('routingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayRoutingRule>(guardedValue, (value) => ApplicationGatewayRoutingRule.fromMap((value as Map).cast<String, dynamic>())); });
-    sku = registerOutput<ApplicationGatewaySku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewaySku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sslCertificates = registerOutput<List<ApplicationGatewaySslCertificate>?>('sslCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewaySslCertificate>(guardedValue, (value) => ApplicationGatewaySslCertificate.fromMap((value as Map).cast<String, dynamic>())); });
-    sslPolicy = registerOutput<ApplicationGatewaySslPolicy>('sslPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewaySslPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sslProfiles = registerOutput<List<ApplicationGatewaySslProfile>?>('sslProfiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewaySslProfile>(guardedValue, (value) => ApplicationGatewaySslProfile.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    trustedClientCertificates = registerOutput<List<ApplicationGatewayTrustedClientCertificate>?>('trustedClientCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayTrustedClientCertificate>(guardedValue, (value) => ApplicationGatewayTrustedClientCertificate.fromMap((value as Map).cast<String, dynamic>())); });
-    trustedRootCertificates = registerOutput<List<ApplicationGatewayTrustedRootCertificate>?>('trustedRootCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayTrustedRootCertificate>(guardedValue, (value) => ApplicationGatewayTrustedRootCertificate.fromMap((value as Map).cast<String, dynamic>())); });
-    urlPathMaps = registerOutput<List<ApplicationGatewayUrlPathMap>?>('urlPathMaps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationGatewayUrlPathMap>(guardedValue, (value) => ApplicationGatewayUrlPathMap.fromMap((value as Map).cast<String, dynamic>())); });
-    wafConfiguration = registerOutput<ApplicationGatewayWafConfiguration?>('wafConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationGatewayWafConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    rewriteRuleSets = registerOutput<List<ApplicationGatewayRewriteRuleSet>?>(
+      'rewriteRuleSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayRewriteRuleSet.fromMap,
+        ),
+      ),
+    );
+    routingRules = registerOutput<List<ApplicationGatewayRoutingRule>?>(
+      'routingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayRoutingRule.fromMap,
+        ),
+      ),
+    );
+    sku = registerOutput<ApplicationGatewaySku>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationGatewaySku.fromMap),
+    );
+    sslCertificates = registerOutput<List<ApplicationGatewaySslCertificate>?>(
+      'sslCertificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewaySslCertificate.fromMap,
+        ),
+      ),
+    );
+    sslPolicy = registerOutput<ApplicationGatewaySslPolicy>(
+      'sslPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationGatewaySslPolicy.fromMap),
+    );
+    sslProfiles = registerOutput<List<ApplicationGatewaySslProfile>?>(
+      'sslProfiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewaySslProfile.fromMap,
+        ),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    trustedClientCertificates =
+        registerOutput<List<ApplicationGatewayTrustedClientCertificate>?>(
+          'trustedClientCertificates',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayTrustedClientCertificate.fromMap,
+            ),
+          ),
+        );
+    trustedRootCertificates =
+        registerOutput<List<ApplicationGatewayTrustedRootCertificate>?>(
+          'trustedRootCertificates',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ApplicationGatewayTrustedRootCertificate.fromMap,
+            ),
+          ),
+        );
+    urlPathMaps = registerOutput<List<ApplicationGatewayUrlPathMap>?>(
+      'urlPathMaps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ApplicationGatewayUrlPathMap.fromMap,
+        ),
+      ),
+    );
+    wafConfiguration = registerOutput<ApplicationGatewayWafConfiguration?>(
+      'wafConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ApplicationGatewayWafConfiguration.fromMap,
+      ),
+    );
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServiceConsumersIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_endpoints_get_service_consumers_iam_policy_get_service_consumers_iam_policy_args_doc}
-class GetServiceConsumersIamPolicyArgs {
+class const GetServiceConsumersIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> consumerProject;
+  required final pulumi.Input<String> consumerProject,
+
   /// The name of the service. Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetServiceConsumersIamPolicyArgs].
-  /// [consumerProject] Used to find the parent resource to bind the IAM policy to
-  /// [serviceName] The name of the service. Used to find the parent resource to bind the IAM policy to
-  const GetServiceConsumersIamPolicyArgs({
-    required this.consumerProject,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consumerProject': consumerProject,
@@ -27,10 +20,13 @@ class GetServiceConsumersIamPolicyArgs {
     };
   }
 
-  factory GetServiceConsumersIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceConsumersIamPolicyArgs(
-      consumerProject: pulumi.Input.fromValue(map['consumerProject'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consumerProject: pulumi.decodeInput(
+        map['consumerProject'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

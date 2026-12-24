@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VirtualNetworkGatewaySku details.
-class VirtualNetworkGatewaySkuResponse {
+class const VirtualNetworkGatewaySkuResponse({
   /// The capacity.
-  final pulumi.Input<int> capacity;
+  required final pulumi.Input<int> capacity,
+
   /// Gateway SKU name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Gateway SKU tier.
-  final pulumi.Input<String?>? tier;
-
-  /// Creates a new [VirtualNetworkGatewaySkuResponse].
-  /// [capacity] The capacity.
-  /// [name] Gateway SKU name.
-  /// [tier] Gateway SKU tier.
-  const VirtualNetworkGatewaySkuResponse({
-    required this.capacity,
-    this.name,
-    this.tier,
-  });
-
+  final pulumi.Input<String?>? tier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacity': capacity,
@@ -29,11 +21,11 @@ class VirtualNetworkGatewaySkuResponse {
     };
   }
 
-  factory VirtualNetworkGatewaySkuResponse.fromMap(Map<String, dynamic> map) {
-    return VirtualNetworkGatewaySkuResponse(
-      capacity: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['capacity'])),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tier: (() { final guardedValue = map['tier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacity: pulumi.decodeInput(map['capacity'], pulumi.decodeInt),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      tier: pulumi.decodeOptionalInput(map['tier'], pulumi.decodeString),
     );
   }
 }

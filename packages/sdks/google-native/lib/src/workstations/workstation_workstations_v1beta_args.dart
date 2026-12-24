@@ -6,52 +6,32 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Workstation.
 /// {@endtemplate}
 /// {@macro pulumi_workstations_v1beta_workstation_workstations_v1beta_args_doc}
-class WorkstationWorkstationsV1betaArgs {
+class const WorkstationWorkstationsV1betaArgs({
   /// Optional. Client-specified annotations.
-  final pulumi.Input<Map<String, String>?>? annotations;
+  final pulumi.Input<Map<String, String>?>? annotations,
+
   /// Optional. Human-readable name for this workstation.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Optional. Environment variables passed to the workstation container's entrypoint.
-  final pulumi.Input<Map<String, String>?>? env;
+  final pulumi.Input<Map<String, String>?>? env,
+
   /// Optional. Checksum computed by the server. May be sent on update and delete requests to make sure that the client has an up-to-date value before proceeding.
-  final pulumi.Input<String?>? etag;
+  final pulumi.Input<String?>? etag,
+
   /// Optional. [Labels](https://cloud.google.com/workstations/docs/label-resources) that are applied to the workstation and that are also propagated to the underlying Compute Engine resources.
-  final pulumi.Input<Map<String, String>?>? labels;
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<Map<String, String>?>? labels,
+  final pulumi.Input<String?>? location,
+
   /// Identifier. Full name of this workstation.
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> workstationClusterId;
-  final pulumi.Input<String> workstationConfigId;
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> workstationClusterId,
+  required final pulumi.Input<String> workstationConfigId,
+
   /// Required. ID to use for the workstation.
-  final pulumi.Input<String> workstationId;
-
-  /// Creates a new [WorkstationWorkstationsV1betaArgs].
-  /// [annotations] Optional. Client-specified annotations.
-  /// [displayName] Optional. Human-readable name for this workstation.
-  /// [env] Optional. Environment variables passed to the workstation container's entrypoint.
-  /// [etag] Optional. Checksum computed by the server. May be sent on update and delete requests to make sure that the client has an up-to-date value before proceeding.
-  /// [labels] Optional. [Labels](https://cloud.google.com/workstations/docs/label-resources) that are applied to the workstation and that are also propagated to the underlying Compute Engine resources.
-  /// [location] Optional.
-  /// [name] Identifier. Full name of this workstation.
-  /// [project] Optional.
-  /// [workstationClusterId] Required.
-  /// [workstationConfigId] Required.
-  /// [workstationId] Required. ID to use for the workstation.
-  const WorkstationWorkstationsV1betaArgs({
-    this.annotations,
-    this.displayName,
-    this.env,
-    this.etag,
-    this.labels,
-    this.location,
-    this.name,
-    this.project,
-    required this.workstationClusterId,
-    required this.workstationConfigId,
-    required this.workstationId,
-  });
-
+  required final pulumi.Input<String> workstationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
@@ -68,19 +48,43 @@ class WorkstationWorkstationsV1betaArgs {
     };
   }
 
-  factory WorkstationWorkstationsV1betaArgs.fromMap(Map<String, dynamic> map) {
-    return WorkstationWorkstationsV1betaArgs(
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      env: (() { final guardedValue = map['env']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workstationClusterId: pulumi.Input.fromValue(map['workstationClusterId'] as String),
-      workstationConfigId: pulumi.Input.fromValue(map['workstationConfigId'] as String),
-      workstationId: pulumi.Input.fromValue(map['workstationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      env: pulumi.decodeOptionalInput(
+        map['env'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      workstationClusterId: pulumi.decodeInput(
+        map['workstationClusterId'],
+        pulumi.decodeString,
+      ),
+      workstationConfigId: pulumi.decodeInput(
+        map['workstationConfigId'],
+        pulumi.decodeString,
+      ),
+      workstationId: pulumi.decodeInput(
+        map['workstationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,26 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getProfileSupportedOptimizationTypes.
-class GetProfileSupportedOptimizationTypesResult {
+class const GetProfileSupportedOptimizationTypesResult({
   /// Supported optimization types for a profile.
-  final List<String>? supportedOptimizationTypes;
-
-  /// Creates a new [GetProfileSupportedOptimizationTypesResult].
-  /// [supportedOptimizationTypes] Supported optimization types for a profile.
-  const GetProfileSupportedOptimizationTypesResult({
-    this.supportedOptimizationTypes,
-  });
-
+  final List<String>? supportedOptimizationTypes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'supportedOptimizationTypes': ?supportedOptimizationTypes,
     };
   }
 
-  factory GetProfileSupportedOptimizationTypesResult.fromMap(Map<String, dynamic> map) {
-    return GetProfileSupportedOptimizationTypesResult(
-      supportedOptimizationTypes: (() { final guardedValue = map['supportedOptimizationTypes']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      supportedOptimizationTypes: pulumi.decodeOptional(
+        map['supportedOptimizationTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,27 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegionBackendServiceParams {
+class const RegionBackendServiceParams({
   /// Resource manager tags to be bound to the region backend service. Tag keys and values have the
   /// same definition as resource manager tags. Keys must be in the format tagKeys/{tag_key_id},
   /// and values are in the format tagValues/456.
-  final pulumi.Input<Map<String, String>?>? resourceManagerTags;
-
-  /// Creates a new [RegionBackendServiceParams].
-  /// [resourceManagerTags] Resource manager tags to be bound to the region backend service. Tag keys and values have the
-  const RegionBackendServiceParams({
-    this.resourceManagerTags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? resourceManagerTags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceManagerTags': ?resourceManagerTags,
-    };
+    return <String, dynamic>{'resourceManagerTags': ?resourceManagerTags};
   }
 
-  factory RegionBackendServiceParams.fromMap(Map<String, dynamic> map) {
-    return RegionBackendServiceParams(
-      resourceManagerTags: (() { final guardedValue = map['resourceManagerTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceManagerTags: pulumi.decodeOptionalInput(
+        map['resourceManagerTags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

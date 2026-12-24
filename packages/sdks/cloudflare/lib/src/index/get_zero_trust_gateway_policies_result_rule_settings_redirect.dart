@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustGatewayPoliciesResultRuleSettingsRedirect {
+class const GetZeroTrustGatewayPoliciesResultRuleSettingsRedirect({
   /// Specify whether to pass the context information as query parameters.
-  final pulumi.Input<bool> includeContext;
+  required final pulumi.Input<bool> includeContext,
+
   /// Specify whether to append the path and query parameters from the original request to target_uri.
-  final pulumi.Input<bool> preservePathAndQuery;
+  required final pulumi.Input<bool> preservePathAndQuery,
+
   /// Specify the URI to which the user is redirected.
-  final pulumi.Input<String> targetUri;
-
-  /// Creates a new [GetZeroTrustGatewayPoliciesResultRuleSettingsRedirect].
-  /// [includeContext] Specify whether to pass the context information as query parameters.
-  /// [preservePathAndQuery] Specify whether to append the path and query parameters from the original request to target_uri.
-  /// [targetUri] Specify the URI to which the user is redirected.
-  const GetZeroTrustGatewayPoliciesResultRuleSettingsRedirect({
-    required this.includeContext,
-    required this.preservePathAndQuery,
-    required this.targetUri,
-  });
-
+  required final pulumi.Input<String> targetUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'includeContext': includeContext,
@@ -28,11 +20,17 @@ class GetZeroTrustGatewayPoliciesResultRuleSettingsRedirect {
     };
   }
 
-  factory GetZeroTrustGatewayPoliciesResultRuleSettingsRedirect.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustGatewayPoliciesResultRuleSettingsRedirect(
-      includeContext: pulumi.Input.fromValue(map['includeContext'] as bool),
-      preservePathAndQuery: pulumi.Input.fromValue(map['preservePathAndQuery'] as bool),
-      targetUri: pulumi.Input.fromValue(map['targetUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      includeContext: pulumi.decodeInput(
+        map['includeContext'],
+        pulumi.decodeBool,
+      ),
+      preservePathAndQuery: pulumi.decodeInput(
+        map['preservePathAndQuery'],
+        pulumi.decodeBool,
+      ),
+      targetUri: pulumi.decodeInput(map['targetUri'], pulumi.decodeString),
     );
   }
 }

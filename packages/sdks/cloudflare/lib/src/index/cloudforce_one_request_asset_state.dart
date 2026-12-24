@@ -3,48 +3,34 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering CloudforceOneRequestAsset resources.
-class CloudforceOneRequestAssetState {
+class const CloudforceOneRequestAssetState({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Defines the asset creation time.
-  final pulumi.Input<String?>? created;
+  final pulumi.Input<String?>? created,
+
   /// Asset description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Asset file type.
-  final pulumi.Input<String?>? fileType;
+  final pulumi.Input<String?>? fileType,
+
   /// Asset name.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Page number of results.
-  final pulumi.Input<int?>? page;
+  final pulumi.Input<int?>? page,
+
   /// Number of results per page.
-  final pulumi.Input<int?>? perPage;
+  final pulumi.Input<int?>? perPage,
+
   /// UUID.
-  final pulumi.Input<String?>? requestId;
+  final pulumi.Input<String?>? requestId,
+
   /// Asset file to upload.
-  final pulumi.Input<String?>? source;
-
-  /// Creates a new [CloudforceOneRequestAssetState].
-  /// [accountId] Identifier.
-  /// [created] Defines the asset creation time.
-  /// [description] Asset description.
-  /// [fileType] Asset file type.
-  /// [name] Asset name.
-  /// [page] Page number of results.
-  /// [perPage] Number of results per page.
-  /// [requestId] UUID.
-  /// [source] Asset file to upload.
-  const CloudforceOneRequestAssetState({
-    this.accountId,
-    this.created,
-    this.description,
-    this.fileType,
-    this.name,
-    this.page,
-    this.perPage,
-    this.requestId,
-    this.source,
-  });
-
+  final pulumi.Input<String?>? source,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -59,17 +45,29 @@ class CloudforceOneRequestAssetState {
     };
   }
 
-  factory CloudforceOneRequestAssetState.fromMap(Map<String, dynamic> map) {
-    return CloudforceOneRequestAssetState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      created: (() { final guardedValue = map['created']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fileType: (() { final guardedValue = map['fileType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      page: (() { final guardedValue = map['page']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      perPage: (() { final guardedValue = map['perPage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      requestId: (() { final guardedValue = map['requestId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      created: pulumi.decodeOptionalInput(map['created'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      fileType: pulumi.decodeOptionalInput(
+        map['fileType'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      page: pulumi.decodeOptionalInput(map['page'], pulumi.decodeInt),
+      perPage: pulumi.decodeOptionalInput(map['perPage'], pulumi.decodeInt),
+      requestId: pulumi.decodeOptionalInput(
+        map['requestId'],
+        pulumi.decodeString,
+      ),
+      source: pulumi.decodeOptionalInput(map['source'], pulumi.decodeString),
     );
   }
 }

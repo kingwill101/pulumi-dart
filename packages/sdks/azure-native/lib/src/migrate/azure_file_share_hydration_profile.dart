@@ -4,32 +4,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure file share profile for hydration of application folders not mounted on
 /// the container file system.
-class AzureFileShareHydrationProfile {
+class const AzureFileShareHydrationProfile({
   /// Gets or sets the cloud directory path of the directory on azure file share.
-  final pulumi.Input<String?>? azureFileShareDirPath;
+  final pulumi.Input<String?>? azureFileShareDirPath,
+
   /// Gets or sets the name of the azure file share.
-  final pulumi.Input<String?>? azureFileShareName;
+  final pulumi.Input<String?>? azureFileShareName,
+
   /// Gets or sets the name of the azure file share resource group.
-  final pulumi.Input<String?>? azureFileShareResourceGroup;
+  final pulumi.Input<String?>? azureFileShareResourceGroup,
+
   /// Gets or sets the name of the azure file share storage account.
-  final pulumi.Input<String?>? azureFileShareStorageAccount;
+  final pulumi.Input<String?>? azureFileShareStorageAccount,
+
   /// Gets or sets the subscription id of the azure file share.
-  final pulumi.Input<String?>? azureFileShareSubscriptionId;
-
-  /// Creates a new [AzureFileShareHydrationProfile].
-  /// [azureFileShareDirPath] Gets or sets the cloud directory path of the directory on azure file share.
-  /// [azureFileShareName] Gets or sets the name of the azure file share.
-  /// [azureFileShareResourceGroup] Gets or sets the name of the azure file share resource group.
-  /// [azureFileShareStorageAccount] Gets or sets the name of the azure file share storage account.
-  /// [azureFileShareSubscriptionId] Gets or sets the subscription id of the azure file share.
-  const AzureFileShareHydrationProfile({
-    this.azureFileShareDirPath,
-    this.azureFileShareName,
-    this.azureFileShareResourceGroup,
-    this.azureFileShareStorageAccount,
-    this.azureFileShareSubscriptionId,
-  });
-
+  final pulumi.Input<String?>? azureFileShareSubscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureFileShareDirPath': ?azureFileShareDirPath,
@@ -40,13 +30,28 @@ class AzureFileShareHydrationProfile {
     };
   }
 
-  factory AzureFileShareHydrationProfile.fromMap(Map<String, dynamic> map) {
-    return AzureFileShareHydrationProfile(
-      azureFileShareDirPath: (() { final guardedValue = map['azureFileShareDirPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      azureFileShareName: (() { final guardedValue = map['azureFileShareName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      azureFileShareResourceGroup: (() { final guardedValue = map['azureFileShareResourceGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      azureFileShareStorageAccount: (() { final guardedValue = map['azureFileShareStorageAccount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      azureFileShareSubscriptionId: (() { final guardedValue = map['azureFileShareSubscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureFileShareDirPath: pulumi.decodeOptionalInput(
+        map['azureFileShareDirPath'],
+        pulumi.decodeString,
+      ),
+      azureFileShareName: pulumi.decodeOptionalInput(
+        map['azureFileShareName'],
+        pulumi.decodeString,
+      ),
+      azureFileShareResourceGroup: pulumi.decodeOptionalInput(
+        map['azureFileShareResourceGroup'],
+        pulumi.decodeString,
+      ),
+      azureFileShareStorageAccount: pulumi.decodeOptionalInput(
+        map['azureFileShareStorageAccount'],
+        pulumi.decodeString,
+      ),
+      azureFileShareSubscriptionId: pulumi.decodeOptionalInput(
+        map['azureFileShareSubscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

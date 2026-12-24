@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Association Subnet.
-class AssociationSubnet {
+class const AssociationSubnet({
   /// Association ID.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [AssociationSubnet].
-  /// [id] Association ID.
-  const AssociationSubnet({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory AssociationSubnet.fromMap(Map<String, dynamic> map) {
-    return AssociationSubnet(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

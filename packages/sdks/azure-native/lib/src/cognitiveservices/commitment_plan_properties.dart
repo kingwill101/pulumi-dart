@@ -1,58 +1,74 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'commitment_period.dart';
 
 /// Properties of Cognitive Services account commitment plan.
-class CommitmentPlanProperties {
+class const CommitmentPlanProperties({
   /// AutoRenew commitment plan.
-  final pulumi.Input<bool?>? autoRenew;
+  final pulumi.Input<bool?>? autoRenew,
+
   /// Commitment plan guid.
-  final pulumi.Input<String?>? commitmentPlanGuid;
+  final pulumi.Input<String?>? commitmentPlanGuid,
+
   /// Cognitive Services account commitment period.
-  final pulumi.Input<CommitmentPeriod?>? current;
+  final pulumi.Input<CommitmentPeriod?>? current,
+
   /// Account hosting model.
-  final pulumi.Input<dynamic>? hostingModel;
+  final pulumi.Input<dynamic>? hostingModel,
+
   /// Cognitive Services account commitment period.
-  final pulumi.Input<CommitmentPeriod?>? next;
+  final pulumi.Input<CommitmentPeriod?>? next,
+
   /// Commitment plan type.
-  final pulumi.Input<String?>? planType;
-
-  /// Creates a new [CommitmentPlanProperties].
-  /// [autoRenew] AutoRenew commitment plan.
-  /// [commitmentPlanGuid] Commitment plan guid.
-  /// [current] Cognitive Services account commitment period.
-  /// [hostingModel] Account hosting model.
-  /// [next] Cognitive Services account commitment period.
-  /// [planType] Commitment plan type.
-  const CommitmentPlanProperties({
-    this.autoRenew,
-    this.commitmentPlanGuid,
-    this.current,
-    this.hostingModel,
-    this.next,
-    this.planType,
-  });
-
+  final pulumi.Input<String?>? planType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoRenew': ?autoRenew,
       'commitmentPlanGuid': ?commitmentPlanGuid,
-      'current': ?pulumi.Input.mapOptionalInputValue<CommitmentPeriod, Map<String, dynamic>>(current, (value) => value.toMap()),
+      'current':
+          ?pulumi.Input.mapOptionalInputValue<
+            CommitmentPeriod,
+            Map<String, dynamic>
+          >(current, (value) => value.toMap()),
       'hostingModel': ?hostingModel,
-      'next': ?pulumi.Input.mapOptionalInputValue<CommitmentPeriod, Map<String, dynamic>>(next, (value) => value.toMap()),
+      'next':
+          ?pulumi.Input.mapOptionalInputValue<
+            CommitmentPeriod,
+            Map<String, dynamic>
+          >(next, (value) => value.toMap()),
       'planType': ?planType,
     };
   }
 
-  factory CommitmentPlanProperties.fromMap(Map<String, dynamic> map) {
-    return CommitmentPlanProperties(
-      autoRenew: (() { final guardedValue = map['autoRenew']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      commitmentPlanGuid: (() { final guardedValue = map['commitmentPlanGuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      current: (() { final guardedValue = map['current']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CommitmentPeriod.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      hostingModel: (() { final guardedValue = map['hostingModel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      next: (() { final guardedValue = map['next']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CommitmentPeriod.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      planType: (() { final guardedValue = map['planType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoRenew: pulumi.decodeOptionalInput(
+        map['autoRenew'],
+        pulumi.decodeBool,
+      ),
+      commitmentPlanGuid: pulumi.decodeOptionalInput(
+        map['commitmentPlanGuid'],
+        pulumi.decodeString,
+      ),
+      current: pulumi.decodeOptionalObjectInput(
+        map['current'],
+        CommitmentPeriod.fromMap,
+      ),
+      hostingModel: pulumi.decodeOptionalInput(
+        map['hostingModel'],
+        (value) => value,
+      ),
+      next: pulumi.decodeOptionalObjectInput(
+        map['next'],
+        CommitmentPeriod.fromMap,
+      ),
+      planType: pulumi.decodeOptionalInput(
+        map['planType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

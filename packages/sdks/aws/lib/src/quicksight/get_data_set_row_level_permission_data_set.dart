@@ -2,27 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataSetRowLevelPermissionDataSet {
-  final pulumi.Input<String> arn;
-  final pulumi.Input<String> formatVersion;
-  final pulumi.Input<String> namespace;
-  final pulumi.Input<String> permissionPolicy;
-  final pulumi.Input<String> status;
-
-  /// Creates a new [GetDataSetRowLevelPermissionDataSet].
-  /// [arn] Required.
-  /// [formatVersion] Required.
-  /// [namespace] Required.
-  /// [permissionPolicy] Required.
-  /// [status] Required.
-  const GetDataSetRowLevelPermissionDataSet({
-    required this.arn,
-    required this.formatVersion,
-    required this.namespace,
-    required this.permissionPolicy,
-    required this.status,
-  });
-
+class const GetDataSetRowLevelPermissionDataSet({
+  required final pulumi.Input<String> arn,
+  required final pulumi.Input<String> formatVersion,
+  required final pulumi.Input<String> namespace,
+  required final pulumi.Input<String> permissionPolicy,
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': arn,
@@ -33,13 +19,19 @@ class GetDataSetRowLevelPermissionDataSet {
     };
   }
 
-  factory GetDataSetRowLevelPermissionDataSet.fromMap(Map<String, dynamic> map) {
-    return GetDataSetRowLevelPermissionDataSet(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      formatVersion: pulumi.Input.fromValue(map['formatVersion'] as String),
-      namespace: pulumi.Input.fromValue(map['namespace'] as String),
-      permissionPolicy: pulumi.Input.fromValue(map['permissionPolicy'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      formatVersion: pulumi.decodeInput(
+        map['formatVersion'],
+        pulumi.decodeString,
+      ),
+      namespace: pulumi.decodeInput(map['namespace'], pulumi.decodeString),
+      permissionPolicy: pulumi.decodeInput(
+        map['permissionPolicy'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spaces_bucket_cors_rule.dart';
 import 'spaces_bucket_lifecycle_rule.dart';
 import 'spaces_bucket_versioning.dart';
@@ -9,61 +10,88 @@ import 'spaces_bucket_versioning.dart';
 /// The set of arguments for SpacesBucket.
 /// {@endtemplate}
 /// {@macro pulumi_index_spaces_bucket_spaces_bucket_args_doc}
-class SpacesBucketArgs {
+class const SpacesBucketArgs({
   /// Canned ACL applied on bucket creation: `private` or `public-read` (Defaults to `private`)
-  final pulumi.Input<String?>? acl;
+  final pulumi.Input<String?>? acl,
+
   /// A rule of Cross-Origin Resource Sharing (documented below).
-  final pulumi.Input<List<SpacesBucketCorsRule>?>? corsRules;
+  final pulumi.Input<List<SpacesBucketCorsRule>?>? corsRules,
+
   /// Unless `true`, the bucket will only be destroyed if empty (Defaults to `false`)
-  final pulumi.Input<bool?>? forceDestroy;
+  final pulumi.Input<bool?>? forceDestroy,
+
   /// A configuration of object lifecycle management (documented below).
-  final pulumi.Input<List<SpacesBucketLifecycleRule>?>? lifecycleRules;
+  final pulumi.Input<List<SpacesBucketLifecycleRule>?>? lifecycleRules,
+
   /// The name of the bucket
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The region where the bucket resides (Defaults to `nyc3`)
-  final pulumi.Input<dynamic>? region;
+  final pulumi.Input<dynamic>? region,
+
   /// A state of versioning (documented below)
-  final pulumi.Input<SpacesBucketVersioning?>? versioning;
-
-  /// Creates a new [SpacesBucketArgs].
-  /// [acl] Canned ACL applied on bucket creation: `private` or `public-read` (Defaults to `private`)
-  /// [corsRules] A rule of Cross-Origin Resource Sharing (documented below).
-  /// [forceDestroy] Unless `true`, the bucket will only be destroyed if empty (Defaults to `false`)
-  /// [lifecycleRules] A configuration of object lifecycle management (documented below).
-  /// [name] The name of the bucket
-  /// [region] The region where the bucket resides (Defaults to `nyc3`)
-  /// [versioning] A state of versioning (documented below)
-  const SpacesBucketArgs({
-    this.acl,
-    this.corsRules,
-    this.forceDestroy,
-    this.lifecycleRules,
-    this.name,
-    this.region,
-    this.versioning,
-  });
-
+  final pulumi.Input<SpacesBucketVersioning?>? versioning,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acl': ?acl,
-      'corsRules': ?pulumi.Input.mapOptionalInputValue<List<SpacesBucketCorsRule>, List<Map<String, dynamic>>>(corsRules, (value) => pulumi.Input.encodeList<SpacesBucketCorsRule, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'corsRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<SpacesBucketCorsRule>,
+            List<Map<String, dynamic>>
+          >(
+            corsRules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  SpacesBucketCorsRule,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'forceDestroy': ?forceDestroy,
-      'lifecycleRules': ?pulumi.Input.mapOptionalInputValue<List<SpacesBucketLifecycleRule>, List<Map<String, dynamic>>>(lifecycleRules, (value) => pulumi.Input.encodeList<SpacesBucketLifecycleRule, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'lifecycleRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<SpacesBucketLifecycleRule>,
+            List<Map<String, dynamic>>
+          >(
+            lifecycleRules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  SpacesBucketLifecycleRule,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': ?name,
       'region': ?region,
-      'versioning': ?pulumi.Input.mapOptionalInputValue<SpacesBucketVersioning, Map<String, dynamic>>(versioning, (value) => value.toMap()),
+      'versioning':
+          ?pulumi.Input.mapOptionalInputValue<
+            SpacesBucketVersioning,
+            Map<String, dynamic>
+          >(versioning, (value) => value.toMap()),
     };
   }
 
-  factory SpacesBucketArgs.fromMap(Map<String, dynamic> map) {
-    return SpacesBucketArgs(
-      acl: (() { final guardedValue = map['acl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      corsRules: (() { final guardedValue = map['corsRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<SpacesBucketCorsRule>(guardedValue, (value) => SpacesBucketCorsRule.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      forceDestroy: (() { final guardedValue = map['forceDestroy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      lifecycleRules: (() { final guardedValue = map['lifecycleRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<SpacesBucketLifecycleRule>(guardedValue, (value) => SpacesBucketLifecycleRule.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      versioning: (() { final guardedValue = map['versioning']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SpacesBucketVersioning.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acl: pulumi.decodeOptionalInput(map['acl'], pulumi.decodeString),
+      corsRules: pulumi.decodeOptionalInput(
+        map['corsRules'],
+        (value) => pulumi.decodeObjectList(value, SpacesBucketCorsRule.fromMap),
+      ),
+      forceDestroy: pulumi.decodeOptionalInput(
+        map['forceDestroy'],
+        pulumi.decodeBool,
+      ),
+      lifecycleRules: pulumi.decodeOptionalInput(
+        map['lifecycleRules'],
+        (value) =>
+            pulumi.decodeObjectList(value, SpacesBucketLifecycleRule.fromMap),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], (value) => value),
+      versioning: pulumi.decodeOptionalObjectInput(
+        map['versioning'],
+        SpacesBucketVersioning.fromMap,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getActiveDirectoryConfig.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_get_active_directory_config_args_doc}
-class GetActiveDirectoryConfigArgs {
+class const GetActiveDirectoryConfigArgs({
   /// The name of the ActiveDirectoryConfig
-  final pulumi.Input<String> activeDirectoryConfigName;
+  required final pulumi.Input<String> activeDirectoryConfigName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetActiveDirectoryConfigArgs].
-  /// [activeDirectoryConfigName] The name of the ActiveDirectoryConfig
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetActiveDirectoryConfigArgs({
-    required this.activeDirectoryConfigName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'activeDirectoryConfigName': activeDirectoryConfigName,
@@ -27,10 +20,16 @@ class GetActiveDirectoryConfigArgs {
     };
   }
 
-  factory GetActiveDirectoryConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetActiveDirectoryConfigArgs(
-      activeDirectoryConfigName: pulumi.Input.fromValue(map['activeDirectoryConfigName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activeDirectoryConfigName: pulumi.decodeInput(
+        map['activeDirectoryConfigName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

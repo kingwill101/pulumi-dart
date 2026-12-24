@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Log analytics workspace id and primary key
-class LogAnalyticsWorkspaceConfigResponse {
+class const LogAnalyticsWorkspaceConfigResponse({
   /// Azure Log Analytics workspace ID
-  final pulumi.Input<String?>? workspaceId;
-
-  /// Creates a new [LogAnalyticsWorkspaceConfigResponse].
-  /// [workspaceId] Azure Log Analytics workspace ID
-  const LogAnalyticsWorkspaceConfigResponse({
-    this.workspaceId,
-  });
-
+  final pulumi.Input<String?>? workspaceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'workspaceId': ?workspaceId,
-    };
+    return <String, dynamic>{'workspaceId': ?workspaceId};
   }
 
-  factory LogAnalyticsWorkspaceConfigResponse.fromMap(Map<String, dynamic> map) {
-    return LogAnalyticsWorkspaceConfigResponse(
-      workspaceId: (() { final guardedValue = map['workspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      workspaceId: pulumi.decodeOptionalInput(
+        map['workspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

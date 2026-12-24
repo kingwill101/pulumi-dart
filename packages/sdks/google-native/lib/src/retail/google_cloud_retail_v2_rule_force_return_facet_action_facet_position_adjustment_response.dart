@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Each facet position adjustment consists of a single attribute name (i.e. facet key) along with a specified position.
-class GoogleCloudRetailV2RuleForceReturnFacetActionFacetPositionAdjustmentResponse {
+class const GoogleCloudRetailV2RuleForceReturnFacetActionFacetPositionAdjustmentResponse({
   /// The attribute name to force return as a facet. Each attribute name should be a valid attribute name, be non-empty and contain at most 80 characters long.
-  final pulumi.Input<String> attributeName;
+  required final pulumi.Input<String> attributeName,
+
   /// This is the position in the request as explained above. It should be strictly positive be at most 100.
-  final pulumi.Input<int> position;
-
-  /// Creates a new [GoogleCloudRetailV2RuleForceReturnFacetActionFacetPositionAdjustmentResponse].
-  /// [attributeName] The attribute name to force return as a facet. Each attribute name should be a valid attribute name, be non-empty and contain at most 80 characters long.
-  /// [position] This is the position in the request as explained above. It should be strictly positive be at most 100.
-  const GoogleCloudRetailV2RuleForceReturnFacetActionFacetPositionAdjustmentResponse({
-    required this.attributeName,
-    required this.position,
-  });
-
+  required final pulumi.Input<int> position,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attributeName': attributeName,
@@ -24,10 +17,13 @@ class GoogleCloudRetailV2RuleForceReturnFacetActionFacetPositionAdjustmentRespon
     };
   }
 
-  factory GoogleCloudRetailV2RuleForceReturnFacetActionFacetPositionAdjustmentResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudRetailV2RuleForceReturnFacetActionFacetPositionAdjustmentResponse(
-      attributeName: pulumi.Input.fromValue(map['attributeName'] as String),
-      position: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['position'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributeName: pulumi.decodeInput(
+        map['attributeName'],
+        pulumi.decodeString,
+      ),
+      position: pulumi.decodeInput(map['position'], pulumi.decodeInt),
     );
   }
 }

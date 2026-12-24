@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hyper_vsite_args.dart';
 import 'hyper_vsite_state.dart';
 
@@ -237,6 +238,7 @@ import 'hyper_vsite_state.dart';
 class HyperVSite extends pulumi.CustomResource {
   /// The name which should be used for this Recovery Service. Changing this forces a new Site to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the Recovery Services Vault where the Site created. Changing this forces a new Site to be created.
   late final pulumi.Output<String> recoveryVaultId;
 
@@ -249,11 +251,11 @@ class HyperVSite extends pulumi.CustomResource {
     HyperVSiteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:siterecovery/hyperVSite:HyperVSite',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:siterecovery/hyperVSite:HyperVSite',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     recoveryVaultId = registerOutput<String>('recoveryVaultId');
   }
@@ -277,11 +279,11 @@ class HyperVSite extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:siterecovery/hyperVSite:HyperVSite',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:siterecovery/hyperVSite:HyperVSite',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     recoveryVaultId = registerOutput<String>('recoveryVaultId');
   }
@@ -295,7 +297,7 @@ class HyperVSite extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     recoveryVaultId = registerOutput<String>('recoveryVaultId');
   }
 }

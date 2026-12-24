@@ -3,7 +3,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DeviceDerivedAttribute defines a derived attribute computed via CEL.
-class DeviceDerivedAttribute {
+class const DeviceDerivedAttribute({
   /// Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
   ///
   /// The expression's input is an object named "device", which carries the same properties as in a CELDeviceSelector.
@@ -13,7 +13,8 @@ class DeviceDerivedAttribute {
   /// The expression gets evaluated after a device has passed the other selector expressions for the request in which this expression is used. This allows writing expressions that are tailored towards the specific devices being requested (for example, by assuming the device is from a certain vendor and skipping those checks).
   ///
   /// The length of the expression must be smaller or equal to 10 Ki. The cost of evaluating it is also limited based on the estimated number of logical steps; the combined cost of all derived attributes in a claim is capped by a shared CEL cost budget.
-  final pulumi.Input<String> expression;
+  required final pulumi.Input<String> expression,
+
   /// Name is the identifier for this derived attribute, used in constraints.
   ///
   /// It must be a DNS subdomain followed by a slash ("/") followed by a C identifier (e.g. "example.com/numaNode" or "derived/numaNode").
@@ -21,27 +22,16 @@ class DeviceDerivedAttribute {
   /// If the chosen name matches an existing physical attribute from a driver, the derived attribute's expression will shadow the physical attribute, and its evaluated value will be used in constraints instead. When the goal is to define a derived attribute that is only used within the ResourceClaim and not meant to shadow an existing attribute, use a domain prefix that no DRA driver should be using (e.g. "derived/myAttribute").
   ///
   /// It is not valid to define a derived attribute that isn't used in at least one constraint.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [DeviceDerivedAttribute].
-  /// [expression] Expression is a CEL expression evaluated against each candidate device. The expression must evaluate to a primitive scalar (string, integer, boolean, or semver) or a list of these scalars ([]string, []int64, []bool, []semver) to act as a virtual grouping key. Any other return type is an error and causes CEL evaluation for the device to fail.
-  /// [name] Name is the identifier for this derived attribute, used in constraints.
-  const DeviceDerivedAttribute({
-    required this.expression,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expression': expression,
-      'name': name,
-    };
+    return <String, dynamic>{'expression': expression, 'name': name};
   }
 
-  factory DeviceDerivedAttribute.fromMap(Map<String, dynamic> map) {
-    return DeviceDerivedAttribute(
-      expression: pulumi.Input.fromValue(map['expression'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

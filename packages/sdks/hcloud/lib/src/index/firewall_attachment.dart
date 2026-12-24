@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_attachment_args.dart';
 import 'firewall_attachment_state.dart';
 
@@ -865,9 +866,11 @@ class FirewallAttachment extends pulumi.CustomResource {
   /// ID of the firewall the resources
   /// should be attached to.
   late final pulumi.Output<int> firewallId;
+
   /// List of label selectors used to
   /// select resources to attach to the firewall.
   late final pulumi.Output<List<String>?> labelSelectors;
+
   /// List of Server IDs to attach to the
   /// firewall.
   late final pulumi.Output<List<int>?> serverIds;
@@ -881,14 +884,26 @@ class FirewallAttachment extends pulumi.CustomResource {
     FirewallAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/firewallAttachment:FirewallAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-        ) {
+         'hcloud:index/firewallAttachment:FirewallAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+       ) {
     firewallId = registerOutput<int>('firewallId');
-    labelSelectors = registerOutput<List<String>?>('labelSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    serverIds = registerOutput<List<int>?>('serverIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
+    labelSelectors = registerOutput<List<String>?>(
+      'labelSelectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    serverIds = registerOutput<List<int>?>(
+      'serverIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
   }
 
   /// Gets an existing [FirewallAttachment] resource's state with the given [name] and [id].
@@ -910,14 +925,26 @@ class FirewallAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/firewallAttachment:FirewallAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'hcloud:index/firewallAttachment:FirewallAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     firewallId = registerOutput<int>('firewallId');
-    labelSelectors = registerOutput<List<String>?>('labelSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    serverIds = registerOutput<List<int>?>('serverIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
+    labelSelectors = registerOutput<List<String>?>(
+      'labelSelectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    serverIds = registerOutput<List<int>?>(
+      'serverIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FirewallAttachment] resource.
@@ -930,7 +957,19 @@ class FirewallAttachment extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     firewallId = registerOutput<int>('firewallId');
-    labelSelectors = registerOutput<List<String>?>('labelSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    serverIds = registerOutput<List<int>?>('serverIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
+    labelSelectors = registerOutput<List<String>?>(
+      'labelSelectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    serverIds = registerOutput<List<int>?>(
+      'serverIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
   }
 }

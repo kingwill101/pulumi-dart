@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Payload file for inline import job payload.
-class PayloadFile {
+class const PayloadFile({
   /// The file data.
-  final pulumi.Input<String?>? data;
+  final pulumi.Input<String?>? data,
+
   /// The file name.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [PayloadFile].
-  /// [data] The file data.
-  /// [name] The file name.
-  const PayloadFile({
-    this.data,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'data': ?data,
-      'name': ?name,
-    };
+    return <String, dynamic>{'data': ?data, 'name': ?name};
   }
 
-  factory PayloadFile.fromMap(Map<String, dynamic> map) {
-    return PayloadFile(
-      data: (() { final guardedValue = map['data']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      data: pulumi.decodeOptionalInput(map['data'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

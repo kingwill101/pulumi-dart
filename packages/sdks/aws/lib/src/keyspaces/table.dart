@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'table_args.dart';
 import 'table_capacity_specification.dart';
 import 'table_client_side_timestamps.dart';
@@ -212,32 +213,46 @@ import 'table_ttl.dart';
 class Table extends pulumi.CustomResource {
   /// ARN of the table.
   late final pulumi.Output<String> arn;
+
   /// Read/write throughput capacity mode for the table. See `capacitySpecification` below.
   late final pulumi.Output<TableCapacitySpecification> capacitySpecification;
+
   /// Enables client-side timestamps for the table. By default, the setting is disabled. See `clientSideTimestamps` below.
   late final pulumi.Output<TableClientSideTimestamps?> clientSideTimestamps;
+
   /// Description of the table. See `comment` below.
   late final pulumi.Output<TableComment> comment;
+
   /// Default Time to Live setting in seconds for the table. More information can be found in the [Developer Guide](https://docs.aws.amazon.com/keyspaces/latest/devguide/TTL-how-it-works.html#ttl-howitworks_default_ttl).
   late final pulumi.Output<int?> defaultTimeToLive;
+
   /// Encryption key management for encryption at rest for the table. More information can be found in the [Developer Guide](https://docs.aws.amazon.com/keyspaces/latest/devguide/EncryptionAtRest.html). See `encryptionSpecification` below.
-  late final pulumi.Output<TableEncryptionSpecification> encryptionSpecification;
+  late final pulumi.Output<TableEncryptionSpecification>
+  encryptionSpecification;
+
   /// Name of the keyspace that the table is going to be created in.
   late final pulumi.Output<String> keyspaceName;
+
   /// Enables or disables point-in-time recovery for the table. More information can be found in the [Developer Guide](https://docs.aws.amazon.com/keyspaces/latest/devguide/PointInTimeRecovery.html). See `pointInTimeRecovery` below.
   late final pulumi.Output<TablePointInTimeRecovery> pointInTimeRecovery;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Schema of the table. See `schemaDefinition` below.
   late final pulumi.Output<TableSchemaDefinition> schemaDefinition;
+
   /// Name of the table.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> tableName;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Enables Time to Live custom settings for the table. More information can be found in the [Developer Guide](https://docs.aws.amazon.com/keyspaces/latest/devguide/TTL.html). See `ttl` below.
   late final pulumi.Output<TableTtl?> ttl;
 
@@ -245,30 +260,67 @@ class Table extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Table]. {@macro pulumi_keyspaces_table_table_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Table(
-    String name, {
-    TableArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:keyspaces/table:Table',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Table(String name, {TableArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:keyspaces/table:Table',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    capacitySpecification = registerOutput<TableCapacitySpecification>('capacitySpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableCapacitySpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientSideTimestamps = registerOutput<TableClientSideTimestamps?>('clientSideTimestamps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableClientSideTimestamps.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    comment = registerOutput<TableComment>('comment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableComment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capacitySpecification = registerOutput<TableCapacitySpecification>(
+      'capacitySpecification',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableCapacitySpecification.fromMap),
+    );
+    clientSideTimestamps = registerOutput<TableClientSideTimestamps?>(
+      'clientSideTimestamps',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableClientSideTimestamps.fromMap),
+    );
+    comment = registerOutput<TableComment>(
+      'comment',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TableComment.fromMap),
+    );
     defaultTimeToLive = registerOutput<int?>('defaultTimeToLive');
-    encryptionSpecification = registerOutput<TableEncryptionSpecification>('encryptionSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableEncryptionSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionSpecification = registerOutput<TableEncryptionSpecification>(
+      'encryptionSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TableEncryptionSpecification.fromMap,
+      ),
+    );
     keyspaceName = registerOutput<String>('keyspaceName');
-    pointInTimeRecovery = registerOutput<TablePointInTimeRecovery>('pointInTimeRecovery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TablePointInTimeRecovery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pointInTimeRecovery = registerOutput<TablePointInTimeRecovery>(
+      'pointInTimeRecovery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TablePointInTimeRecovery.fromMap),
+    );
     region = registerOutput<String>('region');
-    schemaDefinition = registerOutput<TableSchemaDefinition>('schemaDefinition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableSchemaDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schemaDefinition = registerOutput<TableSchemaDefinition>(
+      'schemaDefinition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableSchemaDefinition.fromMap),
+    );
     tableName = registerOutput<String>('tableName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    ttl = registerOutput<TableTtl?>('ttl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableTtl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    ttl = registerOutput<TableTtl?>(
+      'ttl',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TableTtl.fromMap),
+    );
   }
 
   /// Gets an existing [Table] resource's state with the given [name] and [id].
@@ -290,25 +342,65 @@ class Table extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:keyspaces/table:Table',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:keyspaces/table:Table',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    capacitySpecification = registerOutput<TableCapacitySpecification>('capacitySpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableCapacitySpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientSideTimestamps = registerOutput<TableClientSideTimestamps?>('clientSideTimestamps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableClientSideTimestamps.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    comment = registerOutput<TableComment>('comment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableComment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capacitySpecification = registerOutput<TableCapacitySpecification>(
+      'capacitySpecification',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableCapacitySpecification.fromMap),
+    );
+    clientSideTimestamps = registerOutput<TableClientSideTimestamps?>(
+      'clientSideTimestamps',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableClientSideTimestamps.fromMap),
+    );
+    comment = registerOutput<TableComment>(
+      'comment',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TableComment.fromMap),
+    );
     defaultTimeToLive = registerOutput<int?>('defaultTimeToLive');
-    encryptionSpecification = registerOutput<TableEncryptionSpecification>('encryptionSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableEncryptionSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionSpecification = registerOutput<TableEncryptionSpecification>(
+      'encryptionSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TableEncryptionSpecification.fromMap,
+      ),
+    );
     keyspaceName = registerOutput<String>('keyspaceName');
-    pointInTimeRecovery = registerOutput<TablePointInTimeRecovery>('pointInTimeRecovery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TablePointInTimeRecovery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pointInTimeRecovery = registerOutput<TablePointInTimeRecovery>(
+      'pointInTimeRecovery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TablePointInTimeRecovery.fromMap),
+    );
     region = registerOutput<String>('region');
-    schemaDefinition = registerOutput<TableSchemaDefinition>('schemaDefinition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableSchemaDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schemaDefinition = registerOutput<TableSchemaDefinition>(
+      'schemaDefinition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableSchemaDefinition.fromMap),
+    );
     tableName = registerOutput<String>('tableName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    ttl = registerOutput<TableTtl?>('ttl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableTtl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    ttl = registerOutput<TableTtl?>(
+      'ttl',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TableTtl.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Table] resource.
@@ -321,18 +413,58 @@ class Table extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    capacitySpecification = registerOutput<TableCapacitySpecification>('capacitySpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableCapacitySpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientSideTimestamps = registerOutput<TableClientSideTimestamps?>('clientSideTimestamps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableClientSideTimestamps.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    comment = registerOutput<TableComment>('comment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableComment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capacitySpecification = registerOutput<TableCapacitySpecification>(
+      'capacitySpecification',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableCapacitySpecification.fromMap),
+    );
+    clientSideTimestamps = registerOutput<TableClientSideTimestamps?>(
+      'clientSideTimestamps',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableClientSideTimestamps.fromMap),
+    );
+    comment = registerOutput<TableComment>(
+      'comment',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TableComment.fromMap),
+    );
     defaultTimeToLive = registerOutput<int?>('defaultTimeToLive');
-    encryptionSpecification = registerOutput<TableEncryptionSpecification>('encryptionSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableEncryptionSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionSpecification = registerOutput<TableEncryptionSpecification>(
+      'encryptionSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TableEncryptionSpecification.fromMap,
+      ),
+    );
     keyspaceName = registerOutput<String>('keyspaceName');
-    pointInTimeRecovery = registerOutput<TablePointInTimeRecovery>('pointInTimeRecovery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TablePointInTimeRecovery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pointInTimeRecovery = registerOutput<TablePointInTimeRecovery>(
+      'pointInTimeRecovery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TablePointInTimeRecovery.fromMap),
+    );
     region = registerOutput<String>('region');
-    schemaDefinition = registerOutput<TableSchemaDefinition>('schemaDefinition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableSchemaDefinition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schemaDefinition = registerOutput<TableSchemaDefinition>(
+      'schemaDefinition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableSchemaDefinition.fromMap),
+    );
     tableName = registerOutput<String>('tableName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    ttl = registerOutput<TableTtl?>('ttl', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableTtl.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    ttl = registerOutput<TableTtl?>(
+      'ttl',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TableTtl.fromMap),
+    );
   }
 }

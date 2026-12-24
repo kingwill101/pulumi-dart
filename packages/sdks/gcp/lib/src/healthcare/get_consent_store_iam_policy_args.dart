@@ -6,22 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConsentStoreIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_healthcare_get_consent_store_iam_policy_get_consent_store_iam_policy_args_doc}
-class GetConsentStoreIamPolicyArgs {
+class const GetConsentStoreIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> consentStoreId;
+  required final pulumi.Input<String> consentStoreId,
+
   /// Identifies the dataset addressed by this request. Must be in the format
   /// 'projects/{project}/locations/{location}/datasets/{dataset}'
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> dataset;
-
-  /// Creates a new [GetConsentStoreIamPolicyArgs].
-  /// [consentStoreId] Used to find the parent resource to bind the IAM policy to
-  /// [dataset] Identifies the dataset addressed by this request. Must be in the format
-  const GetConsentStoreIamPolicyArgs({
-    required this.consentStoreId,
-    required this.dataset,
-  });
-
+  required final pulumi.Input<String> dataset,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consentStoreId': consentStoreId,
@@ -29,10 +22,13 @@ class GetConsentStoreIamPolicyArgs {
     };
   }
 
-  factory GetConsentStoreIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetConsentStoreIamPolicyArgs(
-      consentStoreId: pulumi.Input.fromValue(map['consentStoreId'] as String),
-      dataset: pulumi.Input.fromValue(map['dataset'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consentStoreId: pulumi.decodeInput(
+        map['consentStoreId'],
+        pulumi.decodeString,
+      ),
+      dataset: pulumi.decodeInput(map['dataset'], pulumi.decodeString),
     );
   }
 }

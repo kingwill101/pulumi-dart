@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDomainMapping.
 /// {@endtemplate}
 /// {@macro pulumi_run_v1_get_domain_mapping_args_doc}
-class GetDomainMappingArgs {
-  final pulumi.Input<String> domainmappingId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDomainMappingArgs].
-  /// [domainmappingId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetDomainMappingArgs({
-    required this.domainmappingId,
-    required this.location,
-    this.project,
-  });
-
+class const GetDomainMappingArgs({
+  required final pulumi.Input<String> domainmappingId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domainmappingId': domainmappingId,
@@ -29,11 +19,14 @@ class GetDomainMappingArgs {
     };
   }
 
-  factory GetDomainMappingArgs.fromMap(Map<String, dynamic> map) {
-    return GetDomainMappingArgs(
-      domainmappingId: pulumi.Input.fromValue(map['domainmappingId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainmappingId: pulumi.decodeInput(
+        map['domainmappingId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

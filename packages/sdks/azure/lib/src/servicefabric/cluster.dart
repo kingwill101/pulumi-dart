@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_args.dart';
 import 'cluster_azure_active_directory.dart';
 import 'cluster_certificate.dart';
@@ -283,54 +284,82 @@ import 'cluster_upgrade_policy.dart';
 class Cluster extends pulumi.CustomResource {
   /// A List of one or more features which should be enabled, such as `DnsService`.
   late final pulumi.Output<List<String>?> addOnFeatures;
+
   /// An `azureActiveDirectory` block as defined below.
   late final pulumi.Output<ClusterAzureActiveDirectory?> azureActiveDirectory;
+
   /// A `certificate` block as defined below. Conflicts with `certificateCommonNames`.
   late final pulumi.Output<ClusterCertificate?> certificate;
+
   /// A `certificateCommonNames` block as defined below. Conflicts with `certificate`.
-  late final pulumi.Output<ClusterCertificateCommonNames?> certificateCommonNames;
+  late final pulumi.Output<ClusterCertificateCommonNames?>
+  certificateCommonNames;
+
   /// A `clientCertificateCommonName` block as defined below.
   ///
   /// &gt; **Note:** If Client Certificates are enabled then at a Certificate must be configured on the cluster.
-  late final pulumi.Output<List<ClusterClientCertificateCommonName>?> clientCertificateCommonNames;
+  late final pulumi.Output<List<ClusterClientCertificateCommonName>?>
+  clientCertificateCommonNames;
+
   /// One or more `clientCertificateThumbprint` blocks as defined below.
-  late final pulumi.Output<List<ClusterClientCertificateThumbprint>?> clientCertificateThumbprints;
+  late final pulumi.Output<List<ClusterClientCertificateThumbprint>?>
+  clientCertificateThumbprints;
+
   /// Required if Upgrade Mode set to `Manual`, Specifies the Version of the Cluster Code of the cluster.
   late final pulumi.Output<String> clusterCodeVersion;
+
   /// The Cluster Endpoint for this Service Fabric Cluster.
   late final pulumi.Output<String> clusterEndpoint;
+
   /// A `diagnosticsConfig` block as defined below.
   late final pulumi.Output<ClusterDiagnosticsConfig?> diagnosticsConfig;
+
   /// One or more `fabricSettings` blocks as defined below.
   late final pulumi.Output<List<ClusterFabricSetting>?> fabricSettings;
+
   /// Specifies the Azure Region where the Service Fabric Cluster should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the Management Endpoint of the cluster such as `http://example.com`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> managementEndpoint;
+
   /// The name of the Service Fabric Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `nodeType` blocks as defined below.
   late final pulumi.Output<List<ClusterNodeType>> nodeTypes;
+
   /// Specifies the Reliability Level of the Cluster. Possible values include `None`, `Bronze`, `Silver`, `Gold` and `Platinum`.
   ///
   /// &gt; **Note:** The Reliability Level of the Cluster depends on the number of nodes in the Cluster: `Platinum` requires at least 9 VM's, `Gold` requires at least 7 VM's, `Silver` requires at least 5 VM's, `Bronze` requires at least 3 VM's.
   late final pulumi.Output<String> reliabilityLevel;
+
   /// The name of the Resource Group in which the Service Fabric Cluster exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `reverseProxyCertificate` block as defined below. Conflicts with `reverseProxyCertificateCommonNames`.
-  late final pulumi.Output<ClusterReverseProxyCertificate?> reverseProxyCertificate;
+  late final pulumi.Output<ClusterReverseProxyCertificate?>
+  reverseProxyCertificate;
+
   /// A `reverseProxyCertificateCommonNames` block as defined below. Conflicts with `reverseProxyCertificate`.
-  late final pulumi.Output<ClusterReverseProxyCertificateCommonNames?> reverseProxyCertificateCommonNames;
+  late final pulumi.Output<ClusterReverseProxyCertificateCommonNames?>
+  reverseProxyCertificateCommonNames;
+
   /// Specifies the logical grouping of VMs in upgrade domains. Possible values are `Hierarchical` or `Parallel`.
   late final pulumi.Output<String?> serviceFabricZonalUpgradeMode;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies the Upgrade Mode of the cluster. Possible values are `Automatic` or `Manual`.
   late final pulumi.Output<String> upgradeMode;
+
   /// A `upgradePolicy` block as defined below.
   late final pulumi.Output<ClusterUpgradePolicy?> upgradePolicy;
+
   /// Specifies the Image expected for the Service Fabric Cluster, such as `Windows`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> vmImage;
+
   /// Specifies the upgrade mode for the virtual machine scale set updates that happen in all availability zones at once. Possible values are `Hierarchical` or `Parallel`.
   late final pulumi.Output<String?> vmssZonalUpgradeMode;
 
@@ -343,33 +372,114 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:servicefabric/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    addOnFeatures = registerOutput<List<String>?>('addOnFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    azureActiveDirectory = registerOutput<ClusterAzureActiveDirectory?>('azureActiveDirectory', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAzureActiveDirectory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    certificate = registerOutput<ClusterCertificate?>('certificate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterCertificate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    certificateCommonNames = registerOutput<ClusterCertificateCommonNames?>('certificateCommonNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterCertificateCommonNames.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientCertificateCommonNames = registerOutput<List<ClusterClientCertificateCommonName>?>('clientCertificateCommonNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterClientCertificateCommonName>(guardedValue, (value) => ClusterClientCertificateCommonName.fromMap((value as Map).cast<String, dynamic>())); });
-    clientCertificateThumbprints = registerOutput<List<ClusterClientCertificateThumbprint>?>('clientCertificateThumbprints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterClientCertificateThumbprint>(guardedValue, (value) => ClusterClientCertificateThumbprint.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:servicefabric/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    addOnFeatures = registerOutput<List<String>?>(
+      'addOnFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    azureActiveDirectory = registerOutput<ClusterAzureActiveDirectory?>(
+      'azureActiveDirectory',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterAzureActiveDirectory.fromMap),
+    );
+    certificate = registerOutput<ClusterCertificate?>(
+      'certificate',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterCertificate.fromMap),
+    );
+    certificateCommonNames = registerOutput<ClusterCertificateCommonNames?>(
+      'certificateCommonNames',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterCertificateCommonNames.fromMap,
+      ),
+    );
+    clientCertificateCommonNames =
+        registerOutput<List<ClusterClientCertificateCommonName>?>(
+          'clientCertificateCommonNames',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ClusterClientCertificateCommonName.fromMap,
+            ),
+          ),
+        );
+    clientCertificateThumbprints =
+        registerOutput<List<ClusterClientCertificateThumbprint>?>(
+          'clientCertificateThumbprints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ClusterClientCertificateThumbprint.fromMap,
+            ),
+          ),
+        );
     clusterCodeVersion = registerOutput<String>('clusterCodeVersion');
     clusterEndpoint = registerOutput<String>('clusterEndpoint');
-    diagnosticsConfig = registerOutput<ClusterDiagnosticsConfig?>('diagnosticsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterDiagnosticsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fabricSettings = registerOutput<List<ClusterFabricSetting>?>('fabricSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterFabricSetting>(guardedValue, (value) => ClusterFabricSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    diagnosticsConfig = registerOutput<ClusterDiagnosticsConfig?>(
+      'diagnosticsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterDiagnosticsConfig.fromMap),
+    );
+    fabricSettings = registerOutput<List<ClusterFabricSetting>?>(
+      'fabricSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterFabricSetting.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     managementEndpoint = registerOutput<String>('managementEndpoint');
     this.name = registerOutput<String>('name');
-    nodeTypes = registerOutput<List<ClusterNodeType>>('nodeTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterNodeType>(guardedValue, (value) => ClusterNodeType.fromMap((value as Map).cast<String, dynamic>())); });
+    nodeTypes = registerOutput<List<ClusterNodeType>>(
+      'nodeTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterNodeType.fromMap),
+      ),
+    );
     reliabilityLevel = registerOutput<String>('reliabilityLevel');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    reverseProxyCertificate = registerOutput<ClusterReverseProxyCertificate?>('reverseProxyCertificate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterReverseProxyCertificate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    reverseProxyCertificateCommonNames = registerOutput<ClusterReverseProxyCertificateCommonNames?>('reverseProxyCertificateCommonNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterReverseProxyCertificateCommonNames.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    serviceFabricZonalUpgradeMode = registerOutput<String?>('serviceFabricZonalUpgradeMode');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    reverseProxyCertificate = registerOutput<ClusterReverseProxyCertificate?>(
+      'reverseProxyCertificate',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterReverseProxyCertificate.fromMap,
+      ),
+    );
+    reverseProxyCertificateCommonNames =
+        registerOutput<ClusterReverseProxyCertificateCommonNames?>(
+          'reverseProxyCertificateCommonNames',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterReverseProxyCertificateCommonNames.fromMap,
+          ),
+        );
+    serviceFabricZonalUpgradeMode = registerOutput<String?>(
+      'serviceFabricZonalUpgradeMode',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     upgradeMode = registerOutput<String>('upgradeMode');
-    upgradePolicy = registerOutput<ClusterUpgradePolicy?>('upgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    upgradePolicy = registerOutput<ClusterUpgradePolicy?>(
+      'upgradePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterUpgradePolicy.fromMap),
+    );
     vmImage = registerOutput<String>('vmImage');
     vmssZonalUpgradeMode = registerOutput<String?>('vmssZonalUpgradeMode');
   }
@@ -393,33 +503,114 @@ class Cluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:servicefabric/cluster:Cluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    addOnFeatures = registerOutput<List<String>?>('addOnFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    azureActiveDirectory = registerOutput<ClusterAzureActiveDirectory?>('azureActiveDirectory', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAzureActiveDirectory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    certificate = registerOutput<ClusterCertificate?>('certificate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterCertificate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    certificateCommonNames = registerOutput<ClusterCertificateCommonNames?>('certificateCommonNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterCertificateCommonNames.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientCertificateCommonNames = registerOutput<List<ClusterClientCertificateCommonName>?>('clientCertificateCommonNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterClientCertificateCommonName>(guardedValue, (value) => ClusterClientCertificateCommonName.fromMap((value as Map).cast<String, dynamic>())); });
-    clientCertificateThumbprints = registerOutput<List<ClusterClientCertificateThumbprint>?>('clientCertificateThumbprints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterClientCertificateThumbprint>(guardedValue, (value) => ClusterClientCertificateThumbprint.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:servicefabric/cluster:Cluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    addOnFeatures = registerOutput<List<String>?>(
+      'addOnFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    azureActiveDirectory = registerOutput<ClusterAzureActiveDirectory?>(
+      'azureActiveDirectory',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterAzureActiveDirectory.fromMap),
+    );
+    certificate = registerOutput<ClusterCertificate?>(
+      'certificate',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterCertificate.fromMap),
+    );
+    certificateCommonNames = registerOutput<ClusterCertificateCommonNames?>(
+      'certificateCommonNames',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterCertificateCommonNames.fromMap,
+      ),
+    );
+    clientCertificateCommonNames =
+        registerOutput<List<ClusterClientCertificateCommonName>?>(
+          'clientCertificateCommonNames',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ClusterClientCertificateCommonName.fromMap,
+            ),
+          ),
+        );
+    clientCertificateThumbprints =
+        registerOutput<List<ClusterClientCertificateThumbprint>?>(
+          'clientCertificateThumbprints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ClusterClientCertificateThumbprint.fromMap,
+            ),
+          ),
+        );
     clusterCodeVersion = registerOutput<String>('clusterCodeVersion');
     clusterEndpoint = registerOutput<String>('clusterEndpoint');
-    diagnosticsConfig = registerOutput<ClusterDiagnosticsConfig?>('diagnosticsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterDiagnosticsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fabricSettings = registerOutput<List<ClusterFabricSetting>?>('fabricSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterFabricSetting>(guardedValue, (value) => ClusterFabricSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    diagnosticsConfig = registerOutput<ClusterDiagnosticsConfig?>(
+      'diagnosticsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterDiagnosticsConfig.fromMap),
+    );
+    fabricSettings = registerOutput<List<ClusterFabricSetting>?>(
+      'fabricSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterFabricSetting.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     managementEndpoint = registerOutput<String>('managementEndpoint');
     this.name = registerOutput<String>('name');
-    nodeTypes = registerOutput<List<ClusterNodeType>>('nodeTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterNodeType>(guardedValue, (value) => ClusterNodeType.fromMap((value as Map).cast<String, dynamic>())); });
+    nodeTypes = registerOutput<List<ClusterNodeType>>(
+      'nodeTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterNodeType.fromMap),
+      ),
+    );
     reliabilityLevel = registerOutput<String>('reliabilityLevel');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    reverseProxyCertificate = registerOutput<ClusterReverseProxyCertificate?>('reverseProxyCertificate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterReverseProxyCertificate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    reverseProxyCertificateCommonNames = registerOutput<ClusterReverseProxyCertificateCommonNames?>('reverseProxyCertificateCommonNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterReverseProxyCertificateCommonNames.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    serviceFabricZonalUpgradeMode = registerOutput<String?>('serviceFabricZonalUpgradeMode');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    reverseProxyCertificate = registerOutput<ClusterReverseProxyCertificate?>(
+      'reverseProxyCertificate',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterReverseProxyCertificate.fromMap,
+      ),
+    );
+    reverseProxyCertificateCommonNames =
+        registerOutput<ClusterReverseProxyCertificateCommonNames?>(
+          'reverseProxyCertificateCommonNames',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterReverseProxyCertificateCommonNames.fromMap,
+          ),
+        );
+    serviceFabricZonalUpgradeMode = registerOutput<String?>(
+      'serviceFabricZonalUpgradeMode',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     upgradeMode = registerOutput<String>('upgradeMode');
-    upgradePolicy = registerOutput<ClusterUpgradePolicy?>('upgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    upgradePolicy = registerOutput<ClusterUpgradePolicy?>(
+      'upgradePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterUpgradePolicy.fromMap),
+    );
     vmImage = registerOutput<String>('vmImage');
     vmssZonalUpgradeMode = registerOutput<String?>('vmssZonalUpgradeMode');
   }
@@ -433,28 +624,109 @@ class Cluster extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    addOnFeatures = registerOutput<List<String>?>('addOnFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    azureActiveDirectory = registerOutput<ClusterAzureActiveDirectory?>('azureActiveDirectory', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterAzureActiveDirectory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    certificate = registerOutput<ClusterCertificate?>('certificate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterCertificate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    certificateCommonNames = registerOutput<ClusterCertificateCommonNames?>('certificateCommonNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterCertificateCommonNames.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientCertificateCommonNames = registerOutput<List<ClusterClientCertificateCommonName>?>('clientCertificateCommonNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterClientCertificateCommonName>(guardedValue, (value) => ClusterClientCertificateCommonName.fromMap((value as Map).cast<String, dynamic>())); });
-    clientCertificateThumbprints = registerOutput<List<ClusterClientCertificateThumbprint>?>('clientCertificateThumbprints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterClientCertificateThumbprint>(guardedValue, (value) => ClusterClientCertificateThumbprint.fromMap((value as Map).cast<String, dynamic>())); });
+    addOnFeatures = registerOutput<List<String>?>(
+      'addOnFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    azureActiveDirectory = registerOutput<ClusterAzureActiveDirectory?>(
+      'azureActiveDirectory',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterAzureActiveDirectory.fromMap),
+    );
+    certificate = registerOutput<ClusterCertificate?>(
+      'certificate',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterCertificate.fromMap),
+    );
+    certificateCommonNames = registerOutput<ClusterCertificateCommonNames?>(
+      'certificateCommonNames',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterCertificateCommonNames.fromMap,
+      ),
+    );
+    clientCertificateCommonNames =
+        registerOutput<List<ClusterClientCertificateCommonName>?>(
+          'clientCertificateCommonNames',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ClusterClientCertificateCommonName.fromMap,
+            ),
+          ),
+        );
+    clientCertificateThumbprints =
+        registerOutput<List<ClusterClientCertificateThumbprint>?>(
+          'clientCertificateThumbprints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ClusterClientCertificateThumbprint.fromMap,
+            ),
+          ),
+        );
     clusterCodeVersion = registerOutput<String>('clusterCodeVersion');
     clusterEndpoint = registerOutput<String>('clusterEndpoint');
-    diagnosticsConfig = registerOutput<ClusterDiagnosticsConfig?>('diagnosticsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterDiagnosticsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fabricSettings = registerOutput<List<ClusterFabricSetting>?>('fabricSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterFabricSetting>(guardedValue, (value) => ClusterFabricSetting.fromMap((value as Map).cast<String, dynamic>())); });
+    diagnosticsConfig = registerOutput<ClusterDiagnosticsConfig?>(
+      'diagnosticsConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterDiagnosticsConfig.fromMap),
+    );
+    fabricSettings = registerOutput<List<ClusterFabricSetting>?>(
+      'fabricSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterFabricSetting.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
     managementEndpoint = registerOutput<String>('managementEndpoint');
-    this.name = registerOutput<String>('name');
-    nodeTypes = registerOutput<List<ClusterNodeType>>('nodeTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ClusterNodeType>(guardedValue, (value) => ClusterNodeType.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    nodeTypes = registerOutput<List<ClusterNodeType>>(
+      'nodeTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ClusterNodeType.fromMap),
+      ),
+    );
     reliabilityLevel = registerOutput<String>('reliabilityLevel');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    reverseProxyCertificate = registerOutput<ClusterReverseProxyCertificate?>('reverseProxyCertificate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterReverseProxyCertificate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    reverseProxyCertificateCommonNames = registerOutput<ClusterReverseProxyCertificateCommonNames?>('reverseProxyCertificateCommonNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterReverseProxyCertificateCommonNames.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    serviceFabricZonalUpgradeMode = registerOutput<String?>('serviceFabricZonalUpgradeMode');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    reverseProxyCertificate = registerOutput<ClusterReverseProxyCertificate?>(
+      'reverseProxyCertificate',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ClusterReverseProxyCertificate.fromMap,
+      ),
+    );
+    reverseProxyCertificateCommonNames =
+        registerOutput<ClusterReverseProxyCertificateCommonNames?>(
+          'reverseProxyCertificateCommonNames',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClusterReverseProxyCertificateCommonNames.fromMap,
+          ),
+        );
+    serviceFabricZonalUpgradeMode = registerOutput<String?>(
+      'serviceFabricZonalUpgradeMode',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     upgradeMode = registerOutput<String>('upgradeMode');
-    upgradePolicy = registerOutput<ClusterUpgradePolicy?>('upgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    upgradePolicy = registerOutput<ClusterUpgradePolicy?>(
+      'upgradePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterUpgradePolicy.fromMap),
+    );
     vmImage = registerOutput<String>('vmImage');
     vmssZonalUpgradeMode = registerOutput<String?>('vmssZonalUpgradeMode');
   }

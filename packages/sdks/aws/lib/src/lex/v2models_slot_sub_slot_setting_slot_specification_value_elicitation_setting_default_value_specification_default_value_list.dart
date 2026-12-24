@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsSlotSubSlotSettingSlotSpecificationValueElicitationSettingDefaultValueSpecificationDefaultValueList {
+class const V2modelsSlotSubSlotSettingSlotSpecificationValueElicitationSettingDefaultValueSpecificationDefaultValueList({
   /// Default value to use when a user doesn't provide a value for a slot.
-  final pulumi.Input<String> defaultValue;
-
-  /// Creates a new [V2modelsSlotSubSlotSettingSlotSpecificationValueElicitationSettingDefaultValueSpecificationDefaultValueList].
-  /// [defaultValue] Default value to use when a user doesn't provide a value for a slot.
-  const V2modelsSlotSubSlotSettingSlotSpecificationValueElicitationSettingDefaultValueSpecificationDefaultValueList({
-    required this.defaultValue,
-  });
-
+  required final pulumi.Input<String> defaultValue,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'defaultValue': defaultValue,
-    };
+    return <String, dynamic>{'defaultValue': defaultValue};
   }
 
-  factory V2modelsSlotSubSlotSettingSlotSpecificationValueElicitationSettingDefaultValueSpecificationDefaultValueList.fromMap(Map<String, dynamic> map) {
-    return V2modelsSlotSubSlotSettingSlotSpecificationValueElicitationSettingDefaultValueSpecificationDefaultValueList(
-      defaultValue: pulumi.Input.fromValue(map['defaultValue'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultValue: pulumi.decodeInput(
+        map['defaultValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

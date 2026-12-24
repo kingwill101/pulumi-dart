@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LinkAggregationGroupRateLimiterStatus {
+class const LinkAggregationGroupRateLimiterStatus({
   /// Number of rate limiters currently in use.
-  final pulumi.Input<int?>? inUse;
+  final pulumi.Input<int?>? inUse,
+
   /// Maximum number of rate limiters allowed on the LAG.
-  final pulumi.Input<int?>? maxAllowed;
+  final pulumi.Input<int?>? maxAllowed,
+
   /// Number of rate limiters remaining (available).
-  final pulumi.Input<int?>? remaining;
+  final pulumi.Input<int?>? remaining,
+
   /// Total bandwidth allocated across all rate limiters.
-  final pulumi.Input<String?>? totalBandwidth;
-
-  /// Creates a new [LinkAggregationGroupRateLimiterStatus].
-  /// [inUse] Number of rate limiters currently in use.
-  /// [maxAllowed] Maximum number of rate limiters allowed on the LAG.
-  /// [remaining] Number of rate limiters remaining (available).
-  /// [totalBandwidth] Total bandwidth allocated across all rate limiters.
-  const LinkAggregationGroupRateLimiterStatus({
-    this.inUse,
-    this.maxAllowed,
-    this.remaining,
-    this.totalBandwidth,
-  });
-
+  final pulumi.Input<String?>? totalBandwidth,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inUse': ?inUse,
@@ -33,12 +24,18 @@ class LinkAggregationGroupRateLimiterStatus {
     };
   }
 
-  factory LinkAggregationGroupRateLimiterStatus.fromMap(Map<String, dynamic> map) {
-    return LinkAggregationGroupRateLimiterStatus(
-      inUse: (() { final guardedValue = map['inUse']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxAllowed: (() { final guardedValue = map['maxAllowed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      remaining: (() { final guardedValue = map['remaining']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      totalBandwidth: (() { final guardedValue = map['totalBandwidth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inUse: pulumi.decodeOptionalInput(map['inUse'], pulumi.decodeInt),
+      maxAllowed: pulumi.decodeOptionalInput(
+        map['maxAllowed'],
+        pulumi.decodeInt,
+      ),
+      remaining: pulumi.decodeOptionalInput(map['remaining'], pulumi.decodeInt),
+      totalBandwidth: pulumi.decodeOptionalInput(
+        map['totalBandwidth'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,34 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pipeline_reference_response.dart';
 
 /// Pipeline that needs to be triggered with the given parameters.
-class TriggerPipelineReferenceResponse {
+class const TriggerPipelineReferenceResponse({
   /// Pipeline parameters.
-  final pulumi.Input<dynamic>? parameters;
+  final pulumi.Input<dynamic>? parameters,
+
   /// Pipeline reference.
-  final pulumi.Input<PipelineReferenceResponse?>? pipelineReference;
-
-  /// Creates a new [TriggerPipelineReferenceResponse].
-  /// [parameters] Pipeline parameters.
-  /// [pipelineReference] Pipeline reference.
-  const TriggerPipelineReferenceResponse({
-    this.parameters,
-    this.pipelineReference,
-  });
-
+  final pulumi.Input<PipelineReferenceResponse?>? pipelineReference,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'parameters': ?parameters,
-      'pipelineReference': ?pulumi.Input.mapOptionalInputValue<PipelineReferenceResponse, Map<String, dynamic>>(pipelineReference, (value) => value.toMap()),
+      'pipelineReference':
+          ?pulumi.Input.mapOptionalInputValue<
+            PipelineReferenceResponse,
+            Map<String, dynamic>
+          >(pipelineReference, (value) => value.toMap()),
     };
   }
 
-  factory TriggerPipelineReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return TriggerPipelineReferenceResponse(
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      pipelineReference: (() { final guardedValue = map['pipelineReference']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PipelineReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => value,
+      ),
+      pipelineReference: pulumi.decodeOptionalObjectInput(
+        map['pipelineReference'],
+        PipelineReferenceResponse.fromMap,
+      ),
     );
   }
 }

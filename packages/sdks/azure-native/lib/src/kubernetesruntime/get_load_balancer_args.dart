@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLoadBalancer.
 /// {@endtemplate}
 /// {@macro pulumi_kubernetesruntime_get_load_balancer_args_doc}
-class GetLoadBalancerArgs {
+class const GetLoadBalancerArgs({
   /// The name of the LoadBalancer
-  final pulumi.Input<String> loadBalancerName;
+  required final pulumi.Input<String> loadBalancerName,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
-
-  /// Creates a new [GetLoadBalancerArgs].
-  /// [loadBalancerName] The name of the LoadBalancer
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  const GetLoadBalancerArgs({
-    required this.loadBalancerName,
-    required this.resourceUri,
-  });
-
+  required final pulumi.Input<String> resourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'loadBalancerName': loadBalancerName,
@@ -27,10 +20,13 @@ class GetLoadBalancerArgs {
     };
   }
 
-  factory GetLoadBalancerArgs.fromMap(Map<String, dynamic> map) {
-    return GetLoadBalancerArgs(
-      loadBalancerName: pulumi.Input.fromValue(map['loadBalancerName'] as String),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      loadBalancerName: pulumi.decodeInput(
+        map['loadBalancerName'],
+        pulumi.decodeString,
+      ),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
     );
   }
 }

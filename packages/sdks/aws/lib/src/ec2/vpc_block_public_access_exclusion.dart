@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_block_public_access_exclusion_args.dart';
 import 'vpc_block_public_access_exclusion_state.dart';
 import 'vpc_block_public_access_exclusion_timeouts.dart';
@@ -345,17 +346,23 @@ class VpcBlockPublicAccessExclusion extends pulumi.CustomResource {
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> internetGatewayExclusionMode;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN the excluded resource.
   late final pulumi.Output<String> resourceArn;
+
   /// ID of the subnet to which this exclusion applies. Either this or the vpcId needs to be provided.
   late final pulumi.Output<String?> subnetId;
+
   /// Map of tags to assign to the exclusion. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<VpcBlockPublicAccessExclusionTimeouts?> timeouts;
+
   /// ID of the VPC to which this exclusion applies. Either this or the subnetId needs to be provided.
   late final pulumi.Output<String?> vpcId;
 
@@ -368,18 +375,38 @@ class VpcBlockPublicAccessExclusion extends pulumi.CustomResource {
     VpcBlockPublicAccessExclusionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcBlockPublicAccessExclusion:VpcBlockPublicAccessExclusion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    internetGatewayExclusionMode = registerOutput<String>('internetGatewayExclusionMode');
+         'aws:ec2/vpcBlockPublicAccessExclusion:VpcBlockPublicAccessExclusion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    internetGatewayExclusionMode = registerOutput<String>(
+      'internetGatewayExclusionMode',
+    );
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
     subnetId = registerOutput<String?>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<VpcBlockPublicAccessExclusionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcBlockPublicAccessExclusionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<VpcBlockPublicAccessExclusionTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcBlockPublicAccessExclusionTimeouts.fromMap,
+      ),
+    );
     vpcId = registerOutput<String?>('vpcId');
   }
 
@@ -402,18 +429,38 @@ class VpcBlockPublicAccessExclusion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcBlockPublicAccessExclusion:VpcBlockPublicAccessExclusion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    internetGatewayExclusionMode = registerOutput<String>('internetGatewayExclusionMode');
+         'aws:ec2/vpcBlockPublicAccessExclusion:VpcBlockPublicAccessExclusion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    internetGatewayExclusionMode = registerOutput<String>(
+      'internetGatewayExclusionMode',
+    );
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
     subnetId = registerOutput<String?>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<VpcBlockPublicAccessExclusionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcBlockPublicAccessExclusionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<VpcBlockPublicAccessExclusionTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcBlockPublicAccessExclusionTimeouts.fromMap,
+      ),
+    );
     vpcId = registerOutput<String?>('vpcId');
   }
 
@@ -426,13 +473,33 @@ class VpcBlockPublicAccessExclusion extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    internetGatewayExclusionMode = registerOutput<String>('internetGatewayExclusionMode');
+    internetGatewayExclusionMode = registerOutput<String>(
+      'internetGatewayExclusionMode',
+    );
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
     subnetId = registerOutput<String?>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<VpcBlockPublicAccessExclusionTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcBlockPublicAccessExclusionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<VpcBlockPublicAccessExclusionTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VpcBlockPublicAccessExclusionTimeouts.fromMap,
+      ),
+    );
     vpcId = registerOutput<String?>('vpcId');
   }
 }

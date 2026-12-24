@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'flowlet_data_flow_args.dart';
 import 'flowlet_data_flow_sink.dart';
 import 'flowlet_data_flow_source.dart';
@@ -1175,24 +1176,34 @@ import 'flowlet_data_flow_transformation.dart';
 class FlowletDataFlow extends pulumi.CustomResource {
   /// List of tags that can be used for describing the Data Factory Flowlet Data Flow.
   late final pulumi.Output<List<String>?> annotations;
+
   /// The ID of Data Factory in which to associate the Data Flow with. Changing this forces a new resource.
   late final pulumi.Output<String> dataFactoryId;
+
   /// The description for the Data Factory Flowlet Data Flow.
   late final pulumi.Output<String?> description;
+
   /// The folder that this Data Flow is in. If not specified, the Data Flow will appear at the root level.
   late final pulumi.Output<String?> folder;
+
   /// Specifies the name of the Data Factory Flowlet Data Flow. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The script for the Data Factory Flowlet Data Flow.
   late final pulumi.Output<String?> script;
+
   /// The script lines for the Data Factory Flowlet Data Flow.
   late final pulumi.Output<List<String>?> scriptLines;
+
   /// One or more `sink` blocks as defined below.
   late final pulumi.Output<List<FlowletDataFlowSink>?> sinks;
+
   /// One or more `source` blocks as defined below.
   late final pulumi.Output<List<FlowletDataFlowSource>?> sources;
+
   /// One or more `transformation` blocks as defined below.
-  late final pulumi.Output<List<FlowletDataFlowTransformation>?> transformations_;
+  late final pulumi.Output<List<FlowletDataFlowTransformation>?>
+  transformations_;
 
   /// Creates a new [FlowletDataFlow].
   /// [name] The Pulumi resource name.
@@ -1203,21 +1214,55 @@ class FlowletDataFlow extends pulumi.CustomResource {
     FlowletDataFlowArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/flowletDataFlow:FlowletDataFlow',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:datafactory/flowletDataFlow:FlowletDataFlow',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     folder = registerOutput<String?>('folder');
     this.name = registerOutput<String>('name');
     script = registerOutput<String?>('script');
-    scriptLines = registerOutput<List<String>?>('scriptLines', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sinks = registerOutput<List<FlowletDataFlowSink>?>('sinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowletDataFlowSink>(guardedValue, (value) => FlowletDataFlowSink.fromMap((value as Map).cast<String, dynamic>())); });
-    sources = registerOutput<List<FlowletDataFlowSource>?>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowletDataFlowSource>(guardedValue, (value) => FlowletDataFlowSource.fromMap((value as Map).cast<String, dynamic>())); });
-    transformations_ = registerOutput<List<FlowletDataFlowTransformation>?>('transformations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowletDataFlowTransformation>(guardedValue, (value) => FlowletDataFlowTransformation.fromMap((value as Map).cast<String, dynamic>())); });
+    scriptLines = registerOutput<List<String>?>(
+      'scriptLines',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sinks = registerOutput<List<FlowletDataFlowSink>?>(
+      'sinks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FlowletDataFlowSink.fromMap),
+      ),
+    );
+    sources = registerOutput<List<FlowletDataFlowSource>?>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FlowletDataFlowSource.fromMap),
+      ),
+    );
+    transformations_ = registerOutput<List<FlowletDataFlowTransformation>?>(
+      'transformations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FlowletDataFlowTransformation.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [FlowletDataFlow] resource's state with the given [name] and [id].
@@ -1239,21 +1284,55 @@ class FlowletDataFlow extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:datafactory/flowletDataFlow:FlowletDataFlow',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:datafactory/flowletDataFlow:FlowletDataFlow',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     folder = registerOutput<String?>('folder');
     this.name = registerOutput<String>('name');
     script = registerOutput<String?>('script');
-    scriptLines = registerOutput<List<String>?>('scriptLines', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sinks = registerOutput<List<FlowletDataFlowSink>?>('sinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowletDataFlowSink>(guardedValue, (value) => FlowletDataFlowSink.fromMap((value as Map).cast<String, dynamic>())); });
-    sources = registerOutput<List<FlowletDataFlowSource>?>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowletDataFlowSource>(guardedValue, (value) => FlowletDataFlowSource.fromMap((value as Map).cast<String, dynamic>())); });
-    transformations_ = registerOutput<List<FlowletDataFlowTransformation>?>('transformations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowletDataFlowTransformation>(guardedValue, (value) => FlowletDataFlowTransformation.fromMap((value as Map).cast<String, dynamic>())); });
+    scriptLines = registerOutput<List<String>?>(
+      'scriptLines',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sinks = registerOutput<List<FlowletDataFlowSink>?>(
+      'sinks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FlowletDataFlowSink.fromMap),
+      ),
+    );
+    sources = registerOutput<List<FlowletDataFlowSource>?>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FlowletDataFlowSource.fromMap),
+      ),
+    );
+    transformations_ = registerOutput<List<FlowletDataFlowTransformation>?>(
+      'transformations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FlowletDataFlowTransformation.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FlowletDataFlow] resource.
@@ -1265,15 +1344,49 @@ class FlowletDataFlow extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    annotations = registerOutput<List<String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    annotations = registerOutput<List<String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     dataFactoryId = registerOutput<String>('dataFactoryId');
     description = registerOutput<String?>('description');
     folder = registerOutput<String?>('folder');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     script = registerOutput<String?>('script');
-    scriptLines = registerOutput<List<String>?>('scriptLines', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sinks = registerOutput<List<FlowletDataFlowSink>?>('sinks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowletDataFlowSink>(guardedValue, (value) => FlowletDataFlowSink.fromMap((value as Map).cast<String, dynamic>())); });
-    sources = registerOutput<List<FlowletDataFlowSource>?>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowletDataFlowSource>(guardedValue, (value) => FlowletDataFlowSource.fromMap((value as Map).cast<String, dynamic>())); });
-    transformations_ = registerOutput<List<FlowletDataFlowTransformation>?>('transformations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowletDataFlowTransformation>(guardedValue, (value) => FlowletDataFlowTransformation.fromMap((value as Map).cast<String, dynamic>())); });
+    scriptLines = registerOutput<List<String>?>(
+      'scriptLines',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sinks = registerOutput<List<FlowletDataFlowSink>?>(
+      'sinks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FlowletDataFlowSink.fromMap),
+      ),
+    );
+    sources = registerOutput<List<FlowletDataFlowSource>?>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FlowletDataFlowSource.fromMap),
+      ),
+    );
+    transformations_ = registerOutput<List<FlowletDataFlowTransformation>?>(
+      'transformations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FlowletDataFlowTransformation.fromMap,
+        ),
+      ),
+    );
   }
 }

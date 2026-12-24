@@ -1,54 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getProject.
-class GetProjectResult {
-  final bool? autoCreateNetwork;
-  final String? billingAccount;
-  final String? deletionPolicy;
-  final Map<String, String>? effectiveLabels;
-  final String? folderId;
+class const GetProjectResult({
+  final bool? autoCreateNetwork,
+  final String? billingAccount,
+  final String? deletionPolicy,
+  final Map<String, String>? effectiveLabels,
+  final String? folderId,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final Map<String, String>? labels;
-  final String? name;
+  final String? id,
+  final Map<String, String>? labels,
+  final String? name,
+
   /// The numeric identifier of the project.
-  final String? number;
-  final String? orgId;
-  final String? projectId;
-  final Map<String, String>? pulumiLabels;
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetProjectResult].
-  /// [autoCreateNetwork] Optional.
-  /// [billingAccount] Optional.
-  /// [deletionPolicy] Optional.
-  /// [effectiveLabels] Optional.
-  /// [folderId] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [labels] Optional.
-  /// [name] Optional.
-  /// [number] The numeric identifier of the project.
-  /// [orgId] Optional.
-  /// [projectId] Optional.
-  /// [pulumiLabels] Optional.
-  /// [tags] Optional.
-  const GetProjectResult({
-    this.autoCreateNetwork,
-    this.billingAccount,
-    this.deletionPolicy,
-    this.effectiveLabels,
-    this.folderId,
-    this.id,
-    this.labels,
-    this.name,
-    this.number,
-    this.orgId,
-    this.projectId,
-    this.pulumiLabels,
-    this.tags,
-  });
-
+  final String? number,
+  final String? orgId,
+  final String? projectId,
+  final Map<String, String>? pulumiLabels,
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoCreateNetwork': ?autoCreateNetwork,
@@ -67,21 +40,42 @@ class GetProjectResult {
     };
   }
 
-  factory GetProjectResult.fromMap(Map<String, dynamic> map) {
-    return GetProjectResult(
-      autoCreateNetwork: (() { final guardedValue = map['autoCreateNetwork']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      billingAccount: (() { final guardedValue = map['billingAccount']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      effectiveLabels: (() { final guardedValue = map['effectiveLabels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      folderId: (() { final guardedValue = map['folderId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      number: (() { final guardedValue = map['number']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      orgId: (() { final guardedValue = map['orgId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      projectId: (() { final guardedValue = map['projectId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      pulumiLabels: (() { final guardedValue = map['pulumiLabels']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoCreateNetwork: pulumi.decodeOptional(
+        map['autoCreateNetwork'],
+        pulumi.decodeBool,
+      ),
+      billingAccount: pulumi.decodeOptional(
+        map['billingAccount'],
+        pulumi.decodeString,
+      ),
+      deletionPolicy: pulumi.decodeOptional(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      effectiveLabels: pulumi.decodeOptional(
+        map['effectiveLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      folderId: pulumi.decodeOptional(map['folderId'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      number: pulumi.decodeOptional(map['number'], pulumi.decodeString),
+      orgId: pulumi.decodeOptional(map['orgId'], pulumi.decodeString),
+      projectId: pulumi.decodeOptional(map['projectId'], pulumi.decodeString),
+      pulumiLabels: pulumi.decodeOptional(
+        map['pulumiLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

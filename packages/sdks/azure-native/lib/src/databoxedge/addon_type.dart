@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Addon type.
-enum AddonType implements pulumi.PulumiEnum<String> {
+enum AddonType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueIotEdge("IotEdge"),
   valueArcForKubernetes("ArcForKubernetes");
 
-  const AddonType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AddonType fromValue(String value) {
-    for (final item in AddonType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AddonType value: $value');
-  }
+  static AddonType fromValue(String value) => switch (value) {
+    "IotEdge" => .valueIotEdge,
+    "ArcForKubernetes" => .valueArcForKubernetes,
+    _ => throw ArgumentError('Unknown AddonType value: $value'),
+  };
 }

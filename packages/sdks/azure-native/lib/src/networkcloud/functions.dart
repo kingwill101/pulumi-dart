@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_access_bridge_args.dart';
 import 'get_access_bridge_result.dart';
 import 'get_agent_pool_args.dart';
@@ -64,11 +65,13 @@ pulumi.Output<GetAccessBridgeResult> getAccessBridgeOutput(
   GetAccessBridgeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getAccessBridge',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccessBridgeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getAccessBridge',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccessBridgeResult.fromMap);
 }
 
 /// Get properties of the provided Kubernetes cluster agent pool.
@@ -95,11 +98,13 @@ pulumi.Output<GetAgentPoolResult> getAgentPoolOutput(
   GetAgentPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getAgentPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getAgentPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPoolResult.fromMap);
 }
 
 /// Get properties of the provided bare metal machine.
@@ -126,11 +131,13 @@ pulumi.Output<GetBareMetalMachineResult> getBareMetalMachineOutput(
   GetBareMetalMachineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getBareMetalMachine',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBareMetalMachineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getBareMetalMachine',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBareMetalMachineResult.fromMap);
 }
 
 /// Get bare metal machine key set of the provided cluster.
@@ -157,11 +164,13 @@ pulumi.Output<GetBareMetalMachineKeySetResult> getBareMetalMachineKeySetOutput(
   GetBareMetalMachineKeySetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getBareMetalMachineKeySet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBareMetalMachineKeySetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getBareMetalMachineKeySet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBareMetalMachineKeySetResult.fromMap);
 }
 
 /// Get baseboard management controller key set of the provided cluster.
@@ -188,11 +197,13 @@ pulumi.Output<GetBmcKeySetResult> getBmcKeySetOutput(
   GetBmcKeySetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getBmcKeySet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBmcKeySetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getBmcKeySet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBmcKeySetResult.fromMap);
 }
 
 /// Get properties of the provided cloud services network.
@@ -219,11 +230,13 @@ pulumi.Output<GetCloudServicesNetworkResult> getCloudServicesNetworkOutput(
   GetCloudServicesNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getCloudServicesNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCloudServicesNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getCloudServicesNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCloudServicesNetworkResult.fromMap);
 }
 
 /// Get properties of the provided cluster.
@@ -250,11 +263,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Get the properties of the provided cluster manager.
@@ -281,11 +296,13 @@ pulumi.Output<GetClusterManagerResult> getClusterManagerOutput(
   GetClusterManagerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getClusterManager',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterManagerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getClusterManager',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterManagerResult.fromMap);
 }
 
 /// Get properties of the provided virtual machine console.
@@ -312,11 +329,13 @@ pulumi.Output<GetConsoleResult> getConsoleOutput(
   GetConsoleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getConsole',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConsoleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getConsole',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConsoleResult.fromMap);
 }
 
 /// Get properties of the provided the Kubernetes cluster.
@@ -343,11 +362,13 @@ pulumi.Output<GetKubernetesClusterResult> getKubernetesClusterOutput(
   GetKubernetesClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getKubernetesCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKubernetesClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getKubernetesCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKubernetesClusterResult.fromMap);
 }
 
 /// Get properties of the provided the Kubernetes cluster feature.
@@ -370,15 +391,18 @@ Future<GetKubernetesClusterFeatureResult> getKubernetesClusterFeature(
   return GetKubernetesClusterFeatureResult.fromMap(result);
 }
 
-pulumi.Output<GetKubernetesClusterFeatureResult> getKubernetesClusterFeatureOutput(
+pulumi.Output<GetKubernetesClusterFeatureResult>
+getKubernetesClusterFeatureOutput(
   GetKubernetesClusterFeatureArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getKubernetesClusterFeature',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKubernetesClusterFeatureResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getKubernetesClusterFeature',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKubernetesClusterFeatureResult.fromMap);
 }
 
 /// Retrieve the Kubernetes version resource that describes the available Kubernetes versions for deployment.
@@ -405,11 +429,13 @@ pulumi.Output<GetKubernetesVersionResult> getKubernetesVersionOutput(
   GetKubernetesVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getKubernetesVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKubernetesVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getKubernetesVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKubernetesVersionResult.fromMap);
 }
 
 /// Get properties of the provided layer 2 (L2) network.
@@ -436,11 +462,13 @@ pulumi.Output<GetL2NetworkResult> getL2NetworkOutput(
   GetL2NetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getL2Network',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetL2NetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getL2Network',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetL2NetworkResult.fromMap);
 }
 
 /// Get properties of the provided layer 3 (L3) network.
@@ -467,11 +495,13 @@ pulumi.Output<GetL3NetworkResult> getL3NetworkOutput(
   GetL3NetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getL3Network',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetL3NetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getL3Network',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetL3NetworkResult.fromMap);
 }
 
 /// Get metrics configuration of the provided cluster.
@@ -498,11 +528,13 @@ pulumi.Output<GetMetricsConfigurationResult> getMetricsConfigurationOutput(
   GetMetricsConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getMetricsConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMetricsConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getMetricsConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMetricsConfigurationResult.fromMap);
 }
 
 /// Get properties of the provided rack.
@@ -529,11 +561,13 @@ pulumi.Output<GetRackResult> getRackOutput(
   GetRackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getRack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getRack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRackResult.fromMap);
 }
 
 /// Get properties of the provided storage appliance.
@@ -560,11 +594,13 @@ pulumi.Output<GetStorageApplianceResult> getStorageApplianceOutput(
   GetStorageApplianceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getStorageAppliance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageApplianceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getStorageAppliance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageApplianceResult.fromMap);
 }
 
 /// Get properties of the provided trunked network.
@@ -591,11 +627,13 @@ pulumi.Output<GetTrunkedNetworkResult> getTrunkedNetworkOutput(
   GetTrunkedNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getTrunkedNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTrunkedNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getTrunkedNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTrunkedNetworkResult.fromMap);
 }
 
 /// Get properties of the provided virtual machine.
@@ -622,11 +660,13 @@ pulumi.Output<GetVirtualMachineResult> getVirtualMachineOutput(
   GetVirtualMachineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getVirtualMachine',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getVirtualMachine',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineResult.fromMap);
 }
 
 /// Get properties of the provided volume.
@@ -653,9 +693,11 @@ pulumi.Output<GetVolumeResult> getVolumeOutput(
   GetVolumeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:networkcloud:getVolume',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:networkcloud:getVolume',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeResult.fromMap);
 }

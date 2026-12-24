@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkloadNetworkPortMirroring.
 /// {@endtemplate}
 /// {@macro pulumi_avs_get_workload_network_port_mirroring_args_doc}
-class GetWorkloadNetworkPortMirroringArgs {
+class const GetWorkloadNetworkPortMirroringArgs({
   /// ID of the NSX port mirroring profile.
-  final pulumi.Input<String> portMirroringId;
+  required final pulumi.Input<String> portMirroringId,
+
   /// Name of the private cloud
-  final pulumi.Input<String> privateCloudName;
+  required final pulumi.Input<String> privateCloudName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetWorkloadNetworkPortMirroringArgs].
-  /// [portMirroringId] ID of the NSX port mirroring profile.
-  /// [privateCloudName] Name of the private cloud
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetWorkloadNetworkPortMirroringArgs({
-    required this.portMirroringId,
-    required this.privateCloudName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'portMirroringId': portMirroringId,
@@ -32,11 +24,20 @@ class GetWorkloadNetworkPortMirroringArgs {
     };
   }
 
-  factory GetWorkloadNetworkPortMirroringArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkloadNetworkPortMirroringArgs(
-      portMirroringId: pulumi.Input.fromValue(map['portMirroringId'] as String),
-      privateCloudName: pulumi.Input.fromValue(map['privateCloudName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      portMirroringId: pulumi.decodeInput(
+        map['portMirroringId'],
+        pulumi.decodeString,
+      ),
+      privateCloudName: pulumi.decodeInput(
+        map['privateCloudName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

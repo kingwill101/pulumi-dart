@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_backup_run_args.dart';
 import 'get_backup_run_result.dart';
 import 'get_ca_certs_args.dart';
@@ -145,11 +146,13 @@ pulumi.Output<GetBackupRunResult> getBackupRunOutput(
   GetBackupRunArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:sql/getBackupRun:getBackupRun',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupRunResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:sql/getBackupRun:getBackupRun',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupRunResult.fromMap);
 }
 
 /// Get all of the trusted Certificate Authorities (CAs) for the specified SQL database instance. For more information see the
@@ -175,11 +178,13 @@ pulumi.Output<GetCaCertsResult> getCaCertsOutput(
   GetCaCertsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:sql/getCaCerts:getCaCerts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCaCertsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:sql/getCaCerts:getCaCerts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCaCertsResult.fromMap);
 }
 
 /// Use this data source to get information about a database in a Cloud SQL instance.
@@ -311,11 +316,13 @@ pulumi.Output<GetDatabaseResult> getDatabaseOutput(
   GetDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:sql/getDatabase:getDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:sql/getDatabase:getDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseResult.fromMap);
 }
 
 /// Use this data source to get information about a Cloud SQL instance.
@@ -440,11 +447,13 @@ pulumi.Output<GetDatabaseInstanceResult> getDatabaseInstanceOutput(
   GetDatabaseInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:sql/getDatabaseInstance:getDatabaseInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:sql/getDatabaseInstance:getDatabaseInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseInstanceResult.fromMap);
 }
 
 /// Get Latest Recovery Time for a given instance. For more information see the
@@ -570,7 +579,8 @@ pulumi.Output<GetDatabaseInstanceResult> getDatabaseInstanceOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_sql_get_database_instance_latest_recovery_time_get_database_instance_latest_recovery_time_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDatabaseInstanceLatestRecoveryTimeResult> getDatabaseInstanceLatestRecoveryTime(
+Future<GetDatabaseInstanceLatestRecoveryTimeResult>
+getDatabaseInstanceLatestRecoveryTime(
   GetDatabaseInstanceLatestRecoveryTimeArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -583,15 +593,18 @@ Future<GetDatabaseInstanceLatestRecoveryTimeResult> getDatabaseInstanceLatestRec
   return GetDatabaseInstanceLatestRecoveryTimeResult.fromMap(result);
 }
 
-pulumi.Output<GetDatabaseInstanceLatestRecoveryTimeResult> getDatabaseInstanceLatestRecoveryTimeOutput(
+pulumi.Output<GetDatabaseInstanceLatestRecoveryTimeResult>
+getDatabaseInstanceLatestRecoveryTimeOutput(
   GetDatabaseInstanceLatestRecoveryTimeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:sql/getDatabaseInstanceLatestRecoveryTime:getDatabaseInstanceLatestRecoveryTime',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseInstanceLatestRecoveryTimeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:sql/getDatabaseInstanceLatestRecoveryTime:getDatabaseInstanceLatestRecoveryTime',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseInstanceLatestRecoveryTimeResult.fromMap);
 }
 
 /// Use this data source to get information about a list of Cloud SQL instances in a project. You can also apply some filters over this list to get a more filtered list of Cloud SQL instances.
@@ -716,11 +729,13 @@ pulumi.Output<GetDatabaseInstancesResult> getDatabaseInstancesOutput(
   GetDatabaseInstancesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:sql/getDatabaseInstances:getDatabaseInstances',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseInstancesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:sql/getDatabaseInstances:getDatabaseInstances',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseInstancesResult.fromMap);
 }
 
 /// Use this data source to get information about a list of databases in a Cloud SQL instance.
@@ -844,11 +859,13 @@ pulumi.Output<GetDatabasesResult> getDatabasesOutput(
   GetDatabasesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:sql/getDatabases:getDatabases',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabasesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:sql/getDatabases:getDatabases',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabasesResult.fromMap);
 }
 
 /// Get all available machine types (tiers) for a project, for example, db-custom-1-3840. For more information see the
@@ -940,9 +957,11 @@ pulumi.Output<GetTiersResult> getTiersOutput(
   GetTiersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:sql/getTiers:getTiers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTiersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:sql/getTiers:getTiers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTiersResult.fromMap);
 }

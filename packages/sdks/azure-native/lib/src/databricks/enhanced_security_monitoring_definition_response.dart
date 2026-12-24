@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Status of Enhanced Security Monitoring feature.
-class EnhancedSecurityMonitoringDefinitionResponse {
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [EnhancedSecurityMonitoringDefinitionResponse].
-  /// [value] Optional.
-  const EnhancedSecurityMonitoringDefinitionResponse({
-    this.value,
-  });
-
+class const EnhancedSecurityMonitoringDefinitionResponse({
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory EnhancedSecurityMonitoringDefinitionResponse.fromMap(Map<String, dynamic> map) {
-    return EnhancedSecurityMonitoringDefinitionResponse(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

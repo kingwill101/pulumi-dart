@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDataQualityRulesRuleSqlAssertion {
+class const GetDataQualityRulesRuleSqlAssertion({
   /// The SQL expression.
-  final pulumi.Input<String> sqlStatement;
-
-  /// Creates a new [GetDataQualityRulesRuleSqlAssertion].
-  /// [sqlStatement] The SQL expression.
-  const GetDataQualityRulesRuleSqlAssertion({
-    required this.sqlStatement,
-  });
-
+  required final pulumi.Input<String> sqlStatement,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sqlStatement': sqlStatement,
-    };
+    return <String, dynamic>{'sqlStatement': sqlStatement};
   }
 
-  factory GetDataQualityRulesRuleSqlAssertion.fromMap(Map<String, dynamic> map) {
-    return GetDataQualityRulesRuleSqlAssertion(
-      sqlStatement: pulumi.Input.fromValue(map['sqlStatement'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sqlStatement: pulumi.decodeInput(
+        map['sqlStatement'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

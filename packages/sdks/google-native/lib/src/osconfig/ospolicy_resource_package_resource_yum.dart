@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A package managed by YUM. - install: `yum -y install package` - remove: `yum -y remove package`
-class OSPolicyResourcePackageResourceYUM {
+class const OSPolicyResourcePackageResourceYUM({
   /// Package name.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [OSPolicyResourcePackageResourceYUM].
-  /// [name] Package name.
-  const OSPolicyResourcePackageResourceYUM({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory OSPolicyResourcePackageResourceYUM.fromMap(Map<String, dynamic> map) {
-    return OSPolicyResourcePackageResourceYUM(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

@@ -1,32 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listIntegrationRuntimeAuthKey.
-class ListIntegrationRuntimeAuthKeyResult {
+class const ListIntegrationRuntimeAuthKeyResult({
   /// The primary integration runtime authentication key.
-  final String? authKey1;
+  final String? authKey1,
+
   /// The secondary integration runtime authentication key.
-  final String? authKey2;
-
-  /// Creates a new [ListIntegrationRuntimeAuthKeyResult].
-  /// [authKey1] The primary integration runtime authentication key.
-  /// [authKey2] The secondary integration runtime authentication key.
-  const ListIntegrationRuntimeAuthKeyResult({
-    this.authKey1,
-    this.authKey2,
-  });
-
+  final String? authKey2,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'authKey1': ?authKey1,
-      'authKey2': ?authKey2,
-    };
+    return <String, dynamic>{'authKey1': ?authKey1, 'authKey2': ?authKey2};
   }
 
-  factory ListIntegrationRuntimeAuthKeyResult.fromMap(Map<String, dynamic> map) {
-    return ListIntegrationRuntimeAuthKeyResult(
-      authKey1: (() { final guardedValue = map['authKey1']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      authKey2: (() { final guardedValue = map['authKey2']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authKey1: pulumi.decodeOptional(map['authKey1'], pulumi.decodeString),
+      authKey2: pulumi.decodeOptional(map['authKey2'], pulumi.decodeString),
     );
   }
 }

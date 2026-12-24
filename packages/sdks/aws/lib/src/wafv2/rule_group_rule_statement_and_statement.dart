@@ -1,27 +1,37 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rule_group_rule_statement.dart';
 
-class RuleGroupRuleStatementAndStatement {
+class const RuleGroupRuleStatementAndStatement({
   /// Statements to combine with `AND` logic. You can use any statements that can be nested. See Statement above for details.
-  final pulumi.Input<List<RuleGroupRuleStatement>> statements;
-
-  /// Creates a new [RuleGroupRuleStatementAndStatement].
-  /// [statements] Statements to combine with `AND` logic. You can use any statements that can be nested. See Statement above for details.
-  const RuleGroupRuleStatementAndStatement({
-    required this.statements,
-  });
-
+  required final pulumi.Input<List<RuleGroupRuleStatement>> statements,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'statements': pulumi.Input.mapInputValue<List<RuleGroupRuleStatement>, List<Map<String, dynamic>>>(statements, (value) => pulumi.Input.encodeList<RuleGroupRuleStatement, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'statements':
+          pulumi.Input.mapInputValue<
+            List<RuleGroupRuleStatement>,
+            List<Map<String, dynamic>>
+          >(
+            statements,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RuleGroupRuleStatement,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory RuleGroupRuleStatementAndStatement.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleStatementAndStatement(
-      statements: pulumi.Input.fromValue(pulumi.Input.decodeList<RuleGroupRuleStatement>(map['statements']!, (value) => RuleGroupRuleStatement.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      statements: pulumi.decodeInput(
+        map['statements'],
+        (value) =>
+            pulumi.decodeObjectList(value, RuleGroupRuleStatement.fromMap),
+      ),
     );
   }
 }

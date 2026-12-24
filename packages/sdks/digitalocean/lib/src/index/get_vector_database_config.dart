@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVectorDatabaseConfig {
+class const GetVectorDatabaseConfig({
   /// The default vector quantization method applied to new collections.
-  final pulumi.Input<String> defaultQuantization;
+  required final pulumi.Input<String> defaultQuantization,
+
   /// Whether Weaviate's auto-schema feature is enabled.
-  final pulumi.Input<bool> enableAutoSchema;
+  required final pulumi.Input<bool> enableAutoSchema,
+
   /// The Weaviate engine version used by the vector database.
-  final pulumi.Input<String> weaviateVersion;
-
-  /// Creates a new [GetVectorDatabaseConfig].
-  /// [defaultQuantization] The default vector quantization method applied to new collections.
-  /// [enableAutoSchema] Whether Weaviate's auto-schema feature is enabled.
-  /// [weaviateVersion] The Weaviate engine version used by the vector database.
-  const GetVectorDatabaseConfig({
-    required this.defaultQuantization,
-    required this.enableAutoSchema,
-    required this.weaviateVersion,
-  });
-
+  required final pulumi.Input<String> weaviateVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultQuantization': defaultQuantization,
@@ -28,11 +20,20 @@ class GetVectorDatabaseConfig {
     };
   }
 
-  factory GetVectorDatabaseConfig.fromMap(Map<String, dynamic> map) {
-    return GetVectorDatabaseConfig(
-      defaultQuantization: pulumi.Input.fromValue(map['defaultQuantization'] as String),
-      enableAutoSchema: pulumi.Input.fromValue(map['enableAutoSchema'] as bool),
-      weaviateVersion: pulumi.Input.fromValue(map['weaviateVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultQuantization: pulumi.decodeInput(
+        map['defaultQuantization'],
+        pulumi.decodeString,
+      ),
+      enableAutoSchema: pulumi.decodeInput(
+        map['enableAutoSchema'],
+        pulumi.decodeBool,
+      ),
+      weaviateVersion: pulumi.decodeInput(
+        map['weaviateVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

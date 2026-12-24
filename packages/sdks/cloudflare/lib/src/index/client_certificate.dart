@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'client_certificate_args.dart';
 import 'client_certificate_certificate_authority.dart';
 import 'client_certificate_state.dart';
@@ -158,40 +159,58 @@ import 'client_certificate_state.dart';
 class ClientCertificate extends pulumi.CustomResource {
   /// The Client Certificate PEM.
   late final pulumi.Output<String> certificate;
+
   /// Certificate Authority used to issue the Client Certificate.
-  late final pulumi.Output<ClientCertificateCertificateAuthority> certificateAuthority;
+  late final pulumi.Output<ClientCertificateCertificateAuthority>
+  certificateAuthority;
+
   /// Common Name of the Client Certificate.
   late final pulumi.Output<String> commonName;
+
   /// Country, provided by the CSR.
   late final pulumi.Output<String> country;
+
   /// The Certificate Signing Request (CSR). Must be newline-encoded.
   late final pulumi.Output<String> csr;
+
   /// Date that the Client Certificate expires.
   late final pulumi.Output<String> expiresOn;
+
   /// Unique identifier of the Client Certificate.
   late final pulumi.Output<String> fingerprintSha256;
+
   /// Date that the Client Certificate was issued by the Certificate Authority.
   late final pulumi.Output<String> issuedOn;
+
   /// Location, provided by the CSR.
   late final pulumi.Output<String> location;
+
   /// Organization, provided by the CSR.
   late final pulumi.Output<String> organization;
+
   /// Organizational Unit, provided by the CSR.
   late final pulumi.Output<String> organizationalUnit;
   late final pulumi.Output<bool?> reactivate;
+
   /// The serial number on the created Client Certificate.
   late final pulumi.Output<String> serialNumber;
+
   /// The type of hash used for the Client Certificate..
   late final pulumi.Output<String> signature;
+
   /// Subject Key Identifier.
   late final pulumi.Output<String> ski;
+
   /// State, provided by the CSR.
   late final pulumi.Output<String> state;
+
   /// Client Certificates may be active or revoked, and the pending*reactivation or pending*revocation represent in-progress asynchronous transitions.
   /// Available values: "active", "pending*reactivation", "pending*revocation", "revoked".
   late final pulumi.Output<String> status;
+
   /// The number of days the Client Certificate will be valid after the issuedOn date.
   late final pulumi.Output<int> validityDays;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -204,13 +223,20 @@ class ClientCertificate extends pulumi.CustomResource {
     ClientCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/clientCertificate:ClientCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/clientCertificate:ClientCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     certificate = registerOutput<String>('certificate');
-    certificateAuthority = registerOutput<ClientCertificateCertificateAuthority>('certificateAuthority', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClientCertificateCertificateAuthority.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    certificateAuthority =
+        registerOutput<ClientCertificateCertificateAuthority>(
+          'certificateAuthority',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClientCertificateCertificateAuthority.fromMap,
+          ),
+        );
     commonName = registerOutput<String>('commonName');
     country = registerOutput<String>('country');
     csr = registerOutput<String>('csr');
@@ -249,13 +275,20 @@ class ClientCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/clientCertificate:ClientCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/clientCertificate:ClientCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificate = registerOutput<String>('certificate');
-    certificateAuthority = registerOutput<ClientCertificateCertificateAuthority>('certificateAuthority', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClientCertificateCertificateAuthority.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    certificateAuthority =
+        registerOutput<ClientCertificateCertificateAuthority>(
+          'certificateAuthority',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClientCertificateCertificateAuthority.fromMap,
+          ),
+        );
     commonName = registerOutput<String>('commonName');
     country = registerOutput<String>('country');
     csr = registerOutput<String>('csr');
@@ -285,7 +318,14 @@ class ClientCertificate extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     certificate = registerOutput<String>('certificate');
-    certificateAuthority = registerOutput<ClientCertificateCertificateAuthority>('certificateAuthority', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClientCertificateCertificateAuthority.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    certificateAuthority =
+        registerOutput<ClientCertificateCertificateAuthority>(
+          'certificateAuthority',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ClientCertificateCertificateAuthority.fromMap,
+          ),
+        );
     commonName = registerOutput<String>('commonName');
     country = registerOutput<String>('country');
     csr = registerOutput<String>('csr');

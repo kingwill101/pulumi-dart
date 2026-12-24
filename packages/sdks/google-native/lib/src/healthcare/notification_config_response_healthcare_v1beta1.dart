@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies where to send notifications upon changes to a data store.
-class NotificationConfigResponseHealthcareV1beta1 {
+class const NotificationConfigResponseHealthcareV1beta1({
   /// The [Pub/Sub](https://cloud.google.com/pubsub/docs/) topic that notifications of changes are published on. Supplied by the client. PubsubMessage.Data contains the resource name. PubsubMessage.MessageId is the ID of this message. It is guaranteed to be unique within the topic. PubsubMessage.PublishTime is the time at which the message was published. Notifications are only sent if the topic is non-empty. [Topic names](https://cloud.google.com/pubsub/docs/overview#names) must be scoped to a project. Cloud Healthcare API service account must have publisher permissions on the given Pub/Sub topic. Not having adequate permissions causes the calls that send notifications to fail. If a notification can't be published to Pub/Sub, errors are logged to Cloud Logging (see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare/docs/how-tos/logging)). If the number of errors exceeds a certain rate, some aren't submitted. Note that not all operations trigger notifications, see [Configuring Pub/Sub notifications](https://cloud.google.com/healthcare/docs/how-tos/pubsub) for specific details.
-  final pulumi.Input<String> pubsubTopic;
+  required final pulumi.Input<String> pubsubTopic,
+
   /// Indicates whether or not to send Pub/Sub notifications on bulk import. Only supported for DICOM imports.
-  final pulumi.Input<bool> sendForBulkImport;
-
-  /// Creates a new [NotificationConfigResponseHealthcareV1beta1].
-  /// [pubsubTopic] The [Pub/Sub](https://cloud.google.com/pubsub/docs/) topic that notifications of changes are published on. Supplied by the client. PubsubMessage.Data contains the resource name. PubsubMessage.MessageId is the ID of this message. It is guaranteed to be unique within the topic. PubsubMessage.PublishTime is the time at which the message was published. Notifications are only sent if the topic is non-empty. [Topic names](https://cloud.google.com/pubsub/docs/overview#names) must be scoped to a project. Cloud Healthcare API service account must have publisher permissions on the given Pub/Sub topic. Not having adequate permissions causes the calls that send notifications to fail. If a notification can't be published to Pub/Sub, errors are logged to Cloud Logging (see [Viewing error logs in Cloud Logging](https://cloud.google.com/healthcare/docs/how-tos/logging)). If the number of errors exceeds a certain rate, some aren't submitted. Note that not all operations trigger notifications, see [Configuring Pub/Sub notifications](https://cloud.google.com/healthcare/docs/how-tos/pubsub) for specific details.
-  /// [sendForBulkImport] Indicates whether or not to send Pub/Sub notifications on bulk import. Only supported for DICOM imports.
-  const NotificationConfigResponseHealthcareV1beta1({
-    required this.pubsubTopic,
-    required this.sendForBulkImport,
-  });
-
+  required final pulumi.Input<bool> sendForBulkImport,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'pubsubTopic': pubsubTopic,
@@ -24,10 +17,13 @@ class NotificationConfigResponseHealthcareV1beta1 {
     };
   }
 
-  factory NotificationConfigResponseHealthcareV1beta1.fromMap(Map<String, dynamic> map) {
-    return NotificationConfigResponseHealthcareV1beta1(
-      pubsubTopic: pulumi.Input.fromValue(map['pubsubTopic'] as String),
-      sendForBulkImport: pulumi.Input.fromValue(map['sendForBulkImport'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pubsubTopic: pulumi.decodeInput(map['pubsubTopic'], pulumi.decodeString),
+      sendForBulkImport: pulumi.decodeInput(
+        map['sendForBulkImport'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

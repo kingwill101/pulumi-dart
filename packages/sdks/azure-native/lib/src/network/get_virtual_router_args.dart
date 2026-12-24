@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualRouter.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_virtual_router_args_doc}
-class GetVirtualRouterArgs {
+class const GetVirtualRouterArgs({
   /// Expands referenced resources.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Virtual Router.
-  final pulumi.Input<String> virtualRouterName;
-
-  /// Creates a new [GetVirtualRouterArgs].
-  /// [expand] Expands referenced resources.
-  /// [resourceGroupName] The name of the resource group.
-  /// [virtualRouterName] The name of the Virtual Router.
-  const GetVirtualRouterArgs({
-    this.expand,
-    required this.resourceGroupName,
-    required this.virtualRouterName,
-  });
-
+  required final pulumi.Input<String> virtualRouterName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -32,11 +24,17 @@ class GetVirtualRouterArgs {
     };
   }
 
-  factory GetVirtualRouterArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualRouterArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualRouterName: pulumi.Input.fromValue(map['virtualRouterName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualRouterName: pulumi.decodeInput(
+        map['virtualRouterName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_network_gateway_nat_rule_args.dart';
 import 'vpn_nat_rule_mapping_response.dart';
 
@@ -243,20 +244,28 @@ import 'vpn_nat_rule_mapping_response.dart';
 class VirtualNetworkGatewayNatRuleNetwork extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// The private IP address external mapping for NAT.
   late final pulumi.Output<List<VpnNatRuleMappingResponse>?> externalMappings;
+
   /// The private IP address internal mapping for NAT.
   late final pulumi.Output<List<VpnNatRuleMappingResponse>?> internalMappings;
+
   /// The IP Configuration ID this NAT rule applies to.
   late final pulumi.Output<String?> ipConfigurationId;
+
   /// The Source NAT direction of a VPN NAT.
   late final pulumi.Output<String?> mode;
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
   late final pulumi.Output<String?> name;
+
   /// The provisioning state of the NAT Rule resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -269,15 +278,29 @@ class VirtualNetworkGatewayNatRuleNetwork extends pulumi.CustomResource {
     VirtualNetworkGatewayNatRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:VirtualNetworkGatewayNatRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:VirtualNetworkGatewayNatRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
-    externalMappings = registerOutput<List<VpnNatRuleMappingResponse>?>('externalMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnNatRuleMappingResponse>(guardedValue, (value) => VpnNatRuleMappingResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    internalMappings = registerOutput<List<VpnNatRuleMappingResponse>?>('internalMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnNatRuleMappingResponse>(guardedValue, (value) => VpnNatRuleMappingResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    externalMappings = registerOutput<List<VpnNatRuleMappingResponse>?>(
+      'externalMappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VpnNatRuleMappingResponse.fromMap),
+      ),
+    );
+    internalMappings = registerOutput<List<VpnNatRuleMappingResponse>?>(
+      'internalMappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VpnNatRuleMappingResponse.fromMap),
+      ),
+    );
     ipConfigurationId = registerOutput<String?>('ipConfigurationId');
     mode = registerOutput<String?>('mode');
     this.name = registerOutput<String?>('name');
@@ -296,11 +319,25 @@ class VirtualNetworkGatewayNatRuleNetwork extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
-    externalMappings = registerOutput<List<VpnNatRuleMappingResponse>?>('externalMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnNatRuleMappingResponse>(guardedValue, (value) => VpnNatRuleMappingResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    internalMappings = registerOutput<List<VpnNatRuleMappingResponse>?>('internalMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnNatRuleMappingResponse>(guardedValue, (value) => VpnNatRuleMappingResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    externalMappings = registerOutput<List<VpnNatRuleMappingResponse>?>(
+      'externalMappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VpnNatRuleMappingResponse.fromMap),
+      ),
+    );
+    internalMappings = registerOutput<List<VpnNatRuleMappingResponse>?>(
+      'internalMappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, VpnNatRuleMappingResponse.fromMap),
+      ),
+    );
     ipConfigurationId = registerOutput<String?>('ipConfigurationId');
     mode = registerOutput<String?>('mode');
-    this.name = registerOutput<String?>('name');
+    name = registerOutput<String?>('name');
     provisioningState = registerOutput<String>('provisioningState');
     type = registerOutput<String>('type');
   }

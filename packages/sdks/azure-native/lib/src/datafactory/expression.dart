@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure Data Factory expression definition.
-class Expression {
+class const Expression({
   /// Expression type.
-  final pulumi.Input<dynamic> type;
+  required final pulumi.Input<dynamic> type,
+
   /// Expression value.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [Expression].
-  /// [type] Expression type.
-  /// [value] Expression value.
-  const Expression({
-    required this.type,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-      'value': value,
-    };
+    return <String, dynamic>{'type': type, 'value': value};
   }
 
-  factory Expression.fromMap(Map<String, dynamic> map) {
-    return Expression(
-      type: pulumi.Input.fromValue(map['type']),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeInput(map['type'], (value) => value),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreApiKeyCredentialProviderApiKeySecretConfig {
+class const AgentcoreApiKeyCredentialProviderApiKeySecretConfig({
   /// JSON key used to extract the secret value from the AWS Secrets Manager secret.
-  final pulumi.Input<String> jsonKey;
+  required final pulumi.Input<String> jsonKey,
+
   /// ID of the AWS Secrets Manager secret that stores the secret value.
-  final pulumi.Input<String> secretId;
-
-  /// Creates a new [AgentcoreApiKeyCredentialProviderApiKeySecretConfig].
-  /// [jsonKey] JSON key used to extract the secret value from the AWS Secrets Manager secret.
-  /// [secretId] ID of the AWS Secrets Manager secret that stores the secret value.
-  const AgentcoreApiKeyCredentialProviderApiKeySecretConfig({
-    required this.jsonKey,
-    required this.secretId,
-  });
-
+  required final pulumi.Input<String> secretId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'jsonKey': jsonKey,
-      'secretId': secretId,
-    };
+    return <String, dynamic>{'jsonKey': jsonKey, 'secretId': secretId};
   }
 
-  factory AgentcoreApiKeyCredentialProviderApiKeySecretConfig.fromMap(Map<String, dynamic> map) {
-    return AgentcoreApiKeyCredentialProviderApiKeySecretConfig(
-      jsonKey: pulumi.Input.fromValue(map['jsonKey'] as String),
-      secretId: pulumi.Input.fromValue(map['secretId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jsonKey: pulumi.decodeInput(map['jsonKey'], pulumi.decodeString),
+      secretId: pulumi.decodeInput(map['secretId'], pulumi.decodeString),
     );
   }
 }

@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TopicRuleElasticsearch {
+class const TopicRuleElasticsearch({
   /// The endpoint of your Elasticsearch domain.
-  final pulumi.Input<String> endpoint;
+  required final pulumi.Input<String> endpoint,
+
   /// The unique identifier for the document you are storing.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The Elasticsearch index where you want to store your data.
-  final pulumi.Input<String> index;
+  required final pulumi.Input<String> index,
+
   /// The IAM role ARN that has access to Elasticsearch.
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// The type of document you are storing.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [TopicRuleElasticsearch].
-  /// [endpoint] The endpoint of your Elasticsearch domain.
-  /// [id] The unique identifier for the document you are storing.
-  /// [index] The Elasticsearch index where you want to store your data.
-  /// [roleArn] The IAM role ARN that has access to Elasticsearch.
-  /// [type] The type of document you are storing.
-  const TopicRuleElasticsearch({
-    required this.endpoint,
-    required this.id,
-    required this.index,
-    required this.roleArn,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpoint': endpoint,
@@ -38,13 +28,13 @@ class TopicRuleElasticsearch {
     };
   }
 
-  factory TopicRuleElasticsearch.fromMap(Map<String, dynamic> map) {
-    return TopicRuleElasticsearch(
-      endpoint: pulumi.Input.fromValue(map['endpoint'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      index: pulumi.Input.fromValue(map['index'] as String),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpoint: pulumi.decodeInput(map['endpoint'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      index: pulumi.decodeInput(map['index'], pulumi.decodeString),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

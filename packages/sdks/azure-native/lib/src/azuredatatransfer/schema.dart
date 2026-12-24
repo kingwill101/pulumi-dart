@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The schema object.
-class Schema {
+class const Schema({
   /// Connection ID associated with this schema
-  final pulumi.Input<String?>? connectionId;
+  final pulumi.Input<String?>? connectionId,
+
   /// Content of the schema
-  final pulumi.Input<String?>? content;
+  final pulumi.Input<String?>? content,
+
   /// The direction of the schema.
-  final pulumi.Input<dynamic>? direction;
+  final pulumi.Input<dynamic>? direction,
+
   /// ID associated with this schema
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Name of the schema
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The Schema Type
-  final pulumi.Input<dynamic>? schemaType;
+  final pulumi.Input<dynamic>? schemaType,
+
   /// Uri containing SAS token for the zipped schema
-  final pulumi.Input<String?>? schemaUri;
+  final pulumi.Input<String?>? schemaUri,
+
   /// Status of the schema
-  final pulumi.Input<dynamic>? status;
-
-  /// Creates a new [Schema].
-  /// [connectionId] Connection ID associated with this schema
-  /// [content] Content of the schema
-  /// [direction] The direction of the schema.
-  /// [id] ID associated with this schema
-  /// [name] Name of the schema
-  /// [schemaType] The Schema Type
-  /// [schemaUri] Uri containing SAS token for the zipped schema
-  /// [status] Status of the schema
-  const Schema({
-    this.connectionId,
-    this.content,
-    this.direction,
-    this.id,
-    this.name,
-    this.schemaType,
-    this.schemaUri,
-    this.status,
-  });
-
+  final pulumi.Input<dynamic>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionId': ?connectionId,
@@ -54,16 +41,25 @@ class Schema {
     };
   }
 
-  factory Schema.fromMap(Map<String, dynamic> map) {
-    return Schema(
-      connectionId: (() { final guardedValue = map['connectionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      content: (() { final guardedValue = map['content']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      direction: (() { final guardedValue = map['direction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaType: (() { final guardedValue = map['schemaType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      schemaUri: (() { final guardedValue = map['schemaUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionId: pulumi.decodeOptionalInput(
+        map['connectionId'],
+        pulumi.decodeString,
+      ),
+      content: pulumi.decodeOptionalInput(map['content'], pulumi.decodeString),
+      direction: pulumi.decodeOptionalInput(map['direction'], (value) => value),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      schemaType: pulumi.decodeOptionalInput(
+        map['schemaType'],
+        (value) => value,
+      ),
+      schemaUri: pulumi.decodeOptionalInput(
+        map['schemaUri'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], (value) => value),
     );
   }
 }

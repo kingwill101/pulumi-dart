@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_perimeters_args.dart';
 import 'service_perimeters_service_perimeter.dart';
 import 'service_perimeters_state.dart';
@@ -479,12 +480,15 @@ class ServicePerimeters extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The AccessPolicy this ServicePerimeter lives in.
   /// Format: accessPolicies/{policy_id}
   late final pulumi.Output<String> parent;
+
   /// The desired Service Perimeters that should replace all existing Service Perimeters in the Access Policy.
   /// Structure is documented below.
-  late final pulumi.Output<List<ServicePerimetersServicePerimeter>?> servicePerimeters;
+  late final pulumi.Output<List<ServicePerimetersServicePerimeter>?>
+  servicePerimeters;
 
   /// Creates a new [ServicePerimeters].
   /// [name] The Pulumi resource name.
@@ -495,14 +499,24 @@ class ServicePerimeters extends pulumi.CustomResource {
     ServicePerimetersArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/servicePerimeters:ServicePerimeters',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:accesscontextmanager/servicePerimeters:ServicePerimeters',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     parent = registerOutput<String>('parent');
-    servicePerimeters = registerOutput<List<ServicePerimetersServicePerimeter>?>('servicePerimeters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServicePerimetersServicePerimeter>(guardedValue, (value) => ServicePerimetersServicePerimeter.fromMap((value as Map).cast<String, dynamic>())); });
+    servicePerimeters =
+        registerOutput<List<ServicePerimetersServicePerimeter>?>(
+          'servicePerimeters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServicePerimetersServicePerimeter.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [ServicePerimeters] resource's state with the given [name] and [id].
@@ -524,14 +538,24 @@ class ServicePerimeters extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/servicePerimeters:ServicePerimeters',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:accesscontextmanager/servicePerimeters:ServicePerimeters',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     parent = registerOutput<String>('parent');
-    servicePerimeters = registerOutput<List<ServicePerimetersServicePerimeter>?>('servicePerimeters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServicePerimetersServicePerimeter>(guardedValue, (value) => ServicePerimetersServicePerimeter.fromMap((value as Map).cast<String, dynamic>())); });
+    servicePerimeters =
+        registerOutput<List<ServicePerimetersServicePerimeter>?>(
+          'servicePerimeters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServicePerimetersServicePerimeter.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [ServicePerimeters] resource.
@@ -545,6 +569,16 @@ class ServicePerimeters extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     parent = registerOutput<String>('parent');
-    servicePerimeters = registerOutput<List<ServicePerimetersServicePerimeter>?>('servicePerimeters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServicePerimetersServicePerimeter>(guardedValue, (value) => ServicePerimetersServicePerimeter.fromMap((value as Map).cast<String, dynamic>())); });
+    servicePerimeters =
+        registerOutput<List<ServicePerimetersServicePerimeter>?>(
+          'servicePerimeters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServicePerimetersServicePerimeter.fromMap,
+            ),
+          ),
+        );
   }
 }

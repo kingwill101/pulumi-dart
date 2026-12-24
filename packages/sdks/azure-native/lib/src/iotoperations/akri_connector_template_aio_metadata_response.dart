@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AkriConnectorTemplateAioMetadata properties.
-class AkriConnectorTemplateAioMetadataResponse {
+class const AkriConnectorTemplateAioMetadataResponse({
   /// The maximum version of AIO required for the connector.
-  final pulumi.Input<String?>? aioMaxVersion;
+  final pulumi.Input<String?>? aioMaxVersion,
+
   /// The minimum version of AIO required for the connector.
-  final pulumi.Input<String?>? aioMinVersion;
-
-  /// Creates a new [AkriConnectorTemplateAioMetadataResponse].
-  /// [aioMaxVersion] The maximum version of AIO required for the connector.
-  /// [aioMinVersion] The minimum version of AIO required for the connector.
-  const AkriConnectorTemplateAioMetadataResponse({
-    this.aioMaxVersion,
-    this.aioMinVersion,
-  });
-
+  final pulumi.Input<String?>? aioMinVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aioMaxVersion': ?aioMaxVersion,
@@ -24,10 +17,16 @@ class AkriConnectorTemplateAioMetadataResponse {
     };
   }
 
-  factory AkriConnectorTemplateAioMetadataResponse.fromMap(Map<String, dynamic> map) {
-    return AkriConnectorTemplateAioMetadataResponse(
-      aioMaxVersion: (() { final guardedValue = map['aioMaxVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      aioMinVersion: (() { final guardedValue = map['aioMinVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aioMaxVersion: pulumi.decodeOptionalInput(
+        map['aioMaxVersion'],
+        pulumi.decodeString,
+      ),
+      aioMinVersion: pulumi.decodeOptionalInput(
+        map['aioMinVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

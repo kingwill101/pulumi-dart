@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_connector_args.dart';
 import 'account_connector_custom_oauth_config.dart';
 import 'account_connector_provider_oauth_config.dart';
@@ -1451,15 +1452,20 @@ class AccountConnector extends pulumi.CustomResource {
   /// to https://google.aip.dev/122#resource-id-segments Names must be unique
   /// per-project per-location.
   late final pulumi.Output<String> accountConnectorId;
+
   /// Allows users to store small amounts of arbitrary data.
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// The timestamp when the accountConnector was created.
   late final pulumi.Output<String> createTime;
+
   /// Message for a customized OAuth config.
   /// Structure is documented below.
-  late final pulumi.Output<AccountConnectorCustomOauthConfig?> customOauthConfig;
+  late final pulumi.Output<AccountConnectorCustomOauthConfig?>
+  customOauthConfig;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1467,37 +1473,50 @@ class AccountConnector extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// This checksum is computed by the server based on the value of other
   /// fields, and may be sent on update and delete requests to ensure the
   /// client has an up-to-date value before proceeding.
   late final pulumi.Output<String?> etag;
+
   /// Labels as key value pairs
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the accountConnector, in the format
   /// `projects/{project}/locations/{location}/accountConnectors/{account_connector_id}`.
   late final pulumi.Output<String> name;
+
   /// Start OAuth flow by clicking on this URL.
   late final pulumi.Output<String> oauthStartUri;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// ProviderOAuthConfig is the OAuth config for a provider.
   /// Structure is documented below.
-  late final pulumi.Output<AccountConnectorProviderOauthConfig?> providerOauthConfig;
+  late final pulumi.Output<AccountConnectorProviderOauthConfig?>
+  providerOauthConfig;
+
   /// The proxy configuration.
   /// Structure is documented below.
   late final pulumi.Output<AccountConnectorProxyConfig?> proxyConfig;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The timestamp when the accountConnector was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -1510,28 +1529,76 @@ class AccountConnector extends pulumi.CustomResource {
     AccountConnectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:developerconnect/accountConnector:AccountConnector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:developerconnect/accountConnector:AccountConnector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     accountConnectorId = registerOutput<String>('accountConnectorId');
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    customOauthConfig = registerOutput<AccountConnectorCustomOauthConfig?>('customOauthConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountConnectorCustomOauthConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customOauthConfig = registerOutput<AccountConnectorCustomOauthConfig?>(
+      'customOauthConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountConnectorCustomOauthConfig.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String?>('etag');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     oauthStartUri = registerOutput<String>('oauthStartUri');
     project = registerOutput<String>('project');
-    providerOauthConfig = registerOutput<AccountConnectorProviderOauthConfig?>('providerOauthConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountConnectorProviderOauthConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    proxyConfig = registerOutput<AccountConnectorProxyConfig?>('proxyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountConnectorProxyConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    providerOauthConfig = registerOutput<AccountConnectorProviderOauthConfig?>(
+      'providerOauthConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountConnectorProviderOauthConfig.fromMap,
+      ),
+    );
+    proxyConfig = registerOutput<AccountConnectorProxyConfig?>(
+      'proxyConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountConnectorProxyConfig.fromMap),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1554,27 +1621,75 @@ class AccountConnector extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:developerconnect/accountConnector:AccountConnector',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:developerconnect/accountConnector:AccountConnector',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountConnectorId = registerOutput<String>('accountConnectorId');
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    customOauthConfig = registerOutput<AccountConnectorCustomOauthConfig?>('customOauthConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountConnectorCustomOauthConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customOauthConfig = registerOutput<AccountConnectorCustomOauthConfig?>(
+      'customOauthConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountConnectorCustomOauthConfig.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String?>('etag');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     oauthStartUri = registerOutput<String>('oauthStartUri');
     project = registerOutput<String>('project');
-    providerOauthConfig = registerOutput<AccountConnectorProviderOauthConfig?>('providerOauthConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountConnectorProviderOauthConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    proxyConfig = registerOutput<AccountConnectorProxyConfig?>('proxyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountConnectorProxyConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    providerOauthConfig = registerOutput<AccountConnectorProviderOauthConfig?>(
+      'providerOauthConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountConnectorProviderOauthConfig.fromMap,
+      ),
+    );
+    proxyConfig = registerOutput<AccountConnectorProxyConfig?>(
+      'proxyConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountConnectorProxyConfig.fromMap),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -1585,25 +1700,73 @@ class AccountConnector extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     accountConnectorId = registerOutput<String>('accountConnectorId');
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    customOauthConfig = registerOutput<AccountConnectorCustomOauthConfig?>('customOauthConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountConnectorCustomOauthConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    customOauthConfig = registerOutput<AccountConnectorCustomOauthConfig?>(
+      'customOauthConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountConnectorCustomOauthConfig.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String?>('etag');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     oauthStartUri = registerOutput<String>('oauthStartUri');
     project = registerOutput<String>('project');
-    providerOauthConfig = registerOutput<AccountConnectorProviderOauthConfig?>('providerOauthConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountConnectorProviderOauthConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    proxyConfig = registerOutput<AccountConnectorProxyConfig?>('proxyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountConnectorProxyConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    providerOauthConfig = registerOutput<AccountConnectorProviderOauthConfig?>(
+      'providerOauthConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AccountConnectorProviderOauthConfig.fromMap,
+      ),
+    );
+    proxyConfig = registerOutput<AccountConnectorProxyConfig?>(
+      'proxyConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountConnectorProxyConfig.fromMap),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

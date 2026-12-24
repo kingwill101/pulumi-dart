@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDotNetComponent.
 /// {@endtemplate}
 /// {@macro pulumi_app_get_dot_net_component_args_doc}
-class GetDotNetComponentArgs {
+class const GetDotNetComponentArgs({
   /// Name of the Managed Environment.
-  final pulumi.Input<String> environmentName;
+  required final pulumi.Input<String> environmentName,
+
   /// Name of the .NET Component.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDotNetComponentArgs].
-  /// [environmentName] Name of the Managed Environment.
-  /// [name] Name of the .NET Component.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDotNetComponentArgs({
-    required this.environmentName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentName': environmentName,
@@ -32,11 +24,17 @@ class GetDotNetComponentArgs {
     };
   }
 
-  factory GetDotNetComponentArgs.fromMap(Map<String, dynamic> map) {
-    return GetDotNetComponentArgs(
-      environmentName: pulumi.Input.fromValue(map['environmentName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentName: pulumi.decodeInput(
+        map['environmentName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

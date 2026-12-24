@@ -2,30 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PoolRbdCommandlineOption {
+class const PoolRbdCommandlineOption({
   /// Sets the unique name for the storage pool, required for identification on the host.
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> value;
-
-  /// Creates a new [PoolRbdCommandlineOption].
-  /// [name] Sets the unique name for the storage pool, required for identification on the host.
-  /// [value] Required.
-  const PoolRbdCommandlineOption({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory PoolRbdCommandlineOption.fromMap(Map<String, dynamic> map) {
-    return PoolRbdCommandlineOption(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

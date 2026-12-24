@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServerlessCollectionEncryptionConfig {
+class const ServerlessCollectionEncryptionConfig({
   /// Whether to use an AWS owned key for collection encryption.
-  final pulumi.Input<bool> awsOwnedKey;
+  required final pulumi.Input<bool> awsOwnedKey,
+
   /// ARN of the AWS KMS key to use for collection encryption.
-  final pulumi.Input<String> kmsKeyArn;
-
-  /// Creates a new [ServerlessCollectionEncryptionConfig].
-  /// [awsOwnedKey] Whether to use an AWS owned key for collection encryption.
-  /// [kmsKeyArn] ARN of the AWS KMS key to use for collection encryption.
-  const ServerlessCollectionEncryptionConfig({
-    required this.awsOwnedKey,
-    required this.kmsKeyArn,
-  });
-
+  required final pulumi.Input<String> kmsKeyArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'awsOwnedKey': awsOwnedKey,
@@ -23,10 +16,10 @@ class ServerlessCollectionEncryptionConfig {
     };
   }
 
-  factory ServerlessCollectionEncryptionConfig.fromMap(Map<String, dynamic> map) {
-    return ServerlessCollectionEncryptionConfig(
-      awsOwnedKey: pulumi.Input.fromValue(map['awsOwnedKey'] as bool),
-      kmsKeyArn: pulumi.Input.fromValue(map['kmsKeyArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      awsOwnedKey: pulumi.decodeInput(map['awsOwnedKey'], pulumi.decodeBool),
+      kmsKeyArn: pulumi.decodeInput(map['kmsKeyArn'], pulumi.decodeString),
     );
   }
 }

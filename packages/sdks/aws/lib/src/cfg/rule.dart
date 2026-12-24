@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rule_args.dart';
 import 'rule_evaluation_mode.dart';
 import 'rule_scope.dart';
@@ -987,26 +988,37 @@ import 'rule_state.dart';
 class Rule extends pulumi.CustomResource {
   /// The ARN of the config rule
   late final pulumi.Output<String> arn;
+
   /// Description of the rule
   late final pulumi.Output<String?> description;
+
   /// The modes the Config rule can be evaluated in. See Evaluation Mode for more details.
   late final pulumi.Output<List<RuleEvaluationMode>> evaluationModes;
+
   /// A string in JSON format that is passed to the AWS Config rule Lambda function.
   late final pulumi.Output<String?> inputParameters;
+
   /// The maximum frequency with which AWS Config runs evaluations for a rule.
   late final pulumi.Output<String?> maximumExecutionFrequency;
+
   /// The name of the rule
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The ID of the config rule
   late final pulumi.Output<String> ruleId;
+
   /// Scope defines which resources can trigger an evaluation for the rule. See Scope Below.
   late final pulumi.Output<RuleScope?> scope;
+
   /// Source specifies the rule owner, the rule identifier, and the notifications that cause the function to evaluate your AWS resources. See Source Below.
   late final pulumi.Output<RuleSource> source;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -1014,28 +1026,51 @@ class Rule extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Rule]. {@macro pulumi_cfg_rule_rule_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Rule(
-    String name, {
-    RuleArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:cfg/rule:Rule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Rule(String name, {RuleArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:cfg/rule:Rule',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    evaluationModes = registerOutput<List<RuleEvaluationMode>>('evaluationModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RuleEvaluationMode>(guardedValue, (value) => RuleEvaluationMode.fromMap((value as Map).cast<String, dynamic>())); });
+    evaluationModes = registerOutput<List<RuleEvaluationMode>>(
+      'evaluationModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RuleEvaluationMode.fromMap),
+      ),
+    );
     inputParameters = registerOutput<String?>('inputParameters');
-    maximumExecutionFrequency = registerOutput<String?>('maximumExecutionFrequency');
+    maximumExecutionFrequency = registerOutput<String?>(
+      'maximumExecutionFrequency',
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     ruleId = registerOutput<String>('ruleId');
-    scope = registerOutput<RuleScope?>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    source = registerOutput<RuleSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    scope = registerOutput<RuleScope?>(
+      'scope',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RuleScope.fromMap),
+    );
+    source = registerOutput<RuleSource>(
+      'source',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RuleSource.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Rule] resource's state with the given [name] and [id].
@@ -1057,23 +1092,49 @@ class Rule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cfg/rule:Rule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cfg/rule:Rule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    evaluationModes = registerOutput<List<RuleEvaluationMode>>('evaluationModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RuleEvaluationMode>(guardedValue, (value) => RuleEvaluationMode.fromMap((value as Map).cast<String, dynamic>())); });
+    evaluationModes = registerOutput<List<RuleEvaluationMode>>(
+      'evaluationModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RuleEvaluationMode.fromMap),
+      ),
+    );
     inputParameters = registerOutput<String?>('inputParameters');
-    maximumExecutionFrequency = registerOutput<String?>('maximumExecutionFrequency');
+    maximumExecutionFrequency = registerOutput<String?>(
+      'maximumExecutionFrequency',
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     ruleId = registerOutput<String>('ruleId');
-    scope = registerOutput<RuleScope?>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    source = registerOutput<RuleSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    scope = registerOutput<RuleScope?>(
+      'scope',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RuleScope.fromMap),
+    );
+    source = registerOutput<RuleSource>(
+      'source',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RuleSource.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Rule] resource.
@@ -1087,15 +1148,41 @@ class Rule extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    evaluationModes = registerOutput<List<RuleEvaluationMode>>('evaluationModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RuleEvaluationMode>(guardedValue, (value) => RuleEvaluationMode.fromMap((value as Map).cast<String, dynamic>())); });
+    evaluationModes = registerOutput<List<RuleEvaluationMode>>(
+      'evaluationModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RuleEvaluationMode.fromMap),
+      ),
+    );
     inputParameters = registerOutput<String?>('inputParameters');
-    maximumExecutionFrequency = registerOutput<String?>('maximumExecutionFrequency');
-    this.name = registerOutput<String>('name');
+    maximumExecutionFrequency = registerOutput<String?>(
+      'maximumExecutionFrequency',
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     ruleId = registerOutput<String>('ruleId');
-    scope = registerOutput<RuleScope?>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    source = registerOutput<RuleSource>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    scope = registerOutput<RuleScope?>(
+      'scope',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RuleScope.fromMap),
+    );
+    source = registerOutput<RuleSource>(
+      'source',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RuleSource.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

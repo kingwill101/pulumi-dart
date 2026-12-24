@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Security profile input.
-class SecurityProfileProperties {
+class const SecurityProfileProperties({
   /// A value indicating whether confidential compute encryption to be enabled.
-  final pulumi.Input<dynamic>? targetVmConfidentialEncryption;
+  final pulumi.Input<dynamic>? targetVmConfidentialEncryption,
+
   /// A value indicating whether integrity monitoring to be enabled.
-  final pulumi.Input<dynamic>? targetVmMonitoring;
+  final pulumi.Input<dynamic>? targetVmMonitoring,
+
   /// A value indicating whether secure boot to be enabled.
-  final pulumi.Input<dynamic>? targetVmSecureBoot;
+  final pulumi.Input<dynamic>? targetVmSecureBoot,
+
   /// The target VM security type.
-  final pulumi.Input<dynamic>? targetVmSecurityType;
+  final pulumi.Input<dynamic>? targetVmSecurityType,
+
   /// A value indicating whether trusted platform module to be enabled.
-  final pulumi.Input<dynamic>? targetVmTpm;
-
-  /// Creates a new [SecurityProfileProperties].
-  /// [targetVmConfidentialEncryption] A value indicating whether confidential compute encryption to be enabled.
-  /// [targetVmMonitoring] A value indicating whether integrity monitoring to be enabled.
-  /// [targetVmSecureBoot] A value indicating whether secure boot to be enabled.
-  /// [targetVmSecurityType] The target VM security type.
-  /// [targetVmTpm] A value indicating whether trusted platform module to be enabled.
-  const SecurityProfileProperties({
-    this.targetVmConfidentialEncryption,
-    this.targetVmMonitoring,
-    this.targetVmSecureBoot,
-    this.targetVmSecurityType,
-    this.targetVmTpm,
-  });
-
+  final pulumi.Input<dynamic>? targetVmTpm,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'targetVmConfidentialEncryption': ?targetVmConfidentialEncryption,
@@ -39,13 +29,28 @@ class SecurityProfileProperties {
     };
   }
 
-  factory SecurityProfileProperties.fromMap(Map<String, dynamic> map) {
-    return SecurityProfileProperties(
-      targetVmConfidentialEncryption: (() { final guardedValue = map['targetVmConfidentialEncryption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      targetVmMonitoring: (() { final guardedValue = map['targetVmMonitoring']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      targetVmSecureBoot: (() { final guardedValue = map['targetVmSecureBoot']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      targetVmSecurityType: (() { final guardedValue = map['targetVmSecurityType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      targetVmTpm: (() { final guardedValue = map['targetVmTpm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetVmConfidentialEncryption: pulumi.decodeOptionalInput(
+        map['targetVmConfidentialEncryption'],
+        (value) => value,
+      ),
+      targetVmMonitoring: pulumi.decodeOptionalInput(
+        map['targetVmMonitoring'],
+        (value) => value,
+      ),
+      targetVmSecureBoot: pulumi.decodeOptionalInput(
+        map['targetVmSecureBoot'],
+        (value) => value,
+      ),
+      targetVmSecurityType: pulumi.decodeOptionalInput(
+        map['targetVmSecurityType'],
+        (value) => value,
+      ),
+      targetVmTpm: pulumi.decodeOptionalInput(
+        map['targetVmTpm'],
+        (value) => value,
+      ),
     );
   }
 }

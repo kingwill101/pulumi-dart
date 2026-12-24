@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration of a specific monitoring destination (the producer project or the consumer project).
-class MonitoringDestination {
+class const MonitoringDestination({
   /// Types of the metrics to report to this monitoring destination. Each type must be defined in Service.metrics section.
-  final pulumi.Input<List<String>?>? metrics;
+  final pulumi.Input<List<String>?>? metrics,
+
   /// The monitored resource type. The type must be defined in Service.monitored_resources section.
-  final pulumi.Input<String?>? monitoredResource;
-
-  /// Creates a new [MonitoringDestination].
-  /// [metrics] Types of the metrics to report to this monitoring destination. Each type must be defined in Service.metrics section.
-  /// [monitoredResource] The monitored resource type. The type must be defined in Service.monitored_resources section.
-  const MonitoringDestination({
-    this.metrics,
-    this.monitoredResource,
-  });
-
+  final pulumi.Input<String?>? monitoredResource,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metrics': ?metrics,
@@ -24,10 +17,16 @@ class MonitoringDestination {
     };
   }
 
-  factory MonitoringDestination.fromMap(Map<String, dynamic> map) {
-    return MonitoringDestination(
-      metrics: (() { final guardedValue = map['metrics']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      monitoredResource: (() { final guardedValue = map['monitoredResource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metrics: pulumi.decodeOptionalInput(
+        map['metrics'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      monitoredResource: pulumi.decodeOptionalInput(
+        map['monitoredResource'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

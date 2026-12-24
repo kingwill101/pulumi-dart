@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listIntegrationAccountPartnerContentCallbackUrl.
 /// {@endtemplate}
 /// {@macro pulumi_logic_list_integration_account_partner_content_callback_url_args_doc}
-class ListIntegrationAccountPartnerContentCallbackUrlArgs {
+class const ListIntegrationAccountPartnerContentCallbackUrlArgs({
   /// The integration account name.
-  final pulumi.Input<String> integrationAccountName;
+  required final pulumi.Input<String> integrationAccountName,
+
   /// The key type.
-  final pulumi.Input<dynamic>? keyType;
+  final pulumi.Input<dynamic>? keyType,
+
   /// The expiry time.
-  final pulumi.Input<String?>? notAfter;
+  final pulumi.Input<String?>? notAfter,
+
   /// The integration account partner name.
-  final pulumi.Input<String> partnerName;
+  required final pulumi.Input<String> partnerName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListIntegrationAccountPartnerContentCallbackUrlArgs].
-  /// [integrationAccountName] The integration account name.
-  /// [keyType] The key type.
-  /// [notAfter] The expiry time.
-  /// [partnerName] The integration account partner name.
-  /// [resourceGroupName] The resource group name.
-  const ListIntegrationAccountPartnerContentCallbackUrlArgs({
-    required this.integrationAccountName,
-    this.keyType,
-    this.notAfter,
-    required this.partnerName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'integrationAccountName': integrationAccountName,
@@ -42,13 +32,22 @@ class ListIntegrationAccountPartnerContentCallbackUrlArgs {
     };
   }
 
-  factory ListIntegrationAccountPartnerContentCallbackUrlArgs.fromMap(Map<String, dynamic> map) {
-    return ListIntegrationAccountPartnerContentCallbackUrlArgs(
-      integrationAccountName: pulumi.Input.fromValue(map['integrationAccountName'] as String),
-      keyType: (() { final guardedValue = map['keyType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      notAfter: (() { final guardedValue = map['notAfter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      partnerName: pulumi.Input.fromValue(map['partnerName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      integrationAccountName: pulumi.decodeInput(
+        map['integrationAccountName'],
+        pulumi.decodeString,
+      ),
+      keyType: pulumi.decodeOptionalInput(map['keyType'], (value) => value),
+      notAfter: pulumi.decodeOptionalInput(
+        map['notAfter'],
+        pulumi.decodeString,
+      ),
+      partnerName: pulumi.decodeInput(map['partnerName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

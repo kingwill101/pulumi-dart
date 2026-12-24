@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_broker_node_group_info.dart';
 import 'cluster_client_authentication.dart';
 import 'cluster_configuration_info.dart';
@@ -13,103 +14,151 @@ import 'cluster_rebalancing.dart';
 /// The set of arguments for Cluster.
 /// {@endtemplate}
 /// {@macro pulumi_msk_cluster_cluster_args_doc}
-class ClusterArgs {
+class const ClusterArgs({
   /// Configuration block for the broker nodes of the Kafka cluster. See `brokerNodeGroupInfo` Block below.
-  final pulumi.Input<ClusterBrokerNodeGroupInfo> brokerNodeGroupInfo;
+  required final pulumi.Input<ClusterBrokerNodeGroupInfo> brokerNodeGroupInfo,
+
   /// Configuration block for specifying a client authentication. See `clientAuthentication` Block below.
-  final pulumi.Input<ClusterClientAuthentication?>? clientAuthentication;
+  final pulumi.Input<ClusterClientAuthentication?>? clientAuthentication,
+
   /// Name of the MSK cluster.
-  final pulumi.Input<String?>? clusterName;
+  final pulumi.Input<String?>? clusterName,
+
   /// Configuration block for specifying an MSK Configuration to attach to Kafka brokers. See `configurationInfo` Block below.
-  final pulumi.Input<ClusterConfigurationInfo?>? configurationInfo;
+  final pulumi.Input<ClusterConfigurationInfo?>? configurationInfo,
+
   /// Configuration block for specifying encryption. See `encryptionInfo` Block below.
-  final pulumi.Input<ClusterEncryptionInfo?>? encryptionInfo;
+  final pulumi.Input<ClusterEncryptionInfo?>? encryptionInfo,
+
   /// Desired enhanced MSK CloudWatch monitoring level. See [Monitoring Amazon MSK with Amazon CloudWatch](https://docs.aws.amazon.com/msk/latest/developerguide/monitoring.html).
-  final pulumi.Input<String?>? enhancedMonitoring;
+  final pulumi.Input<String?>? enhancedMonitoring,
+
   /// Desired Kafka software version.
-  final pulumi.Input<String> kafkaVersion;
+  required final pulumi.Input<String> kafkaVersion,
+
   /// Configuration block for streaming broker logs to Cloudwatch/S3/Kinesis Firehose. See `loggingInfo` Block below.
-  final pulumi.Input<ClusterLoggingInfo?>? loggingInfo;
+  final pulumi.Input<ClusterLoggingInfo?>? loggingInfo,
+
   /// Desired total number of broker nodes in the kafka cluster. It must be a multiple of the number of specified client subnets.
-  final pulumi.Input<int> numberOfBrokerNodes;
+  required final pulumi.Input<int> numberOfBrokerNodes,
+
   /// Configuration block for JMX and Node monitoring for the MSK cluster. See `openMonitoring` Block below.
-  final pulumi.Input<ClusterOpenMonitoring?>? openMonitoring;
+  final pulumi.Input<ClusterOpenMonitoring?>? openMonitoring,
+
   /// Configuration block for intelligent rebalancing. See `rebalancing` Block below. Only applicable to MSK Provisioned clusters with Express brokers.
-  final pulumi.Input<ClusterRebalancing?>? rebalancing;
+  final pulumi.Input<ClusterRebalancing?>? rebalancing,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Controls storage mode for supported storage tiers. Valid values are: `LOCAL` or `TIERED`.
-  final pulumi.Input<String?>? storageMode;
+  final pulumi.Input<String?>? storageMode,
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ClusterArgs].
-  /// [brokerNodeGroupInfo] Configuration block for the broker nodes of the Kafka cluster. See `brokerNodeGroupInfo` Block below.
-  /// [clientAuthentication] Configuration block for specifying a client authentication. See `clientAuthentication` Block below.
-  /// [clusterName] Name of the MSK cluster.
-  /// [configurationInfo] Configuration block for specifying an MSK Configuration to attach to Kafka brokers. See `configurationInfo` Block below.
-  /// [encryptionInfo] Configuration block for specifying encryption. See `encryptionInfo` Block below.
-  /// [enhancedMonitoring] Desired enhanced MSK CloudWatch monitoring level. See [Monitoring Amazon MSK with Amazon CloudWatch](https://docs.aws.amazon.com/msk/latest/developerguide/monitoring.html).
-  /// [kafkaVersion] Desired Kafka software version.
-  /// [loggingInfo] Configuration block for streaming broker logs to Cloudwatch/S3/Kinesis Firehose. See `loggingInfo` Block below.
-  /// [numberOfBrokerNodes] Desired total number of broker nodes in the kafka cluster. It must be a multiple of the number of specified client subnets.
-  /// [openMonitoring] Configuration block for JMX and Node monitoring for the MSK cluster. See `openMonitoring` Block below.
-  /// [rebalancing] Configuration block for intelligent rebalancing. See `rebalancing` Block below. Only applicable to MSK Provisioned clusters with Express brokers.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [storageMode] Controls storage mode for supported storage tiers. Valid values are: `LOCAL` or `TIERED`.
-  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const ClusterArgs({
-    required this.brokerNodeGroupInfo,
-    this.clientAuthentication,
-    this.clusterName,
-    this.configurationInfo,
-    this.encryptionInfo,
-    this.enhancedMonitoring,
-    required this.kafkaVersion,
-    this.loggingInfo,
-    required this.numberOfBrokerNodes,
-    this.openMonitoring,
-    this.rebalancing,
-    this.region,
-    this.storageMode,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'brokerNodeGroupInfo': pulumi.Input.mapInputValue<ClusterBrokerNodeGroupInfo, Map<String, dynamic>>(brokerNodeGroupInfo, (value) => value.toMap()),
-      'clientAuthentication': ?pulumi.Input.mapOptionalInputValue<ClusterClientAuthentication, Map<String, dynamic>>(clientAuthentication, (value) => value.toMap()),
+      'brokerNodeGroupInfo':
+          pulumi.Input.mapInputValue<
+            ClusterBrokerNodeGroupInfo,
+            Map<String, dynamic>
+          >(brokerNodeGroupInfo, (value) => value.toMap()),
+      'clientAuthentication':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterClientAuthentication,
+            Map<String, dynamic>
+          >(clientAuthentication, (value) => value.toMap()),
       'clusterName': ?clusterName,
-      'configurationInfo': ?pulumi.Input.mapOptionalInputValue<ClusterConfigurationInfo, Map<String, dynamic>>(configurationInfo, (value) => value.toMap()),
-      'encryptionInfo': ?pulumi.Input.mapOptionalInputValue<ClusterEncryptionInfo, Map<String, dynamic>>(encryptionInfo, (value) => value.toMap()),
+      'configurationInfo':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterConfigurationInfo,
+            Map<String, dynamic>
+          >(configurationInfo, (value) => value.toMap()),
+      'encryptionInfo':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterEncryptionInfo,
+            Map<String, dynamic>
+          >(encryptionInfo, (value) => value.toMap()),
       'enhancedMonitoring': ?enhancedMonitoring,
       'kafkaVersion': kafkaVersion,
-      'loggingInfo': ?pulumi.Input.mapOptionalInputValue<ClusterLoggingInfo, Map<String, dynamic>>(loggingInfo, (value) => value.toMap()),
+      'loggingInfo':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterLoggingInfo,
+            Map<String, dynamic>
+          >(loggingInfo, (value) => value.toMap()),
       'numberOfBrokerNodes': numberOfBrokerNodes,
-      'openMonitoring': ?pulumi.Input.mapOptionalInputValue<ClusterOpenMonitoring, Map<String, dynamic>>(openMonitoring, (value) => value.toMap()),
-      'rebalancing': ?pulumi.Input.mapOptionalInputValue<ClusterRebalancing, Map<String, dynamic>>(rebalancing, (value) => value.toMap()),
+      'openMonitoring':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterOpenMonitoring,
+            Map<String, dynamic>
+          >(openMonitoring, (value) => value.toMap()),
+      'rebalancing':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClusterRebalancing,
+            Map<String, dynamic>
+          >(rebalancing, (value) => value.toMap()),
       'region': ?region,
       'storageMode': ?storageMode,
       'tags': ?tags,
     };
   }
 
-  factory ClusterArgs.fromMap(Map<String, dynamic> map) {
-    return ClusterArgs(
-      brokerNodeGroupInfo: pulumi.Input.fromValue(ClusterBrokerNodeGroupInfo.fromMap((map['brokerNodeGroupInfo']! as Map).cast<String, dynamic>())),
-      clientAuthentication: (() { final guardedValue = map['clientAuthentication']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterClientAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      clusterName: (() { final guardedValue = map['clusterName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      configurationInfo: (() { final guardedValue = map['configurationInfo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterConfigurationInfo.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      encryptionInfo: (() { final guardedValue = map['encryptionInfo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterEncryptionInfo.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      enhancedMonitoring: (() { final guardedValue = map['enhancedMonitoring']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kafkaVersion: pulumi.Input.fromValue(map['kafkaVersion'] as String),
-      loggingInfo: (() { final guardedValue = map['loggingInfo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterLoggingInfo.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      numberOfBrokerNodes: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['numberOfBrokerNodes'])),
-      openMonitoring: (() { final guardedValue = map['openMonitoring']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterOpenMonitoring.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      rebalancing: (() { final guardedValue = map['rebalancing']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClusterRebalancing.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageMode: (() { final guardedValue = map['storageMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      brokerNodeGroupInfo: pulumi.decodeObjectInput(
+        map['brokerNodeGroupInfo'],
+        ClusterBrokerNodeGroupInfo.fromMap,
+      ),
+      clientAuthentication: pulumi.decodeOptionalObjectInput(
+        map['clientAuthentication'],
+        ClusterClientAuthentication.fromMap,
+      ),
+      clusterName: pulumi.decodeOptionalInput(
+        map['clusterName'],
+        pulumi.decodeString,
+      ),
+      configurationInfo: pulumi.decodeOptionalObjectInput(
+        map['configurationInfo'],
+        ClusterConfigurationInfo.fromMap,
+      ),
+      encryptionInfo: pulumi.decodeOptionalObjectInput(
+        map['encryptionInfo'],
+        ClusterEncryptionInfo.fromMap,
+      ),
+      enhancedMonitoring: pulumi.decodeOptionalInput(
+        map['enhancedMonitoring'],
+        pulumi.decodeString,
+      ),
+      kafkaVersion: pulumi.decodeInput(
+        map['kafkaVersion'],
+        pulumi.decodeString,
+      ),
+      loggingInfo: pulumi.decodeOptionalObjectInput(
+        map['loggingInfo'],
+        ClusterLoggingInfo.fromMap,
+      ),
+      numberOfBrokerNodes: pulumi.decodeInput(
+        map['numberOfBrokerNodes'],
+        pulumi.decodeInt,
+      ),
+      openMonitoring: pulumi.decodeOptionalObjectInput(
+        map['openMonitoring'],
+        ClusterOpenMonitoring.fromMap,
+      ),
+      rebalancing: pulumi.decodeOptionalObjectInput(
+        map['rebalancing'],
+        ClusterRebalancing.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      storageMode: pulumi.decodeOptionalInput(
+        map['storageMode'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

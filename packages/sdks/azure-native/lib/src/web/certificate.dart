@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_args.dart';
 import 'hosting_environment_profile_response.dart';
 import 'system_data_response.dart';
@@ -176,58 +177,86 @@ import 'system_data_response.dart';
 class Certificate extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// CNAME of the certificate to be issued via free certificate
   late final pulumi.Output<String?> canonicalName;
+
   /// Raw bytes of .cer file
   late final pulumi.Output<String> cerBlob;
+
   /// Method of domain validation for free cert
   late final pulumi.Output<String?> domainValidationMethod;
+
   /// Certificate expiration date.
   late final pulumi.Output<String> expirationDate;
+
   /// Friendly name of the certificate.
   late final pulumi.Output<String> friendlyName;
+
   /// Host names the certificate applies to.
   late final pulumi.Output<List<String>?> hostNames;
+
   /// Specification for the App Service Environment to use for the certificate.
-  late final pulumi.Output<HostingEnvironmentProfileResponse> hostingEnvironmentProfile;
+  late final pulumi.Output<HostingEnvironmentProfileResponse>
+  hostingEnvironmentProfile;
+
   /// Certificate issue Date.
   late final pulumi.Output<String> issueDate;
+
   /// Certificate issuer.
   late final pulumi.Output<String> issuer;
+
   /// Azure Key Vault Csm resource Id.
   late final pulumi.Output<String?> keyVaultId;
+
   /// Azure Key Vault secret name.
   late final pulumi.Output<String?> keyVaultSecretName;
+
   /// Status of the Key Vault secret.
   late final pulumi.Output<String> keyVaultSecretStatus;
+
   /// Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind.
   late final pulumi.Output<String?> kind;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Certificate password.
   late final pulumi.Output<String?> password;
+
   /// Pfx blob.
   late final pulumi.Output<String?> pfxBlob;
+
   /// Public key hash.
   late final pulumi.Output<String> publicKeyHash;
+
   /// Self link.
   late final pulumi.Output<String> selfLink;
+
   /// Resource ID of the associated App Service plan.
   late final pulumi.Output<String?> serverFarmId;
+
   /// App name.
   late final pulumi.Output<String> siteName;
+
   /// Subject name of the certificate.
   late final pulumi.Output<String> subjectName;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Certificate thumbprint.
   late final pulumi.Output<String> thumbprint;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Is the certificate valid?.
   late final pulumi.Output<bool> valid;
 
@@ -240,19 +269,32 @@ class Certificate extends pulumi.CustomResource {
     CertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:web:Certificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:web:Certificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     canonicalName = registerOutput<String?>('canonicalName');
     cerBlob = registerOutput<String>('cerBlob');
     domainValidationMethod = registerOutput<String?>('domainValidationMethod');
     expirationDate = registerOutput<String>('expirationDate');
     friendlyName = registerOutput<String>('friendlyName');
-    hostNames = registerOutput<List<String>?>('hostNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    hostingEnvironmentProfile = registerOutput<HostingEnvironmentProfileResponse>('hostingEnvironmentProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HostingEnvironmentProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hostNames = registerOutput<List<String>?>(
+      'hostNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    hostingEnvironmentProfile =
+        registerOutput<HostingEnvironmentProfileResponse>(
+          'hostingEnvironmentProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            HostingEnvironmentProfileResponse.fromMap,
+          ),
+        );
     issueDate = registerOutput<String>('issueDate');
     issuer = registerOutput<String>('issuer');
     keyVaultId = registerOutput<String?>('keyVaultId');
@@ -268,8 +310,18 @@ class Certificate extends pulumi.CustomResource {
     serverFarmId = registerOutput<String?>('serverFarmId');
     siteName = registerOutput<String>('siteName');
     subjectName = registerOutput<String>('subjectName');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     thumbprint = registerOutput<String>('thumbprint');
     type = registerOutput<String>('type');
     valid = registerOutput<bool>('valid');
@@ -290,8 +342,21 @@ class Certificate extends pulumi.CustomResource {
     domainValidationMethod = registerOutput<String?>('domainValidationMethod');
     expirationDate = registerOutput<String>('expirationDate');
     friendlyName = registerOutput<String>('friendlyName');
-    hostNames = registerOutput<List<String>?>('hostNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    hostingEnvironmentProfile = registerOutput<HostingEnvironmentProfileResponse>('hostingEnvironmentProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HostingEnvironmentProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hostNames = registerOutput<List<String>?>(
+      'hostNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    hostingEnvironmentProfile =
+        registerOutput<HostingEnvironmentProfileResponse>(
+          'hostingEnvironmentProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            HostingEnvironmentProfileResponse.fromMap,
+          ),
+        );
     issueDate = registerOutput<String>('issueDate');
     issuer = registerOutput<String>('issuer');
     keyVaultId = registerOutput<String?>('keyVaultId');
@@ -299,7 +364,7 @@ class Certificate extends pulumi.CustomResource {
     keyVaultSecretStatus = registerOutput<String>('keyVaultSecretStatus');
     kind = registerOutput<String?>('kind');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String?>('password');
     pfxBlob = registerOutput<String?>('pfxBlob');
     publicKeyHash = registerOutput<String>('publicKeyHash');
@@ -307,8 +372,18 @@ class Certificate extends pulumi.CustomResource {
     serverFarmId = registerOutput<String?>('serverFarmId');
     siteName = registerOutput<String>('siteName');
     subjectName = registerOutput<String>('subjectName');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     thumbprint = registerOutput<String>('thumbprint');
     type = registerOutput<String>('type');
     valid = registerOutput<bool>('valid');

@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Action.
 /// {@endtemplate}
 /// {@macro pulumi_securityinsights_action_args_doc}
-class ActionArgs {
+class const ActionArgs({
   /// Action ID
-  final pulumi.Input<String?>? actionId;
+  final pulumi.Input<String?>? actionId,
+
   /// Logic App Resource Id, /subscriptions/{my-subscription}/resourceGroups/{my-resource-group}/providers/Microsoft.Logic/workflows/{my-workflow-id}.
-  final pulumi.Input<String> logicAppResourceId;
+  required final pulumi.Input<String> logicAppResourceId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Alert rule ID
-  final pulumi.Input<String> ruleId;
+  required final pulumi.Input<String> ruleId,
+
   /// Logic App Callback URL for this specific workflow.
-  final pulumi.Input<String> triggerUri;
+  required final pulumi.Input<String> triggerUri,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [ActionArgs].
-  /// [actionId] Action ID
-  /// [logicAppResourceId] Logic App Resource Id, /subscriptions/{my-subscription}/resourceGroups/{my-resource-group}/providers/Microsoft.Logic/workflows/{my-workflow-id}.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [ruleId] Alert rule ID
-  /// [triggerUri] Logic App Callback URL for this specific workflow.
-  /// [workspaceName] The name of the workspace.
-  const ActionArgs({
-    this.actionId,
-    required this.logicAppResourceId,
-    required this.resourceGroupName,
-    required this.ruleId,
-    required this.triggerUri,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionId': ?actionId,
@@ -47,14 +36,26 @@ class ActionArgs {
     };
   }
 
-  factory ActionArgs.fromMap(Map<String, dynamic> map) {
-    return ActionArgs(
-      actionId: (() { final guardedValue = map['actionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logicAppResourceId: pulumi.Input.fromValue(map['logicAppResourceId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      ruleId: pulumi.Input.fromValue(map['ruleId'] as String),
-      triggerUri: pulumi.Input.fromValue(map['triggerUri'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionId: pulumi.decodeOptionalInput(
+        map['actionId'],
+        pulumi.decodeString,
+      ),
+      logicAppResourceId: pulumi.decodeInput(
+        map['logicAppResourceId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      ruleId: pulumi.decodeInput(map['ruleId'], pulumi.decodeString),
+      triggerUri: pulumi.decodeInput(map['triggerUri'], pulumi.decodeString),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

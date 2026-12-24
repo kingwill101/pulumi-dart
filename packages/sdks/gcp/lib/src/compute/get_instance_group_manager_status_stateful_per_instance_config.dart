@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceGroupManagerStatusStatefulPerInstanceConfig {
+class const GetInstanceGroupManagerStatusStatefulPerInstanceConfig({
   /// A bit indicating if all of the group's per-instance configs (listed in the output of a listPerInstanceConfigs API call) have status EFFECTIVE or there are no per-instance-configs.
-  final pulumi.Input<bool> allEffective;
-
-  /// Creates a new [GetInstanceGroupManagerStatusStatefulPerInstanceConfig].
-  /// [allEffective] A bit indicating if all of the group's per-instance configs (listed in the output of a listPerInstanceConfigs API call) have status EFFECTIVE or there are no per-instance-configs.
-  const GetInstanceGroupManagerStatusStatefulPerInstanceConfig({
-    required this.allEffective,
-  });
-
+  required final pulumi.Input<bool> allEffective,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allEffective': allEffective,
-    };
+    return <String, dynamic>{'allEffective': allEffective};
   }
 
-  factory GetInstanceGroupManagerStatusStatefulPerInstanceConfig.fromMap(Map<String, dynamic> map) {
-    return GetInstanceGroupManagerStatusStatefulPerInstanceConfig(
-      allEffective: pulumi.Input.fromValue(map['allEffective'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allEffective: pulumi.decodeInput(map['allEffective'], pulumi.decodeBool),
     );
   }
 }

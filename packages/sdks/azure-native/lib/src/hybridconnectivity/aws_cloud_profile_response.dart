@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class AwsCloudProfileResponse {
   /// Account id for the AWS account.
   final pulumi.Input<String> accountId;
+
   /// List of AWS accounts which need to be excluded.
   final pulumi.Input<List<String>?>? excludedAccounts;
+
   /// Boolean value that indicates whether the account is organizational or not. True represents organization account, whereas false represents a single account.
   final pulumi.Input<bool?>? isOrganizationalAccount;
 
@@ -15,11 +17,12 @@ class AwsCloudProfileResponse {
   /// [accountId] Account id for the AWS account.
   /// [excludedAccounts] List of AWS accounts which need to be excluded.
   /// [isOrganizationalAccount] Boolean value that indicates whether the account is organizational or not. True represents organization account, whereas false represents a single account.
-  AwsCloudProfileResponse({
+  new({
     required this.accountId,
     this.excludedAccounts,
     pulumi.Input<bool?>? isOrganizationalAccount,
-  }) : isOrganizationalAccount = isOrganizationalAccount ?? pulumi.Input.fromValue(false);
+  }) : isOrganizationalAccount =
+           isOrganizationalAccount ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -29,11 +32,17 @@ class AwsCloudProfileResponse {
     };
   }
 
-  factory AwsCloudProfileResponse.fromMap(Map<String, dynamic> map) {
-    return AwsCloudProfileResponse(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      excludedAccounts: (() { final guardedValue = map['excludedAccounts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      isOrganizationalAccount: (() { final guardedValue = map['isOrganizationalAccount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      excludedAccounts: pulumi.decodeOptionalInput(
+        map['excludedAccounts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      isOrganizationalAccount: pulumi.decodeOptionalInput(
+        map['isOrganizationalAccount'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

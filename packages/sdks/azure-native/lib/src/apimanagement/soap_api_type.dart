@@ -6,7 +6,8 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// * `websocket` creates websocket API
 /// * `graphql` creates GraphQL API.
 /// New types can be added in the future.
-enum SoapApiType implements pulumi.PulumiEnum<String> {
+enum SoapApiType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   soapToRest("http"),
   soapPassThrough("soap"),
   webSocket("websocket"),
@@ -14,16 +15,13 @@ enum SoapApiType implements pulumi.PulumiEnum<String> {
   oData("odata"),
   gRPC("grpc");
 
-  const SoapApiType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SoapApiType fromValue(String value) {
-    for (final item in SoapApiType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SoapApiType value: $value');
-  }
+  static SoapApiType fromValue(String value) => switch (value) {
+    "http" => .soapToRest,
+    "soap" => .soapPassThrough,
+    "websocket" => .webSocket,
+    "graphql" => .graphQL,
+    "odata" => .oData,
+    "grpc" => .gRPC,
+    _ => throw ArgumentError('Unknown SoapApiType value: $value'),
+  };
 }

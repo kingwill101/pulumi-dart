@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering RegexPatternSet resources.
-class RegexPatternSetState {
+class const RegexPatternSetState({
   /// Name or description of the Regex Pattern Set.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
-  final pulumi.Input<List<String>?>? regexPatternStrings;
+  final pulumi.Input<List<String>?>? regexPatternStrings,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [RegexPatternSetState].
-  /// [name] Name or description of the Regex Pattern Set.
-  /// [regexPatternStrings] List of regular expression (regex) patterns that you want AWS WAF to search for, such as `B[a@]dB[o0]t`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const RegexPatternSetState({
-    this.name,
-    this.regexPatternStrings,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -29,11 +21,14 @@ class RegexPatternSetState {
     };
   }
 
-  factory RegexPatternSetState.fromMap(Map<String, dynamic> map) {
-    return RegexPatternSetState(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regexPatternStrings: (() { final guardedValue = map['regexPatternStrings']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      regexPatternStrings: pulumi.decodeOptionalInput(
+        map['regexPatternStrings'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

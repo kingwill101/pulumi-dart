@@ -1,59 +1,127 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_private_cloud_management_cluster_autoscaling_setting_autoscaling_policy_consumed_memory_threshold.dart';
 import 'get_private_cloud_management_cluster_autoscaling_setting_autoscaling_policy_cpu_threshold.dart';
 import 'get_private_cloud_management_cluster_autoscaling_setting_autoscaling_policy_storage_threshold.dart';
 
-class GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicy {
-  final pulumi.Input<String> autoscalePolicyId;
+class const GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicy({
+  required final pulumi.Input<String> autoscalePolicyId,
+
   /// Utilization thresholds pertaining to amount of consumed memory.
-  final pulumi.Input<List<GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyConsumedMemoryThreshold>> consumedMemoryThresholds;
+  required final pulumi.Input<
+    List<
+      GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyConsumedMemoryThreshold
+    >
+  >
+  consumedMemoryThresholds,
+
   /// Utilization thresholds pertaining to CPU utilization.
-  final pulumi.Input<List<GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyCpuThreshold>> cpuThresholds;
+  required final pulumi.Input<
+    List<
+      GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyCpuThreshold
+    >
+  >
+  cpuThresholds,
+
   /// The canonical identifier of the node type to add or remove.
-  final pulumi.Input<String> nodeTypeId;
+  required final pulumi.Input<String> nodeTypeId,
+
   /// Number of nodes to add to a cluster during a scale-out operation.
   /// Must be divisible by 2 for stretched clusters.
-  final pulumi.Input<int> scaleOutSize;
+  required final pulumi.Input<int> scaleOutSize,
+
   /// Utilization thresholds pertaining to amount of consumed storage.
-  final pulumi.Input<List<GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyStorageThreshold>> storageThresholds;
-
-  /// Creates a new [GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicy].
-  /// [autoscalePolicyId] Required.
-  /// [consumedMemoryThresholds] Utilization thresholds pertaining to amount of consumed memory.
-  /// [cpuThresholds] Utilization thresholds pertaining to CPU utilization.
-  /// [nodeTypeId] The canonical identifier of the node type to add or remove.
-  /// [scaleOutSize] Number of nodes to add to a cluster during a scale-out operation.
-  /// [storageThresholds] Utilization thresholds pertaining to amount of consumed storage.
-  const GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicy({
-    required this.autoscalePolicyId,
-    required this.consumedMemoryThresholds,
-    required this.cpuThresholds,
-    required this.nodeTypeId,
-    required this.scaleOutSize,
-    required this.storageThresholds,
-  });
-
+  required final pulumi.Input<
+    List<
+      GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyStorageThreshold
+    >
+  >
+  storageThresholds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoscalePolicyId': autoscalePolicyId,
-      'consumedMemoryThresholds': pulumi.Input.mapInputValue<List<GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyConsumedMemoryThreshold>, List<Map<String, dynamic>>>(consumedMemoryThresholds, (value) => pulumi.Input.encodeList<GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyConsumedMemoryThreshold, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'cpuThresholds': pulumi.Input.mapInputValue<List<GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyCpuThreshold>, List<Map<String, dynamic>>>(cpuThresholds, (value) => pulumi.Input.encodeList<GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyCpuThreshold, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'consumedMemoryThresholds':
+          pulumi.Input.mapInputValue<
+            List<
+              GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyConsumedMemoryThreshold
+            >,
+            List<Map<String, dynamic>>
+          >(
+            consumedMemoryThresholds,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyConsumedMemoryThreshold,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'cpuThresholds':
+          pulumi.Input.mapInputValue<
+            List<
+              GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyCpuThreshold
+            >,
+            List<Map<String, dynamic>>
+          >(
+            cpuThresholds,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyCpuThreshold,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'nodeTypeId': nodeTypeId,
       'scaleOutSize': scaleOutSize,
-      'storageThresholds': pulumi.Input.mapInputValue<List<GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyStorageThreshold>, List<Map<String, dynamic>>>(storageThresholds, (value) => pulumi.Input.encodeList<GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyStorageThreshold, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'storageThresholds':
+          pulumi.Input.mapInputValue<
+            List<
+              GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyStorageThreshold
+            >,
+            List<Map<String, dynamic>>
+          >(
+            storageThresholds,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyStorageThreshold,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicy.fromMap(Map<String, dynamic> map) {
-    return GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicy(
-      autoscalePolicyId: pulumi.Input.fromValue(map['autoscalePolicyId'] as String),
-      consumedMemoryThresholds: pulumi.Input.fromValue(pulumi.Input.decodeList<GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyConsumedMemoryThreshold>(map['consumedMemoryThresholds']!, (value) => GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyConsumedMemoryThreshold.fromMap((value as Map).cast<String, dynamic>()))),
-      cpuThresholds: pulumi.Input.fromValue(pulumi.Input.decodeList<GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyCpuThreshold>(map['cpuThresholds']!, (value) => GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyCpuThreshold.fromMap((value as Map).cast<String, dynamic>()))),
-      nodeTypeId: pulumi.Input.fromValue(map['nodeTypeId'] as String),
-      scaleOutSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['scaleOutSize'])),
-      storageThresholds: pulumi.Input.fromValue(pulumi.Input.decodeList<GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyStorageThreshold>(map['storageThresholds']!, (value) => GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyStorageThreshold.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoscalePolicyId: pulumi.decodeInput(
+        map['autoscalePolicyId'],
+        pulumi.decodeString,
+      ),
+      consumedMemoryThresholds: pulumi.decodeInput(
+        map['consumedMemoryThresholds'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyConsumedMemoryThreshold
+              .fromMap,
+        ),
+      ),
+      cpuThresholds: pulumi.decodeInput(
+        map['cpuThresholds'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyCpuThreshold
+              .fromMap,
+        ),
+      ),
+      nodeTypeId: pulumi.decodeInput(map['nodeTypeId'], pulumi.decodeString),
+      scaleOutSize: pulumi.decodeInput(map['scaleOutSize'], pulumi.decodeInt),
+      storageThresholds: pulumi.decodeInput(
+        map['storageThresholds'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetPrivateCloudManagementClusterAutoscalingSettingAutoscalingPolicyStorageThreshold
+              .fromMap,
+        ),
+      ),
     );
   }
 }

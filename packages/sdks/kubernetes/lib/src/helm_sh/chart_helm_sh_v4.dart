@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'chart_helm_sh_v4_args.dart';
 
 /// _Looking for the Release resource? Please use the [v3 package](/registry/packages/kubernetes/api-docs/helm/v3/release/)
@@ -672,12 +673,18 @@ class ChartHelmShV4 extends pulumi.ComponentResource {
     ChartHelmShV4Args? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'kubernetes:helm.sh/v4:Chart',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.ComponentResourceOptions(),
-          remote: true,
-        ) {
-    resources = registerOutput<List<dynamic>?>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+         'kubernetes:helm.sh/v4:Chart',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.ComponentResourceOptions(),
+         remote: true,
+       ) {
+    resources = registerOutput<List<dynamic>?>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
   }
 }

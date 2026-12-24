@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'auto_scaling_configuration_version_args.dart';
 import 'auto_scaling_configuration_version_state.dart';
 
@@ -167,28 +168,40 @@ import 'auto_scaling_configuration_version_state.dart';
 class AutoScalingConfigurationVersion extends pulumi.CustomResource {
   /// ARN of this auto scaling configuration version.
   late final pulumi.Output<String> arn;
+
   /// Name of the auto scaling configuration.
   late final pulumi.Output<String> autoScalingConfigurationName;
+
   /// Revision of this auto scaling configuration.
   late final pulumi.Output<int> autoScalingConfigurationRevision;
+
   /// Whether there is an App Runner service associated with this auto scaling configuration.
   late final pulumi.Output<bool> hasAssociatedService;
+
   /// Whether the auto scaling configuration is the default for the AWS account and Region.
   late final pulumi.Output<bool> isDefault;
+
   /// Whether the auto scaling configuration has the highest `autoScalingConfigurationRevision` among all configurations that share the same `autoScalingConfigurationName`.
   late final pulumi.Output<bool> latest;
+
   /// Maximal number of concurrent requests that you want an instance to process. When the number of concurrent requests goes over this limit, App Runner scales up your service.
   late final pulumi.Output<int?> maxConcurrency;
+
   /// Maximal number of instances that App Runner provisions for your service.
   late final pulumi.Output<int?> maxSize;
+
   /// Minimal number of instances that App Runner provisions for your service.
   late final pulumi.Output<int?> minSize;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Current state of the auto scaling configuration. An INACTIVE configuration revision has been deleted and can't be used. It is permanently removed some time after deletion.
   late final pulumi.Output<String> status;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -201,14 +214,18 @@ class AutoScalingConfigurationVersion extends pulumi.CustomResource {
     AutoScalingConfigurationVersionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apprunner/autoScalingConfigurationVersion:AutoScalingConfigurationVersion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:apprunner/autoScalingConfigurationVersion:AutoScalingConfigurationVersion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    autoScalingConfigurationName = registerOutput<String>('autoScalingConfigurationName');
-    autoScalingConfigurationRevision = registerOutput<int>('autoScalingConfigurationRevision');
+    autoScalingConfigurationName = registerOutput<String>(
+      'autoScalingConfigurationName',
+    );
+    autoScalingConfigurationRevision = registerOutput<int>(
+      'autoScalingConfigurationRevision',
+    );
     hasAssociatedService = registerOutput<bool>('hasAssociatedService');
     isDefault = registerOutput<bool>('isDefault');
     latest = registerOutput<bool>('latest');
@@ -217,8 +234,20 @@ class AutoScalingConfigurationVersion extends pulumi.CustomResource {
     minSize = registerOutput<int?>('minSize');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AutoScalingConfigurationVersion] resource's state with the given [name] and [id].
@@ -240,14 +269,18 @@ class AutoScalingConfigurationVersion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apprunner/autoScalingConfigurationVersion:AutoScalingConfigurationVersion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:apprunner/autoScalingConfigurationVersion:AutoScalingConfigurationVersion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    autoScalingConfigurationName = registerOutput<String>('autoScalingConfigurationName');
-    autoScalingConfigurationRevision = registerOutput<int>('autoScalingConfigurationRevision');
+    autoScalingConfigurationName = registerOutput<String>(
+      'autoScalingConfigurationName',
+    );
+    autoScalingConfigurationRevision = registerOutput<int>(
+      'autoScalingConfigurationRevision',
+    );
     hasAssociatedService = registerOutput<bool>('hasAssociatedService');
     isDefault = registerOutput<bool>('isDefault');
     latest = registerOutput<bool>('latest');
@@ -256,8 +289,20 @@ class AutoScalingConfigurationVersion extends pulumi.CustomResource {
     minSize = registerOutput<int?>('minSize');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AutoScalingConfigurationVersion] resource.
@@ -270,8 +315,12 @@ class AutoScalingConfigurationVersion extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    autoScalingConfigurationName = registerOutput<String>('autoScalingConfigurationName');
-    autoScalingConfigurationRevision = registerOutput<int>('autoScalingConfigurationRevision');
+    autoScalingConfigurationName = registerOutput<String>(
+      'autoScalingConfigurationName',
+    );
+    autoScalingConfigurationRevision = registerOutput<int>(
+      'autoScalingConfigurationRevision',
+    );
     hasAssociatedService = registerOutput<bool>('hasAssociatedService');
     isDefault = registerOutput<bool>('isDefault');
     latest = registerOutput<bool>('latest');
@@ -280,7 +329,19 @@ class AutoScalingConfigurationVersion extends pulumi.CustomResource {
     minSize = registerOutput<int?>('minSize');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

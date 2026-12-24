@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserPoolClientTokenValidityUnits {
+class const UserPoolClientTokenValidityUnits({
   /// Time unit in for the value in `accessTokenValidity`, defaults to `hours`.
-  final pulumi.Input<String?>? accessToken;
+  final pulumi.Input<String?>? accessToken,
+
   /// Time unit in for the value in `idTokenValidity`, defaults to `hours`.
-  final pulumi.Input<String?>? idToken;
+  final pulumi.Input<String?>? idToken,
+
   /// Time unit in for the value in `refreshTokenValidity`, defaults to `days`.
-  final pulumi.Input<String?>? refreshToken;
-
-  /// Creates a new [UserPoolClientTokenValidityUnits].
-  /// [accessToken] Time unit in for the value in `accessTokenValidity`, defaults to `hours`.
-  /// [idToken] Time unit in for the value in `idTokenValidity`, defaults to `hours`.
-  /// [refreshToken] Time unit in for the value in `refreshTokenValidity`, defaults to `days`.
-  const UserPoolClientTokenValidityUnits({
-    this.accessToken,
-    this.idToken,
-    this.refreshToken,
-  });
-
+  final pulumi.Input<String?>? refreshToken,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessToken': ?accessToken,
@@ -28,11 +20,17 @@ class UserPoolClientTokenValidityUnits {
     };
   }
 
-  factory UserPoolClientTokenValidityUnits.fromMap(Map<String, dynamic> map) {
-    return UserPoolClientTokenValidityUnits(
-      accessToken: (() { final guardedValue = map['accessToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      idToken: (() { final guardedValue = map['idToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      refreshToken: (() { final guardedValue = map['refreshToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessToken: pulumi.decodeOptionalInput(
+        map['accessToken'],
+        pulumi.decodeString,
+      ),
+      idToken: pulumi.decodeOptionalInput(map['idToken'], pulumi.decodeString),
+      refreshToken: pulumi.decodeOptionalInput(
+        map['refreshToken'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,59 +1,50 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_assigned_service_identity.dart';
 
 /// {@template pulumi_deviceregistry_schema_registry_args_doc}
 /// The set of arguments for SchemaRegistry.
 /// {@endtemplate}
 /// {@macro pulumi_deviceregistry_schema_registry_args_doc}
-class SchemaRegistryArgs {
+class const SchemaRegistryArgs({
   /// Human-readable description of the schema registry.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Human-readable display name.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The managed service identities assigned to this resource.
-  final pulumi.Input<SystemAssignedServiceIdentity?>? identity;
+  final pulumi.Input<SystemAssignedServiceIdentity?>? identity,
+
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Schema registry namespace. Uniquely identifies a schema registry within a tenant.
-  final pulumi.Input<String> namespace;
+  required final pulumi.Input<String> namespace,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Schema registry name parameter.
-  final pulumi.Input<String?>? schemaRegistryName;
+  final pulumi.Input<String?>? schemaRegistryName,
+
   /// The Storage Account's Container URL where schemas will be stored.
-  final pulumi.Input<String> storageAccountContainerUrl;
+  required final pulumi.Input<String> storageAccountContainerUrl,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [SchemaRegistryArgs].
-  /// [description] Human-readable description of the schema registry.
-  /// [displayName] Human-readable display name.
-  /// [identity] The managed service identities assigned to this resource.
-  /// [location] The geo-location where the resource lives
-  /// [namespace] Schema registry namespace. Uniquely identifies a schema registry within a tenant.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [schemaRegistryName] Schema registry name parameter.
-  /// [storageAccountContainerUrl] The Storage Account's Container URL where schemas will be stored.
-  /// [tags] Resource tags.
-  const SchemaRegistryArgs({
-    this.description,
-    this.displayName,
-    this.identity,
-    this.location,
-    required this.namespace,
-    required this.resourceGroupName,
-    this.schemaRegistryName,
-    required this.storageAccountContainerUrl,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
       'displayName': ?displayName,
-      'identity': ?pulumi.Input.mapOptionalInputValue<SystemAssignedServiceIdentity, Map<String, dynamic>>(identity, (value) => value.toMap()),
+      'identity':
+          ?pulumi.Input.mapOptionalInputValue<
+            SystemAssignedServiceIdentity,
+            Map<String, dynamic>
+          >(identity, (value) => value.toMap()),
       'location': ?location,
       'namespace': namespace,
       'resourceGroupName': resourceGroupName,
@@ -63,17 +54,41 @@ class SchemaRegistryArgs {
     };
   }
 
-  factory SchemaRegistryArgs.fromMap(Map<String, dynamic> map) {
-    return SchemaRegistryArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SystemAssignedServiceIdentity.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespace: pulumi.Input.fromValue(map['namespace'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schemaRegistryName: (() { final guardedValue = map['schemaRegistryName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountContainerUrl: pulumi.Input.fromValue(map['storageAccountContainerUrl'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      identity: pulumi.decodeOptionalObjectInput(
+        map['identity'],
+        SystemAssignedServiceIdentity.fromMap,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      namespace: pulumi.decodeInput(map['namespace'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaRegistryName: pulumi.decodeOptionalInput(
+        map['schemaRegistryName'],
+        pulumi.decodeString,
+      ),
+      storageAccountContainerUrl: pulumi.decodeInput(
+        map['storageAccountContainerUrl'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

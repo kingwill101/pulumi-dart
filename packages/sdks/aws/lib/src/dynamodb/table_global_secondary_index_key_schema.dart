@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TableGlobalSecondaryIndexKeySchema {
+class const TableGlobalSecondaryIndexKeySchema({
   /// Name of the attribute; must be defined as an attribute in the resource.
-  final pulumi.Input<String> attributeName;
+  required final pulumi.Input<String> attributeName,
+
   /// The type of key. Valid values are `HASH` (partition key) or `RANGE` (sort key). You can specify up to 4 attributes with `keyType = "HASH"` and up to 4 attributes with `keyType = "RANGE"`.
-  final pulumi.Input<String> keyType;
-
-  /// Creates a new [TableGlobalSecondaryIndexKeySchema].
-  /// [attributeName] Name of the attribute; must be defined as an attribute in the resource.
-  /// [keyType] The type of key. Valid values are `HASH` (partition key) or `RANGE` (sort key). You can specify up to 4 attributes with `keyType = "HASH"` and up to 4 attributes with `keyType = "RANGE"`.
-  const TableGlobalSecondaryIndexKeySchema({
-    required this.attributeName,
-    required this.keyType,
-  });
-
+  required final pulumi.Input<String> keyType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attributeName': attributeName,
@@ -23,10 +16,13 @@ class TableGlobalSecondaryIndexKeySchema {
     };
   }
 
-  factory TableGlobalSecondaryIndexKeySchema.fromMap(Map<String, dynamic> map) {
-    return TableGlobalSecondaryIndexKeySchema(
-      attributeName: pulumi.Input.fromValue(map['attributeName'] as String),
-      keyType: pulumi.Input.fromValue(map['keyType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributeName: pulumi.decodeInput(
+        map['attributeName'],
+        pulumi.decodeString,
+      ),
+      keyType: pulumi.decodeInput(map['keyType'], pulumi.decodeString),
     );
   }
 }

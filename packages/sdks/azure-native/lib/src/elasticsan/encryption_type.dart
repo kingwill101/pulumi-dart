@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of encryption
-enum EncryptionType implements pulumi.PulumiEnum<String> {
+enum EncryptionType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEncryptionAtRestWithPlatformKey("EncryptionAtRestWithPlatformKey"),
-  valueEncryptionAtRestWithCustomerManagedKey("EncryptionAtRestWithCustomerManagedKey");
+  valueEncryptionAtRestWithCustomerManagedKey(
+    "EncryptionAtRestWithCustomerManagedKey",
+  );
 
-  const EncryptionType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EncryptionType fromValue(String value) {
-    for (final item in EncryptionType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EncryptionType value: $value');
-  }
+  static EncryptionType fromValue(String value) => switch (value) {
+    "EncryptionAtRestWithPlatformKey" => .valueEncryptionAtRestWithPlatformKey,
+    "EncryptionAtRestWithCustomerManagedKey" =>
+      .valueEncryptionAtRestWithCustomerManagedKey,
+    _ => throw ArgumentError('Unknown EncryptionType value: $value'),
+  };
 }

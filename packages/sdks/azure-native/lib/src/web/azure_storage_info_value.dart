@@ -1,39 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_storage_type.dart';
 
 /// Azure Files or Blob Storage access information value for dictionary storage.
-class AzureStorageInfoValue {
+class const AzureStorageInfoValue({
   /// Access key for the storage account.
-  final pulumi.Input<String?>? accessKey;
+  final pulumi.Input<String?>? accessKey,
+
   /// Name of the storage account.
-  final pulumi.Input<String?>? accountName;
+  final pulumi.Input<String?>? accountName,
+
   /// Path to mount the storage within the site's runtime environment.
-  final pulumi.Input<String?>? mountPath;
+  final pulumi.Input<String?>? mountPath,
+
   /// Mounting protocol to use for the storage account.
-  final pulumi.Input<dynamic>? protocol;
+  final pulumi.Input<dynamic>? protocol,
+
   /// Name of the file share (container name, for Blob storage).
-  final pulumi.Input<String?>? shareName;
+  final pulumi.Input<String?>? shareName,
+
   /// Type of storage.
-  final pulumi.Input<AzureStorageType?>? type;
-
-  /// Creates a new [AzureStorageInfoValue].
-  /// [accessKey] Access key for the storage account.
-  /// [accountName] Name of the storage account.
-  /// [mountPath] Path to mount the storage within the site's runtime environment.
-  /// [protocol] Mounting protocol to use for the storage account.
-  /// [shareName] Name of the file share (container name, for Blob storage).
-  /// [type] Type of storage.
-  const AzureStorageInfoValue({
-    this.accessKey,
-    this.accountName,
-    this.mountPath,
-    this.protocol,
-    this.shareName,
-    this.type,
-  });
-
+  final pulumi.Input<AzureStorageType?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessKey': ?accessKey,
@@ -41,18 +31,36 @@ class AzureStorageInfoValue {
       'mountPath': ?mountPath,
       'protocol': ?protocol,
       'shareName': ?shareName,
-      'type': ?pulumi.Input.mapOptionalInputValue<AzureStorageType, String>(type, (value) => value.wireValue),
+      'type': ?pulumi.Input.mapOptionalInputValue<AzureStorageType, String>(
+        type,
+        (value) => value.wireValue,
+      ),
     };
   }
 
-  factory AzureStorageInfoValue.fromMap(Map<String, dynamic> map) {
-    return AzureStorageInfoValue(
-      accessKey: (() { final guardedValue = map['accessKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      accountName: (() { final guardedValue = map['accountName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mountPath: (() { final guardedValue = map['mountPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protocol: (() { final guardedValue = map['protocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      shareName: (() { final guardedValue = map['shareName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AzureStorageType.fromValue(guardedValue as String)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessKey: pulumi.decodeOptionalInput(
+        map['accessKey'],
+        pulumi.decodeString,
+      ),
+      accountName: pulumi.decodeOptionalInput(
+        map['accountName'],
+        pulumi.decodeString,
+      ),
+      mountPath: pulumi.decodeOptionalInput(
+        map['mountPath'],
+        pulumi.decodeString,
+      ),
+      protocol: pulumi.decodeOptionalInput(map['protocol'], (value) => value),
+      shareName: pulumi.decodeOptionalInput(
+        map['shareName'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeEnumOptionalInput(
+        map['type'],
+        AzureStorageType.fromValue,
+      ),
     );
   }
 }

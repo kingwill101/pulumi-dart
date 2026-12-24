@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'endpoint_eventhub_args.dart';
 import 'endpoint_eventhub_state.dart';
 
@@ -463,22 +464,30 @@ import 'endpoint_eventhub_state.dart';
 class EndpointEventhub extends pulumi.CustomResource {
   /// Type used to authenticate against the Event Hub endpoint. Possible values are `keyBased` and `identityBased`. Defaults to `keyBased`.
   late final pulumi.Output<String?> authenticationType;
+
   /// The connection string for the endpoint. This attribute can only be specified and is mandatory when `authenticationType` is `keyBased`.
   late final pulumi.Output<String?> connectionString;
+
   /// URI of the Event Hubs Namespace endpoint. This attribute can only be specified and is mandatory when `authenticationType` is `identityBased`.
   late final pulumi.Output<String?> endpointUri;
+
   /// Name of the Event Hub. This attribute can only be specified and is mandatory when `authenticationType` is `identityBased`.
   late final pulumi.Output<String?> entityPath;
+
   /// ID of the User Managed Identity used to authenticate against the Event Hub endpoint.
   ///
   /// &gt; **Note:** `identityId` can only be specified when `authenticationType` is `identityBased`. It must be one of the `identityIds` of the Iot Hub. If not specified when `authenticationType` is `identityBased`, System Assigned Managed Identity of the Iot Hub will be used.
   late final pulumi.Output<String?> identityId;
+
   /// The IoTHub ID for the endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String> iothubId;
+
   /// The name of the endpoint. The name must be unique across endpoint types. The following names are reserved: `events`, `operationsMonitoringEvents`, `fileNotifications` and `$default`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group under which the Event Hub has been created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The subscription ID for the endpoint.
   ///
   /// &gt; **Note:** When `subscriptionId` isn't specified it will be set to the subscription ID of the IoT Hub resource.
@@ -493,14 +502,17 @@ class EndpointEventhub extends pulumi.CustomResource {
     EndpointEventhubArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:iot/endpointEventhub:EndpointEventhub',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['connectionString'],
-        ) {
+         'azure:iot/endpointEventhub:EndpointEventhub',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['connectionString'],
+       ) {
     authenticationType = registerOutput<String?>('authenticationType');
-    connectionString = registerOutput<String?>('connectionString', isSecret: true);
+    connectionString = registerOutput<String?>(
+      'connectionString',
+      isSecret: true,
+    );
     endpointUri = registerOutput<String?>('endpointUri');
     entityPath = registerOutput<String?>('entityPath');
     identityId = registerOutput<String?>('identityId');
@@ -529,13 +541,16 @@ class EndpointEventhub extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:iot/endpointEventhub:EndpointEventhub',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:iot/endpointEventhub:EndpointEventhub',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     authenticationType = registerOutput<String?>('authenticationType');
-    connectionString = registerOutput<String?>('connectionString', isSecret: true);
+    connectionString = registerOutput<String?>(
+      'connectionString',
+      isSecret: true,
+    );
     endpointUri = registerOutput<String?>('endpointUri');
     entityPath = registerOutput<String?>('entityPath');
     identityId = registerOutput<String?>('identityId');
@@ -552,16 +567,19 @@ class EndpointEventhub extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['connectionString'],
+        additionalSecretOutputs: const ['connectionString'],
         isResourceReference: true,
       ) {
     authenticationType = registerOutput<String?>('authenticationType');
-    connectionString = registerOutput<String?>('connectionString', isSecret: true);
+    connectionString = registerOutput<String?>(
+      'connectionString',
+      isSecret: true,
+    );
     endpointUri = registerOutput<String?>('endpointUri');
     entityPath = registerOutput<String?>('entityPath');
     identityId = registerOutput<String?>('identityId');
     iothubId = registerOutput<String>('iothubId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     subscriptionId = registerOutput<String>('subscriptionId');
   }

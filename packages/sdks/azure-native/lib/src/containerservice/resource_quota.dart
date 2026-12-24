@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource quota for the namespace.
-class ResourceQuota {
+class const ResourceQuota({
   /// CPU limit of the namespace in one-thousandth CPU form. See [CPU resource units](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu) for more details.
-  final pulumi.Input<String?>? cpuLimit;
+  final pulumi.Input<String?>? cpuLimit,
+
   /// CPU request of the namespace in one-thousandth CPU form. See [CPU resource units](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu) for more details.
-  final pulumi.Input<String?>? cpuRequest;
+  final pulumi.Input<String?>? cpuRequest,
+
   /// Memory limit of the namespace in the power-of-two equivalents form: Ei, Pi, Ti, Gi, Mi, Ki. See [Memory resource units](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-memory) for more details.
-  final pulumi.Input<String?>? memoryLimit;
+  final pulumi.Input<String?>? memoryLimit,
+
   /// Memory request of the namespace in the power-of-two equivalents form: Ei, Pi, Ti, Gi, Mi, Ki. See [Memory resource units](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-memory) for more details.
-  final pulumi.Input<String?>? memoryRequest;
-
-  /// Creates a new [ResourceQuota].
-  /// [cpuLimit] CPU limit of the namespace in one-thousandth CPU form. See [CPU resource units](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu) for more details.
-  /// [cpuRequest] CPU request of the namespace in one-thousandth CPU form. See [CPU resource units](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-cpu) for more details.
-  /// [memoryLimit] Memory limit of the namespace in the power-of-two equivalents form: Ei, Pi, Ti, Gi, Mi, Ki. See [Memory resource units](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-memory) for more details.
-  /// [memoryRequest] Memory request of the namespace in the power-of-two equivalents form: Ei, Pi, Ti, Gi, Mi, Ki. See [Memory resource units](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#meaning-of-memory) for more details.
-  const ResourceQuota({
-    this.cpuLimit,
-    this.cpuRequest,
-    this.memoryLimit,
-    this.memoryRequest,
-  });
-
+  final pulumi.Input<String?>? memoryRequest,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cpuLimit': ?cpuLimit,
@@ -34,12 +25,24 @@ class ResourceQuota {
     };
   }
 
-  factory ResourceQuota.fromMap(Map<String, dynamic> map) {
-    return ResourceQuota(
-      cpuLimit: (() { final guardedValue = map['cpuLimit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cpuRequest: (() { final guardedValue = map['cpuRequest']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      memoryLimit: (() { final guardedValue = map['memoryLimit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      memoryRequest: (() { final guardedValue = map['memoryRequest']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpuLimit: pulumi.decodeOptionalInput(
+        map['cpuLimit'],
+        pulumi.decodeString,
+      ),
+      cpuRequest: pulumi.decodeOptionalInput(
+        map['cpuRequest'],
+        pulumi.decodeString,
+      ),
+      memoryLimit: pulumi.decodeOptionalInput(
+        map['memoryLimit'],
+        pulumi.decodeString,
+      ),
+      memoryRequest: pulumi.decodeOptionalInput(
+        map['memoryRequest'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

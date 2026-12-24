@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BareMetalAdminClusterSecurityConfigAuthorizationAdminUser {
+class const BareMetalAdminClusterSecurityConfigAuthorizationAdminUser({
   /// The name of the user, e.g. `my-gcp-id@gmail.com`.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [BareMetalAdminClusterSecurityConfigAuthorizationAdminUser].
-  /// [username] The name of the user, e.g. `my-gcp-id@gmail.com`.
-  const BareMetalAdminClusterSecurityConfigAuthorizationAdminUser({
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'username': username,
-    };
+    return <String, dynamic>{'username': username};
   }
 
-  factory BareMetalAdminClusterSecurityConfigAuthorizationAdminUser.fromMap(Map<String, dynamic> map) {
-    return BareMetalAdminClusterSecurityConfigAuthorizationAdminUser(
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

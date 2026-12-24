@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ManagedCertificate.
 /// {@endtemplate}
 /// {@macro pulumi_appservice_managed_certificate_managed_certificate_args_doc}
-class ManagedCertificateArgs {
+class const ManagedCertificateArgs({
   /// The ID of the App Service Custom Hostname Binding for the Certificate. Changing this forces a new App Service Managed Certificate to be created.
-  final pulumi.Input<String> customHostnameBindingId;
+  required final pulumi.Input<String> customHostnameBindingId,
+
   /// A mapping of tags which should be assigned to the App Service Managed Certificate.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ManagedCertificateArgs].
-  /// [customHostnameBindingId] The ID of the App Service Custom Hostname Binding for the Certificate. Changing this forces a new App Service Managed Certificate to be created.
-  /// [tags] A mapping of tags which should be assigned to the App Service Managed Certificate.
-  const ManagedCertificateArgs({
-    required this.customHostnameBindingId,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customHostnameBindingId': customHostnameBindingId,
@@ -27,10 +20,16 @@ class ManagedCertificateArgs {
     };
   }
 
-  factory ManagedCertificateArgs.fromMap(Map<String, dynamic> map) {
-    return ManagedCertificateArgs(
-      customHostnameBindingId: pulumi.Input.fromValue(map['customHostnameBindingId'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customHostnameBindingId: pulumi.decodeInput(
+        map['customHostnameBindingId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

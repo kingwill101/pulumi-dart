@@ -1,49 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_set_event_destination_event_destination.dart';
 
 /// {@template pulumi_sesv2_configuration_set_event_destination_configuration_set_event_destination_args_doc}
 /// The set of arguments for ConfigurationSetEventDestination.
 /// {@endtemplate}
 /// {@macro pulumi_sesv2_configuration_set_event_destination_configuration_set_event_destination_args_doc}
-class ConfigurationSetEventDestinationArgs {
+class const ConfigurationSetEventDestinationArgs({
   /// Name of the configuration set.
-  final pulumi.Input<String> configurationSetName;
+  required final pulumi.Input<String> configurationSetName,
+
   /// Object that defines the event destination. See `eventDestination` Block for details.
-  final pulumi.Input<ConfigurationSetEventDestinationEventDestination> eventDestination;
+  required final pulumi.Input<ConfigurationSetEventDestinationEventDestination>
+  eventDestination,
+
   /// Name that identifies the event destination within the configuration set.
-  final pulumi.Input<String> eventDestinationName;
+  required final pulumi.Input<String> eventDestinationName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [ConfigurationSetEventDestinationArgs].
-  /// [configurationSetName] Name of the configuration set.
-  /// [eventDestination] Object that defines the event destination. See `eventDestination` Block for details.
-  /// [eventDestinationName] Name that identifies the event destination within the configuration set.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const ConfigurationSetEventDestinationArgs({
-    required this.configurationSetName,
-    required this.eventDestination,
-    required this.eventDestinationName,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationSetName': configurationSetName,
-      'eventDestination': pulumi.Input.mapInputValue<ConfigurationSetEventDestinationEventDestination, Map<String, dynamic>>(eventDestination, (value) => value.toMap()),
+      'eventDestination':
+          pulumi.Input.mapInputValue<
+            ConfigurationSetEventDestinationEventDestination,
+            Map<String, dynamic>
+          >(eventDestination, (value) => value.toMap()),
       'eventDestinationName': eventDestinationName,
       'region': ?region,
     };
   }
 
-  factory ConfigurationSetEventDestinationArgs.fromMap(Map<String, dynamic> map) {
-    return ConfigurationSetEventDestinationArgs(
-      configurationSetName: pulumi.Input.fromValue(map['configurationSetName'] as String),
-      eventDestination: pulumi.Input.fromValue(ConfigurationSetEventDestinationEventDestination.fromMap((map['eventDestination']! as Map).cast<String, dynamic>())),
-      eventDestinationName: pulumi.Input.fromValue(map['eventDestinationName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationSetName: pulumi.decodeInput(
+        map['configurationSetName'],
+        pulumi.decodeString,
+      ),
+      eventDestination: pulumi.decodeObjectInput(
+        map['eventDestination'],
+        ConfigurationSetEventDestinationEventDestination.fromMap,
+      ),
+      eventDestinationName: pulumi.decodeInput(
+        map['eventDestinationName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Execution configuration for a workload.
-class ExecutionConfigResponse {
+class const ExecutionConfigResponse({
   /// Optional. Applies to sessions only. The duration to keep the session alive while it's idling. Exceeding this threshold causes the session to terminate. This field cannot be set on a batch workload. Minimum value is 10 minutes; maximum value is 14 days (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). Defaults to 1 hour if not set. If both ttl and idle_ttl are specified for an interactive session, the conditions are treated as OR conditions: the workload will be terminated when it has been idle for idle_ttl or when ttl has been exceeded, whichever occurs first.
-  final pulumi.Input<String> idleTtl;
+  required final pulumi.Input<String> idleTtl,
+
   /// Optional. The Cloud KMS key to use for encryption.
-  final pulumi.Input<String> kmsKey;
+  required final pulumi.Input<String> kmsKey,
+
   /// Optional. Tags used for network traffic control.
-  final pulumi.Input<List<String>> networkTags;
+  required final pulumi.Input<List<String>> networkTags,
+
   /// Optional. Network URI to connect workload to.
-  final pulumi.Input<String> networkUri;
+  required final pulumi.Input<String> networkUri,
+
   /// Optional. Service account that used to execute workload.
-  final pulumi.Input<String> serviceAccount;
+  required final pulumi.Input<String> serviceAccount,
+
   /// Optional. A Cloud Storage bucket used to stage workload dependencies, config files, and store workload output and other ephemeral data, such as Spark history files. If you do not specify a staging bucket, Cloud Dataproc will determine a Cloud Storage location according to the region where your workload is running, and then create and manage project-level, per-location staging and temporary buckets. This field requires a Cloud Storage bucket name, not a gs://... URI to a Cloud Storage bucket.
-  final pulumi.Input<String> stagingBucket;
+  required final pulumi.Input<String> stagingBucket,
+
   /// Optional. Subnetwork URI to connect workload to.
-  final pulumi.Input<String> subnetworkUri;
+  required final pulumi.Input<String> subnetworkUri,
+
   /// Optional. The duration after which the workload will be terminated, specified as the JSON representation for Duration (https://protobuf.dev/programming-guides/proto3/#json). When the workload exceeds this duration, it will be unconditionally terminated without waiting for ongoing work to finish. If ttl is not specified for a batch workload, the workload will be allowed to run until it exits naturally (or run forever without exiting). If ttl is not specified for an interactive session, it defaults to 24 hours. If ttl is not specified for a batch that uses 2.1+ runtime version, it defaults to 4 hours. Minimum value is 10 minutes; maximum value is 14 days. If both ttl and idle_ttl are specified (for an interactive session), the conditions are treated as OR conditions: the workload will be terminated when it has been idle for idle_ttl or when ttl has been exceeded, whichever occurs first.
-  final pulumi.Input<String> ttl;
-
-  /// Creates a new [ExecutionConfigResponse].
-  /// [idleTtl] Optional. Applies to sessions only. The duration to keep the session alive while it's idling. Exceeding this threshold causes the session to terminate. This field cannot be set on a batch workload. Minimum value is 10 minutes; maximum value is 14 days (see JSON representation of Duration (https://developers.google.com/protocol-buffers/docs/proto3#json)). Defaults to 1 hour if not set. If both ttl and idle_ttl are specified for an interactive session, the conditions are treated as OR conditions: the workload will be terminated when it has been idle for idle_ttl or when ttl has been exceeded, whichever occurs first.
-  /// [kmsKey] Optional. The Cloud KMS key to use for encryption.
-  /// [networkTags] Optional. Tags used for network traffic control.
-  /// [networkUri] Optional. Network URI to connect workload to.
-  /// [serviceAccount] Optional. Service account that used to execute workload.
-  /// [stagingBucket] Optional. A Cloud Storage bucket used to stage workload dependencies, config files, and store workload output and other ephemeral data, such as Spark history files. If you do not specify a staging bucket, Cloud Dataproc will determine a Cloud Storage location according to the region where your workload is running, and then create and manage project-level, per-location staging and temporary buckets. This field requires a Cloud Storage bucket name, not a gs://... URI to a Cloud Storage bucket.
-  /// [subnetworkUri] Optional. Subnetwork URI to connect workload to.
-  /// [ttl] Optional. The duration after which the workload will be terminated, specified as the JSON representation for Duration (https://protobuf.dev/programming-guides/proto3/#json). When the workload exceeds this duration, it will be unconditionally terminated without waiting for ongoing work to finish. If ttl is not specified for a batch workload, the workload will be allowed to run until it exits naturally (or run forever without exiting). If ttl is not specified for an interactive session, it defaults to 24 hours. If ttl is not specified for a batch that uses 2.1+ runtime version, it defaults to 4 hours. Minimum value is 10 minutes; maximum value is 14 days. If both ttl and idle_ttl are specified (for an interactive session), the conditions are treated as OR conditions: the workload will be terminated when it has been idle for idle_ttl or when ttl has been exceeded, whichever occurs first.
-  const ExecutionConfigResponse({
-    required this.idleTtl,
-    required this.kmsKey,
-    required this.networkTags,
-    required this.networkUri,
-    required this.serviceAccount,
-    required this.stagingBucket,
-    required this.subnetworkUri,
-    required this.ttl,
-  });
-
+  required final pulumi.Input<String> ttl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'idleTtl': idleTtl,
@@ -54,16 +41,28 @@ class ExecutionConfigResponse {
     };
   }
 
-  factory ExecutionConfigResponse.fromMap(Map<String, dynamic> map) {
-    return ExecutionConfigResponse(
-      idleTtl: pulumi.Input.fromValue(map['idleTtl'] as String),
-      kmsKey: pulumi.Input.fromValue(map['kmsKey'] as String),
-      networkTags: pulumi.Input.fromValue((map['networkTags'] as List).cast<String>()),
-      networkUri: pulumi.Input.fromValue(map['networkUri'] as String),
-      serviceAccount: pulumi.Input.fromValue(map['serviceAccount'] as String),
-      stagingBucket: pulumi.Input.fromValue(map['stagingBucket'] as String),
-      subnetworkUri: pulumi.Input.fromValue(map['subnetworkUri'] as String),
-      ttl: pulumi.Input.fromValue(map['ttl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      idleTtl: pulumi.decodeInput(map['idleTtl'], pulumi.decodeString),
+      kmsKey: pulumi.decodeInput(map['kmsKey'], pulumi.decodeString),
+      networkTags: pulumi.decodeInput(
+        map['networkTags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      networkUri: pulumi.decodeInput(map['networkUri'], pulumi.decodeString),
+      serviceAccount: pulumi.decodeInput(
+        map['serviceAccount'],
+        pulumi.decodeString,
+      ),
+      stagingBucket: pulumi.decodeInput(
+        map['stagingBucket'],
+        pulumi.decodeString,
+      ),
+      subnetworkUri: pulumi.decodeInput(
+        map['subnetworkUri'],
+        pulumi.decodeString,
+      ),
+      ttl: pulumi.decodeInput(map['ttl'], pulumi.decodeString),
     );
   }
 }

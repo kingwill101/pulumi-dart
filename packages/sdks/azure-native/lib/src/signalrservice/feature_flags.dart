@@ -5,22 +5,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// - EnableConnectivityLogs: "true"/"false", to enable/disable the connectivity log category respectively.
 /// - EnableMessagingLogs: "true"/"false", to enable/disable the connectivity log category respectively.
 /// - EnableLiveTrace: Live Trace allows you to know what's happening inside Azure SignalR service, it will give you live traces in real time, it will be helpful when you developing your own Azure SignalR based web application or self-troubleshooting some issues. Please note that live traces are counted as outbound messages that will be charged. Values allowed: "true"/"false", to enable/disable live trace feature.
-enum FeatureFlags implements pulumi.PulumiEnum<String> {
+enum FeatureFlags(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueServiceMode("ServiceMode"),
   valueEnableConnectivityLogs("EnableConnectivityLogs"),
   valueEnableMessagingLogs("EnableMessagingLogs"),
   valueEnableLiveTrace("EnableLiveTrace");
 
-  const FeatureFlags(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FeatureFlags fromValue(String value) {
-    for (final item in FeatureFlags.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FeatureFlags value: $value');
-  }
+  static FeatureFlags fromValue(String value) => switch (value) {
+    "ServiceMode" => .valueServiceMode,
+    "EnableConnectivityLogs" => .valueEnableConnectivityLogs,
+    "EnableMessagingLogs" => .valueEnableMessagingLogs,
+    "EnableLiveTrace" => .valueEnableLiveTrace,
+    _ => throw ArgumentError('Unknown FeatureFlags value: $value'),
+  };
 }

@@ -6,41 +6,29 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for KustoTableDataSetMapping.
 /// {@endtemplate}
 /// {@macro pulumi_datashare_kusto_table_data_set_mapping_args_doc}
-class KustoTableDataSetMappingArgs {
+class const KustoTableDataSetMappingArgs({
   /// The name of the share account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The id of the source data set.
-  final pulumi.Input<String> dataSetId;
+  required final pulumi.Input<String> dataSetId,
+
   /// The name of the data set mapping to be created.
-  final pulumi.Input<String?>? dataSetMappingName;
+  final pulumi.Input<String?>? dataSetMappingName,
+
   /// Kind of data set mapping.
   /// Expected value is 'KustoTable'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Resource id of the sink kusto cluster.
-  final pulumi.Input<String> kustoClusterResourceId;
+  required final pulumi.Input<String> kustoClusterResourceId,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the share subscription which will hold the data set sink.
-  final pulumi.Input<String> shareSubscriptionName;
-
-  /// Creates a new [KustoTableDataSetMappingArgs].
-  /// [accountName] The name of the share account.
-  /// [dataSetId] The id of the source data set.
-  /// [dataSetMappingName] The name of the data set mapping to be created.
-  /// [kind] Kind of data set mapping.
-  /// [kustoClusterResourceId] Resource id of the sink kusto cluster.
-  /// [resourceGroupName] The resource group name.
-  /// [shareSubscriptionName] The name of the share subscription which will hold the data set sink.
-  const KustoTableDataSetMappingArgs({
-    required this.accountName,
-    required this.dataSetId,
-    this.dataSetMappingName,
-    required this.kind,
-    required this.kustoClusterResourceId,
-    required this.resourceGroupName,
-    required this.shareSubscriptionName,
-  });
-
+  required final pulumi.Input<String> shareSubscriptionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -53,15 +41,27 @@ class KustoTableDataSetMappingArgs {
     };
   }
 
-  factory KustoTableDataSetMappingArgs.fromMap(Map<String, dynamic> map) {
-    return KustoTableDataSetMappingArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      dataSetId: pulumi.Input.fromValue(map['dataSetId'] as String),
-      dataSetMappingName: (() { final guardedValue = map['dataSetMappingName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      kustoClusterResourceId: pulumi.Input.fromValue(map['kustoClusterResourceId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      shareSubscriptionName: pulumi.Input.fromValue(map['shareSubscriptionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      dataSetId: pulumi.decodeInput(map['dataSetId'], pulumi.decodeString),
+      dataSetMappingName: pulumi.decodeOptionalInput(
+        map['dataSetMappingName'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      kustoClusterResourceId: pulumi.decodeInput(
+        map['kustoClusterResourceId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      shareSubscriptionName: pulumi.decodeInput(
+        map['shareSubscriptionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

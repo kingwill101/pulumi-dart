@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The template deployment policy.
-class ResourceTypeRegistrationPropertiesTemplateDeploymentPolicy {
+class const ResourceTypeRegistrationPropertiesTemplateDeploymentPolicy({
   /// The capabilities.
-  final pulumi.Input<dynamic> capabilities;
+  required final pulumi.Input<dynamic> capabilities,
+
   /// The preflight notifications.
-  final pulumi.Input<dynamic>? preflightNotifications;
+  final pulumi.Input<dynamic>? preflightNotifications,
+
   /// The preflight options.
-  final pulumi.Input<dynamic> preflightOptions;
-
-  /// Creates a new [ResourceTypeRegistrationPropertiesTemplateDeploymentPolicy].
-  /// [capabilities] The capabilities.
-  /// [preflightNotifications] The preflight notifications.
-  /// [preflightOptions] The preflight options.
-  const ResourceTypeRegistrationPropertiesTemplateDeploymentPolicy({
-    required this.capabilities,
-    this.preflightNotifications,
-    required this.preflightOptions,
-  });
-
+  required final pulumi.Input<dynamic> preflightOptions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capabilities': capabilities,
@@ -29,11 +21,17 @@ class ResourceTypeRegistrationPropertiesTemplateDeploymentPolicy {
     };
   }
 
-  factory ResourceTypeRegistrationPropertiesTemplateDeploymentPolicy.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationPropertiesTemplateDeploymentPolicy(
-      capabilities: pulumi.Input.fromValue(map['capabilities']),
-      preflightNotifications: (() { final guardedValue = map['preflightNotifications']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      preflightOptions: pulumi.Input.fromValue(map['preflightOptions']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capabilities: pulumi.decodeInput(map['capabilities'], (value) => value),
+      preflightNotifications: pulumi.decodeOptionalInput(
+        map['preflightNotifications'],
+        (value) => value,
+      ),
+      preflightOptions: pulumi.decodeInput(
+        map['preflightOptions'],
+        (value) => value,
+      ),
     );
   }
 }

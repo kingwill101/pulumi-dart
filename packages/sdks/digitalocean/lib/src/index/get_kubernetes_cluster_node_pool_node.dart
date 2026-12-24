@@ -2,35 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetKubernetesClusterNodePoolNode {
+class const GetKubernetesClusterNodePoolNode({
   /// The date and time when the node was created.
-  final pulumi.Input<String> createdAt;
-  final pulumi.Input<String> dropletId;
+  required final pulumi.Input<String> createdAt,
+  required final pulumi.Input<String> dropletId,
+
   /// A unique ID that can be used to identify and reference the node.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The name of Kubernetes cluster.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// A string indicating the current status of the individual node.
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// The date and time when the node was last updated.
-  final pulumi.Input<String> updatedAt;
-
-  /// Creates a new [GetKubernetesClusterNodePoolNode].
-  /// [createdAt] The date and time when the node was created.
-  /// [dropletId] Required.
-  /// [id] A unique ID that can be used to identify and reference the node.
-  /// [name] The name of Kubernetes cluster.
-  /// [status] A string indicating the current status of the individual node.
-  /// [updatedAt] The date and time when the node was last updated.
-  const GetKubernetesClusterNodePoolNode({
-    required this.createdAt,
-    required this.dropletId,
-    required this.id,
-    required this.name,
-    required this.status,
-    required this.updatedAt,
-  });
-
+  required final pulumi.Input<String> updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': createdAt,
@@ -42,14 +30,14 @@ class GetKubernetesClusterNodePoolNode {
     };
   }
 
-  factory GetKubernetesClusterNodePoolNode.fromMap(Map<String, dynamic> map) {
-    return GetKubernetesClusterNodePoolNode(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      dropletId: pulumi.Input.fromValue(map['dropletId'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      dropletId: pulumi.decodeInput(map['dropletId'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

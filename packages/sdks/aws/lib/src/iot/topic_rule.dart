@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'topic_rule_args.dart';
 import 'topic_rule_cloudwatch_alarm.dart';
 import 'topic_rule_cloudwatch_log.dart';
@@ -580,13 +581,16 @@ class TopicRule extends pulumi.CustomResource {
   late final pulumi.Output<List<TopicRuleCloudwatchAlarm>?> cloudwatchAlarms;
   late final pulumi.Output<List<TopicRuleCloudwatchLog>?> cloudwatchLogs;
   late final pulumi.Output<List<TopicRuleCloudwatchMetric>?> cloudwatchMetrics;
+
   /// The description of the rule.
   late final pulumi.Output<String?> description;
   late final pulumi.Output<List<TopicRuleDynamodb>?> dynamodbs;
   late final pulumi.Output<List<TopicRuleDynamodbv2>?> dynamodbv2s;
   late final pulumi.Output<List<TopicRuleElasticsearch>?> elasticsearch;
+
   /// Specifies whether the rule is enabled.
   late final pulumi.Output<bool> enabled;
+
   /// Configuration block with error action to be associated with the rule. See the documentation for `cloudwatchAlarm`, `cloudwatchLogs`, `cloudwatchMetric`, `dynamodb`, `dynamodbv2`, `elasticsearch`, `firehose`, `http`, `iotAnalytics`, `iotEvents`, `kafka`, `kinesis`, `lambda`, `republish`, `s3`, `sns`, `sqs`, `stepFunctions`, `timestream` configuration blocks for further configuration details.
   late final pulumi.Output<TopicRuleErrorAction?> errorAction;
   late final pulumi.Output<List<TopicRuleFirehose>?> firehoses;
@@ -596,21 +600,27 @@ class TopicRule extends pulumi.CustomResource {
   late final pulumi.Output<List<TopicRuleKafka>?> kafkas;
   late final pulumi.Output<List<TopicRuleKinesis>?> kineses;
   late final pulumi.Output<List<TopicRuleLambda>?> lambdas;
+
   /// The name of the rule.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<List<TopicRuleRepublish>?> republishes;
   late final pulumi.Output<List<TopicRuleS3>?> s3;
   late final pulumi.Output<List<TopicRuleSns>?> sns;
+
   /// The SQL statement used to query the topic. For more information, see AWS IoT SQL Reference (http://docs.aws.amazon.com/iot/latest/developerguide/iot-rules.html#aws-iot-sql-reference) in the AWS IoT Developer Guide.
   late final pulumi.Output<String> sql;
+
   /// The version of the SQL rules engine to use when evaluating the rule.
   late final pulumi.Output<String> sqlVersion;
   late final pulumi.Output<List<TopicRuleSqs>?> sqs;
   late final pulumi.Output<List<TopicRuleStepFunction>?> stepFunctions;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<List<TopicRuleTimestream>?> timestreams;
@@ -624,40 +634,175 @@ class TopicRule extends pulumi.CustomResource {
     TopicRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iot/topicRule:TopicRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:iot/topicRule:TopicRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    cloudwatchAlarms = registerOutput<List<TopicRuleCloudwatchAlarm>?>('cloudwatchAlarms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleCloudwatchAlarm>(guardedValue, (value) => TopicRuleCloudwatchAlarm.fromMap((value as Map).cast<String, dynamic>())); });
-    cloudwatchLogs = registerOutput<List<TopicRuleCloudwatchLog>?>('cloudwatchLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleCloudwatchLog>(guardedValue, (value) => TopicRuleCloudwatchLog.fromMap((value as Map).cast<String, dynamic>())); });
-    cloudwatchMetrics = registerOutput<List<TopicRuleCloudwatchMetric>?>('cloudwatchMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleCloudwatchMetric>(guardedValue, (value) => TopicRuleCloudwatchMetric.fromMap((value as Map).cast<String, dynamic>())); });
+    cloudwatchAlarms = registerOutput<List<TopicRuleCloudwatchAlarm>?>(
+      'cloudwatchAlarms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleCloudwatchAlarm.fromMap),
+      ),
+    );
+    cloudwatchLogs = registerOutput<List<TopicRuleCloudwatchLog>?>(
+      'cloudwatchLogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleCloudwatchLog.fromMap),
+      ),
+    );
+    cloudwatchMetrics = registerOutput<List<TopicRuleCloudwatchMetric>?>(
+      'cloudwatchMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleCloudwatchMetric.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    dynamodbs = registerOutput<List<TopicRuleDynamodb>?>('dynamodbs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleDynamodb>(guardedValue, (value) => TopicRuleDynamodb.fromMap((value as Map).cast<String, dynamic>())); });
-    dynamodbv2s = registerOutput<List<TopicRuleDynamodbv2>?>('dynamodbv2s', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleDynamodbv2>(guardedValue, (value) => TopicRuleDynamodbv2.fromMap((value as Map).cast<String, dynamic>())); });
-    elasticsearch = registerOutput<List<TopicRuleElasticsearch>?>('elasticsearch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleElasticsearch>(guardedValue, (value) => TopicRuleElasticsearch.fromMap((value as Map).cast<String, dynamic>())); });
+    dynamodbs = registerOutput<List<TopicRuleDynamodb>?>(
+      'dynamodbs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleDynamodb.fromMap),
+      ),
+    );
+    dynamodbv2s = registerOutput<List<TopicRuleDynamodbv2>?>(
+      'dynamodbv2s',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleDynamodbv2.fromMap),
+      ),
+    );
+    elasticsearch = registerOutput<List<TopicRuleElasticsearch>?>(
+      'elasticsearch',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleElasticsearch.fromMap),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
-    errorAction = registerOutput<TopicRuleErrorAction?>('errorAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TopicRuleErrorAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    firehoses = registerOutput<List<TopicRuleFirehose>?>('firehoses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleFirehose>(guardedValue, (value) => TopicRuleFirehose.fromMap((value as Map).cast<String, dynamic>())); });
-    https = registerOutput<List<TopicRuleHttp>?>('https', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleHttp>(guardedValue, (value) => TopicRuleHttp.fromMap((value as Map).cast<String, dynamic>())); });
-    iotAnalytics = registerOutput<List<TopicRuleIotAnalytic>?>('iotAnalytics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleIotAnalytic>(guardedValue, (value) => TopicRuleIotAnalytic.fromMap((value as Map).cast<String, dynamic>())); });
-    iotEvents = registerOutput<List<TopicRuleIotEvent>?>('iotEvents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleIotEvent>(guardedValue, (value) => TopicRuleIotEvent.fromMap((value as Map).cast<String, dynamic>())); });
-    kafkas = registerOutput<List<TopicRuleKafka>?>('kafkas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleKafka>(guardedValue, (value) => TopicRuleKafka.fromMap((value as Map).cast<String, dynamic>())); });
-    kineses = registerOutput<List<TopicRuleKinesis>?>('kineses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleKinesis>(guardedValue, (value) => TopicRuleKinesis.fromMap((value as Map).cast<String, dynamic>())); });
-    lambdas = registerOutput<List<TopicRuleLambda>?>('lambdas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleLambda>(guardedValue, (value) => TopicRuleLambda.fromMap((value as Map).cast<String, dynamic>())); });
+    errorAction = registerOutput<TopicRuleErrorAction?>(
+      'errorAction',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TopicRuleErrorAction.fromMap),
+    );
+    firehoses = registerOutput<List<TopicRuleFirehose>?>(
+      'firehoses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleFirehose.fromMap),
+      ),
+    );
+    https = registerOutput<List<TopicRuleHttp>?>(
+      'https',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleHttp.fromMap),
+      ),
+    );
+    iotAnalytics = registerOutput<List<TopicRuleIotAnalytic>?>(
+      'iotAnalytics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleIotAnalytic.fromMap),
+      ),
+    );
+    iotEvents = registerOutput<List<TopicRuleIotEvent>?>(
+      'iotEvents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleIotEvent.fromMap),
+      ),
+    );
+    kafkas = registerOutput<List<TopicRuleKafka>?>(
+      'kafkas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleKafka.fromMap),
+      ),
+    );
+    kineses = registerOutput<List<TopicRuleKinesis>?>(
+      'kineses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleKinesis.fromMap),
+      ),
+    );
+    lambdas = registerOutput<List<TopicRuleLambda>?>(
+      'lambdas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleLambda.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    republishes = registerOutput<List<TopicRuleRepublish>?>('republishes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleRepublish>(guardedValue, (value) => TopicRuleRepublish.fromMap((value as Map).cast<String, dynamic>())); });
-    s3 = registerOutput<List<TopicRuleS3>?>('s3', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleS3>(guardedValue, (value) => TopicRuleS3.fromMap((value as Map).cast<String, dynamic>())); });
-    sns = registerOutput<List<TopicRuleSns>?>('sns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleSns>(guardedValue, (value) => TopicRuleSns.fromMap((value as Map).cast<String, dynamic>())); });
+    republishes = registerOutput<List<TopicRuleRepublish>?>(
+      'republishes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleRepublish.fromMap),
+      ),
+    );
+    s3 = registerOutput<List<TopicRuleS3>?>(
+      's3',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleS3.fromMap),
+      ),
+    );
+    sns = registerOutput<List<TopicRuleSns>?>(
+      'sns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleSns.fromMap),
+      ),
+    );
     sql = registerOutput<String>('sql');
     sqlVersion = registerOutput<String>('sqlVersion');
-    sqs = registerOutput<List<TopicRuleSqs>?>('sqs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleSqs>(guardedValue, (value) => TopicRuleSqs.fromMap((value as Map).cast<String, dynamic>())); });
-    stepFunctions = registerOutput<List<TopicRuleStepFunction>?>('stepFunctions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleStepFunction>(guardedValue, (value) => TopicRuleStepFunction.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timestreams = registerOutput<List<TopicRuleTimestream>?>('timestreams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleTimestream>(guardedValue, (value) => TopicRuleTimestream.fromMap((value as Map).cast<String, dynamic>())); });
+    sqs = registerOutput<List<TopicRuleSqs>?>(
+      'sqs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleSqs.fromMap),
+      ),
+    );
+    stepFunctions = registerOutput<List<TopicRuleStepFunction>?>(
+      'stepFunctions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleStepFunction.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timestreams = registerOutput<List<TopicRuleTimestream>?>(
+      'timestreams',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleTimestream.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [TopicRule] resource's state with the given [name] and [id].
@@ -679,40 +824,175 @@ class TopicRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iot/topicRule:TopicRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:iot/topicRule:TopicRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    cloudwatchAlarms = registerOutput<List<TopicRuleCloudwatchAlarm>?>('cloudwatchAlarms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleCloudwatchAlarm>(guardedValue, (value) => TopicRuleCloudwatchAlarm.fromMap((value as Map).cast<String, dynamic>())); });
-    cloudwatchLogs = registerOutput<List<TopicRuleCloudwatchLog>?>('cloudwatchLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleCloudwatchLog>(guardedValue, (value) => TopicRuleCloudwatchLog.fromMap((value as Map).cast<String, dynamic>())); });
-    cloudwatchMetrics = registerOutput<List<TopicRuleCloudwatchMetric>?>('cloudwatchMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleCloudwatchMetric>(guardedValue, (value) => TopicRuleCloudwatchMetric.fromMap((value as Map).cast<String, dynamic>())); });
+    cloudwatchAlarms = registerOutput<List<TopicRuleCloudwatchAlarm>?>(
+      'cloudwatchAlarms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleCloudwatchAlarm.fromMap),
+      ),
+    );
+    cloudwatchLogs = registerOutput<List<TopicRuleCloudwatchLog>?>(
+      'cloudwatchLogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleCloudwatchLog.fromMap),
+      ),
+    );
+    cloudwatchMetrics = registerOutput<List<TopicRuleCloudwatchMetric>?>(
+      'cloudwatchMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleCloudwatchMetric.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    dynamodbs = registerOutput<List<TopicRuleDynamodb>?>('dynamodbs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleDynamodb>(guardedValue, (value) => TopicRuleDynamodb.fromMap((value as Map).cast<String, dynamic>())); });
-    dynamodbv2s = registerOutput<List<TopicRuleDynamodbv2>?>('dynamodbv2s', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleDynamodbv2>(guardedValue, (value) => TopicRuleDynamodbv2.fromMap((value as Map).cast<String, dynamic>())); });
-    elasticsearch = registerOutput<List<TopicRuleElasticsearch>?>('elasticsearch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleElasticsearch>(guardedValue, (value) => TopicRuleElasticsearch.fromMap((value as Map).cast<String, dynamic>())); });
+    dynamodbs = registerOutput<List<TopicRuleDynamodb>?>(
+      'dynamodbs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleDynamodb.fromMap),
+      ),
+    );
+    dynamodbv2s = registerOutput<List<TopicRuleDynamodbv2>?>(
+      'dynamodbv2s',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleDynamodbv2.fromMap),
+      ),
+    );
+    elasticsearch = registerOutput<List<TopicRuleElasticsearch>?>(
+      'elasticsearch',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleElasticsearch.fromMap),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
-    errorAction = registerOutput<TopicRuleErrorAction?>('errorAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TopicRuleErrorAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    firehoses = registerOutput<List<TopicRuleFirehose>?>('firehoses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleFirehose>(guardedValue, (value) => TopicRuleFirehose.fromMap((value as Map).cast<String, dynamic>())); });
-    https = registerOutput<List<TopicRuleHttp>?>('https', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleHttp>(guardedValue, (value) => TopicRuleHttp.fromMap((value as Map).cast<String, dynamic>())); });
-    iotAnalytics = registerOutput<List<TopicRuleIotAnalytic>?>('iotAnalytics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleIotAnalytic>(guardedValue, (value) => TopicRuleIotAnalytic.fromMap((value as Map).cast<String, dynamic>())); });
-    iotEvents = registerOutput<List<TopicRuleIotEvent>?>('iotEvents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleIotEvent>(guardedValue, (value) => TopicRuleIotEvent.fromMap((value as Map).cast<String, dynamic>())); });
-    kafkas = registerOutput<List<TopicRuleKafka>?>('kafkas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleKafka>(guardedValue, (value) => TopicRuleKafka.fromMap((value as Map).cast<String, dynamic>())); });
-    kineses = registerOutput<List<TopicRuleKinesis>?>('kineses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleKinesis>(guardedValue, (value) => TopicRuleKinesis.fromMap((value as Map).cast<String, dynamic>())); });
-    lambdas = registerOutput<List<TopicRuleLambda>?>('lambdas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleLambda>(guardedValue, (value) => TopicRuleLambda.fromMap((value as Map).cast<String, dynamic>())); });
+    errorAction = registerOutput<TopicRuleErrorAction?>(
+      'errorAction',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TopicRuleErrorAction.fromMap),
+    );
+    firehoses = registerOutput<List<TopicRuleFirehose>?>(
+      'firehoses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleFirehose.fromMap),
+      ),
+    );
+    https = registerOutput<List<TopicRuleHttp>?>(
+      'https',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleHttp.fromMap),
+      ),
+    );
+    iotAnalytics = registerOutput<List<TopicRuleIotAnalytic>?>(
+      'iotAnalytics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleIotAnalytic.fromMap),
+      ),
+    );
+    iotEvents = registerOutput<List<TopicRuleIotEvent>?>(
+      'iotEvents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleIotEvent.fromMap),
+      ),
+    );
+    kafkas = registerOutput<List<TopicRuleKafka>?>(
+      'kafkas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleKafka.fromMap),
+      ),
+    );
+    kineses = registerOutput<List<TopicRuleKinesis>?>(
+      'kineses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleKinesis.fromMap),
+      ),
+    );
+    lambdas = registerOutput<List<TopicRuleLambda>?>(
+      'lambdas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleLambda.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    republishes = registerOutput<List<TopicRuleRepublish>?>('republishes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleRepublish>(guardedValue, (value) => TopicRuleRepublish.fromMap((value as Map).cast<String, dynamic>())); });
-    s3 = registerOutput<List<TopicRuleS3>?>('s3', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleS3>(guardedValue, (value) => TopicRuleS3.fromMap((value as Map).cast<String, dynamic>())); });
-    sns = registerOutput<List<TopicRuleSns>?>('sns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleSns>(guardedValue, (value) => TopicRuleSns.fromMap((value as Map).cast<String, dynamic>())); });
+    republishes = registerOutput<List<TopicRuleRepublish>?>(
+      'republishes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleRepublish.fromMap),
+      ),
+    );
+    s3 = registerOutput<List<TopicRuleS3>?>(
+      's3',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleS3.fromMap),
+      ),
+    );
+    sns = registerOutput<List<TopicRuleSns>?>(
+      'sns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleSns.fromMap),
+      ),
+    );
     sql = registerOutput<String>('sql');
     sqlVersion = registerOutput<String>('sqlVersion');
-    sqs = registerOutput<List<TopicRuleSqs>?>('sqs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleSqs>(guardedValue, (value) => TopicRuleSqs.fromMap((value as Map).cast<String, dynamic>())); });
-    stepFunctions = registerOutput<List<TopicRuleStepFunction>?>('stepFunctions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleStepFunction>(guardedValue, (value) => TopicRuleStepFunction.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timestreams = registerOutput<List<TopicRuleTimestream>?>('timestreams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleTimestream>(guardedValue, (value) => TopicRuleTimestream.fromMap((value as Map).cast<String, dynamic>())); });
+    sqs = registerOutput<List<TopicRuleSqs>?>(
+      'sqs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleSqs.fromMap),
+      ),
+    );
+    stepFunctions = registerOutput<List<TopicRuleStepFunction>?>(
+      'stepFunctions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleStepFunction.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timestreams = registerOutput<List<TopicRuleTimestream>?>(
+      'timestreams',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleTimestream.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [TopicRule] resource.
@@ -725,33 +1005,168 @@ class TopicRule extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    cloudwatchAlarms = registerOutput<List<TopicRuleCloudwatchAlarm>?>('cloudwatchAlarms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleCloudwatchAlarm>(guardedValue, (value) => TopicRuleCloudwatchAlarm.fromMap((value as Map).cast<String, dynamic>())); });
-    cloudwatchLogs = registerOutput<List<TopicRuleCloudwatchLog>?>('cloudwatchLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleCloudwatchLog>(guardedValue, (value) => TopicRuleCloudwatchLog.fromMap((value as Map).cast<String, dynamic>())); });
-    cloudwatchMetrics = registerOutput<List<TopicRuleCloudwatchMetric>?>('cloudwatchMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleCloudwatchMetric>(guardedValue, (value) => TopicRuleCloudwatchMetric.fromMap((value as Map).cast<String, dynamic>())); });
+    cloudwatchAlarms = registerOutput<List<TopicRuleCloudwatchAlarm>?>(
+      'cloudwatchAlarms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleCloudwatchAlarm.fromMap),
+      ),
+    );
+    cloudwatchLogs = registerOutput<List<TopicRuleCloudwatchLog>?>(
+      'cloudwatchLogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleCloudwatchLog.fromMap),
+      ),
+    );
+    cloudwatchMetrics = registerOutput<List<TopicRuleCloudwatchMetric>?>(
+      'cloudwatchMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleCloudwatchMetric.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    dynamodbs = registerOutput<List<TopicRuleDynamodb>?>('dynamodbs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleDynamodb>(guardedValue, (value) => TopicRuleDynamodb.fromMap((value as Map).cast<String, dynamic>())); });
-    dynamodbv2s = registerOutput<List<TopicRuleDynamodbv2>?>('dynamodbv2s', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleDynamodbv2>(guardedValue, (value) => TopicRuleDynamodbv2.fromMap((value as Map).cast<String, dynamic>())); });
-    elasticsearch = registerOutput<List<TopicRuleElasticsearch>?>('elasticsearch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleElasticsearch>(guardedValue, (value) => TopicRuleElasticsearch.fromMap((value as Map).cast<String, dynamic>())); });
+    dynamodbs = registerOutput<List<TopicRuleDynamodb>?>(
+      'dynamodbs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleDynamodb.fromMap),
+      ),
+    );
+    dynamodbv2s = registerOutput<List<TopicRuleDynamodbv2>?>(
+      'dynamodbv2s',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleDynamodbv2.fromMap),
+      ),
+    );
+    elasticsearch = registerOutput<List<TopicRuleElasticsearch>?>(
+      'elasticsearch',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleElasticsearch.fromMap),
+      ),
+    );
     enabled = registerOutput<bool>('enabled');
-    errorAction = registerOutput<TopicRuleErrorAction?>('errorAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TopicRuleErrorAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    firehoses = registerOutput<List<TopicRuleFirehose>?>('firehoses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleFirehose>(guardedValue, (value) => TopicRuleFirehose.fromMap((value as Map).cast<String, dynamic>())); });
-    https = registerOutput<List<TopicRuleHttp>?>('https', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleHttp>(guardedValue, (value) => TopicRuleHttp.fromMap((value as Map).cast<String, dynamic>())); });
-    iotAnalytics = registerOutput<List<TopicRuleIotAnalytic>?>('iotAnalytics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleIotAnalytic>(guardedValue, (value) => TopicRuleIotAnalytic.fromMap((value as Map).cast<String, dynamic>())); });
-    iotEvents = registerOutput<List<TopicRuleIotEvent>?>('iotEvents', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleIotEvent>(guardedValue, (value) => TopicRuleIotEvent.fromMap((value as Map).cast<String, dynamic>())); });
-    kafkas = registerOutput<List<TopicRuleKafka>?>('kafkas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleKafka>(guardedValue, (value) => TopicRuleKafka.fromMap((value as Map).cast<String, dynamic>())); });
-    kineses = registerOutput<List<TopicRuleKinesis>?>('kineses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleKinesis>(guardedValue, (value) => TopicRuleKinesis.fromMap((value as Map).cast<String, dynamic>())); });
-    lambdas = registerOutput<List<TopicRuleLambda>?>('lambdas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleLambda>(guardedValue, (value) => TopicRuleLambda.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    errorAction = registerOutput<TopicRuleErrorAction?>(
+      'errorAction',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TopicRuleErrorAction.fromMap),
+    );
+    firehoses = registerOutput<List<TopicRuleFirehose>?>(
+      'firehoses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleFirehose.fromMap),
+      ),
+    );
+    https = registerOutput<List<TopicRuleHttp>?>(
+      'https',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleHttp.fromMap),
+      ),
+    );
+    iotAnalytics = registerOutput<List<TopicRuleIotAnalytic>?>(
+      'iotAnalytics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleIotAnalytic.fromMap),
+      ),
+    );
+    iotEvents = registerOutput<List<TopicRuleIotEvent>?>(
+      'iotEvents',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleIotEvent.fromMap),
+      ),
+    );
+    kafkas = registerOutput<List<TopicRuleKafka>?>(
+      'kafkas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleKafka.fromMap),
+      ),
+    );
+    kineses = registerOutput<List<TopicRuleKinesis>?>(
+      'kineses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleKinesis.fromMap),
+      ),
+    );
+    lambdas = registerOutput<List<TopicRuleLambda>?>(
+      'lambdas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleLambda.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    republishes = registerOutput<List<TopicRuleRepublish>?>('republishes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleRepublish>(guardedValue, (value) => TopicRuleRepublish.fromMap((value as Map).cast<String, dynamic>())); });
-    s3 = registerOutput<List<TopicRuleS3>?>('s3', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleS3>(guardedValue, (value) => TopicRuleS3.fromMap((value as Map).cast<String, dynamic>())); });
-    sns = registerOutput<List<TopicRuleSns>?>('sns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleSns>(guardedValue, (value) => TopicRuleSns.fromMap((value as Map).cast<String, dynamic>())); });
+    republishes = registerOutput<List<TopicRuleRepublish>?>(
+      'republishes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleRepublish.fromMap),
+      ),
+    );
+    s3 = registerOutput<List<TopicRuleS3>?>(
+      's3',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleS3.fromMap),
+      ),
+    );
+    sns = registerOutput<List<TopicRuleSns>?>(
+      'sns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleSns.fromMap),
+      ),
+    );
     sql = registerOutput<String>('sql');
     sqlVersion = registerOutput<String>('sqlVersion');
-    sqs = registerOutput<List<TopicRuleSqs>?>('sqs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleSqs>(guardedValue, (value) => TopicRuleSqs.fromMap((value as Map).cast<String, dynamic>())); });
-    stepFunctions = registerOutput<List<TopicRuleStepFunction>?>('stepFunctions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleStepFunction>(guardedValue, (value) => TopicRuleStepFunction.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timestreams = registerOutput<List<TopicRuleTimestream>?>('timestreams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TopicRuleTimestream>(guardedValue, (value) => TopicRuleTimestream.fromMap((value as Map).cast<String, dynamic>())); });
+    sqs = registerOutput<List<TopicRuleSqs>?>(
+      'sqs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleSqs.fromMap),
+      ),
+    );
+    stepFunctions = registerOutput<List<TopicRuleStepFunction>?>(
+      'stepFunctions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TopicRuleStepFunction.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timestreams = registerOutput<List<TopicRuleTimestream>?>(
+      'timestreams',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TopicRuleTimestream.fromMap),
+      ),
+    );
   }
 }

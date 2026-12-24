@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagementConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_operationsmanagement_get_management_configuration_args_doc}
-class GetManagementConfigurationArgs {
+class const GetManagementConfigurationArgs({
   /// User Management Configuration Name.
-  final pulumi.Input<String> managementConfigurationName;
+  required final pulumi.Input<String> managementConfigurationName,
+
   /// The name of the resource group to get. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetManagementConfigurationArgs].
-  /// [managementConfigurationName] User Management Configuration Name.
-  /// [resourceGroupName] The name of the resource group to get. The name is case insensitive.
-  const GetManagementConfigurationArgs({
-    required this.managementConfigurationName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managementConfigurationName': managementConfigurationName,
@@ -27,10 +20,16 @@ class GetManagementConfigurationArgs {
     };
   }
 
-  factory GetManagementConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagementConfigurationArgs(
-      managementConfigurationName: pulumi.Input.fromValue(map['managementConfigurationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managementConfigurationName: pulumi.decodeInput(
+        map['managementConfigurationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

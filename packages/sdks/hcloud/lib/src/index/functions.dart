@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_certificate_args.dart';
 import 'get_certificate_result.dart';
 import 'get_certificates_args.dart';
@@ -240,11 +241,13 @@ pulumi.Output<GetCertificateResult> getCertificateOutput(
   GetCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getCertificate:getCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getCertificate:getCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateResult.fromMap);
 }
 
 /// Provides details about multiple Hetzner Cloud Certificates.
@@ -369,11 +372,13 @@ pulumi.Output<GetCertificatesResult> getCertificatesOutput(
   GetCertificatesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getCertificates:getCertificates',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificatesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getCertificates:getCertificates',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificatesResult.fromMap);
 }
 
 /// Provides details about a specific Hetzner Cloud Datacenter.
@@ -532,11 +537,13 @@ pulumi.Output<GetDatacenterResult> getDatacenterOutput(
   GetDatacenterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getDatacenter:getDatacenter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatacenterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getDatacenter:getDatacenter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatacenterResult.fromMap);
 }
 
 /// Provides a list of available Hetzner Cloud Datacenters.
@@ -638,8 +645,7 @@ pulumi.Output<GetDatacenterResult> getDatacenterOutput(
 ///       arguments: {}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetDatacentersResult> getDatacenters(
-  {
+Future<GetDatacentersResult> getDatacenters({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -651,15 +657,16 @@ Future<GetDatacentersResult> getDatacenters(
   return GetDatacentersResult.fromMap(result);
 }
 
-pulumi.Output<GetDatacentersResult> getDatacentersOutput(
-  {
+pulumi.Output<GetDatacentersResult> getDatacentersOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getDatacenters:getDatacenters',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetDatacentersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getDatacenters:getDatacenters',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetDatacentersResult.fromMap);
 }
 
 /// Provides details about a specific Hetzner Cloud Firewall.
@@ -809,11 +816,13 @@ pulumi.Output<GetFirewallResult> getFirewallOutput(
   GetFirewallArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getFirewall:getFirewall',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getFirewall:getFirewall',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallResult.fromMap);
 }
 
 /// Provides details about multiple Hetzner Cloud Firewall.
@@ -938,11 +947,13 @@ pulumi.Output<GetFirewallsResult> getFirewallsOutput(
   GetFirewallsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getFirewalls:getFirewalls',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getFirewalls:getFirewalls',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallsResult.fromMap);
 }
 
 /// Provides details about a Hetzner Cloud Floating IP.
@@ -1163,11 +1174,13 @@ pulumi.Output<GetFloatingIpResult> getFloatingIpOutput(
   GetFloatingIpArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getFloatingIp:getFloatingIp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFloatingIpResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getFloatingIp:getFloatingIp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFloatingIpResult.fromMap);
 }
 
 /// Provides a list of Hetzner Cloud Floating IPs.
@@ -1294,11 +1307,13 @@ pulumi.Output<GetFloatingIpsResult> getFloatingIpsOutput(
   GetFloatingIpsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getFloatingIps:getFloatingIps',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFloatingIpsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getFloatingIps:getFloatingIps',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFloatingIpsResult.fromMap);
 }
 
 /// Provides details about a Hetzner Cloud Image.
@@ -1560,11 +1575,13 @@ pulumi.Output<GetImageResult> getImageOutput(
   GetImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getImage:getImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getImage:getImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageResult.fromMap);
 }
 
 /// Provides a list of Hetzner Storage Images.
@@ -1726,11 +1743,13 @@ pulumi.Output<GetImagesResult> getImagesOutput(
   GetImagesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getImages:getImages',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImagesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getImages:getImages',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImagesResult.fromMap);
 }
 
 /// Provides details about a Hetzner Inference Model.
@@ -1887,11 +1906,13 @@ pulumi.Output<GetInferenceModelResult> getInferenceModelOutput(
   GetInferenceModelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getInferenceModel:getInferenceModel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInferenceModelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getInferenceModel:getInferenceModel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInferenceModelResult.fromMap);
 }
 
 /// Provides a list of Hetzner Inference Models.
@@ -1991,8 +2012,7 @@ pulumi.Output<GetInferenceModelResult> getInferenceModelOutput(
 ///       arguments: {}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetInferenceModelsResult> getInferenceModels(
-  {
+Future<GetInferenceModelsResult> getInferenceModels({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -2004,15 +2024,16 @@ Future<GetInferenceModelsResult> getInferenceModels(
   return GetInferenceModelsResult.fromMap(result);
 }
 
-pulumi.Output<GetInferenceModelsResult> getInferenceModelsOutput(
-  {
+pulumi.Output<GetInferenceModelsResult> getInferenceModelsOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getInferenceModels:getInferenceModels',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetInferenceModelsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getInferenceModels:getInferenceModels',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetInferenceModelsResult.fromMap);
 }
 
 /// Provides details about a Hetzner Inference Token.
@@ -2198,11 +2219,13 @@ pulumi.Output<GetInferenceTokenResult> getInferenceTokenOutput(
   GetInferenceTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getInferenceToken:getInferenceToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInferenceTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getInferenceToken:getInferenceToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInferenceTokenResult.fromMap);
 }
 
 /// Provides details about a Hetzner Inference Token Type.
@@ -2359,11 +2382,13 @@ pulumi.Output<GetInferenceTokenTypeResult> getInferenceTokenTypeOutput(
   GetInferenceTokenTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getInferenceTokenType:getInferenceTokenType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInferenceTokenTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getInferenceTokenType:getInferenceTokenType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInferenceTokenTypeResult.fromMap);
 }
 
 /// Provides a list of Hetzner Inference Token Types.
@@ -2463,8 +2488,7 @@ pulumi.Output<GetInferenceTokenTypeResult> getInferenceTokenTypeOutput(
 ///       arguments: {}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetInferenceTokenTypesResult> getInferenceTokenTypes(
-  {
+Future<GetInferenceTokenTypesResult> getInferenceTokenTypes({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -2476,15 +2500,16 @@ Future<GetInferenceTokenTypesResult> getInferenceTokenTypes(
   return GetInferenceTokenTypesResult.fromMap(result);
 }
 
-pulumi.Output<GetInferenceTokenTypesResult> getInferenceTokenTypesOutput(
-  {
+pulumi.Output<GetInferenceTokenTypesResult> getInferenceTokenTypesOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getInferenceTokenTypes:getInferenceTokenTypes',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetInferenceTokenTypesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getInferenceTokenTypes:getInferenceTokenTypes',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetInferenceTokenTypesResult.fromMap);
 }
 
 /// Provides a list of Hetzner Inference Tokens.
@@ -2578,11 +2603,13 @@ pulumi.Output<GetInferenceTokensResult> getInferenceTokensOutput(
   GetInferenceTokensArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getInferenceTokens:getInferenceTokens',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInferenceTokensResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getInferenceTokens:getInferenceTokens',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInferenceTokensResult.fromMap);
 }
 
 /// Provides details about a specific Hetzner Cloud Load Balancer.
@@ -2761,11 +2788,13 @@ pulumi.Output<GetLoadBalancerResult> getLoadBalancerOutput(
   GetLoadBalancerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getLoadBalancer:getLoadBalancer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getLoadBalancer:getLoadBalancer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerResult.fromMap);
 }
 
 /// Provides details about a specific Hetzner Cloud Load Balancer Type.
@@ -2969,11 +2998,13 @@ pulumi.Output<GetLoadBalancerTypeResult> getLoadBalancerTypeOutput(
   GetLoadBalancerTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getLoadBalancerType:getLoadBalancerType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getLoadBalancerType:getLoadBalancerType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerTypeResult.fromMap);
 }
 
 /// Provides a list of available Hetzner Cloud Load Balancer Types.
@@ -3070,8 +3101,7 @@ pulumi.Output<GetLoadBalancerTypeResult> getLoadBalancerTypeOutput(
 ///       arguments: {}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetLoadBalancerTypesResult> getLoadBalancerTypes(
-  {
+Future<GetLoadBalancerTypesResult> getLoadBalancerTypes({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -3083,15 +3113,16 @@ Future<GetLoadBalancerTypesResult> getLoadBalancerTypes(
   return GetLoadBalancerTypesResult.fromMap(result);
 }
 
-pulumi.Output<GetLoadBalancerTypesResult> getLoadBalancerTypesOutput(
-  {
+pulumi.Output<GetLoadBalancerTypesResult> getLoadBalancerTypesOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getLoadBalancerTypes:getLoadBalancerTypes',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetLoadBalancerTypesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getLoadBalancerTypes:getLoadBalancerTypes',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetLoadBalancerTypesResult.fromMap);
 }
 
 /// Provides details about multiple Hetzner Cloud Load Balancers.
@@ -3233,11 +3264,13 @@ pulumi.Output<GetLoadBalancersResult> getLoadBalancersOutput(
   GetLoadBalancersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getLoadBalancers:getLoadBalancers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getLoadBalancers:getLoadBalancers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancersResult.fromMap);
 }
 
 /// Provides details about a specific Hetzner Cloud Location.
@@ -3391,11 +3424,13 @@ pulumi.Output<GetLocationResult> getLocationOutput(
   GetLocationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getLocation:getLocation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getLocation:getLocation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocationResult.fromMap);
 }
 
 /// Provides a list of available Hetzner Cloud Locations.
@@ -3558,10 +3593,7 @@ pulumi.Output<GetLocationResult> getLocationOutput(
 /// }
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetLocationsResult> getLocations(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetLocationsResult> getLocations({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'hcloud:index/getLocations:getLocations',
@@ -3571,15 +3603,16 @@ Future<GetLocationsResult> getLocations(
   return GetLocationsResult.fromMap(result);
 }
 
-pulumi.Output<GetLocationsResult> getLocationsOutput(
-  {
+pulumi.Output<GetLocationsResult> getLocationsOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getLocations:getLocations',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetLocationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getLocations:getLocations',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetLocationsResult.fromMap);
 }
 
 /// Provides details about a Hetzner Cloud network.
@@ -3759,11 +3792,13 @@ pulumi.Output<GetNetworkResult> getNetworkOutput(
   GetNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getNetwork:getNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getNetwork:getNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkResult.fromMap);
 }
 
 /// Provides a list of Hetzner Cloud Network Members.
@@ -3966,11 +4001,13 @@ pulumi.Output<GetNetworkMembersResult> getNetworkMembersOutput(
   GetNetworkMembersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getNetworkMembers:getNetworkMembers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkMembersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getNetworkMembers:getNetworkMembers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkMembersResult.fromMap);
 }
 
 /// Provides details about multiple Hetzner Cloud Networks.
@@ -4112,11 +4149,13 @@ pulumi.Output<GetNetworksResult> getNetworksOutput(
   GetNetworksArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getNetworks:getNetworks',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworksResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getNetworks:getNetworks',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworksResult.fromMap);
 }
 
 /// Provides details about a specific Hetzner Cloud Placement Group.
@@ -4266,11 +4305,13 @@ pulumi.Output<GetPlacementGroupResult> getPlacementGroupOutput(
   GetPlacementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getPlacementGroup:getPlacementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPlacementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getPlacementGroup:getPlacementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPlacementGroupResult.fromMap);
 }
 
 /// Provides details about multiple Hetzner Cloud Placement Groups.
@@ -4412,11 +4453,13 @@ pulumi.Output<GetPlacementGroupsResult> getPlacementGroupsOutput(
   GetPlacementGroupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getPlacementGroups:getPlacementGroups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPlacementGroupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getPlacementGroups:getPlacementGroups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPlacementGroupsResult.fromMap);
 }
 
 /// Provides details about a Hetzner Cloud Primary IP.
@@ -4715,11 +4758,13 @@ pulumi.Output<GetPrimaryIpResult> getPrimaryIpOutput(
   GetPrimaryIpArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getPrimaryIp:getPrimaryIp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrimaryIpResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getPrimaryIp:getPrimaryIp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrimaryIpResult.fromMap);
 }
 
 /// Provides a list of Hetzner Cloud Primary IPs.
@@ -4855,11 +4900,13 @@ pulumi.Output<GetPrimaryIpsResult> getPrimaryIpsOutput(
   GetPrimaryIpsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getPrimaryIps:getPrimaryIps',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrimaryIpsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getPrimaryIps:getPrimaryIps',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrimaryIpsResult.fromMap);
 }
 
 /// Provides details about a Hetzner Cloud Server.
@@ -5048,11 +5095,13 @@ pulumi.Output<GetServerResult> getServerOutput(
   GetServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getServer:getServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getServer:getServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerResult.fromMap);
 }
 
 /// Provides details about a specific Hetzner Cloud Server Type.
@@ -5261,11 +5310,13 @@ pulumi.Output<GetServerTypeResult> getServerTypeOutput(
   GetServerTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getServerType:getServerType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getServerType:getServerType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerTypeResult.fromMap);
 }
 
 /// Provides a list of available Hetzner Cloud Server Types.
@@ -5360,8 +5411,7 @@ pulumi.Output<GetServerTypeResult> getServerTypeOutput(
 ///       arguments: {}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetServerTypesResult> getServerTypes(
-  {
+Future<GetServerTypesResult> getServerTypes({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -5373,15 +5423,16 @@ Future<GetServerTypesResult> getServerTypes(
   return GetServerTypesResult.fromMap(result);
 }
 
-pulumi.Output<GetServerTypesResult> getServerTypesOutput(
-  {
+pulumi.Output<GetServerTypesResult> getServerTypesOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getServerTypes:getServerTypes',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetServerTypesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getServerTypes:getServerTypes',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetServerTypesResult.fromMap);
 }
 
 /// Provides details about multiple Hetzner Cloud Servers.
@@ -5507,11 +5558,13 @@ pulumi.Output<GetServersResult> getServersOutput(
   GetServersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getServers:getServers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getServers:getServers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServersResult.fromMap);
 }
 
 /// Provides details about a specific Hetzner Cloud SSH Key.
@@ -5773,11 +5826,13 @@ pulumi.Output<GetSshKeyResult> getSshKeyOutput(
   GetSshKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getSshKey:getSshKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSshKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getSshKey:getSshKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSshKeyResult.fromMap);
 }
 
 /// Provides a list of Hetzner Cloud SSH Keys.
@@ -5939,11 +5994,13 @@ pulumi.Output<GetSshKeysResult> getSshKeysOutput(
   GetSshKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getSshKeys:getSshKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSshKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getSshKeys:getSshKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSshKeysResult.fromMap);
 }
 
 /// Provides details about a Hetzner Storage Box.
@@ -6124,11 +6181,13 @@ pulumi.Output<GetStorageBoxResult> getStorageBoxOutput(
   GetStorageBoxArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getStorageBox:getStorageBox',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageBoxResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getStorageBox:getStorageBox',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageBoxResult.fromMap);
 }
 
 /// Provides details about a Hetzner Storage Box Snapshot.
@@ -6350,11 +6409,13 @@ pulumi.Output<GetStorageBoxSnapshotResult> getStorageBoxSnapshotOutput(
   GetStorageBoxSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getStorageBoxSnapshot:getStorageBoxSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageBoxSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getStorageBoxSnapshot:getStorageBoxSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageBoxSnapshotResult.fromMap);
 }
 
 /// Provides a list of Hetzner Storage Box Snapshots.
@@ -6534,11 +6595,13 @@ pulumi.Output<GetStorageBoxSnapshotsResult> getStorageBoxSnapshotsOutput(
   GetStorageBoxSnapshotsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getStorageBoxSnapshots:getStorageBoxSnapshots',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageBoxSnapshotsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getStorageBoxSnapshots:getStorageBoxSnapshots',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageBoxSnapshotsResult.fromMap);
 }
 
 /// Provides details about a Hetzner Storage Box Subaccount.
@@ -6793,11 +6856,13 @@ pulumi.Output<GetStorageBoxSubaccountResult> getStorageBoxSubaccountOutput(
   GetStorageBoxSubaccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getStorageBoxSubaccount:getStorageBoxSubaccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageBoxSubaccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getStorageBoxSubaccount:getStorageBoxSubaccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageBoxSubaccountResult.fromMap);
 }
 
 /// Provides a list of Hetzner Storage Box Subaccounts.
@@ -6977,11 +7042,13 @@ pulumi.Output<GetStorageBoxSubaccountsResult> getStorageBoxSubaccountsOutput(
   GetStorageBoxSubaccountsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getStorageBoxSubaccounts:getStorageBoxSubaccounts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageBoxSubaccountsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getStorageBoxSubaccounts:getStorageBoxSubaccounts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageBoxSubaccountsResult.fromMap);
 }
 
 /// Provides details about a Hetzner Storage Box Type.
@@ -7135,11 +7202,13 @@ pulumi.Output<GetStorageBoxTypeResult> getStorageBoxTypeOutput(
   GetStorageBoxTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getStorageBoxType:getStorageBoxType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageBoxTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getStorageBoxType:getStorageBoxType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageBoxTypeResult.fromMap);
 }
 
 /// Provides a list of Hetzner Storage Box Types.
@@ -7236,8 +7305,7 @@ pulumi.Output<GetStorageBoxTypeResult> getStorageBoxTypeOutput(
 ///       arguments: {}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetStorageBoxTypesResult> getStorageBoxTypes(
-  {
+Future<GetStorageBoxTypesResult> getStorageBoxTypes({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -7249,15 +7317,16 @@ Future<GetStorageBoxTypesResult> getStorageBoxTypes(
   return GetStorageBoxTypesResult.fromMap(result);
 }
 
-pulumi.Output<GetStorageBoxTypesResult> getStorageBoxTypesOutput(
-  {
+pulumi.Output<GetStorageBoxTypesResult> getStorageBoxTypesOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getStorageBoxTypes:getStorageBoxTypes',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetStorageBoxTypesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getStorageBoxTypes:getStorageBoxTypes',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetStorageBoxTypesResult.fromMap);
 }
 
 /// Provides a list of Hetzner Storage Boxes.
@@ -7401,11 +7470,13 @@ pulumi.Output<GetStorageBoxesResult> getStorageBoxesOutput(
   GetStorageBoxesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getStorageBoxes:getStorageBoxes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageBoxesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getStorageBoxes:getStorageBoxes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageBoxesResult.fromMap);
 }
 
 /// Provides details about a Hetzner Cloud volume.
@@ -7585,11 +7656,13 @@ pulumi.Output<GetVolumeResult> getVolumeOutput(
   GetVolumeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getVolume:getVolume',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getVolume:getVolume',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeResult.fromMap);
 }
 
 /// Provides details about multiple Hetzner Cloud Volumes.
@@ -7731,11 +7804,13 @@ pulumi.Output<GetVolumesResult> getVolumesOutput(
   GetVolumesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getVolumes:getVolumes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getVolumes:getVolumes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumesResult.fromMap);
 }
 
 /// Provides details about a Hetzner Cloud Zone.
@@ -7918,11 +7993,13 @@ pulumi.Output<GetZoneResult> getZoneOutput(
   GetZoneArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getZone:getZone',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getZone:getZone',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneResult.fromMap);
 }
 
 /// Provides details about a Hetzner Cloud Zone Resource Record Set (RRSet).
@@ -8159,11 +8236,13 @@ pulumi.Output<GetZoneRrsetResult> getZoneRrsetOutput(
   GetZoneRrsetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getZoneRrset:getZoneRrset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneRrsetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getZoneRrset:getZoneRrset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneRrsetResult.fromMap);
 }
 
 /// Provides a list of Hetzner Cloud Zone Resource Record Set (RRSet).
@@ -8352,11 +8431,13 @@ pulumi.Output<GetZoneRrsetsResult> getZoneRrsetsOutput(
   GetZoneRrsetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getZoneRrsets:getZoneRrsets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneRrsetsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getZoneRrsets:getZoneRrsets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneRrsetsResult.fromMap);
 }
 
 /// Provides a list of Hetzner Cloud Zone.
@@ -8500,11 +8581,13 @@ pulumi.Output<GetZonesResult> getZonesOutput(
   GetZonesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'hcloud:index/getZones:getZones',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZonesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'hcloud:index/getZones:getZones',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZonesResult.fromMap);
 }
 
 /// Converts a Internationalized Domain Name (IDN) to ASCII using Punycode.
@@ -8522,29 +8605,29 @@ pulumi.Output<GetZonesResult> getZonesOutput(
 /// [domain] Value for the `domain` invoke input.
 /// [options] Invoke options controlling this call.
 Future<String> idna(
-  pulumi.Input<String> domain,
-  {
+  pulumi.Input<String> domain, {
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
   final value = await deployment.invokeSingle<dynamic>(
     'hcloud:index/idna:idna',
-    IdnaArgs(domain: domain, ).toMap(),
+    IdnaArgs(domain: domain).toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return value as String;
+  return pulumi.decodeString(value);
 }
 
 pulumi.Output<String> idnaOutput(
-  pulumi.Input<String> domain,
-  {
+  pulumi.Input<String> domain, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeSingleOutput<dynamic>(
-    'hcloud:index/idna:idna',
-    pulumi.Input.mapToInputs(IdnaArgs(domain: domain, ).toMap()),
-    options: options,
-  ).apply<String>((value) => value as String);
+  return pulumi
+      .invokeSingleOutput<dynamic>(
+        'hcloud:index/idna:idna',
+        pulumi.Input.mapToInputs(IdnaArgs(domain: domain).toMap()),
+        options: options,
+      )
+      .apply<String>((value) => pulumi.decodeString(value));
 }
 
 /// Format a TXT record by splitting it in quoted strings of 255 characters.
@@ -8559,27 +8642,27 @@ pulumi.Output<String> idnaOutput(
 /// [record] Value for the `record` invoke input.
 /// [options] Invoke options controlling this call.
 Future<String> txtRecord(
-  pulumi.Input<String> record,
-  {
+  pulumi.Input<String> record, {
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
   final value = await deployment.invokeSingle<dynamic>(
     'hcloud:index/txtRecord:txtRecord',
-    TxtRecordArgs(record: record, ).toMap(),
+    TxtRecordArgs(record: record).toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return value as String;
+  return pulumi.decodeString(value);
 }
 
 pulumi.Output<String> txtRecordOutput(
-  pulumi.Input<String> record,
-  {
+  pulumi.Input<String> record, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeSingleOutput<dynamic>(
-    'hcloud:index/txtRecord:txtRecord',
-    pulumi.Input.mapToInputs(TxtRecordArgs(record: record, ).toMap()),
-    options: options,
-  ).apply<String>((value) => value as String);
+  return pulumi
+      .invokeSingleOutput<dynamic>(
+        'hcloud:index/txtRecord:txtRecord',
+        pulumi.Input.mapToInputs(TxtRecordArgs(record: record).toMap()),
+        options: options,
+      )
+      .apply<String>((value) => pulumi.decodeString(value));
 }

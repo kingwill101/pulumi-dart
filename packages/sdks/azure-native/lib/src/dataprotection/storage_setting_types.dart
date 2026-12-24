@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the type.
-enum StorageSettingTypes implements pulumi.PulumiEnum<String> {
+enum StorageSettingTypes(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueGeoRedundant("GeoRedundant"),
   valueLocallyRedundant("LocallyRedundant"),
   valueZoneRedundant("ZoneRedundant");
 
-  const StorageSettingTypes(this.wireValue);
-  @override
-  final String wireValue;
-
-  static StorageSettingTypes fromValue(String value) {
-    for (final item in StorageSettingTypes.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown StorageSettingTypes value: $value');
-  }
+  static StorageSettingTypes fromValue(String value) => switch (value) {
+    "GeoRedundant" => .valueGeoRedundant,
+    "LocallyRedundant" => .valueLocallyRedundant,
+    "ZoneRedundant" => .valueZoneRedundant,
+    _ => throw ArgumentError('Unknown StorageSettingTypes value: $value'),
+  };
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'parser_args.dart';
 import 'parser_changelog.dart';
 import 'parser_creator.dart';
@@ -498,15 +499,19 @@ class Parser extends pulumi.CustomResource {
   /// documentation:
   /// https://cloud.google.com/chronicle/docs/preview/parser-extensions/parsing-overview
   late final pulumi.Output<String?> cbn;
+
   /// Changelogs of a parser.
   /// Structure is documented below.
   late final pulumi.Output<List<ParserChangelog>> changelogs;
+
   /// (Output)
   /// Time at which changelog was created.
   late final pulumi.Output<String> createTime;
+
   /// Information about the creator of the parser.
   /// Structure is documented below.
   late final pulumi.Output<List<ParserCreator>> creators;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -514,26 +519,36 @@ class Parser extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Dynamic parsing config applied over the parser, if any.
   late final pulumi.Output<String> dynamicParsingConfig;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> instance;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> logtype;
+
   /// Message to represent LowCodeParser.
   /// Structure is documented below.
   late final pulumi.Output<ParserLowCode?> lowCode;
+
   /// name of the parser resource.
   late final pulumi.Output<String> name;
+
   /// Output only. The server-generated ID of the parser.
   late final pulumi.Output<String> parser;
+
   /// Extension applied over the parser, if any.
   late final pulumi.Output<String> parserExtension;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The release stage of the parser
   /// After internal validations the prebuilt parser will directly start as
   /// Release Candidate. The releaseStage of prebuilt parsers are changed
@@ -557,26 +572,32 @@ class Parser extends pulumi.CustomResource {
   /// FAULTY
   /// ARCHIVED_IN_USE
   late final pulumi.Output<String> releaseStage;
+
   /// The state of the parser
   /// Possible values:
   /// ACTIVE
   /// INACTIVE
   late final pulumi.Output<String> state;
+
   /// The type of the parser
   /// Possible values:
   /// CUSTOM
   /// PREBUILT
   late final pulumi.Output<String> type;
+
   /// Flag to bypass parser validation when no logs are found.
   /// If enabled, the parser won't be be rejected during the validation
   /// phase when no logs are found.
   late final pulumi.Output<bool?> validatedOnEmptyLogs;
+
   /// The Validation report generated during parser validation.
   late final pulumi.Output<String> validationReport;
+
   /// If true, bypasses parser validation.
   /// If enabled, the parser won't be rejected during the validation
   /// phase and validation will be skipped.
   late final pulumi.Output<bool?> validationSkipped;
+
   /// The validation stage of the parser
   /// When a customer submits a new parser for validation, it starts with a
   /// new stage.
@@ -594,6 +615,7 @@ class Parser extends pulumi.CustomResource {
   /// INTERNAL_ERROR
   /// VALIDATION_SKIPPED
   late final pulumi.Output<String> validationStage;
+
   /// ParserVersionInfo gives the version information of the parser and related
   /// properties like pinned etc.
   /// Structure is documented below.
@@ -603,26 +625,38 @@ class Parser extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Parser]. {@macro pulumi_chronicle_parser_parser_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Parser(
-    String name, {
-    ParserArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:chronicle/parser:Parser',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Parser(String name, {ParserArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:chronicle/parser:Parser',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     cbn = registerOutput<String?>('cbn');
-    changelogs = registerOutput<List<ParserChangelog>>('changelogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ParserChangelog>(guardedValue, (value) => ParserChangelog.fromMap((value as Map).cast<String, dynamic>())); });
+    changelogs = registerOutput<List<ParserChangelog>>(
+      'changelogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ParserChangelog.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    creators = registerOutput<List<ParserCreator>>('creators', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ParserCreator>(guardedValue, (value) => ParserCreator.fromMap((value as Map).cast<String, dynamic>())); });
+    creators = registerOutput<List<ParserCreator>>(
+      'creators',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ParserCreator.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     dynamicParsingConfig = registerOutput<String>('dynamicParsingConfig');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
     logtype = registerOutput<String>('logtype');
-    lowCode = registerOutput<ParserLowCode?>('lowCode', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ParserLowCode.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lowCode = registerOutput<ParserLowCode?>(
+      'lowCode',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ParserLowCode.fromMap),
+    );
     this.name = registerOutput<String>('name');
     parser = registerOutput<String>('parser');
     parserExtension = registerOutput<String>('parserExtension');
@@ -634,7 +668,11 @@ class Parser extends pulumi.CustomResource {
     validationReport = registerOutput<String>('validationReport');
     validationSkipped = registerOutput<bool?>('validationSkipped');
     validationStage = registerOutput<String>('validationStage');
-    versionInfo = registerOutput<ParserVersionInfo?>('versionInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ParserVersionInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    versionInfo = registerOutput<ParserVersionInfo?>(
+      'versionInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ParserVersionInfo.fromMap),
+    );
   }
 
   /// Gets an existing [Parser] resource's state with the given [name] and [id].
@@ -656,21 +694,36 @@ class Parser extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/parser:Parser',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/parser:Parser',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cbn = registerOutput<String?>('cbn');
-    changelogs = registerOutput<List<ParserChangelog>>('changelogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ParserChangelog>(guardedValue, (value) => ParserChangelog.fromMap((value as Map).cast<String, dynamic>())); });
+    changelogs = registerOutput<List<ParserChangelog>>(
+      'changelogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ParserChangelog.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    creators = registerOutput<List<ParserCreator>>('creators', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ParserCreator>(guardedValue, (value) => ParserCreator.fromMap((value as Map).cast<String, dynamic>())); });
+    creators = registerOutput<List<ParserCreator>>(
+      'creators',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ParserCreator.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     dynamicParsingConfig = registerOutput<String>('dynamicParsingConfig');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
     logtype = registerOutput<String>('logtype');
-    lowCode = registerOutput<ParserLowCode?>('lowCode', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ParserLowCode.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lowCode = registerOutput<ParserLowCode?>(
+      'lowCode',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ParserLowCode.fromMap),
+    );
     this.name = registerOutput<String>('name');
     parser = registerOutput<String>('parser');
     parserExtension = registerOutput<String>('parserExtension');
@@ -682,7 +735,11 @@ class Parser extends pulumi.CustomResource {
     validationReport = registerOutput<String>('validationReport');
     validationSkipped = registerOutput<bool?>('validationSkipped');
     validationStage = registerOutput<String>('validationStage');
-    versionInfo = registerOutput<ParserVersionInfo?>('versionInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ParserVersionInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    versionInfo = registerOutput<ParserVersionInfo?>(
+      'versionInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ParserVersionInfo.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Parser] resource.
@@ -695,16 +752,31 @@ class Parser extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     cbn = registerOutput<String?>('cbn');
-    changelogs = registerOutput<List<ParserChangelog>>('changelogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ParserChangelog>(guardedValue, (value) => ParserChangelog.fromMap((value as Map).cast<String, dynamic>())); });
+    changelogs = registerOutput<List<ParserChangelog>>(
+      'changelogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ParserChangelog.fromMap),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
-    creators = registerOutput<List<ParserCreator>>('creators', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ParserCreator>(guardedValue, (value) => ParserCreator.fromMap((value as Map).cast<String, dynamic>())); });
+    creators = registerOutput<List<ParserCreator>>(
+      'creators',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ParserCreator.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     dynamicParsingConfig = registerOutput<String>('dynamicParsingConfig');
     instance = registerOutput<String>('instance');
     location = registerOutput<String>('location');
     logtype = registerOutput<String>('logtype');
-    lowCode = registerOutput<ParserLowCode?>('lowCode', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ParserLowCode.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    lowCode = registerOutput<ParserLowCode?>(
+      'lowCode',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ParserLowCode.fromMap),
+    );
+    name = registerOutput<String>('name');
     parser = registerOutput<String>('parser');
     parserExtension = registerOutput<String>('parserExtension');
     project = registerOutput<String>('project');
@@ -715,6 +787,10 @@ class Parser extends pulumi.CustomResource {
     validationReport = registerOutput<String>('validationReport');
     validationSkipped = registerOutput<bool?>('validationSkipped');
     validationStage = registerOutput<String>('validationStage');
-    versionInfo = registerOutput<ParserVersionInfo?>('versionInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ParserVersionInfo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    versionInfo = registerOutput<ParserVersionInfo?>(
+      'versionInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ParserVersionInfo.fromMap),
+    );
   }
 }

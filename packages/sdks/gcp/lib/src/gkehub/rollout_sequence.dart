@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rollout_sequence_args.dart';
 import 'rollout_sequence_auto_upgrade_config.dart';
 import 'rollout_sequence_ignored_clusters_selector.dart';
@@ -1867,10 +1868,13 @@ class RolloutSequence extends pulumi.CustomResource {
   /// If not specified, the system applies default behavior.
   /// Structure is documented below.
   late final pulumi.Output<RolloutSequenceAutoUpgradeConfig?> autoUpgradeConfig;
+
   /// The timestamp at which the Rollout Sequence was created.
   late final pulumi.Output<String> createTime;
+
   /// The timestamp at the Rollout Sequence was deleted.
   late final pulumi.Output<String> deleteTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1878,20 +1882,27 @@ class RolloutSequence extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Human readable display name of the Rollout Sequence.
   late final pulumi.Output<String?> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// etag of the Rollout Sequence.
   late final pulumi.Output<String> etag;
+
   /// Selector for clusters to exclude from the Rollout Sequence.
   /// Structure is documented below.
-  late final pulumi.Output<RolloutSequenceIgnoredClustersSelector?> ignoredClustersSelector;
+  late final pulumi.Output<RolloutSequenceIgnoredClustersSelector?>
+  ignoredClustersSelector;
+
   /// Labels for this Rollout Sequence.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Minimum control plane version that the clusters in the sequence should be upgraded to.
   /// Setting this field will cause the creation of a rollout to the specified version.
   /// Any rollout of the same type already running on the first stage of the sequence will be cancelled to allow for the creation of the new rollout.
@@ -1900,6 +1911,7 @@ class RolloutSequence extends pulumi.CustomResource {
   /// Note that the `latest` and `-` aliases are not supported for this field.
   /// Supported formats: `1.X`, `1.X.Y`, `1.X.Y-gke.N`.
   late final pulumi.Output<String?> minControlPlaneVersion;
+
   /// Minimum node version that the clusters in the sequence should be upgraded to.
   /// Setting this field will cause the creation of a rollout to the specified version.
   /// Any rollout of the same type already running on the first stage of the sequence will be cancelled to allow for the creation of the new rollout.
@@ -1908,28 +1920,39 @@ class RolloutSequence extends pulumi.CustomResource {
   /// Note that the `latest` and `-` aliases are not supported for this field.
   /// Supported formats: `1.X`, `1.X.Y`, `1.X.Y-gke.N`.
   late final pulumi.Output<String?> minNodeVersion;
+
   /// The full resource name of the RolloutSequence.
   late final pulumi.Output<String> name;
+
   /// The operational state of the rollout sequence.
   /// Structure is documented below.
-  late final pulumi.Output<List<RolloutSequenceOperationalState>> operationalStates;
+  late final pulumi.Output<List<RolloutSequenceOperationalState>>
+  operationalStates;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The user-provided identifier of the RolloutSequence.
   late final pulumi.Output<String> rolloutSequenceId;
+
   /// Ordered list of stages that constitute this Rollout Sequence.
   /// Structure is documented below.
   late final pulumi.Output<List<RolloutSequenceStage>> stages;
+
   /// The current target control plane version.
   late final pulumi.Output<String> targetControlPlaneVersion;
+
   /// The current target node version.
   late final pulumi.Output<String> targetNodeVersion;
+
   /// Google-generated UUID for this resource.
   late final pulumi.Output<String> uid;
+
   /// The timestamp at which the Rollout Sequence was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -1942,30 +1965,80 @@ class RolloutSequence extends pulumi.CustomResource {
     RolloutSequenceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:gkehub/rolloutSequence:RolloutSequence',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    autoUpgradeConfig = registerOutput<RolloutSequenceAutoUpgradeConfig?>('autoUpgradeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RolloutSequenceAutoUpgradeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:gkehub/rolloutSequence:RolloutSequence',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    autoUpgradeConfig = registerOutput<RolloutSequenceAutoUpgradeConfig?>(
+      'autoUpgradeConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RolloutSequenceAutoUpgradeConfig.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
-    ignoredClustersSelector = registerOutput<RolloutSequenceIgnoredClustersSelector?>('ignoredClustersSelector', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RolloutSequenceIgnoredClustersSelector.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ignoredClustersSelector =
+        registerOutput<RolloutSequenceIgnoredClustersSelector?>(
+          'ignoredClustersSelector',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RolloutSequenceIgnoredClustersSelector.fromMap,
+          ),
+        );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     minControlPlaneVersion = registerOutput<String?>('minControlPlaneVersion');
     minNodeVersion = registerOutput<String?>('minNodeVersion');
     this.name = registerOutput<String>('name');
-    operationalStates = registerOutput<List<RolloutSequenceOperationalState>>('operationalStates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RolloutSequenceOperationalState>(guardedValue, (value) => RolloutSequenceOperationalState.fromMap((value as Map).cast<String, dynamic>())); });
+    operationalStates = registerOutput<List<RolloutSequenceOperationalState>>(
+      'operationalStates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RolloutSequenceOperationalState.fromMap,
+        ),
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     rolloutSequenceId = registerOutput<String>('rolloutSequenceId');
-    stages = registerOutput<List<RolloutSequenceStage>>('stages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RolloutSequenceStage>(guardedValue, (value) => RolloutSequenceStage.fromMap((value as Map).cast<String, dynamic>())); });
-    targetControlPlaneVersion = registerOutput<String>('targetControlPlaneVersion');
+    stages = registerOutput<List<RolloutSequenceStage>>(
+      'stages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RolloutSequenceStage.fromMap),
+      ),
+    );
+    targetControlPlaneVersion = registerOutput<String>(
+      'targetControlPlaneVersion',
+    );
     targetNodeVersion = registerOutput<String>('targetNodeVersion');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
@@ -1990,29 +2063,79 @@ class RolloutSequence extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:gkehub/rolloutSequence:RolloutSequence',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    autoUpgradeConfig = registerOutput<RolloutSequenceAutoUpgradeConfig?>('autoUpgradeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RolloutSequenceAutoUpgradeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:gkehub/rolloutSequence:RolloutSequence',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    autoUpgradeConfig = registerOutput<RolloutSequenceAutoUpgradeConfig?>(
+      'autoUpgradeConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RolloutSequenceAutoUpgradeConfig.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
-    ignoredClustersSelector = registerOutput<RolloutSequenceIgnoredClustersSelector?>('ignoredClustersSelector', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RolloutSequenceIgnoredClustersSelector.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ignoredClustersSelector =
+        registerOutput<RolloutSequenceIgnoredClustersSelector?>(
+          'ignoredClustersSelector',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RolloutSequenceIgnoredClustersSelector.fromMap,
+          ),
+        );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     minControlPlaneVersion = registerOutput<String?>('minControlPlaneVersion');
     minNodeVersion = registerOutput<String?>('minNodeVersion');
     this.name = registerOutput<String>('name');
-    operationalStates = registerOutput<List<RolloutSequenceOperationalState>>('operationalStates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RolloutSequenceOperationalState>(guardedValue, (value) => RolloutSequenceOperationalState.fromMap((value as Map).cast<String, dynamic>())); });
+    operationalStates = registerOutput<List<RolloutSequenceOperationalState>>(
+      'operationalStates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RolloutSequenceOperationalState.fromMap,
+        ),
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     rolloutSequenceId = registerOutput<String>('rolloutSequenceId');
-    stages = registerOutput<List<RolloutSequenceStage>>('stages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RolloutSequenceStage>(guardedValue, (value) => RolloutSequenceStage.fromMap((value as Map).cast<String, dynamic>())); });
-    targetControlPlaneVersion = registerOutput<String>('targetControlPlaneVersion');
+    stages = registerOutput<List<RolloutSequenceStage>>(
+      'stages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RolloutSequenceStage.fromMap),
+      ),
+    );
+    targetControlPlaneVersion = registerOutput<String>(
+      'targetControlPlaneVersion',
+    );
     targetNodeVersion = registerOutput<String>('targetNodeVersion');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
@@ -2025,27 +2148,77 @@ class RolloutSequence extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    autoUpgradeConfig = registerOutput<RolloutSequenceAutoUpgradeConfig?>('autoUpgradeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RolloutSequenceAutoUpgradeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoUpgradeConfig = registerOutput<RolloutSequenceAutoUpgradeConfig?>(
+      'autoUpgradeConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RolloutSequenceAutoUpgradeConfig.fromMap,
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     etag = registerOutput<String>('etag');
-    ignoredClustersSelector = registerOutput<RolloutSequenceIgnoredClustersSelector?>('ignoredClustersSelector', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RolloutSequenceIgnoredClustersSelector.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    ignoredClustersSelector =
+        registerOutput<RolloutSequenceIgnoredClustersSelector?>(
+          'ignoredClustersSelector',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RolloutSequenceIgnoredClustersSelector.fromMap,
+          ),
+        );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     minControlPlaneVersion = registerOutput<String?>('minControlPlaneVersion');
     minNodeVersion = registerOutput<String?>('minNodeVersion');
-    this.name = registerOutput<String>('name');
-    operationalStates = registerOutput<List<RolloutSequenceOperationalState>>('operationalStates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RolloutSequenceOperationalState>(guardedValue, (value) => RolloutSequenceOperationalState.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    operationalStates = registerOutput<List<RolloutSequenceOperationalState>>(
+      'operationalStates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RolloutSequenceOperationalState.fromMap,
+        ),
+      ),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     rolloutSequenceId = registerOutput<String>('rolloutSequenceId');
-    stages = registerOutput<List<RolloutSequenceStage>>('stages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RolloutSequenceStage>(guardedValue, (value) => RolloutSequenceStage.fromMap((value as Map).cast<String, dynamic>())); });
-    targetControlPlaneVersion = registerOutput<String>('targetControlPlaneVersion');
+    stages = registerOutput<List<RolloutSequenceStage>>(
+      'stages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RolloutSequenceStage.fromMap),
+      ),
+    );
+    targetControlPlaneVersion = registerOutput<String>(
+      'targetControlPlaneVersion',
+    );
     targetNodeVersion = registerOutput<String>('targetNodeVersion');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSecretsSecretRotation {
+class const GetSecretsSecretRotation({
   /// Timestamp in UTC at which the Secret is scheduled to rotate.
-  final pulumi.Input<String> nextRotationTime;
+  required final pulumi.Input<String> nextRotationTime,
+
   /// The Duration between rotation notifications.
-  final pulumi.Input<String> rotationPeriod;
-
-  /// Creates a new [GetSecretsSecretRotation].
-  /// [nextRotationTime] Timestamp in UTC at which the Secret is scheduled to rotate.
-  /// [rotationPeriod] The Duration between rotation notifications.
-  const GetSecretsSecretRotation({
-    required this.nextRotationTime,
-    required this.rotationPeriod,
-  });
-
+  required final pulumi.Input<String> rotationPeriod,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nextRotationTime': nextRotationTime,
@@ -23,10 +16,16 @@ class GetSecretsSecretRotation {
     };
   }
 
-  factory GetSecretsSecretRotation.fromMap(Map<String, dynamic> map) {
-    return GetSecretsSecretRotation(
-      nextRotationTime: pulumi.Input.fromValue(map['nextRotationTime'] as String),
-      rotationPeriod: pulumi.Input.fromValue(map['rotationPeriod'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nextRotationTime: pulumi.decodeInput(
+        map['nextRotationTime'],
+        pulumi.decodeString,
+      ),
+      rotationPeriod: pulumi.decodeInput(
+        map['rotationPeriod'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

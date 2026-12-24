@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDicomStore.
 /// {@endtemplate}
 /// {@macro pulumi_healthcare_v1_get_dicom_store_args_doc}
-class GetDicomStoreArgs {
-  final pulumi.Input<String> datasetId;
-  final pulumi.Input<String> dicomStoreId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDicomStoreArgs].
-  /// [datasetId] Required.
-  /// [dicomStoreId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetDicomStoreArgs({
-    required this.datasetId,
-    required this.dicomStoreId,
-    required this.location,
-    this.project,
-  });
-
+class const GetDicomStoreArgs({
+  required final pulumi.Input<String> datasetId,
+  required final pulumi.Input<String> dicomStoreId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': datasetId,
@@ -33,12 +21,15 @@ class GetDicomStoreArgs {
     };
   }
 
-  factory GetDicomStoreArgs.fromMap(Map<String, dynamic> map) {
-    return GetDicomStoreArgs(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      dicomStoreId: pulumi.Input.fromValue(map['dicomStoreId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      dicomStoreId: pulumi.decodeInput(
+        map['dicomStoreId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

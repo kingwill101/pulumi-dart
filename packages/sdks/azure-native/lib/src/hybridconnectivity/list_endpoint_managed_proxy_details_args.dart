@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listEndpointManagedProxyDetails.
 /// {@endtemplate}
 /// {@macro pulumi_hybridconnectivity_list_endpoint_managed_proxy_details_args_doc}
-class ListEndpointManagedProxyDetailsArgs {
+class const ListEndpointManagedProxyDetailsArgs({
   /// The endpoint name.
-  final pulumi.Input<String> endpointName;
+  required final pulumi.Input<String> endpointName,
+
   /// The target host name.
-  final pulumi.Input<String?>? hostname;
+  final pulumi.Input<String?>? hostname,
+
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
+  required final pulumi.Input<String> resourceUri,
+
   /// The name of the service.
-  final pulumi.Input<String> service;
+  required final pulumi.Input<String> service,
+
   /// The name of the service. It is an optional property, if not provided, service configuration tokens issue code would be by passed.
-  final pulumi.Input<dynamic>? serviceName;
-
-  /// Creates a new [ListEndpointManagedProxyDetailsArgs].
-  /// [endpointName] The endpoint name.
-  /// [hostname] The target host name.
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  /// [service] The name of the service.
-  /// [serviceName] The name of the service. It is an optional property, if not provided, service configuration tokens issue code would be by passed.
-  const ListEndpointManagedProxyDetailsArgs({
-    required this.endpointName,
-    this.hostname,
-    required this.resourceUri,
-    required this.service,
-    this.serviceName,
-  });
-
+  final pulumi.Input<dynamic>? serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endpointName': endpointName,
@@ -42,13 +32,22 @@ class ListEndpointManagedProxyDetailsArgs {
     };
   }
 
-  factory ListEndpointManagedProxyDetailsArgs.fromMap(Map<String, dynamic> map) {
-    return ListEndpointManagedProxyDetailsArgs(
-      endpointName: pulumi.Input.fromValue(map['endpointName'] as String),
-      hostname: (() { final guardedValue = map['hostname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
-      service: pulumi.Input.fromValue(map['service'] as String),
-      serviceName: (() { final guardedValue = map['serviceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointName: pulumi.decodeInput(
+        map['endpointName'],
+        pulumi.decodeString,
+      ),
+      hostname: pulumi.decodeOptionalInput(
+        map['hostname'],
+        pulumi.decodeString,
+      ),
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
+      service: pulumi.decodeInput(map['service'], pulumi.decodeString),
+      serviceName: pulumi.decodeOptionalInput(
+        map['serviceName'],
+        (value) => value,
+      ),
     );
   }
 }

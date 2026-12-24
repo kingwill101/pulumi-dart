@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'list_item_args.dart';
 import 'list_item_hostname.dart';
 import 'list_item_redirect.dart';
@@ -138,22 +139,31 @@ import 'list_item_state.dart';
 class ListItemResource extends pulumi.CustomResource {
   /// The Account ID for this resource.
   late final pulumi.Output<String> accountId;
+
   /// A non-negative 32 bit integer
   late final pulumi.Output<int?> asn;
+
   /// An informative summary of the list item.
   late final pulumi.Output<String?> comment;
+
   /// The RFC 3339 timestamp of when the item was created.
   late final pulumi.Output<String> createdOn;
+
   /// Hostnames support ASCII(7) letters from a to z, the digits from 0 to 9, wildcards (*), and the hyphen (-).
   late final pulumi.Output<ListItemHostname?> hostname;
+
   /// An IPv4 address, an IPv4 CIDR, an IPv6 address, or an IPv6 CIDR.
   late final pulumi.Output<String?> ip;
+
   /// The unique ID of the list.
   late final pulumi.Output<String> listId;
+
   /// The RFC 3339 timestamp of when the item was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// The unique operation ID of the asynchronous action.
   late final pulumi.Output<String> operationId;
+
   /// The definition of the redirect.
   late final pulumi.Output<ListItemRedirect?> redirect;
 
@@ -166,21 +176,29 @@ class ListItemResource extends pulumi.CustomResource {
     ListItemArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/listItem:ListItem',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/listItem:ListItem',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     asn = registerOutput<int?>('asn');
     comment = registerOutput<String?>('comment');
     createdOn = registerOutput<String>('createdOn');
-    hostname = registerOutput<ListItemHostname?>('hostname', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListItemHostname.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hostname = registerOutput<ListItemHostname?>(
+      'hostname',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListItemHostname.fromMap),
+    );
     ip = registerOutput<String?>('ip');
     listId = registerOutput<String>('listId');
     modifiedOn = registerOutput<String>('modifiedOn');
     operationId = registerOutput<String>('operationId');
-    redirect = registerOutput<ListItemRedirect?>('redirect', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListItemRedirect.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    redirect = registerOutput<ListItemRedirect?>(
+      'redirect',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListItemRedirect.fromMap),
+    );
   }
 
   /// Gets an existing [ListItemResource] resource's state with the given [name] and [id].
@@ -202,21 +220,29 @@ class ListItemResource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/listItem:ListItem',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/listItem:ListItem',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     asn = registerOutput<int?>('asn');
     comment = registerOutput<String?>('comment');
     createdOn = registerOutput<String>('createdOn');
-    hostname = registerOutput<ListItemHostname?>('hostname', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListItemHostname.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hostname = registerOutput<ListItemHostname?>(
+      'hostname',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListItemHostname.fromMap),
+    );
     ip = registerOutput<String?>('ip');
     listId = registerOutput<String>('listId');
     modifiedOn = registerOutput<String>('modifiedOn');
     operationId = registerOutput<String>('operationId');
-    redirect = registerOutput<ListItemRedirect?>('redirect', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListItemRedirect.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    redirect = registerOutput<ListItemRedirect?>(
+      'redirect',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListItemRedirect.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ListItemResource] resource.
@@ -232,11 +258,19 @@ class ListItemResource extends pulumi.CustomResource {
     asn = registerOutput<int?>('asn');
     comment = registerOutput<String?>('comment');
     createdOn = registerOutput<String>('createdOn');
-    hostname = registerOutput<ListItemHostname?>('hostname', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListItemHostname.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hostname = registerOutput<ListItemHostname?>(
+      'hostname',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListItemHostname.fromMap),
+    );
     ip = registerOutput<String?>('ip');
     listId = registerOutput<String>('listId');
     modifiedOn = registerOutput<String>('modifiedOn');
     operationId = registerOutput<String>('operationId');
-    redirect = registerOutput<ListItemRedirect?>('redirect', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListItemRedirect.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    redirect = registerOutput<ListItemRedirect?>(
+      'redirect',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ListItemRedirect.fromMap),
+    );
   }
 }

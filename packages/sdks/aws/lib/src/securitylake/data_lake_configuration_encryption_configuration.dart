@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataLakeConfigurationEncryptionConfiguration {
+class const DataLakeConfigurationEncryptionConfiguration({
   /// The ID of KMS encryption key used by Amazon Security Lake to encrypt the Security Lake object.
-  final pulumi.Input<String> kmsKeyId;
-
-  /// Creates a new [DataLakeConfigurationEncryptionConfiguration].
-  /// [kmsKeyId] The ID of KMS encryption key used by Amazon Security Lake to encrypt the Security Lake object.
-  const DataLakeConfigurationEncryptionConfiguration({
-    required this.kmsKeyId,
-  });
-
+  required final pulumi.Input<String> kmsKeyId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKeyId': kmsKeyId,
-    };
+    return <String, dynamic>{'kmsKeyId': kmsKeyId};
   }
 
-  factory DataLakeConfigurationEncryptionConfiguration.fromMap(Map<String, dynamic> map) {
-    return DataLakeConfigurationEncryptionConfiguration(
-      kmsKeyId: pulumi.Input.fromValue(map['kmsKeyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyId: pulumi.decodeInput(map['kmsKeyId'], pulumi.decodeString),
     );
   }
 }

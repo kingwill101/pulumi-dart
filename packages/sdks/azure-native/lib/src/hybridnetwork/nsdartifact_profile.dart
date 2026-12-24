@@ -1,40 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'referenced_resource.dart';
 
 /// Artifact profile properties.
-class NSDArtifactProfile {
+class const NSDArtifactProfile({
   /// Artifact name.
-  final pulumi.Input<String?>? artifactName;
+  final pulumi.Input<String?>? artifactName,
+
   /// The artifact store resource id
-  final pulumi.Input<ReferencedResource?>? artifactStoreReference;
+  final pulumi.Input<ReferencedResource?>? artifactStoreReference,
+
   /// Artifact version.
-  final pulumi.Input<String?>? artifactVersion;
-
-  /// Creates a new [NSDArtifactProfile].
-  /// [artifactName] Artifact name.
-  /// [artifactStoreReference] The artifact store resource id
-  /// [artifactVersion] Artifact version.
-  const NSDArtifactProfile({
-    this.artifactName,
-    this.artifactStoreReference,
-    this.artifactVersion,
-  });
-
+  final pulumi.Input<String?>? artifactVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'artifactName': ?artifactName,
-      'artifactStoreReference': ?pulumi.Input.mapOptionalInputValue<ReferencedResource, Map<String, dynamic>>(artifactStoreReference, (value) => value.toMap()),
+      'artifactStoreReference':
+          ?pulumi.Input.mapOptionalInputValue<
+            ReferencedResource,
+            Map<String, dynamic>
+          >(artifactStoreReference, (value) => value.toMap()),
       'artifactVersion': ?artifactVersion,
     };
   }
 
-  factory NSDArtifactProfile.fromMap(Map<String, dynamic> map) {
-    return NSDArtifactProfile(
-      artifactName: (() { final guardedValue = map['artifactName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      artifactStoreReference: (() { final guardedValue = map['artifactStoreReference']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ReferencedResource.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      artifactVersion: (() { final guardedValue = map['artifactVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      artifactName: pulumi.decodeOptionalInput(
+        map['artifactName'],
+        pulumi.decodeString,
+      ),
+      artifactStoreReference: pulumi.decodeOptionalObjectInput(
+        map['artifactStoreReference'],
+        ReferencedResource.fromMap,
+      ),
+      artifactVersion: pulumi.decodeOptionalInput(
+        map['artifactVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

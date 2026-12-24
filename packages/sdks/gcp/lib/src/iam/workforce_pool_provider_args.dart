@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workforce_pool_provider_extended_attributes_oauth2_client.dart';
 import 'workforce_pool_provider_extra_attributes_oauth2_client.dart';
 import 'workforce_pool_provider_oidc.dart';
@@ -10,13 +11,14 @@ import 'workforce_pool_provider_saml.dart';
 /// The set of arguments for WorkforcePoolProvider.
 /// {@endtemplate}
 /// {@macro pulumi_iam_workforce_pool_provider_workforce_pool_provider_args_doc}
-class WorkforcePoolProviderArgs {
+class const WorkforcePoolProviderArgs({
   /// A [Common Expression Language](https://github.com/google/cel-spec) expression, in
   /// plain text, to restrict what otherwise valid authentication credentials issued by the
   /// provider should not be accepted.
   /// The expression must output a boolean representing whether to allow the federation.
   /// The following keywords may be referenced in the expressions:
-  final pulumi.Input<String?>? attributeCondition;
+  final pulumi.Input<String?>? attributeCondition,
+
   /// Maps attributes from the authentication credentials issued by an external identity provider
   /// to Google Cloud attributes, such as `subject` and `segment`.
   /// Each key must be a string specifying the Google Cloud IAM attribute to map to.
@@ -59,23 +61,29 @@ class WorkforcePoolProviderArgs {
   /// ```
   /// An object containing a list of `"key": value` pairs.
   /// Example: `{ "name": "wrench", "mass": "1.3kg", "count": "3" }`.
-  final pulumi.Input<Map<String, String>?>? attributeMapping;
+  final pulumi.Input<Map<String, String>?>? attributeMapping,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// A user-specified description of the provider. Cannot exceed 256 characters.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// If true, populates additional debug information in Cloud Audit Logs for this provider. Logged attribute mappings and values can be found in `sts.googleapis.com` data access logs. Default value is false.
-  final pulumi.Input<bool?>? detailedAuditLogging;
+  final pulumi.Input<bool?>? detailedAuditLogging,
+
   /// Whether the provider is disabled. You cannot use a disabled provider to exchange tokens.
   /// However, existing tokens still grant access.
-  final pulumi.Input<bool?>? disabled;
+  final pulumi.Input<bool?>? disabled,
+
   /// A user-specified display name for the provider. Cannot exceed 32 characters.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// (Optional, Deprecated)
   /// The configuration for OAuth 2.0 client used to get the extended group
   /// memberships for user identities. Only the `AZURE_AD_GROUPS_ID` attribute
@@ -90,25 +98,33 @@ class WorkforcePoolProviderArgs {
   /// Structure is documented below.
   ///
   /// &gt; **Warning:** `extendedAttributesOauth2Client` is deprecated. Use SCIM instead.
-  final pulumi.Input<WorkforcePoolProviderExtendedAttributesOauth2Client?>? extendedAttributesOauth2Client;
+  final pulumi.Input<WorkforcePoolProviderExtendedAttributesOauth2Client?>?
+  extendedAttributesOauth2Client,
+
   /// The configuration for OAuth 2.0 client used to get the additional user
   /// attributes. This should be used when users can't get the desired claims
   /// in authentication credentials. Currently this configuration is only
   /// supported with SAML and OIDC protocol.
   /// Structure is documented below.
-  final pulumi.Input<WorkforcePoolProviderExtraAttributesOauth2Client?>? extraAttributesOauth2Client;
+  final pulumi.Input<WorkforcePoolProviderExtraAttributesOauth2Client?>?
+  extraAttributesOauth2Client,
+
   /// The location for the resource.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Represents an OpenId Connect 1.0 identity provider.
   /// Structure is documented below.
-  final pulumi.Input<WorkforcePoolProviderOidc?>? oidc;
+  final pulumi.Input<WorkforcePoolProviderOidc?>? oidc,
+
   /// The ID for the provider, which becomes the final component of the resource name.
   /// This value must be 4-32 characters, and may contain the characters [a-z0-9-].
   /// The prefix `gcp-` is reserved for use by Google, and may not be specified.
-  final pulumi.Input<String> providerId;
+  required final pulumi.Input<String> providerId,
+
   /// Represents a SAML identity provider.
   /// Structure is documented below.
-  final pulumi.Input<WorkforcePoolProviderSaml?>? saml;
+  final pulumi.Input<WorkforcePoolProviderSaml?>? saml,
+
   /// Agentspace only. Specifies whether the workforce identity pool
   /// provider uses SCIM-managed groups instead of the `google.groups`
   /// attribute mapping for authorization checks.
@@ -121,47 +137,14 @@ class WorkforcePoolProviderArgs {
   /// * ENABLED_FOR_USERS_GROUPS: Use SCIM-managed groups and users instead of the `google.groups`
   /// attribute mapping for authorization checks
   /// Possible values are: `SCIM_USAGE_UNSPECIFIED`, `ENABLED_FOR_GROUPS`, `ENABLED_FOR_USERS_GROUPS`.
-  final pulumi.Input<String?>? scimUsage;
+  final pulumi.Input<String?>? scimUsage,
+
   /// The ID to use for the pool, which becomes the final component of the resource name.
   /// The IDs must be a globally unique string of 6 to 63 lowercase letters, digits, or hyphens.
   /// It must start with a letter, and cannot have a trailing hyphen.
   /// The prefix `gcp-` is reserved for use by Google, and may not be specified.
-  final pulumi.Input<String> workforcePoolId;
-
-  /// Creates a new [WorkforcePoolProviderArgs].
-  /// [attributeCondition] A [Common Expression Language](https://github.com/google/cel-spec) expression, in
-  /// [attributeMapping] Maps attributes from the authentication credentials issued by an external identity provider
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [description] A user-specified description of the provider. Cannot exceed 256 characters.
-  /// [detailedAuditLogging] If true, populates additional debug information in Cloud Audit Logs for this provider. Logged attribute mappings and values can be found in `sts.googleapis.com` data access logs. Default value is false.
-  /// [disabled] Whether the provider is disabled. You cannot use a disabled provider to exchange tokens.
-  /// [displayName] A user-specified display name for the provider. Cannot exceed 32 characters.
-  /// [extendedAttributesOauth2Client] (Optional, Deprecated)
-  /// [extraAttributesOauth2Client] The configuration for OAuth 2.0 client used to get the additional user
-  /// [location] The location for the resource.
-  /// [oidc] Represents an OpenId Connect 1.0 identity provider.
-  /// [providerId] The ID for the provider, which becomes the final component of the resource name.
-  /// [saml] Represents a SAML identity provider.
-  /// [scimUsage] Agentspace only. Specifies whether the workforce identity pool
-  /// [workforcePoolId] The ID to use for the pool, which becomes the final component of the resource name.
-  const WorkforcePoolProviderArgs({
-    this.attributeCondition,
-    this.attributeMapping,
-    this.deletionPolicy,
-    this.description,
-    this.detailedAuditLogging,
-    this.disabled,
-    this.displayName,
-    this.extendedAttributesOauth2Client,
-    this.extraAttributesOauth2Client,
-    required this.location,
-    this.oidc,
-    required this.providerId,
-    this.saml,
-    this.scimUsage,
-    required this.workforcePoolId,
-  });
-
+  required final pulumi.Input<String> workforcePoolId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attributeCondition': ?attributeCondition,
@@ -171,34 +154,86 @@ class WorkforcePoolProviderArgs {
       'detailedAuditLogging': ?detailedAuditLogging,
       'disabled': ?disabled,
       'displayName': ?displayName,
-      'extendedAttributesOauth2Client': ?pulumi.Input.mapOptionalInputValue<WorkforcePoolProviderExtendedAttributesOauth2Client, Map<String, dynamic>>(extendedAttributesOauth2Client, (value) => value.toMap()),
-      'extraAttributesOauth2Client': ?pulumi.Input.mapOptionalInputValue<WorkforcePoolProviderExtraAttributesOauth2Client, Map<String, dynamic>>(extraAttributesOauth2Client, (value) => value.toMap()),
+      'extendedAttributesOauth2Client':
+          ?pulumi.Input.mapOptionalInputValue<
+            WorkforcePoolProviderExtendedAttributesOauth2Client,
+            Map<String, dynamic>
+          >(extendedAttributesOauth2Client, (value) => value.toMap()),
+      'extraAttributesOauth2Client':
+          ?pulumi.Input.mapOptionalInputValue<
+            WorkforcePoolProviderExtraAttributesOauth2Client,
+            Map<String, dynamic>
+          >(extraAttributesOauth2Client, (value) => value.toMap()),
       'location': location,
-      'oidc': ?pulumi.Input.mapOptionalInputValue<WorkforcePoolProviderOidc, Map<String, dynamic>>(oidc, (value) => value.toMap()),
+      'oidc':
+          ?pulumi.Input.mapOptionalInputValue<
+            WorkforcePoolProviderOidc,
+            Map<String, dynamic>
+          >(oidc, (value) => value.toMap()),
       'providerId': providerId,
-      'saml': ?pulumi.Input.mapOptionalInputValue<WorkforcePoolProviderSaml, Map<String, dynamic>>(saml, (value) => value.toMap()),
+      'saml':
+          ?pulumi.Input.mapOptionalInputValue<
+            WorkforcePoolProviderSaml,
+            Map<String, dynamic>
+          >(saml, (value) => value.toMap()),
       'scimUsage': ?scimUsage,
       'workforcePoolId': workforcePoolId,
     };
   }
 
-  factory WorkforcePoolProviderArgs.fromMap(Map<String, dynamic> map) {
-    return WorkforcePoolProviderArgs(
-      attributeCondition: (() { final guardedValue = map['attributeCondition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      attributeMapping: (() { final guardedValue = map['attributeMapping']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      detailedAuditLogging: (() { final guardedValue = map['detailedAuditLogging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      disabled: (() { final guardedValue = map['disabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      extendedAttributesOauth2Client: (() { final guardedValue = map['extendedAttributesOauth2Client']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WorkforcePoolProviderExtendedAttributesOauth2Client.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      extraAttributesOauth2Client: (() { final guardedValue = map['extraAttributesOauth2Client']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WorkforcePoolProviderExtraAttributesOauth2Client.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      oidc: (() { final guardedValue = map['oidc']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WorkforcePoolProviderOidc.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      providerId: pulumi.Input.fromValue(map['providerId'] as String),
-      saml: (() { final guardedValue = map['saml']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WorkforcePoolProviderSaml.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      scimUsage: (() { final guardedValue = map['scimUsage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workforcePoolId: pulumi.Input.fromValue(map['workforcePoolId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributeCondition: pulumi.decodeOptionalInput(
+        map['attributeCondition'],
+        pulumi.decodeString,
+      ),
+      attributeMapping: pulumi.decodeOptionalInput(
+        map['attributeMapping'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      detailedAuditLogging: pulumi.decodeOptionalInput(
+        map['detailedAuditLogging'],
+        pulumi.decodeBool,
+      ),
+      disabled: pulumi.decodeOptionalInput(map['disabled'], pulumi.decodeBool),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      extendedAttributesOauth2Client: pulumi.decodeOptionalObjectInput(
+        map['extendedAttributesOauth2Client'],
+        WorkforcePoolProviderExtendedAttributesOauth2Client.fromMap,
+      ),
+      extraAttributesOauth2Client: pulumi.decodeOptionalObjectInput(
+        map['extraAttributesOauth2Client'],
+        WorkforcePoolProviderExtraAttributesOauth2Client.fromMap,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      oidc: pulumi.decodeOptionalObjectInput(
+        map['oidc'],
+        WorkforcePoolProviderOidc.fromMap,
+      ),
+      providerId: pulumi.decodeInput(map['providerId'], pulumi.decodeString),
+      saml: pulumi.decodeOptionalObjectInput(
+        map['saml'],
+        WorkforcePoolProviderSaml.fromMap,
+      ),
+      scimUsage: pulumi.decodeOptionalInput(
+        map['scimUsage'],
+        pulumi.decodeString,
+      ),
+      workforcePoolId: pulumi.decodeInput(
+        map['workforcePoolId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

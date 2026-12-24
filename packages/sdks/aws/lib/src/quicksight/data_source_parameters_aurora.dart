@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSourceParametersAurora {
+class const DataSourceParametersAurora({
   /// Database to which to connect.
-  final pulumi.Input<String> database;
+  required final pulumi.Input<String> database,
+
   /// Host to which to connect.
-  final pulumi.Input<String> host;
+  required final pulumi.Input<String> host,
+
   /// Port to which to connect.
-  final pulumi.Input<int> port;
-
-  /// Creates a new [DataSourceParametersAurora].
-  /// [database] Database to which to connect.
-  /// [host] Host to which to connect.
-  /// [port] Port to which to connect.
-  const DataSourceParametersAurora({
-    required this.database,
-    required this.host,
-    required this.port,
-  });
-
+  required final pulumi.Input<int> port,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'database': database,
-      'host': host,
-      'port': port,
-    };
+    return <String, dynamic>{'database': database, 'host': host, 'port': port};
   }
 
-  factory DataSourceParametersAurora.fromMap(Map<String, dynamic> map) {
-    return DataSourceParametersAurora(
-      database: pulumi.Input.fromValue(map['database'] as String),
-      host: pulumi.Input.fromValue(map['host'] as String),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      database: pulumi.decodeInput(map['database'], pulumi.decodeString),
+      host: pulumi.decodeInput(map['host'], pulumi.decodeString),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
     );
   }
 }

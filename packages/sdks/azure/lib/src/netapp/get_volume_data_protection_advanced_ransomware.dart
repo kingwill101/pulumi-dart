@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVolumeDataProtectionAdvancedRansomware {
+class const GetVolumeDataProtectionAdvancedRansomware({
   /// Whether the Advanced Ransomware Protection feature is enabled.
-  final pulumi.Input<bool> protectionEnabled;
-
-  /// Creates a new [GetVolumeDataProtectionAdvancedRansomware].
-  /// [protectionEnabled] Whether the Advanced Ransomware Protection feature is enabled.
-  const GetVolumeDataProtectionAdvancedRansomware({
-    required this.protectionEnabled,
-  });
-
+  required final pulumi.Input<bool> protectionEnabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'protectionEnabled': protectionEnabled,
-    };
+    return <String, dynamic>{'protectionEnabled': protectionEnabled};
   }
 
-  factory GetVolumeDataProtectionAdvancedRansomware.fromMap(Map<String, dynamic> map) {
-    return GetVolumeDataProtectionAdvancedRansomware(
-      protectionEnabled: pulumi.Input.fromValue(map['protectionEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      protectionEnabled: pulumi.decodeInput(
+        map['protectionEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

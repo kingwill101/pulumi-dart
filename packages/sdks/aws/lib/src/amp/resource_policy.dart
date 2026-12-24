@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_policy_args.dart';
 import 'resource_policy_state.dart';
 import 'resource_policy_timeouts.dart';
@@ -881,11 +882,14 @@ import 'resource_policy_timeouts.dart';
 class ResourcePolicy extends pulumi.CustomResource {
   /// JSON policy document to use as the resource-based policy. This policy defines the permissions that other AWS accounts or services have to access your workspace.
   late final pulumi.Output<String> policyDocument;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Revision ID of the resource-based policy. When set, it is used for optimistic concurrency so a change is applied only if it matches the policy's current revision. If omitted, it is computed and exported after apply.
   late final pulumi.Output<String> revisionId;
   late final pulumi.Output<ResourcePolicyTimeouts?> timeouts;
+
   /// ID of the workspace to attach the resource-based policy to.
   ///
   /// The following arguments are optional:
@@ -900,15 +904,19 @@ class ResourcePolicy extends pulumi.CustomResource {
     ResourcePolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:amp/resourcePolicy:ResourcePolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:amp/resourcePolicy:ResourcePolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     policyDocument = registerOutput<String>('policyDocument');
     region = registerOutput<String>('region');
     revisionId = registerOutput<String>('revisionId');
-    timeouts = registerOutput<ResourcePolicyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourcePolicyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ResourcePolicyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResourcePolicyTimeouts.fromMap),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 
@@ -931,15 +939,19 @@ class ResourcePolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:amp/resourcePolicy:ResourcePolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:amp/resourcePolicy:ResourcePolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     policyDocument = registerOutput<String>('policyDocument');
     region = registerOutput<String>('region');
     revisionId = registerOutput<String>('revisionId');
-    timeouts = registerOutput<ResourcePolicyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourcePolicyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ResourcePolicyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResourcePolicyTimeouts.fromMap),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 
@@ -955,7 +967,11 @@ class ResourcePolicy extends pulumi.CustomResource {
     policyDocument = registerOutput<String>('policyDocument');
     region = registerOutput<String>('region');
     revisionId = registerOutput<String>('revisionId');
-    timeouts = registerOutput<ResourcePolicyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourcePolicyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ResourcePolicyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ResourcePolicyTimeouts.fromMap),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 }

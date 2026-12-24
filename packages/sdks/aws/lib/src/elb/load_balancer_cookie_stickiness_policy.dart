@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'load_balancer_cookie_stickiness_policy_args.dart';
 import 'load_balancer_cookie_stickiness_policy_state.dart';
 
@@ -226,15 +227,19 @@ class LoadBalancerCookieStickinessPolicy extends pulumi.CustomResource {
   /// The time period after which
   /// the session cookie should be considered stale, expressed in seconds.
   late final pulumi.Output<int?> cookieExpirationPeriod;
+
   /// The load balancer port to which the policy
   /// should be applied. This must be an active listener on the load
   /// balancer.
   late final pulumi.Output<int> lbPort;
+
   /// The load balancer to which the policy
   /// should be attached.
   late final pulumi.Output<String> loadBalancer;
+
   /// The name of the stickiness policy.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -247,11 +252,11 @@ class LoadBalancerCookieStickinessPolicy extends pulumi.CustomResource {
     LoadBalancerCookieStickinessPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elb/loadBalancerCookieStickinessPolicy:LoadBalancerCookieStickinessPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:elb/loadBalancerCookieStickinessPolicy:LoadBalancerCookieStickinessPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     cookieExpirationPeriod = registerOutput<int?>('cookieExpirationPeriod');
     lbPort = registerOutput<int>('lbPort');
     loadBalancer = registerOutput<String>('loadBalancer');
@@ -278,11 +283,11 @@ class LoadBalancerCookieStickinessPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elb/loadBalancerCookieStickinessPolicy:LoadBalancerCookieStickinessPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:elb/loadBalancerCookieStickinessPolicy:LoadBalancerCookieStickinessPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cookieExpirationPeriod = registerOutput<int?>('cookieExpirationPeriod');
     lbPort = registerOutput<int>('lbPort');
     loadBalancer = registerOutput<String>('loadBalancer');
@@ -302,7 +307,7 @@ class LoadBalancerCookieStickinessPolicy extends pulumi.CustomResource {
     cookieExpirationPeriod = registerOutput<int?>('cookieExpirationPeriod');
     lbPort = registerOutput<int>('lbPort');
     loadBalancer = registerOutput<String>('loadBalancer');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
   }
 }

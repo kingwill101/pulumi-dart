@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// User configuration.
-class UserDetailsResponse {
+class const UserDetailsResponse({
   /// Location of the secret used for authentication.
-  final pulumi.Input<String?>? secretLocation;
+  final pulumi.Input<String?>? secretLocation,
+
   /// Type of the secret used for authentication.
-  final pulumi.Input<String> secretType;
+  required final pulumi.Input<String> secretType,
+
   /// SSH Public Key for the user.
-  final pulumi.Input<List<String>?>? sshPubKey;
+  final pulumi.Input<List<String>?>? sshPubKey,
+
   /// Name of the user.
-  final pulumi.Input<String> userName;
-
-  /// Creates a new [UserDetailsResponse].
-  /// [secretLocation] Location of the secret used for authentication.
-  /// [secretType] Type of the secret used for authentication.
-  /// [sshPubKey] SSH Public Key for the user.
-  /// [userName] Name of the user.
-  const UserDetailsResponse({
-    this.secretLocation,
-    required this.secretType,
-    this.sshPubKey,
-    required this.userName,
-  });
-
+  required final pulumi.Input<String> userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'secretLocation': ?secretLocation,
@@ -34,12 +25,18 @@ class UserDetailsResponse {
     };
   }
 
-  factory UserDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return UserDetailsResponse(
-      secretLocation: (() { final guardedValue = map['secretLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretType: pulumi.Input.fromValue(map['secretType'] as String),
-      sshPubKey: (() { final guardedValue = map['sshPubKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      userName: pulumi.Input.fromValue(map['userName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretLocation: pulumi.decodeOptionalInput(
+        map['secretLocation'],
+        pulumi.decodeString,
+      ),
+      secretType: pulumi.decodeInput(map['secretType'], pulumi.decodeString),
+      sshPubKey: pulumi.decodeOptionalInput(
+        map['sshPubKey'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      userName: pulumi.decodeInput(map['userName'], pulumi.decodeString),
     );
   }
 }

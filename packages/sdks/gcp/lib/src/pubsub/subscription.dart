@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subscription_args.dart';
 import 'subscription_bigquery_config.dart';
 import 'subscription_bigtable_config.dart';
@@ -5359,21 +5360,25 @@ class Subscription extends pulumi.CustomResource {
   /// If the subscriber never acknowledges the message, the Pub/Sub system
   /// will eventually redeliver the message.
   late final pulumi.Output<int> ackDeadlineSeconds;
+
   /// If delivery to BigQuery is used with this subscription, this field is used to configure it.
   /// Only one of pushConfig, bigqueryConfig, cloudStorageConfig, or bigtableConfig can be set.
   /// If none of them are set, then the subscriber will pull and ack messages using API methods.
   /// Structure is documented below.
   late final pulumi.Output<SubscriptionBigqueryConfig?> bigqueryConfig;
+
   /// If delivery to Bigtable is used with this subscription, this field is used to configure it.
   /// Only one of pushConfig, bigqueryConfig, cloudStorageConfig, or bigtableConfig can be set.
   /// If none of them are set, then the subscriber will pull and ack messages using API methods.
   /// Structure is documented below.
   late final pulumi.Output<SubscriptionBigtableConfig?> bigtableConfig;
+
   /// If delivery to Cloud Storage is used with this subscription, this field is used to configure it.
   /// Only one of pushConfig, bigqueryConfig, cloudStorageConfig, or bigtableConfig can be set.
   /// If none of them are set, then the subscriber will pull and ack messages using API methods.
   /// Structure is documented below.
   late final pulumi.Output<SubscriptionCloudStorageConfig?> cloudStorageConfig;
+
   /// A policy that specifies the conditions for dead lettering messages in
   /// this subscription. If deadLetterPolicy is not set, dead lettering
   /// is disabled.
@@ -5383,6 +5388,7 @@ class Subscription extends pulumi.CustomResource {
   /// permission to Acknowledge() messages on this subscription.
   /// Structure is documented below.
   late final pulumi.Output<SubscriptionDeadLetterPolicy?> deadLetterPolicy;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -5390,8 +5396,10 @@ class Subscription extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// If `true`, Pub/Sub provides the following guarantees for the delivery
   /// of a message with a given value of messageId on this Subscriptions':
   /// - The message sent to a subscriber is guaranteed not to be resent before the message's acknowledgement deadline expires.
@@ -5399,10 +5407,12 @@ class Subscription extends pulumi.CustomResource {
   /// Note that subscribers may still receive multiple copies of a message when `enableExactlyOnceDelivery`
   /// is true if the message was published multiple times by a publisher client. These copies are considered distinct by Pub/Sub and have distinct messageId values
   late final pulumi.Output<bool?> enableExactlyOnceDelivery;
+
   /// If `true`, messages published with the same orderingKey in PubsubMessage will be delivered to
   /// the subscribers in the order in which they are received by the Pub/Sub system. Otherwise, they
   /// may be delivered in any order.
   late final pulumi.Output<bool?> enableMessageOrdering;
+
   /// A policy that specifies the conditions for this subscription's expiration.
   /// A subscription is considered active as long as any connected subscriber
   /// is successfully consuming messages from the subscription or is issuing
@@ -5412,16 +5422,19 @@ class Subscription extends pulumi.CustomResource {
   /// is 1 day.
   /// Structure is documented below.
   late final pulumi.Output<SubscriptionExpirationPolicy> expirationPolicy;
+
   /// The subscription only delivers the messages that match the filter.
   /// Pub/Sub automatically acknowledges the messages that don't match the filter. You can filter messages
   /// by their attributes. The maximum length of a filter is 256 bytes. After creating the subscription,
   /// you can't modify the filter.
   late final pulumi.Output<String?> filter;
+
   /// A set of key/value label pairs to assign to this Subscription.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// How long to retain unacknowledged messages in the subscription's
   /// backlog, from the moment a message is published. If
   /// retainAckedMessages is true, then this also configures the retention
@@ -5431,33 +5444,42 @@ class Subscription extends pulumi.CustomResource {
   /// A duration in seconds with up to nine fractional digits, terminated
   /// by 's'. Example: `"600.5s"`.
   late final pulumi.Output<String?> messageRetentionDuration;
+
   /// Transforms to be applied to messages published to the topic. Transforms are applied in the
   /// order specified.
   /// Structure is documented below.
-  late final pulumi.Output<List<SubscriptionMessageTransform>?> messageTransforms;
+  late final pulumi.Output<List<SubscriptionMessageTransform>?>
+  messageTransforms;
+
   /// Name of the subscription.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// If push delivery is used with this subscription, this field is used to
   /// configure it. An empty pushConfig signifies that the subscriber will
   /// pull and ack messages using API methods.
   /// Structure is documented below.
   late final pulumi.Output<SubscriptionPushConfig?> pushConfig;
+
   /// Indicates whether to retain acknowledged messages. If `true`, then
   /// messages are not expunged from the subscription's backlog, even if
   /// they are acknowledged, until they fall out of the
   /// messageRetentionDuration window.
   late final pulumi.Output<bool?> retainAckedMessages;
+
   /// A policy that specifies how Pub/Sub retries message delivery for this subscription.
   /// If not set, the default retry policy is applied. This generally implies that messages will be retried as soon as possible for healthy subscribers.
   /// RetryPolicy will be triggered on NACKs or acknowledgement deadline exceeded events for a given message
   /// Structure is documented below.
   late final pulumi.Output<SubscriptionRetryPolicy?> retryPolicy;
+
   /// Input only. Resource manager tags to be bound to the subscription. Tag
   /// keys and values have the same definition as resource manager tags. Keys
   /// must be in the format tagKeys/{tag_key_id}, and values are in the format
@@ -5467,6 +5489,7 @@ class Subscription extends pulumi.CustomResource {
   /// apply tags to an existing resource, see the `gcp.tags.TagValue`
   /// resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A reference to a Topic resource, of the form projects/{project}/topics/{{name}}
   /// (as in the id property of a google_pubsub_topic), or just a topic name if
   /// the topic is in the same project as the subscription.
@@ -5481,33 +5504,106 @@ class Subscription extends pulumi.CustomResource {
     SubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:pubsub/subscription:Subscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:pubsub/subscription:Subscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     ackDeadlineSeconds = registerOutput<int>('ackDeadlineSeconds');
-    bigqueryConfig = registerOutput<SubscriptionBigqueryConfig?>('bigqueryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionBigqueryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bigtableConfig = registerOutput<SubscriptionBigtableConfig?>('bigtableConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionBigtableConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudStorageConfig = registerOutput<SubscriptionCloudStorageConfig?>('cloudStorageConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionCloudStorageConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deadLetterPolicy = registerOutput<SubscriptionDeadLetterPolicy?>('deadLetterPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionDeadLetterPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bigqueryConfig = registerOutput<SubscriptionBigqueryConfig?>(
+      'bigqueryConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionBigqueryConfig.fromMap),
+    );
+    bigtableConfig = registerOutput<SubscriptionBigtableConfig?>(
+      'bigtableConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionBigtableConfig.fromMap),
+    );
+    cloudStorageConfig = registerOutput<SubscriptionCloudStorageConfig?>(
+      'cloudStorageConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriptionCloudStorageConfig.fromMap,
+      ),
+    );
+    deadLetterPolicy = registerOutput<SubscriptionDeadLetterPolicy?>(
+      'deadLetterPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriptionDeadLetterPolicy.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    enableExactlyOnceDelivery = registerOutput<bool?>('enableExactlyOnceDelivery');
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    enableExactlyOnceDelivery = registerOutput<bool?>(
+      'enableExactlyOnceDelivery',
+    );
     enableMessageOrdering = registerOutput<bool?>('enableMessageOrdering');
-    expirationPolicy = registerOutput<SubscriptionExpirationPolicy>('expirationPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionExpirationPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    expirationPolicy = registerOutput<SubscriptionExpirationPolicy>(
+      'expirationPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriptionExpirationPolicy.fromMap,
+      ),
+    );
     filter = registerOutput<String?>('filter');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    messageRetentionDuration = registerOutput<String?>('messageRetentionDuration');
-    messageTransforms = registerOutput<List<SubscriptionMessageTransform>?>('messageTransforms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionMessageTransform>(guardedValue, (value) => SubscriptionMessageTransform.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    messageRetentionDuration = registerOutput<String?>(
+      'messageRetentionDuration',
+    );
+    messageTransforms = registerOutput<List<SubscriptionMessageTransform>?>(
+      'messageTransforms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SubscriptionMessageTransform.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    pushConfig = registerOutput<SubscriptionPushConfig?>('pushConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionPushConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    pushConfig = registerOutput<SubscriptionPushConfig?>(
+      'pushConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionPushConfig.fromMap),
+    );
     retainAckedMessages = registerOutput<bool?>('retainAckedMessages');
-    retryPolicy = registerOutput<SubscriptionRetryPolicy?>('retryPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionRetryPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    retryPolicy = registerOutput<SubscriptionRetryPolicy?>(
+      'retryPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionRetryPolicy.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     topic = registerOutput<String>('topic');
   }
 
@@ -5530,32 +5626,105 @@ class Subscription extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:pubsub/subscription:Subscription',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:pubsub/subscription:Subscription',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     ackDeadlineSeconds = registerOutput<int>('ackDeadlineSeconds');
-    bigqueryConfig = registerOutput<SubscriptionBigqueryConfig?>('bigqueryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionBigqueryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bigtableConfig = registerOutput<SubscriptionBigtableConfig?>('bigtableConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionBigtableConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudStorageConfig = registerOutput<SubscriptionCloudStorageConfig?>('cloudStorageConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionCloudStorageConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deadLetterPolicy = registerOutput<SubscriptionDeadLetterPolicy?>('deadLetterPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionDeadLetterPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bigqueryConfig = registerOutput<SubscriptionBigqueryConfig?>(
+      'bigqueryConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionBigqueryConfig.fromMap),
+    );
+    bigtableConfig = registerOutput<SubscriptionBigtableConfig?>(
+      'bigtableConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionBigtableConfig.fromMap),
+    );
+    cloudStorageConfig = registerOutput<SubscriptionCloudStorageConfig?>(
+      'cloudStorageConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriptionCloudStorageConfig.fromMap,
+      ),
+    );
+    deadLetterPolicy = registerOutput<SubscriptionDeadLetterPolicy?>(
+      'deadLetterPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriptionDeadLetterPolicy.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    enableExactlyOnceDelivery = registerOutput<bool?>('enableExactlyOnceDelivery');
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    enableExactlyOnceDelivery = registerOutput<bool?>(
+      'enableExactlyOnceDelivery',
+    );
     enableMessageOrdering = registerOutput<bool?>('enableMessageOrdering');
-    expirationPolicy = registerOutput<SubscriptionExpirationPolicy>('expirationPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionExpirationPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    expirationPolicy = registerOutput<SubscriptionExpirationPolicy>(
+      'expirationPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriptionExpirationPolicy.fromMap,
+      ),
+    );
     filter = registerOutput<String?>('filter');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    messageRetentionDuration = registerOutput<String?>('messageRetentionDuration');
-    messageTransforms = registerOutput<List<SubscriptionMessageTransform>?>('messageTransforms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionMessageTransform>(guardedValue, (value) => SubscriptionMessageTransform.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    messageRetentionDuration = registerOutput<String?>(
+      'messageRetentionDuration',
+    );
+    messageTransforms = registerOutput<List<SubscriptionMessageTransform>?>(
+      'messageTransforms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SubscriptionMessageTransform.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    pushConfig = registerOutput<SubscriptionPushConfig?>('pushConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionPushConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    pushConfig = registerOutput<SubscriptionPushConfig?>(
+      'pushConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionPushConfig.fromMap),
+    );
     retainAckedMessages = registerOutput<bool?>('retainAckedMessages');
-    retryPolicy = registerOutput<SubscriptionRetryPolicy?>('retryPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionRetryPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    retryPolicy = registerOutput<SubscriptionRetryPolicy?>(
+      'retryPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionRetryPolicy.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     topic = registerOutput<String>('topic');
   }
 
@@ -5566,30 +5735,103 @@ class Subscription extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     ackDeadlineSeconds = registerOutput<int>('ackDeadlineSeconds');
-    bigqueryConfig = registerOutput<SubscriptionBigqueryConfig?>('bigqueryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionBigqueryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bigtableConfig = registerOutput<SubscriptionBigtableConfig?>('bigtableConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionBigtableConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudStorageConfig = registerOutput<SubscriptionCloudStorageConfig?>('cloudStorageConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionCloudStorageConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    deadLetterPolicy = registerOutput<SubscriptionDeadLetterPolicy?>('deadLetterPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionDeadLetterPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bigqueryConfig = registerOutput<SubscriptionBigqueryConfig?>(
+      'bigqueryConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionBigqueryConfig.fromMap),
+    );
+    bigtableConfig = registerOutput<SubscriptionBigtableConfig?>(
+      'bigtableConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionBigtableConfig.fromMap),
+    );
+    cloudStorageConfig = registerOutput<SubscriptionCloudStorageConfig?>(
+      'cloudStorageConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriptionCloudStorageConfig.fromMap,
+      ),
+    );
+    deadLetterPolicy = registerOutput<SubscriptionDeadLetterPolicy?>(
+      'deadLetterPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriptionDeadLetterPolicy.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    enableExactlyOnceDelivery = registerOutput<bool?>('enableExactlyOnceDelivery');
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    enableExactlyOnceDelivery = registerOutput<bool?>(
+      'enableExactlyOnceDelivery',
+    );
     enableMessageOrdering = registerOutput<bool?>('enableMessageOrdering');
-    expirationPolicy = registerOutput<SubscriptionExpirationPolicy>('expirationPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionExpirationPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    expirationPolicy = registerOutput<SubscriptionExpirationPolicy>(
+      'expirationPolicy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriptionExpirationPolicy.fromMap,
+      ),
+    );
     filter = registerOutput<String?>('filter');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    messageRetentionDuration = registerOutput<String?>('messageRetentionDuration');
-    messageTransforms = registerOutput<List<SubscriptionMessageTransform>?>('messageTransforms', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionMessageTransform>(guardedValue, (value) => SubscriptionMessageTransform.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    messageRetentionDuration = registerOutput<String?>(
+      'messageRetentionDuration',
+    );
+    messageTransforms = registerOutput<List<SubscriptionMessageTransform>?>(
+      'messageTransforms',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SubscriptionMessageTransform.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    pushConfig = registerOutput<SubscriptionPushConfig?>('pushConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionPushConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    pushConfig = registerOutput<SubscriptionPushConfig?>(
+      'pushConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionPushConfig.fromMap),
+    );
     retainAckedMessages = registerOutput<bool?>('retainAckedMessages');
-    retryPolicy = registerOutput<SubscriptionRetryPolicy?>('retryPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionRetryPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    retryPolicy = registerOutput<SubscriptionRetryPolicy?>(
+      'retryPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionRetryPolicy.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     topic = registerOutput<String>('topic');
   }
 }

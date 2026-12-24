@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'mongo_collection_args.dart';
 import 'mongo_collection_autoscale_settings.dart';
 import 'mongo_collection_index.dart';
@@ -298,26 +299,36 @@ import 'mongo_collection_system_index.dart';
 class MongoCollection extends pulumi.CustomResource {
   /// The name of the Cosmos DB Account in which the Cosmos DB Mongo Collection is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> accountName;
+
   /// The default time to live of Analytical Storage for this Mongo Collection. If present and the value is set to `-1`, it is equal to infinity, and items don’t expire by default. If present and the value is set to some number `n` – items will expire `n` seconds after their last modified time.
   late final pulumi.Output<int?> analyticalStorageTtl;
+
   /// An `autoscaleSettings` block as defined below. This must be set upon database creation otherwise it cannot be updated without a manual terraform destroy-apply.
   ///
   /// &gt; **Note:** Switching between autoscale and manual throughput is not supported via this provider and must be completed via the Azure Portal and refreshed.
   late final pulumi.Output<MongoCollectionAutoscaleSettings?> autoscaleSettings;
+
   /// The name of the Cosmos DB Mongo Database in which the Cosmos DB Mongo Collection is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> databaseName;
+
   /// The default Time To Live in seconds. If the value is `-1`, items are not automatically expired.
   late final pulumi.Output<int?> defaultTtlSeconds;
+
   /// One or more `index` blocks as defined below.
   late final pulumi.Output<List<MongoCollectionIndex>?> indices;
+
   /// Specifies the name of the Cosmos DB Mongo Collection. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group in which the Cosmos DB Mongo Collection is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The name of the key to partition on for sharding. There must not be any other unique index keys. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> shardKey;
+
   /// One or more `systemIndexes` blocks as defined below.
   late final pulumi.Output<List<MongoCollectionSystemIndex>> systemIndexes;
+
   /// The throughput of the MongoDB collection (RU/s). Must be set in increments of `100`. The minimum value is `400`. This must be set upon database creation otherwise it cannot be updated without a manual terraform destroy-apply.
   late final pulumi.Output<int> throughput;
 
@@ -330,21 +341,40 @@ class MongoCollection extends pulumi.CustomResource {
     MongoCollectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cosmosdb/mongoCollection:MongoCollection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:cosmosdb/mongoCollection:MongoCollection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     accountName = registerOutput<String>('accountName');
     analyticalStorageTtl = registerOutput<int?>('analyticalStorageTtl');
-    autoscaleSettings = registerOutput<MongoCollectionAutoscaleSettings?>('autoscaleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MongoCollectionAutoscaleSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoscaleSettings = registerOutput<MongoCollectionAutoscaleSettings?>(
+      'autoscaleSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MongoCollectionAutoscaleSettings.fromMap,
+      ),
+    );
     databaseName = registerOutput<String>('databaseName');
     defaultTtlSeconds = registerOutput<int?>('defaultTtlSeconds');
-    indices = registerOutput<List<MongoCollectionIndex>?>('indices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MongoCollectionIndex>(guardedValue, (value) => MongoCollectionIndex.fromMap((value as Map).cast<String, dynamic>())); });
+    indices = registerOutput<List<MongoCollectionIndex>?>(
+      'indices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MongoCollectionIndex.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     shardKey = registerOutput<String?>('shardKey');
-    systemIndexes = registerOutput<List<MongoCollectionSystemIndex>>('systemIndexes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MongoCollectionSystemIndex>(guardedValue, (value) => MongoCollectionSystemIndex.fromMap((value as Map).cast<String, dynamic>())); });
+    systemIndexes = registerOutput<List<MongoCollectionSystemIndex>>(
+      'systemIndexes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MongoCollectionSystemIndex.fromMap),
+      ),
+    );
     throughput = registerOutput<int>('throughput');
   }
 
@@ -367,21 +397,40 @@ class MongoCollection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cosmosdb/mongoCollection:MongoCollection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:cosmosdb/mongoCollection:MongoCollection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountName = registerOutput<String>('accountName');
     analyticalStorageTtl = registerOutput<int?>('analyticalStorageTtl');
-    autoscaleSettings = registerOutput<MongoCollectionAutoscaleSettings?>('autoscaleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MongoCollectionAutoscaleSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoscaleSettings = registerOutput<MongoCollectionAutoscaleSettings?>(
+      'autoscaleSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MongoCollectionAutoscaleSettings.fromMap,
+      ),
+    );
     databaseName = registerOutput<String>('databaseName');
     defaultTtlSeconds = registerOutput<int?>('defaultTtlSeconds');
-    indices = registerOutput<List<MongoCollectionIndex>?>('indices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MongoCollectionIndex>(guardedValue, (value) => MongoCollectionIndex.fromMap((value as Map).cast<String, dynamic>())); });
+    indices = registerOutput<List<MongoCollectionIndex>?>(
+      'indices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MongoCollectionIndex.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     shardKey = registerOutput<String?>('shardKey');
-    systemIndexes = registerOutput<List<MongoCollectionSystemIndex>>('systemIndexes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MongoCollectionSystemIndex>(guardedValue, (value) => MongoCollectionSystemIndex.fromMap((value as Map).cast<String, dynamic>())); });
+    systemIndexes = registerOutput<List<MongoCollectionSystemIndex>>(
+      'systemIndexes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MongoCollectionSystemIndex.fromMap),
+      ),
+    );
     throughput = registerOutput<int>('throughput');
   }
 
@@ -396,14 +445,33 @@ class MongoCollection extends pulumi.CustomResource {
       ) {
     accountName = registerOutput<String>('accountName');
     analyticalStorageTtl = registerOutput<int?>('analyticalStorageTtl');
-    autoscaleSettings = registerOutput<MongoCollectionAutoscaleSettings?>('autoscaleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MongoCollectionAutoscaleSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoscaleSettings = registerOutput<MongoCollectionAutoscaleSettings?>(
+      'autoscaleSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MongoCollectionAutoscaleSettings.fromMap,
+      ),
+    );
     databaseName = registerOutput<String>('databaseName');
     defaultTtlSeconds = registerOutput<int?>('defaultTtlSeconds');
-    indices = registerOutput<List<MongoCollectionIndex>?>('indices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MongoCollectionIndex>(guardedValue, (value) => MongoCollectionIndex.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    indices = registerOutput<List<MongoCollectionIndex>?>(
+      'indices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MongoCollectionIndex.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     shardKey = registerOutput<String?>('shardKey');
-    systemIndexes = registerOutput<List<MongoCollectionSystemIndex>>('systemIndexes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MongoCollectionSystemIndex>(guardedValue, (value) => MongoCollectionSystemIndex.fromMap((value as Map).cast<String, dynamic>())); });
+    systemIndexes = registerOutput<List<MongoCollectionSystemIndex>>(
+      'systemIndexes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MongoCollectionSystemIndex.fromMap),
+      ),
+    );
     throughput = registerOutput<int>('throughput');
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainUpdateShutdown {
+class const DomainUpdateShutdown({
   /// Experimental: seconds to wait for guest shutdown before forcing a stop during update. Defaults to 30.
-  final pulumi.Input<double?>? timeout;
-
-  /// Creates a new [DomainUpdateShutdown].
-  /// [timeout] Experimental: seconds to wait for guest shutdown before forcing a stop during update. Defaults to 30.
-  const DomainUpdateShutdown({
-    this.timeout,
-  });
-
+  final pulumi.Input<double?>? timeout,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'timeout': ?timeout,
-    };
+    return <String, dynamic>{'timeout': ?timeout};
   }
 
-  factory DomainUpdateShutdown.fromMap(Map<String, dynamic> map) {
-    return DomainUpdateShutdown(
-      timeout: (() { final guardedValue = map['timeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      timeout: pulumi.decodeOptionalInput(map['timeout'], pulumi.decodeNumber),
     );
   }
 }

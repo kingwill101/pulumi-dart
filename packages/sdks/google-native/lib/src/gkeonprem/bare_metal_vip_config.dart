@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the VIP config for the bare metal load balancer.
-class BareMetalVipConfig {
+class const BareMetalVipConfig({
   /// The VIP which you previously set aside for the Kubernetes API of this bare metal user cluster.
-  final pulumi.Input<String?>? controlPlaneVip;
+  final pulumi.Input<String?>? controlPlaneVip,
+
   /// The VIP which you previously set aside for ingress traffic into this bare metal user cluster.
-  final pulumi.Input<String?>? ingressVip;
-
-  /// Creates a new [BareMetalVipConfig].
-  /// [controlPlaneVip] The VIP which you previously set aside for the Kubernetes API of this bare metal user cluster.
-  /// [ingressVip] The VIP which you previously set aside for ingress traffic into this bare metal user cluster.
-  const BareMetalVipConfig({
-    this.controlPlaneVip,
-    this.ingressVip,
-  });
-
+  final pulumi.Input<String?>? ingressVip,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'controlPlaneVip': ?controlPlaneVip,
@@ -24,10 +17,16 @@ class BareMetalVipConfig {
     };
   }
 
-  factory BareMetalVipConfig.fromMap(Map<String, dynamic> map) {
-    return BareMetalVipConfig(
-      controlPlaneVip: (() { final guardedValue = map['controlPlaneVip']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ingressVip: (() { final guardedValue = map['ingressVip']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      controlPlaneVip: pulumi.decodeOptionalInput(
+        map['controlPlaneVip'],
+        pulumi.decodeString,
+      ),
+      ingressVip: pulumi.decodeOptionalInput(
+        map['ingressVip'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

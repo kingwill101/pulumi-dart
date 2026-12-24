@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WindowsWebAppSiteConfigHandlerMapping {
+class const WindowsWebAppSiteConfigHandlerMapping({
   /// Specifies the command-line arguments to be passed to the script processor.
-  final pulumi.Input<String?>? arguments;
+  final pulumi.Input<String?>? arguments,
+
   /// Specifies which extension to be handled by the specified FastCGI application.
-  final pulumi.Input<String> extension;
+  required final pulumi.Input<String> extension,
+
   /// Specifies the absolute path to the FastCGI application.
-  final pulumi.Input<String> scriptProcessorPath;
-
-  /// Creates a new [WindowsWebAppSiteConfigHandlerMapping].
-  /// [arguments] Specifies the command-line arguments to be passed to the script processor.
-  /// [extension] Specifies which extension to be handled by the specified FastCGI application.
-  /// [scriptProcessorPath] Specifies the absolute path to the FastCGI application.
-  const WindowsWebAppSiteConfigHandlerMapping({
-    this.arguments,
-    required this.extension,
-    required this.scriptProcessorPath,
-  });
-
+  required final pulumi.Input<String> scriptProcessorPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arguments': ?arguments,
@@ -28,11 +20,17 @@ class WindowsWebAppSiteConfigHandlerMapping {
     };
   }
 
-  factory WindowsWebAppSiteConfigHandlerMapping.fromMap(Map<String, dynamic> map) {
-    return WindowsWebAppSiteConfigHandlerMapping(
-      arguments: (() { final guardedValue = map['arguments']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      extension: pulumi.Input.fromValue(map['extension'] as String),
-      scriptProcessorPath: pulumi.Input.fromValue(map['scriptProcessorPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arguments: pulumi.decodeOptionalInput(
+        map['arguments'],
+        pulumi.decodeString,
+      ),
+      extension: pulumi.decodeInput(map['extension'], pulumi.decodeString),
+      scriptProcessorPath: pulumi.decodeInput(
+        map['scriptProcessorPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetConnectivityTestsConnectivityTestSourceAppEngineVersion {
+class const GetConnectivityTestsConnectivityTestSourceAppEngineVersion({
   /// A Cloud Run revision URI.
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [GetConnectivityTestsConnectivityTestSourceAppEngineVersion].
-  /// [uri] A Cloud Run revision URI.
-  const GetConnectivityTestsConnectivityTestSourceAppEngineVersion({
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uri': uri,
-    };
+    return <String, dynamic>{'uri': uri};
   }
 
-  factory GetConnectivityTestsConnectivityTestSourceAppEngineVersion.fromMap(Map<String, dynamic> map) {
-    return GetConnectivityTestsConnectivityTestSourceAppEngineVersion(
-      uri: pulumi.Input.fromValue(map['uri'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(uri: pulumi.decodeInput(map['uri'], pulumi.decodeString));
   }
 }

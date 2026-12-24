@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SSL configuration information.
-class SslConfigResponse {
+class const SslConfigResponse({
   /// Input only. The x509 PEM-encoded certificate of the CA that signed the source database server's certificate. The replica will use this certificate to verify it's connecting to the right host.
-  final pulumi.Input<String> caCertificate;
+  required final pulumi.Input<String> caCertificate,
+
   /// Input only. The x509 PEM-encoded certificate that will be used by the replica to authenticate against the source database server.If this field is used then the 'client_key' field is mandatory.
-  final pulumi.Input<String> clientCertificate;
+  required final pulumi.Input<String> clientCertificate,
+
   /// Input only. The unencrypted PKCS#1 or PKCS#8 PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' field is mandatory.
-  final pulumi.Input<String> clientKey;
+  required final pulumi.Input<String> clientKey,
+
   /// The ssl config type according to 'client_key', 'client_certificate' and 'ca_certificate'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [SslConfigResponse].
-  /// [caCertificate] Input only. The x509 PEM-encoded certificate of the CA that signed the source database server's certificate. The replica will use this certificate to verify it's connecting to the right host.
-  /// [clientCertificate] Input only. The x509 PEM-encoded certificate that will be used by the replica to authenticate against the source database server.If this field is used then the 'client_key' field is mandatory.
-  /// [clientKey] Input only. The unencrypted PKCS#1 or PKCS#8 PEM-encoded private key associated with the Client Certificate. If this field is used then the 'client_certificate' field is mandatory.
-  /// [type] The ssl config type according to 'client_key', 'client_certificate' and 'ca_certificate'.
-  const SslConfigResponse({
-    required this.caCertificate,
-    required this.clientCertificate,
-    required this.clientKey,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'caCertificate': caCertificate,
@@ -34,12 +25,18 @@ class SslConfigResponse {
     };
   }
 
-  factory SslConfigResponse.fromMap(Map<String, dynamic> map) {
-    return SslConfigResponse(
-      caCertificate: pulumi.Input.fromValue(map['caCertificate'] as String),
-      clientCertificate: pulumi.Input.fromValue(map['clientCertificate'] as String),
-      clientKey: pulumi.Input.fromValue(map['clientKey'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      caCertificate: pulumi.decodeInput(
+        map['caCertificate'],
+        pulumi.decodeString,
+      ),
+      clientCertificate: pulumi.decodeInput(
+        map['clientCertificate'],
+        pulumi.decodeString,
+      ),
+      clientKey: pulumi.decodeInput(map['clientKey'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

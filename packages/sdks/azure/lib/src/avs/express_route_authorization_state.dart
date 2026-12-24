@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ExpressRouteAuthorization resources.
-class ExpressRouteAuthorizationState {
+class const ExpressRouteAuthorizationState({
   /// The ID of the Azure VMware Solution ExpressRoute Circuit Authorization.
-  final pulumi.Input<String?>? expressRouteAuthorizationId;
+  final pulumi.Input<String?>? expressRouteAuthorizationId,
+
   /// The key of the Azure VMware Solution ExpressRoute Circuit Authorization.
-  final pulumi.Input<String?>? expressRouteAuthorizationKey;
+  final pulumi.Input<String?>? expressRouteAuthorizationKey,
+
   /// The name which should be used for this Azure VMware Solution ExpressRoute Circuit Authorization. Changing this forces a new Azure VMware Solution ExpressRoute Circuit Authorization to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the Azure VMware Solution Private Cloud in which to create this Azure VMware Solution ExpressRoute Circuit Authorization. Changing this forces a new Azure VMware Solution ExpressRoute Circuit Authorization to be created.
-  final pulumi.Input<String?>? privateCloudId;
-
-  /// Creates a new [ExpressRouteAuthorizationState].
-  /// [expressRouteAuthorizationId] The ID of the Azure VMware Solution ExpressRoute Circuit Authorization.
-  /// [expressRouteAuthorizationKey] The key of the Azure VMware Solution ExpressRoute Circuit Authorization.
-  /// [name] The name which should be used for this Azure VMware Solution ExpressRoute Circuit Authorization. Changing this forces a new Azure VMware Solution ExpressRoute Circuit Authorization to be created.
-  /// [privateCloudId] The ID of the Azure VMware Solution Private Cloud in which to create this Azure VMware Solution ExpressRoute Circuit Authorization. Changing this forces a new Azure VMware Solution ExpressRoute Circuit Authorization to be created.
-  const ExpressRouteAuthorizationState({
-    this.expressRouteAuthorizationId,
-    this.expressRouteAuthorizationKey,
-    this.name,
-    this.privateCloudId,
-  });
-
+  final pulumi.Input<String?>? privateCloudId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expressRouteAuthorizationId': ?expressRouteAuthorizationId,
@@ -34,12 +25,21 @@ class ExpressRouteAuthorizationState {
     };
   }
 
-  factory ExpressRouteAuthorizationState.fromMap(Map<String, dynamic> map) {
-    return ExpressRouteAuthorizationState(
-      expressRouteAuthorizationId: (() { final guardedValue = map['expressRouteAuthorizationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expressRouteAuthorizationKey: (() { final guardedValue = map['expressRouteAuthorizationKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateCloudId: (() { final guardedValue = map['privateCloudId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expressRouteAuthorizationId: pulumi.decodeOptionalInput(
+        map['expressRouteAuthorizationId'],
+        pulumi.decodeString,
+      ),
+      expressRouteAuthorizationKey: pulumi.decodeOptionalInput(
+        map['expressRouteAuthorizationKey'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      privateCloudId: pulumi.decodeOptionalInput(
+        map['privateCloudId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

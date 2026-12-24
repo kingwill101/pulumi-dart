@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration of gVNIC feature.
-class VirtualNICResponse {
+class const VirtualNICResponse({
   /// Whether gVNIC features are enabled in the node pool.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [VirtualNICResponse].
-  /// [enabled] Whether gVNIC features are enabled in the node pool.
-  const VirtualNICResponse({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory VirtualNICResponse.fromMap(Map<String, dynamic> map) {
-    return VirtualNICResponse(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

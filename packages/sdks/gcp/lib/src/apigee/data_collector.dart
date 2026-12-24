@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_collector_args.dart';
 import 'data_collector_state.dart';
 
@@ -393,8 +394,10 @@ import 'data_collector_state.dart';
 class DataCollector extends pulumi.CustomResource {
   /// The time at which the data collector was created in milliseconds since the epoch.
   late final pulumi.Output<String> createdAt;
+
   /// The ID for the data collector. Must begin with `dc_`.
   late final pulumi.Output<String> dataCollectorId;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -402,16 +405,21 @@ class DataCollector extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A description of the data collector.
   late final pulumi.Output<String?> description;
+
   /// The time at which the data collector was last modified in milliseconds since the epoch.
   late final pulumi.Output<String> lastModifiedAt;
+
   /// The resource name of the data collector, in the format
   /// `organizations/{{org_name}}/datacollectors/{{data_collector_id}}`.
   late final pulumi.Output<String> name;
+
   /// The Apigee Organization associated with the Apigee data collector,
   /// in the format `organizations/{{org_name}}`.
   late final pulumi.Output<String> orgId;
+
   /// The type of data this data collector will collect.
   /// Possible values are: `BOOLEAN`, `DATETIME`, `FLOAT`, `INTEGER`, `STRING`.
   late final pulumi.Output<String> type;
@@ -425,11 +433,11 @@ class DataCollector extends pulumi.CustomResource {
     DataCollectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/dataCollector:DataCollector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigee/dataCollector:DataCollector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     dataCollectorId = registerOutput<String>('dataCollectorId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -459,11 +467,11 @@ class DataCollector extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/dataCollector:DataCollector',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/dataCollector:DataCollector',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     dataCollectorId = registerOutput<String>('dataCollectorId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -488,7 +496,7 @@ class DataCollector extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     lastModifiedAt = registerOutput<String>('lastModifiedAt');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
     type = registerOutput<String>('type');
   }

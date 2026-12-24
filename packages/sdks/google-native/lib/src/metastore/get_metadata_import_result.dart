@@ -1,42 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_dump_response.dart';
 
 /// Result data returned by getMetadataImport.
-class GetMetadataImportResult {
+class const GetMetadataImportResult({
   /// The time when the metadata import was started.
-  final String? createTime;
+  final String? createTime,
+
   /// Immutable. A database dump from a pre-existing metastore's database.
-  final DatabaseDumpResponse? databaseDump;
+  final DatabaseDumpResponse? databaseDump,
+
   /// The description of the metadata import.
-  final String? description;
+  final String? description,
+
   /// The time when the metadata import finished.
-  final String? endTime;
+  final String? endTime,
+
   /// Immutable. The relative resource name of the metadata import, of the form:projects/{project_number}/locations/{location_id}/services/{service_id}/metadataImports/{metadata_import_id}.
-  final String? name;
+  final String? name,
+
   /// The current state of the metadata import.
-  final String? state;
+  final String? state,
+
   /// The time when the metadata import was last updated.
-  final String? updateTime;
-
-  /// Creates a new [GetMetadataImportResult].
-  /// [createTime] The time when the metadata import was started.
-  /// [databaseDump] Immutable. A database dump from a pre-existing metastore's database.
-  /// [description] The description of the metadata import.
-  /// [endTime] The time when the metadata import finished.
-  /// [name] Immutable. The relative resource name of the metadata import, of the form:projects/{project_number}/locations/{location_id}/services/{service_id}/metadataImports/{metadata_import_id}.
-  /// [state] The current state of the metadata import.
-  /// [updateTime] The time when the metadata import was last updated.
-  const GetMetadataImportResult({
-    this.createTime,
-    this.databaseDump,
-    this.description,
-    this.endTime,
-    this.name,
-    this.state,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -49,15 +39,21 @@ class GetMetadataImportResult {
     };
   }
 
-  factory GetMetadataImportResult.fromMap(Map<String, dynamic> map) {
-    return GetMetadataImportResult(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      databaseDump: (() { final guardedValue = map['databaseDump']; if (guardedValue == null) return null; return DatabaseDumpResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      databaseDump: pulumi.decodeNullableObject(
+        map['databaseDump'],
+        DatabaseDumpResponse.fromMap,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      endTime: pulumi.decodeOptional(map['endTime'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

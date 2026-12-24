@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'project_info_args.dart';
 import 'project_info_state.dart';
 
@@ -201,6 +202,7 @@ class ProjectInfo extends pulumi.CustomResource {
   /// any. Set to empty string to disable billing for the project.
   /// For example, `"012345-567890-ABCDEF"` or `""`.
   late final pulumi.Output<String> billingAccount;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -208,6 +210,7 @@ class ProjectInfo extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -221,11 +224,11 @@ class ProjectInfo extends pulumi.CustomResource {
     ProjectInfoArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:billing/projectInfo:ProjectInfo',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:billing/projectInfo:ProjectInfo',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     billingAccount = registerOutput<String>('billingAccount');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     project = registerOutput<String>('project');
@@ -250,11 +253,11 @@ class ProjectInfo extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:billing/projectInfo:ProjectInfo',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:billing/projectInfo:ProjectInfo',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     billingAccount = registerOutput<String>('billingAccount');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     project = registerOutput<String>('project');

@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hunt_owner_response.dart';
 import 'system_data_response.dart';
 
@@ -7,30 +9,43 @@ import 'system_data_response.dart';
 class GetHuntResult {
   /// A list of mitre attack tactics the hunt is associated with
   final List<String>? attackTactics;
+
   /// A list of a mitre attack techniques the hunt is associated with
   final List<String>? attackTechniques;
+
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// The description of the hunt
   final String? description;
+
   /// The display name of the hunt
   final String? displayName;
+
   /// Etag of the azure resource
   final String? etag;
+
   /// The hypothesis status of the hunt.
   final String? hypothesisStatus;
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   final String? id;
+
   /// List of labels relevant to this hunt
   final List<String>? labels;
+
   /// The name of the resource
   final String? name;
+
   /// Describes a user that the hunt is assigned to
   final HuntOwnerResponse? owner;
+
   /// The status of the hunt.
   final String? status;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
 
@@ -49,7 +64,7 @@ class GetHuntResult {
   /// [status] The status of the hunt.
   /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  GetHuntResult({
+  new({
     this.attackTactics,
     this.attackTechniques,
     this.azureApiVersion,
@@ -64,7 +79,8 @@ class GetHuntResult {
     String? status,
     this.systemData,
     this.type,
-  }) : hypothesisStatus = hypothesisStatus ?? 'Unknown', status = status ?? 'New';
+  }) : hypothesisStatus = hypothesisStatus ?? 'Unknown',
+       status = status ?? 'New';
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -85,22 +101,49 @@ class GetHuntResult {
     };
   }
 
-  factory GetHuntResult.fromMap(Map<String, dynamic> map) {
-    return GetHuntResult(
-      attackTactics: (() { final guardedValue = map['attackTactics']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      attackTechniques: (() { final guardedValue = map['attackTechniques']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      hypothesisStatus: (() { final guardedValue = map['hypothesisStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      owner: (() { final guardedValue = map['owner']; if (guardedValue == null) return null; return HuntOwnerResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attackTactics: pulumi.decodeOptional(
+        map['attackTactics'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      attackTechniques: pulumi.decodeOptional(
+        map['attackTechniques'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      hypothesisStatus: pulumi.decodeOptional(
+        map['hypothesisStatus'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      labels: pulumi.decodeOptional(
+        map['labels'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      owner: pulumi.decodeNullableObject(
+        map['owner'],
+        HuntOwnerResponse.fromMap,
+      ),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

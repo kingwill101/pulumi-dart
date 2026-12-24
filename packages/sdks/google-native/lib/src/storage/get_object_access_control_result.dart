@@ -1,15 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'object_access_control_project_team_response.dart';
 
 /// Result data returned by getObjectAccessControl.
-class GetObjectAccessControlResult {
+class const GetObjectAccessControlResult({
   /// The name of the bucket.
-  final String? bucket;
+  final String? bucket,
+
   /// The domain associated with the entity, if any.
-  final String? domain;
+  final String? domain,
+
   /// The email address associated with the entity, if any.
-  final String? email;
+  final String? email,
+
   /// The entity holding the permission, in one of the following forms:
   /// - user-userId
   /// - user-email
@@ -22,52 +27,32 @@ class GetObjectAccessControlResult {
   /// - The user liz@example.com would be user-liz@example.com.
   /// - The group example@googlegroups.com would be group-example@googlegroups.com.
   /// - To refer to all members of the Google Apps for Business domain example.com, the entity would be domain-example.com.
-  final String? entity;
+  final String? entity,
+
   /// The ID for the entity, if any.
-  final String? entityId;
+  final String? entityId,
+
   /// HTTP 1.1 Entity tag for the access-control entry.
-  final String? etag;
+  final String? etag,
+
   /// The content generation of the object, if applied to an object.
-  final String? generation;
+  final String? generation,
+
   /// The kind of item this is. For object access control entries, this is always storage#objectAccessControl.
-  final String? kind;
+  final String? kind,
+
   /// The name of the object, if applied to an object.
-  final String? object_;
+  final String? object_,
+
   /// The project team associated with the entity, if any.
-  final ObjectAccessControlProjectTeamResponse? projectTeam;
+  final ObjectAccessControlProjectTeamResponse? projectTeam,
+
   /// The access permission for the entity.
-  final String? role;
+  final String? role,
+
   /// The link to this access-control entry.
-  final String? selfLink;
-
-  /// Creates a new [GetObjectAccessControlResult].
-  /// [bucket] The name of the bucket.
-  /// [domain] The domain associated with the entity, if any.
-  /// [email] The email address associated with the entity, if any.
-  /// [entity] The entity holding the permission, in one of the following forms:
-  /// [entityId] The ID for the entity, if any.
-  /// [etag] HTTP 1.1 Entity tag for the access-control entry.
-  /// [generation] The content generation of the object, if applied to an object.
-  /// [kind] The kind of item this is. For object access control entries, this is always storage#objectAccessControl.
-  /// [object_] The name of the object, if applied to an object.
-  /// [projectTeam] The project team associated with the entity, if any.
-  /// [role] The access permission for the entity.
-  /// [selfLink] The link to this access-control entry.
-  const GetObjectAccessControlResult({
-    this.bucket,
-    this.domain,
-    this.email,
-    this.entity,
-    this.entityId,
-    this.etag,
-    this.generation,
-    this.kind,
-    this.object_,
-    this.projectTeam,
-    this.role,
-    this.selfLink,
-  });
-
+  final String? selfLink,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': ?bucket,
@@ -85,20 +70,23 @@ class GetObjectAccessControlResult {
     };
   }
 
-  factory GetObjectAccessControlResult.fromMap(Map<String, dynamic> map) {
-    return GetObjectAccessControlResult(
-      bucket: (() { final guardedValue = map['bucket']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      entity: (() { final guardedValue = map['entity']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      entityId: (() { final guardedValue = map['entityId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      generation: (() { final guardedValue = map['generation']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      object_: (() { final guardedValue = map['object']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      projectTeam: (() { final guardedValue = map['projectTeam']; if (guardedValue == null) return null; return ObjectAccessControlProjectTeamResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      selfLink: (() { final guardedValue = map['selfLink']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeOptional(map['bucket'], pulumi.decodeString),
+      domain: pulumi.decodeOptional(map['domain'], pulumi.decodeString),
+      email: pulumi.decodeOptional(map['email'], pulumi.decodeString),
+      entity: pulumi.decodeOptional(map['entity'], pulumi.decodeString),
+      entityId: pulumi.decodeOptional(map['entityId'], pulumi.decodeString),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      generation: pulumi.decodeOptional(map['generation'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      object_: pulumi.decodeOptional(map['object'], pulumi.decodeString),
+      projectTeam: pulumi.decodeNullableObject(
+        map['projectTeam'],
+        ObjectAccessControlProjectTeamResponse.fromMap,
+      ),
+      role: pulumi.decodeOptional(map['role'], pulumi.decodeString),
+      selfLink: pulumi.decodeOptional(map['selfLink'], pulumi.decodeString),
     );
   }
 }

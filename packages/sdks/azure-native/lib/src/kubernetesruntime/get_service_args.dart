@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getService.
 /// {@endtemplate}
 /// {@macro pulumi_kubernetesruntime_get_service_args_doc}
-class GetServiceArgs {
+class const GetServiceArgs({
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
+  required final pulumi.Input<String> resourceUri,
+
   /// The name of the the service
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetServiceArgs].
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  /// [serviceName] The name of the the service
-  const GetServiceArgs({
-    required this.resourceUri,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceUri': resourceUri,
@@ -27,10 +20,10 @@ class GetServiceArgs {
     };
   }
 
-  factory GetServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceArgs(
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

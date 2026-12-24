@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAuthenticatedOriginPulls.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_authenticated_origin_pulls_get_authenticated_origin_pulls_args_doc}
-class GetAuthenticatedOriginPullsArgs {
+class const GetAuthenticatedOriginPullsArgs({
   /// The hostname on the origin for which the client certificate uploaded will be used.
-  final pulumi.Input<String> hostname;
+  required final pulumi.Input<String> hostname,
+
   /// Identifier.
-  final pulumi.Input<String> zoneId;
-
-  /// Creates a new [GetAuthenticatedOriginPullsArgs].
-  /// [hostname] The hostname on the origin for which the client certificate uploaded will be used.
-  /// [zoneId] Identifier.
-  const GetAuthenticatedOriginPullsArgs({
-    required this.hostname,
-    required this.zoneId,
-  });
-
+  required final pulumi.Input<String> zoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'hostname': hostname,
-      'zoneId': zoneId,
-    };
+    return <String, dynamic>{'hostname': hostname, 'zoneId': zoneId};
   }
 
-  factory GetAuthenticatedOriginPullsArgs.fromMap(Map<String, dynamic> map) {
-    return GetAuthenticatedOriginPullsArgs(
-      hostname: pulumi.Input.fromValue(map['hostname'] as String),
-      zoneId: pulumi.Input.fromValue(map['zoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostname: pulumi.decodeInput(map['hostname'], pulumi.decodeString),
+      zoneId: pulumi.decodeInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

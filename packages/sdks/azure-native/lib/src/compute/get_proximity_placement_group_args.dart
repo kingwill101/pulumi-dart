@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProximityPlacementGroup.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_proximity_placement_group_args_doc}
-class GetProximityPlacementGroupArgs {
+class const GetProximityPlacementGroupArgs({
   /// includeColocationStatus=true enables fetching the colocation status of all the resources in the proximity placement group.
-  final pulumi.Input<String?>? includeColocationStatus;
+  final pulumi.Input<String?>? includeColocationStatus,
+
   /// The name of the proximity placement group.
-  final pulumi.Input<String> proximityPlacementGroupName;
+  required final pulumi.Input<String> proximityPlacementGroupName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetProximityPlacementGroupArgs].
-  /// [includeColocationStatus] includeColocationStatus=true enables fetching the colocation status of all the resources in the proximity placement group.
-  /// [proximityPlacementGroupName] The name of the proximity placement group.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetProximityPlacementGroupArgs({
-    this.includeColocationStatus,
-    required this.proximityPlacementGroupName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'includeColocationStatus': ?includeColocationStatus,
@@ -32,11 +24,20 @@ class GetProximityPlacementGroupArgs {
     };
   }
 
-  factory GetProximityPlacementGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetProximityPlacementGroupArgs(
-      includeColocationStatus: (() { final guardedValue = map['includeColocationStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      proximityPlacementGroupName: pulumi.Input.fromValue(map['proximityPlacementGroupName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      includeColocationStatus: pulumi.decodeOptionalInput(
+        map['includeColocationStatus'],
+        pulumi.decodeString,
+      ),
+      proximityPlacementGroupName: pulumi.decodeInput(
+        map['proximityPlacementGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,32 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listWebAppFunctionSecrets.
-class ListWebAppFunctionSecretsResult {
+class const ListWebAppFunctionSecretsResult({
   /// Secret key.
-  final String? key;
+  final String? key,
+
   /// Trigger URL.
-  final String? triggerUrl;
-
-  /// Creates a new [ListWebAppFunctionSecretsResult].
-  /// [key] Secret key.
-  /// [triggerUrl] Trigger URL.
-  const ListWebAppFunctionSecretsResult({
-    this.key,
-    this.triggerUrl,
-  });
-
+  final String? triggerUrl,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'triggerUrl': ?triggerUrl,
-    };
+    return <String, dynamic>{'key': ?key, 'triggerUrl': ?triggerUrl};
   }
 
-  factory ListWebAppFunctionSecretsResult.fromMap(Map<String, dynamic> map) {
-    return ListWebAppFunctionSecretsResult(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      triggerUrl: (() { final guardedValue = map['triggerUrl']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptional(map['key'], pulumi.decodeString),
+      triggerUrl: pulumi.decodeOptional(map['triggerUrl'], pulumi.decodeString),
     );
   }
 }

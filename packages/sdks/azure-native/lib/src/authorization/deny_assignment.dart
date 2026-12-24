@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'deny_assignment_args.dart';
 import 'deny_assignment_permission_response.dart';
 import 'deny_assignment_principal_response.dart';
@@ -297,40 +298,59 @@ import 'system_data_response.dart';
 class DenyAssignment extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The conditions on the deny assignment. This limits the resources it can be assigned to. e.g.: @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'
   late final pulumi.Output<String?> condition;
+
   /// Version of the condition.
   late final pulumi.Output<String?> conditionVersion;
+
   /// Id of the user who created the assignment
   late final pulumi.Output<String> createdBy;
+
   /// Time it was created
   late final pulumi.Output<String> createdOn;
+
   /// The effect of the deny assignment. 'enforced' blocks access, 'audit' logs without blocking.
   late final pulumi.Output<String?> denyAssignmentEffect;
+
   /// The display name of the deny assignment.
   late final pulumi.Output<String?> denyAssignmentName;
+
   /// The description of the deny assignment.
   late final pulumi.Output<String?> description;
+
   /// Determines if the deny assignment applies to child scopes. Default value is false.
   late final pulumi.Output<bool?> doNotApplyToChildScopes;
+
   /// Array of principals to which the deny assignment does not apply.
-  late final pulumi.Output<List<DenyAssignmentPrincipalResponse>?> excludePrincipals;
+  late final pulumi.Output<List<DenyAssignmentPrincipalResponse>?>
+  excludePrincipals;
+
   /// Specifies whether this deny assignment was created by Azure and cannot be edited or deleted.
   late final pulumi.Output<bool?> isSystemProtected;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// An array of permissions that are denied by the deny assignment.
   late final pulumi.Output<List<DenyAssignmentPermissionResponse>?> permissions;
+
   /// Array of principals to which the deny assignment applies.
   late final pulumi.Output<List<DenyAssignmentPrincipalResponse>?> principals;
+
   /// The deny assignment scope.
   late final pulumi.Output<String> scope;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Id of the user who updated the assignment
   late final pulumi.Output<String> updatedBy;
+
   /// Time it was updated
   late final pulumi.Output<String> updatedOn;
 
@@ -343,11 +363,11 @@ class DenyAssignment extends pulumi.CustomResource {
     DenyAssignmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:authorization:DenyAssignment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:authorization:DenyAssignment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     condition = registerOutput<String?>('condition');
     conditionVersion = registerOutput<String?>('conditionVersion');
@@ -357,13 +377,44 @@ class DenyAssignment extends pulumi.CustomResource {
     denyAssignmentName = registerOutput<String?>('denyAssignmentName');
     description = registerOutput<String?>('description');
     doNotApplyToChildScopes = registerOutput<bool?>('doNotApplyToChildScopes');
-    excludePrincipals = registerOutput<List<DenyAssignmentPrincipalResponse>?>('excludePrincipals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DenyAssignmentPrincipalResponse>(guardedValue, (value) => DenyAssignmentPrincipalResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    excludePrincipals = registerOutput<List<DenyAssignmentPrincipalResponse>?>(
+      'excludePrincipals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DenyAssignmentPrincipalResponse.fromMap,
+        ),
+      ),
+    );
     isSystemProtected = registerOutput<bool?>('isSystemProtected');
     this.name = registerOutput<String>('name');
-    permissions = registerOutput<List<DenyAssignmentPermissionResponse>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DenyAssignmentPermissionResponse>(guardedValue, (value) => DenyAssignmentPermissionResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    principals = registerOutput<List<DenyAssignmentPrincipalResponse>?>('principals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DenyAssignmentPrincipalResponse>(guardedValue, (value) => DenyAssignmentPrincipalResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    permissions = registerOutput<List<DenyAssignmentPermissionResponse>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DenyAssignmentPermissionResponse.fromMap,
+        ),
+      ),
+    );
+    principals = registerOutput<List<DenyAssignmentPrincipalResponse>?>(
+      'principals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DenyAssignmentPrincipalResponse.fromMap,
+        ),
+      ),
+    );
     scope = registerOutput<String>('scope');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     updatedBy = registerOutput<String>('updatedBy');
     updatedOn = registerOutput<String>('updatedOn');
@@ -387,13 +438,44 @@ class DenyAssignment extends pulumi.CustomResource {
     denyAssignmentName = registerOutput<String?>('denyAssignmentName');
     description = registerOutput<String?>('description');
     doNotApplyToChildScopes = registerOutput<bool?>('doNotApplyToChildScopes');
-    excludePrincipals = registerOutput<List<DenyAssignmentPrincipalResponse>?>('excludePrincipals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DenyAssignmentPrincipalResponse>(guardedValue, (value) => DenyAssignmentPrincipalResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    excludePrincipals = registerOutput<List<DenyAssignmentPrincipalResponse>?>(
+      'excludePrincipals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DenyAssignmentPrincipalResponse.fromMap,
+        ),
+      ),
+    );
     isSystemProtected = registerOutput<bool?>('isSystemProtected');
-    this.name = registerOutput<String>('name');
-    permissions = registerOutput<List<DenyAssignmentPermissionResponse>?>('permissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DenyAssignmentPermissionResponse>(guardedValue, (value) => DenyAssignmentPermissionResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    principals = registerOutput<List<DenyAssignmentPrincipalResponse>?>('principals', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DenyAssignmentPrincipalResponse>(guardedValue, (value) => DenyAssignmentPrincipalResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    permissions = registerOutput<List<DenyAssignmentPermissionResponse>?>(
+      'permissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DenyAssignmentPermissionResponse.fromMap,
+        ),
+      ),
+    );
+    principals = registerOutput<List<DenyAssignmentPrincipalResponse>?>(
+      'principals',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DenyAssignmentPrincipalResponse.fromMap,
+        ),
+      ),
+    );
     scope = registerOutput<String>('scope');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     updatedBy = registerOutput<String>('updatedBy');
     updatedOn = registerOutput<String>('updatedOn');

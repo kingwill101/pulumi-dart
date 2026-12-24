@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KMSEnvMapResponse {
+class const KMSEnvMapResponse({
   /// The value of the cipherText response from the `encrypt` method.
-  final pulumi.Input<String> cipherText;
+  required final pulumi.Input<String> cipherText,
+
   /// The name of the KMS key that will be used to decrypt the cipher text.
-  final pulumi.Input<String> keyName;
-
-  /// Creates a new [KMSEnvMapResponse].
-  /// [cipherText] The value of the cipherText response from the `encrypt` method.
-  /// [keyName] The name of the KMS key that will be used to decrypt the cipher text.
-  const KMSEnvMapResponse({
-    required this.cipherText,
-    required this.keyName,
-  });
-
+  required final pulumi.Input<String> keyName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cipherText': cipherText,
-      'keyName': keyName,
-    };
+    return <String, dynamic>{'cipherText': cipherText, 'keyName': keyName};
   }
 
-  factory KMSEnvMapResponse.fromMap(Map<String, dynamic> map) {
-    return KMSEnvMapResponse(
-      cipherText: pulumi.Input.fromValue(map['cipherText'] as String),
-      keyName: pulumi.Input.fromValue(map['keyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cipherText: pulumi.decodeInput(map['cipherText'], pulumi.decodeString),
+      keyName: pulumi.decodeInput(map['keyName'], pulumi.decodeString),
     );
   }
 }

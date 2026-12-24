@@ -2,35 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterComputeResourceConfigNewFlexStartInstances {
+class const ClusterComputeResourceConfigNewFlexStartInstances({
   /// Name of the Compute Engine [machine
   /// type](https://cloud.google.com/compute/docs/machine-resource) to use, e.g.
   /// `n2-standard-2`.
-  final pulumi.Input<String> machineType;
+  required final pulumi.Input<String> machineType,
+
   /// Specifies the time limit for created instances. Instances will be
   /// terminated at the end of this duration.
-  final pulumi.Input<String> maxDuration;
+  required final pulumi.Input<String> maxDuration,
+
   /// (Optional, Beta)
   /// A list of network tags to attach to the VM instances.
   /// A maximum of 64 network tags are allowed.
-  final pulumi.Input<List<String>?>? networkTags;
+  final pulumi.Input<List<String>?>? networkTags,
+
   /// Name of the zone in which VM instances should run, e.g., `us-central1-a`.
   /// Must be in the same region as the cluster, and must match the zone of any
   /// other resources specified in the cluster.
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [ClusterComputeResourceConfigNewFlexStartInstances].
-  /// [machineType] Name of the Compute Engine [machine
-  /// [maxDuration] Specifies the time limit for created instances. Instances will be
-  /// [networkTags] (Optional, Beta)
-  /// [zone] Name of the zone in which VM instances should run, e.g., `us-central1-a`.
-  const ClusterComputeResourceConfigNewFlexStartInstances({
-    required this.machineType,
-    required this.maxDuration,
-    this.networkTags,
-    required this.zone,
-  });
-
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'machineType': machineType,
@@ -40,12 +31,15 @@ class ClusterComputeResourceConfigNewFlexStartInstances {
     };
   }
 
-  factory ClusterComputeResourceConfigNewFlexStartInstances.fromMap(Map<String, dynamic> map) {
-    return ClusterComputeResourceConfigNewFlexStartInstances(
-      machineType: pulumi.Input.fromValue(map['machineType'] as String),
-      maxDuration: pulumi.Input.fromValue(map['maxDuration'] as String),
-      networkTags: (() { final guardedValue = map['networkTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      zone: pulumi.Input.fromValue(map['zone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      machineType: pulumi.decodeInput(map['machineType'], pulumi.decodeString),
+      maxDuration: pulumi.decodeInput(map['maxDuration'], pulumi.decodeString),
+      networkTags: pulumi.decodeOptionalInput(
+        map['networkTags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      zone: pulumi.decodeInput(map['zone'], pulumi.decodeString),
     );
   }
 }

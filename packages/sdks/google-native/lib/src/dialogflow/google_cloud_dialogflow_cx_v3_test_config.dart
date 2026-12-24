@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents configurations for a test case.
-class GoogleCloudDialogflowCxV3TestConfig {
+class const GoogleCloudDialogflowCxV3TestConfig({
   /// Flow name to start the test case with. Format: `projects//locations//agents//flows/`. Only one of `flow` and `page` should be set to indicate the starting point of the test case. If both are set, `page` takes precedence over `flow`. If neither is set, the test case will start with start page on the default start flow.
-  final pulumi.Input<String?>? flow;
+  final pulumi.Input<String?>? flow,
+
   /// The page to start the test case with. Format: `projects//locations//agents//flows//pages/`. Only one of `flow` and `page` should be set to indicate the starting point of the test case. If both are set, `page` takes precedence over `flow`. If neither is set, the test case will start with start page on the default start flow.
-  final pulumi.Input<String?>? page;
+  final pulumi.Input<String?>? page,
+
   /// Session parameters to be compared when calculating differences.
-  final pulumi.Input<List<String>?>? trackingParameters;
-
-  /// Creates a new [GoogleCloudDialogflowCxV3TestConfig].
-  /// [flow] Flow name to start the test case with. Format: `projects//locations//agents//flows/`. Only one of `flow` and `page` should be set to indicate the starting point of the test case. If both are set, `page` takes precedence over `flow`. If neither is set, the test case will start with start page on the default start flow.
-  /// [page] The page to start the test case with. Format: `projects//locations//agents//flows//pages/`. Only one of `flow` and `page` should be set to indicate the starting point of the test case. If both are set, `page` takes precedence over `flow`. If neither is set, the test case will start with start page on the default start flow.
-  /// [trackingParameters] Session parameters to be compared when calculating differences.
-  const GoogleCloudDialogflowCxV3TestConfig({
-    this.flow,
-    this.page,
-    this.trackingParameters,
-  });
-
+  final pulumi.Input<List<String>?>? trackingParameters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'flow': ?flow,
@@ -29,11 +21,14 @@ class GoogleCloudDialogflowCxV3TestConfig {
     };
   }
 
-  factory GoogleCloudDialogflowCxV3TestConfig.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowCxV3TestConfig(
-      flow: (() { final guardedValue = map['flow']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      page: (() { final guardedValue = map['page']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      trackingParameters: (() { final guardedValue = map['trackingParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      flow: pulumi.decodeOptionalInput(map['flow'], pulumi.decodeString),
+      page: pulumi.decodeOptionalInput(map['page'], pulumi.decodeString),
+      trackingParameters: pulumi.decodeOptionalInput(
+        map['trackingParameters'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

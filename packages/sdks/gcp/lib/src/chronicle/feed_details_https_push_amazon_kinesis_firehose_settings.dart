@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeedDetailsHttpsPushAmazonKinesisFirehoseSettings {
+class const FeedDetailsHttpsPushAmazonKinesisFirehoseSettings({
   /// Delimiter to split on for the feed.
-  final pulumi.Input<String?>? splitDelimiter;
-
-  /// Creates a new [FeedDetailsHttpsPushAmazonKinesisFirehoseSettings].
-  /// [splitDelimiter] Delimiter to split on for the feed.
-  const FeedDetailsHttpsPushAmazonKinesisFirehoseSettings({
-    this.splitDelimiter,
-  });
-
+  final pulumi.Input<String?>? splitDelimiter,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'splitDelimiter': ?splitDelimiter,
-    };
+    return <String, dynamic>{'splitDelimiter': ?splitDelimiter};
   }
 
-  factory FeedDetailsHttpsPushAmazonKinesisFirehoseSettings.fromMap(Map<String, dynamic> map) {
-    return FeedDetailsHttpsPushAmazonKinesisFirehoseSettings(
-      splitDelimiter: (() { final guardedValue = map['splitDelimiter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      splitDelimiter: pulumi.decodeOptionalInput(
+        map['splitDelimiter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

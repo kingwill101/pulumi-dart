@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ContainerMountTmpfsOptions {
+class const ContainerMountTmpfsOptions({
   /// The permission mode for the tmpfs mount in an integer.
-  final pulumi.Input<int?>? mode;
+  final pulumi.Input<int?>? mode,
+
   /// The size for the tmpfs mount in bytes.
-  final pulumi.Input<int?>? sizeBytes;
-
-  /// Creates a new [ContainerMountTmpfsOptions].
-  /// [mode] The permission mode for the tmpfs mount in an integer.
-  /// [sizeBytes] The size for the tmpfs mount in bytes.
-  const ContainerMountTmpfsOptions({
-    this.mode,
-    this.sizeBytes,
-  });
-
+  final pulumi.Input<int?>? sizeBytes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': ?mode,
-      'sizeBytes': ?sizeBytes,
-    };
+    return <String, dynamic>{'mode': ?mode, 'sizeBytes': ?sizeBytes};
   }
 
-  factory ContainerMountTmpfsOptions.fromMap(Map<String, dynamic> map) {
-    return ContainerMountTmpfsOptions(
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      sizeBytes: (() { final guardedValue = map['sizeBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeInt),
+      sizeBytes: pulumi.decodeOptionalInput(map['sizeBytes'], pulumi.decodeInt),
     );
   }
 }

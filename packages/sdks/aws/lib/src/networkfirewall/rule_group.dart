@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rule_group_args.dart';
 import 'rule_group_encryption_configuration.dart';
 import 'rule_group_rule_group.dart';
@@ -2615,26 +2616,38 @@ import 'rule_group_state.dart';
 class RuleGroup extends pulumi.CustomResource {
   /// ARN that identifies the rule group.
   late final pulumi.Output<String> arn;
+
   /// Maximum number of operating resources that this rule group can use. For a stateless rule group, the capacity required is the sum of the capacity requirements of the individual rules. For a stateful rule group, the minimum capacity required is the number of individual rules.
   late final pulumi.Output<int> capacity;
+
   /// Friendly description of the rule group.
   late final pulumi.Output<String?> description;
+
   /// KMS encryption configuration settings. See `encryptionConfiguration` below for details.
-  late final pulumi.Output<RuleGroupEncryptionConfiguration?> encryptionConfiguration;
+  late final pulumi.Output<RuleGroupEncryptionConfiguration?>
+  encryptionConfiguration;
+
   /// Friendly name of the rule group.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration block that defines the rule group rules. Required unless `rules` is specified. See `ruleGroup` below for details.
   late final pulumi.Output<RuleGroupRuleGroup> ruleGroup;
+
   /// Stateful rule group rules specifications in Suricata file format, with one rule per line. Use this to import your existing Suricata compatible rule groups. Required unless `ruleGroup` is specified.
   late final pulumi.Output<String?> rules;
+
   /// Map of key:value pairs to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Whether the rule group is stateless (containing stateless rules) or stateful (containing stateful rules). Valid values include: `STATEFUL` or `STATELESS`.
   late final pulumi.Output<String> type;
+
   /// String token used when updating the rule group.
   late final pulumi.Output<String> updateToken;
 
@@ -2647,21 +2660,43 @@ class RuleGroup extends pulumi.CustomResource {
     RuleGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkfirewall/ruleGroup:RuleGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:networkfirewall/ruleGroup:RuleGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     capacity = registerOutput<int>('capacity');
     description = registerOutput<String?>('description');
-    encryptionConfiguration = registerOutput<RuleGroupEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleGroupEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<RuleGroupEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RuleGroupEncryptionConfiguration.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    ruleGroup = registerOutput<RuleGroupRuleGroup>('ruleGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleGroupRuleGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleGroup = registerOutput<RuleGroupRuleGroup>(
+      'ruleGroup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuleGroupRuleGroup.fromMap),
+    );
     rules = registerOutput<String?>('rules');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     updateToken = registerOutput<String>('updateToken');
   }
@@ -2685,21 +2720,43 @@ class RuleGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkfirewall/ruleGroup:RuleGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkfirewall/ruleGroup:RuleGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     capacity = registerOutput<int>('capacity');
     description = registerOutput<String?>('description');
-    encryptionConfiguration = registerOutput<RuleGroupEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleGroupEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfiguration = registerOutput<RuleGroupEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RuleGroupEncryptionConfiguration.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    ruleGroup = registerOutput<RuleGroupRuleGroup>('ruleGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleGroupRuleGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleGroup = registerOutput<RuleGroupRuleGroup>(
+      'ruleGroup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuleGroupRuleGroup.fromMap),
+    );
     rules = registerOutput<String?>('rules');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     updateToken = registerOutput<String>('updateToken');
   }
@@ -2716,13 +2773,35 @@ class RuleGroup extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     capacity = registerOutput<int>('capacity');
     description = registerOutput<String?>('description');
-    encryptionConfiguration = registerOutput<RuleGroupEncryptionConfiguration?>('encryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleGroupEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    encryptionConfiguration = registerOutput<RuleGroupEncryptionConfiguration?>(
+      'encryptionConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RuleGroupEncryptionConfiguration.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    ruleGroup = registerOutput<RuleGroupRuleGroup>('ruleGroup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleGroupRuleGroup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ruleGroup = registerOutput<RuleGroupRuleGroup>(
+      'ruleGroup',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RuleGroupRuleGroup.fromMap),
+    );
     rules = registerOutput<String?>('rules');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     updateToken = registerOutput<String>('updateToken');
   }

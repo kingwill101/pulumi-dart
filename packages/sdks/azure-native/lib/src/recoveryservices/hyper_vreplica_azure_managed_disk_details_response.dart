@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Hyper-V Managed disk details.
-class HyperVReplicaAzureManagedDiskDetailsResponse {
+class const HyperVReplicaAzureManagedDiskDetailsResponse({
   /// The disk encryption set ARM Id.
-  final pulumi.Input<String?>? diskEncryptionSetId;
+  final pulumi.Input<String?>? diskEncryptionSetId,
+
   /// The disk Id.
-  final pulumi.Input<String?>? diskId;
+  final pulumi.Input<String?>? diskId,
+
   /// The replica disk type.
-  final pulumi.Input<String?>? replicaDiskType;
+  final pulumi.Input<String?>? replicaDiskType,
+
   /// The logical sector size (in bytes), 512 by default.
-  final pulumi.Input<int?>? sectorSizeInBytes;
+  final pulumi.Input<int?>? sectorSizeInBytes,
+
   /// Seed managed disk Id.
-  final pulumi.Input<String?>? seedManagedDiskId;
+  final pulumi.Input<String?>? seedManagedDiskId,
+
   /// The disk type.
-  final pulumi.Input<String?>? targetDiskAccountType;
-
-  /// Creates a new [HyperVReplicaAzureManagedDiskDetailsResponse].
-  /// [diskEncryptionSetId] The disk encryption set ARM Id.
-  /// [diskId] The disk Id.
-  /// [replicaDiskType] The replica disk type.
-  /// [sectorSizeInBytes] The logical sector size (in bytes), 512 by default.
-  /// [seedManagedDiskId] Seed managed disk Id.
-  /// [targetDiskAccountType] The disk type.
-  const HyperVReplicaAzureManagedDiskDetailsResponse({
-    this.diskEncryptionSetId,
-    this.diskId,
-    this.replicaDiskType,
-    this.sectorSizeInBytes,
-    this.seedManagedDiskId,
-    this.targetDiskAccountType,
-  });
-
+  final pulumi.Input<String?>? targetDiskAccountType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskEncryptionSetId': ?diskEncryptionSetId,
@@ -44,14 +33,29 @@ class HyperVReplicaAzureManagedDiskDetailsResponse {
     };
   }
 
-  factory HyperVReplicaAzureManagedDiskDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return HyperVReplicaAzureManagedDiskDetailsResponse(
-      diskEncryptionSetId: (() { final guardedValue = map['diskEncryptionSetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      diskId: (() { final guardedValue = map['diskId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replicaDiskType: (() { final guardedValue = map['replicaDiskType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sectorSizeInBytes: (() { final guardedValue = map['sectorSizeInBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      seedManagedDiskId: (() { final guardedValue = map['seedManagedDiskId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetDiskAccountType: (() { final guardedValue = map['targetDiskAccountType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskEncryptionSetId: pulumi.decodeOptionalInput(
+        map['diskEncryptionSetId'],
+        pulumi.decodeString,
+      ),
+      diskId: pulumi.decodeOptionalInput(map['diskId'], pulumi.decodeString),
+      replicaDiskType: pulumi.decodeOptionalInput(
+        map['replicaDiskType'],
+        pulumi.decodeString,
+      ),
+      sectorSizeInBytes: pulumi.decodeOptionalInput(
+        map['sectorSizeInBytes'],
+        pulumi.decodeInt,
+      ),
+      seedManagedDiskId: pulumi.decodeOptionalInput(
+        map['seedManagedDiskId'],
+        pulumi.decodeString,
+      ),
+      targetDiskAccountType: pulumi.decodeOptionalInput(
+        map['targetDiskAccountType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

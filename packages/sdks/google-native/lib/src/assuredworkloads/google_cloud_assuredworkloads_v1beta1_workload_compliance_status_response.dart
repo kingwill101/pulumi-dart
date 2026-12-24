@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the Compliance Status of this workload
-class GoogleCloudAssuredworkloadsV1beta1WorkloadComplianceStatusResponse {
+class const GoogleCloudAssuredworkloadsV1beta1WorkloadComplianceStatusResponse({
   /// Number of current resource violations which are not acknowledged.
-  final pulumi.Input<int> acknowledgedResourceViolationCount;
+  required final pulumi.Input<int> acknowledgedResourceViolationCount,
+
   /// Number of current orgPolicy violations which are acknowledged.
-  final pulumi.Input<int> acknowledgedViolationCount;
+  required final pulumi.Input<int> acknowledgedViolationCount,
+
   /// Number of current resource violations which are acknowledged.
-  final pulumi.Input<int> activeResourceViolationCount;
+  required final pulumi.Input<int> activeResourceViolationCount,
+
   /// Number of current orgPolicy violations which are not acknowledged.
-  final pulumi.Input<int> activeViolationCount;
-
-  /// Creates a new [GoogleCloudAssuredworkloadsV1beta1WorkloadComplianceStatusResponse].
-  /// [acknowledgedResourceViolationCount] Number of current resource violations which are not acknowledged.
-  /// [acknowledgedViolationCount] Number of current orgPolicy violations which are acknowledged.
-  /// [activeResourceViolationCount] Number of current resource violations which are acknowledged.
-  /// [activeViolationCount] Number of current orgPolicy violations which are not acknowledged.
-  const GoogleCloudAssuredworkloadsV1beta1WorkloadComplianceStatusResponse({
-    required this.acknowledgedResourceViolationCount,
-    required this.acknowledgedViolationCount,
-    required this.activeResourceViolationCount,
-    required this.activeViolationCount,
-  });
-
+  required final pulumi.Input<int> activeViolationCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acknowledgedResourceViolationCount': acknowledgedResourceViolationCount,
@@ -34,12 +25,24 @@ class GoogleCloudAssuredworkloadsV1beta1WorkloadComplianceStatusResponse {
     };
   }
 
-  factory GoogleCloudAssuredworkloadsV1beta1WorkloadComplianceStatusResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAssuredworkloadsV1beta1WorkloadComplianceStatusResponse(
-      acknowledgedResourceViolationCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['acknowledgedResourceViolationCount'])),
-      acknowledgedViolationCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['acknowledgedViolationCount'])),
-      activeResourceViolationCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['activeResourceViolationCount'])),
-      activeViolationCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['activeViolationCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acknowledgedResourceViolationCount: pulumi.decodeInput(
+        map['acknowledgedResourceViolationCount'],
+        pulumi.decodeInt,
+      ),
+      acknowledgedViolationCount: pulumi.decodeInput(
+        map['acknowledgedViolationCount'],
+        pulumi.decodeInt,
+      ),
+      activeResourceViolationCount: pulumi.decodeInput(
+        map['activeResourceViolationCount'],
+        pulumi.decodeInt,
+      ),
+      activeViolationCount: pulumi.decodeInput(
+        map['activeViolationCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

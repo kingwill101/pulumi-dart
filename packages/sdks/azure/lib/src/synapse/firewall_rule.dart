@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_rule_args.dart';
 import 'firewall_rule_state.dart';
 
@@ -392,10 +393,13 @@ class FirewallRule extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** The Azure feature `Allow access to Azure services` requires the `name` to be `AllowAllWindowsAzureIps`.
   late final pulumi.Output<String> endIpAddress;
+
   /// The Name of the firewall rule. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The starting IP address to allow through the firewall for this rule.
   late final pulumi.Output<String> startIpAddress;
+
   /// The ID of the Synapse Workspace on which to create the Firewall Rule. Changing this forces a new resource to be created.
   late final pulumi.Output<String> synapseWorkspaceId;
 
@@ -408,11 +412,11 @@ class FirewallRule extends pulumi.CustomResource {
     FirewallRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:synapse/firewallRule:FirewallRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:synapse/firewallRule:FirewallRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     endIpAddress = registerOutput<String>('endIpAddress');
     this.name = registerOutput<String>('name');
     startIpAddress = registerOutput<String>('startIpAddress');
@@ -438,11 +442,11 @@ class FirewallRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:synapse/firewallRule:FirewallRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:synapse/firewallRule:FirewallRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     endIpAddress = registerOutput<String>('endIpAddress');
     this.name = registerOutput<String>('name');
     startIpAddress = registerOutput<String>('startIpAddress');
@@ -459,7 +463,7 @@ class FirewallRule extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     endIpAddress = registerOutput<String>('endIpAddress');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     startIpAddress = registerOutput<String>('startIpAddress');
     synapseWorkspaceId = registerOutput<String>('synapseWorkspaceId');
   }

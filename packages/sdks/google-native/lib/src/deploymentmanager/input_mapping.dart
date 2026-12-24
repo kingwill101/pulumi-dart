@@ -1,46 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'input_mapping_location.dart';
 
 /// InputMapping creates a 'virtual' property that will be injected into the properties before sending the request to the underlying API.
-class InputMapping {
+class const InputMapping({
   /// The name of the field that is going to be injected.
-  final pulumi.Input<String?>? fieldName;
+  final pulumi.Input<String?>? fieldName,
+
   /// The location where this mapping applies.
-  final pulumi.Input<InputMappingLocation?>? location;
+  final pulumi.Input<InputMappingLocation?>? location,
+
   /// Regex to evaluate on method to decide if input applies.
-  final pulumi.Input<String?>? methodMatch;
+  final pulumi.Input<String?>? methodMatch,
+
   /// A jsonPath expression to select an element.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [InputMapping].
-  /// [fieldName] The name of the field that is going to be injected.
-  /// [location] The location where this mapping applies.
-  /// [methodMatch] Regex to evaluate on method to decide if input applies.
-  /// [value] A jsonPath expression to select an element.
-  const InputMapping({
-    this.fieldName,
-    this.location,
-    this.methodMatch,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fieldName': ?fieldName,
-      'location': ?pulumi.Input.mapOptionalInputValue<InputMappingLocation, String>(location, (value) => value.wireValue),
+      'location':
+          ?pulumi.Input.mapOptionalInputValue<InputMappingLocation, String>(
+            location,
+            (value) => value.wireValue,
+          ),
       'methodMatch': ?methodMatch,
       'value': ?value,
     };
   }
 
-  factory InputMapping.fromMap(Map<String, dynamic> map) {
-    return InputMapping(
-      fieldName: (() { final guardedValue = map['fieldName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(InputMappingLocation.fromValue(guardedValue as String)); })(),
-      methodMatch: (() { final guardedValue = map['methodMatch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fieldName: pulumi.decodeOptionalInput(
+        map['fieldName'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeEnumOptionalInput(
+        map['location'],
+        InputMappingLocation.fromValue,
+      ),
+      methodMatch: pulumi.decodeOptionalInput(
+        map['methodMatch'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

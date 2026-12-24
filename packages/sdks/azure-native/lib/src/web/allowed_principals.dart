@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration settings of the Azure Active Directory allowed principals.
-class AllowedPrincipals {
+class const AllowedPrincipals({
   /// The list of the allowed groups.
-  final pulumi.Input<List<String>?>? groups;
+  final pulumi.Input<List<String>?>? groups,
+
   /// The list of the allowed identities.
-  final pulumi.Input<List<String>?>? identities;
-
-  /// Creates a new [AllowedPrincipals].
-  /// [groups] The list of the allowed groups.
-  /// [identities] The list of the allowed identities.
-  const AllowedPrincipals({
-    this.groups,
-    this.identities,
-  });
-
+  final pulumi.Input<List<String>?>? identities,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groups': ?groups,
-      'identities': ?identities,
-    };
+    return <String, dynamic>{'groups': ?groups, 'identities': ?identities};
   }
 
-  factory AllowedPrincipals.fromMap(Map<String, dynamic> map) {
-    return AllowedPrincipals(
-      groups: (() { final guardedValue = map['groups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      identities: (() { final guardedValue = map['identities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groups: pulumi.decodeOptionalInput(
+        map['groups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      identities: pulumi.decodeOptionalInput(
+        map['identities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

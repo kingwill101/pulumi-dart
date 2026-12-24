@@ -2,66 +2,48 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PagesProjectLatestDeploymentSourceConfig {
+class const PagesProjectLatestDeploymentSourceConfig({
   /// Whether to enable automatic deployments when pushing to the source repository.
   /// When disabled, no deployments (production or preview) will be triggered automatically.
-  final pulumi.Input<bool?>? deploymentsEnabled;
+  final pulumi.Input<bool?>? deploymentsEnabled,
+
   /// The owner of the repository.
-  final pulumi.Input<String?>? owner;
+  final pulumi.Input<String?>? owner,
+
   /// The owner ID of the repository.
-  final pulumi.Input<String?>? ownerId;
+  final pulumi.Input<String?>? ownerId,
+
   /// A list of paths that should be excluded from triggering a preview deployment. Wildcard syntax (`*`) is supported.
-  final pulumi.Input<List<String>?>? pathExcludes;
+  final pulumi.Input<List<String>?>? pathExcludes,
+
   /// A list of paths that should be watched to trigger a preview deployment. Wildcard syntax (`*`) is supported.
-  final pulumi.Input<List<String>?>? pathIncludes;
+  final pulumi.Input<List<String>?>? pathIncludes,
+
   /// Whether to enable PR comments.
-  final pulumi.Input<bool?>? prCommentsEnabled;
+  final pulumi.Input<bool?>? prCommentsEnabled,
+
   /// A list of branches that should not trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `previewDeploymentSetting` set to `custom`.
-  final pulumi.Input<List<String>?>? previewBranchExcludes;
+  final pulumi.Input<List<String>?>? previewBranchExcludes,
+
   /// A list of branches that should trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `previewDeploymentSetting` set to `custom`.
-  final pulumi.Input<List<String>?>? previewBranchIncludes;
+  final pulumi.Input<List<String>?>? previewBranchIncludes,
+
   /// Controls whether commits to preview branches trigger a preview deployment.
   /// Available values: "all", "none", "custom".
-  final pulumi.Input<String?>? previewDeploymentSetting;
+  final pulumi.Input<String?>? previewDeploymentSetting,
+
   /// The production branch of the repository.
-  final pulumi.Input<String?>? productionBranch;
+  final pulumi.Input<String?>? productionBranch,
+
   /// Whether to trigger a production deployment on commits to the production branch.
-  final pulumi.Input<bool?>? productionDeploymentsEnabled;
+  final pulumi.Input<bool?>? productionDeploymentsEnabled,
+
   /// The ID of the repository.
-  final pulumi.Input<String?>? repoId;
+  final pulumi.Input<String?>? repoId,
+
   /// The name of the repository.
-  final pulumi.Input<String?>? repoName;
-
-  /// Creates a new [PagesProjectLatestDeploymentSourceConfig].
-  /// [deploymentsEnabled] Whether to enable automatic deployments when pushing to the source repository.
-  /// [owner] The owner of the repository.
-  /// [ownerId] The owner ID of the repository.
-  /// [pathExcludes] A list of paths that should be excluded from triggering a preview deployment. Wildcard syntax (`*`) is supported.
-  /// [pathIncludes] A list of paths that should be watched to trigger a preview deployment. Wildcard syntax (`*`) is supported.
-  /// [prCommentsEnabled] Whether to enable PR comments.
-  /// [previewBranchExcludes] A list of branches that should not trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `previewDeploymentSetting` set to `custom`.
-  /// [previewBranchIncludes] A list of branches that should trigger a preview deployment. Wildcard syntax (`*`) is supported. Must be used with `previewDeploymentSetting` set to `custom`.
-  /// [previewDeploymentSetting] Controls whether commits to preview branches trigger a preview deployment.
-  /// [productionBranch] The production branch of the repository.
-  /// [productionDeploymentsEnabled] Whether to trigger a production deployment on commits to the production branch.
-  /// [repoId] The ID of the repository.
-  /// [repoName] The name of the repository.
-  const PagesProjectLatestDeploymentSourceConfig({
-    this.deploymentsEnabled,
-    this.owner,
-    this.ownerId,
-    this.pathExcludes,
-    this.pathIncludes,
-    this.prCommentsEnabled,
-    this.previewBranchExcludes,
-    this.previewBranchIncludes,
-    this.previewDeploymentSetting,
-    this.productionBranch,
-    this.productionDeploymentsEnabled,
-    this.repoId,
-    this.repoName,
-  });
-
+  final pulumi.Input<String?>? repoName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deploymentsEnabled': ?deploymentsEnabled,
@@ -80,21 +62,51 @@ class PagesProjectLatestDeploymentSourceConfig {
     };
   }
 
-  factory PagesProjectLatestDeploymentSourceConfig.fromMap(Map<String, dynamic> map) {
-    return PagesProjectLatestDeploymentSourceConfig(
-      deploymentsEnabled: (() { final guardedValue = map['deploymentsEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      owner: (() { final guardedValue = map['owner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ownerId: (() { final guardedValue = map['ownerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pathExcludes: (() { final guardedValue = map['pathExcludes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      pathIncludes: (() { final guardedValue = map['pathIncludes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      prCommentsEnabled: (() { final guardedValue = map['prCommentsEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      previewBranchExcludes: (() { final guardedValue = map['previewBranchExcludes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      previewBranchIncludes: (() { final guardedValue = map['previewBranchIncludes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      previewDeploymentSetting: (() { final guardedValue = map['previewDeploymentSetting']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      productionBranch: (() { final guardedValue = map['productionBranch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      productionDeploymentsEnabled: (() { final guardedValue = map['productionDeploymentsEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      repoId: (() { final guardedValue = map['repoId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repoName: (() { final guardedValue = map['repoName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentsEnabled: pulumi.decodeOptionalInput(
+        map['deploymentsEnabled'],
+        pulumi.decodeBool,
+      ),
+      owner: pulumi.decodeOptionalInput(map['owner'], pulumi.decodeString),
+      ownerId: pulumi.decodeOptionalInput(map['ownerId'], pulumi.decodeString),
+      pathExcludes: pulumi.decodeOptionalInput(
+        map['pathExcludes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      pathIncludes: pulumi.decodeOptionalInput(
+        map['pathIncludes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      prCommentsEnabled: pulumi.decodeOptionalInput(
+        map['prCommentsEnabled'],
+        pulumi.decodeBool,
+      ),
+      previewBranchExcludes: pulumi.decodeOptionalInput(
+        map['previewBranchExcludes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      previewBranchIncludes: pulumi.decodeOptionalInput(
+        map['previewBranchIncludes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      previewDeploymentSetting: pulumi.decodeOptionalInput(
+        map['previewDeploymentSetting'],
+        pulumi.decodeString,
+      ),
+      productionBranch: pulumi.decodeOptionalInput(
+        map['productionBranch'],
+        pulumi.decodeString,
+      ),
+      productionDeploymentsEnabled: pulumi.decodeOptionalInput(
+        map['productionDeploymentsEnabled'],
+        pulumi.decodeBool,
+      ),
+      repoId: pulumi.decodeOptionalInput(map['repoId'], pulumi.decodeString),
+      repoName: pulumi.decodeOptionalInput(
+        map['repoName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

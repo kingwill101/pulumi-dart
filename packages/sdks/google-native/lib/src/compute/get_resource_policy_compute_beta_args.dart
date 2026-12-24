@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getResourcePolicy.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_resource_policy_compute_beta_args_doc}
-class GetResourcePolicyComputeBetaArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-  final pulumi.Input<String> resourcePolicy;
-
-  /// Creates a new [GetResourcePolicyComputeBetaArgs].
-  /// [project] Optional.
-  /// [region] Required.
-  /// [resourcePolicy] Required.
-  const GetResourcePolicyComputeBetaArgs({
-    this.project,
-    required this.region,
-    required this.resourcePolicy,
-  });
-
+class const GetResourcePolicyComputeBetaArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+  required final pulumi.Input<String> resourcePolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -29,11 +19,14 @@ class GetResourcePolicyComputeBetaArgs {
     };
   }
 
-  factory GetResourcePolicyComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetResourcePolicyComputeBetaArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      resourcePolicy: pulumi.Input.fromValue(map['resourcePolicy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      resourcePolicy: pulumi.decodeInput(
+        map['resourcePolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

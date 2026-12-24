@@ -1,55 +1,58 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_runtime_reference_response.dart';
 import 'parameter_specification_response.dart';
 
 /// Linked service for Twilio.
-class TwilioLinkedServiceResponse {
+class const TwilioLinkedServiceResponse({
   /// List of tags that can be used for describing the linked service.
-  final pulumi.Input<List<dynamic>?>? annotations;
+  final pulumi.Input<List<dynamic>?>? annotations,
+
   /// The integration runtime reference.
-  final pulumi.Input<IntegrationRuntimeReferenceResponse?>? connectVia;
+  final pulumi.Input<IntegrationRuntimeReferenceResponse?>? connectVia,
+
   /// Linked service description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Parameters for linked service.
-  final pulumi.Input<Map<String, ParameterSpecificationResponse>?>? parameters;
+  final pulumi.Input<Map<String, ParameterSpecificationResponse>?>? parameters,
+
   /// The auth token of Twilio service.
-  final pulumi.Input<dynamic> password;
+  required final pulumi.Input<dynamic> password,
+
   /// Type of linked service.
   /// Expected value is 'Twilio'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The Account SID of Twilio service. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic> userName;
+  required final pulumi.Input<dynamic> userName,
+
   /// Version of the linked service.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [TwilioLinkedServiceResponse].
-  /// [annotations] List of tags that can be used for describing the linked service.
-  /// [connectVia] The integration runtime reference.
-  /// [description] Linked service description.
-  /// [parameters] Parameters for linked service.
-  /// [password] The auth token of Twilio service.
-  /// [type] Type of linked service.
-  /// [userName] The Account SID of Twilio service. Type: string (or Expression with resultType string).
-  /// [version] Version of the linked service.
-  const TwilioLinkedServiceResponse({
-    this.annotations,
-    this.connectVia,
-    this.description,
-    this.parameters,
-    required this.password,
-    required this.type,
-    required this.userName,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
-      'connectVia': ?pulumi.Input.mapOptionalInputValue<IntegrationRuntimeReferenceResponse, Map<String, dynamic>>(connectVia, (value) => value.toMap()),
+      'connectVia':
+          ?pulumi.Input.mapOptionalInputValue<
+            IntegrationRuntimeReferenceResponse,
+            Map<String, dynamic>
+          >(connectVia, (value) => value.toMap()),
       'description': ?description,
-      'parameters': ?pulumi.Input.mapOptionalInputValue<Map<String, ParameterSpecificationResponse>, Map<String, Map<String, dynamic>>>(parameters, (value) => pulumi.Input.encodeMapValues<ParameterSpecificationResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'parameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, ParameterSpecificationResponse>,
+            Map<String, Map<String, dynamic>>
+          >(
+            parameters,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  ParameterSpecificationResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'password': password,
       'type': type,
       'userName': userName,
@@ -57,16 +60,31 @@ class TwilioLinkedServiceResponse {
     };
   }
 
-  factory TwilioLinkedServiceResponse.fromMap(Map<String, dynamic> map) {
-    return TwilioLinkedServiceResponse(
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      connectVia: (() { final guardedValue = map['connectVia']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IntegrationRuntimeReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ParameterSpecificationResponse>(guardedValue, (value) => ParameterSpecificationResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      password: pulumi.Input.fromValue(map['password']),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      userName: pulumi.Input.fromValue(map['userName']),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      connectVia: pulumi.decodeOptionalObjectInput(
+        map['connectVia'],
+        IntegrationRuntimeReferenceResponse.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => pulumi.decodeObjectMap(
+          value,
+          ParameterSpecificationResponse.fromMap,
+        ),
+      ),
+      password: pulumi.decodeInput(map['password'], (value) => value),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      userName: pulumi.decodeInput(map['userName'], (value) => value),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

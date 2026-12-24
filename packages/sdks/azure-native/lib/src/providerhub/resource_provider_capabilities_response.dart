@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResourceProviderCapabilitiesResponse {
+class const ResourceProviderCapabilitiesResponse({
   /// The effect.
-  final pulumi.Input<String> effect;
+  required final pulumi.Input<String> effect,
+
   /// The quota id.
-  final pulumi.Input<String> quotaId;
+  required final pulumi.Input<String> quotaId,
+
   /// The required features.
-  final pulumi.Input<List<String>?>? requiredFeatures;
-
-  /// Creates a new [ResourceProviderCapabilitiesResponse].
-  /// [effect] The effect.
-  /// [quotaId] The quota id.
-  /// [requiredFeatures] The required features.
-  const ResourceProviderCapabilitiesResponse({
-    required this.effect,
-    required this.quotaId,
-    this.requiredFeatures,
-  });
-
+  final pulumi.Input<List<String>?>? requiredFeatures,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'effect': effect,
@@ -28,11 +20,14 @@ class ResourceProviderCapabilitiesResponse {
     };
   }
 
-  factory ResourceProviderCapabilitiesResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceProviderCapabilitiesResponse(
-      effect: pulumi.Input.fromValue(map['effect'] as String),
-      quotaId: pulumi.Input.fromValue(map['quotaId'] as String),
-      requiredFeatures: (() { final guardedValue = map['requiredFeatures']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      effect: pulumi.decodeInput(map['effect'], pulumi.decodeString),
+      quotaId: pulumi.decodeInput(map['quotaId'], pulumi.decodeString),
+      requiredFeatures: pulumi.decodeOptionalInput(
+        map['requiredFeatures'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

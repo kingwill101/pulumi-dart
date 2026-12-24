@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProviderMonitorSetting.
 /// {@endtemplate}
 /// {@macro pulumi_providerhub_get_provider_monitor_setting_args_doc}
-class GetProviderMonitorSettingArgs {
+class const GetProviderMonitorSettingArgs({
   /// The name of the provider monitor setting.
-  final pulumi.Input<String> providerMonitorSettingName;
+  required final pulumi.Input<String> providerMonitorSettingName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetProviderMonitorSettingArgs].
-  /// [providerMonitorSettingName] The name of the provider monitor setting.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetProviderMonitorSettingArgs({
-    required this.providerMonitorSettingName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'providerMonitorSettingName': providerMonitorSettingName,
@@ -27,10 +20,16 @@ class GetProviderMonitorSettingArgs {
     };
   }
 
-  factory GetProviderMonitorSettingArgs.fromMap(Map<String, dynamic> map) {
-    return GetProviderMonitorSettingArgs(
-      providerMonitorSettingName: pulumi.Input.fromValue(map['providerMonitorSettingName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      providerMonitorSettingName: pulumi.decodeInput(
+        map['providerMonitorSettingName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

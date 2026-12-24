@@ -2,27 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterGkeAutoUpgradeConfig {
+class const ClusterGkeAutoUpgradeConfig({
   /// The selected patch mode.
   /// Accepted values are:
   /// * ACCELERATED: Upgrades to the latest available patch version in a given minor and release channel.
-  final pulumi.Input<String> patchMode;
-
-  /// Creates a new [ClusterGkeAutoUpgradeConfig].
-  /// [patchMode] The selected patch mode.
-  const ClusterGkeAutoUpgradeConfig({
-    required this.patchMode,
-  });
-
+  required final pulumi.Input<String> patchMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'patchMode': patchMode,
-    };
+    return <String, dynamic>{'patchMode': patchMode};
   }
 
-  factory ClusterGkeAutoUpgradeConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterGkeAutoUpgradeConfig(
-      patchMode: pulumi.Input.fromValue(map['patchMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      patchMode: pulumi.decodeInput(map['patchMode'], pulumi.decodeString),
     );
   }
 }

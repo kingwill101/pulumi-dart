@@ -1,14 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'note_iam_member_condition.dart';
 
 /// {@template pulumi_containeranalysis_note_iam_member_note_iam_member_args_doc}
 /// The set of arguments for NoteIamMember.
 /// {@endtemplate}
 /// {@macro pulumi_containeranalysis_note_iam_member_note_iam_member_args_doc}
-class NoteIamMemberArgs {
-  final pulumi.Input<NoteIamMemberCondition?>? condition;
+class const NoteIamMemberArgs({
+  final pulumi.Input<NoteIamMemberCondition?>? condition,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -21,34 +23,27 @@ class NoteIamMemberArgs {
   /// * **projectEditor:projectid**: Editors of the given project. For example, "projectEditor:my-example-project"
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **Federated identities**: One or more federated identities in a workload or workforce identity pool, workload running on GKE, etc. Refer to the [Principal identifiers documentation](https://cloud.google.com/iam/docs/principal-identifiers#allow) for examples of targets and valid configuration. For example, "principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/joe@example.com"
-  final pulumi.Input<String> member;
+  required final pulumi.Input<String> member,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> note;
+  required final pulumi.Input<String> note,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The role that should be applied. Only one
   /// `gcp.containeranalysis.NoteIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String> role;
-
-  /// Creates a new [NoteIamMemberArgs].
-  /// [condition] Optional.
-  /// [member] Identities that will be granted the privilege in `role`.
-  /// [note] Used to find the parent resource to bind the IAM policy to
-  /// [project] The ID of the project in which the resource belongs.
-  /// [role] The role that should be applied. Only one
-  const NoteIamMemberArgs({
-    this.condition,
-    required this.member,
-    required this.note,
-    this.project,
-    required this.role,
-  });
-
+  required final pulumi.Input<String> role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': ?pulumi.Input.mapOptionalInputValue<NoteIamMemberCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            NoteIamMemberCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'member': member,
       'note': note,
       'project': ?project,
@@ -56,13 +51,16 @@ class NoteIamMemberArgs {
     };
   }
 
-  factory NoteIamMemberArgs.fromMap(Map<String, dynamic> map) {
-    return NoteIamMemberArgs(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(NoteIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      member: pulumi.Input.fromValue(map['member'] as String),
-      note: pulumi.Input.fromValue(map['note'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: pulumi.Input.fromValue(map['role'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        NoteIamMemberCondition.fromMap,
+      ),
+      member: pulumi.decodeInput(map['member'], pulumi.decodeString),
+      note: pulumi.decodeInput(map['note'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
     );
   }
 }

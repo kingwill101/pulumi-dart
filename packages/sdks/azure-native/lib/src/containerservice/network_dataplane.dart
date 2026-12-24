@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Network dataplane used in the Kubernetes cluster.
-enum NetworkDataplane implements pulumi.PulumiEnum<String> {
+enum NetworkDataplane(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAzure("azure"),
   valueCilium("cilium");
 
-  const NetworkDataplane(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NetworkDataplane fromValue(String value) {
-    for (final item in NetworkDataplane.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NetworkDataplane value: $value');
-  }
+  static NetworkDataplane fromValue(String value) => switch (value) {
+    "azure" => .valueAzure,
+    "cilium" => .valueCilium,
+    _ => throw ArgumentError('Unknown NetworkDataplane value: $value'),
+  };
 }

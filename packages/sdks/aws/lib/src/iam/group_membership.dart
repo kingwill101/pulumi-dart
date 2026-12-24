@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'group_membership_args.dart';
 import 'group_membership_state.dart';
 
@@ -236,8 +237,10 @@ import 'group_membership_state.dart';
 class GroupMembership extends pulumi.CustomResource {
   /// The IAM Group name to attach the list of `users` to
   late final pulumi.Output<String> group;
+
   /// The name to identify the Group Membership
   late final pulumi.Output<String> name;
+
   /// A list of IAM User names to associate with the Group
   late final pulumi.Output<List<String>> users;
 
@@ -250,14 +253,20 @@ class GroupMembership extends pulumi.CustomResource {
     GroupMembershipArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/groupMembership:GroupMembership',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:iam/groupMembership:GroupMembership',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     group = registerOutput<String>('group');
     this.name = registerOutput<String>('name');
-    users = registerOutput<List<String>>('users', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    users = registerOutput<List<String>>(
+      'users',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [GroupMembership] resource's state with the given [name] and [id].
@@ -279,14 +288,20 @@ class GroupMembership extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/groupMembership:GroupMembership',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:iam/groupMembership:GroupMembership',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     group = registerOutput<String>('group');
     this.name = registerOutput<String>('name');
-    users = registerOutput<List<String>>('users', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    users = registerOutput<List<String>>(
+      'users',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [GroupMembership] resource.
@@ -299,7 +314,13 @@ class GroupMembership extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     group = registerOutput<String>('group');
-    this.name = registerOutput<String>('name');
-    users = registerOutput<List<String>>('users', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    users = registerOutput<List<String>>(
+      'users',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

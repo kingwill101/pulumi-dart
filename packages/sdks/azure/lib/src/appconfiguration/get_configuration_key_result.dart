@@ -1,54 +1,37 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getConfigurationKey.
-class GetConfigurationKeyResult {
-  final String? configurationStoreId;
+class const GetConfigurationKeyResult({
+  final String? configurationStoreId,
+
   /// The content type of the App Configuration Key.
-  final String? contentType;
+  final String? contentType,
+
   /// The ETag of the key.
-  final String? etag;
+  final String? etag,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? key;
-  final String? label;
+  final String? id,
+  final String? key,
+  final String? label,
+
   /// Is this App Configuration Key be Locked to prevent changes.
-  final bool? locked;
+  final bool? locked,
+
   /// A mapping of tags assigned to the resource.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The type of the App Configuration Key. It can either be `kv` (simple [key/value](https://docs.microsoft.com/azure/azure-app-configuration/concept-key-value)) or `vault` (where the value is a reference to a [Key Vault Secret](https://azure.microsoft.com/en-gb/services/key-vault/).
-  final String? type;
+  final String? type,
+
   /// The value of the App Configuration Key.
-  final String? value;
+  final String? value,
+
   /// The ID of the vault secret this App Configuration Key refers to, when `type` is `vault`.
-  final String? vaultKeyReference;
-
-  /// Creates a new [GetConfigurationKeyResult].
-  /// [configurationStoreId] Optional.
-  /// [contentType] The content type of the App Configuration Key.
-  /// [etag] The ETag of the key.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [key] Optional.
-  /// [label] Optional.
-  /// [locked] Is this App Configuration Key be Locked to prevent changes.
-  /// [tags] A mapping of tags assigned to the resource.
-  /// [type] The type of the App Configuration Key. It can either be `kv` (simple [key/value](https://docs.microsoft.com/azure/azure-app-configuration/concept-key-value)) or `vault` (where the value is a reference to a [Key Vault Secret](https://azure.microsoft.com/en-gb/services/key-vault/).
-  /// [value] The value of the App Configuration Key.
-  /// [vaultKeyReference] The ID of the vault secret this App Configuration Key refers to, when `type` is `vault`.
-  const GetConfigurationKeyResult({
-    this.configurationStoreId,
-    this.contentType,
-    this.etag,
-    this.id,
-    this.key,
-    this.label,
-    this.locked,
-    this.tags,
-    this.type,
-    this.value,
-    this.vaultKeyReference,
-  });
-
+  final String? vaultKeyReference,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationStoreId': ?configurationStoreId,
@@ -65,19 +48,31 @@ class GetConfigurationKeyResult {
     };
   }
 
-  factory GetConfigurationKeyResult.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationKeyResult(
-      configurationStoreId: (() { final guardedValue = map['configurationStoreId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      contentType: (() { final guardedValue = map['contentType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      locked: (() { final guardedValue = map['locked']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vaultKeyReference: (() { final guardedValue = map['vaultKeyReference']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationStoreId: pulumi.decodeOptional(
+        map['configurationStoreId'],
+        pulumi.decodeString,
+      ),
+      contentType: pulumi.decodeOptional(
+        map['contentType'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      key: pulumi.decodeOptional(map['key'], pulumi.decodeString),
+      label: pulumi.decodeOptional(map['label'], pulumi.decodeString),
+      locked: pulumi.decodeOptional(map['locked'], pulumi.decodeBool),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptional(map['value'], pulumi.decodeString),
+      vaultKeyReference: pulumi.decodeOptional(
+        map['vaultKeyReference'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

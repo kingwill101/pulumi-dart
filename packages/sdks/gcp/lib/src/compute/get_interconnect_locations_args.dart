@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInterconnectLocations.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_interconnect_locations_get_interconnect_locations_args_doc}
-class GetInterconnectLocationsArgs {
+class const GetInterconnectLocationsArgs({
   /// The project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetInterconnectLocationsArgs].
-  /// [project] The project in which the resource belongs. If it
-  const GetInterconnectLocationsArgs({
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-    };
+    return <String, dynamic>{'project': ?project};
   }
 
-  factory GetInterconnectLocationsArgs.fromMap(Map<String, dynamic> map) {
-    return GetInterconnectLocationsArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkInterfaceTapConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_network_interface_tap_configuration_args_doc}
-class GetNetworkInterfaceTapConfigurationArgs {
+class const GetNetworkInterfaceTapConfigurationArgs({
   /// The name of the network interface.
-  final pulumi.Input<String> networkInterfaceName;
+  required final pulumi.Input<String> networkInterfaceName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the tap configuration.
-  final pulumi.Input<String> tapConfigurationName;
-
-  /// Creates a new [GetNetworkInterfaceTapConfigurationArgs].
-  /// [networkInterfaceName] The name of the network interface.
-  /// [resourceGroupName] The name of the resource group.
-  /// [tapConfigurationName] The name of the tap configuration.
-  const GetNetworkInterfaceTapConfigurationArgs({
-    required this.networkInterfaceName,
-    required this.resourceGroupName,
-    required this.tapConfigurationName,
-  });
-
+  required final pulumi.Input<String> tapConfigurationName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkInterfaceName': networkInterfaceName,
@@ -32,11 +24,20 @@ class GetNetworkInterfaceTapConfigurationArgs {
     };
   }
 
-  factory GetNetworkInterfaceTapConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkInterfaceTapConfigurationArgs(
-      networkInterfaceName: pulumi.Input.fromValue(map['networkInterfaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tapConfigurationName: pulumi.Input.fromValue(map['tapConfigurationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkInterfaceName: pulumi.decodeInput(
+        map['networkInterfaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tapConfigurationName: pulumi.decodeInput(
+        map['tapConfigurationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

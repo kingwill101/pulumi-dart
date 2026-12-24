@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreMemoryStrategyConfigurationReflection {
+class const AgentcoreMemoryStrategyConfigurationReflection({
   /// Additional text to append to the model prompt for reflection processing.
-  final pulumi.Input<String> appendToPrompt;
+  required final pulumi.Input<String> appendToPrompt,
+
   /// ID of the foundation model to use for reflection processing.
-  final pulumi.Input<String> modelId;
+  required final pulumi.Input<String> modelId,
+
   /// Namespace templates for episodic reflection. Can be less nested than the episodic namespaces.
-  final pulumi.Input<List<String>> namespaceTemplates;
-
-  /// Creates a new [AgentcoreMemoryStrategyConfigurationReflection].
-  /// [appendToPrompt] Additional text to append to the model prompt for reflection processing.
-  /// [modelId] ID of the foundation model to use for reflection processing.
-  /// [namespaceTemplates] Namespace templates for episodic reflection. Can be less nested than the episodic namespaces.
-  const AgentcoreMemoryStrategyConfigurationReflection({
-    required this.appendToPrompt,
-    required this.modelId,
-    required this.namespaceTemplates,
-  });
-
+  required final pulumi.Input<List<String>> namespaceTemplates,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appendToPrompt': appendToPrompt,
@@ -28,11 +20,17 @@ class AgentcoreMemoryStrategyConfigurationReflection {
     };
   }
 
-  factory AgentcoreMemoryStrategyConfigurationReflection.fromMap(Map<String, dynamic> map) {
-    return AgentcoreMemoryStrategyConfigurationReflection(
-      appendToPrompt: pulumi.Input.fromValue(map['appendToPrompt'] as String),
-      modelId: pulumi.Input.fromValue(map['modelId'] as String),
-      namespaceTemplates: pulumi.Input.fromValue((map['namespaceTemplates'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appendToPrompt: pulumi.decodeInput(
+        map['appendToPrompt'],
+        pulumi.decodeString,
+      ),
+      modelId: pulumi.decodeInput(map['modelId'], pulumi.decodeString),
+      namespaceTemplates: pulumi.decodeInput(
+        map['namespaceTemplates'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

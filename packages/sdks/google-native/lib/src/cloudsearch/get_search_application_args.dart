@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSearchApplication.
 /// {@endtemplate}
 /// {@macro pulumi_cloudsearch_v1_get_search_application_args_doc}
-class GetSearchApplicationArgs {
-  final pulumi.Input<bool?>? debugOptionsEnableDebugging;
-  final pulumi.Input<String> searchapplicationId;
-
-  /// Creates a new [GetSearchApplicationArgs].
-  /// [debugOptionsEnableDebugging] Optional.
-  /// [searchapplicationId] Required.
-  const GetSearchApplicationArgs({
-    this.debugOptionsEnableDebugging,
-    required this.searchapplicationId,
-  });
-
+class const GetSearchApplicationArgs({
+  final pulumi.Input<bool?>? debugOptionsEnableDebugging,
+  required final pulumi.Input<String> searchapplicationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'debugOptionsEnableDebugging': ?debugOptionsEnableDebugging,
@@ -25,10 +17,16 @@ class GetSearchApplicationArgs {
     };
   }
 
-  factory GetSearchApplicationArgs.fromMap(Map<String, dynamic> map) {
-    return GetSearchApplicationArgs(
-      debugOptionsEnableDebugging: (() { final guardedValue = map['debugOptionsEnableDebugging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      searchapplicationId: pulumi.Input.fromValue(map['searchapplicationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      debugOptionsEnableDebugging: pulumi.decodeOptionalInput(
+        map['debugOptionsEnableDebugging'],
+        pulumi.decodeBool,
+      ),
+      searchapplicationId: pulumi.decodeInput(
+        map['searchapplicationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

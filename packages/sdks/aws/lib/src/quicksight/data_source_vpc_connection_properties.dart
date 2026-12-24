@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSourceVpcConnectionProperties {
+class const DataSourceVpcConnectionProperties({
   /// ARN for the VPC connection.
-  final pulumi.Input<String> vpcConnectionArn;
-
-  /// Creates a new [DataSourceVpcConnectionProperties].
-  /// [vpcConnectionArn] ARN for the VPC connection.
-  const DataSourceVpcConnectionProperties({
-    required this.vpcConnectionArn,
-  });
-
+  required final pulumi.Input<String> vpcConnectionArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'vpcConnectionArn': vpcConnectionArn,
-    };
+    return <String, dynamic>{'vpcConnectionArn': vpcConnectionArn};
   }
 
-  factory DataSourceVpcConnectionProperties.fromMap(Map<String, dynamic> map) {
-    return DataSourceVpcConnectionProperties(
-      vpcConnectionArn: pulumi.Input.fromValue(map['vpcConnectionArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      vpcConnectionArn: pulumi.decodeInput(
+        map['vpcConnectionArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

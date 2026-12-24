@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DataflowGraph DataflowGraphNode Connection Output.
-class DataflowGraphConnectionOutput {
+class const DataflowGraphConnectionOutput({
   /// Name of the destination node.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [DataflowGraphConnectionOutput].
-  /// [name] Name of the destination node.
-  const DataflowGraphConnectionOutput({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory DataflowGraphConnectionOutput.fromMap(Map<String, dynamic> map) {
-    return DataflowGraphConnectionOutput(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataAccessScopeDeniedDataAccessLabelIngestionLabel {
+class const DataAccessScopeDeniedDataAccessLabelIngestionLabel({
   /// Required. The key of the ingestion label. Always required.
-  final pulumi.Input<String> ingestionLabelKey;
+  required final pulumi.Input<String> ingestionLabelKey,
+
   /// Optional. The value of the ingestion label. Optional. An object
   /// with no provided value and some key provided would match
   /// against the given key and ANY value.
-  final pulumi.Input<String?>? ingestionLabelValue;
-
-  /// Creates a new [DataAccessScopeDeniedDataAccessLabelIngestionLabel].
-  /// [ingestionLabelKey] Required. The key of the ingestion label. Always required.
-  /// [ingestionLabelValue] Optional. The value of the ingestion label. Optional. An object
-  const DataAccessScopeDeniedDataAccessLabelIngestionLabel({
-    required this.ingestionLabelKey,
-    this.ingestionLabelValue,
-  });
-
+  final pulumi.Input<String?>? ingestionLabelValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ingestionLabelKey': ingestionLabelKey,
@@ -25,10 +18,16 @@ class DataAccessScopeDeniedDataAccessLabelIngestionLabel {
     };
   }
 
-  factory DataAccessScopeDeniedDataAccessLabelIngestionLabel.fromMap(Map<String, dynamic> map) {
-    return DataAccessScopeDeniedDataAccessLabelIngestionLabel(
-      ingestionLabelKey: pulumi.Input.fromValue(map['ingestionLabelKey'] as String),
-      ingestionLabelValue: (() { final guardedValue = map['ingestionLabelValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ingestionLabelKey: pulumi.decodeInput(
+        map['ingestionLabelKey'],
+        pulumi.decodeString,
+      ),
+      ingestionLabelValue: pulumi.decodeOptionalInput(
+        map['ingestionLabelValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'endpoint_args.dart';
 import 'endpoint_authentication_option.dart';
 import 'endpoint_client_connect_options.dart';
@@ -211,54 +212,83 @@ import 'endpoint_transit_gateway_configuration.dart';
 class Endpoint extends pulumi.CustomResource {
   /// The ARN of the Client VPN endpoint.
   late final pulumi.Output<String> arn;
+
   /// Information about the authentication method to be used to authenticate clients. See `authenticationOptions` Block Reference below for details.
-  late final pulumi.Output<List<EndpointAuthenticationOption>> authenticationOptions;
+  late final pulumi.Output<List<EndpointAuthenticationOption>>
+  authenticationOptions;
+
   /// The IPv4 address range, in CIDR notation, from which to assign client IP addresses. The address range cannot overlap with the local CIDR of the VPC in which the associated subnet is located, or the routes that you add manually. The address range cannot be changed after the Client VPN endpoint has been created. The CIDR block should be /22 or greater. When `trafficIpAddressType` is set to `ipv6`, it must not be specified. Otherwise, it is required.
   late final pulumi.Output<String?> clientCidrBlock;
+
   /// The options for managing connection authorization for new client connections. See `clientConnectOptions` Block Reference below for details.
   late final pulumi.Output<EndpointClientConnectOptions> clientConnectOptions;
+
   /// Options for enabling a customizable text banner that will be displayed on AWS provided clients when a VPN session is established. See `clientLoginBannerOptions` Block Reference below for details.
-  late final pulumi.Output<EndpointClientLoginBannerOptions> clientLoginBannerOptions;
+  late final pulumi.Output<EndpointClientLoginBannerOptions>
+  clientLoginBannerOptions;
+
   /// Options for enforce administrator defined routes on devices connected through the VPN. See `clientRouteEnforcementOptions` Block Reference below for details.
-  late final pulumi.Output<EndpointClientRouteEnforcementOptions> clientRouteEnforcementOptions;
+  late final pulumi.Output<EndpointClientRouteEnforcementOptions>
+  clientRouteEnforcementOptions;
+
   /// Information about the client connection logging options. See `connectionLogOptions` Block Reference below for details.
   late final pulumi.Output<EndpointConnectionLogOptions> connectionLogOptions;
+
   /// A brief description of the Client VPN endpoint.
   late final pulumi.Output<String?> description;
+
   /// Indicates whether the client VPN session is disconnected after the maximum `sessionTimeoutHours` is reached. If `true`, users are prompted to reconnect client VPN. If `false`, client VPN attempts to reconnect automatically. The default value is `false`.
   late final pulumi.Output<bool> disconnectOnSessionTimeout;
+
   /// The DNS name to be used by clients when establishing their VPN session.
   late final pulumi.Output<String> dnsName;
+
   /// Information about the DNS servers to be used for DNS resolution. A Client VPN endpoint can have up to two DNS servers. If no DNS server is specified, the DNS address of the connecting device is used.
   late final pulumi.Output<List<String>?> dnsServers;
+
   /// IP address type for the Client VPN endpoint. Valid values are `ipv4`, `ipv6`, or `dual-stack`. Defaults to `ipv4`.
   late final pulumi.Output<String> endpointIpAddressType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The IDs of one or more security groups to apply to the target network. You must also specify the ID of the VPC that contains the security groups. Conflicts with `transitGatewayConfiguration`.
   late final pulumi.Output<List<String>> securityGroupIds;
+
   /// Specify whether to enable the self-service portal for the Client VPN endpoint. Values can be `enabled` or `disabled`. Default value is `disabled`.
   late final pulumi.Output<String?> selfServicePortal;
+
   /// The URL of the self-service portal.
   late final pulumi.Output<String> selfServicePortalUrl;
+
   /// The ARN of the ACM server certificate.
   late final pulumi.Output<String> serverCertificateArn;
+
   /// The maximum session duration is a trigger by which end-users are required to re-authenticate prior to establishing a VPN session. Default value is `24` - Valid values: `8 | 10 | 12 | 24`
   late final pulumi.Output<int?> sessionTimeoutHours;
+
   /// Indicates whether split-tunnel is enabled on VPN endpoint. Default value is `false`.
   late final pulumi.Output<bool?> splitTunnel;
+
   /// A mapping of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// IP address type for traffic within the Client VPN tunnel. Valid values are `ipv4`, `ipv6`, or `dual-stack`. Defaults to `ipv4`. When it is set to `ipv6`, `clientCidrBlock` must not be specified.
   late final pulumi.Output<String> trafficIpAddressType;
+
   /// Configuration block for associating the Client VPN endpoint with a Transit Gateway. Conflicts with `vpcId` and `securityGroupIds`. See `transitGatewayConfiguration` Block Reference below for details.
-  late final pulumi.Output<EndpointTransitGatewayConfiguration> transitGatewayConfiguration;
+  late final pulumi.Output<EndpointTransitGatewayConfiguration>
+  transitGatewayConfiguration;
+
   /// The transport protocol to be used by the VPN session. Default value is `udp`.
   late final pulumi.Output<String?> transportProtocol;
+
   /// The ID of the VPC to associate with the Client VPN endpoint. If no security group IDs are specified in the request, the default security group for the VPC is applied. Conflicts with `transitGatewayConfiguration`.
   late final pulumi.Output<String> vpcId;
+
   /// The port number for the Client VPN endpoint. Valid values are `443` and `1194`. Default value is `443`.
   late final pulumi.Output<int?> vpnPort;
 
@@ -271,34 +301,101 @@ class Endpoint extends pulumi.CustomResource {
     EndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2clientvpn/endpoint:Endpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2clientvpn/endpoint:Endpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    authenticationOptions = registerOutput<List<EndpointAuthenticationOption>>('authenticationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointAuthenticationOption>(guardedValue, (value) => EndpointAuthenticationOption.fromMap((value as Map).cast<String, dynamic>())); });
+    authenticationOptions = registerOutput<List<EndpointAuthenticationOption>>(
+      'authenticationOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EndpointAuthenticationOption.fromMap,
+        ),
+      ),
+    );
     clientCidrBlock = registerOutput<String?>('clientCidrBlock');
-    clientConnectOptions = registerOutput<EndpointClientConnectOptions>('clientConnectOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointClientConnectOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientLoginBannerOptions = registerOutput<EndpointClientLoginBannerOptions>('clientLoginBannerOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointClientLoginBannerOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientRouteEnforcementOptions = registerOutput<EndpointClientRouteEnforcementOptions>('clientRouteEnforcementOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointClientRouteEnforcementOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connectionLogOptions = registerOutput<EndpointConnectionLogOptions>('connectionLogOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointConnectionLogOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    clientConnectOptions = registerOutput<EndpointClientConnectOptions>(
+      'clientConnectOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointClientConnectOptions.fromMap,
+      ),
+    );
+    clientLoginBannerOptions = registerOutput<EndpointClientLoginBannerOptions>(
+      'clientLoginBannerOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointClientLoginBannerOptions.fromMap,
+      ),
+    );
+    clientRouteEnforcementOptions =
+        registerOutput<EndpointClientRouteEnforcementOptions>(
+          'clientRouteEnforcementOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EndpointClientRouteEnforcementOptions.fromMap,
+          ),
+        );
+    connectionLogOptions = registerOutput<EndpointConnectionLogOptions>(
+      'connectionLogOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointConnectionLogOptions.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
-    disconnectOnSessionTimeout = registerOutput<bool>('disconnectOnSessionTimeout');
+    disconnectOnSessionTimeout = registerOutput<bool>(
+      'disconnectOnSessionTimeout',
+    );
     dnsName = registerOutput<String>('dnsName');
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     endpointIpAddressType = registerOutput<String>('endpointIpAddressType');
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroupIds = registerOutput<List<String>>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     selfServicePortal = registerOutput<String?>('selfServicePortal');
     selfServicePortalUrl = registerOutput<String>('selfServicePortalUrl');
     serverCertificateArn = registerOutput<String>('serverCertificateArn');
     sessionTimeoutHours = registerOutput<int?>('sessionTimeoutHours');
     splitTunnel = registerOutput<bool?>('splitTunnel');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trafficIpAddressType = registerOutput<String>('trafficIpAddressType');
-    transitGatewayConfiguration = registerOutput<EndpointTransitGatewayConfiguration>('transitGatewayConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointTransitGatewayConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    transitGatewayConfiguration =
+        registerOutput<EndpointTransitGatewayConfiguration>(
+          'transitGatewayConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EndpointTransitGatewayConfiguration.fromMap,
+          ),
+        );
     transportProtocol = registerOutput<String?>('transportProtocol');
     vpcId = registerOutput<String>('vpcId');
     vpnPort = registerOutput<int?>('vpnPort');
@@ -323,34 +420,101 @@ class Endpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2clientvpn/endpoint:Endpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2clientvpn/endpoint:Endpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    authenticationOptions = registerOutput<List<EndpointAuthenticationOption>>('authenticationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointAuthenticationOption>(guardedValue, (value) => EndpointAuthenticationOption.fromMap((value as Map).cast<String, dynamic>())); });
+    authenticationOptions = registerOutput<List<EndpointAuthenticationOption>>(
+      'authenticationOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EndpointAuthenticationOption.fromMap,
+        ),
+      ),
+    );
     clientCidrBlock = registerOutput<String?>('clientCidrBlock');
-    clientConnectOptions = registerOutput<EndpointClientConnectOptions>('clientConnectOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointClientConnectOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientLoginBannerOptions = registerOutput<EndpointClientLoginBannerOptions>('clientLoginBannerOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointClientLoginBannerOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientRouteEnforcementOptions = registerOutput<EndpointClientRouteEnforcementOptions>('clientRouteEnforcementOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointClientRouteEnforcementOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connectionLogOptions = registerOutput<EndpointConnectionLogOptions>('connectionLogOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointConnectionLogOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    clientConnectOptions = registerOutput<EndpointClientConnectOptions>(
+      'clientConnectOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointClientConnectOptions.fromMap,
+      ),
+    );
+    clientLoginBannerOptions = registerOutput<EndpointClientLoginBannerOptions>(
+      'clientLoginBannerOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointClientLoginBannerOptions.fromMap,
+      ),
+    );
+    clientRouteEnforcementOptions =
+        registerOutput<EndpointClientRouteEnforcementOptions>(
+          'clientRouteEnforcementOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EndpointClientRouteEnforcementOptions.fromMap,
+          ),
+        );
+    connectionLogOptions = registerOutput<EndpointConnectionLogOptions>(
+      'connectionLogOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointConnectionLogOptions.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
-    disconnectOnSessionTimeout = registerOutput<bool>('disconnectOnSessionTimeout');
+    disconnectOnSessionTimeout = registerOutput<bool>(
+      'disconnectOnSessionTimeout',
+    );
     dnsName = registerOutput<String>('dnsName');
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     endpointIpAddressType = registerOutput<String>('endpointIpAddressType');
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroupIds = registerOutput<List<String>>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     selfServicePortal = registerOutput<String?>('selfServicePortal');
     selfServicePortalUrl = registerOutput<String>('selfServicePortalUrl');
     serverCertificateArn = registerOutput<String>('serverCertificateArn');
     sessionTimeoutHours = registerOutput<int?>('sessionTimeoutHours');
     splitTunnel = registerOutput<bool?>('splitTunnel');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trafficIpAddressType = registerOutput<String>('trafficIpAddressType');
-    transitGatewayConfiguration = registerOutput<EndpointTransitGatewayConfiguration>('transitGatewayConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointTransitGatewayConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    transitGatewayConfiguration =
+        registerOutput<EndpointTransitGatewayConfiguration>(
+          'transitGatewayConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EndpointTransitGatewayConfiguration.fromMap,
+          ),
+        );
     transportProtocol = registerOutput<String?>('transportProtocol');
     vpcId = registerOutput<String>('vpcId');
     vpnPort = registerOutput<int?>('vpnPort');
@@ -366,28 +530,95 @@ class Endpoint extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    authenticationOptions = registerOutput<List<EndpointAuthenticationOption>>('authenticationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointAuthenticationOption>(guardedValue, (value) => EndpointAuthenticationOption.fromMap((value as Map).cast<String, dynamic>())); });
+    authenticationOptions = registerOutput<List<EndpointAuthenticationOption>>(
+      'authenticationOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          EndpointAuthenticationOption.fromMap,
+        ),
+      ),
+    );
     clientCidrBlock = registerOutput<String?>('clientCidrBlock');
-    clientConnectOptions = registerOutput<EndpointClientConnectOptions>('clientConnectOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointClientConnectOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientLoginBannerOptions = registerOutput<EndpointClientLoginBannerOptions>('clientLoginBannerOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointClientLoginBannerOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    clientRouteEnforcementOptions = registerOutput<EndpointClientRouteEnforcementOptions>('clientRouteEnforcementOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointClientRouteEnforcementOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    connectionLogOptions = registerOutput<EndpointConnectionLogOptions>('connectionLogOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointConnectionLogOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    clientConnectOptions = registerOutput<EndpointClientConnectOptions>(
+      'clientConnectOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointClientConnectOptions.fromMap,
+      ),
+    );
+    clientLoginBannerOptions = registerOutput<EndpointClientLoginBannerOptions>(
+      'clientLoginBannerOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointClientLoginBannerOptions.fromMap,
+      ),
+    );
+    clientRouteEnforcementOptions =
+        registerOutput<EndpointClientRouteEnforcementOptions>(
+          'clientRouteEnforcementOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EndpointClientRouteEnforcementOptions.fromMap,
+          ),
+        );
+    connectionLogOptions = registerOutput<EndpointConnectionLogOptions>(
+      'connectionLogOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EndpointConnectionLogOptions.fromMap,
+      ),
+    );
     description = registerOutput<String?>('description');
-    disconnectOnSessionTimeout = registerOutput<bool>('disconnectOnSessionTimeout');
+    disconnectOnSessionTimeout = registerOutput<bool>(
+      'disconnectOnSessionTimeout',
+    );
     dnsName = registerOutput<String>('dnsName');
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     endpointIpAddressType = registerOutput<String>('endpointIpAddressType');
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroupIds = registerOutput<List<String>>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     selfServicePortal = registerOutput<String?>('selfServicePortal');
     selfServicePortalUrl = registerOutput<String>('selfServicePortalUrl');
     serverCertificateArn = registerOutput<String>('serverCertificateArn');
     sessionTimeoutHours = registerOutput<int?>('sessionTimeoutHours');
     splitTunnel = registerOutput<bool?>('splitTunnel');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trafficIpAddressType = registerOutput<String>('trafficIpAddressType');
-    transitGatewayConfiguration = registerOutput<EndpointTransitGatewayConfiguration>('transitGatewayConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EndpointTransitGatewayConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    transitGatewayConfiguration =
+        registerOutput<EndpointTransitGatewayConfiguration>(
+          'transitGatewayConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EndpointTransitGatewayConfiguration.fromMap,
+          ),
+        );
     transportProtocol = registerOutput<String?>('transportProtocol');
     vpcId = registerOutput<String>('vpcId');
     vpnPort = registerOutput<int?>('vpnPort');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_management_association_args.dart';
 import 'get_management_association_result.dart';
 import 'get_management_configuration_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetManagementAssociationResult> getManagementAssociationOutput(
   GetManagementAssociationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationsmanagement:getManagementAssociation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagementAssociationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationsmanagement:getManagementAssociation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagementAssociationResult.fromMap);
 }
 
 /// Retrieves the user ManagementConfiguration.
@@ -53,15 +56,18 @@ Future<GetManagementConfigurationResult> getManagementConfiguration(
   return GetManagementConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetManagementConfigurationResult> getManagementConfigurationOutput(
+pulumi.Output<GetManagementConfigurationResult>
+getManagementConfigurationOutput(
   GetManagementConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationsmanagement:getManagementConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagementConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationsmanagement:getManagementConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagementConfigurationResult.fromMap);
 }
 
 /// Retrieves the user solution.
@@ -86,9 +92,11 @@ pulumi.Output<GetSolutionResult> getSolutionOutput(
   GetSolutionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:operationsmanagement:getSolution',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSolutionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:operationsmanagement:getSolution',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSolutionResult.fromMap);
 }

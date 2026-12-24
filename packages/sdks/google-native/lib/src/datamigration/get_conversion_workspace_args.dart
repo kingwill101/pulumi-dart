@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConversionWorkspace.
 /// {@endtemplate}
 /// {@macro pulumi_datamigration_v1_get_conversion_workspace_args_doc}
-class GetConversionWorkspaceArgs {
-  final pulumi.Input<String> conversionWorkspaceId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetConversionWorkspaceArgs].
-  /// [conversionWorkspaceId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetConversionWorkspaceArgs({
-    required this.conversionWorkspaceId,
-    required this.location,
-    this.project,
-  });
-
+class const GetConversionWorkspaceArgs({
+  required final pulumi.Input<String> conversionWorkspaceId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'conversionWorkspaceId': conversionWorkspaceId,
@@ -29,11 +19,14 @@ class GetConversionWorkspaceArgs {
     };
   }
 
-  factory GetConversionWorkspaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetConversionWorkspaceArgs(
-      conversionWorkspaceId: pulumi.Input.fromValue(map['conversionWorkspaceId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      conversionWorkspaceId: pulumi.decodeInput(
+        map['conversionWorkspaceId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

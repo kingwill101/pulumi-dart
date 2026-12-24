@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The health status of the TPU node.
-enum NodeHealthTpuV1alpha1 implements pulumi.PulumiEnum<String> {
+enum NodeHealthTpuV1alpha1(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   healthUnspecified("HEALTH_UNSPECIFIED"),
   healthy("HEALTHY"),
   deprecatedUnhealthy("DEPRECATED_UNHEALTHY"),
@@ -9,16 +10,13 @@ enum NodeHealthTpuV1alpha1 implements pulumi.PulumiEnum<String> {
   unhealthyTensorflow("UNHEALTHY_TENSORFLOW"),
   unhealthyMaintenance("UNHEALTHY_MAINTENANCE");
 
-  const NodeHealthTpuV1alpha1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NodeHealthTpuV1alpha1 fromValue(String value) {
-    for (final item in NodeHealthTpuV1alpha1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NodeHealthTpuV1alpha1 value: $value');
-  }
+  static NodeHealthTpuV1alpha1 fromValue(String value) => switch (value) {
+    "HEALTH_UNSPECIFIED" => .healthUnspecified,
+    "HEALTHY" => .healthy,
+    "DEPRECATED_UNHEALTHY" => .deprecatedUnhealthy,
+    "TIMEOUT" => .timeout,
+    "UNHEALTHY_TENSORFLOW" => .unhealthyTensorflow,
+    "UNHEALTHY_MAINTENANCE" => .unhealthyMaintenance,
+    _ => throw ArgumentError('Unknown NodeHealthTpuV1alpha1 value: $value'),
+  };
 }

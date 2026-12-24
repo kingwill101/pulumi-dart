@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DiscoveryRule.
 /// {@endtemplate}
 /// {@macro pulumi_monitor_discovery_rule_args_doc}
-class DiscoveryRuleArgs {
+class const DiscoveryRuleArgs({
   /// The name of the Azure Monitor Workspace. The name is case insensitive
-  final pulumi.Input<String> azureMonitorWorkspaceName;
+  required final pulumi.Input<String> azureMonitorWorkspaceName,
+
   /// Name of the discovery rule. Must be unique within a health model.
-  final pulumi.Input<String?>? discoveryRuleName;
+  final pulumi.Input<String?>? discoveryRuleName,
+
   /// Name of health model resource
-  final pulumi.Input<String> healthModelName;
+  required final pulumi.Input<String> healthModelName,
+
   /// The resource-specific properties for this resource.
-  final pulumi.Input<dynamic>? properties;
+  final pulumi.Input<dynamic>? properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [DiscoveryRuleArgs].
-  /// [azureMonitorWorkspaceName] The name of the Azure Monitor Workspace. The name is case insensitive
-  /// [discoveryRuleName] Name of the discovery rule. Must be unique within a health model.
-  /// [healthModelName] Name of health model resource
-  /// [properties] The resource-specific properties for this resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const DiscoveryRuleArgs({
-    required this.azureMonitorWorkspaceName,
-    this.discoveryRuleName,
-    required this.healthModelName,
-    this.properties,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureMonitorWorkspaceName': azureMonitorWorkspaceName,
@@ -42,13 +32,28 @@ class DiscoveryRuleArgs {
     };
   }
 
-  factory DiscoveryRuleArgs.fromMap(Map<String, dynamic> map) {
-    return DiscoveryRuleArgs(
-      azureMonitorWorkspaceName: pulumi.Input.fromValue(map['azureMonitorWorkspaceName'] as String),
-      discoveryRuleName: (() { final guardedValue = map['discoveryRuleName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      healthModelName: pulumi.Input.fromValue(map['healthModelName'] as String),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureMonitorWorkspaceName: pulumi.decodeInput(
+        map['azureMonitorWorkspaceName'],
+        pulumi.decodeString,
+      ),
+      discoveryRuleName: pulumi.decodeOptionalInput(
+        map['discoveryRuleName'],
+        pulumi.decodeString,
+      ),
+      healthModelName: pulumi.decodeInput(
+        map['healthModelName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

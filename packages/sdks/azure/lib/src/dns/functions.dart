@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_aaaarecord_args.dart';
 import 'get_aaaarecord_result.dart';
 import 'get_arecord_args.dart';
@@ -182,11 +183,13 @@ pulumi.Output<GetAAAARecordResult> getAAAARecordOutput(
   GetAAAARecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:dns/getAAAARecord:getAAAARecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAAAARecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:dns/getAAAARecord:getAAAARecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAAAARecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing DNS A Record within Azure DNS.
@@ -349,11 +352,13 @@ pulumi.Output<GetARecordResult> getARecordOutput(
   GetARecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:dns/getARecord:getARecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetARecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:dns/getARecord:getARecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetARecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing DNS CAA Record within Azure DNS.
@@ -516,11 +521,13 @@ pulumi.Output<GetCAARecordResult> getCAARecordOutput(
   GetCAARecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:dns/getCAARecord:getCAARecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCAARecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:dns/getCAARecord:getCAARecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCAARecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing DNS CNAME Record within Azure DNS.
@@ -683,11 +690,13 @@ pulumi.Output<GetCnameRecordResult> getCnameRecordOutput(
   GetCnameRecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:dns/getCnameRecord:getCnameRecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCnameRecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:dns/getCnameRecord:getCnameRecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCnameRecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing DNS MX Record within Azure DNS.
@@ -850,11 +859,13 @@ pulumi.Output<GetMxRecordResult> getMxRecordOutput(
   GetMxRecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:dns/getMxRecord:getMxRecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMxRecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:dns/getMxRecord:getMxRecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMxRecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing DNS NS Record within Azure DNS.
@@ -1017,11 +1028,13 @@ pulumi.Output<GetNsRecordResult> getNsRecordOutput(
   GetNsRecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:dns/getNsRecord:getNsRecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNsRecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:dns/getNsRecord:getNsRecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNsRecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing DNS PTR Record within Azure DNS.
@@ -1184,11 +1197,13 @@ pulumi.Output<GetPtrRecordResult> getPtrRecordOutput(
   GetPtrRecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:dns/getPtrRecord:getPtrRecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPtrRecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:dns/getPtrRecord:getPtrRecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPtrRecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing DNS SOA Record within Azure DNS.
@@ -1344,11 +1359,13 @@ pulumi.Output<GetSoaRecordResult> getSoaRecordOutput(
   GetSoaRecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:dns/getSoaRecord:getSoaRecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSoaRecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:dns/getSoaRecord:getSoaRecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSoaRecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing DNS SRV Record within Azure DNS.
@@ -1511,11 +1528,13 @@ pulumi.Output<GetSrvRecordResult> getSrvRecordOutput(
   GetSrvRecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:dns/getSrvRecord:getSrvRecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSrvRecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:dns/getSrvRecord:getSrvRecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSrvRecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing DNS TXT Record within Azure DNS.
@@ -1678,11 +1697,13 @@ pulumi.Output<GetTxtRecordResult> getTxtRecordOutput(
   GetTxtRecordArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:dns/getTxtRecord:getTxtRecord',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTxtRecordResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:dns/getTxtRecord:getTxtRecord',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTxtRecordResult.fromMap);
 }
 
 /// Use this data source to access information about an existing DNS Zone.
@@ -1836,9 +1857,11 @@ pulumi.Output<GetZoneResult> getZoneOutput(
   GetZoneArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:dns/getZone:getZone',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetZoneResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:dns/getZone:getZone',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetZoneResult.fromMap);
 }

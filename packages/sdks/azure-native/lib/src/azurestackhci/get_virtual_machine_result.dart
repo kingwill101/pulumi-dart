@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'extended_location_response.dart';
 import 'guest_agent_profile_response.dart';
 import 'identity_response.dart';
@@ -12,84 +14,61 @@ import 'virtual_machine_properties_response_storage_profile.dart';
 import 'virtual_machine_status_response.dart';
 
 /// Result data returned by getVirtualMachine.
-class GetVirtualMachineResult {
+class const GetVirtualMachineResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The extendedLocation of the resource.
-  final ExtendedLocationResponse? extendedLocation;
+  final ExtendedLocationResponse? extendedLocation,
+
   /// Guest agent status properties.
-  final GuestAgentProfileResponse? guestAgentProfile;
+  final GuestAgentProfileResponse? guestAgentProfile,
+
   /// HardwareProfile - Specifies the hardware settings for the virtual machine.
-  final VirtualMachinePropertiesResponseHardwareProfile? hardwareProfile;
+  final VirtualMachinePropertiesResponseHardwareProfile? hardwareProfile,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// Identity for the resource.
-  final IdentityResponse? identity;
+  final IdentityResponse? identity,
+
   /// The geo-location where the resource lives
-  final String? location;
+  final String? location,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// NetworkProfile - describes the network configuration the virtual machine
-  final VirtualMachinePropertiesResponseNetworkProfile? networkProfile;
+  final VirtualMachinePropertiesResponseNetworkProfile? networkProfile,
+
   /// OsProfile - describes the configuration of the operating system and sets login data
-  final VirtualMachinePropertiesResponseOsProfile? osProfile;
+  final VirtualMachinePropertiesResponseOsProfile? osProfile,
+
   /// Provisioning state of the virtual machine.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// SecurityProfile - Specifies the security settings for the virtual machine.
-  final VirtualMachinePropertiesResponseSecurityProfile? securityProfile;
+  final VirtualMachinePropertiesResponseSecurityProfile? securityProfile,
+
   /// The observed state of virtual machines
-  final VirtualMachineStatusResponse? status;
+  final VirtualMachineStatusResponse? status,
+
   /// StorageProfile - contains information about the disks and storage information for the virtual machine
-  final VirtualMachinePropertiesResponseStorageProfile? storageProfile;
+  final VirtualMachinePropertiesResponseStorageProfile? storageProfile,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// Unique identifier for the vm resource.
-  final String? vmId;
-
-  /// Creates a new [GetVirtualMachineResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [extendedLocation] The extendedLocation of the resource.
-  /// [guestAgentProfile] Guest agent status properties.
-  /// [hardwareProfile] HardwareProfile - Specifies the hardware settings for the virtual machine.
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [identity] Identity for the resource.
-  /// [location] The geo-location where the resource lives
-  /// [name] The name of the resource
-  /// [networkProfile] NetworkProfile - describes the network configuration the virtual machine
-  /// [osProfile] OsProfile - describes the configuration of the operating system and sets login data
-  /// [provisioningState] Provisioning state of the virtual machine.
-  /// [securityProfile] SecurityProfile - Specifies the security settings for the virtual machine.
-  /// [status] The observed state of virtual machines
-  /// [storageProfile] StorageProfile - contains information about the disks and storage information for the virtual machine
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [tags] Resource tags.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [vmId] Unique identifier for the vm resource.
-  const GetVirtualMachineResult({
-    this.azureApiVersion,
-    this.extendedLocation,
-    this.guestAgentProfile,
-    this.hardwareProfile,
-    this.id,
-    this.identity,
-    this.location,
-    this.name,
-    this.networkProfile,
-    this.osProfile,
-    this.provisioningState,
-    this.securityProfile,
-    this.status,
-    this.storageProfile,
-    this.systemData,
-    this.tags,
-    this.type,
-    this.vmId,
-  });
-
+  final String? vmId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -113,26 +92,65 @@ class GetVirtualMachineResult {
     };
   }
 
-  factory GetVirtualMachineResult.fromMap(Map<String, dynamic> map) {
-    return GetVirtualMachineResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      extendedLocation: (() { final guardedValue = map['extendedLocation']; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      guestAgentProfile: (() { final guardedValue = map['guestAgentProfile']; if (guardedValue == null) return null; return GuestAgentProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      hardwareProfile: (() { final guardedValue = map['hardwareProfile']; if (guardedValue == null) return null; return VirtualMachinePropertiesResponseHardwareProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      networkProfile: (() { final guardedValue = map['networkProfile']; if (guardedValue == null) return null; return VirtualMachinePropertiesResponseNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      osProfile: (() { final guardedValue = map['osProfile']; if (guardedValue == null) return null; return VirtualMachinePropertiesResponseOsProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      securityProfile: (() { final guardedValue = map['securityProfile']; if (guardedValue == null) return null; return VirtualMachinePropertiesResponseSecurityProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return VirtualMachineStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      storageProfile: (() { final guardedValue = map['storageProfile']; if (guardedValue == null) return null; return VirtualMachinePropertiesResponseStorageProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vmId: (() { final guardedValue = map['vmId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      extendedLocation: pulumi.decodeNullableObject(
+        map['extendedLocation'],
+        ExtendedLocationResponse.fromMap,
+      ),
+      guestAgentProfile: pulumi.decodeNullableObject(
+        map['guestAgentProfile'],
+        GuestAgentProfileResponse.fromMap,
+      ),
+      hardwareProfile: pulumi.decodeNullableObject(
+        map['hardwareProfile'],
+        VirtualMachinePropertiesResponseHardwareProfile.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        IdentityResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      networkProfile: pulumi.decodeNullableObject(
+        map['networkProfile'],
+        VirtualMachinePropertiesResponseNetworkProfile.fromMap,
+      ),
+      osProfile: pulumi.decodeNullableObject(
+        map['osProfile'],
+        VirtualMachinePropertiesResponseOsProfile.fromMap,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      securityProfile: pulumi.decodeNullableObject(
+        map['securityProfile'],
+        VirtualMachinePropertiesResponseSecurityProfile.fromMap,
+      ),
+      status: pulumi.decodeNullableObject(
+        map['status'],
+        VirtualMachineStatusResponse.fromMap,
+      ),
+      storageProfile: pulumi.decodeNullableObject(
+        map['storageProfile'],
+        VirtualMachinePropertiesResponseStorageProfile.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      vmId: pulumi.decodeOptional(map['vmId'], pulumi.decodeString),
     );
   }
 }

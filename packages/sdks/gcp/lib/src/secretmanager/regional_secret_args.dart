@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'regional_secret_customer_managed_encryption.dart';
 import 'regional_secret_rotation.dart';
 import 'regional_secret_topic.dart';
@@ -9,7 +10,7 @@ import 'regional_secret_topic.dart';
 /// The set of arguments for RegionalSecret.
 /// {@endtemplate}
 /// {@macro pulumi_secretmanager_regional_secret_regional_secret_args_doc}
-class RegionalSecretArgs {
+class const RegionalSecretArgs({
   /// Custom metadata about the regional secret.
   /// Annotations are distinct from various forms of labels. Annotations exist to allow
   /// client tools to store their own state information without requiring a database.
@@ -23,26 +24,32 @@ class RegionalSecretArgs {
   ///
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
-  final pulumi.Input<Map<String, String>?>? annotations;
+  final pulumi.Input<Map<String, String>?>? annotations,
+
   /// The customer-managed encryption configuration of the regional secret.
   /// Structure is documented below.
-  final pulumi.Input<RegionalSecretCustomerManagedEncryption?>? customerManagedEncryption;
+  final pulumi.Input<RegionalSecretCustomerManagedEncryption?>?
+  customerManagedEncryption,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// Whether Terraform will be prevented from destroying the regional secret. Defaults to false.
   /// When the field is set to true in Terraform state, a `pulumi up`
   /// or `terraform destroy` that would delete the federation will fail.
-  final pulumi.Input<bool?>? deletionProtection;
+  final pulumi.Input<bool?>? deletionProtection,
+
   /// Timestamp in UTC when the regional secret is scheduled to expire. This is always provided on
   /// output, regardless of what was sent on input. A timestamp in RFC3339 UTC "Zulu" format, with
   /// nanosecond resolution and up to nine fractional digits. Examples: "2014-10-02T15:01:23Z" and
   /// "2014-10-02T15:01:23.045123456Z". Only one of `expireTime` or `ttl` can be provided.
-  final pulumi.Input<String?>? expireTime;
+  final pulumi.Input<String?>? expireTime,
+
   /// The labels assigned to this regional secret.
   /// Label keys must be between 1 and 63 characters long, have a UTF-8 encoding of maximum 128 bytes,
   /// and must conform to the following PCRE regular expression: [\p{Ll}\p{Lo}][\p{Ll}\p{Lo}\p{N}_-]{0,62}
@@ -54,19 +61,24 @@ class RegionalSecretArgs {
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
-  final pulumi.Input<Map<String, String>?>? labels;
+  final pulumi.Input<Map<String, String>?>? labels,
+
   /// The location of the regional secret. eg us-central1
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The rotation time and period for a regional secret. At `nextRotationTime`, Secret Manager
   /// will send a Pub/Sub notification to the topics configured on the Secret. `topics` must be
   /// set to configure rotation, unless `secretType` is `CLOUD_SQL_DB_CREDENTIALS`.
   /// Structure is documented below.
-  final pulumi.Input<RegionalSecretRotation?>? rotation;
+  final pulumi.Input<RegionalSecretRotation?>? rotation,
+
   /// This must be unique within the project.
-  final pulumi.Input<String> secretId;
+  required final pulumi.Input<String> secretId,
+
   /// This defines the type of the secret. Enforces certain structural requirements on the SecretVersions.
   /// For secret of type UNSPECIFIED, the SecretVersions can be of any type.
   /// Supported values are:
@@ -78,18 +90,22 @@ class RegionalSecretArgs {
   /// * `ACCESS_KEY`: Secrets where the payload contains an access key.
   /// * `CERTIFICATE`: Secrets where the payload contains a certificate.
   /// * `OTHER`: Secrets whose type doesn't belong to any of the above types.
-  final pulumi.Input<String?>? secretType;
+  final pulumi.Input<String?>? secretType,
+
   /// A map of resource manager tags.
   /// Resource manager tag keys and values have the same definition as resource manager tags.
   /// Keys must be in the format tagKeys/{tag_key_id}, and values are in the format tagValues/{tag_value_id}.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// A list of up to 10 Pub/Sub topics to which messages are published when control plane
   /// operations are called on the regional secret or its versions.
   /// Structure is documented below.
-  final pulumi.Input<List<RegionalSecretTopic>?>? topics;
+  final pulumi.Input<List<RegionalSecretTopic>?>? topics,
+
   /// The TTL for the regional secret. A duration in seconds with up to nine fractional digits,
   /// terminated by 's'. Example: "3.5s". Only one of `ttl` or `expireTime` can be provided.
-  final pulumi.Input<String?>? ttl;
+  final pulumi.Input<String?>? ttl,
+
   /// Mapping from version alias to version name.
   /// A version alias is a string with a maximum length of 63 characters and can contain
   /// uppercase and lowercase letters, numerals, and the hyphen (-) and underscore ('_')
@@ -97,89 +113,109 @@ class RegionalSecretArgs {
   /// 'latest' or 'NEW'. No more than 50 aliases can be assigned to a given secret.
   /// An object containing a list of "key": value pairs. Example:
   /// { "name": "wrench", "mass": "1.3kg", "count": "3" }.
-  final pulumi.Input<Map<String, String>?>? versionAliases;
+  final pulumi.Input<Map<String, String>?>? versionAliases,
+
   /// Secret Version TTL after destruction request.
   /// This is a part of the delayed delete feature on Secret Version.
   /// For secret with versionDestroyTtl&gt;0, version destruction doesn't happen immediately
   /// on calling destroy instead the version goes to a disabled state and
   /// the actual destruction happens after this TTL expires. It must be atleast 24h.
-  final pulumi.Input<String?>? versionDestroyTtl;
-
-  /// Creates a new [RegionalSecretArgs].
-  /// [annotations] Custom metadata about the regional secret.
-  /// [customerManagedEncryption] The customer-managed encryption configuration of the regional secret.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [deletionProtection] Whether Terraform will be prevented from destroying the regional secret. Defaults to false.
-  /// [expireTime] Timestamp in UTC when the regional secret is scheduled to expire. This is always provided on
-  /// [labels] The labels assigned to this regional secret.
-  /// [location] The location of the regional secret. eg us-central1
-  /// [project] The ID of the project in which the resource belongs.
-  /// [rotation] The rotation time and period for a regional secret. At `nextRotationTime`, Secret Manager
-  /// [secretId] This must be unique within the project.
-  /// [secretType] This defines the type of the secret. Enforces certain structural requirements on the SecretVersions.
-  /// [tags] A map of resource manager tags.
-  /// [topics] A list of up to 10 Pub/Sub topics to which messages are published when control plane
-  /// [ttl] The TTL for the regional secret. A duration in seconds with up to nine fractional digits,
-  /// [versionAliases] Mapping from version alias to version name.
-  /// [versionDestroyTtl] Secret Version TTL after destruction request.
-  const RegionalSecretArgs({
-    this.annotations,
-    this.customerManagedEncryption,
-    this.deletionPolicy,
-    this.deletionProtection,
-    this.expireTime,
-    this.labels,
-    required this.location,
-    this.project,
-    this.rotation,
-    required this.secretId,
-    this.secretType,
-    this.tags,
-    this.topics,
-    this.ttl,
-    this.versionAliases,
-    this.versionDestroyTtl,
-  });
-
+  final pulumi.Input<String?>? versionDestroyTtl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
-      'customerManagedEncryption': ?pulumi.Input.mapOptionalInputValue<RegionalSecretCustomerManagedEncryption, Map<String, dynamic>>(customerManagedEncryption, (value) => value.toMap()),
+      'customerManagedEncryption':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionalSecretCustomerManagedEncryption,
+            Map<String, dynamic>
+          >(customerManagedEncryption, (value) => value.toMap()),
       'deletionPolicy': ?deletionPolicy,
       'deletionProtection': ?deletionProtection,
       'expireTime': ?expireTime,
       'labels': ?labels,
       'location': location,
       'project': ?project,
-      'rotation': ?pulumi.Input.mapOptionalInputValue<RegionalSecretRotation, Map<String, dynamic>>(rotation, (value) => value.toMap()),
+      'rotation':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegionalSecretRotation,
+            Map<String, dynamic>
+          >(rotation, (value) => value.toMap()),
       'secretId': secretId,
       'secretType': ?secretType,
       'tags': ?tags,
-      'topics': ?pulumi.Input.mapOptionalInputValue<List<RegionalSecretTopic>, List<Map<String, dynamic>>>(topics, (value) => pulumi.Input.encodeList<RegionalSecretTopic, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'topics':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<RegionalSecretTopic>,
+            List<Map<String, dynamic>>
+          >(
+            topics,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RegionalSecretTopic,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'ttl': ?ttl,
       'versionAliases': ?versionAliases,
       'versionDestroyTtl': ?versionDestroyTtl,
     };
   }
 
-  factory RegionalSecretArgs.fromMap(Map<String, dynamic> map) {
-    return RegionalSecretArgs(
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      customerManagedEncryption: (() { final guardedValue = map['customerManagedEncryption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionalSecretCustomerManagedEncryption.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deletionProtection: (() { final guardedValue = map['deletionProtection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      expireTime: (() { final guardedValue = map['expireTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rotation: (() { final guardedValue = map['rotation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegionalSecretRotation.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      secretId: pulumi.Input.fromValue(map['secretId'] as String),
-      secretType: (() { final guardedValue = map['secretType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      topics: (() { final guardedValue = map['topics']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<RegionalSecretTopic>(guardedValue, (value) => RegionalSecretTopic.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      ttl: (() { final guardedValue = map['ttl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      versionAliases: (() { final guardedValue = map['versionAliases']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      versionDestroyTtl: (() { final guardedValue = map['versionDestroyTtl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      customerManagedEncryption: pulumi.decodeOptionalObjectInput(
+        map['customerManagedEncryption'],
+        RegionalSecretCustomerManagedEncryption.fromMap,
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      deletionProtection: pulumi.decodeOptionalInput(
+        map['deletionProtection'],
+        pulumi.decodeBool,
+      ),
+      expireTime: pulumi.decodeOptionalInput(
+        map['expireTime'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      rotation: pulumi.decodeOptionalObjectInput(
+        map['rotation'],
+        RegionalSecretRotation.fromMap,
+      ),
+      secretId: pulumi.decodeInput(map['secretId'], pulumi.decodeString),
+      secretType: pulumi.decodeOptionalInput(
+        map['secretType'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      topics: pulumi.decodeOptionalInput(
+        map['topics'],
+        (value) => pulumi.decodeObjectList(value, RegionalSecretTopic.fromMap),
+      ),
+      ttl: pulumi.decodeOptionalInput(map['ttl'], pulumi.decodeString),
+      versionAliases: pulumi.decodeOptionalInput(
+        map['versionAliases'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      versionDestroyTtl: pulumi.decodeOptionalInput(
+        map['versionDestroyTtl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

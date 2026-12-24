@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'datastore_fileshare_args.dart';
 import 'datastore_fileshare_state.dart';
 
@@ -533,20 +534,28 @@ import 'datastore_fileshare_state.dart';
 class DatastoreFileshare extends pulumi.CustomResource {
   /// The access key of the Storage Account. Conflicts with `sharedAccessSignature`.
   late final pulumi.Output<String?> accountKey;
+
   /// Text used to describe the asset. Changing this forces a new Machine Learning DataStore to be created.
   late final pulumi.Output<String?> description;
+
   /// Indicate whether this Machines Learning DataStore is the default for the Workspace.
   late final pulumi.Output<bool> isDefault;
+
   /// The name of the Machine Learning DataStore. Changing this forces a new Machine Learning DataStore to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies which identity to use when retrieving data from the specified source. Defaults to `None`. Possible values are `None`, `WorkspaceSystemAssignedIdentity` and `WorkspaceUserAssignedIdentity`.
   late final pulumi.Output<String?> serviceDataIdentity;
+
   /// The Shared Access Signature of the Storage Account. Conflicts with `accountKey`.
   late final pulumi.Output<String?> sharedAccessSignature;
+
   /// The ID of the Storage Account File Share. Changing this forces a new Machine Learning DataStore to be created.
   late final pulumi.Output<String> storageFileshareId;
+
   /// A mapping of tags which should be assigned to the Machine Learning DataStore. Changing this forces a new Machine Learning DataStore to be created.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The ID of the Machine Learning Workspace. Changing this forces a new Machine Learning DataStore to be created.
   late final pulumi.Output<String> workspaceId;
 
@@ -559,20 +568,29 @@ class DatastoreFileshare extends pulumi.CustomResource {
     DatastoreFileshareArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:machinelearning/datastoreFileshare:DatastoreFileshare',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['accountKey', 'sharedAccessSignature'],
-        ) {
+         'azure:machinelearning/datastoreFileshare:DatastoreFileshare',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['accountKey', 'sharedAccessSignature'],
+       ) {
     accountKey = registerOutput<String?>('accountKey', isSecret: true);
     description = registerOutput<String?>('description');
     isDefault = registerOutput<bool>('isDefault');
     this.name = registerOutput<String>('name');
     serviceDataIdentity = registerOutput<String?>('serviceDataIdentity');
-    sharedAccessSignature = registerOutput<String?>('sharedAccessSignature', isSecret: true);
+    sharedAccessSignature = registerOutput<String?>(
+      'sharedAccessSignature',
+      isSecret: true,
+    );
     storageFileshareId = registerOutput<String>('storageFileshareId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 
@@ -595,19 +613,28 @@ class DatastoreFileshare extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:machinelearning/datastoreFileshare:DatastoreFileshare',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:machinelearning/datastoreFileshare:DatastoreFileshare',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountKey = registerOutput<String?>('accountKey', isSecret: true);
     description = registerOutput<String?>('description');
     isDefault = registerOutput<bool>('isDefault');
     this.name = registerOutput<String>('name');
     serviceDataIdentity = registerOutput<String?>('serviceDataIdentity');
-    sharedAccessSignature = registerOutput<String?>('sharedAccessSignature', isSecret: true);
+    sharedAccessSignature = registerOutput<String?>(
+      'sharedAccessSignature',
+      isSecret: true,
+    );
     storageFileshareId = registerOutput<String>('storageFileshareId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 
@@ -618,17 +645,26 @@ class DatastoreFileshare extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['accountKey', 'sharedAccessSignature'],
+        additionalSecretOutputs: const ['accountKey', 'sharedAccessSignature'],
         isResourceReference: true,
       ) {
     accountKey = registerOutput<String?>('accountKey', isSecret: true);
     description = registerOutput<String?>('description');
     isDefault = registerOutput<bool>('isDefault');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     serviceDataIdentity = registerOutput<String?>('serviceDataIdentity');
-    sharedAccessSignature = registerOutput<String?>('sharedAccessSignature', isSecret: true);
+    sharedAccessSignature = registerOutput<String?>(
+      'sharedAccessSignature',
+      isSecret: true,
+    );
     storageFileshareId = registerOutput<String>('storageFileshareId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 }

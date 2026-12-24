@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'traffic_policy_args.dart';
 import 'traffic_policy_policy_statement.dart';
 import 'traffic_policy_state.dart';
@@ -246,24 +247,34 @@ import 'traffic_policy_state.dart';
 class TrafficPolicy extends pulumi.CustomResource {
   /// ARN of the traffic policy.
   late final pulumi.Output<String> arn;
+
   /// Timestamp when the traffic policy was created.
   late final pulumi.Output<String> createdTimestamp;
+
   /// Default action for traffic that does not match any policy statement. Valid values are `ALLOW` and `DENY`.
   late final pulumi.Output<String> defaultAction;
+
   /// Timestamp when the traffic policy was last updated.
   late final pulumi.Output<String> lastUpdatedTimestamp;
+
   /// Maximum message size, in bytes, allowed by the traffic policy.
   late final pulumi.Output<int?> maxMessageSizeBytes;
+
   /// Name of the traffic policy.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Traffic policy statements. See `policyStatement` Block below.
-  late final pulumi.Output<List<TrafficPolicyPolicyStatement>?> policyStatements;
+  late final pulumi.Output<List<TrafficPolicyPolicyStatement>?>
+  policyStatements;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -276,21 +287,42 @@ class TrafficPolicy extends pulumi.CustomResource {
     TrafficPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:mailmanager/trafficPolicy:TrafficPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:mailmanager/trafficPolicy:TrafficPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     createdTimestamp = registerOutput<String>('createdTimestamp');
     defaultAction = registerOutput<String>('defaultAction');
     lastUpdatedTimestamp = registerOutput<String>('lastUpdatedTimestamp');
     maxMessageSizeBytes = registerOutput<int?>('maxMessageSizeBytes');
     this.name = registerOutput<String>('name');
-    policyStatements = registerOutput<List<TrafficPolicyPolicyStatement>?>('policyStatements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficPolicyPolicyStatement>(guardedValue, (value) => TrafficPolicyPolicyStatement.fromMap((value as Map).cast<String, dynamic>())); });
+    policyStatements = registerOutput<List<TrafficPolicyPolicyStatement>?>(
+      'policyStatements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TrafficPolicyPolicyStatement.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [TrafficPolicy] resource's state with the given [name] and [id].
@@ -312,21 +344,42 @@ class TrafficPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:mailmanager/trafficPolicy:TrafficPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:mailmanager/trafficPolicy:TrafficPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     createdTimestamp = registerOutput<String>('createdTimestamp');
     defaultAction = registerOutput<String>('defaultAction');
     lastUpdatedTimestamp = registerOutput<String>('lastUpdatedTimestamp');
     maxMessageSizeBytes = registerOutput<int?>('maxMessageSizeBytes');
     this.name = registerOutput<String>('name');
-    policyStatements = registerOutput<List<TrafficPolicyPolicyStatement>?>('policyStatements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficPolicyPolicyStatement>(guardedValue, (value) => TrafficPolicyPolicyStatement.fromMap((value as Map).cast<String, dynamic>())); });
+    policyStatements = registerOutput<List<TrafficPolicyPolicyStatement>?>(
+      'policyStatements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TrafficPolicyPolicyStatement.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [TrafficPolicy] resource.
@@ -343,10 +396,31 @@ class TrafficPolicy extends pulumi.CustomResource {
     defaultAction = registerOutput<String>('defaultAction');
     lastUpdatedTimestamp = registerOutput<String>('lastUpdatedTimestamp');
     maxMessageSizeBytes = registerOutput<int?>('maxMessageSizeBytes');
-    this.name = registerOutput<String>('name');
-    policyStatements = registerOutput<List<TrafficPolicyPolicyStatement>?>('policyStatements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficPolicyPolicyStatement>(guardedValue, (value) => TrafficPolicyPolicyStatement.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    policyStatements = registerOutput<List<TrafficPolicyPolicyStatement>?>(
+      'policyStatements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TrafficPolicyPolicyStatement.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

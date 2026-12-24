@@ -1,21 +1,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// PostKeyRevocationActionType of the instance.
-enum InstancePropertiesPostKeyRevocationActionTypeComputeBeta implements pulumi.PulumiEnum<String> {
+enum InstancePropertiesPostKeyRevocationActionTypeComputeBeta(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   noop("NOOP"),
-  postKeyRevocationActionTypeUnspecified("POST_KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED"),
+  postKeyRevocationActionTypeUnspecified(
+    "POST_KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED",
+  ),
   shutdown("SHUTDOWN");
 
-  const InstancePropertiesPostKeyRevocationActionTypeComputeBeta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static InstancePropertiesPostKeyRevocationActionTypeComputeBeta fromValue(String value) {
-    for (final item in InstancePropertiesPostKeyRevocationActionTypeComputeBeta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown InstancePropertiesPostKeyRevocationActionTypeComputeBeta value: $value');
-  }
+  static InstancePropertiesPostKeyRevocationActionTypeComputeBeta fromValue(
+    String value,
+  ) => switch (value) {
+    "NOOP" => .noop,
+    "POST_KEY_REVOCATION_ACTION_TYPE_UNSPECIFIED" =>
+      .postKeyRevocationActionTypeUnspecified,
+    "SHUTDOWN" => .shutdown,
+    _ => throw ArgumentError(
+      'Unknown InstancePropertiesPostKeyRevocationActionTypeComputeBeta value: $value',
+    ),
+  };
 }

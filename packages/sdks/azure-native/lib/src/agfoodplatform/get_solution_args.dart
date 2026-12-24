@@ -6,37 +6,36 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSolution.
 /// {@endtemplate}
 /// {@macro pulumi_agfoodplatform_get_solution_args_doc}
-class GetSolutionArgs {
+class const GetSolutionArgs({
   /// DataManagerForAgriculture resource name.
-  final pulumi.Input<String> dataManagerForAgricultureResourceName;
+  required final pulumi.Input<String> dataManagerForAgricultureResourceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// SolutionId for Data Manager For Agriculture Resource.
-  final pulumi.Input<String> solutionId;
-
-  /// Creates a new [GetSolutionArgs].
-  /// [dataManagerForAgricultureResourceName] DataManagerForAgriculture resource name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [solutionId] SolutionId for Data Manager For Agriculture Resource.
-  const GetSolutionArgs({
-    required this.dataManagerForAgricultureResourceName,
-    required this.resourceGroupName,
-    required this.solutionId,
-  });
-
+  required final pulumi.Input<String> solutionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dataManagerForAgricultureResourceName': dataManagerForAgricultureResourceName,
+      'dataManagerForAgricultureResourceName':
+          dataManagerForAgricultureResourceName,
       'resourceGroupName': resourceGroupName,
       'solutionId': solutionId,
     };
   }
 
-  factory GetSolutionArgs.fromMap(Map<String, dynamic> map) {
-    return GetSolutionArgs(
-      dataManagerForAgricultureResourceName: pulumi.Input.fromValue(map['dataManagerForAgricultureResourceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      solutionId: pulumi.Input.fromValue(map['solutionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataManagerForAgricultureResourceName: pulumi.decodeInput(
+        map['dataManagerForAgricultureResourceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      solutionId: pulumi.decodeInput(map['solutionId'], pulumi.decodeString),
     );
   }
 }

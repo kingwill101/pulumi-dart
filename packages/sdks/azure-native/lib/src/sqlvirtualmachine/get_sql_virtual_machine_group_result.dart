@@ -1,71 +1,54 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 import 'wsfc_domain_profile_response.dart';
 
 /// Result data returned by getSqlVirtualMachineGroup.
-class GetSqlVirtualMachineGroupResult {
+class const GetSqlVirtualMachineGroupResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Cluster type.
-  final String? clusterConfiguration;
+  final String? clusterConfiguration,
+
   /// Type of cluster manager: Windows Server Failover Cluster (WSFC), implied by the scale type of the group and the OS type.
-  final String? clusterManagerType;
+  final String? clusterManagerType,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// The geo-location where the resource lives
-  final String? location;
+  final String? location,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Provisioning state to track the async operation status.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Scale type.
-  final String? scaleType;
+  final String? scaleType,
+
   /// SQL image offer. Examples may include SQL2016-WS2016, SQL2017-WS2016.
-  final String? sqlImageOffer;
+  final String? sqlImageOffer,
+
   /// SQL image sku.
-  final String? sqlImageSku;
+  final String? sqlImageSku,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// Cluster Active Directory domain profile.
-  final WsfcDomainProfileResponse? wsfcDomainProfile;
-
-  /// Creates a new [GetSqlVirtualMachineGroupResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [clusterConfiguration] Cluster type.
-  /// [clusterManagerType] Type of cluster manager: Windows Server Failover Cluster (WSFC), implied by the scale type of the group and the OS type.
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [location] The geo-location where the resource lives
-  /// [name] The name of the resource
-  /// [provisioningState] Provisioning state to track the async operation status.
-  /// [scaleType] Scale type.
-  /// [sqlImageOffer] SQL image offer. Examples may include SQL2016-WS2016, SQL2017-WS2016.
-  /// [sqlImageSku] SQL image sku.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [tags] Resource tags.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [wsfcDomainProfile] Cluster Active Directory domain profile.
-  const GetSqlVirtualMachineGroupResult({
-    this.azureApiVersion,
-    this.clusterConfiguration,
-    this.clusterManagerType,
-    this.id,
-    this.location,
-    this.name,
-    this.provisioningState,
-    this.scaleType,
-    this.sqlImageOffer,
-    this.sqlImageSku,
-    this.systemData,
-    this.tags,
-    this.type,
-    this.wsfcDomainProfile,
-  });
-
+  final WsfcDomainProfileResponse? wsfcDomainProfile,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -85,22 +68,49 @@ class GetSqlVirtualMachineGroupResult {
     };
   }
 
-  factory GetSqlVirtualMachineGroupResult.fromMap(Map<String, dynamic> map) {
-    return GetSqlVirtualMachineGroupResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      clusterConfiguration: (() { final guardedValue = map['clusterConfiguration']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      clusterManagerType: (() { final guardedValue = map['clusterManagerType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      scaleType: (() { final guardedValue = map['scaleType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sqlImageOffer: (() { final guardedValue = map['sqlImageOffer']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sqlImageSku: (() { final guardedValue = map['sqlImageSku']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      wsfcDomainProfile: (() { final guardedValue = map['wsfcDomainProfile']; if (guardedValue == null) return null; return WsfcDomainProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      clusterConfiguration: pulumi.decodeOptional(
+        map['clusterConfiguration'],
+        pulumi.decodeString,
+      ),
+      clusterManagerType: pulumi.decodeOptional(
+        map['clusterManagerType'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      scaleType: pulumi.decodeOptional(map['scaleType'], pulumi.decodeString),
+      sqlImageOffer: pulumi.decodeOptional(
+        map['sqlImageOffer'],
+        pulumi.decodeString,
+      ),
+      sqlImageSku: pulumi.decodeOptional(
+        map['sqlImageSku'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      wsfcDomainProfile: pulumi.decodeNullableObject(
+        map['wsfcDomainProfile'],
+        WsfcDomainProfileResponse.fromMap,
+      ),
     );
   }
 }

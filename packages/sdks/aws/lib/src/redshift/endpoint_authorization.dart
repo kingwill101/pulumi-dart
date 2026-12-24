@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'endpoint_authorization_args.dart';
 import 'endpoint_authorization_state.dart';
 
@@ -127,20 +128,28 @@ import 'endpoint_authorization_state.dart';
 class EndpointAuthorization extends pulumi.CustomResource {
   /// The Amazon Web Services account ID to grant access to.
   late final pulumi.Output<String> account;
+
   /// Indicates whether all VPCs in the grantee account are allowed access to the cluster.
   late final pulumi.Output<bool> allowedAllVpcs;
+
   /// The cluster identifier of the cluster to grant access to.
   late final pulumi.Output<String> clusterIdentifier;
+
   /// The number of Redshift-managed VPC endpoints created for the authorization.
   late final pulumi.Output<int> endpointCount;
+
   /// Indicates whether to force the revoke action. If true, the Redshift-managed VPC endpoints associated with the endpoint authorization are also deleted. Default value is `false`.
   late final pulumi.Output<bool?> forceDelete;
+
   /// The Amazon Web Services account ID of the grantee of the cluster.
   late final pulumi.Output<String> grantee;
+
   /// The Amazon Web Services account ID of the cluster owner.
   late final pulumi.Output<String> grantor;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// VPC identifiers to grant access to. If none are specified all VPCs in shared account are allowed.
   late final pulumi.Output<List<String>?> vpcIds;
 
@@ -153,11 +162,11 @@ class EndpointAuthorization extends pulumi.CustomResource {
     EndpointAuthorizationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/endpointAuthorization:EndpointAuthorization',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:redshift/endpointAuthorization:EndpointAuthorization',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     account = registerOutput<String>('account');
     allowedAllVpcs = registerOutput<bool>('allowedAllVpcs');
     clusterIdentifier = registerOutput<String>('clusterIdentifier');
@@ -166,7 +175,13 @@ class EndpointAuthorization extends pulumi.CustomResource {
     grantee = registerOutput<String>('grantee');
     grantor = registerOutput<String>('grantor');
     region = registerOutput<String>('region');
-    vpcIds = registerOutput<List<String>?>('vpcIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vpcIds = registerOutput<List<String>?>(
+      'vpcIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [EndpointAuthorization] resource's state with the given [name] and [id].
@@ -188,11 +203,11 @@ class EndpointAuthorization extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/endpointAuthorization:EndpointAuthorization',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:redshift/endpointAuthorization:EndpointAuthorization',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     account = registerOutput<String>('account');
     allowedAllVpcs = registerOutput<bool>('allowedAllVpcs');
     clusterIdentifier = registerOutput<String>('clusterIdentifier');
@@ -201,7 +216,13 @@ class EndpointAuthorization extends pulumi.CustomResource {
     grantee = registerOutput<String>('grantee');
     grantor = registerOutput<String>('grantor');
     region = registerOutput<String>('region');
-    vpcIds = registerOutput<List<String>?>('vpcIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vpcIds = registerOutput<List<String>?>(
+      'vpcIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [EndpointAuthorization] resource.
@@ -221,6 +242,12 @@ class EndpointAuthorization extends pulumi.CustomResource {
     grantee = registerOutput<String>('grantee');
     grantor = registerOutput<String>('grantor');
     region = registerOutput<String>('region');
-    vpcIds = registerOutput<List<String>?>('vpcIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vpcIds = registerOutput<List<String>?>(
+      'vpcIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

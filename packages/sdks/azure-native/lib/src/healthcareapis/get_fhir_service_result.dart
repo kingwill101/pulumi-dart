@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'encryption_response.dart';
 import 'fhir_service_acr_configuration_response.dart';
 import 'fhir_service_authentication_configuration_response.dart';
@@ -14,100 +15,76 @@ import 'service_managed_identity_response_identity.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getFhirService.
-class GetFhirServiceResult {
+class const GetFhirServiceResult({
   /// Fhir Service Azure container registry configuration.
-  final FhirServiceAcrConfigurationResponse? acrConfiguration;
+  final FhirServiceAcrConfigurationResponse? acrConfiguration,
+
   /// Fhir Service authentication configuration.
-  final FhirServiceAuthenticationConfigurationResponse? authenticationConfiguration;
+  final FhirServiceAuthenticationConfigurationResponse?
+  authenticationConfiguration,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Fhir Service Cors configuration.
-  final FhirServiceCorsConfigurationResponse? corsConfiguration;
+  final FhirServiceCorsConfigurationResponse? corsConfiguration,
+
   /// The encryption settings of the FHIR service
-  final EncryptionResponse? encryption;
+  final EncryptionResponse? encryption,
+
   /// An etag associated with the resource, used for optimistic concurrency when editing it.
-  final String? etag;
+  final String? etag,
+
   /// Fhir Service event support status.
-  final String? eventState;
+  final String? eventState,
+
   /// Fhir Service export configuration.
-  final FhirServiceExportConfigurationResponse? exportConfiguration;
+  final FhirServiceExportConfigurationResponse? exportConfiguration,
+
   /// The resource identifier.
-  final String? id;
+  final String? id,
+
   /// Setting indicating whether the service has a managed identity associated with it.
-  final ServiceManagedIdentityResponseIdentity? identity;
+  final ServiceManagedIdentityResponseIdentity? identity,
+
   /// Implementation Guides configuration.
-  final ImplementationGuidesConfigurationResponse? implementationGuidesConfiguration;
+  final ImplementationGuidesConfigurationResponse?
+  implementationGuidesConfiguration,
+
   /// Fhir Service import configuration.
-  final FhirServiceImportConfigurationResponse? importConfiguration;
+  final FhirServiceImportConfigurationResponse? importConfiguration,
+
   /// The kind of the service.
-  final String? kind;
+  final String? kind,
+
   /// The resource location.
-  final String? location;
+  final String? location,
+
   /// The resource name.
-  final String? name;
+  final String? name,
+
   /// The list of private endpoint connections that are set up for this resource.
-  final List<PrivateEndpointConnectionResponse>? privateEndpointConnections;
+  final List<PrivateEndpointConnectionResponse>? privateEndpointConnections,
+
   /// The provisioning state.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Control permission for data plane traffic coming from public networks while private endpoint is enabled.
-  final String? publicNetworkAccess;
+  final String? publicNetworkAccess,
+
   /// Determines tracking of history for resources.
-  final ResourceVersionPolicyConfigurationResponse? resourceVersionPolicyConfiguration;
+  final ResourceVersionPolicyConfigurationResponse?
+  resourceVersionPolicyConfiguration,
+
   /// Metadata pertaining to creation and last modification of the resource.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The resource type.
-  final String? type;
-
-  /// Creates a new [GetFhirServiceResult].
-  /// [acrConfiguration] Fhir Service Azure container registry configuration.
-  /// [authenticationConfiguration] Fhir Service authentication configuration.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [corsConfiguration] Fhir Service Cors configuration.
-  /// [encryption] The encryption settings of the FHIR service
-  /// [etag] An etag associated with the resource, used for optimistic concurrency when editing it.
-  /// [eventState] Fhir Service event support status.
-  /// [exportConfiguration] Fhir Service export configuration.
-  /// [id] The resource identifier.
-  /// [identity] Setting indicating whether the service has a managed identity associated with it.
-  /// [implementationGuidesConfiguration] Implementation Guides configuration.
-  /// [importConfiguration] Fhir Service import configuration.
-  /// [kind] The kind of the service.
-  /// [location] The resource location.
-  /// [name] The resource name.
-  /// [privateEndpointConnections] The list of private endpoint connections that are set up for this resource.
-  /// [provisioningState] The provisioning state.
-  /// [publicNetworkAccess] Control permission for data plane traffic coming from public networks while private endpoint is enabled.
-  /// [resourceVersionPolicyConfiguration] Determines tracking of history for resources.
-  /// [systemData] Metadata pertaining to creation and last modification of the resource.
-  /// [tags] Resource tags.
-  /// [type] The resource type.
-  const GetFhirServiceResult({
-    this.acrConfiguration,
-    this.authenticationConfiguration,
-    this.azureApiVersion,
-    this.corsConfiguration,
-    this.encryption,
-    this.etag,
-    this.eventState,
-    this.exportConfiguration,
-    this.id,
-    this.identity,
-    this.implementationGuidesConfiguration,
-    this.importConfiguration,
-    this.kind,
-    this.location,
-    this.name,
-    this.privateEndpointConnections,
-    this.provisioningState,
-    this.publicNetworkAccess,
-    this.resourceVersionPolicyConfiguration,
-    this.systemData,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acrConfiguration': ?acrConfiguration?.toMap(),
@@ -120,45 +97,102 @@ class GetFhirServiceResult {
       'exportConfiguration': ?exportConfiguration?.toMap(),
       'id': ?id,
       'identity': ?identity?.toMap(),
-      'implementationGuidesConfiguration': ?implementationGuidesConfiguration?.toMap(),
+      'implementationGuidesConfiguration': ?implementationGuidesConfiguration
+          ?.toMap(),
       'importConfiguration': ?importConfiguration?.toMap(),
       'kind': ?kind,
       'location': ?location,
       'name': ?name,
-      'privateEndpointConnections': ?(() { final guardedValue = privateEndpointConnections; if (guardedValue == null) return null; return pulumi.Input.encodeList<PrivateEndpointConnectionResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'privateEndpointConnections': ?switch (privateEndpointConnections) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            PrivateEndpointConnectionResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'provisioningState': ?provisioningState,
       'publicNetworkAccess': ?publicNetworkAccess,
-      'resourceVersionPolicyConfiguration': ?resourceVersionPolicyConfiguration?.toMap(),
+      'resourceVersionPolicyConfiguration': ?resourceVersionPolicyConfiguration
+          ?.toMap(),
       'systemData': ?systemData?.toMap(),
       'tags': ?tags,
       'type': ?type,
     };
   }
 
-  factory GetFhirServiceResult.fromMap(Map<String, dynamic> map) {
-    return GetFhirServiceResult(
-      acrConfiguration: (() { final guardedValue = map['acrConfiguration']; if (guardedValue == null) return null; return FhirServiceAcrConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      authenticationConfiguration: (() { final guardedValue = map['authenticationConfiguration']; if (guardedValue == null) return null; return FhirServiceAuthenticationConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      corsConfiguration: (() { final guardedValue = map['corsConfiguration']; if (guardedValue == null) return null; return FhirServiceCorsConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      encryption: (() { final guardedValue = map['encryption']; if (guardedValue == null) return null; return EncryptionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      eventState: (() { final guardedValue = map['eventState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      exportConfiguration: (() { final guardedValue = map['exportConfiguration']; if (guardedValue == null) return null; return FhirServiceExportConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return ServiceManagedIdentityResponseIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      implementationGuidesConfiguration: (() { final guardedValue = map['implementationGuidesConfiguration']; if (guardedValue == null) return null; return ImplementationGuidesConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      importConfiguration: (() { final guardedValue = map['importConfiguration']; if (guardedValue == null) return null; return FhirServiceImportConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      privateEndpointConnections: (() { final guardedValue = map['privateEndpointConnections']; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceVersionPolicyConfiguration: (() { final guardedValue = map['resourceVersionPolicyConfiguration']; if (guardedValue == null) return null; return ResourceVersionPolicyConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acrConfiguration: pulumi.decodeNullableObject(
+        map['acrConfiguration'],
+        FhirServiceAcrConfigurationResponse.fromMap,
+      ),
+      authenticationConfiguration: pulumi.decodeNullableObject(
+        map['authenticationConfiguration'],
+        FhirServiceAuthenticationConfigurationResponse.fromMap,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      corsConfiguration: pulumi.decodeNullableObject(
+        map['corsConfiguration'],
+        FhirServiceCorsConfigurationResponse.fromMap,
+      ),
+      encryption: pulumi.decodeNullableObject(
+        map['encryption'],
+        EncryptionResponse.fromMap,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      eventState: pulumi.decodeOptional(map['eventState'], pulumi.decodeString),
+      exportConfiguration: pulumi.decodeNullableObject(
+        map['exportConfiguration'],
+        FhirServiceExportConfigurationResponse.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        ServiceManagedIdentityResponseIdentity.fromMap,
+      ),
+      implementationGuidesConfiguration: pulumi.decodeNullableObject(
+        map['implementationGuidesConfiguration'],
+        ImplementationGuidesConfigurationResponse.fromMap,
+      ),
+      importConfiguration: pulumi.decodeNullableObject(
+        map['importConfiguration'],
+        FhirServiceImportConfigurationResponse.fromMap,
+      ),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      privateEndpointConnections: pulumi.decodeOptional(
+        map['privateEndpointConnections'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          PrivateEndpointConnectionResponse.fromMap,
+        ),
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccess: pulumi.decodeOptional(
+        map['publicNetworkAccess'],
+        pulumi.decodeString,
+      ),
+      resourceVersionPolicyConfiguration: pulumi.decodeNullableObject(
+        map['resourceVersionPolicyConfiguration'],
+        ResourceVersionPolicyConfigurationResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

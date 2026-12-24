@@ -2,33 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UptimeCheckConfigContentMatcherJsonPathMatcher {
+class const UptimeCheckConfigContentMatcherJsonPathMatcher({
   /// Options to perform JSONPath content matching.
   /// Default value is `EXACT_MATCH`.
   /// Possible values are: `EXACT_MATCH`, `REGEX_MATCH`.
-  final pulumi.Input<String?>? jsonMatcher;
+  final pulumi.Input<String?>? jsonMatcher,
+
   /// JSONPath within the response output pointing to the expected `ContentMatcher::content` to match against.
-  final pulumi.Input<String> jsonPath;
-
-  /// Creates a new [UptimeCheckConfigContentMatcherJsonPathMatcher].
-  /// [jsonMatcher] Options to perform JSONPath content matching.
-  /// [jsonPath] JSONPath within the response output pointing to the expected `ContentMatcher::content` to match against.
-  const UptimeCheckConfigContentMatcherJsonPathMatcher({
-    this.jsonMatcher,
-    required this.jsonPath,
-  });
-
+  required final pulumi.Input<String> jsonPath,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'jsonMatcher': ?jsonMatcher,
-      'jsonPath': jsonPath,
-    };
+    return <String, dynamic>{'jsonMatcher': ?jsonMatcher, 'jsonPath': jsonPath};
   }
 
-  factory UptimeCheckConfigContentMatcherJsonPathMatcher.fromMap(Map<String, dynamic> map) {
-    return UptimeCheckConfigContentMatcherJsonPathMatcher(
-      jsonMatcher: (() { final guardedValue = map['jsonMatcher']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      jsonPath: pulumi.Input.fromValue(map['jsonPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jsonMatcher: pulumi.decodeOptionalInput(
+        map['jsonMatcher'],
+        pulumi.decodeString,
+      ),
+      jsonPath: pulumi.decodeInput(map['jsonPath'], pulumi.decodeString),
     );
   }
 }

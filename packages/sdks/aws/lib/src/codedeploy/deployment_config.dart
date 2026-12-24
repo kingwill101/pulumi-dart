@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'deployment_config_args.dart';
 import 'deployment_config_minimum_healthy_hosts.dart';
 import 'deployment_config_state.dart';
@@ -654,18 +655,27 @@ import 'deployment_config_zonal_config.dart';
 class DeploymentConfig extends pulumi.CustomResource {
   /// The ARN of the deployment config.
   late final pulumi.Output<String> arn;
+
   /// The compute platform can be `Server`, `Lambda`, or `ECS`. Default is `Server`.
   late final pulumi.Output<String?> computePlatform;
+
   /// The AWS Assigned deployment config ID
   late final pulumi.Output<String> deploymentConfigId;
+
   /// The name of the deployment config.
   late final pulumi.Output<String> deploymentConfigName;
+
   /// A minimumHealthyHosts block. Required for `Server` compute platform. Minimum Healthy Hosts are documented below.
-  late final pulumi.Output<DeploymentConfigMinimumHealthyHosts?> minimumHealthyHosts;
+  late final pulumi.Output<DeploymentConfigMinimumHealthyHosts?>
+  minimumHealthyHosts;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A trafficRoutingConfig block. Traffic Routing Config is documented below.
-  late final pulumi.Output<DeploymentConfigTrafficRoutingConfig?> trafficRoutingConfig;
+  late final pulumi.Output<DeploymentConfigTrafficRoutingConfig?>
+  trafficRoutingConfig;
+
   /// A zonalConfig block. Zonal Config is documented below.
   late final pulumi.Output<DeploymentConfigZonalConfig?> zonalConfig;
 
@@ -678,19 +688,36 @@ class DeploymentConfig extends pulumi.CustomResource {
     DeploymentConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codedeploy/deploymentConfig:DeploymentConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:codedeploy/deploymentConfig:DeploymentConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     computePlatform = registerOutput<String?>('computePlatform');
     deploymentConfigId = registerOutput<String>('deploymentConfigId');
     deploymentConfigName = registerOutput<String>('deploymentConfigName');
-    minimumHealthyHosts = registerOutput<DeploymentConfigMinimumHealthyHosts?>('minimumHealthyHosts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentConfigMinimumHealthyHosts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    minimumHealthyHosts = registerOutput<DeploymentConfigMinimumHealthyHosts?>(
+      'minimumHealthyHosts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentConfigMinimumHealthyHosts.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    trafficRoutingConfig = registerOutput<DeploymentConfigTrafficRoutingConfig?>('trafficRoutingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentConfigTrafficRoutingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    zonalConfig = registerOutput<DeploymentConfigZonalConfig?>('zonalConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentConfigZonalConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    trafficRoutingConfig =
+        registerOutput<DeploymentConfigTrafficRoutingConfig?>(
+          'trafficRoutingConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DeploymentConfigTrafficRoutingConfig.fromMap,
+          ),
+        );
+    zonalConfig = registerOutput<DeploymentConfigZonalConfig?>(
+      'zonalConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentConfigZonalConfig.fromMap),
+    );
   }
 
   /// Gets an existing [DeploymentConfig] resource's state with the given [name] and [id].
@@ -712,19 +739,36 @@ class DeploymentConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codedeploy/deploymentConfig:DeploymentConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:codedeploy/deploymentConfig:DeploymentConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     computePlatform = registerOutput<String?>('computePlatform');
     deploymentConfigId = registerOutput<String>('deploymentConfigId');
     deploymentConfigName = registerOutput<String>('deploymentConfigName');
-    minimumHealthyHosts = registerOutput<DeploymentConfigMinimumHealthyHosts?>('minimumHealthyHosts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentConfigMinimumHealthyHosts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    minimumHealthyHosts = registerOutput<DeploymentConfigMinimumHealthyHosts?>(
+      'minimumHealthyHosts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentConfigMinimumHealthyHosts.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    trafficRoutingConfig = registerOutput<DeploymentConfigTrafficRoutingConfig?>('trafficRoutingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentConfigTrafficRoutingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    zonalConfig = registerOutput<DeploymentConfigZonalConfig?>('zonalConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentConfigZonalConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    trafficRoutingConfig =
+        registerOutput<DeploymentConfigTrafficRoutingConfig?>(
+          'trafficRoutingConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DeploymentConfigTrafficRoutingConfig.fromMap,
+          ),
+        );
+    zonalConfig = registerOutput<DeploymentConfigZonalConfig?>(
+      'zonalConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentConfigZonalConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [DeploymentConfig] resource.
@@ -740,9 +784,26 @@ class DeploymentConfig extends pulumi.CustomResource {
     computePlatform = registerOutput<String?>('computePlatform');
     deploymentConfigId = registerOutput<String>('deploymentConfigId');
     deploymentConfigName = registerOutput<String>('deploymentConfigName');
-    minimumHealthyHosts = registerOutput<DeploymentConfigMinimumHealthyHosts?>('minimumHealthyHosts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentConfigMinimumHealthyHosts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    minimumHealthyHosts = registerOutput<DeploymentConfigMinimumHealthyHosts?>(
+      'minimumHealthyHosts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentConfigMinimumHealthyHosts.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    trafficRoutingConfig = registerOutput<DeploymentConfigTrafficRoutingConfig?>('trafficRoutingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentConfigTrafficRoutingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    zonalConfig = registerOutput<DeploymentConfigZonalConfig?>('zonalConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentConfigZonalConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    trafficRoutingConfig =
+        registerOutput<DeploymentConfigTrafficRoutingConfig?>(
+          'trafficRoutingConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DeploymentConfigTrafficRoutingConfig.fromMap,
+          ),
+        );
+    zonalConfig = registerOutput<DeploymentConfigZonalConfig?>(
+      'zonalConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentConfigZonalConfig.fromMap),
+    );
   }
 }

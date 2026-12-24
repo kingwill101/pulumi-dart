@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGlobalSchema.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_global_schema_args_doc}
-class GetGlobalSchemaArgs {
+class const GetGlobalSchemaArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Schema id identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> schemaId;
+  required final pulumi.Input<String> schemaId,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetGlobalSchemaArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [schemaId] Schema id identifier. Must be unique in the current API Management service instance.
-  /// [serviceName] The name of the API Management service.
-  const GetGlobalSchemaArgs({
-    required this.resourceGroupName,
-    required this.schemaId,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,14 @@ class GetGlobalSchemaArgs {
     };
   }
 
-  factory GetGlobalSchemaArgs.fromMap(Map<String, dynamic> map) {
-    return GetGlobalSchemaArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schemaId: pulumi.Input.fromValue(map['schemaId'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaId: pulumi.decodeInput(map['schemaId'], pulumi.decodeString),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

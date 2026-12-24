@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTable.
 /// {@endtemplate}
 /// {@macro pulumi_operationalinsights_get_table_args_doc}
-class GetTableArgs {
+class const GetTableArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the table.
-  final pulumi.Input<String> tableName;
+  required final pulumi.Input<String> tableName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetTableArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [tableName] The name of the table.
-  /// [workspaceName] The name of the workspace.
-  const GetTableArgs({
-    required this.resourceGroupName,
-    required this.tableName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,17 @@ class GetTableArgs {
     };
   }
 
-  factory GetTableArgs.fromMap(Map<String, dynamic> map) {
-    return GetTableArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tableName: pulumi.Input.fromValue(map['tableName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tableName: pulumi.decodeInput(map['tableName'], pulumi.decodeString),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

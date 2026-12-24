@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_iot_get_endpoint_get_endpoint_args_doc}
-class GetEndpointArgs {
+class const GetEndpointArgs({
   /// Endpoint type. Valid values: `iot:CredentialProvider`, `iot:Data`, `iot:Data-ATS`, `iot:Jobs`.
-  final pulumi.Input<String?>? endpointType;
+  final pulumi.Input<String?>? endpointType,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetEndpointArgs].
-  /// [endpointType] Endpoint type. Valid values: `iot:CredentialProvider`, `iot:Data`, `iot:Data-ATS`, `iot:Jobs`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetEndpointArgs({
-    this.endpointType,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'endpointType': ?endpointType,
-      'region': ?region,
-    };
+    return <String, dynamic>{'endpointType': ?endpointType, 'region': ?region};
   }
 
-  factory GetEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return GetEndpointArgs(
-      endpointType: (() { final guardedValue = map['endpointType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointType: pulumi.decodeOptionalInput(
+        map['endpointType'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

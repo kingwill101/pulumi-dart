@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sql_trigger_args.dart';
 import 'sql_trigger_state.dart';
 
@@ -309,12 +310,16 @@ import 'sql_trigger_state.dart';
 class SqlTrigger extends pulumi.CustomResource {
   /// Body of the Trigger.
   late final pulumi.Output<String> body;
+
   /// The id of the Cosmos DB SQL Container to create the SQL Trigger within. Changing this forces a new SQL Trigger to be created.
   late final pulumi.Output<String> containerId;
+
   /// The name which should be used for this SQL Trigger. Changing this forces a new SQL Trigger to be created.
   late final pulumi.Output<String> name;
+
   /// The operation the trigger is associated with. Possible values are `All`, `Create`, `Update`, `Delete` and `Replace`.
   late final pulumi.Output<String> operation;
+
   /// Type of the Trigger. Possible values are `Pre` and `Post`.
   late final pulumi.Output<String> type;
 
@@ -327,11 +332,11 @@ class SqlTrigger extends pulumi.CustomResource {
     SqlTriggerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cosmosdb/sqlTrigger:SqlTrigger',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:cosmosdb/sqlTrigger:SqlTrigger',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     body = registerOutput<String>('body');
     containerId = registerOutput<String>('containerId');
     this.name = registerOutput<String>('name');
@@ -358,11 +363,11 @@ class SqlTrigger extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cosmosdb/sqlTrigger:SqlTrigger',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:cosmosdb/sqlTrigger:SqlTrigger',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     body = registerOutput<String>('body');
     containerId = registerOutput<String>('containerId');
     this.name = registerOutput<String>('name');
@@ -381,7 +386,7 @@ class SqlTrigger extends pulumi.CustomResource {
       ) {
     body = registerOutput<String>('body');
     containerId = registerOutput<String>('containerId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     operation = registerOutput<String>('operation');
     type = registerOutput<String>('type');
   }

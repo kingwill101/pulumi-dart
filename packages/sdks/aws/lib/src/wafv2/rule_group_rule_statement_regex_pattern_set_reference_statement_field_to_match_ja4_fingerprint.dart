@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJa4Fingerprint {
+class const RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJa4Fingerprint({
   /// Match status to assign to the web request if there is insufficient TLS Client Hello information to compute the JA4 fingerprint. Valid values include: `MATCH` or `NO_MATCH`.
-  final pulumi.Input<String> fallbackBehavior;
-
-  /// Creates a new [RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJa4Fingerprint].
-  /// [fallbackBehavior] Match status to assign to the web request if there is insufficient TLS Client Hello information to compute the JA4 fingerprint. Valid values include: `MATCH` or `NO_MATCH`.
-  const RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJa4Fingerprint({
-    required this.fallbackBehavior,
-  });
-
+  required final pulumi.Input<String> fallbackBehavior,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fallbackBehavior': fallbackBehavior,
-    };
+    return <String, dynamic>{'fallbackBehavior': fallbackBehavior};
   }
 
-  factory RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJa4Fingerprint.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchJa4Fingerprint(
-      fallbackBehavior: pulumi.Input.fromValue(map['fallbackBehavior'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fallbackBehavior: pulumi.decodeInput(
+        map['fallbackBehavior'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,32 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the dependency override of the move resource.
-class MoveResourceDependencyOverrideResponse {
+class const MoveResourceDependencyOverrideResponse({
   /// Gets or sets the ARM ID of the dependent resource.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Gets or sets the resource ARM id of either the MoveResource or the resource ARM ID of
   /// the dependent resource.
-  final pulumi.Input<String?>? targetId;
-
-  /// Creates a new [MoveResourceDependencyOverrideResponse].
-  /// [id] Gets or sets the ARM ID of the dependent resource.
-  /// [targetId] Gets or sets the resource ARM id of either the MoveResource or the resource ARM ID of
-  const MoveResourceDependencyOverrideResponse({
-    this.id,
-    this.targetId,
-  });
-
+  final pulumi.Input<String?>? targetId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'targetId': ?targetId,
-    };
+    return <String, dynamic>{'id': ?id, 'targetId': ?targetId};
   }
 
-  factory MoveResourceDependencyOverrideResponse.fromMap(Map<String, dynamic> map) {
-    return MoveResourceDependencyOverrideResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetId: (() { final guardedValue = map['targetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      targetId: pulumi.decodeOptionalInput(
+        map['targetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

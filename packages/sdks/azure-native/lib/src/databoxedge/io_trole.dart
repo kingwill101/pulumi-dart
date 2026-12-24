@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'compute_resource_response.dart';
 import 'io_tdevice_info_response.dart';
 import 'io_tedge_agent_info_response.dart';
@@ -369,29 +370,41 @@ import 'system_data_response.dart';
 class IoTRole extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Resource allocation
   late final pulumi.Output<ComputeResourceResponse?> computeResource;
+
   /// Host OS supported by the IoT role.
   late final pulumi.Output<String> hostPlatform;
+
   /// Platform where the Iot runtime is hosted.
   late final pulumi.Output<String> hostPlatformType;
+
   /// IoT device metadata to which data box edge device needs to be connected.
   late final pulumi.Output<IoTDeviceInfoResponse> ioTDeviceDetails;
+
   /// Iot edge agent details to download the agent and bootstrap iot runtime.
   late final pulumi.Output<IoTEdgeAgentInfoResponse?> ioTEdgeAgentInfo;
+
   /// IoT edge device to which the IoT role needs to be configured.
   late final pulumi.Output<IoTDeviceInfoResponse> ioTEdgeDeviceDetails;
+
   /// Role type.
   /// Expected value is 'IOT'.
   late final pulumi.Output<String> kind;
+
   /// The object name.
   late final pulumi.Output<String> name;
+
   /// Role status.
   late final pulumi.Output<String> roleStatus;
+
   /// Mount points of shares in role(s).
   late final pulumi.Output<List<MountPointMapResponse>?> shareMappings;
+
   /// Metadata pertaining to creation and last modification of Role
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The hierarchical type of the object.
   late final pulumi.Output<String> type;
 
@@ -404,23 +417,50 @@ class IoTRole extends pulumi.CustomResource {
     IoTRoleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:databoxedge:IoTRole',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:databoxedge:IoTRole',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    computeResource = registerOutput<ComputeResourceResponse?>('computeResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ComputeResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    computeResource = registerOutput<ComputeResourceResponse?>(
+      'computeResource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ComputeResourceResponse.fromMap),
+    );
     hostPlatform = registerOutput<String>('hostPlatform');
     hostPlatformType = registerOutput<String>('hostPlatformType');
-    ioTDeviceDetails = registerOutput<IoTDeviceInfoResponse>('ioTDeviceDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTDeviceInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ioTEdgeAgentInfo = registerOutput<IoTEdgeAgentInfoResponse?>('ioTEdgeAgentInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTEdgeAgentInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ioTEdgeDeviceDetails = registerOutput<IoTDeviceInfoResponse>('ioTEdgeDeviceDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTDeviceInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ioTDeviceDetails = registerOutput<IoTDeviceInfoResponse>(
+      'ioTDeviceDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTDeviceInfoResponse.fromMap),
+    );
+    ioTEdgeAgentInfo = registerOutput<IoTEdgeAgentInfoResponse?>(
+      'ioTEdgeAgentInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTEdgeAgentInfoResponse.fromMap),
+    );
+    ioTEdgeDeviceDetails = registerOutput<IoTDeviceInfoResponse>(
+      'ioTEdgeDeviceDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTDeviceInfoResponse.fromMap),
+    );
     kind = registerOutput<String>('kind');
     this.name = registerOutput<String>('name');
     roleStatus = registerOutput<String>('roleStatus');
-    shareMappings = registerOutput<List<MountPointMapResponse>?>('shareMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MountPointMapResponse>(guardedValue, (value) => MountPointMapResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    shareMappings = registerOutput<List<MountPointMapResponse>?>(
+      'shareMappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MountPointMapResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -434,17 +474,44 @@ class IoTRole extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    computeResource = registerOutput<ComputeResourceResponse?>('computeResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ComputeResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    computeResource = registerOutput<ComputeResourceResponse?>(
+      'computeResource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ComputeResourceResponse.fromMap),
+    );
     hostPlatform = registerOutput<String>('hostPlatform');
     hostPlatformType = registerOutput<String>('hostPlatformType');
-    ioTDeviceDetails = registerOutput<IoTDeviceInfoResponse>('ioTDeviceDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTDeviceInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ioTEdgeAgentInfo = registerOutput<IoTEdgeAgentInfoResponse?>('ioTEdgeAgentInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTEdgeAgentInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ioTEdgeDeviceDetails = registerOutput<IoTDeviceInfoResponse>('ioTEdgeDeviceDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTDeviceInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ioTDeviceDetails = registerOutput<IoTDeviceInfoResponse>(
+      'ioTDeviceDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTDeviceInfoResponse.fromMap),
+    );
+    ioTEdgeAgentInfo = registerOutput<IoTEdgeAgentInfoResponse?>(
+      'ioTEdgeAgentInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTEdgeAgentInfoResponse.fromMap),
+    );
+    ioTEdgeDeviceDetails = registerOutput<IoTDeviceInfoResponse>(
+      'ioTEdgeDeviceDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTDeviceInfoResponse.fromMap),
+    );
     kind = registerOutput<String>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     roleStatus = registerOutput<String>('roleStatus');
-    shareMappings = registerOutput<List<MountPointMapResponse>?>('shareMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MountPointMapResponse>(guardedValue, (value) => MountPointMapResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    shareMappings = registerOutput<List<MountPointMapResponse>?>(
+      'shareMappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MountPointMapResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

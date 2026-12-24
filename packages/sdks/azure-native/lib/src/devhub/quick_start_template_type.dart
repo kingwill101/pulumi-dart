@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Determines the authorization status of requests.
-enum QuickStartTemplateType implements pulumi.PulumiEnum<String> {
+enum QuickStartTemplateType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNone("None"),
   valueHCI("HCI"),
   valueHCIAKS("HCIAKS"),
   valueHCIARCVM("HCIARCVM"),
   valueALL("ALL");
 
-  const QuickStartTemplateType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static QuickStartTemplateType fromValue(String value) {
-    for (final item in QuickStartTemplateType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown QuickStartTemplateType value: $value');
-  }
+  static QuickStartTemplateType fromValue(String value) => switch (value) {
+    "None" => .valueNone,
+    "HCI" => .valueHCI,
+    "HCIAKS" => .valueHCIAKS,
+    "HCIARCVM" => .valueHCIARCVM,
+    "ALL" => .valueALL,
+    _ => throw ArgumentError('Unknown QuickStartTemplateType value: $value'),
+  };
 }

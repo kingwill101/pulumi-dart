@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVpnTunnel.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_vpn_tunnel_compute_beta_args_doc}
-class GetVpnTunnelComputeBetaArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-  final pulumi.Input<String> vpnTunnel;
-
-  /// Creates a new [GetVpnTunnelComputeBetaArgs].
-  /// [project] Optional.
-  /// [region] Required.
-  /// [vpnTunnel] Required.
-  const GetVpnTunnelComputeBetaArgs({
-    this.project,
-    required this.region,
-    required this.vpnTunnel,
-  });
-
+class const GetVpnTunnelComputeBetaArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+  required final pulumi.Input<String> vpnTunnel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -29,11 +19,11 @@ class GetVpnTunnelComputeBetaArgs {
     };
   }
 
-  factory GetVpnTunnelComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetVpnTunnelComputeBetaArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      vpnTunnel: pulumi.Input.fromValue(map['vpnTunnel'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      vpnTunnel: pulumi.decodeInput(map['vpnTunnel'], pulumi.decodeString),
     );
   }
 }

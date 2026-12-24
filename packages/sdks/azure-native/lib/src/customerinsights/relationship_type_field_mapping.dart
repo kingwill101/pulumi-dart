@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Map a field of profile to its corresponding StrongId in Related Profile.
-class RelationshipTypeFieldMapping {
+class const RelationshipTypeFieldMapping({
   /// Specifies the fieldName in profile.
-  final pulumi.Input<String> profileFieldName;
+  required final pulumi.Input<String> profileFieldName,
+
   /// Specifies the KeyProperty (from StrongId) of the related profile.
-  final pulumi.Input<String> relatedProfileKeyProperty;
-
-  /// Creates a new [RelationshipTypeFieldMapping].
-  /// [profileFieldName] Specifies the fieldName in profile.
-  /// [relatedProfileKeyProperty] Specifies the KeyProperty (from StrongId) of the related profile.
-  const RelationshipTypeFieldMapping({
-    required this.profileFieldName,
-    required this.relatedProfileKeyProperty,
-  });
-
+  required final pulumi.Input<String> relatedProfileKeyProperty,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'profileFieldName': profileFieldName,
@@ -24,10 +17,16 @@ class RelationshipTypeFieldMapping {
     };
   }
 
-  factory RelationshipTypeFieldMapping.fromMap(Map<String, dynamic> map) {
-    return RelationshipTypeFieldMapping(
-      profileFieldName: pulumi.Input.fromValue(map['profileFieldName'] as String),
-      relatedProfileKeyProperty: pulumi.Input.fromValue(map['relatedProfileKeyProperty'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      profileFieldName: pulumi.decodeInput(
+        map['profileFieldName'],
+        pulumi.decodeString,
+      ),
+      relatedProfileKeyProperty: pulumi.decodeInput(
+        map['relatedProfileKeyProperty'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AuthomationRuleActionPlaybook {
+class const AuthomationRuleActionPlaybook({
   /// The ID of the Logic App that defines the playbook's logic.
-  final pulumi.Input<String> logicAppId;
+  required final pulumi.Input<String> logicAppId,
+
   /// The execution order of this action.
-  final pulumi.Input<int> order;
+  required final pulumi.Input<int> order,
+
   /// The ID of the Tenant that owns the playbook.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [AuthomationRuleActionPlaybook].
-  /// [logicAppId] The ID of the Logic App that defines the playbook's logic.
-  /// [order] The execution order of this action.
-  /// [tenantId] The ID of the Tenant that owns the playbook.
-  const AuthomationRuleActionPlaybook({
-    required this.logicAppId,
-    required this.order,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logicAppId': logicAppId,
@@ -28,11 +20,14 @@ class AuthomationRuleActionPlaybook {
     };
   }
 
-  factory AuthomationRuleActionPlaybook.fromMap(Map<String, dynamic> map) {
-    return AuthomationRuleActionPlaybook(
-      logicAppId: pulumi.Input.fromValue(map['logicAppId'] as String),
-      order: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['order'])),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logicAppId: pulumi.decodeInput(map['logicAppId'], pulumi.decodeString),
+      order: pulumi.decodeInput(map['order'], pulumi.decodeInt),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

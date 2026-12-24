@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes metadata for a TensorboardTimeSeries.
-class GoogleCloudAiplatformV1beta1TensorboardTimeSeriesMetadataResponse {
+class const GoogleCloudAiplatformV1beta1TensorboardTimeSeriesMetadataResponse({
   /// The largest blob sequence length (number of blobs) of all data points in this time series, if its ValueType is BLOB_SEQUENCE.
-  final pulumi.Input<String> maxBlobSequenceLength;
+  required final pulumi.Input<String> maxBlobSequenceLength,
+
   /// Max step index of all data points within a TensorboardTimeSeries.
-  final pulumi.Input<String> maxStep;
+  required final pulumi.Input<String> maxStep,
+
   /// Max wall clock timestamp of all data points within a TensorboardTimeSeries.
-  final pulumi.Input<String> maxWallTime;
-
-  /// Creates a new [GoogleCloudAiplatformV1beta1TensorboardTimeSeriesMetadataResponse].
-  /// [maxBlobSequenceLength] The largest blob sequence length (number of blobs) of all data points in this time series, if its ValueType is BLOB_SEQUENCE.
-  /// [maxStep] Max step index of all data points within a TensorboardTimeSeries.
-  /// [maxWallTime] Max wall clock timestamp of all data points within a TensorboardTimeSeries.
-  const GoogleCloudAiplatformV1beta1TensorboardTimeSeriesMetadataResponse({
-    required this.maxBlobSequenceLength,
-    required this.maxStep,
-    required this.maxWallTime,
-  });
-
+  required final pulumi.Input<String> maxWallTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxBlobSequenceLength': maxBlobSequenceLength,
@@ -29,11 +21,14 @@ class GoogleCloudAiplatformV1beta1TensorboardTimeSeriesMetadataResponse {
     };
   }
 
-  factory GoogleCloudAiplatformV1beta1TensorboardTimeSeriesMetadataResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1beta1TensorboardTimeSeriesMetadataResponse(
-      maxBlobSequenceLength: pulumi.Input.fromValue(map['maxBlobSequenceLength'] as String),
-      maxStep: pulumi.Input.fromValue(map['maxStep'] as String),
-      maxWallTime: pulumi.Input.fromValue(map['maxWallTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxBlobSequenceLength: pulumi.decodeInput(
+        map['maxBlobSequenceLength'],
+        pulumi.decodeString,
+      ),
+      maxStep: pulumi.decodeInput(map['maxStep'], pulumi.decodeString),
+      maxWallTime: pulumi.decodeInput(map['maxWallTime'], pulumi.decodeString),
     );
   }
 }

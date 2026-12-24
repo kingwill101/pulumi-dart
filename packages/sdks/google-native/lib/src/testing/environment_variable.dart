@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A key-value pair passed as an environment variable to the test.
-class EnvironmentVariable {
+class const EnvironmentVariable({
   /// Key for the environment variable.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// Value for the environment variable.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [EnvironmentVariable].
-  /// [key] Key for the environment variable.
-  /// [value] Value for the environment variable.
-  const EnvironmentVariable({
-    this.key,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'value': ?value,
-    };
+    return <String, dynamic>{'key': ?key, 'value': ?value};
   }
 
-  factory EnvironmentVariable.fromMap(Map<String, dynamic> map) {
-    return EnvironmentVariable(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

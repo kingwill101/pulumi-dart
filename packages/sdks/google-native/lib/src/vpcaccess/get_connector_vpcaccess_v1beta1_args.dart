@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConnector.
 /// {@endtemplate}
 /// {@macro pulumi_vpcaccess_v1beta1_get_connector_vpcaccess_v1beta1_args_doc}
-class GetConnectorVpcaccessV1beta1Args {
-  final pulumi.Input<String> connectorId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetConnectorVpcaccessV1beta1Args].
-  /// [connectorId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetConnectorVpcaccessV1beta1Args({
-    required this.connectorId,
-    required this.location,
-    this.project,
-  });
-
+class const GetConnectorVpcaccessV1beta1Args({
+  required final pulumi.Input<String> connectorId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectorId': connectorId,
@@ -29,11 +19,11 @@ class GetConnectorVpcaccessV1beta1Args {
     };
   }
 
-  factory GetConnectorVpcaccessV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetConnectorVpcaccessV1beta1Args(
-      connectorId: pulumi.Input.fromValue(map['connectorId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectorId: pulumi.decodeInput(map['connectorId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

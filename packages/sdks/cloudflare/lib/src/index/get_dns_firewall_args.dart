@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDnsFirewall.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_dns_firewall_get_dns_firewall_args_doc}
-class GetDnsFirewallArgs {
+class const GetDnsFirewallArgs({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Identifier.
-  final pulumi.Input<String> dnsFirewallId;
-
-  /// Creates a new [GetDnsFirewallArgs].
-  /// [accountId] Identifier.
-  /// [dnsFirewallId] Identifier.
-  const GetDnsFirewallArgs({
-    this.accountId,
-    required this.dnsFirewallId,
-  });
-
+  required final pulumi.Input<String> dnsFirewallId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -27,10 +20,16 @@ class GetDnsFirewallArgs {
     };
   }
 
-  factory GetDnsFirewallArgs.fromMap(Map<String, dynamic> map) {
-    return GetDnsFirewallArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dnsFirewallId: pulumi.Input.fromValue(map['dnsFirewallId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      dnsFirewallId: pulumi.decodeInput(
+        map['dnsFirewallId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

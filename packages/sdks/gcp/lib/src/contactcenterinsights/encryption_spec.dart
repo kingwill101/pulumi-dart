@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'encryption_spec_args.dart';
 import 'encryption_spec_state.dart';
 
@@ -706,8 +707,10 @@ class EncryptionSpec extends pulumi.CustomResource {
   /// Only the key in the same location as this resource is allowed to be used for encryption.
   /// Format: projects/{project}/locations/{location}/keyRings/{keyRing}/cryptoKeys/{key}
   late final pulumi.Output<String> kmsKey;
+
   /// The location in which the encryptionSpec is to be initialized.
   late final pulumi.Output<String> location;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -721,11 +724,11 @@ class EncryptionSpec extends pulumi.CustomResource {
     EncryptionSpecArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:contactcenterinsights/encryptionSpec:EncryptionSpec',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:contactcenterinsights/encryptionSpec:EncryptionSpec',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     kmsKey = registerOutput<String>('kmsKey');
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');
@@ -750,11 +753,11 @@ class EncryptionSpec extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:contactcenterinsights/encryptionSpec:EncryptionSpec',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:contactcenterinsights/encryptionSpec:EncryptionSpec',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     kmsKey = registerOutput<String>('kmsKey');
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');

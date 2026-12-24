@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Antivirus scanning rules for replicating data. By default, all antivirus scanning solutions are disabled.
-class AntivirusRulesetResponse {
+class const AntivirusRulesetResponse({
   /// Optional. The list of antiviruses to be used as a scanning solution for replicating data.
-  final pulumi.Input<List<String>?>? avSolutions;
-
-  /// Creates a new [AntivirusRulesetResponse].
-  /// [avSolutions] Optional. The list of antiviruses to be used as a scanning solution for replicating data.
-  const AntivirusRulesetResponse({
-    this.avSolutions,
-  });
-
+  final pulumi.Input<List<String>?>? avSolutions,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'avSolutions': ?avSolutions,
-    };
+    return <String, dynamic>{'avSolutions': ?avSolutions};
   }
 
-  factory AntivirusRulesetResponse.fromMap(Map<String, dynamic> map) {
-    return AntivirusRulesetResponse(
-      avSolutions: (() { final guardedValue = map['avSolutions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      avSolutions: pulumi.decodeOptionalInput(
+        map['avSolutions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

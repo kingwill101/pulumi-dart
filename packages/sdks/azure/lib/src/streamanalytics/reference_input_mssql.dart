@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'reference_input_mssql_args.dart';
 import 'reference_input_mssql_state.dart';
 
@@ -397,26 +398,37 @@ import 'reference_input_mssql_state.dart';
 class ReferenceInputMssql extends pulumi.CustomResource {
   /// The MS SQL database name where the reference data exists.
   late final pulumi.Output<String> database;
+
   /// The query used to retrieve incremental changes in the reference data from the MS SQL database. Cannot be set when `refreshType` is `Static`.
   late final pulumi.Output<String?> deltaSnapshotQuery;
+
   /// The query used to retrieve the reference data from the MS SQL database.
   late final pulumi.Output<String> fullSnapshotQuery;
+
   /// The name of the Reference Input MS SQL data. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The password to connect to the MS SQL database.
   late final pulumi.Output<String> password;
+
   /// The frequency in `hh:mm:ss` with which the reference data should be retrieved from the MS SQL database e.g. `00:20:00` for every 20 minutes. Must be set when `refreshType` is `RefreshPeriodicallyWithFull` or `RefreshPeriodicallyWithDelta`.
   late final pulumi.Output<String?> refreshIntervalDuration;
+
   /// Defines whether and how the reference data should be refreshed. Accepted values are `Static`, `RefreshPeriodicallyWithFull` and `RefreshPeriodicallyWithDelta`.
   late final pulumi.Output<String> refreshType;
+
   /// The name of the Resource Group where the Stream Analytics Job should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The fully qualified domain name of the MS SQL server.
   late final pulumi.Output<String> server;
+
   /// The name of the Stream Analytics Job. Changing this forces a new resource to be created.
   late final pulumi.Output<String> streamAnalyticsJobName;
+
   /// The name of the table in the Azure SQL database.
   late final pulumi.Output<String?> table;
+
   /// The username to connect to the MS SQL database.
   late final pulumi.Output<String> username;
 
@@ -429,18 +441,20 @@ class ReferenceInputMssql extends pulumi.CustomResource {
     ReferenceInputMssqlArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/referenceInputMssql:ReferenceInputMssql',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
+         'azure:streamanalytics/referenceInputMssql:ReferenceInputMssql',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
     database = registerOutput<String>('database');
     deltaSnapshotQuery = registerOutput<String?>('deltaSnapshotQuery');
     fullSnapshotQuery = registerOutput<String>('fullSnapshotQuery');
     this.name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
-    refreshIntervalDuration = registerOutput<String?>('refreshIntervalDuration');
+    refreshIntervalDuration = registerOutput<String?>(
+      'refreshIntervalDuration',
+    );
     refreshType = registerOutput<String>('refreshType');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     server = registerOutput<String>('server');
@@ -468,17 +482,19 @@ class ReferenceInputMssql extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/referenceInputMssql:ReferenceInputMssql',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:streamanalytics/referenceInputMssql:ReferenceInputMssql',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     database = registerOutput<String>('database');
     deltaSnapshotQuery = registerOutput<String?>('deltaSnapshotQuery');
     fullSnapshotQuery = registerOutput<String>('fullSnapshotQuery');
     this.name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
-    refreshIntervalDuration = registerOutput<String?>('refreshIntervalDuration');
+    refreshIntervalDuration = registerOutput<String?>(
+      'refreshIntervalDuration',
+    );
     refreshType = registerOutput<String>('refreshType');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     server = registerOutput<String>('server');
@@ -494,15 +510,17 @@ class ReferenceInputMssql extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
     database = registerOutput<String>('database');
     deltaSnapshotQuery = registerOutput<String?>('deltaSnapshotQuery');
     fullSnapshotQuery = registerOutput<String>('fullSnapshotQuery');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
-    refreshIntervalDuration = registerOutput<String?>('refreshIntervalDuration');
+    refreshIntervalDuration = registerOutput<String?>(
+      'refreshIntervalDuration',
+    );
     refreshType = registerOutput<String>('refreshType');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     server = registerOutput<String>('server');

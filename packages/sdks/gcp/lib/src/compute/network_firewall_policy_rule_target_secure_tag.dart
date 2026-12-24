@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkFirewallPolicyRuleTargetSecureTag {
+class const NetworkFirewallPolicyRuleTargetSecureTag({
   /// Name of the secure tag, created with TagManager's TagValue API.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// (Output)
   /// State of the secure tag, either EFFECTIVE or INEFFECTIVE. A secure tag is INEFFECTIVE when it is deleted or its network is deleted.
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [NetworkFirewallPolicyRuleTargetSecureTag].
-  /// [name] Name of the secure tag, created with TagManager's TagValue API.
-  /// [state] (Output)
-  const NetworkFirewallPolicyRuleTargetSecureTag({
-    this.name,
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'state': ?state,
-    };
+    return <String, dynamic>{'name': ?name, 'state': ?state};
   }
 
-  factory NetworkFirewallPolicyRuleTargetSecureTag.fromMap(Map<String, dynamic> map) {
-    return NetworkFirewallPolicyRuleTargetSecureTag(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

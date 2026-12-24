@@ -1,51 +1,70 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'money_response.dart';
 
-class CommitmentResourceStatusCancellationInformationResponse {
+class const CommitmentResourceStatusCancellationInformationResponse({
   /// An optional amount of CUDs canceled so far in the last 365 days.
-  final pulumi.Input<MoneyResponse> canceledCommitment;
+  required final pulumi.Input<MoneyResponse> canceledCommitment,
+
   /// An optional last update time of canceled_commitment. RFC3339 text format.
-  final pulumi.Input<String> canceledCommitmentLastUpdatedTimestamp;
+  required final pulumi.Input<String> canceledCommitmentLastUpdatedTimestamp,
+
   /// An optional,the cancellation cap for how much commitments can be canceled in a rolling 365 per billing account.
-  final pulumi.Input<MoneyResponse> cancellationCap;
+  required final pulumi.Input<MoneyResponse> cancellationCap,
+
   /// An optional, cancellation fee.
-  final pulumi.Input<MoneyResponse> cancellationFee;
+  required final pulumi.Input<MoneyResponse> cancellationFee,
+
   /// An optional, cancellation fee expiration time. RFC3339 text format.
-  final pulumi.Input<String> cancellationFeeExpirationTimestamp;
-
-  /// Creates a new [CommitmentResourceStatusCancellationInformationResponse].
-  /// [canceledCommitment] An optional amount of CUDs canceled so far in the last 365 days.
-  /// [canceledCommitmentLastUpdatedTimestamp] An optional last update time of canceled_commitment. RFC3339 text format.
-  /// [cancellationCap] An optional,the cancellation cap for how much commitments can be canceled in a rolling 365 per billing account.
-  /// [cancellationFee] An optional, cancellation fee.
-  /// [cancellationFeeExpirationTimestamp] An optional, cancellation fee expiration time. RFC3339 text format.
-  const CommitmentResourceStatusCancellationInformationResponse({
-    required this.canceledCommitment,
-    required this.canceledCommitmentLastUpdatedTimestamp,
-    required this.cancellationCap,
-    required this.cancellationFee,
-    required this.cancellationFeeExpirationTimestamp,
-  });
-
+  required final pulumi.Input<String> cancellationFeeExpirationTimestamp,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'canceledCommitment': pulumi.Input.mapInputValue<MoneyResponse, Map<String, dynamic>>(canceledCommitment, (value) => value.toMap()),
-      'canceledCommitmentLastUpdatedTimestamp': canceledCommitmentLastUpdatedTimestamp,
-      'cancellationCap': pulumi.Input.mapInputValue<MoneyResponse, Map<String, dynamic>>(cancellationCap, (value) => value.toMap()),
-      'cancellationFee': pulumi.Input.mapInputValue<MoneyResponse, Map<String, dynamic>>(cancellationFee, (value) => value.toMap()),
+      'canceledCommitment':
+          pulumi.Input.mapInputValue<MoneyResponse, Map<String, dynamic>>(
+            canceledCommitment,
+            (value) => value.toMap(),
+          ),
+      'canceledCommitmentLastUpdatedTimestamp':
+          canceledCommitmentLastUpdatedTimestamp,
+      'cancellationCap':
+          pulumi.Input.mapInputValue<MoneyResponse, Map<String, dynamic>>(
+            cancellationCap,
+            (value) => value.toMap(),
+          ),
+      'cancellationFee':
+          pulumi.Input.mapInputValue<MoneyResponse, Map<String, dynamic>>(
+            cancellationFee,
+            (value) => value.toMap(),
+          ),
       'cancellationFeeExpirationTimestamp': cancellationFeeExpirationTimestamp,
     };
   }
 
-  factory CommitmentResourceStatusCancellationInformationResponse.fromMap(Map<String, dynamic> map) {
-    return CommitmentResourceStatusCancellationInformationResponse(
-      canceledCommitment: pulumi.Input.fromValue(MoneyResponse.fromMap((map['canceledCommitment']! as Map).cast<String, dynamic>())),
-      canceledCommitmentLastUpdatedTimestamp: pulumi.Input.fromValue(map['canceledCommitmentLastUpdatedTimestamp'] as String),
-      cancellationCap: pulumi.Input.fromValue(MoneyResponse.fromMap((map['cancellationCap']! as Map).cast<String, dynamic>())),
-      cancellationFee: pulumi.Input.fromValue(MoneyResponse.fromMap((map['cancellationFee']! as Map).cast<String, dynamic>())),
-      cancellationFeeExpirationTimestamp: pulumi.Input.fromValue(map['cancellationFeeExpirationTimestamp'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      canceledCommitment: pulumi.decodeObjectInput(
+        map['canceledCommitment'],
+        MoneyResponse.fromMap,
+      ),
+      canceledCommitmentLastUpdatedTimestamp: pulumi.decodeInput(
+        map['canceledCommitmentLastUpdatedTimestamp'],
+        pulumi.decodeString,
+      ),
+      cancellationCap: pulumi.decodeObjectInput(
+        map['cancellationCap'],
+        MoneyResponse.fromMap,
+      ),
+      cancellationFee: pulumi.decodeObjectInput(
+        map['cancellationFee'],
+        MoneyResponse.fromMap,
+      ),
+      cancellationFeeExpirationTimestamp: pulumi.decodeInput(
+        map['cancellationFeeExpirationTimestamp'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

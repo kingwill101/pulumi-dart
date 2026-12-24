@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsIntentConfirmationSettingCodeHookPostCodeHookSpecificationSuccessNextStepDialogAction {
+class const V2modelsIntentConfirmationSettingCodeHookPostCodeHookSpecificationSuccessNextStepDialogAction({
   /// If the dialog action is `ElicitSlot`, defines the slot to elicit from the user.
-  final pulumi.Input<String?>? slotToElicit;
+  final pulumi.Input<String?>? slotToElicit,
+
   /// Whether the next message for the intent is _not_ used.
-  final pulumi.Input<bool?>? suppressNextMessage;
+  final pulumi.Input<bool?>? suppressNextMessage,
+
   /// Action that the bot should execute. Valid values are `ElicitIntent`, `StartIntent`, `ElicitSlot`, `EvaluateConditional`, `InvokeDialogCodeHook`, `ConfirmIntent`, `FulfillIntent`, `CloseIntent`, `EndConversation`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [V2modelsIntentConfirmationSettingCodeHookPostCodeHookSpecificationSuccessNextStepDialogAction].
-  /// [slotToElicit] If the dialog action is `ElicitSlot`, defines the slot to elicit from the user.
-  /// [suppressNextMessage] Whether the next message for the intent is _not_ used.
-  /// [type] Action that the bot should execute. Valid values are `ElicitIntent`, `StartIntent`, `ElicitSlot`, `EvaluateConditional`, `InvokeDialogCodeHook`, `ConfirmIntent`, `FulfillIntent`, `CloseIntent`, `EndConversation`.
-  const V2modelsIntentConfirmationSettingCodeHookPostCodeHookSpecificationSuccessNextStepDialogAction({
-    this.slotToElicit,
-    this.suppressNextMessage,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'slotToElicit': ?slotToElicit,
@@ -28,11 +20,17 @@ class V2modelsIntentConfirmationSettingCodeHookPostCodeHookSpecificationSuccessN
     };
   }
 
-  factory V2modelsIntentConfirmationSettingCodeHookPostCodeHookSpecificationSuccessNextStepDialogAction.fromMap(Map<String, dynamic> map) {
-    return V2modelsIntentConfirmationSettingCodeHookPostCodeHookSpecificationSuccessNextStepDialogAction(
-      slotToElicit: (() { final guardedValue = map['slotToElicit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      suppressNextMessage: (() { final guardedValue = map['suppressNextMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      slotToElicit: pulumi.decodeOptionalInput(
+        map['slotToElicit'],
+        pulumi.decodeString,
+      ),
+      suppressNextMessage: pulumi.decodeOptionalInput(
+        map['suppressNextMessage'],
+        pulumi.decodeBool,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

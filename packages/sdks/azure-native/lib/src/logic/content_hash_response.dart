@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The content hash.
-class ContentHashResponse {
+class const ContentHashResponse({
   /// The algorithm of the content hash.
-  final pulumi.Input<String?>? algorithm;
+  final pulumi.Input<String?>? algorithm,
+
   /// The value of the content hash.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [ContentHashResponse].
-  /// [algorithm] The algorithm of the content hash.
-  /// [value] The value of the content hash.
-  const ContentHashResponse({
-    this.algorithm,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'algorithm': ?algorithm,
-      'value': ?value,
-    };
+    return <String, dynamic>{'algorithm': ?algorithm, 'value': ?value};
   }
 
-  factory ContentHashResponse.fromMap(Map<String, dynamic> map) {
-    return ContentHashResponse(
-      algorithm: (() { final guardedValue = map['algorithm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      algorithm: pulumi.decodeOptionalInput(
+        map['algorithm'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

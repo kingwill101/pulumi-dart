@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_active_directory_connector_args.dart';
 import 'get_active_directory_connector_result.dart';
 import 'get_data_controller_args.dart';
@@ -46,15 +47,18 @@ Future<GetActiveDirectoryConnectorResult> getActiveDirectoryConnector(
   return GetActiveDirectoryConnectorResult.fromMap(result);
 }
 
-pulumi.Output<GetActiveDirectoryConnectorResult> getActiveDirectoryConnectorOutput(
+pulumi.Output<GetActiveDirectoryConnectorResult>
+getActiveDirectoryConnectorOutput(
   GetActiveDirectoryConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurearcdata:getActiveDirectoryConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetActiveDirectoryConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurearcdata:getActiveDirectoryConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetActiveDirectoryConnectorResult.fromMap);
 }
 
 /// Retrieves a dataController resource
@@ -81,11 +85,13 @@ pulumi.Output<GetDataControllerResult> getDataControllerOutput(
   GetDataControllerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurearcdata:getDataController',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataControllerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurearcdata:getDataController',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataControllerResult.fromMap);
 }
 
 /// Retrieves a failover group resource
@@ -112,11 +118,13 @@ pulumi.Output<GetFailoverGroupResult> getFailoverGroupOutput(
   GetFailoverGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurearcdata:getFailoverGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFailoverGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurearcdata:getFailoverGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFailoverGroupResult.fromMap);
 }
 
 /// Retrieves a postgres Instance resource
@@ -143,11 +151,13 @@ pulumi.Output<GetPostgresInstanceResult> getPostgresInstanceOutput(
   GetPostgresInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurearcdata:getPostgresInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPostgresInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurearcdata:getPostgresInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPostgresInstanceResult.fromMap);
 }
 
 /// Retrieves a SQL Managed Instance resource
@@ -174,11 +184,13 @@ pulumi.Output<GetSqlManagedInstanceResult> getSqlManagedInstanceOutput(
   GetSqlManagedInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurearcdata:getSqlManagedInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlManagedInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurearcdata:getSqlManagedInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlManagedInstanceResult.fromMap);
 }
 
 /// Retrieves an Arc Sql Server availability group.
@@ -201,15 +213,18 @@ Future<GetSqlServerAvailabilityGroupResult> getSqlServerAvailabilityGroup(
   return GetSqlServerAvailabilityGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetSqlServerAvailabilityGroupResult> getSqlServerAvailabilityGroupOutput(
+pulumi.Output<GetSqlServerAvailabilityGroupResult>
+getSqlServerAvailabilityGroupOutput(
   GetSqlServerAvailabilityGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurearcdata:getSqlServerAvailabilityGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlServerAvailabilityGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurearcdata:getSqlServerAvailabilityGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlServerAvailabilityGroupResult.fromMap);
 }
 
 /// Retrieves detailed properties of the Availability Group.
@@ -219,7 +234,8 @@ pulumi.Output<GetSqlServerAvailabilityGroupResult> getSqlServerAvailabilityGroup
 /// Other available API versions: 2024-01-01, 2024-05-01-preview, 2026-01-01, 2026-03-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native azurearcdata [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_azurearcdata_get_sql_server_availability_group_detail_view_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSqlServerAvailabilityGroupDetailViewResult> getSqlServerAvailabilityGroupDetailView(
+Future<GetSqlServerAvailabilityGroupDetailViewResult>
+getSqlServerAvailabilityGroupDetailView(
   GetSqlServerAvailabilityGroupDetailViewArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -232,15 +248,18 @@ Future<GetSqlServerAvailabilityGroupDetailViewResult> getSqlServerAvailabilityGr
   return GetSqlServerAvailabilityGroupDetailViewResult.fromMap(result);
 }
 
-pulumi.Output<GetSqlServerAvailabilityGroupDetailViewResult> getSqlServerAvailabilityGroupDetailViewOutput(
+pulumi.Output<GetSqlServerAvailabilityGroupDetailViewResult>
+getSqlServerAvailabilityGroupDetailViewOutput(
   GetSqlServerAvailabilityGroupDetailViewArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurearcdata:getSqlServerAvailabilityGroupDetailView',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlServerAvailabilityGroupDetailViewResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurearcdata:getSqlServerAvailabilityGroupDetailView',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlServerAvailabilityGroupDetailViewResult.fromMap);
 }
 
 /// Retrieves an Arc Sql Server database.
@@ -267,11 +286,13 @@ pulumi.Output<GetSqlServerDatabaseResult> getSqlServerDatabaseOutput(
   GetSqlServerDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurearcdata:getSqlServerDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlServerDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurearcdata:getSqlServerDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlServerDatabaseResult.fromMap);
 }
 
 /// Retrieves a SQL Server ESU license resource
@@ -298,11 +319,13 @@ pulumi.Output<GetSqlServerEsuLicenseResult> getSqlServerEsuLicenseOutput(
   GetSqlServerEsuLicenseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurearcdata:getSqlServerEsuLicense',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlServerEsuLicenseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurearcdata:getSqlServerEsuLicense',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlServerEsuLicenseResult.fromMap);
 }
 
 /// Retrieves a SQL Server Instance resource
@@ -329,11 +352,13 @@ pulumi.Output<GetSqlServerInstanceResult> getSqlServerInstanceOutput(
   GetSqlServerInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurearcdata:getSqlServerInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlServerInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurearcdata:getSqlServerInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlServerInstanceResult.fromMap);
 }
 
 /// Gets jobs status details for sql arc resource
@@ -356,15 +381,18 @@ Future<GetSqlServerInstanceJobsStatusResult> getSqlServerInstanceJobsStatus(
   return GetSqlServerInstanceJobsStatusResult.fromMap(result);
 }
 
-pulumi.Output<GetSqlServerInstanceJobsStatusResult> getSqlServerInstanceJobsStatusOutput(
+pulumi.Output<GetSqlServerInstanceJobsStatusResult>
+getSqlServerInstanceJobsStatusOutput(
   GetSqlServerInstanceJobsStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurearcdata:getSqlServerInstanceJobsStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlServerInstanceJobsStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurearcdata:getSqlServerInstanceJobsStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlServerInstanceJobsStatusResult.fromMap);
 }
 
 /// Retrieves SQL Server instance telemetry
@@ -387,15 +415,18 @@ Future<GetSqlServerInstanceTelemetryResult> getSqlServerInstanceTelemetry(
   return GetSqlServerInstanceTelemetryResult.fromMap(result);
 }
 
-pulumi.Output<GetSqlServerInstanceTelemetryResult> getSqlServerInstanceTelemetryOutput(
+pulumi.Output<GetSqlServerInstanceTelemetryResult>
+getSqlServerInstanceTelemetryOutput(
   GetSqlServerInstanceTelemetryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurearcdata:getSqlServerInstanceTelemetry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlServerInstanceTelemetryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurearcdata:getSqlServerInstanceTelemetry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlServerInstanceTelemetryResult.fromMap);
 }
 
 /// Retrieves a SQL Server license resource
@@ -422,9 +453,11 @@ pulumi.Output<GetSqlServerLicenseResult> getSqlServerLicenseOutput(
   GetSqlServerLicenseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurearcdata:getSqlServerLicense',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlServerLicenseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurearcdata:getSqlServerLicense',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlServerLicenseResult.fromMap);
 }

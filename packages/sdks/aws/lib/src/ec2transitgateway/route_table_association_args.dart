@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RouteTableAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_ec2transitgateway_route_table_association_route_table_association_args_doc}
-class RouteTableAssociationArgs {
+class const RouteTableAssociationArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Boolean whether the Gateway Attachment should remove any current Route Table association before associating with the specified Route Table. Default value: `false`. This argument is intended for use with EC2 Transit Gateways shared into the current account, otherwise the `transitGatewayDefaultRouteTableAssociation` argument of the `aws.ec2transitgateway.VpcAttachment` resource should be used.
-  final pulumi.Input<bool?>? replaceExistingAssociation;
+  final pulumi.Input<bool?>? replaceExistingAssociation,
+
   /// Identifier of EC2 Transit Gateway Attachment.
-  final pulumi.Input<String> transitGatewayAttachmentId;
+  required final pulumi.Input<String> transitGatewayAttachmentId,
+
   /// Identifier of EC2 Transit Gateway Route Table.
-  final pulumi.Input<String> transitGatewayRouteTableId;
-
-  /// Creates a new [RouteTableAssociationArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [replaceExistingAssociation] Boolean whether the Gateway Attachment should remove any current Route Table association before associating with the specified Route Table. Default value: `false`. This argument is intended for use with EC2 Transit Gateways shared into the current account, otherwise the `transitGatewayDefaultRouteTableAssociation` argument of the `aws.ec2transitgateway.VpcAttachment` resource should be used.
-  /// [transitGatewayAttachmentId] Identifier of EC2 Transit Gateway Attachment.
-  /// [transitGatewayRouteTableId] Identifier of EC2 Transit Gateway Route Table.
-  const RouteTableAssociationArgs({
-    this.region,
-    this.replaceExistingAssociation,
-    required this.transitGatewayAttachmentId,
-    required this.transitGatewayRouteTableId,
-  });
-
+  required final pulumi.Input<String> transitGatewayRouteTableId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -37,12 +28,21 @@ class RouteTableAssociationArgs {
     };
   }
 
-  factory RouteTableAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return RouteTableAssociationArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replaceExistingAssociation: (() { final guardedValue = map['replaceExistingAssociation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      transitGatewayAttachmentId: pulumi.Input.fromValue(map['transitGatewayAttachmentId'] as String),
-      transitGatewayRouteTableId: pulumi.Input.fromValue(map['transitGatewayRouteTableId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      replaceExistingAssociation: pulumi.decodeOptionalInput(
+        map['replaceExistingAssociation'],
+        pulumi.decodeBool,
+      ),
+      transitGatewayAttachmentId: pulumi.decodeInput(
+        map['transitGatewayAttachmentId'],
+        pulumi.decodeString,
+      ),
+      transitGatewayRouteTableId: pulumi.decodeInput(
+        map['transitGatewayRouteTableId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

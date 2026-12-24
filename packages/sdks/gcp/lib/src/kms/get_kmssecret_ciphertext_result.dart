@@ -1,27 +1,17 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getKMSSecretCiphertext.
-class GetKMSSecretCiphertextResult {
+class const GetKMSSecretCiphertextResult({
   /// Contains the result of encrypting the provided plaintext, encoded in base64.
-  final String? ciphertext;
-  final String? cryptoKey;
+  final String? ciphertext,
+  final String? cryptoKey,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? plaintext;
-
-  /// Creates a new [GetKMSSecretCiphertextResult].
-  /// [ciphertext] Contains the result of encrypting the provided plaintext, encoded in base64.
-  /// [cryptoKey] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [plaintext] Optional.
-  const GetKMSSecretCiphertextResult({
-    this.ciphertext,
-    this.cryptoKey,
-    this.id,
-    this.plaintext,
-  });
-
+  final String? id,
+  final String? plaintext,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ciphertext': ?ciphertext,
@@ -31,12 +21,12 @@ class GetKMSSecretCiphertextResult {
     };
   }
 
-  factory GetKMSSecretCiphertextResult.fromMap(Map<String, dynamic> map) {
-    return GetKMSSecretCiphertextResult(
-      ciphertext: (() { final guardedValue = map['ciphertext']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      cryptoKey: (() { final guardedValue = map['cryptoKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      plaintext: (() { final guardedValue = map['plaintext']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ciphertext: pulumi.decodeOptional(map['ciphertext'], pulumi.decodeString),
+      cryptoKey: pulumi.decodeOptional(map['cryptoKey'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      plaintext: pulumi.decodeOptional(map['plaintext'], pulumi.decodeString),
     );
   }
 }

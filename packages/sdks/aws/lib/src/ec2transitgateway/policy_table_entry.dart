@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_table_entry_args.dart';
 import 'policy_table_entry_policy_rule.dart';
 import 'policy_table_entry_state.dart';
@@ -349,12 +350,16 @@ import 'policy_table_entry_state.dart';
 class PolicyTableEntry extends pulumi.CustomResource {
   /// Matching criteria for the policy table entry. See below.
   late final pulumi.Output<PolicyTableEntryPolicyRule?> policyRule;
+
   /// Rule number for this entry. Changing this value forces a new resource. Lower numbers are evaluated first and take precedence. Enter an integer from 1 to 50,000. Leave gaps between numbers (for example, 100, 110, 120) so you can insert rules later without renumbering.
   late final pulumi.Output<String> policyRuleNumber;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the transit gateway route table to use for traffic matching this rule.
   late final pulumi.Output<String> targetRouteTableId;
+
   /// EC2 Transit Gateway Policy Table identifier.
   ///
   /// The following arguments are optional:
@@ -369,16 +374,22 @@ class PolicyTableEntry extends pulumi.CustomResource {
     PolicyTableEntryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2transitgateway/policyTableEntry:PolicyTableEntry',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    policyRule = registerOutput<PolicyTableEntryPolicyRule?>('policyRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyTableEntryPolicyRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:ec2transitgateway/policyTableEntry:PolicyTableEntry',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    policyRule = registerOutput<PolicyTableEntryPolicyRule?>(
+      'policyRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyTableEntryPolicyRule.fromMap),
+    );
     policyRuleNumber = registerOutput<String>('policyRuleNumber');
     region = registerOutput<String>('region');
     targetRouteTableId = registerOutput<String>('targetRouteTableId');
-    transitGatewayPolicyTableId = registerOutput<String>('transitGatewayPolicyTableId');
+    transitGatewayPolicyTableId = registerOutput<String>(
+      'transitGatewayPolicyTableId',
+    );
   }
 
   /// Gets an existing [PolicyTableEntry] resource's state with the given [name] and [id].
@@ -400,16 +411,22 @@ class PolicyTableEntry extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2transitgateway/policyTableEntry:PolicyTableEntry',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    policyRule = registerOutput<PolicyTableEntryPolicyRule?>('policyRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyTableEntryPolicyRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:ec2transitgateway/policyTableEntry:PolicyTableEntry',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    policyRule = registerOutput<PolicyTableEntryPolicyRule?>(
+      'policyRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyTableEntryPolicyRule.fromMap),
+    );
     policyRuleNumber = registerOutput<String>('policyRuleNumber');
     region = registerOutput<String>('region');
     targetRouteTableId = registerOutput<String>('targetRouteTableId');
-    transitGatewayPolicyTableId = registerOutput<String>('transitGatewayPolicyTableId');
+    transitGatewayPolicyTableId = registerOutput<String>(
+      'transitGatewayPolicyTableId',
+    );
   }
 
   /// Creates a typed reference to an existing [PolicyTableEntry] resource.
@@ -421,10 +438,16 @@ class PolicyTableEntry extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    policyRule = registerOutput<PolicyTableEntryPolicyRule?>('policyRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyTableEntryPolicyRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    policyRule = registerOutput<PolicyTableEntryPolicyRule?>(
+      'policyRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyTableEntryPolicyRule.fromMap),
+    );
     policyRuleNumber = registerOutput<String>('policyRuleNumber');
     region = registerOutput<String>('region');
     targetRouteTableId = registerOutput<String>('targetRouteTableId');
-    transitGatewayPolicyTableId = registerOutput<String>('transitGatewayPolicyTableId');
+    transitGatewayPolicyTableId = registerOutput<String>(
+      'transitGatewayPolicyTableId',
+    );
   }
 }

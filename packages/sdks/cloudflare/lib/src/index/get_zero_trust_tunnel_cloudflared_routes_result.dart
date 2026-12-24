@@ -2,53 +2,38 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustTunnelCloudflaredRoutesResult {
+class const GetZeroTrustTunnelCloudflaredRoutesResult({
   /// Optional remark describing the route.
-  final pulumi.Input<String> comment;
+  required final pulumi.Input<String> comment,
+
   /// Timestamp of when the resource was created.
-  final pulumi.Input<String> createdAt;
+  required final pulumi.Input<String> createdAt,
+
   /// Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
-  final pulumi.Input<String> deletedAt;
+  required final pulumi.Input<String> deletedAt,
+
   /// UUID of the route.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The private IPv4 or IPv6 range connected by the route, in CIDR notation.
-  final pulumi.Input<String> network;
+  required final pulumi.Input<String> network,
+
   /// The type of tunnel.
   /// Available values: "cfd*tunnel", "warp*connector", "warp", "magic", "ipSec", "gre", "cni".
-  final pulumi.Input<String> tunType;
+  required final pulumi.Input<String> tunType,
+
   /// UUID of the tunnel.
-  final pulumi.Input<String> tunnelId;
+  required final pulumi.Input<String> tunnelId,
+
   /// A user-friendly name for a tunnel.
-  final pulumi.Input<String> tunnelName;
+  required final pulumi.Input<String> tunnelName,
+
   /// UUID of the virtual network.
-  final pulumi.Input<String> virtualNetworkId;
+  required final pulumi.Input<String> virtualNetworkId,
+
   /// A user-friendly name for the virtual network.
-  final pulumi.Input<String> virtualNetworkName;
-
-  /// Creates a new [GetZeroTrustTunnelCloudflaredRoutesResult].
-  /// [comment] Optional remark describing the route.
-  /// [createdAt] Timestamp of when the resource was created.
-  /// [deletedAt] Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
-  /// [id] UUID of the route.
-  /// [network] The private IPv4 or IPv6 range connected by the route, in CIDR notation.
-  /// [tunType] The type of tunnel.
-  /// [tunnelId] UUID of the tunnel.
-  /// [tunnelName] A user-friendly name for a tunnel.
-  /// [virtualNetworkId] UUID of the virtual network.
-  /// [virtualNetworkName] A user-friendly name for the virtual network.
-  const GetZeroTrustTunnelCloudflaredRoutesResult({
-    required this.comment,
-    required this.createdAt,
-    required this.deletedAt,
-    required this.id,
-    required this.network,
-    required this.tunType,
-    required this.tunnelId,
-    required this.tunnelName,
-    required this.virtualNetworkId,
-    required this.virtualNetworkName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'comment': comment,
@@ -64,18 +49,24 @@ class GetZeroTrustTunnelCloudflaredRoutesResult {
     };
   }
 
-  factory GetZeroTrustTunnelCloudflaredRoutesResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustTunnelCloudflaredRoutesResult(
-      comment: pulumi.Input.fromValue(map['comment'] as String),
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      deletedAt: pulumi.Input.fromValue(map['deletedAt'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      network: pulumi.Input.fromValue(map['network'] as String),
-      tunType: pulumi.Input.fromValue(map['tunType'] as String),
-      tunnelId: pulumi.Input.fromValue(map['tunnelId'] as String),
-      tunnelName: pulumi.Input.fromValue(map['tunnelName'] as String),
-      virtualNetworkId: pulumi.Input.fromValue(map['virtualNetworkId'] as String),
-      virtualNetworkName: pulumi.Input.fromValue(map['virtualNetworkName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comment: pulumi.decodeInput(map['comment'], pulumi.decodeString),
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      deletedAt: pulumi.decodeInput(map['deletedAt'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      network: pulumi.decodeInput(map['network'], pulumi.decodeString),
+      tunType: pulumi.decodeInput(map['tunType'], pulumi.decodeString),
+      tunnelId: pulumi.decodeInput(map['tunnelId'], pulumi.decodeString),
+      tunnelName: pulumi.decodeInput(map['tunnelName'], pulumi.decodeString),
+      virtualNetworkId: pulumi.decodeInput(
+        map['virtualNetworkId'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkName: pulumi.decodeInput(
+        map['virtualNetworkName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// BGP settings details for a link.
-class VpnLinkBgpSettingsResponse {
+class const VpnLinkBgpSettingsResponse({
   /// The BGP speaker's ASN.
-  final pulumi.Input<double?>? asn;
+  final pulumi.Input<double?>? asn,
+
   /// The BGP peering address and BGP identifier of this BGP speaker.
-  final pulumi.Input<String?>? bgpPeeringAddress;
-
-  /// Creates a new [VpnLinkBgpSettingsResponse].
-  /// [asn] The BGP speaker's ASN.
-  /// [bgpPeeringAddress] The BGP peering address and BGP identifier of this BGP speaker.
-  const VpnLinkBgpSettingsResponse({
-    this.asn,
-    this.bgpPeeringAddress,
-  });
-
+  final pulumi.Input<String?>? bgpPeeringAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'asn': ?asn,
@@ -24,10 +17,13 @@ class VpnLinkBgpSettingsResponse {
     };
   }
 
-  factory VpnLinkBgpSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return VpnLinkBgpSettingsResponse(
-      asn: (() { final guardedValue = map['asn']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      bgpPeeringAddress: (() { final guardedValue = map['bgpPeeringAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      asn: pulumi.decodeOptionalInput(map['asn'], pulumi.decodeNumber),
+      bgpPeeringAddress: pulumi.decodeOptionalInput(
+        map['bgpPeeringAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

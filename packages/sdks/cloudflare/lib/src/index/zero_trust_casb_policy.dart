@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_casb_policy_actions.dart';
 import 'zero_trust_casb_policy_args.dart';
 import 'zero_trust_casb_policy_state.dart';
@@ -241,32 +242,43 @@ import 'zero_trust_casb_policy_state.dart';
 /// ```
 class ZeroTrustCasbPolicy extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// Actions to execute when this policy is triggered, grouped by action type.
   /// A policy must contain at least one action across all groups and may include
   /// at most one remediation.
   late final pulumi.Output<ZeroTrustCasbPolicyActions> actions;
+
   /// When true, the policy applies to all integrations for the account. When false, integrationIds must be provided.
   late final pulumi.Output<bool> appliesToAllIntegrations;
+
   /// Timestamp when the policy was created.
   late final pulumi.Output<String> createdAt;
+
   /// Optional description of what this policy does.
   late final pulumi.Output<String> description;
+
   /// Timestamp when the policy was disabled. Omitted from the response when the policy
   /// is enabled.
   late final pulumi.Output<String> disabledAt;
+
   /// Display name for the policy configuration.
   late final pulumi.Output<String> displayName;
+
   /// Boolean specifying if the policy is enabled or disabled.
   late final pulumi.Output<bool> enabled;
+
   /// The finding type this policy is associated with. All remediation actions must match this finding type.
   late final pulumi.Output<String> findingTypeId;
+
   /// The integrations this policy applies to. Required when applies*to*all_integrations is false.
   late final pulumi.Output<List<String>> integrationIds;
+
   /// Timestamp of the most recent successful policy invocation. Omitted
   /// from the response when the policy has never been successfully
   /// triggered. Only populated on GET responses; absent on responses from
   /// create/update endpoints.
   late final pulumi.Output<String> lastTriggeredAt;
+
   /// Timestamp when the policy was last updated.
   late final pulumi.Output<String> updatedAt;
 
@@ -279,13 +291,17 @@ class ZeroTrustCasbPolicy extends pulumi.CustomResource {
     ZeroTrustCasbPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCasbPolicy:ZeroTrustCasbPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustCasbPolicy:ZeroTrustCasbPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    actions = registerOutput<ZeroTrustCasbPolicyActions>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbPolicyActions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    actions = registerOutput<ZeroTrustCasbPolicyActions>(
+      'actions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustCasbPolicyActions.fromMap),
+    );
     appliesToAllIntegrations = registerOutput<bool>('appliesToAllIntegrations');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String>('description');
@@ -293,7 +309,13 @@ class ZeroTrustCasbPolicy extends pulumi.CustomResource {
     displayName = registerOutput<String>('displayName');
     enabled = registerOutput<bool>('enabled');
     findingTypeId = registerOutput<String>('findingTypeId');
-    integrationIds = registerOutput<List<String>>('integrationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    integrationIds = registerOutput<List<String>>(
+      'integrationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     lastTriggeredAt = registerOutput<String>('lastTriggeredAt');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -317,13 +339,17 @@ class ZeroTrustCasbPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCasbPolicy:ZeroTrustCasbPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustCasbPolicy:ZeroTrustCasbPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    actions = registerOutput<ZeroTrustCasbPolicyActions>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbPolicyActions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    actions = registerOutput<ZeroTrustCasbPolicyActions>(
+      'actions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustCasbPolicyActions.fromMap),
+    );
     appliesToAllIntegrations = registerOutput<bool>('appliesToAllIntegrations');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String>('description');
@@ -331,7 +357,13 @@ class ZeroTrustCasbPolicy extends pulumi.CustomResource {
     displayName = registerOutput<String>('displayName');
     enabled = registerOutput<bool>('enabled');
     findingTypeId = registerOutput<String>('findingTypeId');
-    integrationIds = registerOutput<List<String>>('integrationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    integrationIds = registerOutput<List<String>>(
+      'integrationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     lastTriggeredAt = registerOutput<String>('lastTriggeredAt');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -346,7 +378,11 @@ class ZeroTrustCasbPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    actions = registerOutput<ZeroTrustCasbPolicyActions>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustCasbPolicyActions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    actions = registerOutput<ZeroTrustCasbPolicyActions>(
+      'actions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ZeroTrustCasbPolicyActions.fromMap),
+    );
     appliesToAllIntegrations = registerOutput<bool>('appliesToAllIntegrations');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String>('description');
@@ -354,7 +390,13 @@ class ZeroTrustCasbPolicy extends pulumi.CustomResource {
     displayName = registerOutput<String>('displayName');
     enabled = registerOutput<bool>('enabled');
     findingTypeId = registerOutput<String>('findingTypeId');
-    integrationIds = registerOutput<List<String>>('integrationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    integrationIds = registerOutput<List<String>>(
+      'integrationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     lastTriggeredAt = registerOutput<String>('lastTriggeredAt');
     updatedAt = registerOutput<String>('updatedAt');
   }

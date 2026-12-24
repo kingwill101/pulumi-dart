@@ -6,31 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for QaScorecardRevision.
 /// {@endtemplate}
 /// {@macro pulumi_contactcenterinsights_qa_scorecard_revision_qa_scorecard_revision_args_doc}
-class QaScorecardRevisionArgs {
+class const QaScorecardRevisionArgs({
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-  final pulumi.Input<String> qaScorecard;
+  required final pulumi.Input<String> qaScorecard,
+
   /// A unique ID for the new QaScorecardRevision. This ID will become the final
   /// component of the QaScorecardRevision's resource name.
   /// If no ID is specified this resource will get the latest revision on the given scorecard.
-  final pulumi.Input<String?>? qaScorecardRevisionId;
-
-  /// Creates a new [QaScorecardRevisionArgs].
-  /// [location] Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [qaScorecard] Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
-  /// [qaScorecardRevisionId] A unique ID for the new QaScorecardRevision. This ID will become the final
-  const QaScorecardRevisionArgs({
-    required this.location,
-    this.project,
-    required this.qaScorecard,
-    this.qaScorecardRevisionId,
-  });
-
+  final pulumi.Input<String?>? qaScorecardRevisionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -40,12 +31,15 @@ class QaScorecardRevisionArgs {
     };
   }
 
-  factory QaScorecardRevisionArgs.fromMap(Map<String, dynamic> map) {
-    return QaScorecardRevisionArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      qaScorecard: pulumi.Input.fromValue(map['qaScorecard'] as String),
-      qaScorecardRevisionId: (() { final guardedValue = map['qaScorecardRevisionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      qaScorecard: pulumi.decodeInput(map['qaScorecard'], pulumi.decodeString),
+      qaScorecardRevisionId: pulumi.decodeOptionalInput(
+        map['qaScorecardRevisionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

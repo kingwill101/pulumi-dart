@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the disk backing type.
-enum DiskType implements pulumi.PulumiEnum<String> {
+enum DiskType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueFlat("flat"),
   valuePmem("pmem"),
   valueRawphysical("rawphysical"),
@@ -10,16 +11,14 @@ enum DiskType implements pulumi.PulumiEnum<String> {
   valueSesparse("sesparse"),
   valueUnknown("unknown");
 
-  const DiskType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DiskType fromValue(String value) {
-    for (final item in DiskType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DiskType value: $value');
-  }
+  static DiskType fromValue(String value) => switch (value) {
+    "flat" => .valueFlat,
+    "pmem" => .valuePmem,
+    "rawphysical" => .valueRawphysical,
+    "rawvirtual" => .valueRawvirtual,
+    "sparse" => .valueSparse,
+    "sesparse" => .valueSesparse,
+    "unknown" => .valueUnknown,
+    _ => throw ArgumentError('Unknown DiskType value: $value'),
+  };
 }

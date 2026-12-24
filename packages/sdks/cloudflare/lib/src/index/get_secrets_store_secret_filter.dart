@@ -2,30 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSecretsStoreSecretFilter {
+class const GetSecretsStoreSecretFilter({
   /// Direction to sort objects.
   /// Available values: "asc", "desc".
-  final pulumi.Input<String> direction;
+  required final pulumi.Input<String> direction,
+
   /// Order secrets by values in the given field.
   /// Available values: "name", "comment", "created", "modified", "status".
-  final pulumi.Input<String> order;
+  required final pulumi.Input<String> order,
+
   /// Only secrets with the given scopes will be returned.
-  final pulumi.Input<List<String>?>? scopes;
+  final pulumi.Input<List<String>?>? scopes,
+
   /// Search secrets using a filter string, filtering across name and comment.
-  final pulumi.Input<String?>? search;
-
-  /// Creates a new [GetSecretsStoreSecretFilter].
-  /// [direction] Direction to sort objects.
-  /// [order] Order secrets by values in the given field.
-  /// [scopes] Only secrets with the given scopes will be returned.
-  /// [search] Search secrets using a filter string, filtering across name and comment.
-  const GetSecretsStoreSecretFilter({
-    required this.direction,
-    required this.order,
-    this.scopes,
-    this.search,
-  });
-
+  final pulumi.Input<String?>? search,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'direction': direction,
@@ -35,12 +26,15 @@ class GetSecretsStoreSecretFilter {
     };
   }
 
-  factory GetSecretsStoreSecretFilter.fromMap(Map<String, dynamic> map) {
-    return GetSecretsStoreSecretFilter(
-      direction: pulumi.Input.fromValue(map['direction'] as String),
-      order: pulumi.Input.fromValue(map['order'] as String),
-      scopes: (() { final guardedValue = map['scopes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      search: (() { final guardedValue = map['search']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      direction: pulumi.decodeInput(map['direction'], pulumi.decodeString),
+      order: pulumi.decodeInput(map['order'], pulumi.decodeString),
+      scopes: pulumi.decodeOptionalInput(
+        map['scopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      search: pulumi.decodeOptionalInput(map['search'], pulumi.decodeString),
     );
   }
 }

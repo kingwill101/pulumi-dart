@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for LinkedStorageAccount.
 /// {@endtemplate}
 /// {@macro pulumi_operationalinsights_linked_storage_account_args_doc}
-class LinkedStorageAccountArgs {
+class const LinkedStorageAccountArgs({
   /// Linked storage accounts type.
-  final pulumi.Input<String?>? dataSourceType;
+  final pulumi.Input<String?>? dataSourceType,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Linked storage accounts resources ids.
-  final pulumi.Input<List<String>?>? storageAccountIds;
+  final pulumi.Input<List<String>?>? storageAccountIds,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [LinkedStorageAccountArgs].
-  /// [dataSourceType] Linked storage accounts type.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [storageAccountIds] Linked storage accounts resources ids.
-  /// [workspaceName] The name of the workspace.
-  const LinkedStorageAccountArgs({
-    this.dataSourceType,
-    required this.resourceGroupName,
-    this.storageAccountIds,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataSourceType': ?dataSourceType,
@@ -37,12 +28,24 @@ class LinkedStorageAccountArgs {
     };
   }
 
-  factory LinkedStorageAccountArgs.fromMap(Map<String, dynamic> map) {
-    return LinkedStorageAccountArgs(
-      dataSourceType: (() { final guardedValue = map['dataSourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      storageAccountIds: (() { final guardedValue = map['storageAccountIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataSourceType: pulumi.decodeOptionalInput(
+        map['dataSourceType'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      storageAccountIds: pulumi.decodeOptionalInput(
+        map['storageAccountIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

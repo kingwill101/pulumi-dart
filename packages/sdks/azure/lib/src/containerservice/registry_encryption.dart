@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegistryEncryption {
+class const RegistryEncryption({
   /// The client ID of the managed identity associated with the encryption key.
-  final pulumi.Input<String> identityClientId;
+  required final pulumi.Input<String> identityClientId,
+
   /// The ID of the Key Vault Key.
-  final pulumi.Input<String> keyVaultKeyId;
-
-  /// Creates a new [RegistryEncryption].
-  /// [identityClientId] The client ID of the managed identity associated with the encryption key.
-  /// [keyVaultKeyId] The ID of the Key Vault Key.
-  const RegistryEncryption({
-    required this.identityClientId,
-    required this.keyVaultKeyId,
-  });
-
+  required final pulumi.Input<String> keyVaultKeyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityClientId': identityClientId,
@@ -23,10 +16,16 @@ class RegistryEncryption {
     };
   }
 
-  factory RegistryEncryption.fromMap(Map<String, dynamic> map) {
-    return RegistryEncryption(
-      identityClientId: pulumi.Input.fromValue(map['identityClientId'] as String),
-      keyVaultKeyId: pulumi.Input.fromValue(map['keyVaultKeyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityClientId: pulumi.decodeInput(
+        map['identityClientId'],
+        pulumi.decodeString,
+      ),
+      keyVaultKeyId: pulumi.decodeInput(
+        map['keyVaultKeyId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

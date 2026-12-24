@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'monitored_subscription_args.dart';
 import 'subscription_list_response.dart';
 
@@ -554,10 +555,13 @@ import 'subscription_list_response.dart';
 class MonitoredSubscriptionDatadog extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Name of the monitored subscription resource.
   late final pulumi.Output<String> name;
+
   /// The request to update subscriptions needed to be monitored by the Datadog monitor resource.
   late final pulumi.Output<SubscriptionListResponse> properties;
+
   /// The type of the monitored subscription resource.
   late final pulumi.Output<String> type;
 
@@ -570,14 +574,18 @@ class MonitoredSubscriptionDatadog extends pulumi.CustomResource {
     MonitoredSubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:datadog:MonitoredSubscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:datadog:MonitoredSubscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<SubscriptionListResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionListResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<SubscriptionListResponse>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionListResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -591,8 +599,12 @@ class MonitoredSubscriptionDatadog extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<SubscriptionListResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionListResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    properties = registerOutput<SubscriptionListResponse>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubscriptionListResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

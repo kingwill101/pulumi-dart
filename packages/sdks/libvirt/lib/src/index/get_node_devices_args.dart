@@ -6,24 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNodeDevices.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_node_devices_get_node_devices_args_doc}
-class GetNodeDevicesArgs {
-  final pulumi.Input<String?>? capability;
-
-  /// Creates a new [GetNodeDevicesArgs].
-  /// [capability] Optional.
-  const GetNodeDevicesArgs({
-    this.capability,
-  });
-
+class const GetNodeDevicesArgs({final pulumi.Input<String?>? capability}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'capability': ?capability,
-    };
+    return <String, dynamic>{'capability': ?capability};
   }
 
-  factory GetNodeDevicesArgs.fromMap(Map<String, dynamic> map) {
-    return GetNodeDevicesArgs(
-      capability: (() { final guardedValue = map['capability']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capability: pulumi.decodeOptionalInput(
+        map['capability'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

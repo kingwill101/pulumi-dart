@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConnectedEnvironment.
 /// {@endtemplate}
 /// {@macro pulumi_app_get_connected_environment_args_doc}
-class GetConnectedEnvironmentArgs {
+class const GetConnectedEnvironmentArgs({
   /// Name of the connectedEnvironment.
-  final pulumi.Input<String> connectedEnvironmentName;
+  required final pulumi.Input<String> connectedEnvironmentName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetConnectedEnvironmentArgs].
-  /// [connectedEnvironmentName] Name of the connectedEnvironment.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetConnectedEnvironmentArgs({
-    required this.connectedEnvironmentName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectedEnvironmentName': connectedEnvironmentName,
@@ -27,10 +20,16 @@ class GetConnectedEnvironmentArgs {
     };
   }
 
-  factory GetConnectedEnvironmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetConnectedEnvironmentArgs(
-      connectedEnvironmentName: pulumi.Input.fromValue(map['connectedEnvironmentName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectedEnvironmentName: pulumi.decodeInput(
+        map['connectedEnvironmentName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

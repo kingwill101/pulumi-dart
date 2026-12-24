@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'file_cache_args.dart';
 import 'file_cache_data_repository_association.dart';
 import 'file_cache_lustre_configuration.dart';
@@ -327,39 +328,58 @@ import 'file_cache_state.dart';
 class FileCache extends pulumi.CustomResource {
   /// ARN of the cache.
   late final pulumi.Output<String> arn;
+
   /// Whether to copy tags for the cache to data repository associations. Defaults to `false`.
   late final pulumi.Output<bool?> copyTagsToDataRepositoryAssociations;
+
   /// IDs of data repository associations that are associated with the cache.
   late final pulumi.Output<List<String>> dataRepositoryAssociationIds;
+
   /// Configurations for up to 8 data repository associations (DRAs) to create during cache creation. All configurations must be of the same data repository type, either all S3 or all NFS. Maximum of 8. See `dataRepositoryAssociation` Block below.
-  late final pulumi.Output<List<FileCacheDataRepositoryAssociation>?> dataRepositoryAssociations;
+  late final pulumi.Output<List<FileCacheDataRepositoryAssociation>?>
+  dataRepositoryAssociations;
+
   /// DNS name for the cache.
   late final pulumi.Output<String> dnsName;
+
   /// System-generated, unique ID of the cache.
   late final pulumi.Output<String> fileCacheId;
+
   /// Type of cache to create. The only supported value is `LUSTRE`.
   late final pulumi.Output<String> fileCacheType;
+
   /// Version for the type of cache to create. The only supported value is `2.12`.
   late final pulumi.Output<String> fileCacheTypeVersion;
+
   /// ID of the KMS key to use for encrypting data on the cache. Defaults to the Amazon FSx-managed KMS key for your account.
   late final pulumi.Output<String> kmsKeyId;
+
   /// Configuration for the Lustre cache. Required when `fileCacheType` is `LUSTRE`. See `lustreConfiguration` Block below.
-  late final pulumi.Output<List<FileCacheLustreConfiguration>?> lustreConfigurations;
+  late final pulumi.Output<List<FileCacheLustreConfiguration>?>
+  lustreConfigurations;
+
   /// IDs of the network interfaces.
   late final pulumi.Output<List<String>> networkInterfaceIds;
+
   /// AWS account that created the cache.
   late final pulumi.Output<String> ownerId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// IDs of the security groups to apply to all network interfaces created for cache access.
   late final pulumi.Output<List<String>?> securityGroupIds;
+
   /// Storage capacity of the cache in gibibytes (GiB). Valid values are `1200` GiB, `2400` GiB, and increments of `2400` GiB.
   late final pulumi.Output<int> storageCapacity;
+
   /// Subnet IDs that the cache is accessible from. You can specify only one subnet ID.
   late final pulumi.Output<List<String>> subnetIds;
+
   /// Map of tags to assign to the file cache. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// ID of your VPC.
   late final pulumi.Output<String> vpcId;
 
@@ -372,29 +392,86 @@ class FileCache extends pulumi.CustomResource {
     FileCacheArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fsx/fileCache:FileCache',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:fsx/fileCache:FileCache',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    copyTagsToDataRepositoryAssociations = registerOutput<bool?>('copyTagsToDataRepositoryAssociations');
-    dataRepositoryAssociationIds = registerOutput<List<String>>('dataRepositoryAssociationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    dataRepositoryAssociations = registerOutput<List<FileCacheDataRepositoryAssociation>?>('dataRepositoryAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FileCacheDataRepositoryAssociation>(guardedValue, (value) => FileCacheDataRepositoryAssociation.fromMap((value as Map).cast<String, dynamic>())); });
+    copyTagsToDataRepositoryAssociations = registerOutput<bool?>(
+      'copyTagsToDataRepositoryAssociations',
+    );
+    dataRepositoryAssociationIds = registerOutput<List<String>>(
+      'dataRepositoryAssociationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    dataRepositoryAssociations =
+        registerOutput<List<FileCacheDataRepositoryAssociation>?>(
+          'dataRepositoryAssociations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FileCacheDataRepositoryAssociation.fromMap,
+            ),
+          ),
+        );
     dnsName = registerOutput<String>('dnsName');
     fileCacheId = registerOutput<String>('fileCacheId');
     fileCacheType = registerOutput<String>('fileCacheType');
     fileCacheTypeVersion = registerOutput<String>('fileCacheTypeVersion');
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    lustreConfigurations = registerOutput<List<FileCacheLustreConfiguration>?>('lustreConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FileCacheLustreConfiguration>(guardedValue, (value) => FileCacheLustreConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    networkInterfaceIds = registerOutput<List<String>>('networkInterfaceIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    lustreConfigurations = registerOutput<List<FileCacheLustreConfiguration>?>(
+      'lustreConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FileCacheLustreConfiguration.fromMap,
+        ),
+      ),
+    );
+    networkInterfaceIds = registerOutput<List<String>>(
+      'networkInterfaceIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>?>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroupIds = registerOutput<List<String>?>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     storageCapacity = registerOutput<int>('storageCapacity');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -417,29 +494,86 @@ class FileCache extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fsx/fileCache:FileCache',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:fsx/fileCache:FileCache',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    copyTagsToDataRepositoryAssociations = registerOutput<bool?>('copyTagsToDataRepositoryAssociations');
-    dataRepositoryAssociationIds = registerOutput<List<String>>('dataRepositoryAssociationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    dataRepositoryAssociations = registerOutput<List<FileCacheDataRepositoryAssociation>?>('dataRepositoryAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FileCacheDataRepositoryAssociation>(guardedValue, (value) => FileCacheDataRepositoryAssociation.fromMap((value as Map).cast<String, dynamic>())); });
+    copyTagsToDataRepositoryAssociations = registerOutput<bool?>(
+      'copyTagsToDataRepositoryAssociations',
+    );
+    dataRepositoryAssociationIds = registerOutput<List<String>>(
+      'dataRepositoryAssociationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    dataRepositoryAssociations =
+        registerOutput<List<FileCacheDataRepositoryAssociation>?>(
+          'dataRepositoryAssociations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FileCacheDataRepositoryAssociation.fromMap,
+            ),
+          ),
+        );
     dnsName = registerOutput<String>('dnsName');
     fileCacheId = registerOutput<String>('fileCacheId');
     fileCacheType = registerOutput<String>('fileCacheType');
     fileCacheTypeVersion = registerOutput<String>('fileCacheTypeVersion');
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    lustreConfigurations = registerOutput<List<FileCacheLustreConfiguration>?>('lustreConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FileCacheLustreConfiguration>(guardedValue, (value) => FileCacheLustreConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    networkInterfaceIds = registerOutput<List<String>>('networkInterfaceIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    lustreConfigurations = registerOutput<List<FileCacheLustreConfiguration>?>(
+      'lustreConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FileCacheLustreConfiguration.fromMap,
+        ),
+      ),
+    );
+    networkInterfaceIds = registerOutput<List<String>>(
+      'networkInterfaceIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>?>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroupIds = registerOutput<List<String>?>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     storageCapacity = registerOutput<int>('storageCapacity');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -453,23 +587,80 @@ class FileCache extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    copyTagsToDataRepositoryAssociations = registerOutput<bool?>('copyTagsToDataRepositoryAssociations');
-    dataRepositoryAssociationIds = registerOutput<List<String>>('dataRepositoryAssociationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    dataRepositoryAssociations = registerOutput<List<FileCacheDataRepositoryAssociation>?>('dataRepositoryAssociations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FileCacheDataRepositoryAssociation>(guardedValue, (value) => FileCacheDataRepositoryAssociation.fromMap((value as Map).cast<String, dynamic>())); });
+    copyTagsToDataRepositoryAssociations = registerOutput<bool?>(
+      'copyTagsToDataRepositoryAssociations',
+    );
+    dataRepositoryAssociationIds = registerOutput<List<String>>(
+      'dataRepositoryAssociationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    dataRepositoryAssociations =
+        registerOutput<List<FileCacheDataRepositoryAssociation>?>(
+          'dataRepositoryAssociations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FileCacheDataRepositoryAssociation.fromMap,
+            ),
+          ),
+        );
     dnsName = registerOutput<String>('dnsName');
     fileCacheId = registerOutput<String>('fileCacheId');
     fileCacheType = registerOutput<String>('fileCacheType');
     fileCacheTypeVersion = registerOutput<String>('fileCacheTypeVersion');
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    lustreConfigurations = registerOutput<List<FileCacheLustreConfiguration>?>('lustreConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FileCacheLustreConfiguration>(guardedValue, (value) => FileCacheLustreConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    networkInterfaceIds = registerOutput<List<String>>('networkInterfaceIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    lustreConfigurations = registerOutput<List<FileCacheLustreConfiguration>?>(
+      'lustreConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          FileCacheLustreConfiguration.fromMap,
+        ),
+      ),
+    );
+    networkInterfaceIds = registerOutput<List<String>>(
+      'networkInterfaceIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
-    securityGroupIds = registerOutput<List<String>?>('securityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    securityGroupIds = registerOutput<List<String>?>(
+      'securityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     storageCapacity = registerOutput<int>('storageCapacity');
-    subnetIds = registerOutput<List<String>>('subnetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    subnetIds = registerOutput<List<String>>(
+      'subnetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 }

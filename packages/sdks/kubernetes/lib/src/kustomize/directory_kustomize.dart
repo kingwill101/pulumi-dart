@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'directory_kustomize_args.dart';
 
 /// {{% notes type="info" %}}
@@ -326,8 +327,10 @@ class DirectoryKustomize extends pulumi.ComponentResource {
   /// Example: ./helloWorld
   /// Example: https://github.com/kubernetes-sigs/kustomize/tree/master/examples/helloWorld
   late final pulumi.Output<String?> directory;
+
   /// An optional prefix for the auto-generated resource names. Example: A resource created with resourcePrefix="foo" would produce a resource named "foo-resourceName".
   late final pulumi.Output<String?> resourcePrefix;
+
   /// A set of transformations to apply to Kubernetes resource definitions before registering with engine.
   late final pulumi.Output<List<dynamic>?> transformations_;
 
@@ -340,14 +343,20 @@ class DirectoryKustomize extends pulumi.ComponentResource {
     DirectoryKustomizeArgs? args,
     pulumi.ComponentResourceOptions? options,
   }) : super(
-          'kubernetes:kustomize:Directory',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.ComponentResourceOptions(),
-          remote: true,
-        ) {
+         'kubernetes:kustomize:Directory',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.ComponentResourceOptions(),
+         remote: true,
+       ) {
     directory = registerOutput<String?>('directory');
     resourcePrefix = registerOutput<String?>('resourcePrefix');
-    transformations_ = registerOutput<List<dynamic>?>('transformations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    transformations_ = registerOutput<List<dynamic>?>(
+      'transformations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAttachedDatabaseConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_kusto_get_attached_database_configuration_args_doc}
-class GetAttachedDatabaseConfigurationArgs {
+class const GetAttachedDatabaseConfigurationArgs({
   /// The name of the attached database configuration.
-  final pulumi.Input<String> attachedDatabaseConfigurationName;
+  required final pulumi.Input<String> attachedDatabaseConfigurationName,
+
   /// The name of the Kusto cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAttachedDatabaseConfigurationArgs].
-  /// [attachedDatabaseConfigurationName] The name of the attached database configuration.
-  /// [clusterName] The name of the Kusto cluster.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAttachedDatabaseConfigurationArgs({
-    required this.attachedDatabaseConfigurationName,
-    required this.clusterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attachedDatabaseConfigurationName': attachedDatabaseConfigurationName,
@@ -32,11 +24,17 @@ class GetAttachedDatabaseConfigurationArgs {
     };
   }
 
-  factory GetAttachedDatabaseConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetAttachedDatabaseConfigurationArgs(
-      attachedDatabaseConfigurationName: pulumi.Input.fromValue(map['attachedDatabaseConfigurationName'] as String),
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attachedDatabaseConfigurationName: pulumi.decodeInput(
+        map['attachedDatabaseConfigurationName'],
+        pulumi.decodeString,
+      ),
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

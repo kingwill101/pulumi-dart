@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'software_update_configuration_args.dart';
 import 'software_update_configuration_linux.dart';
 import 'software_update_configuration_post_task.dart';
@@ -463,28 +464,40 @@ import 'software_update_configuration_windows.dart';
 class SoftwareUpdateConfiguration extends pulumi.CustomResource {
   /// The ID of Automation Account to manage this Source Control. Changing this forces a new Automation Source Control to be created.
   late final pulumi.Output<String> automationAccountId;
+
   /// Maximum time allowed for the software update configuration run. using format `PT[n]H[n]M[n]S` as per ISO8601. Defaults to `PT2H`.
   late final pulumi.Output<String?> duration;
+
   /// The Error code when failed.
   late final pulumi.Output<String> errorCode;
+
   /// The Error message indicating why the operation failed.
   late final pulumi.Output<String> errorMessage;
+
   /// A `linux` block as defined below.
   late final pulumi.Output<SoftwareUpdateConfigurationLinux?> linux;
+
   /// The name which should be used for this Automation. Changing this forces a new Automation to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies a list of names of non-Azure machines for the software update configuration.
   late final pulumi.Output<List<String>?> nonAzureComputerNames;
+
   /// A `postTask` blocks as defined below.
   late final pulumi.Output<SoftwareUpdateConfigurationPostTask?> postTask;
+
   /// A `preTask` blocks as defined below.
   late final pulumi.Output<SoftwareUpdateConfigurationPreTask?> preTask;
+
   /// A `schedule` blocks as defined below.
   late final pulumi.Output<SoftwareUpdateConfigurationSchedule> schedule;
+
   /// A `target` blocks as defined below.
   late final pulumi.Output<SoftwareUpdateConfigurationTarget?> target;
+
   /// Specifies a list of Azure Resource IDs of azure virtual machines.
   late final pulumi.Output<List<String>?> virtualMachineIds;
+
   /// A `windows` block as defined below.
   ///
   /// &gt; **Note:** One of `linux` or `windows` must be specified.
@@ -499,24 +512,72 @@ class SoftwareUpdateConfiguration extends pulumi.CustomResource {
     SoftwareUpdateConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/softwareUpdateConfiguration:SoftwareUpdateConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:automation/softwareUpdateConfiguration:SoftwareUpdateConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     automationAccountId = registerOutput<String>('automationAccountId');
     duration = registerOutput<String?>('duration');
     errorCode = registerOutput<String>('errorCode');
     errorMessage = registerOutput<String>('errorMessage');
-    linux = registerOutput<SoftwareUpdateConfigurationLinux?>('linux', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationLinux.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    linux = registerOutput<SoftwareUpdateConfigurationLinux?>(
+      'linux',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationLinux.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    nonAzureComputerNames = registerOutput<List<String>?>('nonAzureComputerNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    postTask = registerOutput<SoftwareUpdateConfigurationPostTask?>('postTask', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationPostTask.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    preTask = registerOutput<SoftwareUpdateConfigurationPreTask?>('preTask', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationPreTask.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    schedule = registerOutput<SoftwareUpdateConfigurationSchedule>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    target = registerOutput<SoftwareUpdateConfigurationTarget?>('target', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    virtualMachineIds = registerOutput<List<String>?>('virtualMachineIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    windows = registerOutput<SoftwareUpdateConfigurationWindows?>('windows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationWindows.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nonAzureComputerNames = registerOutput<List<String>?>(
+      'nonAzureComputerNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    postTask = registerOutput<SoftwareUpdateConfigurationPostTask?>(
+      'postTask',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationPostTask.fromMap,
+      ),
+    );
+    preTask = registerOutput<SoftwareUpdateConfigurationPreTask?>(
+      'preTask',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationPreTask.fromMap,
+      ),
+    );
+    schedule = registerOutput<SoftwareUpdateConfigurationSchedule>(
+      'schedule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationSchedule.fromMap,
+      ),
+    );
+    target = registerOutput<SoftwareUpdateConfigurationTarget?>(
+      'target',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationTarget.fromMap,
+      ),
+    );
+    virtualMachineIds = registerOutput<List<String>?>(
+      'virtualMachineIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    windows = registerOutput<SoftwareUpdateConfigurationWindows?>(
+      'windows',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationWindows.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [SoftwareUpdateConfiguration] resource's state with the given [name] and [id].
@@ -538,24 +599,72 @@ class SoftwareUpdateConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/softwareUpdateConfiguration:SoftwareUpdateConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:automation/softwareUpdateConfiguration:SoftwareUpdateConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     automationAccountId = registerOutput<String>('automationAccountId');
     duration = registerOutput<String?>('duration');
     errorCode = registerOutput<String>('errorCode');
     errorMessage = registerOutput<String>('errorMessage');
-    linux = registerOutput<SoftwareUpdateConfigurationLinux?>('linux', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationLinux.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    linux = registerOutput<SoftwareUpdateConfigurationLinux?>(
+      'linux',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationLinux.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    nonAzureComputerNames = registerOutput<List<String>?>('nonAzureComputerNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    postTask = registerOutput<SoftwareUpdateConfigurationPostTask?>('postTask', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationPostTask.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    preTask = registerOutput<SoftwareUpdateConfigurationPreTask?>('preTask', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationPreTask.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    schedule = registerOutput<SoftwareUpdateConfigurationSchedule>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    target = registerOutput<SoftwareUpdateConfigurationTarget?>('target', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    virtualMachineIds = registerOutput<List<String>?>('virtualMachineIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    windows = registerOutput<SoftwareUpdateConfigurationWindows?>('windows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationWindows.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nonAzureComputerNames = registerOutput<List<String>?>(
+      'nonAzureComputerNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    postTask = registerOutput<SoftwareUpdateConfigurationPostTask?>(
+      'postTask',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationPostTask.fromMap,
+      ),
+    );
+    preTask = registerOutput<SoftwareUpdateConfigurationPreTask?>(
+      'preTask',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationPreTask.fromMap,
+      ),
+    );
+    schedule = registerOutput<SoftwareUpdateConfigurationSchedule>(
+      'schedule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationSchedule.fromMap,
+      ),
+    );
+    target = registerOutput<SoftwareUpdateConfigurationTarget?>(
+      'target',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationTarget.fromMap,
+      ),
+    );
+    virtualMachineIds = registerOutput<List<String>?>(
+      'virtualMachineIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    windows = registerOutput<SoftwareUpdateConfigurationWindows?>(
+      'windows',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationWindows.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [SoftwareUpdateConfiguration] resource.
@@ -571,14 +680,62 @@ class SoftwareUpdateConfiguration extends pulumi.CustomResource {
     duration = registerOutput<String?>('duration');
     errorCode = registerOutput<String>('errorCode');
     errorMessage = registerOutput<String>('errorMessage');
-    linux = registerOutput<SoftwareUpdateConfigurationLinux?>('linux', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationLinux.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    nonAzureComputerNames = registerOutput<List<String>?>('nonAzureComputerNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    postTask = registerOutput<SoftwareUpdateConfigurationPostTask?>('postTask', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationPostTask.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    preTask = registerOutput<SoftwareUpdateConfigurationPreTask?>('preTask', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationPreTask.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    schedule = registerOutput<SoftwareUpdateConfigurationSchedule>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    target = registerOutput<SoftwareUpdateConfigurationTarget?>('target', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    virtualMachineIds = registerOutput<List<String>?>('virtualMachineIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    windows = registerOutput<SoftwareUpdateConfigurationWindows?>('windows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SoftwareUpdateConfigurationWindows.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    linux = registerOutput<SoftwareUpdateConfigurationLinux?>(
+      'linux',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationLinux.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    nonAzureComputerNames = registerOutput<List<String>?>(
+      'nonAzureComputerNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    postTask = registerOutput<SoftwareUpdateConfigurationPostTask?>(
+      'postTask',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationPostTask.fromMap,
+      ),
+    );
+    preTask = registerOutput<SoftwareUpdateConfigurationPreTask?>(
+      'preTask',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationPreTask.fromMap,
+      ),
+    );
+    schedule = registerOutput<SoftwareUpdateConfigurationSchedule>(
+      'schedule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationSchedule.fromMap,
+      ),
+    );
+    target = registerOutput<SoftwareUpdateConfigurationTarget?>(
+      'target',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationTarget.fromMap,
+      ),
+    );
+    virtualMachineIds = registerOutput<List<String>?>(
+      'virtualMachineIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    windows = registerOutput<SoftwareUpdateConfigurationWindows?>(
+      'windows',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SoftwareUpdateConfigurationWindows.fromMap,
+      ),
+    );
   }
 }

@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Ignition.
 /// {@endtemplate}
 /// {@macro pulumi_index_ignition_ignition_args_doc}
-class IgnitionArgs {
+class const IgnitionArgs({
   /// Ignition configuration content (JSON)
-  final pulumi.Input<String> content;
+  required final pulumi.Input<String> content,
+
   /// Name for this ignition resource
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [IgnitionArgs].
-  /// [content] Ignition configuration content (JSON)
-  /// [name] Name for this ignition resource
-  const IgnitionArgs({
-    required this.content,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'content': content,
-      'name': ?name,
-    };
+    return <String, dynamic>{'content': content, 'name': ?name};
   }
 
-  factory IgnitionArgs.fromMap(Map<String, dynamic> map) {
-    return IgnitionArgs(
-      content: pulumi.Input.fromValue(map['content'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      content: pulumi.decodeInput(map['content'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

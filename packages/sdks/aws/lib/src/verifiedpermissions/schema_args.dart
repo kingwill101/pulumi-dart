@@ -1,43 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'schema_definition.dart';
 
 /// {@template pulumi_verifiedpermissions_schema_schema_args_doc}
 /// The set of arguments for Schema.
 /// {@endtemplate}
 /// {@macro pulumi_verifiedpermissions_schema_schema_args_doc}
-class SchemaArgs {
+class const SchemaArgs({
   /// Definition of the schema. See Definition below.
-  final pulumi.Input<SchemaDefinition> definition;
+  required final pulumi.Input<SchemaDefinition> definition,
+
   /// ID of the Policy Store.
-  final pulumi.Input<String> policyStoreId;
+  required final pulumi.Input<String> policyStoreId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [SchemaArgs].
-  /// [definition] Definition of the schema. See Definition below.
-  /// [policyStoreId] ID of the Policy Store.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const SchemaArgs({
-    required this.definition,
-    required this.policyStoreId,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'definition': pulumi.Input.mapInputValue<SchemaDefinition, Map<String, dynamic>>(definition, (value) => value.toMap()),
+      'definition':
+          pulumi.Input.mapInputValue<SchemaDefinition, Map<String, dynamic>>(
+            definition,
+            (value) => value.toMap(),
+          ),
       'policyStoreId': policyStoreId,
       'region': ?region,
     };
   }
 
-  factory SchemaArgs.fromMap(Map<String, dynamic> map) {
-    return SchemaArgs(
-      definition: pulumi.Input.fromValue(SchemaDefinition.fromMap((map['definition']! as Map).cast<String, dynamic>())),
-      policyStoreId: pulumi.Input.fromValue(map['policyStoreId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      definition: pulumi.decodeObjectInput(
+        map['definition'],
+        SchemaDefinition.fromMap,
+      ),
+      policyStoreId: pulumi.decodeInput(
+        map['policyStoreId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTopic.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_get_topic_get_topic_args_doc}
-class GetTopicArgs {
+class const GetTopicArgs({
   /// The name of the EventGrid Topic resource.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group in which the EventGrid Topic exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetTopicArgs].
-  /// [name] The name of the EventGrid Topic resource.
-  /// [resourceGroupName] The name of the resource group in which the EventGrid Topic exists.
-  const GetTopicArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetTopicArgs {
     };
   }
 
-  factory GetTopicArgs.fromMap(Map<String, dynamic> map) {
-    return GetTopicArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

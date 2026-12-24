@@ -1,42 +1,56 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_arc_settings.dart';
 import 'azure_settings.dart';
 import 'on_premise_settings.dart';
 
 /// Business case settings.
-class Settings {
+class const Settings({
   /// Azure arc settings.
-  final pulumi.Input<AzureArcSettings?>? azureArcSettings;
+  final pulumi.Input<AzureArcSettings?>? azureArcSettings,
+
   /// Azure settings for a business case.
-  final pulumi.Input<AzureSettings> azureSettings;
+  required final pulumi.Input<AzureSettings> azureSettings,
+
   /// On-premise settings.
-  final pulumi.Input<OnPremiseSettings?>? onPremiseSettings;
-
-  /// Creates a new [Settings].
-  /// [azureArcSettings] Azure arc settings.
-  /// [azureSettings] Azure settings for a business case.
-  /// [onPremiseSettings] On-premise settings.
-  const Settings({
-    this.azureArcSettings,
-    required this.azureSettings,
-    this.onPremiseSettings,
-  });
-
+  final pulumi.Input<OnPremiseSettings?>? onPremiseSettings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'azureArcSettings': ?pulumi.Input.mapOptionalInputValue<AzureArcSettings, Map<String, dynamic>>(azureArcSettings, (value) => value.toMap()),
-      'azureSettings': pulumi.Input.mapInputValue<AzureSettings, Map<String, dynamic>>(azureSettings, (value) => value.toMap()),
-      'onPremiseSettings': ?pulumi.Input.mapOptionalInputValue<OnPremiseSettings, Map<String, dynamic>>(onPremiseSettings, (value) => value.toMap()),
+      'azureArcSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            AzureArcSettings,
+            Map<String, dynamic>
+          >(azureArcSettings, (value) => value.toMap()),
+      'azureSettings':
+          pulumi.Input.mapInputValue<AzureSettings, Map<String, dynamic>>(
+            azureSettings,
+            (value) => value.toMap(),
+          ),
+      'onPremiseSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            OnPremiseSettings,
+            Map<String, dynamic>
+          >(onPremiseSettings, (value) => value.toMap()),
     };
   }
 
-  factory Settings.fromMap(Map<String, dynamic> map) {
-    return Settings(
-      azureArcSettings: (() { final guardedValue = map['azureArcSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AzureArcSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      azureSettings: pulumi.Input.fromValue(AzureSettings.fromMap((map['azureSettings']! as Map).cast<String, dynamic>())),
-      onPremiseSettings: (() { final guardedValue = map['onPremiseSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(OnPremiseSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureArcSettings: pulumi.decodeOptionalObjectInput(
+        map['azureArcSettings'],
+        AzureArcSettings.fromMap,
+      ),
+      azureSettings: pulumi.decodeObjectInput(
+        map['azureSettings'],
+        AzureSettings.fromMap,
+      ),
+      onPremiseSettings: pulumi.decodeOptionalObjectInput(
+        map['onPremiseSettings'],
+        OnPremiseSettings.fromMap,
+      ),
     );
   }
 }

@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ProxyEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_rds_proxy_endpoint_proxy_endpoint_args_doc}
-class ProxyEndpointArgs {
+class const ProxyEndpointArgs({
   /// Identifier for the proxy endpoint. An identifier must begin with a letter and must contain only ASCII letters, digits, and hyphens; it can't end with a hyphen or contain two consecutive hyphens.
-  final pulumi.Input<String> dbProxyEndpointName;
+  required final pulumi.Input<String> dbProxyEndpointName,
+
   /// Name of the DB proxy associated with the DB proxy endpoint that you create.
-  final pulumi.Input<String> dbProxyName;
+  required final pulumi.Input<String> dbProxyName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags to assign to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Whether the DB proxy endpoint can be used for read/write or read-only operations. The default is `READ_WRITE`. Valid values are `READ_WRITE` and `READ_ONLY`.
-  final pulumi.Input<String?>? targetRole;
+  final pulumi.Input<String?>? targetRole,
+
   /// One or more VPC security group IDs to associate with the new proxy.
-  final pulumi.Input<List<String>?>? vpcSecurityGroupIds;
+  final pulumi.Input<List<String>?>? vpcSecurityGroupIds,
+
   /// One or more VPC subnet IDs to associate with the new proxy.
-  final pulumi.Input<List<String>> vpcSubnetIds;
-
-  /// Creates a new [ProxyEndpointArgs].
-  /// [dbProxyEndpointName] Identifier for the proxy endpoint. An identifier must begin with a letter and must contain only ASCII letters, digits, and hyphens; it can't end with a hyphen or contain two consecutive hyphens.
-  /// [dbProxyName] Name of the DB proxy associated with the DB proxy endpoint that you create.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags to assign to the resource.
-  /// [targetRole] Whether the DB proxy endpoint can be used for read/write or read-only operations. The default is `READ_WRITE`. Valid values are `READ_WRITE` and `READ_ONLY`.
-  /// [vpcSecurityGroupIds] One or more VPC security group IDs to associate with the new proxy.
-  /// [vpcSubnetIds] One or more VPC subnet IDs to associate with the new proxy.
-  const ProxyEndpointArgs({
-    required this.dbProxyEndpointName,
-    required this.dbProxyName,
-    this.region,
-    this.tags,
-    this.targetRole,
-    this.vpcSecurityGroupIds,
-    required this.vpcSubnetIds,
-  });
-
+  required final pulumi.Input<List<String>> vpcSubnetIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dbProxyEndpointName': dbProxyEndpointName,
@@ -52,15 +40,30 @@ class ProxyEndpointArgs {
     };
   }
 
-  factory ProxyEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return ProxyEndpointArgs(
-      dbProxyEndpointName: pulumi.Input.fromValue(map['dbProxyEndpointName'] as String),
-      dbProxyName: pulumi.Input.fromValue(map['dbProxyName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      targetRole: (() { final guardedValue = map['targetRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcSecurityGroupIds: (() { final guardedValue = map['vpcSecurityGroupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      vpcSubnetIds: pulumi.Input.fromValue((map['vpcSubnetIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dbProxyEndpointName: pulumi.decodeInput(
+        map['dbProxyEndpointName'],
+        pulumi.decodeString,
+      ),
+      dbProxyName: pulumi.decodeInput(map['dbProxyName'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      targetRole: pulumi.decodeOptionalInput(
+        map['targetRole'],
+        pulumi.decodeString,
+      ),
+      vpcSecurityGroupIds: pulumi.decodeOptionalInput(
+        map['vpcSecurityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vpcSubnetIds: pulumi.decodeInput(
+        map['vpcSubnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

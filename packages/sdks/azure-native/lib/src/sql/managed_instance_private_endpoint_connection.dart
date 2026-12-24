@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_instance_private_endpoint_connection_args.dart';
 import 'managed_instance_private_endpoint_property_response.dart';
 import 'managed_instance_private_link_service_connection_state_property_response.dart';
@@ -185,14 +186,23 @@ import 'managed_instance_private_link_service_connection_state_property_response
 class ManagedInstancePrivateEndpointConnection extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Private endpoint which the connection belongs to.
-  late final pulumi.Output<ManagedInstancePrivateEndpointPropertyResponse?> privateEndpoint;
+  late final pulumi.Output<ManagedInstancePrivateEndpointPropertyResponse?>
+  privateEndpoint;
+
   /// Connection State of the Private Endpoint Connection.
-  late final pulumi.Output<ManagedInstancePrivateLinkServiceConnectionStatePropertyResponse?> privateLinkServiceConnectionState;
+  late final pulumi.Output<
+    ManagedInstancePrivateLinkServiceConnectionStatePropertyResponse?
+  >
+  privateLinkServiceConnectionState;
+
   /// State of the Private Endpoint Connection.
   late final pulumi.Output<String> provisioningState;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -205,15 +215,32 @@ class ManagedInstancePrivateEndpointConnection extends pulumi.CustomResource {
     ManagedInstancePrivateEndpointConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:sql:ManagedInstancePrivateEndpointConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:sql:ManagedInstancePrivateEndpointConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
-    privateEndpoint = registerOutput<ManagedInstancePrivateEndpointPropertyResponse?>('privateEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedInstancePrivateEndpointPropertyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkServiceConnectionState = registerOutput<ManagedInstancePrivateLinkServiceConnectionStatePropertyResponse?>('privateLinkServiceConnectionState', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedInstancePrivateLinkServiceConnectionStatePropertyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    privateEndpoint =
+        registerOutput<ManagedInstancePrivateEndpointPropertyResponse?>(
+          'privateEndpoint',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedInstancePrivateEndpointPropertyResponse.fromMap,
+          ),
+        );
+    privateLinkServiceConnectionState =
+        registerOutput<
+          ManagedInstancePrivateLinkServiceConnectionStatePropertyResponse?
+        >(
+          'privateLinkServiceConnectionState',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedInstancePrivateLinkServiceConnectionStatePropertyResponse
+                .fromMap,
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     type = registerOutput<String>('type');
   }
@@ -228,9 +255,26 @@ class ManagedInstancePrivateEndpointConnection extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
-    privateEndpoint = registerOutput<ManagedInstancePrivateEndpointPropertyResponse?>('privateEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedInstancePrivateEndpointPropertyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkServiceConnectionState = registerOutput<ManagedInstancePrivateLinkServiceConnectionStatePropertyResponse?>('privateLinkServiceConnectionState', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedInstancePrivateLinkServiceConnectionStatePropertyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    privateEndpoint =
+        registerOutput<ManagedInstancePrivateEndpointPropertyResponse?>(
+          'privateEndpoint',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedInstancePrivateEndpointPropertyResponse.fromMap,
+          ),
+        );
+    privateLinkServiceConnectionState =
+        registerOutput<
+          ManagedInstancePrivateLinkServiceConnectionStatePropertyResponse?
+        >(
+          'privateLinkServiceConnectionState',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedInstancePrivateLinkServiceConnectionStatePropertyResponse
+                .fromMap,
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     type = registerOutput<String>('type');
   }

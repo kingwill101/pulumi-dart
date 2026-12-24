@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'node_template_accelerator.dart';
 import 'node_template_args.dart';
 import 'node_template_disk.dart';
@@ -736,12 +737,15 @@ class NodeTemplate extends pulumi.CustomResource {
   /// node template
   /// Structure is documented below.
   late final pulumi.Output<List<NodeTemplateAccelerator>?> accelerators;
+
   /// CPU overcommit.
   /// Default value is `NONE`.
   /// Possible values are: `ENABLED`, `NONE`.
   late final pulumi.Output<String?> cpuOvercommitType;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -749,34 +753,45 @@ class NodeTemplate extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional textual description of the resource.
   late final pulumi.Output<String?> description;
+
   /// List of the type, size and count of disks attached to the
   /// node template
   /// Structure is documented below.
   late final pulumi.Output<List<NodeTemplateDisk>?> disks;
+
   /// Name of the resource.
   late final pulumi.Output<String> name;
+
   /// Labels to use for node affinity, which will be used in
   /// instance scheduling.
   late final pulumi.Output<Map<String, String>?> nodeAffinityLabels;
+
   /// Node type to use for nodes group that are created from this template.
   /// Only one of nodeTypeFlexibility and nodeType can be specified.
   late final pulumi.Output<String?> nodeType;
+
   /// Flexible properties for the desired node type. Node groups that
   /// use this node template will create nodes of a type that matches
   /// these properties. Only one of nodeTypeFlexibility and nodeType can
   /// be specified.
   /// Structure is documented below.
-  late final pulumi.Output<NodeTemplateNodeTypeFlexibility?> nodeTypeFlexibility;
+  late final pulumi.Output<NodeTemplateNodeTypeFlexibility?>
+  nodeTypeFlexibility;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Region where nodes using the node template will be created.
   /// If it is not provided, the provider region is used.
   late final pulumi.Output<String> region;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// The server binding policy for nodes using this template. Determines
   /// where the nodes should restart following a maintenance event.
   /// Structure is documented below.
@@ -791,25 +806,54 @@ class NodeTemplate extends pulumi.CustomResource {
     NodeTemplateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/nodeTemplate:NodeTemplate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    accelerators = registerOutput<List<NodeTemplateAccelerator>?>('accelerators', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NodeTemplateAccelerator>(guardedValue, (value) => NodeTemplateAccelerator.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:compute/nodeTemplate:NodeTemplate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    accelerators = registerOutput<List<NodeTemplateAccelerator>?>(
+      'accelerators',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NodeTemplateAccelerator.fromMap),
+      ),
+    );
     cpuOvercommitType = registerOutput<String?>('cpuOvercommitType');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    disks = registerOutput<List<NodeTemplateDisk>?>('disks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NodeTemplateDisk>(guardedValue, (value) => NodeTemplateDisk.fromMap((value as Map).cast<String, dynamic>())); });
+    disks = registerOutput<List<NodeTemplateDisk>?>(
+      'disks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NodeTemplateDisk.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    nodeAffinityLabels = registerOutput<Map<String, String>?>('nodeAffinityLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    nodeAffinityLabels = registerOutput<Map<String, String>?>(
+      'nodeAffinityLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     nodeType = registerOutput<String?>('nodeType');
-    nodeTypeFlexibility = registerOutput<NodeTemplateNodeTypeFlexibility?>('nodeTypeFlexibility', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeTemplateNodeTypeFlexibility.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nodeTypeFlexibility = registerOutput<NodeTemplateNodeTypeFlexibility?>(
+      'nodeTypeFlexibility',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NodeTemplateNodeTypeFlexibility.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
-    serverBinding = registerOutput<NodeTemplateServerBinding>('serverBinding', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeTemplateServerBinding.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serverBinding = registerOutput<NodeTemplateServerBinding>(
+      'serverBinding',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeTemplateServerBinding.fromMap),
+    );
   }
 
   /// Gets an existing [NodeTemplate] resource's state with the given [name] and [id].
@@ -831,25 +875,54 @@ class NodeTemplate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/nodeTemplate:NodeTemplate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accelerators = registerOutput<List<NodeTemplateAccelerator>?>('accelerators', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NodeTemplateAccelerator>(guardedValue, (value) => NodeTemplateAccelerator.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:compute/nodeTemplate:NodeTemplate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accelerators = registerOutput<List<NodeTemplateAccelerator>?>(
+      'accelerators',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NodeTemplateAccelerator.fromMap),
+      ),
+    );
     cpuOvercommitType = registerOutput<String?>('cpuOvercommitType');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    disks = registerOutput<List<NodeTemplateDisk>?>('disks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NodeTemplateDisk>(guardedValue, (value) => NodeTemplateDisk.fromMap((value as Map).cast<String, dynamic>())); });
+    disks = registerOutput<List<NodeTemplateDisk>?>(
+      'disks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NodeTemplateDisk.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    nodeAffinityLabels = registerOutput<Map<String, String>?>('nodeAffinityLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    nodeAffinityLabels = registerOutput<Map<String, String>?>(
+      'nodeAffinityLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     nodeType = registerOutput<String?>('nodeType');
-    nodeTypeFlexibility = registerOutput<NodeTemplateNodeTypeFlexibility?>('nodeTypeFlexibility', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeTemplateNodeTypeFlexibility.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nodeTypeFlexibility = registerOutput<NodeTemplateNodeTypeFlexibility?>(
+      'nodeTypeFlexibility',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NodeTemplateNodeTypeFlexibility.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
-    serverBinding = registerOutput<NodeTemplateServerBinding>('serverBinding', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeTemplateServerBinding.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serverBinding = registerOutput<NodeTemplateServerBinding>(
+      'serverBinding',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeTemplateServerBinding.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [NodeTemplate] resource.
@@ -861,19 +934,48 @@ class NodeTemplate extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accelerators = registerOutput<List<NodeTemplateAccelerator>?>('accelerators', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NodeTemplateAccelerator>(guardedValue, (value) => NodeTemplateAccelerator.fromMap((value as Map).cast<String, dynamic>())); });
+    accelerators = registerOutput<List<NodeTemplateAccelerator>?>(
+      'accelerators',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NodeTemplateAccelerator.fromMap),
+      ),
+    );
     cpuOvercommitType = registerOutput<String?>('cpuOvercommitType');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    disks = registerOutput<List<NodeTemplateDisk>?>('disks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NodeTemplateDisk>(guardedValue, (value) => NodeTemplateDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    nodeAffinityLabels = registerOutput<Map<String, String>?>('nodeAffinityLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    disks = registerOutput<List<NodeTemplateDisk>?>(
+      'disks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NodeTemplateDisk.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    nodeAffinityLabels = registerOutput<Map<String, String>?>(
+      'nodeAffinityLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     nodeType = registerOutput<String?>('nodeType');
-    nodeTypeFlexibility = registerOutput<NodeTemplateNodeTypeFlexibility?>('nodeTypeFlexibility', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeTemplateNodeTypeFlexibility.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nodeTypeFlexibility = registerOutput<NodeTemplateNodeTypeFlexibility?>(
+      'nodeTypeFlexibility',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        NodeTemplateNodeTypeFlexibility.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
-    serverBinding = registerOutput<NodeTemplateServerBinding>('serverBinding', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NodeTemplateServerBinding.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serverBinding = registerOutput<NodeTemplateServerBinding>(
+      'serverBinding',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NodeTemplateServerBinding.fromMap),
+    );
   }
 }

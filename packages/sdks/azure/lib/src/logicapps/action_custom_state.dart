@@ -3,26 +3,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ActionCustom resources.
-class ActionCustomState {
+class const ActionCustomState({
   /// Specifies the JSON Blob defining the Body of this Custom Action.
-  final pulumi.Input<String?>? body;
+  final pulumi.Input<String?>? body,
+
   /// Specifies the ID of the Logic App Workflow. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? logicAppId;
+  final pulumi.Input<String?>? logicAppId,
+
   /// Specifies the name of the HTTP Action to be created within the Logic App Workflow. Changing this forces a new resource to be created.
   ///
   /// &gt; **NOTE:** This name must be unique across all Actions within the Logic App Workflow.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ActionCustomState].
-  /// [body] Specifies the JSON Blob defining the Body of this Custom Action.
-  /// [logicAppId] Specifies the ID of the Logic App Workflow. Changing this forces a new resource to be created.
-  /// [name] Specifies the name of the HTTP Action to be created within the Logic App Workflow. Changing this forces a new resource to be created.
-  const ActionCustomState({
-    this.body,
-    this.logicAppId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'body': ?body,
@@ -31,11 +23,14 @@ class ActionCustomState {
     };
   }
 
-  factory ActionCustomState.fromMap(Map<String, dynamic> map) {
-    return ActionCustomState(
-      body: (() { final guardedValue = map['body']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logicAppId: (() { final guardedValue = map['logicAppId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      body: pulumi.decodeOptionalInput(map['body'], pulumi.decodeString),
+      logicAppId: pulumi.decodeOptionalInput(
+        map['logicAppId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

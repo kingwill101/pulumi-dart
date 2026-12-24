@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Scale configuration.
-class ScaleConfiguration {
+class const ScaleConfiguration({
   /// The maximum count of sessions at the same time.
-  final pulumi.Input<int?>? maxConcurrentSessions;
+  final pulumi.Input<int?>? maxConcurrentSessions,
+
   /// The minimum count of ready session instances.
-  final pulumi.Input<int?>? readySessionInstances;
-
-  /// Creates a new [ScaleConfiguration].
-  /// [maxConcurrentSessions] The maximum count of sessions at the same time.
-  /// [readySessionInstances] The minimum count of ready session instances.
-  const ScaleConfiguration({
-    this.maxConcurrentSessions,
-    this.readySessionInstances,
-  });
-
+  final pulumi.Input<int?>? readySessionInstances,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxConcurrentSessions': ?maxConcurrentSessions,
@@ -24,10 +17,16 @@ class ScaleConfiguration {
     };
   }
 
-  factory ScaleConfiguration.fromMap(Map<String, dynamic> map) {
-    return ScaleConfiguration(
-      maxConcurrentSessions: (() { final guardedValue = map['maxConcurrentSessions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      readySessionInstances: (() { final guardedValue = map['readySessionInstances']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxConcurrentSessions: pulumi.decodeOptionalInput(
+        map['maxConcurrentSessions'],
+        pulumi.decodeInt,
+      ),
+      readySessionInstances: pulumi.decodeOptionalInput(
+        map['readySessionInstances'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

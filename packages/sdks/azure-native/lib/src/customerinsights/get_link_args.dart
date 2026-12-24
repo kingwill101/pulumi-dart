@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLink.
 /// {@endtemplate}
 /// {@macro pulumi_customerinsights_get_link_args_doc}
-class GetLinkArgs {
+class const GetLinkArgs({
   /// The name of the hub.
-  final pulumi.Input<String> hubName;
+  required final pulumi.Input<String> hubName,
+
   /// The name of the link.
-  final pulumi.Input<String> linkName;
+  required final pulumi.Input<String> linkName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetLinkArgs].
-  /// [hubName] The name of the hub.
-  /// [linkName] The name of the link.
-  /// [resourceGroupName] The name of the resource group.
-  const GetLinkArgs({
-    required this.hubName,
-    required this.linkName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hubName': hubName,
@@ -32,11 +24,14 @@ class GetLinkArgs {
     };
   }
 
-  factory GetLinkArgs.fromMap(Map<String, dynamic> map) {
-    return GetLinkArgs(
-      hubName: pulumi.Input.fromValue(map['hubName'] as String),
-      linkName: pulumi.Input.fromValue(map['linkName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hubName: pulumi.decodeInput(map['hubName'], pulumi.decodeString),
+      linkName: pulumi.decodeInput(map['linkName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

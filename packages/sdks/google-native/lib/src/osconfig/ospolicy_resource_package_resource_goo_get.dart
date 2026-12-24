@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A package managed by GooGet. - install: `googet -noconfirm install package` - remove: `googet -noconfirm remove package`
-class OSPolicyResourcePackageResourceGooGet {
+class const OSPolicyResourcePackageResourceGooGet({
   /// Package name.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [OSPolicyResourcePackageResourceGooGet].
-  /// [name] Package name.
-  const OSPolicyResourcePackageResourceGooGet({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory OSPolicyResourcePackageResourceGooGet.fromMap(Map<String, dynamic> map) {
-    return OSPolicyResourcePackageResourceGooGet(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

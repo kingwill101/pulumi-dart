@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatabaseInstanceSettingsActiveDirectoryConfig {
+class const DatabaseInstanceSettingsActiveDirectoryConfig({
   /// The secret manager key storing the administrator credential. (e.g., `projects/{project}/secrets/{secret}`).
-  final pulumi.Input<String?>? adminCredentialSecretName;
+  final pulumi.Input<String?>? adminCredentialSecretName,
+
   /// Domain controller IPv4 addresses used to bootstrap Active Directory.
-  final pulumi.Input<List<String>?>? dnsServers;
+  final pulumi.Input<List<String>?>? dnsServers,
+
   /// The domain name for the active directory (e.g., mydomain.com). Can only be used with SQL Server.
-  final pulumi.Input<String> domain;
+  required final pulumi.Input<String> domain,
+
   /// The mode of the Active Directory configuration. Can be `MANAGED_ACTIVE_DIRECTORY` or `CUSTOMER_MANAGED_ACTIVE_DIRECTORY`.
-  final pulumi.Input<String?>? mode;
+  final pulumi.Input<String?>? mode,
+
   /// The organizational unit distinguished name. This is the full hierarchical path to the organizational unit.
-  final pulumi.Input<String?>? organizationalUnit;
-
-  /// Creates a new [DatabaseInstanceSettingsActiveDirectoryConfig].
-  /// [adminCredentialSecretName] The secret manager key storing the administrator credential. (e.g., `projects/{project}/secrets/{secret}`).
-  /// [dnsServers] Domain controller IPv4 addresses used to bootstrap Active Directory.
-  /// [domain] The domain name for the active directory (e.g., mydomain.com). Can only be used with SQL Server.
-  /// [mode] The mode of the Active Directory configuration. Can be `MANAGED_ACTIVE_DIRECTORY` or `CUSTOMER_MANAGED_ACTIVE_DIRECTORY`.
-  /// [organizationalUnit] The organizational unit distinguished name. This is the full hierarchical path to the organizational unit.
-  const DatabaseInstanceSettingsActiveDirectoryConfig({
-    this.adminCredentialSecretName,
-    this.dnsServers,
-    required this.domain,
-    this.mode,
-    this.organizationalUnit,
-  });
-
+  final pulumi.Input<String?>? organizationalUnit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adminCredentialSecretName': ?adminCredentialSecretName,
@@ -38,13 +28,22 @@ class DatabaseInstanceSettingsActiveDirectoryConfig {
     };
   }
 
-  factory DatabaseInstanceSettingsActiveDirectoryConfig.fromMap(Map<String, dynamic> map) {
-    return DatabaseInstanceSettingsActiveDirectoryConfig(
-      adminCredentialSecretName: (() { final guardedValue = map['adminCredentialSecretName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dnsServers: (() { final guardedValue = map['dnsServers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      domain: pulumi.Input.fromValue(map['domain'] as String),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationalUnit: (() { final guardedValue = map['organizationalUnit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminCredentialSecretName: pulumi.decodeOptionalInput(
+        map['adminCredentialSecretName'],
+        pulumi.decodeString,
+      ),
+      dnsServers: pulumi.decodeOptionalInput(
+        map['dnsServers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      domain: pulumi.decodeInput(map['domain'], pulumi.decodeString),
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeString),
+      organizationalUnit: pulumi.decodeOptionalInput(
+        map['organizationalUnit'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

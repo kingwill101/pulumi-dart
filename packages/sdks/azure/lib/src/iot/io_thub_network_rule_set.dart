@@ -1,39 +1,53 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'io_thub_network_rule_set_ip_rule.dart';
 
-class IoTHubNetworkRuleSet {
+class const IoTHubNetworkRuleSet({
   /// Determines if Network Rule Set is also applied to the BuiltIn EventHub EndPoint of the IotHub. Defaults to `false`.
-  final pulumi.Input<bool?>? applyToBuiltinEventhubEndpoint;
+  final pulumi.Input<bool?>? applyToBuiltinEventhubEndpoint,
+
   /// Default Action for Network Rule Set. Possible values are `DefaultActionDeny`, `DefaultActionAllow`. Defaults to `DefaultActionDeny`.
-  final pulumi.Input<String?>? defaultAction;
+  final pulumi.Input<String?>? defaultAction,
+
   /// One or more `ipRule` blocks as defined below.
-  final pulumi.Input<List<IoTHubNetworkRuleSetIpRule>?>? ipRules;
-
-  /// Creates a new [IoTHubNetworkRuleSet].
-  /// [applyToBuiltinEventhubEndpoint] Determines if Network Rule Set is also applied to the BuiltIn EventHub EndPoint of the IotHub. Defaults to `false`.
-  /// [defaultAction] Default Action for Network Rule Set. Possible values are `DefaultActionDeny`, `DefaultActionAllow`. Defaults to `DefaultActionDeny`.
-  /// [ipRules] One or more `ipRule` blocks as defined below.
-  const IoTHubNetworkRuleSet({
-    this.applyToBuiltinEventhubEndpoint,
-    this.defaultAction,
-    this.ipRules,
-  });
-
+  final pulumi.Input<List<IoTHubNetworkRuleSetIpRule>?>? ipRules,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applyToBuiltinEventhubEndpoint': ?applyToBuiltinEventhubEndpoint,
       'defaultAction': ?defaultAction,
-      'ipRules': ?pulumi.Input.mapOptionalInputValue<List<IoTHubNetworkRuleSetIpRule>, List<Map<String, dynamic>>>(ipRules, (value) => pulumi.Input.encodeList<IoTHubNetworkRuleSetIpRule, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'ipRules':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<IoTHubNetworkRuleSetIpRule>,
+            List<Map<String, dynamic>>
+          >(
+            ipRules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  IoTHubNetworkRuleSetIpRule,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory IoTHubNetworkRuleSet.fromMap(Map<String, dynamic> map) {
-    return IoTHubNetworkRuleSet(
-      applyToBuiltinEventhubEndpoint: (() { final guardedValue = map['applyToBuiltinEventhubEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      defaultAction: (() { final guardedValue = map['defaultAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipRules: (() { final guardedValue = map['ipRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<IoTHubNetworkRuleSetIpRule>(guardedValue, (value) => IoTHubNetworkRuleSetIpRule.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applyToBuiltinEventhubEndpoint: pulumi.decodeOptionalInput(
+        map['applyToBuiltinEventhubEndpoint'],
+        pulumi.decodeBool,
+      ),
+      defaultAction: pulumi.decodeOptionalInput(
+        map['defaultAction'],
+        pulumi.decodeString,
+      ),
+      ipRules: pulumi.decodeOptionalInput(
+        map['ipRules'],
+        (value) =>
+            pulumi.decodeObjectList(value, IoTHubNetworkRuleSetIpRule.fromMap),
+      ),
     );
   }
 }

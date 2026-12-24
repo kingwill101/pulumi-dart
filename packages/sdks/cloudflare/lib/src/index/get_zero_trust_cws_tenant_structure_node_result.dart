@@ -1,55 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_zero_trust_cws_tenant_structure_node_filter.dart';
 
 /// Result data returned by getZeroTrustCwsTenantStructureNode.
-class GetZeroTrustCwsTenantStructureNodeResult {
+class const GetZeroTrustCwsTenantStructureNodeResult({
   /// Cloudflare account ID (32-character hexadecimal string)
-  final String? accountId;
-  final String? createdAt;
-  final GetZeroTrustCwsTenantStructureNodeFilter? filter;
+  final String? accountId,
+  final String? createdAt,
+  final GetZeroTrustCwsTenantStructureNodeFilter? filter,
+
   /// ID of the node to retrieve
-  final String? id;
+  final String? id,
+
   /// Display name (e.g. an OU or account name), mutable. Optional; empty by default.
-  final String? name;
+  final String? name,
+
   /// Cloud-native identifier of this node, unique within the structure; the parent-reference target. Shape depends on the structure's application. Immutable after create.
-  final String? nativeId;
+  final String? nativeId,
+
   /// ID of the node to retrieve
-  final String? nodeId;
+  final String? nodeId,
+
   /// Position in the tree. Legal values depend on the structure's application (aws: root/ou/account; cloudflare: org/account/zone). At most one root per structure. Immutable after create.
-  final String? nodeKind;
+  final String? nodeKind,
+
   /// Native ID of this node's parent. Required for non-root nodes and omitted for the root. The parent must be in the same structure and able to contain this node kind.
-  final String? parent;
+  final String? parent,
+
   /// ID of the parent tenant structure
-  final String? structureId;
-  final String? updatedAt;
-
-  /// Creates a new [GetZeroTrustCwsTenantStructureNodeResult].
-  /// [accountId] Cloudflare account ID (32-character hexadecimal string)
-  /// [createdAt] Optional.
-  /// [filter] Optional.
-  /// [id] ID of the node to retrieve
-  /// [name] Display name (e.g. an OU or account name), mutable. Optional; empty by default.
-  /// [nativeId] Cloud-native identifier of this node, unique within the structure; the parent-reference target. Shape depends on the structure's application. Immutable after create.
-  /// [nodeId] ID of the node to retrieve
-  /// [nodeKind] Position in the tree. Legal values depend on the structure's application (aws: root/ou/account; cloudflare: org/account/zone). At most one root per structure. Immutable after create.
-  /// [parent] Native ID of this node's parent. Required for non-root nodes and omitted for the root. The parent must be in the same structure and able to contain this node kind.
-  /// [structureId] ID of the parent tenant structure
-  /// [updatedAt] Optional.
-  const GetZeroTrustCwsTenantStructureNodeResult({
-    this.accountId,
-    this.createdAt,
-    this.filter,
-    this.id,
-    this.name,
-    this.nativeId,
-    this.nodeId,
-    this.nodeKind,
-    this.parent,
-    this.structureId,
-    this.updatedAt,
-  });
-
+  final String? structureId,
+  final String? updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -66,19 +49,25 @@ class GetZeroTrustCwsTenantStructureNodeResult {
     };
   }
 
-  factory GetZeroTrustCwsTenantStructureNodeResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustCwsTenantStructureNodeResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return GetZeroTrustCwsTenantStructureNodeFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      nativeId: (() { final guardedValue = map['nativeId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      nodeId: (() { final guardedValue = map['nodeId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      nodeKind: (() { final guardedValue = map['nodeKind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      parent: (() { final guardedValue = map['parent']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      structureId: (() { final guardedValue = map['structureId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      filter: pulumi.decodeNullableObject(
+        map['filter'],
+        GetZeroTrustCwsTenantStructureNodeFilter.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      nativeId: pulumi.decodeOptional(map['nativeId'], pulumi.decodeString),
+      nodeId: pulumi.decodeOptional(map['nodeId'], pulumi.decodeString),
+      nodeKind: pulumi.decodeOptional(map['nodeKind'], pulumi.decodeString),
+      parent: pulumi.decodeOptional(map['parent'], pulumi.decodeString),
+      structureId: pulumi.decodeOptional(
+        map['structureId'],
+        pulumi.decodeString,
+      ),
+      updatedAt: pulumi.decodeOptional(map['updatedAt'], pulumi.decodeString),
     );
   }
 }

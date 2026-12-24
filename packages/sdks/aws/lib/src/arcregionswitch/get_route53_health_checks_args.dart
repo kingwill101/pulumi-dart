@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRoute53HealthChecks.
 /// {@endtemplate}
 /// {@macro pulumi_arcregionswitch_get_route53_health_checks_get_route53_health_checks_args_doc}
-class GetRoute53HealthChecksArgs {
+class const GetRoute53HealthChecksArgs({
   /// ARN of the ARC Region Switch Plan.
-  final pulumi.Input<String> planArn;
+  required final pulumi.Input<String> planArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetRoute53HealthChecksArgs].
-  /// [planArn] ARN of the ARC Region Switch Plan.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetRoute53HealthChecksArgs({
-    required this.planArn,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'planArn': planArn,
-      'region': ?region,
-    };
+    return <String, dynamic>{'planArn': planArn, 'region': ?region};
   }
 
-  factory GetRoute53HealthChecksArgs.fromMap(Map<String, dynamic> map) {
-    return GetRoute53HealthChecksArgs(
-      planArn: pulumi.Input.fromValue(map['planArn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      planArn: pulumi.decodeInput(map['planArn'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

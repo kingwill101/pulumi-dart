@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Export operation configuration information
-class ServiceExportConfigurationInfo {
+class const ServiceExportConfigurationInfo({
   /// The name of the default export storage account.
-  final pulumi.Input<String?>? storageAccountName;
-
-  /// Creates a new [ServiceExportConfigurationInfo].
-  /// [storageAccountName] The name of the default export storage account.
-  const ServiceExportConfigurationInfo({
-    this.storageAccountName,
-  });
-
+  final pulumi.Input<String?>? storageAccountName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'storageAccountName': ?storageAccountName,
-    };
+    return <String, dynamic>{'storageAccountName': ?storageAccountName};
   }
 
-  factory ServiceExportConfigurationInfo.fromMap(Map<String, dynamic> map) {
-    return ServiceExportConfigurationInfo(
-      storageAccountName: (() { final guardedValue = map['storageAccountName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      storageAccountName: pulumi.decodeOptionalInput(
+        map['storageAccountName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

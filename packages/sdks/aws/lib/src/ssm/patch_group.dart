@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'patch_group_args.dart';
 import 'patch_group_state.dart';
 
@@ -186,8 +187,10 @@ import 'patch_group_state.dart';
 class PatchGroup extends pulumi.CustomResource {
   /// The ID of the patch baseline to register the patch group with.
   late final pulumi.Output<String> baselineId;
+
   /// The name of the patch group that should be registered with the patch baseline.
   late final pulumi.Output<String> patchGroup;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -200,11 +203,11 @@ class PatchGroup extends pulumi.CustomResource {
     PatchGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/patchGroup:PatchGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ssm/patchGroup:PatchGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     baselineId = registerOutput<String>('baselineId');
     patchGroup = registerOutput<String>('patchGroup');
     region = registerOutput<String>('region');
@@ -229,11 +232,11 @@ class PatchGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/patchGroup:PatchGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ssm/patchGroup:PatchGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     baselineId = registerOutput<String>('baselineId');
     patchGroup = registerOutput<String>('patchGroup');
     region = registerOutput<String>('region');

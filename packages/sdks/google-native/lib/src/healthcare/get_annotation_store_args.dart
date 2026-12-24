@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAnnotationStore.
 /// {@endtemplate}
 /// {@macro pulumi_healthcare_v1beta1_get_annotation_store_args_doc}
-class GetAnnotationStoreArgs {
-  final pulumi.Input<String> annotationStoreId;
-  final pulumi.Input<String> datasetId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAnnotationStoreArgs].
-  /// [annotationStoreId] Required.
-  /// [datasetId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetAnnotationStoreArgs({
-    required this.annotationStoreId,
-    required this.datasetId,
-    required this.location,
-    this.project,
-  });
-
+class const GetAnnotationStoreArgs({
+  required final pulumi.Input<String> annotationStoreId,
+  required final pulumi.Input<String> datasetId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotationStoreId': annotationStoreId,
@@ -33,12 +21,15 @@ class GetAnnotationStoreArgs {
     };
   }
 
-  factory GetAnnotationStoreArgs.fromMap(Map<String, dynamic> map) {
-    return GetAnnotationStoreArgs(
-      annotationStoreId: pulumi.Input.fromValue(map['annotationStoreId'] as String),
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotationStoreId: pulumi.decodeInput(
+        map['annotationStoreId'],
+        pulumi.decodeString,
+      ),
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

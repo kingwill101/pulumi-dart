@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Unique name for the Managed CCF.
-enum LanguageRuntime implements pulumi.PulumiEnum<String> {
+enum LanguageRuntime(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueCPP("CPP"),
   valueJS("JS");
 
-  const LanguageRuntime(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LanguageRuntime fromValue(String value) {
-    for (final item in LanguageRuntime.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LanguageRuntime value: $value');
-  }
+  static LanguageRuntime fromValue(String value) => switch (value) {
+    "CPP" => .valueCPP,
+    "JS" => .valueJS,
+    _ => throw ArgumentError('Unknown LanguageRuntime value: $value'),
+  };
 }

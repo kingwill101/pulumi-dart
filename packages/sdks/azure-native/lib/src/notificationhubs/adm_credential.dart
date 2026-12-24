@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Description of a NotificationHub AdmCredential.
-class AdmCredential {
+class const AdmCredential({
   /// Gets or sets the URL of the authorization token.
-  final pulumi.Input<String> authTokenUrl;
+  required final pulumi.Input<String> authTokenUrl,
+
   /// Gets or sets the client identifier.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// Gets or sets the credential secret access key.
-  final pulumi.Input<String> clientSecret;
-
-  /// Creates a new [AdmCredential].
-  /// [authTokenUrl] Gets or sets the URL of the authorization token.
-  /// [clientId] Gets or sets the client identifier.
-  /// [clientSecret] Gets or sets the credential secret access key.
-  const AdmCredential({
-    required this.authTokenUrl,
-    required this.clientId,
-    required this.clientSecret,
-  });
-
+  required final pulumi.Input<String> clientSecret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authTokenUrl': authTokenUrl,
@@ -29,11 +21,17 @@ class AdmCredential {
     };
   }
 
-  factory AdmCredential.fromMap(Map<String, dynamic> map) {
-    return AdmCredential(
-      authTokenUrl: pulumi.Input.fromValue(map['authTokenUrl'] as String),
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecret: pulumi.Input.fromValue(map['clientSecret'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authTokenUrl: pulumi.decodeInput(
+        map['authTokenUrl'],
+        pulumi.decodeString,
+      ),
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecret: pulumi.decodeInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

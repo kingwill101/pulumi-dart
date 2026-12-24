@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'fleetspace_args.dart';
 import 'fleetspace_properties_response_throughput_pool_configuration.dart';
 import 'system_data_response.dart';
@@ -212,20 +213,31 @@ import 'system_data_response.dart';
 class Fleetspace extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// List of data regions assigned to the fleetspace. Eg [westus2]
   late final pulumi.Output<List<String>?> dataRegions;
+
   /// The kind of API this fleetspace belongs to. Acceptable values: 'NoSQL'
   late final pulumi.Output<String?> fleetspaceApiKind;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// A provisioning state of the Fleetspace.
   late final pulumi.Output<String> provisioningState;
+
   /// Service Tier for the fleetspace. GeneralPurpose types refers to single write region accounts that can be added to this fleetspace, whereas BusinessCritical refers to multi write region.
   late final pulumi.Output<String?> serviceTier;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Configuration for throughput pool in the fleetspace.
-  late final pulumi.Output<FleetspacePropertiesResponseThroughputPoolConfiguration?> throughputPoolConfiguration;
+  late final pulumi.Output<
+    FleetspacePropertiesResponseThroughputPoolConfiguration?
+  >
+  throughputPoolConfiguration;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -238,19 +250,38 @@ class Fleetspace extends pulumi.CustomResource {
     FleetspaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:cosmosdb:Fleetspace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:cosmosdb:Fleetspace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    dataRegions = registerOutput<List<String>?>('dataRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataRegions = registerOutput<List<String>?>(
+      'dataRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     fleetspaceApiKind = registerOutput<String?>('fleetspaceApiKind');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     serviceTier = registerOutput<String?>('serviceTier');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    throughputPoolConfiguration = registerOutput<FleetspacePropertiesResponseThroughputPoolConfiguration?>('throughputPoolConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetspacePropertiesResponseThroughputPoolConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    throughputPoolConfiguration =
+        registerOutput<
+          FleetspacePropertiesResponseThroughputPoolConfiguration?
+        >(
+          'throughputPoolConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FleetspacePropertiesResponseThroughputPoolConfiguration.fromMap,
+          ),
+        );
     type = registerOutput<String>('type');
   }
 
@@ -264,13 +295,32 @@ class Fleetspace extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    dataRegions = registerOutput<List<String>?>('dataRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataRegions = registerOutput<List<String>?>(
+      'dataRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     fleetspaceApiKind = registerOutput<String?>('fleetspaceApiKind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     serviceTier = registerOutput<String?>('serviceTier');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    throughputPoolConfiguration = registerOutput<FleetspacePropertiesResponseThroughputPoolConfiguration?>('throughputPoolConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FleetspacePropertiesResponseThroughputPoolConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    throughputPoolConfiguration =
+        registerOutput<
+          FleetspacePropertiesResponseThroughputPoolConfiguration?
+        >(
+          'throughputPoolConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FleetspacePropertiesResponseThroughputPoolConfiguration.fromMap,
+          ),
+        );
     type = registerOutput<String>('type');
   }
 }

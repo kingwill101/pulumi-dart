@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AllowedResourceName {
+class const AllowedResourceName({
   /// Get action verb.
-  final pulumi.Input<String?>? getActionVerb;
+  final pulumi.Input<String?>? getActionVerb,
+
   /// Resource name.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [AllowedResourceName].
-  /// [getActionVerb] Get action verb.
-  /// [name] Resource name.
-  const AllowedResourceName({
-    this.getActionVerb,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'getActionVerb': ?getActionVerb,
-      'name': ?name,
-    };
+    return <String, dynamic>{'getActionVerb': ?getActionVerb, 'name': ?name};
   }
 
-  factory AllowedResourceName.fromMap(Map<String, dynamic> map) {
-    return AllowedResourceName(
-      getActionVerb: (() { final guardedValue = map['getActionVerb']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      getActionVerb: pulumi.decodeOptionalInput(
+        map['getActionVerb'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'schedule_args.dart';
 import 'schedule_create_notebook_execution_job_request.dart';
 import 'schedule_create_pipeline_job_request.dart';
@@ -3694,18 +3695,26 @@ import 'schedule_state.dart';
 class Schedule extends pulumi.CustomResource {
   /// Whether new scheduled runs can be queued when maxConcurrentRuns limit is reached. If set to true, new runs will be queued instead of skipped. Default to false.
   late final pulumi.Output<bool?> allowQueueing;
+
   /// Whether to backfill missed runs when the schedule is resumed from PAUSED state. If set to true, all missed runs will be scheduled. New runs will be scheduled after the backfill is complete. Default to false.
   late final pulumi.Output<bool> catchUp;
+
   /// Request for google_colab_notebook_execution.
   /// Structure is documented below.
-  late final pulumi.Output<ScheduleCreateNotebookExecutionJobRequest?> createNotebookExecutionJobRequest;
+  late final pulumi.Output<ScheduleCreateNotebookExecutionJobRequest?>
+  createNotebookExecutionJobRequest;
+
   /// Request message for PipelineService.CreatePipelineJob.
   /// Structure is documented below.
-  late final pulumi.Output<ScheduleCreatePipelineJobRequest?> createPipelineJobRequest;
+  late final pulumi.Output<ScheduleCreatePipelineJobRequest?>
+  createPipelineJobRequest;
+
   /// Timestamp when this Schedule was created.
   late final pulumi.Output<String> createTime;
+
   /// Cron schedule (https://en.wikipedia.org/wiki/Cron) to launch scheduled runs.
   late final pulumi.Output<String> cron;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -3713,40 +3722,58 @@ class Schedule extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Desired state of the Colab Schedule. Set this field to `ACTIVE` to start/resume the schedule, and `PAUSED` to pause the schedule.
   late final pulumi.Output<String?> desiredState;
+
   /// Required. The display name of the Schedule.
   late final pulumi.Output<String> displayName;
+
   /// Timestamp after which no new runs can be scheduled. If specified, the schedule will be completed when either endTime is reached or when scheduledRunCount &gt;= max_run_count. Must be in the RFC 3339 (https://www.ietf.org/rfc/rfc3339.txt) format.
   late final pulumi.Output<String?> endTime;
+
   /// Timestamp when this Schedule was last paused. Unset if never paused.
   late final pulumi.Output<String> lastPauseTime;
+
   /// Timestamp when this Schedule was last resumed. Unset if never resumed from pause.
   late final pulumi.Output<String> lastResumeTime;
+
   /// Status of a scheduled run.
   /// Structure is documented below.
-  late final pulumi.Output<List<ScheduleLastScheduledRunResponse>> lastScheduledRunResponses;
+  late final pulumi.Output<List<ScheduleLastScheduledRunResponse>>
+  lastScheduledRunResponses;
+
   /// The location for the resource: https://cloud.google.com/colab/docs/locations
   late final pulumi.Output<String> location;
+
   /// Specifies the maximum number of active runs that can be executed concurrently for this Schedule. This limits the number of runs that can be in a non-terminal state at the same time. Currently, this field is only supported for requests of type CreatePipelineJobRequest.
   late final pulumi.Output<String?> maxConcurrentActiveRunCount;
+
   /// Maximum number of runs that can be started concurrently for this Schedule. This is the limit for starting the scheduled requests and not the execution of the notebook execution jobs created by the requests.
   late final pulumi.Output<String> maxConcurrentRunCount;
+
   /// Maximum run count of the schedule. If specified, The schedule will be completed when either startedRunCount &gt;= maxRunCount or when endTime is reached. If not specified, new runs will keep getting scheduled until this Schedule is paused or deleted. Already scheduled runs will be allowed to complete. Unset if not specified.
   late final pulumi.Output<String?> maxRunCount;
+
   /// The resource name of the Schedule
   late final pulumi.Output<String> name;
+
   /// Timestamp when this Schedule should schedule the next run. Having a nextRunTime in the past means the runs are being started behind schedule.
   late final pulumi.Output<String> nextRunTime;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The timestamp after which the first run can be scheduled. Defaults to the schedule creation time. Must be in the RFC 3339 (https://www.ietf.org/rfc/rfc3339.txt) format.
   late final pulumi.Output<String> startTime;
+
   /// The number of runs started by this schedule.
   late final pulumi.Output<String> startedRunCount;
+
   /// Output only. The state of the schedule.
   late final pulumi.Output<String> state;
+
   /// Timestamp when this Schedule was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -3759,15 +3786,29 @@ class Schedule extends pulumi.CustomResource {
     ScheduleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:colab/schedule:Schedule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:colab/schedule:Schedule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     allowQueueing = registerOutput<bool?>('allowQueueing');
     catchUp = registerOutput<bool>('catchUp');
-    createNotebookExecutionJobRequest = registerOutput<ScheduleCreateNotebookExecutionJobRequest?>('createNotebookExecutionJobRequest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduleCreateNotebookExecutionJobRequest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    createPipelineJobRequest = registerOutput<ScheduleCreatePipelineJobRequest?>('createPipelineJobRequest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduleCreatePipelineJobRequest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    createNotebookExecutionJobRequest =
+        registerOutput<ScheduleCreateNotebookExecutionJobRequest?>(
+          'createNotebookExecutionJobRequest',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ScheduleCreateNotebookExecutionJobRequest.fromMap,
+          ),
+        );
+    createPipelineJobRequest =
+        registerOutput<ScheduleCreatePipelineJobRequest?>(
+          'createPipelineJobRequest',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ScheduleCreatePipelineJobRequest.fromMap,
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     cron = registerOutput<String>('cron');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -3776,9 +3817,21 @@ class Schedule extends pulumi.CustomResource {
     endTime = registerOutput<String?>('endTime');
     lastPauseTime = registerOutput<String>('lastPauseTime');
     lastResumeTime = registerOutput<String>('lastResumeTime');
-    lastScheduledRunResponses = registerOutput<List<ScheduleLastScheduledRunResponse>>('lastScheduledRunResponses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScheduleLastScheduledRunResponse>(guardedValue, (value) => ScheduleLastScheduledRunResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    lastScheduledRunResponses =
+        registerOutput<List<ScheduleLastScheduledRunResponse>>(
+          'lastScheduledRunResponses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ScheduleLastScheduledRunResponse.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String>('location');
-    maxConcurrentActiveRunCount = registerOutput<String?>('maxConcurrentActiveRunCount');
+    maxConcurrentActiveRunCount = registerOutput<String?>(
+      'maxConcurrentActiveRunCount',
+    );
     maxConcurrentRunCount = registerOutput<String>('maxConcurrentRunCount');
     maxRunCount = registerOutput<String?>('maxRunCount');
     this.name = registerOutput<String>('name');
@@ -3809,15 +3862,29 @@ class Schedule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:colab/schedule:Schedule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:colab/schedule:Schedule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowQueueing = registerOutput<bool?>('allowQueueing');
     catchUp = registerOutput<bool>('catchUp');
-    createNotebookExecutionJobRequest = registerOutput<ScheduleCreateNotebookExecutionJobRequest?>('createNotebookExecutionJobRequest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduleCreateNotebookExecutionJobRequest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    createPipelineJobRequest = registerOutput<ScheduleCreatePipelineJobRequest?>('createPipelineJobRequest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduleCreatePipelineJobRequest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    createNotebookExecutionJobRequest =
+        registerOutput<ScheduleCreateNotebookExecutionJobRequest?>(
+          'createNotebookExecutionJobRequest',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ScheduleCreateNotebookExecutionJobRequest.fromMap,
+          ),
+        );
+    createPipelineJobRequest =
+        registerOutput<ScheduleCreatePipelineJobRequest?>(
+          'createPipelineJobRequest',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ScheduleCreatePipelineJobRequest.fromMap,
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     cron = registerOutput<String>('cron');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -3826,9 +3893,21 @@ class Schedule extends pulumi.CustomResource {
     endTime = registerOutput<String?>('endTime');
     lastPauseTime = registerOutput<String>('lastPauseTime');
     lastResumeTime = registerOutput<String>('lastResumeTime');
-    lastScheduledRunResponses = registerOutput<List<ScheduleLastScheduledRunResponse>>('lastScheduledRunResponses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScheduleLastScheduledRunResponse>(guardedValue, (value) => ScheduleLastScheduledRunResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    lastScheduledRunResponses =
+        registerOutput<List<ScheduleLastScheduledRunResponse>>(
+          'lastScheduledRunResponses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ScheduleLastScheduledRunResponse.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String>('location');
-    maxConcurrentActiveRunCount = registerOutput<String?>('maxConcurrentActiveRunCount');
+    maxConcurrentActiveRunCount = registerOutput<String?>(
+      'maxConcurrentActiveRunCount',
+    );
     maxConcurrentRunCount = registerOutput<String>('maxConcurrentRunCount');
     maxRunCount = registerOutput<String?>('maxRunCount');
     this.name = registerOutput<String>('name');
@@ -3851,8 +3930,22 @@ class Schedule extends pulumi.CustomResource {
       ) {
     allowQueueing = registerOutput<bool?>('allowQueueing');
     catchUp = registerOutput<bool>('catchUp');
-    createNotebookExecutionJobRequest = registerOutput<ScheduleCreateNotebookExecutionJobRequest?>('createNotebookExecutionJobRequest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduleCreateNotebookExecutionJobRequest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    createPipelineJobRequest = registerOutput<ScheduleCreatePipelineJobRequest?>('createPipelineJobRequest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduleCreatePipelineJobRequest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    createNotebookExecutionJobRequest =
+        registerOutput<ScheduleCreateNotebookExecutionJobRequest?>(
+          'createNotebookExecutionJobRequest',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ScheduleCreateNotebookExecutionJobRequest.fromMap,
+          ),
+        );
+    createPipelineJobRequest =
+        registerOutput<ScheduleCreatePipelineJobRequest?>(
+          'createPipelineJobRequest',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ScheduleCreatePipelineJobRequest.fromMap,
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     cron = registerOutput<String>('cron');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -3861,12 +3954,24 @@ class Schedule extends pulumi.CustomResource {
     endTime = registerOutput<String?>('endTime');
     lastPauseTime = registerOutput<String>('lastPauseTime');
     lastResumeTime = registerOutput<String>('lastResumeTime');
-    lastScheduledRunResponses = registerOutput<List<ScheduleLastScheduledRunResponse>>('lastScheduledRunResponses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScheduleLastScheduledRunResponse>(guardedValue, (value) => ScheduleLastScheduledRunResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    lastScheduledRunResponses =
+        registerOutput<List<ScheduleLastScheduledRunResponse>>(
+          'lastScheduledRunResponses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ScheduleLastScheduledRunResponse.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String>('location');
-    maxConcurrentActiveRunCount = registerOutput<String?>('maxConcurrentActiveRunCount');
+    maxConcurrentActiveRunCount = registerOutput<String?>(
+      'maxConcurrentActiveRunCount',
+    );
     maxConcurrentRunCount = registerOutput<String>('maxConcurrentRunCount');
     maxRunCount = registerOutput<String?>('maxRunCount');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     nextRunTime = registerOutput<String>('nextRunTime');
     project = registerOutput<String>('project');
     startTime = registerOutput<String>('startTime');

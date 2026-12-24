@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SKU tier
-enum AzureSkuTier implements pulumi.PulumiEnum<String> {
+enum AzureSkuTier(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueStandard("Standard");
 
-  const AzureSkuTier(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureSkuTier fromValue(String value) {
-    for (final item in AzureSkuTier.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureSkuTier value: $value');
-  }
+  static AzureSkuTier fromValue(String value) => switch (value) {
+    "Standard" => .valueStandard,
+    _ => throw ArgumentError('Unknown AzureSkuTier value: $value'),
+  };
 }

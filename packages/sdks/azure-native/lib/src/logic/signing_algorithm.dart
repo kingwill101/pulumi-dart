@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The signing algorithm.
-enum SigningAlgorithm implements pulumi.PulumiEnum<String> {
+enum SigningAlgorithm(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNotSpecified("NotSpecified"),
   valueDefault("Default"),
   valueSHA1("SHA1"),
@@ -9,16 +10,13 @@ enum SigningAlgorithm implements pulumi.PulumiEnum<String> {
   valueSHA2384("SHA2384"),
   valueSHA2512("SHA2512");
 
-  const SigningAlgorithm(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SigningAlgorithm fromValue(String value) {
-    for (final item in SigningAlgorithm.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SigningAlgorithm value: $value');
-  }
+  static SigningAlgorithm fromValue(String value) => switch (value) {
+    "NotSpecified" => .valueNotSpecified,
+    "Default" => .valueDefault,
+    "SHA1" => .valueSHA1,
+    "SHA2256" => .valueSHA2256,
+    "SHA2384" => .valueSHA2384,
+    "SHA2512" => .valueSHA2512,
+    _ => throw ArgumentError('Unknown SigningAlgorithm value: $value'),
+  };
 }

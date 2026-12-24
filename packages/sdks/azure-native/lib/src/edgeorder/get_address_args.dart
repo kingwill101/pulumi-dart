@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAddress.
 /// {@endtemplate}
 /// {@macro pulumi_edgeorder_get_address_args_doc}
-class GetAddressArgs {
+class const GetAddressArgs({
   /// The name of the address Resource within the specified resource group. address names must be between 3 and 24 characters in length and use any alphanumeric and underscore only.
-  final pulumi.Input<String> addressName;
+  required final pulumi.Input<String> addressName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAddressArgs].
-  /// [addressName] The name of the address Resource within the specified resource group. address names must be between 3 and 24 characters in length and use any alphanumeric and underscore only.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAddressArgs({
-    required this.addressName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressName': addressName,
@@ -27,10 +20,13 @@ class GetAddressArgs {
     };
   }
 
-  factory GetAddressArgs.fromMap(Map<String, dynamic> map) {
-    return GetAddressArgs(
-      addressName: pulumi.Input.fromValue(map['addressName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressName: pulumi.decodeInput(map['addressName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

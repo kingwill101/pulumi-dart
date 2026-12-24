@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionFunctionConnectionFunctionConfigKeyValueStoreAssociation {
+class const ConnectionFunctionConnectionFunctionConfigKeyValueStoreAssociation({
   /// ARN of the key value store.
-  final pulumi.Input<String> keyValueStoreArn;
-
-  /// Creates a new [ConnectionFunctionConnectionFunctionConfigKeyValueStoreAssociation].
-  /// [keyValueStoreArn] ARN of the key value store.
-  const ConnectionFunctionConnectionFunctionConfigKeyValueStoreAssociation({
-    required this.keyValueStoreArn,
-  });
-
+  required final pulumi.Input<String> keyValueStoreArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyValueStoreArn': keyValueStoreArn,
-    };
+    return <String, dynamic>{'keyValueStoreArn': keyValueStoreArn};
   }
 
-  factory ConnectionFunctionConnectionFunctionConfigKeyValueStoreAssociation.fromMap(Map<String, dynamic> map) {
-    return ConnectionFunctionConnectionFunctionConfigKeyValueStoreAssociation(
-      keyValueStoreArn: pulumi.Input.fromValue(map['keyValueStoreArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyValueStoreArn: pulumi.decodeInput(
+        map['keyValueStoreArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

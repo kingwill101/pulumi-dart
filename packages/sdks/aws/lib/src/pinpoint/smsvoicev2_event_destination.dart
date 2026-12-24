@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'smsvoicev2_event_destination_args.dart';
 import 'smsvoicev2_event_destination_cloudwatch_logs_destination.dart';
 import 'smsvoicev2_event_destination_kinesis_firehose_destination.dart';
@@ -581,25 +582,38 @@ import 'smsvoicev2_event_destination_state.dart';
 /// ```
 class Smsvoicev2EventDestination extends pulumi.CustomResource {
   /// Send events to Amazon CloudWatch Logs. Exactly one of `cloudwatchLogsDestination`, `kinesisFirehoseDestination`, or `snsDestination` must be configured. See `cloudwatchLogsDestination` Block for details.
-  late final pulumi.Output<Smsvoicev2EventDestinationCloudwatchLogsDestination?> cloudwatchLogsDestination;
+  late final pulumi.Output<Smsvoicev2EventDestinationCloudwatchLogsDestination?>
+  cloudwatchLogsDestination;
+
   /// ARN of the parent configuration set.
   late final pulumi.Output<String> configurationSetArn;
+
   /// Name of the configuration set this event destination belongs to. Changing this forces a new resource.
   late final pulumi.Output<String> configurationSetName;
+
   /// Whether the event destination is enabled. Defaults to `true`.
   late final pulumi.Output<bool> enabled;
+
   /// Name of the event destination. Changing this forces a new resource.
   late final pulumi.Output<String> eventDestinationName;
+
   /// Send events to Amazon Data Firehose. Exactly one of `cloudwatchLogsDestination`, `kinesisFirehoseDestination`, or `snsDestination` must be configured. See `kinesisFirehoseDestination` Block for details.
-  late final pulumi.Output<Smsvoicev2EventDestinationKinesisFirehoseDestination?> kinesisFirehoseDestination;
+  late final pulumi.Output<
+    Smsvoicev2EventDestinationKinesisFirehoseDestination?
+  >
+  kinesisFirehoseDestination;
+
   /// Event types for which the destination receives records. See the [AWS API reference](https://docs.aws.amazon.com/pinpoint/latest/apireference_smsvoicev2/API_CreateEventDestination.html#pinpoint-CreateEventDestination-request-MatchingEventTypes) for valid values.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<List<String>> matchingEventTypes;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Send events to Amazon SNS. Exactly one of `cloudwatchLogsDestination`, `kinesisFirehoseDestination`, or `snsDestination` must be configured. See `snsDestination` Block for details.
-  late final pulumi.Output<Smsvoicev2EventDestinationSnsDestination?> snsDestination;
+  late final pulumi.Output<Smsvoicev2EventDestinationSnsDestination?>
+  snsDestination;
 
   /// Creates a new [Smsvoicev2EventDestination].
   /// [name] The Pulumi resource name.
@@ -610,20 +624,46 @@ class Smsvoicev2EventDestination extends pulumi.CustomResource {
     Smsvoicev2EventDestinationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2EventDestination:Smsvoicev2EventDestination',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    cloudwatchLogsDestination = registerOutput<Smsvoicev2EventDestinationCloudwatchLogsDestination?>('cloudwatchLogsDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2EventDestinationCloudwatchLogsDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:pinpoint/smsvoicev2EventDestination:Smsvoicev2EventDestination',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    cloudwatchLogsDestination =
+        registerOutput<Smsvoicev2EventDestinationCloudwatchLogsDestination?>(
+          'cloudwatchLogsDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            Smsvoicev2EventDestinationCloudwatchLogsDestination.fromMap,
+          ),
+        );
     configurationSetArn = registerOutput<String>('configurationSetArn');
     configurationSetName = registerOutput<String>('configurationSetName');
     enabled = registerOutput<bool>('enabled');
     eventDestinationName = registerOutput<String>('eventDestinationName');
-    kinesisFirehoseDestination = registerOutput<Smsvoicev2EventDestinationKinesisFirehoseDestination?>('kinesisFirehoseDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2EventDestinationKinesisFirehoseDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    matchingEventTypes = registerOutput<List<String>>('matchingEventTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    kinesisFirehoseDestination =
+        registerOutput<Smsvoicev2EventDestinationKinesisFirehoseDestination?>(
+          'kinesisFirehoseDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            Smsvoicev2EventDestinationKinesisFirehoseDestination.fromMap,
+          ),
+        );
+    matchingEventTypes = registerOutput<List<String>>(
+      'matchingEventTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    snsDestination = registerOutput<Smsvoicev2EventDestinationSnsDestination?>('snsDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2EventDestinationSnsDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    snsDestination = registerOutput<Smsvoicev2EventDestinationSnsDestination?>(
+      'snsDestination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        Smsvoicev2EventDestinationSnsDestination.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [Smsvoicev2EventDestination] resource's state with the given [name] and [id].
@@ -645,20 +685,46 @@ class Smsvoicev2EventDestination extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/smsvoicev2EventDestination:Smsvoicev2EventDestination',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    cloudwatchLogsDestination = registerOutput<Smsvoicev2EventDestinationCloudwatchLogsDestination?>('cloudwatchLogsDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2EventDestinationCloudwatchLogsDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:pinpoint/smsvoicev2EventDestination:Smsvoicev2EventDestination',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    cloudwatchLogsDestination =
+        registerOutput<Smsvoicev2EventDestinationCloudwatchLogsDestination?>(
+          'cloudwatchLogsDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            Smsvoicev2EventDestinationCloudwatchLogsDestination.fromMap,
+          ),
+        );
     configurationSetArn = registerOutput<String>('configurationSetArn');
     configurationSetName = registerOutput<String>('configurationSetName');
     enabled = registerOutput<bool>('enabled');
     eventDestinationName = registerOutput<String>('eventDestinationName');
-    kinesisFirehoseDestination = registerOutput<Smsvoicev2EventDestinationKinesisFirehoseDestination?>('kinesisFirehoseDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2EventDestinationKinesisFirehoseDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    matchingEventTypes = registerOutput<List<String>>('matchingEventTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    kinesisFirehoseDestination =
+        registerOutput<Smsvoicev2EventDestinationKinesisFirehoseDestination?>(
+          'kinesisFirehoseDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            Smsvoicev2EventDestinationKinesisFirehoseDestination.fromMap,
+          ),
+        );
+    matchingEventTypes = registerOutput<List<String>>(
+      'matchingEventTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    snsDestination = registerOutput<Smsvoicev2EventDestinationSnsDestination?>('snsDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2EventDestinationSnsDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    snsDestination = registerOutput<Smsvoicev2EventDestinationSnsDestination?>(
+      'snsDestination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        Smsvoicev2EventDestinationSnsDestination.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Smsvoicev2EventDestination] resource.
@@ -670,14 +736,40 @@ class Smsvoicev2EventDestination extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    cloudwatchLogsDestination = registerOutput<Smsvoicev2EventDestinationCloudwatchLogsDestination?>('cloudwatchLogsDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2EventDestinationCloudwatchLogsDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cloudwatchLogsDestination =
+        registerOutput<Smsvoicev2EventDestinationCloudwatchLogsDestination?>(
+          'cloudwatchLogsDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            Smsvoicev2EventDestinationCloudwatchLogsDestination.fromMap,
+          ),
+        );
     configurationSetArn = registerOutput<String>('configurationSetArn');
     configurationSetName = registerOutput<String>('configurationSetName');
     enabled = registerOutput<bool>('enabled');
     eventDestinationName = registerOutput<String>('eventDestinationName');
-    kinesisFirehoseDestination = registerOutput<Smsvoicev2EventDestinationKinesisFirehoseDestination?>('kinesisFirehoseDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2EventDestinationKinesisFirehoseDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    matchingEventTypes = registerOutput<List<String>>('matchingEventTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    kinesisFirehoseDestination =
+        registerOutput<Smsvoicev2EventDestinationKinesisFirehoseDestination?>(
+          'kinesisFirehoseDestination',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            Smsvoicev2EventDestinationKinesisFirehoseDestination.fromMap,
+          ),
+        );
+    matchingEventTypes = registerOutput<List<String>>(
+      'matchingEventTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    snsDestination = registerOutput<Smsvoicev2EventDestinationSnsDestination?>('snsDestination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return Smsvoicev2EventDestinationSnsDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    snsDestination = registerOutput<Smsvoicev2EventDestinationSnsDestination?>(
+      'snsDestination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        Smsvoicev2EventDestinationSnsDestination.fromMap,
+      ),
+    );
   }
 }

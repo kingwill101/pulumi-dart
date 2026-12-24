@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Model representing a mapping from a container registry to the identity used to connect to it.
-class ContainerRegistry {
+class const ContainerRegistry({
   /// Login server of the container registry.
-  final pulumi.Input<String> containerRegistryServer;
+  required final pulumi.Input<String> containerRegistryServer,
+
   /// Resource ID of the managed identity.
-  final pulumi.Input<String> identityResourceId;
-
-  /// Creates a new [ContainerRegistry].
-  /// [containerRegistryServer] Login server of the container registry.
-  /// [identityResourceId] Resource ID of the managed identity.
-  const ContainerRegistry({
-    required this.containerRegistryServer,
-    required this.identityResourceId,
-  });
-
+  required final pulumi.Input<String> identityResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerRegistryServer': containerRegistryServer,
@@ -24,10 +17,16 @@ class ContainerRegistry {
     };
   }
 
-  factory ContainerRegistry.fromMap(Map<String, dynamic> map) {
-    return ContainerRegistry(
-      containerRegistryServer: pulumi.Input.fromValue(map['containerRegistryServer'] as String),
-      identityResourceId: pulumi.Input.fromValue(map['identityResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerRegistryServer: pulumi.decodeInput(
+        map['containerRegistryServer'],
+        pulumi.decodeString,
+      ),
+      identityResourceId: pulumi.decodeInput(
+        map['identityResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

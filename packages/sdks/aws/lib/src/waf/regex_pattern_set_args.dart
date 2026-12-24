@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RegexPatternSet.
 /// {@endtemplate}
 /// {@macro pulumi_waf_regex_pattern_set_regex_pattern_set_args_doc}
-class RegexPatternSetArgs {
+class const RegexPatternSetArgs({
   /// Name or description of the Regex Pattern Set.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a@]dB[o0]t`.
-  final pulumi.Input<List<String>?>? regexPatternStrings;
-
-  /// Creates a new [RegexPatternSetArgs].
-  /// [name] Name or description of the Regex Pattern Set.
-  /// [regexPatternStrings] List of regular expression (regex) patterns for AWS WAF to search for, such as `B[a@]dB[o0]t`.
-  const RegexPatternSetArgs({
-    this.name,
-    this.regexPatternStrings,
-  });
-
+  final pulumi.Input<List<String>?>? regexPatternStrings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -27,10 +20,13 @@ class RegexPatternSetArgs {
     };
   }
 
-  factory RegexPatternSetArgs.fromMap(Map<String, dynamic> map) {
-    return RegexPatternSetArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regexPatternStrings: (() { final guardedValue = map['regexPatternStrings']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      regexPatternStrings: pulumi.decodeOptionalInput(
+        map['regexPatternStrings'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,65 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getNamespace.
-class GetNamespaceResult {
+class const GetNamespaceResult({
   /// The capacity of the ServiceBus Namespace.
-  final int? capacity;
+  final int? capacity,
+
   /// The primary connection string for the authorization
   /// rule `RootManageSharedAccessKey`.
-  final String? defaultPrimaryConnectionString;
+  final String? defaultPrimaryConnectionString,
+
   /// The primary access key for the authorization rule `RootManageSharedAccessKey`.
-  final String? defaultPrimaryKey;
+  final String? defaultPrimaryKey,
+
   /// The secondary connection string for the
   /// authorization rule `RootManageSharedAccessKey`.
-  final String? defaultSecondaryConnectionString;
+  final String? defaultSecondaryConnectionString,
+
   /// The secondary access key for the authorization rule `RootManageSharedAccessKey`.
-  final String? defaultSecondaryKey;
+  final String? defaultSecondaryKey,
+
   /// The URL to access the ServiceBus Namespace.
-  final String? endpoint;
+  final String? endpoint,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The location of the Resource Group in which the ServiceBus Namespace exists.
-  final String? location;
-  final String? name;
+  final String? location,
+  final String? name,
+
   /// The messaging partitions of the ServiceBus Namespace.
-  final int? premiumMessagingPartitions;
-  final String? resourceGroupName;
+  final int? premiumMessagingPartitions,
+  final String? resourceGroupName,
+
   /// The Tier used for the ServiceBus Namespace.
-  final String? sku;
+  final String? sku,
+
   /// A mapping of tags assigned to the resource.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetNamespaceResult].
-  /// [capacity] The capacity of the ServiceBus Namespace.
-  /// [defaultPrimaryConnectionString] The primary connection string for the authorization
-  /// [defaultPrimaryKey] The primary access key for the authorization rule `RootManageSharedAccessKey`.
-  /// [defaultSecondaryConnectionString] The secondary connection string for the
-  /// [defaultSecondaryKey] The secondary access key for the authorization rule `RootManageSharedAccessKey`.
-  /// [endpoint] The URL to access the ServiceBus Namespace.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [location] The location of the Resource Group in which the ServiceBus Namespace exists.
-  /// [name] Optional.
-  /// [premiumMessagingPartitions] The messaging partitions of the ServiceBus Namespace.
-  /// [resourceGroupName] Optional.
-  /// [sku] The Tier used for the ServiceBus Namespace.
-  /// [tags] A mapping of tags assigned to the resource.
-  const GetNamespaceResult({
-    this.capacity,
-    this.defaultPrimaryConnectionString,
-    this.defaultPrimaryKey,
-    this.defaultSecondaryConnectionString,
-    this.defaultSecondaryKey,
-    this.endpoint,
-    this.id,
-    this.location,
-    this.name,
-    this.premiumMessagingPartitions,
-    this.resourceGroupName,
-    this.sku,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacity': ?capacity,
@@ -78,21 +59,42 @@ class GetNamespaceResult {
     };
   }
 
-  factory GetNamespaceResult.fromMap(Map<String, dynamic> map) {
-    return GetNamespaceResult(
-      capacity: (() { final guardedValue = map['capacity']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      defaultPrimaryConnectionString: (() { final guardedValue = map['defaultPrimaryConnectionString']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      defaultPrimaryKey: (() { final guardedValue = map['defaultPrimaryKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      defaultSecondaryConnectionString: (() { final guardedValue = map['defaultSecondaryConnectionString']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      defaultSecondaryKey: (() { final guardedValue = map['defaultSecondaryKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      premiumMessagingPartitions: (() { final guardedValue = map['premiumMessagingPartitions']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacity: pulumi.decodeOptional(map['capacity'], pulumi.decodeInt),
+      defaultPrimaryConnectionString: pulumi.decodeOptional(
+        map['defaultPrimaryConnectionString'],
+        pulumi.decodeString,
+      ),
+      defaultPrimaryKey: pulumi.decodeOptional(
+        map['defaultPrimaryKey'],
+        pulumi.decodeString,
+      ),
+      defaultSecondaryConnectionString: pulumi.decodeOptional(
+        map['defaultSecondaryConnectionString'],
+        pulumi.decodeString,
+      ),
+      defaultSecondaryKey: pulumi.decodeOptional(
+        map['defaultSecondaryKey'],
+        pulumi.decodeString,
+      ),
+      endpoint: pulumi.decodeOptional(map['endpoint'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      premiumMessagingPartitions: pulumi.decodeOptional(
+        map['premiumMessagingPartitions'],
+        pulumi.decodeInt,
+      ),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sku: pulumi.decodeOptional(map['sku'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

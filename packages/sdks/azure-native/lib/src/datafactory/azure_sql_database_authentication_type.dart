@@ -1,22 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type used for authentication. Type: string.
-enum AzureSqlDatabaseAuthenticationType implements pulumi.PulumiEnum<String> {
+enum AzureSqlDatabaseAuthenticationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   sQL("SQL"),
   servicePrincipal("ServicePrincipal"),
   systemAssignedManagedIdentity("SystemAssignedManagedIdentity"),
   userAssignedManagedIdentity("UserAssignedManagedIdentity");
 
-  const AzureSqlDatabaseAuthenticationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AzureSqlDatabaseAuthenticationType fromValue(String value) {
-    for (final item in AzureSqlDatabaseAuthenticationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AzureSqlDatabaseAuthenticationType value: $value');
-  }
+  static AzureSqlDatabaseAuthenticationType fromValue(String value) =>
+      switch (value) {
+        "SQL" => .sQL,
+        "ServicePrincipal" => .servicePrincipal,
+        "SystemAssignedManagedIdentity" => .systemAssignedManagedIdentity,
+        "UserAssignedManagedIdentity" => .userAssignedManagedIdentity,
+        _ => throw ArgumentError(
+          'Unknown AzureSqlDatabaseAuthenticationType value: $value',
+        ),
+      };
 }

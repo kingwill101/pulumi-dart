@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rule_args.dart';
 import 'rule_condition.dart';
 import 'rule_state.dart';
@@ -501,10 +502,12 @@ class Rule extends pulumi.CustomResource {
   /// The action this rule takes.
   /// Possible values are: `ACTION_UNSPECIFIED`, `ALLOW`, `DENY`.
   late final pulumi.Output<String?> action;
+
   /// Optional. A CEL expression for conditions that must be met in order for the
   /// rule to apply. If not provided, the rule matches all objects.
   /// Structure is documented below.
   late final pulumi.Output<RuleCondition?> condition;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -512,6 +515,7 @@ class Rule extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The name of the repository's location. In addition to specific regions,
   /// special values for multi-region locations are `asia`, `europe`, and `us`.
   /// See [here](https://cloud.google.com/artifact-registry/docs/repositories/repo-locations),
@@ -519,21 +523,27 @@ class Rule extends pulumi.CustomResource {
   /// gcp.artifactregistry.getLocations
   /// data source for possible values.
   late final pulumi.Output<String> location;
+
   /// The name of the rule, for example:
   /// "projects/p1/locations/us-central1/repositories/repo1/rules/rule1".
   late final pulumi.Output<String> name;
+
   /// The operation the rule applies to.
   /// Possible values are: `OPERATION_UNSPECIFIED`, `DOWNLOAD`.
   late final pulumi.Output<String?> operation;
+
   /// The package ID the rule applies to. If empty, this rule applies to all
   /// packages inside the repository.
   late final pulumi.Output<String?> packageId;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The last part of the repository name, for example:
   /// "repo1"
   late final pulumi.Output<String> repositoryId;
+
   /// The rule id to use for this repository.
   late final pulumi.Output<String> ruleId;
 
@@ -541,18 +551,18 @@ class Rule extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Rule]. {@macro pulumi_artifactregistry_rule_rule_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Rule(
-    String name, {
-    RuleArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:artifactregistry/rule:Rule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Rule(String name, {RuleArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:artifactregistry/rule:Rule',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     action = registerOutput<String?>('action');
-    condition = registerOutput<RuleCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<RuleCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RuleCondition.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -582,13 +592,16 @@ class Rule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:artifactregistry/rule:Rule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:artifactregistry/rule:Rule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     action = registerOutput<String?>('action');
-    condition = registerOutput<RuleCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<RuleCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RuleCondition.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -609,10 +622,13 @@ class Rule extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     action = registerOutput<String?>('action');
-    condition = registerOutput<RuleCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RuleCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<RuleCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, RuleCondition.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     operation = registerOutput<String?>('operation');
     packageId = registerOutput<String?>('packageId');
     project = registerOutput<String>('project');

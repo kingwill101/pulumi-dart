@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainPmSuspendToMem {
+class const DomainPmSuspendToMem({
   /// Specifies if the suspend to disk feature is enabled.
-  final pulumi.Input<String> enabled;
-
-  /// Creates a new [DomainPmSuspendToMem].
-  /// [enabled] Specifies if the suspend to disk feature is enabled.
-  const DomainPmSuspendToMem({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<String> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory DomainPmSuspendToMem.fromMap(Map<String, dynamic> map) {
-    return DomainPmSuspendToMem(
-      enabled: pulumi.Input.fromValue(map['enabled'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeString),
     );
   }
 }

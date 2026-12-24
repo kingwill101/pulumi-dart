@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StreamProcessorOutputS3Destination {
+class const StreamProcessorOutputS3Destination({
   /// Name of the Amazon S3 bucket you want to associate with the streaming video project.
-  final pulumi.Input<String?>? bucket;
+  final pulumi.Input<String?>? bucket,
+
   /// Prefix value of the location within the bucket that you want the information to be published to.
-  final pulumi.Input<String?>? keyPrefix;
-
-  /// Creates a new [StreamProcessorOutputS3Destination].
-  /// [bucket] Name of the Amazon S3 bucket you want to associate with the streaming video project.
-  /// [keyPrefix] Prefix value of the location within the bucket that you want the information to be published to.
-  const StreamProcessorOutputS3Destination({
-    this.bucket,
-    this.keyPrefix,
-  });
-
+  final pulumi.Input<String?>? keyPrefix,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bucket': ?bucket,
-      'keyPrefix': ?keyPrefix,
-    };
+    return <String, dynamic>{'bucket': ?bucket, 'keyPrefix': ?keyPrefix};
   }
 
-  factory StreamProcessorOutputS3Destination.fromMap(Map<String, dynamic> map) {
-    return StreamProcessorOutputS3Destination(
-      bucket: (() { final guardedValue = map['bucket']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyPrefix: (() { final guardedValue = map['keyPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeOptionalInput(map['bucket'], pulumi.decodeString),
+      keyPrefix: pulumi.decodeOptionalInput(
+        map['keyPrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

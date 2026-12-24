@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The action to perform in case of zone failure. Only one value is supported, NO_FAILOVER. The default is NO_FAILOVER.
-enum InstanceGroupManagerFailoverAction implements pulumi.PulumiEnum<String> {
+enum InstanceGroupManagerFailoverAction(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   noFailover("NO_FAILOVER"),
   unknown("UNKNOWN");
 
-  const InstanceGroupManagerFailoverAction(this.wireValue);
-  @override
-  final String wireValue;
-
-  static InstanceGroupManagerFailoverAction fromValue(String value) {
-    for (final item in InstanceGroupManagerFailoverAction.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown InstanceGroupManagerFailoverAction value: $value');
-  }
+  static InstanceGroupManagerFailoverAction fromValue(String value) =>
+      switch (value) {
+        "NO_FAILOVER" => .noFailover,
+        "UNKNOWN" => .unknown,
+        _ => throw ArgumentError(
+          'Unknown InstanceGroupManagerFailoverAction value: $value',
+        ),
+      };
 }

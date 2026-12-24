@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_entitlement_args.dart';
 import 'get_entitlement_result.dart';
 
@@ -144,9 +145,11 @@ pulumi.Output<GetEntitlementResult> getEntitlementOutput(
   GetEntitlementArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:privilegedaccessmanager/getEntitlement:getEntitlement',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntitlementResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:privilegedaccessmanager/getEntitlement:getEntitlement',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntitlementResult.fromMap);
 }

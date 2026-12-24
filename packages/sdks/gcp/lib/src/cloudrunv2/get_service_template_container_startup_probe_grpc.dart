@@ -2,34 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceTemplateContainerStartupProbeGrpc {
+class const GetServiceTemplateContainerStartupProbeGrpc({
   /// Port number to access on the container. Number must be in the range 1 to 65535.
   /// If not specified, defaults to the same value as container.ports[0].containerPort.
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// The name of the service to place in the gRPC HealthCheckRequest
   /// (see https://github.com/grpc/grpc/blob/master/doc/health-checking.md).
   /// If this is not specified, the default behavior is defined by gRPC.
-  final pulumi.Input<String> service;
-
-  /// Creates a new [GetServiceTemplateContainerStartupProbeGrpc].
-  /// [port] Port number to access on the container. Number must be in the range 1 to 65535.
-  /// [service] The name of the service to place in the gRPC HealthCheckRequest
-  const GetServiceTemplateContainerStartupProbeGrpc({
-    required this.port,
-    required this.service,
-  });
-
+  required final pulumi.Input<String> service,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'port': port,
-      'service': service,
-    };
+    return <String, dynamic>{'port': port, 'service': service};
   }
 
-  factory GetServiceTemplateContainerStartupProbeGrpc.fromMap(Map<String, dynamic> map) {
-    return GetServiceTemplateContainerStartupProbeGrpc(
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      service: pulumi.Input.fromValue(map['service'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      service: pulumi.decodeInput(map['service'], pulumi.decodeString),
     );
   }
 }

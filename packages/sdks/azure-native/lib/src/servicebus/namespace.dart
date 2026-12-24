@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'encryption_response.dart';
 import 'geo_data_replication_properties_response.dart';
 import 'identity_response.dart';
@@ -624,51 +625,76 @@ import 'system_data_response.dart';
 class Namespace extends pulumi.CustomResource {
   /// Alternate name for namespace
   late final pulumi.Output<String?> alternateName;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The time the namespace was created
   late final pulumi.Output<String> createdAt;
+
   /// This property disables SAS authentication for the Service Bus namespace.
   late final pulumi.Output<bool?> disableLocalAuth;
+
   /// Properties of BYOK Encryption description
   late final pulumi.Output<EncryptionResponse?> encryption;
+
   /// Geo Data Replication settings for the namespace
-  late final pulumi.Output<GeoDataReplicationPropertiesResponse?> geoDataReplication;
+  late final pulumi.Output<GeoDataReplicationPropertiesResponse?>
+  geoDataReplication;
+
   /// Properties of BYOK Identity description
   late final pulumi.Output<IdentityResponse?> identity;
+
   /// The IP address type for the namespace. Determines whether the namespace supports IPv4 only or both IPv4 and IPv6 (dual stack).
   late final pulumi.Output<String?> ipAddressType;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// Identifier for Azure Insights metrics
   late final pulumi.Output<String> metricId;
+
   /// The minimum TLS version for the cluster to support, e.g. '1.2'
   late final pulumi.Output<String?> minimumTlsVersion;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
   late final pulumi.Output<PlatformCapabilitiesResponse?> platformCapabilities;
+
   /// The number of partitions of a Service Bus namespace. This property is only applicable to Premium SKU namespaces. The default value is 1 and possible values are 1, 2 and 4
   late final pulumi.Output<int?> premiumMessagingPartitions;
+
   /// List of private endpoint connections.
-  late final pulumi.Output<List<PrivateEndpointConnectionResponse>?> privateEndpointConnections;
+  late final pulumi.Output<List<PrivateEndpointConnectionResponse>?>
+  privateEndpointConnections;
+
   /// Provisioning state of the namespace.
   late final pulumi.Output<String> provisioningState;
+
   /// This determines if traffic is allowed over public network. By default it is enabled.
   late final pulumi.Output<String?> publicNetworkAccess;
+
   /// Endpoint you can use to perform Service Bus operations.
   late final pulumi.Output<String> serviceBusEndpoint;
+
   /// Properties of SKU
   late final pulumi.Output<SBSkuResponse?> sku;
+
   /// Status of the namespace.
   late final pulumi.Output<String> status;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The time the namespace was updated.
   late final pulumi.Output<String> updatedAt;
+
   /// Enabling this property creates a Premium Service Bus Namespace in regions supported availability zones.
   late final pulumi.Output<bool?> zoneRedundant;
 
@@ -681,33 +707,78 @@ class Namespace extends pulumi.CustomResource {
     NamespaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:servicebus:Namespace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:servicebus:Namespace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     alternateName = registerOutput<String?>('alternateName');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     createdAt = registerOutput<String>('createdAt');
     disableLocalAuth = registerOutput<bool?>('disableLocalAuth');
-    encryption = registerOutput<EncryptionResponse?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EncryptionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    geoDataReplication = registerOutput<GeoDataReplicationPropertiesResponse?>('geoDataReplication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GeoDataReplicationPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<IdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<EncryptionResponse?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EncryptionResponse.fromMap),
+    );
+    geoDataReplication = registerOutput<GeoDataReplicationPropertiesResponse?>(
+      'geoDataReplication',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GeoDataReplicationPropertiesResponse.fromMap,
+      ),
+    );
+    identity = registerOutput<IdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentityResponse.fromMap),
+    );
     ipAddressType = registerOutput<String?>('ipAddressType');
     location = registerOutput<String>('location');
     metricId = registerOutput<String>('metricId');
     minimumTlsVersion = registerOutput<String?>('minimumTlsVersion');
     this.name = registerOutput<String>('name');
-    platformCapabilities = registerOutput<PlatformCapabilitiesResponse?>('platformCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PlatformCapabilitiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    premiumMessagingPartitions = registerOutput<int?>('premiumMessagingPartitions');
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>?>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    platformCapabilities = registerOutput<PlatformCapabilitiesResponse?>(
+      'platformCapabilities',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PlatformCapabilitiesResponse.fromMap,
+      ),
+    );
+    premiumMessagingPartitions = registerOutput<int?>(
+      'premiumMessagingPartitions',
+    );
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>?>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
     serviceBusEndpoint = registerOutput<String>('serviceBusEndpoint');
-    sku = registerOutput<SBSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SBSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sku = registerOutput<SBSkuResponse?>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SBSkuResponse.fromMap),
+    );
     status = registerOutput<String>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
     zoneRedundant = registerOutput<bool?>('zoneRedundant');
@@ -726,24 +797,69 @@ class Namespace extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     createdAt = registerOutput<String>('createdAt');
     disableLocalAuth = registerOutput<bool?>('disableLocalAuth');
-    encryption = registerOutput<EncryptionResponse?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EncryptionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    geoDataReplication = registerOutput<GeoDataReplicationPropertiesResponse?>('geoDataReplication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GeoDataReplicationPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<IdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<EncryptionResponse?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EncryptionResponse.fromMap),
+    );
+    geoDataReplication = registerOutput<GeoDataReplicationPropertiesResponse?>(
+      'geoDataReplication',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GeoDataReplicationPropertiesResponse.fromMap,
+      ),
+    );
+    identity = registerOutput<IdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentityResponse.fromMap),
+    );
     ipAddressType = registerOutput<String?>('ipAddressType');
     location = registerOutput<String>('location');
     metricId = registerOutput<String>('metricId');
     minimumTlsVersion = registerOutput<String?>('minimumTlsVersion');
-    this.name = registerOutput<String>('name');
-    platformCapabilities = registerOutput<PlatformCapabilitiesResponse?>('platformCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PlatformCapabilitiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    premiumMessagingPartitions = registerOutput<int?>('premiumMessagingPartitions');
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>?>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    platformCapabilities = registerOutput<PlatformCapabilitiesResponse?>(
+      'platformCapabilities',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PlatformCapabilitiesResponse.fromMap,
+      ),
+    );
+    premiumMessagingPartitions = registerOutput<int?>(
+      'premiumMessagingPartitions',
+    );
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>?>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
     serviceBusEndpoint = registerOutput<String>('serviceBusEndpoint');
-    sku = registerOutput<SBSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SBSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sku = registerOutput<SBSkuResponse?>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SBSkuResponse.fromMap),
+    );
     status = registerOutput<String>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
     zoneRedundant = registerOutput<bool?>('zoneRedundant');

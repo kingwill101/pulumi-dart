@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustGatewayLogging.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_gateway_logging_get_zero_trust_gateway_logging_args_doc}
-class GetZeroTrustGatewayLoggingArgs {
+class const GetZeroTrustGatewayLoggingArgs({
   /// Specify the Cloudflare account identifier.
-  final pulumi.Input<String?>? accountId;
-
-  /// Creates a new [GetZeroTrustGatewayLoggingArgs].
-  /// [accountId] Specify the Cloudflare account identifier.
-  const GetZeroTrustGatewayLoggingArgs({
-    this.accountId,
-  });
-
+  final pulumi.Input<String?>? accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-    };
+    return <String, dynamic>{'accountId': ?accountId};
   }
 
-  factory GetZeroTrustGatewayLoggingArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustGatewayLoggingArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

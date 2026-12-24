@@ -1,100 +1,81 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'record_data.dart';
 import 'record_settings.dart';
 
 /// Input properties used for looking up and filtering Record resources.
-class RecordState {
+class const RecordState({
   /// Comments or notes about the DNS record. This field has no effect on DNS responses.
-  final pulumi.Input<String?>? comment;
+  final pulumi.Input<String?>? comment,
+
   /// When the record comment was last modified. Omitted if there is no comment.
-  final pulumi.Input<String?>? commentModifiedOn;
+  final pulumi.Input<String?>? commentModifiedOn,
+
   /// A valid IPv4 address.
-  final pulumi.Input<String?>? content;
+  final pulumi.Input<String?>? content,
+
   /// When the record was created.
-  final pulumi.Input<String?>? createdOn;
+  final pulumi.Input<String?>? createdOn,
+
   /// For `type: CAA`: Components of a CAA record.
-  final pulumi.Input<RecordData?>? data;
+  final pulumi.Input<RecordData?>? data,
+
   /// Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
-  final pulumi.Input<bool?>? includeShadowMetadata;
+  final pulumi.Input<bool?>? includeShadowMetadata,
+
   /// Extra Cloudflare-specific information about the record.
-  final pulumi.Input<String?>? meta;
+  final pulumi.Input<String?>? meta,
+
   /// When the record was last modified.
-  final pulumi.Input<String?>? modifiedOn;
+  final pulumi.Input<String?>? modifiedOn,
+
   /// DNS record name (or @ for the zone apex) in Punycode.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Required for MX, SRV and URI records; unused by other record types. Records with lower priorities are preferred.
-  final pulumi.Input<double?>? priority;
+  final pulumi.Input<double?>? priority,
+
   /// For `type: A` or `type: AAAA`: Enables private network routing to the origin.
-  final pulumi.Input<bool?>? privateRouting;
+  final pulumi.Input<bool?>? privateRouting,
+
   /// Whether the record can be proxied by Cloudflare or not.
-  final pulumi.Input<bool?>? proxiable;
+  final pulumi.Input<bool?>? proxiable,
+
   /// Whether the record is receiving the performance and security benefits of Cloudflare.
-  final pulumi.Input<bool?>? proxied;
+  final pulumi.Input<bool?>? proxied,
+
   /// Settings for the DNS record.
-  final pulumi.Input<RecordSettings?>? settings;
+  final pulumi.Input<RecordSettings?>? settings,
+
   /// Custom tags for the DNS record. This field has no effect on DNS responses.
-  final pulumi.Input<List<String>?>? tags;
+  final pulumi.Input<List<String>?>? tags,
+
   /// When the record tags were last modified. Omitted if there are no tags.
-  final pulumi.Input<String?>? tagsModifiedOn;
+  final pulumi.Input<String?>? tagsModifiedOn,
+
   /// Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
-  final pulumi.Input<double?>? ttl;
+  final pulumi.Input<double?>? ttl,
+
   /// Record type.
   /// Available values: "A", "AAAA", "CNAME", "MX", "NS", "OPENPGPKEY", "PTR", "TXT", "CAA", "CERT", "DNSKEY", "DS", "HTTPS", "LOC", "NAPTR", "SMIMEA", "SRV", "SSHFP", "SVCB", "TLSA", "URI".
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// Identifier.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [RecordState].
-  /// [comment] Comments or notes about the DNS record. This field has no effect on DNS responses.
-  /// [commentModifiedOn] When the record comment was last modified. Omitted if there is no comment.
-  /// [content] A valid IPv4 address.
-  /// [createdOn] When the record was created.
-  /// [data] For `type: CAA`: Components of a CAA record.
-  /// [includeShadowMetadata] Whether to include shadow metadata in the `meta` field of each record in the response. See [Shadowed records](https://developers.cloudflare.com/dns/manage-dns-records/reference/shadowed-records).
-  /// [meta] Extra Cloudflare-specific information about the record.
-  /// [modifiedOn] When the record was last modified.
-  /// [name] DNS record name (or @ for the zone apex) in Punycode.
-  /// [priority] Required for MX, SRV and URI records; unused by other record types. Records with lower priorities are preferred.
-  /// [privateRouting] For `type: A` or `type: AAAA`: Enables private network routing to the origin.
-  /// [proxiable] Whether the record can be proxied by Cloudflare or not.
-  /// [proxied] Whether the record is receiving the performance and security benefits of Cloudflare.
-  /// [settings] Settings for the DNS record.
-  /// [tags] Custom tags for the DNS record. This field has no effect on DNS responses.
-  /// [tagsModifiedOn] When the record tags were last modified. Omitted if there are no tags.
-  /// [ttl] Time To Live (TTL) of the DNS record in seconds. Setting to 1 means 'automatic'. Value must be between 60 and 86400, with the minimum reduced to 30 for Enterprise zones.
-  /// [type] Record type.
-  /// [zoneId] Identifier.
-  const RecordState({
-    this.comment,
-    this.commentModifiedOn,
-    this.content,
-    this.createdOn,
-    this.data,
-    this.includeShadowMetadata,
-    this.meta,
-    this.modifiedOn,
-    this.name,
-    this.priority,
-    this.privateRouting,
-    this.proxiable,
-    this.proxied,
-    this.settings,
-    this.tags,
-    this.tagsModifiedOn,
-    this.ttl,
-    this.type,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'comment': ?comment,
       'commentModifiedOn': ?commentModifiedOn,
       'content': ?content,
       'createdOn': ?createdOn,
-      'data': ?pulumi.Input.mapOptionalInputValue<RecordData, Map<String, dynamic>>(data, (value) => value.toMap()),
+      'data':
+          ?pulumi.Input.mapOptionalInputValue<RecordData, Map<String, dynamic>>(
+            data,
+            (value) => value.toMap(),
+          ),
       'includeShadowMetadata': ?includeShadowMetadata,
       'meta': ?meta,
       'modifiedOn': ?modifiedOn,
@@ -103,7 +84,11 @@ class RecordState {
       'privateRouting': ?privateRouting,
       'proxiable': ?proxiable,
       'proxied': ?proxied,
-      'settings': ?pulumi.Input.mapOptionalInputValue<RecordSettings, Map<String, dynamic>>(settings, (value) => value.toMap()),
+      'settings':
+          ?pulumi.Input.mapOptionalInputValue<
+            RecordSettings,
+            Map<String, dynamic>
+          >(settings, (value) => value.toMap()),
       'tags': ?tags,
       'tagsModifiedOn': ?tagsModifiedOn,
       'ttl': ?ttl,
@@ -112,27 +97,57 @@ class RecordState {
     };
   }
 
-  factory RecordState.fromMap(Map<String, dynamic> map) {
-    return RecordState(
-      comment: (() { final guardedValue = map['comment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      commentModifiedOn: (() { final guardedValue = map['commentModifiedOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      content: (() { final guardedValue = map['content']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createdOn: (() { final guardedValue = map['createdOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      data: (() { final guardedValue = map['data']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RecordData.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      includeShadowMetadata: (() { final guardedValue = map['includeShadowMetadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      meta: (() { final guardedValue = map['meta']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      modifiedOn: (() { final guardedValue = map['modifiedOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      priority: (() { final guardedValue = map['priority']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      privateRouting: (() { final guardedValue = map['privateRouting']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      proxiable: (() { final guardedValue = map['proxiable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      proxied: (() { final guardedValue = map['proxied']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      settings: (() { final guardedValue = map['settings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RecordSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tagsModifiedOn: (() { final guardedValue = map['tagsModifiedOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ttl: (() { final guardedValue = map['ttl']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comment: pulumi.decodeOptionalInput(map['comment'], pulumi.decodeString),
+      commentModifiedOn: pulumi.decodeOptionalInput(
+        map['commentModifiedOn'],
+        pulumi.decodeString,
+      ),
+      content: pulumi.decodeOptionalInput(map['content'], pulumi.decodeString),
+      createdOn: pulumi.decodeOptionalInput(
+        map['createdOn'],
+        pulumi.decodeString,
+      ),
+      data: pulumi.decodeOptionalObjectInput(map['data'], RecordData.fromMap),
+      includeShadowMetadata: pulumi.decodeOptionalInput(
+        map['includeShadowMetadata'],
+        pulumi.decodeBool,
+      ),
+      meta: pulumi.decodeOptionalInput(map['meta'], pulumi.decodeString),
+      modifiedOn: pulumi.decodeOptionalInput(
+        map['modifiedOn'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      priority: pulumi.decodeOptionalInput(
+        map['priority'],
+        pulumi.decodeNumber,
+      ),
+      privateRouting: pulumi.decodeOptionalInput(
+        map['privateRouting'],
+        pulumi.decodeBool,
+      ),
+      proxiable: pulumi.decodeOptionalInput(
+        map['proxiable'],
+        pulumi.decodeBool,
+      ),
+      proxied: pulumi.decodeOptionalInput(map['proxied'], pulumi.decodeBool),
+      settings: pulumi.decodeOptionalObjectInput(
+        map['settings'],
+        RecordSettings.fromMap,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tagsModifiedOn: pulumi.decodeOptionalInput(
+        map['tagsModifiedOn'],
+        pulumi.decodeString,
+      ),
+      ttl: pulumi.decodeOptionalInput(map['ttl'], pulumi.decodeNumber),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

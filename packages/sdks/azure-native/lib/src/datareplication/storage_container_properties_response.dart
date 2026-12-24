@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Storage container properties.
-class StorageContainerPropertiesResponse {
+class const StorageContainerPropertiesResponse({
   /// Gets or sets the ClusterSharedVolumePath.
-  final pulumi.Input<String> clusterSharedVolumePath;
+  required final pulumi.Input<String> clusterSharedVolumePath,
+
   /// Gets or sets the Name.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [StorageContainerPropertiesResponse].
-  /// [clusterSharedVolumePath] Gets or sets the ClusterSharedVolumePath.
-  /// [name] Gets or sets the Name.
-  const StorageContainerPropertiesResponse({
-    required this.clusterSharedVolumePath,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterSharedVolumePath': clusterSharedVolumePath,
@@ -24,10 +17,13 @@ class StorageContainerPropertiesResponse {
     };
   }
 
-  factory StorageContainerPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return StorageContainerPropertiesResponse(
-      clusterSharedVolumePath: pulumi.Input.fromValue(map['clusterSharedVolumePath'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterSharedVolumePath: pulumi.decodeInput(
+        map['clusterSharedVolumePath'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

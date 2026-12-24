@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PatchDeploymentRecurringScheduleMonthlyWeekDayOfMonth {
+class const PatchDeploymentRecurringScheduleMonthlyWeekDayOfMonth({
   /// A day of the week.
   /// Possible values are: `MONDAY`, `TUESDAY`, `WEDNESDAY`, `THURSDAY`, `FRIDAY`, `SATURDAY`, `SUNDAY`.
-  final pulumi.Input<String> dayOfWeek;
+  required final pulumi.Input<String> dayOfWeek,
+
   /// Represents the number of days before or after the given week day of month that the patch deployment is scheduled for.
-  final pulumi.Input<int?>? dayOffset;
+  final pulumi.Input<int?>? dayOffset,
+
   /// Week number in a month. 1-4 indicates the 1st to 4th week of the month. -1 indicates the last week of the month.
-  final pulumi.Input<int> weekOrdinal;
-
-  /// Creates a new [PatchDeploymentRecurringScheduleMonthlyWeekDayOfMonth].
-  /// [dayOfWeek] A day of the week.
-  /// [dayOffset] Represents the number of days before or after the given week day of month that the patch deployment is scheduled for.
-  /// [weekOrdinal] Week number in a month. 1-4 indicates the 1st to 4th week of the month. -1 indicates the last week of the month.
-  const PatchDeploymentRecurringScheduleMonthlyWeekDayOfMonth({
-    required this.dayOfWeek,
-    this.dayOffset,
-    required this.weekOrdinal,
-  });
-
+  required final pulumi.Input<int> weekOrdinal,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dayOfWeek': dayOfWeek,
@@ -29,11 +21,11 @@ class PatchDeploymentRecurringScheduleMonthlyWeekDayOfMonth {
     };
   }
 
-  factory PatchDeploymentRecurringScheduleMonthlyWeekDayOfMonth.fromMap(Map<String, dynamic> map) {
-    return PatchDeploymentRecurringScheduleMonthlyWeekDayOfMonth(
-      dayOfWeek: pulumi.Input.fromValue(map['dayOfWeek'] as String),
-      dayOffset: (() { final guardedValue = map['dayOffset']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      weekOrdinal: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['weekOrdinal'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dayOfWeek: pulumi.decodeInput(map['dayOfWeek'], pulumi.decodeString),
+      dayOffset: pulumi.decodeOptionalInput(map['dayOffset'], pulumi.decodeInt),
+      weekOrdinal: pulumi.decodeInput(map['weekOrdinal'], pulumi.decodeInt),
     );
   }
 }

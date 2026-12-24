@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LogExplorerDatasetField {
+class const LogExplorerDatasetField({
   /// Whether the API includes this field in log ingest.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Field name. Names are matched without regard to case.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [LogExplorerDatasetField].
-  /// [enabled] Whether the API includes this field in log ingest.
-  /// [name] Field name. Names are matched without regard to case.
-  const LogExplorerDatasetField({
-    required this.enabled,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-      'name': name,
-    };
+    return <String, dynamic>{'enabled': enabled, 'name': name};
   }
 
-  factory LogExplorerDatasetField.fromMap(Map<String, dynamic> map) {
-    return LogExplorerDatasetField(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'filter_args.dart';
 import 'filter_finding_criteria.dart';
 import 'filter_state.dart';
@@ -308,22 +309,31 @@ import 'filter_state.dart';
 class Filter extends pulumi.CustomResource {
   /// Action that is to be applied to the findings that match the filter. Can be one of `ARCHIVE` or `NOOP`.
   late final pulumi.Output<String> action;
+
   /// ARN of the GuardDuty filter.
   late final pulumi.Output<String> arn;
+
   /// Description of the filter.
   late final pulumi.Output<String?> description;
+
   /// ID of a GuardDuty detector, attached to your account.
   late final pulumi.Output<String> detectorId;
+
   /// Criteria to be used in the filter for querying findings. Contains one or more `criterion` blocks, documented below.
   late final pulumi.Output<FilterFindingCriteria> findingCriteria;
+
   /// Name of your filter.
   late final pulumi.Output<String> name;
+
   /// Position of the filter in the list of current filters. Also specifies the order in which this filter is applied to the findings.
   late final pulumi.Output<int> rank;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Tags that you want to add to the Filter resource. A tag consists of a key and a value. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -331,26 +341,39 @@ class Filter extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Filter]. {@macro pulumi_guardduty_filter_filter_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Filter(
-    String name, {
-    FilterArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:guardduty/filter:Filter',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Filter(String name, {FilterArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:guardduty/filter:Filter',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     action = registerOutput<String>('action');
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     detectorId = registerOutput<String>('detectorId');
-    findingCriteria = registerOutput<FilterFindingCriteria>('findingCriteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FilterFindingCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    findingCriteria = registerOutput<FilterFindingCriteria>(
+      'findingCriteria',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FilterFindingCriteria.fromMap),
+    );
     this.name = registerOutput<String>('name');
     rank = registerOutput<int>('rank');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Filter] resource's state with the given [name] and [id].
@@ -372,21 +395,37 @@ class Filter extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:guardduty/filter:Filter',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:guardduty/filter:Filter',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     action = registerOutput<String>('action');
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     detectorId = registerOutput<String>('detectorId');
-    findingCriteria = registerOutput<FilterFindingCriteria>('findingCriteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FilterFindingCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    findingCriteria = registerOutput<FilterFindingCriteria>(
+      'findingCriteria',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FilterFindingCriteria.fromMap),
+    );
     this.name = registerOutput<String>('name');
     rank = registerOutput<int>('rank');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Filter] resource.
@@ -402,11 +441,27 @@ class Filter extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     detectorId = registerOutput<String>('detectorId');
-    findingCriteria = registerOutput<FilterFindingCriteria>('findingCriteria', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FilterFindingCriteria.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    findingCriteria = registerOutput<FilterFindingCriteria>(
+      'findingCriteria',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FilterFindingCriteria.fromMap),
+    );
+    name = registerOutput<String>('name');
     rank = registerOutput<int>('rank');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

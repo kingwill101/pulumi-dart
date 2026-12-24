@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'acl_binding_args.dart';
 import 'acl_binding_state.dart';
 
@@ -329,8 +330,10 @@ class AclBinding extends pulumi.CustomResource {
   /// For acls on all resources that match a prefix: `topicPrefixed/{resource_name}` `consumerGroupPrefixed/{resource_name}` `transactionalIdPrefixed/{resource_name}`
   /// For acls on all resources of a given type (i.e. the wildcard literal '*''): `allTopics` (represents `topic/*`) `allConsumerGroups` (represents `consumerGroup/*`) `allTransactionalIds` (represents `transactionalId/*`).
   late final pulumi.Output<String> aclId;
+
   /// The cluster name.
   late final pulumi.Output<String> cluster;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -338,10 +341,13 @@ class AclBinding extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The host. Must be set to "*" for Managed Service for Apache Kafka.
   late final pulumi.Output<String?> host;
+
   /// ID of the location of the Kafka resource. See https://cloud.google.com/managed-kafka/docs/locations for a list of supported locations.
   late final pulumi.Output<String> location;
+
   /// The operation type. Allowed values are (case insensitive): ALL, READ,
   /// WRITE, CREATE, DELETE, ALTER, DESCRIBE, CLUSTER_ACTION, DESCRIBE_CONFIGS,
   /// ALTER_CONFIGS, and IDEMPOTENT_WRITE. See
@@ -349,13 +355,16 @@ class AclBinding extends pulumi.CustomResource {
   /// for valid combinations of resourceType and operation for different
   /// Kafka API requests.
   late final pulumi.Output<String> operation;
+
   /// The permission type. Accepted values are (case insensitive): ALLOW, DENY.
   late final pulumi.Output<String?> permissionType;
+
   /// The principal. Specified as a Google Cloud account, with the Kafka
   /// StandardAuthorizer prefix "User:". For example:
   /// "User:test-kafka-client@test-project.iam.gserviceaccount.com". Can be
   /// the wildcard "User:*" to refer to all users.
   late final pulumi.Output<String> principal;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -369,11 +378,11 @@ class AclBinding extends pulumi.CustomResource {
     AclBindingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:managedkafka/aclBinding:AclBinding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:managedkafka/aclBinding:AclBinding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     aclId = registerOutput<String>('aclId');
     cluster = registerOutput<String>('cluster');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -404,11 +413,11 @@ class AclBinding extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:managedkafka/aclBinding:AclBinding',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:managedkafka/aclBinding:AclBinding',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     aclId = registerOutput<String>('aclId');
     cluster = registerOutput<String>('cluster');
     deletionPolicy = registerOutput<String>('deletionPolicy');

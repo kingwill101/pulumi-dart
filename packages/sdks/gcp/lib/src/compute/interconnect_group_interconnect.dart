@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InterconnectGroupInterconnect {
+class const InterconnectGroupInterconnect({
   /// The URL of an Interconnect in this group. All Interconnects in the group are unique.
-  final pulumi.Input<String?>? interconnect;
+  final pulumi.Input<String?>? interconnect,
+
   /// The identifier for this object. Format specified above.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [InterconnectGroupInterconnect].
-  /// [interconnect] The URL of an Interconnect in this group. All Interconnects in the group are unique.
-  /// [name] The identifier for this object. Format specified above.
-  const InterconnectGroupInterconnect({
-    this.interconnect,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'interconnect': ?interconnect,
-      'name': name,
-    };
+    return <String, dynamic>{'interconnect': ?interconnect, 'name': name};
   }
 
-  factory InterconnectGroupInterconnect.fromMap(Map<String, dynamic> map) {
-    return InterconnectGroupInterconnect(
-      interconnect: (() { final guardedValue = map['interconnect']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      interconnect: pulumi.decodeOptionalInput(
+        map['interconnect'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

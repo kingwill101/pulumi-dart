@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// We currently only support backup retention by specifying the number of backups we will retain.
-class BackupRetentionSettingsResponse {
+class const BackupRetentionSettingsResponse({
   /// Depending on the value of retention_unit, this is used to determine if a backup needs to be deleted. If retention_unit is 'COUNT', we will retain this many backups.
-  final pulumi.Input<int> retainedBackups;
+  required final pulumi.Input<int> retainedBackups,
+
   /// The unit that 'retained_backups' represents.
-  final pulumi.Input<String> retentionUnit;
-
-  /// Creates a new [BackupRetentionSettingsResponse].
-  /// [retainedBackups] Depending on the value of retention_unit, this is used to determine if a backup needs to be deleted. If retention_unit is 'COUNT', we will retain this many backups.
-  /// [retentionUnit] The unit that 'retained_backups' represents.
-  const BackupRetentionSettingsResponse({
-    required this.retainedBackups,
-    required this.retentionUnit,
-  });
-
+  required final pulumi.Input<String> retentionUnit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'retainedBackups': retainedBackups,
@@ -24,10 +17,16 @@ class BackupRetentionSettingsResponse {
     };
   }
 
-  factory BackupRetentionSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return BackupRetentionSettingsResponse(
-      retainedBackups: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['retainedBackups'])),
-      retentionUnit: pulumi.Input.fromValue(map['retentionUnit'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      retainedBackups: pulumi.decodeInput(
+        map['retainedBackups'],
+        pulumi.decodeInt,
+      ),
+      retentionUnit: pulumi.decodeInput(
+        map['retentionUnit'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

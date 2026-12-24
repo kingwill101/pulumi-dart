@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ApplicationPreAuthorized.
 /// {@endtemplate}
 /// {@macro pulumi_index_application_pre_authorized_application_pre_authorized_args_doc}
-class ApplicationPreAuthorizedArgs {
+class const ApplicationPreAuthorizedArgs({
   /// The resource ID of the application for which permissions are being authorized. Changing this field forces a new resource to be created.
-  final pulumi.Input<String> applicationId;
+  required final pulumi.Input<String> applicationId,
+
   /// The client ID of the application being authorized. Changing this field forces a new resource to be created.
-  final pulumi.Input<String> authorizedClientId;
+  required final pulumi.Input<String> authorizedClientId,
+
   /// A set of permission scope IDs required by the authorized application.
-  final pulumi.Input<List<String>> permissionIds;
-
-  /// Creates a new [ApplicationPreAuthorizedArgs].
-  /// [applicationId] The resource ID of the application for which permissions are being authorized. Changing this field forces a new resource to be created.
-  /// [authorizedClientId] The client ID of the application being authorized. Changing this field forces a new resource to be created.
-  /// [permissionIds] A set of permission scope IDs required by the authorized application.
-  const ApplicationPreAuthorizedArgs({
-    required this.applicationId,
-    required this.authorizedClientId,
-    required this.permissionIds,
-  });
-
+  required final pulumi.Input<List<String>> permissionIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': applicationId,
@@ -32,11 +24,20 @@ class ApplicationPreAuthorizedArgs {
     };
   }
 
-  factory ApplicationPreAuthorizedArgs.fromMap(Map<String, dynamic> map) {
-    return ApplicationPreAuthorizedArgs(
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
-      authorizedClientId: pulumi.Input.fromValue(map['authorizedClientId'] as String),
-      permissionIds: pulumi.Input.fromValue((map['permissionIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      authorizedClientId: pulumi.decodeInput(
+        map['authorizedClientId'],
+        pulumi.decodeString,
+      ),
+      permissionIds: pulumi.decodeInput(
+        map['permissionIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigSignInPhoneNumber {
+class const ConfigSignInPhoneNumber({
   /// Whether phone number auth is enabled for the project or not.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// A map of &lt;test phone number, fake code&gt; that can be used for phone auth testing.
-  final pulumi.Input<Map<String, String>?>? testPhoneNumbers;
-
-  /// Creates a new [ConfigSignInPhoneNumber].
-  /// [enabled] Whether phone number auth is enabled for the project or not.
-  /// [testPhoneNumbers] A map of &lt;test phone number, fake code&gt; that can be used for phone auth testing.
-  const ConfigSignInPhoneNumber({
-    required this.enabled,
-    this.testPhoneNumbers,
-  });
-
+  final pulumi.Input<Map<String, String>?>? testPhoneNumbers,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -23,10 +16,13 @@ class ConfigSignInPhoneNumber {
     };
   }
 
-  factory ConfigSignInPhoneNumber.fromMap(Map<String, dynamic> map) {
-    return ConfigSignInPhoneNumber(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      testPhoneNumbers: (() { final guardedValue = map['testPhoneNumbers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      testPhoneNumbers: pulumi.decodeOptionalInput(
+        map['testPhoneNumbers'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

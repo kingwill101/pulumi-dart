@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getB2CTenant.
 /// {@endtemplate}
 /// {@macro pulumi_azureactivedirectory_get_b2_ctenant_args_doc}
-class GetB2CTenantArgs {
+class const GetB2CTenantArgs({
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The initial domain name of the Azure AD B2C tenant.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetB2CTenantArgs].
-  /// [resourceGroupName] The name of the resource group.
-  /// [resourceName] The initial domain name of the Azure AD B2C tenant.
-  const GetB2CTenantArgs({
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetB2CTenantArgs {
     };
   }
 
-  factory GetB2CTenantArgs.fromMap(Map<String, dynamic> map) {
-    return GetB2CTenantArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

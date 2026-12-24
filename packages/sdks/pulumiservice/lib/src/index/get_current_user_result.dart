@@ -1,29 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getCurrentUser.
-class GetCurrentUserResult {
+class const GetCurrentUserResult({
   /// URL of the user's avatar image.
-  final String? avatarUrl;
+  final String? avatarUrl,
+
   /// The user's email address.
-  final String? email;
+  final String? email,
+
   /// The user's display name.
-  final String? name;
+  final String? name,
+
   /// The user's Pulumi Cloud username.
-  final String? username;
-
-  /// Creates a new [GetCurrentUserResult].
-  /// [avatarUrl] URL of the user's avatar image.
-  /// [email] The user's email address.
-  /// [name] The user's display name.
-  /// [username] The user's Pulumi Cloud username.
-  const GetCurrentUserResult({
-    this.avatarUrl,
-    this.email,
-    this.name,
-    this.username,
-  });
-
+  final String? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'avatarUrl': ?avatarUrl,
@@ -33,12 +25,12 @@ class GetCurrentUserResult {
     };
   }
 
-  factory GetCurrentUserResult.fromMap(Map<String, dynamic> map) {
-    return GetCurrentUserResult(
-      avatarUrl: (() { final guardedValue = map['avatarUrl']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      avatarUrl: pulumi.decodeOptional(map['avatarUrl'], pulumi.decodeString),
+      email: pulumi.decodeOptional(map['email'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      username: pulumi.decodeOptional(map['username'], pulumi.decodeString),
     );
   }
 }

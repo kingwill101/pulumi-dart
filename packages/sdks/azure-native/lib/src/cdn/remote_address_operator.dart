@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes operator to be matched
-enum RemoteAddressOperator implements pulumi.PulumiEnum<String> {
+enum RemoteAddressOperator(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   any("Any"),
   iPMatch("IPMatch"),
   geoMatch("GeoMatch");
 
-  const RemoteAddressOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RemoteAddressOperator fromValue(String value) {
-    for (final item in RemoteAddressOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RemoteAddressOperator value: $value');
-  }
+  static RemoteAddressOperator fromValue(String value) => switch (value) {
+    "Any" => .any,
+    "IPMatch" => .iPMatch,
+    "GeoMatch" => .geoMatch,
+    _ => throw ArgumentError('Unknown RemoteAddressOperator value: $value'),
+  };
 }

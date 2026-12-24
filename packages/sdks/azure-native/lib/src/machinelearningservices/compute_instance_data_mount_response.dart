@@ -3,52 +3,37 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines an Aml Instance DataMount.
-class ComputeInstanceDataMountResponse {
+class const ComputeInstanceDataMountResponse({
   /// who this data mount created by.
-  final pulumi.Input<String?>? createdBy;
+  final pulumi.Input<String?>? createdBy,
+
   /// Error of this data mount.
-  final pulumi.Input<String?>? error;
+  final pulumi.Input<String?>? error,
+
   /// Mount Action.
-  final pulumi.Input<String?>? mountAction;
+  final pulumi.Input<String?>? mountAction,
+
   /// Mount Mode.
-  final pulumi.Input<String?>? mountMode;
+  final pulumi.Input<String?>? mountMode,
+
   /// name of the ComputeInstance data mount.
-  final pulumi.Input<String?>? mountName;
+  final pulumi.Input<String?>? mountName,
+
   /// Path of this data mount.
-  final pulumi.Input<String?>? mountPath;
+  final pulumi.Input<String?>? mountPath,
+
   /// Mount state.
-  final pulumi.Input<String?>? mountState;
+  final pulumi.Input<String?>? mountState,
+
   /// The time when the disk mounted.
-  final pulumi.Input<String?>? mountedOn;
+  final pulumi.Input<String?>? mountedOn,
+
   /// Source of the ComputeInstance data mount.
-  final pulumi.Input<String?>? source;
+  final pulumi.Input<String?>? source,
+
   /// Data source type.
-  final pulumi.Input<String?>? sourceType;
-
-  /// Creates a new [ComputeInstanceDataMountResponse].
-  /// [createdBy] who this data mount created by.
-  /// [error] Error of this data mount.
-  /// [mountAction] Mount Action.
-  /// [mountMode] Mount Mode.
-  /// [mountName] name of the ComputeInstance data mount.
-  /// [mountPath] Path of this data mount.
-  /// [mountState] Mount state.
-  /// [mountedOn] The time when the disk mounted.
-  /// [source] Source of the ComputeInstance data mount.
-  /// [sourceType] Data source type.
-  const ComputeInstanceDataMountResponse({
-    this.createdBy,
-    this.error,
-    this.mountAction,
-    this.mountMode,
-    this.mountName,
-    this.mountPath,
-    this.mountState,
-    this.mountedOn,
-    this.source,
-    this.sourceType,
-  });
-
+  final pulumi.Input<String?>? sourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdBy': ?createdBy,
@@ -64,18 +49,42 @@ class ComputeInstanceDataMountResponse {
     };
   }
 
-  factory ComputeInstanceDataMountResponse.fromMap(Map<String, dynamic> map) {
-    return ComputeInstanceDataMountResponse(
-      createdBy: (() { final guardedValue = map['createdBy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      error: (() { final guardedValue = map['error']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mountAction: (() { final guardedValue = map['mountAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mountMode: (() { final guardedValue = map['mountMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mountName: (() { final guardedValue = map['mountName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mountPath: (() { final guardedValue = map['mountPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mountState: (() { final guardedValue = map['mountState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mountedOn: (() { final guardedValue = map['mountedOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceType: (() { final guardedValue = map['sourceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdBy: pulumi.decodeOptionalInput(
+        map['createdBy'],
+        pulumi.decodeString,
+      ),
+      error: pulumi.decodeOptionalInput(map['error'], pulumi.decodeString),
+      mountAction: pulumi.decodeOptionalInput(
+        map['mountAction'],
+        pulumi.decodeString,
+      ),
+      mountMode: pulumi.decodeOptionalInput(
+        map['mountMode'],
+        pulumi.decodeString,
+      ),
+      mountName: pulumi.decodeOptionalInput(
+        map['mountName'],
+        pulumi.decodeString,
+      ),
+      mountPath: pulumi.decodeOptionalInput(
+        map['mountPath'],
+        pulumi.decodeString,
+      ),
+      mountState: pulumi.decodeOptionalInput(
+        map['mountState'],
+        pulumi.decodeString,
+      ),
+      mountedOn: pulumi.decodeOptionalInput(
+        map['mountedOn'],
+        pulumi.decodeString,
+      ),
+      source: pulumi.decodeOptionalInput(map['source'], pulumi.decodeString),
+      sourceType: pulumi.decodeOptionalInput(
+        map['sourceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

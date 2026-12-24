@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pipeline_args.dart';
 import 'pipeline_buffer_options.dart';
 import 'pipeline_encryption_at_rest_options.dart';
@@ -570,32 +571,45 @@ import 'pipeline_vpc_options.dart';
 class Pipeline extends pulumi.CustomResource {
   /// Key-value pairs to configure persistent buffering for the pipeline. See `bufferOptions` below.
   late final pulumi.Output<PipelineBufferOptions?> bufferOptions;
+
   /// Key-value pairs to configure encryption for data that is written to a persistent buffer. See `encryptionAtRestOptions` below.
-  late final pulumi.Output<PipelineEncryptionAtRestOptions?> encryptionAtRestOptions;
+  late final pulumi.Output<PipelineEncryptionAtRestOptions?>
+  encryptionAtRestOptions;
+
   /// List of ingestion endpoints for the pipeline, which you can send data to.
   late final pulumi.Output<List<String>> ingestEndpointUrls;
+
   /// Key-value pairs to configure log publishing. See `logPublishingOptions` below.
   late final pulumi.Output<PipelineLogPublishingOptions?> logPublishingOptions;
+
   /// Maximum pipeline capacity, in Ingestion Compute Units (ICUs).
   late final pulumi.Output<int> maxUnits;
+
   /// Minimum pipeline capacity, in Ingestion Compute Units (ICUs).
   late final pulumi.Output<int> minUnits;
+
   /// ARN of the pipeline.
   late final pulumi.Output<String> pipelineArn;
+
   /// Pipeline configuration in YAML format. This argument accepts the pipeline configuration as a string or within a `.yaml` file. If you provide the configuration as a string, each new line must be escaped with `\n`.
   late final pulumi.Output<String> pipelineConfigurationBody;
+
   /// Name of the pipeline. Pipeline names are unique across the pipelines owned by an account within an AWS Region.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> pipelineName;
+
   /// ARN of the IAM role that grants the pipeline permission to access AWS resources.
   late final pulumi.Output<String> pipelineRoleArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the pipeline. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<PipelineTimeouts?> timeouts;
+
   /// Container for the values required to configure VPC access for the pipeline. If you don't specify these values, OpenSearch Ingestion creates the pipeline with a public endpoint. See `vpcOptions` below.
   late final pulumi.Output<PipelineVpcOptions?> vpcOptions;
 
@@ -608,26 +622,70 @@ class Pipeline extends pulumi.CustomResource {
     PipelineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearchingest/pipeline:Pipeline',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    bufferOptions = registerOutput<PipelineBufferOptions?>('bufferOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineBufferOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionAtRestOptions = registerOutput<PipelineEncryptionAtRestOptions?>('encryptionAtRestOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineEncryptionAtRestOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ingestEndpointUrls = registerOutput<List<String>>('ingestEndpointUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    logPublishingOptions = registerOutput<PipelineLogPublishingOptions?>('logPublishingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineLogPublishingOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:opensearchingest/pipeline:Pipeline',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    bufferOptions = registerOutput<PipelineBufferOptions?>(
+      'bufferOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineBufferOptions.fromMap),
+    );
+    encryptionAtRestOptions = registerOutput<PipelineEncryptionAtRestOptions?>(
+      'encryptionAtRestOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PipelineEncryptionAtRestOptions.fromMap,
+      ),
+    );
+    ingestEndpointUrls = registerOutput<List<String>>(
+      'ingestEndpointUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    logPublishingOptions = registerOutput<PipelineLogPublishingOptions?>(
+      'logPublishingOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PipelineLogPublishingOptions.fromMap,
+      ),
+    );
     maxUnits = registerOutput<int>('maxUnits');
     minUnits = registerOutput<int>('minUnits');
     pipelineArn = registerOutput<String>('pipelineArn');
-    pipelineConfigurationBody = registerOutput<String>('pipelineConfigurationBody');
+    pipelineConfigurationBody = registerOutput<String>(
+      'pipelineConfigurationBody',
+    );
     pipelineName = registerOutput<String>('pipelineName');
     pipelineRoleArn = registerOutput<String>('pipelineRoleArn');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<PipelineTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpcOptions = registerOutput<PipelineVpcOptions?>('vpcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineVpcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<PipelineTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineTimeouts.fromMap),
+    );
+    vpcOptions = registerOutput<PipelineVpcOptions?>(
+      'vpcOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineVpcOptions.fromMap),
+    );
   }
 
   /// Gets an existing [Pipeline] resource's state with the given [name] and [id].
@@ -649,26 +707,70 @@ class Pipeline extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearchingest/pipeline:Pipeline',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    bufferOptions = registerOutput<PipelineBufferOptions?>('bufferOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineBufferOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionAtRestOptions = registerOutput<PipelineEncryptionAtRestOptions?>('encryptionAtRestOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineEncryptionAtRestOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ingestEndpointUrls = registerOutput<List<String>>('ingestEndpointUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    logPublishingOptions = registerOutput<PipelineLogPublishingOptions?>('logPublishingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineLogPublishingOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:opensearchingest/pipeline:Pipeline',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    bufferOptions = registerOutput<PipelineBufferOptions?>(
+      'bufferOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineBufferOptions.fromMap),
+    );
+    encryptionAtRestOptions = registerOutput<PipelineEncryptionAtRestOptions?>(
+      'encryptionAtRestOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PipelineEncryptionAtRestOptions.fromMap,
+      ),
+    );
+    ingestEndpointUrls = registerOutput<List<String>>(
+      'ingestEndpointUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    logPublishingOptions = registerOutput<PipelineLogPublishingOptions?>(
+      'logPublishingOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PipelineLogPublishingOptions.fromMap,
+      ),
+    );
     maxUnits = registerOutput<int>('maxUnits');
     minUnits = registerOutput<int>('minUnits');
     pipelineArn = registerOutput<String>('pipelineArn');
-    pipelineConfigurationBody = registerOutput<String>('pipelineConfigurationBody');
+    pipelineConfigurationBody = registerOutput<String>(
+      'pipelineConfigurationBody',
+    );
     pipelineName = registerOutput<String>('pipelineName');
     pipelineRoleArn = registerOutput<String>('pipelineRoleArn');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<PipelineTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpcOptions = registerOutput<PipelineVpcOptions?>('vpcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineVpcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<PipelineTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineTimeouts.fromMap),
+    );
+    vpcOptions = registerOutput<PipelineVpcOptions?>(
+      'vpcOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineVpcOptions.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Pipeline] resource.
@@ -680,20 +782,64 @@ class Pipeline extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    bufferOptions = registerOutput<PipelineBufferOptions?>('bufferOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineBufferOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionAtRestOptions = registerOutput<PipelineEncryptionAtRestOptions?>('encryptionAtRestOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineEncryptionAtRestOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ingestEndpointUrls = registerOutput<List<String>>('ingestEndpointUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    logPublishingOptions = registerOutput<PipelineLogPublishingOptions?>('logPublishingOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineLogPublishingOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bufferOptions = registerOutput<PipelineBufferOptions?>(
+      'bufferOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineBufferOptions.fromMap),
+    );
+    encryptionAtRestOptions = registerOutput<PipelineEncryptionAtRestOptions?>(
+      'encryptionAtRestOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PipelineEncryptionAtRestOptions.fromMap,
+      ),
+    );
+    ingestEndpointUrls = registerOutput<List<String>>(
+      'ingestEndpointUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    logPublishingOptions = registerOutput<PipelineLogPublishingOptions?>(
+      'logPublishingOptions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PipelineLogPublishingOptions.fromMap,
+      ),
+    );
     maxUnits = registerOutput<int>('maxUnits');
     minUnits = registerOutput<int>('minUnits');
     pipelineArn = registerOutput<String>('pipelineArn');
-    pipelineConfigurationBody = registerOutput<String>('pipelineConfigurationBody');
+    pipelineConfigurationBody = registerOutput<String>(
+      'pipelineConfigurationBody',
+    );
     pipelineName = registerOutput<String>('pipelineName');
     pipelineRoleArn = registerOutput<String>('pipelineRoleArn');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<PipelineTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpcOptions = registerOutput<PipelineVpcOptions?>('vpcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineVpcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<PipelineTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineTimeouts.fromMap),
+    );
+    vpcOptions = registerOutput<PipelineVpcOptions?>(
+      'vpcOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineVpcOptions.fromMap),
+    );
   }
 }

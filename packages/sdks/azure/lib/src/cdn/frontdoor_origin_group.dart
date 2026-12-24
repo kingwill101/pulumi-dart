@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'frontdoor_origin_group_args.dart';
 import 'frontdoor_origin_group_health_probe.dart';
 import 'frontdoor_origin_group_load_balancing.dart';
@@ -310,16 +311,22 @@ import 'frontdoor_origin_group_state.dart';
 class FrontdoorOriginGroup extends pulumi.CustomResource {
   /// The ID of the Front Door Profile within which this Front Door Origin Group should exist. Changing this forces a new Front Door Origin Group to be created.
   late final pulumi.Output<String> cdnFrontdoorProfileId;
+
   /// A `healthProbe` block as defined below.
   late final pulumi.Output<FrontdoorOriginGroupHealthProbe?> healthProbe;
+
   /// A `loadBalancing` block as defined below.
   late final pulumi.Output<FrontdoorOriginGroupLoadBalancing> loadBalancing;
+
   /// The name which should be used for this Front Door Origin Group. Changing this forces a new Front Door Origin Group to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the amount of time which should elapse before shifting traffic to another endpoint when a healthy endpoint becomes unhealthy or a new endpoint is added. Possible values are between `0` and `50` minutes (inclusive). Default is `10` minutes.
   ///
   /// &gt; **Note:** This property is currently not used, but will be in the near future.
-  late final pulumi.Output<int?> restoreTrafficTimeToHealedOrNewEndpointInMinutes;
+  late final pulumi.Output<int?>
+  restoreTrafficTimeToHealedOrNewEndpointInMinutes;
+
   /// Specifies whether session affinity should be enabled on this host. Defaults to `true`.
   late final pulumi.Output<bool?> sessionAffinityEnabled;
 
@@ -332,16 +339,30 @@ class FrontdoorOriginGroup extends pulumi.CustomResource {
     FrontdoorOriginGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/frontdoorOriginGroup:FrontdoorOriginGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:cdn/frontdoorOriginGroup:FrontdoorOriginGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     cdnFrontdoorProfileId = registerOutput<String>('cdnFrontdoorProfileId');
-    healthProbe = registerOutput<FrontdoorOriginGroupHealthProbe?>('healthProbe', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorOriginGroupHealthProbe.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    loadBalancing = registerOutput<FrontdoorOriginGroupLoadBalancing>('loadBalancing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorOriginGroupLoadBalancing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    healthProbe = registerOutput<FrontdoorOriginGroupHealthProbe?>(
+      'healthProbe',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FrontdoorOriginGroupHealthProbe.fromMap,
+      ),
+    );
+    loadBalancing = registerOutput<FrontdoorOriginGroupLoadBalancing>(
+      'loadBalancing',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FrontdoorOriginGroupLoadBalancing.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    restoreTrafficTimeToHealedOrNewEndpointInMinutes = registerOutput<int?>('restoreTrafficTimeToHealedOrNewEndpointInMinutes');
+    restoreTrafficTimeToHealedOrNewEndpointInMinutes = registerOutput<int?>(
+      'restoreTrafficTimeToHealedOrNewEndpointInMinutes',
+    );
     sessionAffinityEnabled = registerOutput<bool?>('sessionAffinityEnabled');
   }
 
@@ -364,16 +385,30 @@ class FrontdoorOriginGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/frontdoorOriginGroup:FrontdoorOriginGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:cdn/frontdoorOriginGroup:FrontdoorOriginGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cdnFrontdoorProfileId = registerOutput<String>('cdnFrontdoorProfileId');
-    healthProbe = registerOutput<FrontdoorOriginGroupHealthProbe?>('healthProbe', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorOriginGroupHealthProbe.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    loadBalancing = registerOutput<FrontdoorOriginGroupLoadBalancing>('loadBalancing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorOriginGroupLoadBalancing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    healthProbe = registerOutput<FrontdoorOriginGroupHealthProbe?>(
+      'healthProbe',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FrontdoorOriginGroupHealthProbe.fromMap,
+      ),
+    );
+    loadBalancing = registerOutput<FrontdoorOriginGroupLoadBalancing>(
+      'loadBalancing',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FrontdoorOriginGroupLoadBalancing.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    restoreTrafficTimeToHealedOrNewEndpointInMinutes = registerOutput<int?>('restoreTrafficTimeToHealedOrNewEndpointInMinutes');
+    restoreTrafficTimeToHealedOrNewEndpointInMinutes = registerOutput<int?>(
+      'restoreTrafficTimeToHealedOrNewEndpointInMinutes',
+    );
     sessionAffinityEnabled = registerOutput<bool?>('sessionAffinityEnabled');
   }
 
@@ -387,10 +422,24 @@ class FrontdoorOriginGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     cdnFrontdoorProfileId = registerOutput<String>('cdnFrontdoorProfileId');
-    healthProbe = registerOutput<FrontdoorOriginGroupHealthProbe?>('healthProbe', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorOriginGroupHealthProbe.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    loadBalancing = registerOutput<FrontdoorOriginGroupLoadBalancing>('loadBalancing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorOriginGroupLoadBalancing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    restoreTrafficTimeToHealedOrNewEndpointInMinutes = registerOutput<int?>('restoreTrafficTimeToHealedOrNewEndpointInMinutes');
+    healthProbe = registerOutput<FrontdoorOriginGroupHealthProbe?>(
+      'healthProbe',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FrontdoorOriginGroupHealthProbe.fromMap,
+      ),
+    );
+    loadBalancing = registerOutput<FrontdoorOriginGroupLoadBalancing>(
+      'loadBalancing',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FrontdoorOriginGroupLoadBalancing.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    restoreTrafficTimeToHealedOrNewEndpointInMinutes = registerOutput<int?>(
+      'restoreTrafficTimeToHealedOrNewEndpointInMinutes',
+    );
     sessionAffinityEnabled = registerOutput<bool?>('sessionAffinityEnabled');
   }
 }

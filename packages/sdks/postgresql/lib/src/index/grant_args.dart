@@ -6,44 +6,31 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Grant.
 /// {@endtemplate}
 /// {@macro pulumi_index_grant_grant_args_doc}
-class GrantArgs {
+class const GrantArgs({
   /// The columns upon which to grant the privileges. Required when `objectType` is `column`. You cannot specify this option if the `objectType` is not `column`.
-  final pulumi.Input<List<String>?>? columns;
+  final pulumi.Input<List<String>?>? columns,
+
   /// The database to grant privileges on for this role.
-  final pulumi.Input<String> database;
+  required final pulumi.Input<String> database,
+
   /// The PostgreSQL object type to grant the privileges on (one of: database, schema, table, sequence, function, procedure, routine, foreign_data_wrapper, foreign_server, column).
-  final pulumi.Input<String> objectType;
+  required final pulumi.Input<String> objectType,
+
   /// The objects upon which to grant the privileges. An empty list (the default) means to grant permissions on *all* objects of the specified type. You cannot specify this option if the `objectType` is `database` or `schema`. When `objectType` is `column`, only one value is allowed.
-  final pulumi.Input<List<String>?>? objects;
+  final pulumi.Input<List<String>?>? objects,
+
   /// The list of privileges to grant. There are different kinds of privileges: SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER, CREATE, CONNECT, TEMPORARY, EXECUTE, and USAGE. An empty list could be provided to revoke all privileges for this role.
-  final pulumi.Input<List<String>> privileges;
+  required final pulumi.Input<List<String>> privileges,
+
   /// The name of the role to grant privileges on, Set it to "public" for all roles.
-  final pulumi.Input<String> role;
+  required final pulumi.Input<String> role,
+
   /// The database schema to grant privileges on for this role (Required except if objectType is "database")
-  final pulumi.Input<String?>? schema;
+  final pulumi.Input<String?>? schema,
+
   /// Whether the recipient of these privileges can grant the same privileges to others. Defaults to false.
-  final pulumi.Input<bool?>? withGrantOption;
-
-  /// Creates a new [GrantArgs].
-  /// [columns] The columns upon which to grant the privileges. Required when `objectType` is `column`. You cannot specify this option if the `objectType` is not `column`.
-  /// [database] The database to grant privileges on for this role.
-  /// [objectType] The PostgreSQL object type to grant the privileges on (one of: database, schema, table, sequence, function, procedure, routine, foreign_data_wrapper, foreign_server, column).
-  /// [objects] The objects upon which to grant the privileges. An empty list (the default) means to grant permissions on *all* objects of the specified type. You cannot specify this option if the `objectType` is `database` or `schema`. When `objectType` is `column`, only one value is allowed.
-  /// [privileges] The list of privileges to grant. There are different kinds of privileges: SELECT, INSERT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIGGER, CREATE, CONNECT, TEMPORARY, EXECUTE, and USAGE. An empty list could be provided to revoke all privileges for this role.
-  /// [role] The name of the role to grant privileges on, Set it to "public" for all roles.
-  /// [schema] The database schema to grant privileges on for this role (Required except if objectType is "database")
-  /// [withGrantOption] Whether the recipient of these privileges can grant the same privileges to others. Defaults to false.
-  const GrantArgs({
-    this.columns,
-    required this.database,
-    required this.objectType,
-    this.objects,
-    required this.privileges,
-    required this.role,
-    this.schema,
-    this.withGrantOption,
-  });
-
+  final pulumi.Input<bool?>? withGrantOption,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'columns': ?columns,
@@ -57,16 +44,28 @@ class GrantArgs {
     };
   }
 
-  factory GrantArgs.fromMap(Map<String, dynamic> map) {
-    return GrantArgs(
-      columns: (() { final guardedValue = map['columns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      database: pulumi.Input.fromValue(map['database'] as String),
-      objectType: pulumi.Input.fromValue(map['objectType'] as String),
-      objects: (() { final guardedValue = map['objects']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      privileges: pulumi.Input.fromValue((map['privileges'] as List).cast<String>()),
-      role: pulumi.Input.fromValue(map['role'] as String),
-      schema: (() { final guardedValue = map['schema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      withGrantOption: (() { final guardedValue = map['withGrantOption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columns: pulumi.decodeOptionalInput(
+        map['columns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      database: pulumi.decodeInput(map['database'], pulumi.decodeString),
+      objectType: pulumi.decodeInput(map['objectType'], pulumi.decodeString),
+      objects: pulumi.decodeOptionalInput(
+        map['objects'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      privileges: pulumi.decodeInput(
+        map['privileges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
+      schema: pulumi.decodeOptionalInput(map['schema'], pulumi.decodeString),
+      withGrantOption: pulumi.decodeOptionalInput(
+        map['withGrantOption'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

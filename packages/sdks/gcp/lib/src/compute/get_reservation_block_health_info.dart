@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetReservationBlockHealthInfo {
+class const GetReservationBlockHealthInfo({
   /// The number of sub-blocks that are degraded.
-  final pulumi.Input<int> degradedSubBlockCount;
+  required final pulumi.Input<int> degradedSubBlockCount,
+
   /// The health status of the reservation block.
-  final pulumi.Input<String> healthStatus;
+  required final pulumi.Input<String> healthStatus,
+
   /// The number of sub-blocks that are healthy.
-  final pulumi.Input<int> healthySubBlockCount;
-
-  /// Creates a new [GetReservationBlockHealthInfo].
-  /// [degradedSubBlockCount] The number of sub-blocks that are degraded.
-  /// [healthStatus] The health status of the reservation block.
-  /// [healthySubBlockCount] The number of sub-blocks that are healthy.
-  const GetReservationBlockHealthInfo({
-    required this.degradedSubBlockCount,
-    required this.healthStatus,
-    required this.healthySubBlockCount,
-  });
-
+  required final pulumi.Input<int> healthySubBlockCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'degradedSubBlockCount': degradedSubBlockCount,
@@ -28,11 +20,20 @@ class GetReservationBlockHealthInfo {
     };
   }
 
-  factory GetReservationBlockHealthInfo.fromMap(Map<String, dynamic> map) {
-    return GetReservationBlockHealthInfo(
-      degradedSubBlockCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['degradedSubBlockCount'])),
-      healthStatus: pulumi.Input.fromValue(map['healthStatus'] as String),
-      healthySubBlockCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['healthySubBlockCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      degradedSubBlockCount: pulumi.decodeInput(
+        map['degradedSubBlockCount'],
+        pulumi.decodeInt,
+      ),
+      healthStatus: pulumi.decodeInput(
+        map['healthStatus'],
+        pulumi.decodeString,
+      ),
+      healthySubBlockCount: pulumi.decodeInput(
+        map['healthySubBlockCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_framework_args.dart';
 import 'get_framework_result.dart';
 import 'get_plan_args.dart';
@@ -132,11 +133,13 @@ pulumi.Output<GetFrameworkResult> getFrameworkOutput(
   GetFrameworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:backup/getFramework:getFramework',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFrameworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:backup/getFramework:getFramework',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFrameworkResult.fromMap);
 }
 
 /// Use this data source to get information on an existing backup plan.
@@ -261,11 +264,13 @@ pulumi.Output<GetPlanResult> getPlanOutput(
   GetPlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:backup/getPlan:getPlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:backup/getPlan:getPlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPlanResult.fromMap);
 }
 
 /// Use this data source to get information on an existing backup report plan.
@@ -390,11 +395,13 @@ pulumi.Output<GetReportPlanResult> getReportPlanOutput(
   GetReportPlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:backup/getReportPlan:getReportPlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReportPlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:backup/getReportPlan:getReportPlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReportPlanResult.fromMap);
 }
 
 /// Use this data source to get information on an existing backup selection.
@@ -526,11 +533,13 @@ pulumi.Output<GetSelectionResult> getSelectionOutput(
   GetSelectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:backup/getSelection:getSelection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSelectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:backup/getSelection:getSelection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSelectionResult.fromMap);
 }
 
 /// Use this data source to get information on an existing backup vault.
@@ -655,9 +664,11 @@ pulumi.Output<GetVaultResult> getVaultOutput(
   GetVaultArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:backup/getVault:getVault',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVaultResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:backup/getVault:getVault',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVaultResult.fromMap);
 }

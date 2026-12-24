@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionProfileAlloydbSettingsInitialUser {
+class const ConnectionProfileAlloydbSettingsInitialUser({
   /// The initial password for the user.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// (Output)
   /// Output only. Indicates if the initialUser.password field has been set.
-  final pulumi.Input<bool?>? passwordSet;
+  final pulumi.Input<bool?>? passwordSet,
+
   /// The database username.
-  final pulumi.Input<String> user;
-
-  /// Creates a new [ConnectionProfileAlloydbSettingsInitialUser].
-  /// [password] The initial password for the user.
-  /// [passwordSet] (Output)
-  /// [user] The database username.
-  const ConnectionProfileAlloydbSettingsInitialUser({
-    required this.password,
-    this.passwordSet,
-    required this.user,
-  });
-
+  required final pulumi.Input<String> user,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'password': password,
@@ -30,11 +22,14 @@ class ConnectionProfileAlloydbSettingsInitialUser {
     };
   }
 
-  factory ConnectionProfileAlloydbSettingsInitialUser.fromMap(Map<String, dynamic> map) {
-    return ConnectionProfileAlloydbSettingsInitialUser(
-      password: pulumi.Input.fromValue(map['password'] as String),
-      passwordSet: (() { final guardedValue = map['passwordSet']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      user: pulumi.Input.fromValue(map['user'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      passwordSet: pulumi.decodeOptionalInput(
+        map['passwordSet'],
+        pulumi.decodeBool,
+      ),
+      user: pulumi.decodeInput(map['user'], pulumi.decodeString),
     );
   }
 }

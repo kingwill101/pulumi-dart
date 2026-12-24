@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationSettings.
 /// {@endtemplate}
 /// {@macro pulumi_logging_get_organization_settings_get_organization_settings_args_doc}
-class GetOrganizationSettingsArgs {
+class const GetOrganizationSettingsArgs({
   /// The ID of the organization for which to retrieve settings.
-  final pulumi.Input<String> organization;
-
-  /// Creates a new [GetOrganizationSettingsArgs].
-  /// [organization] The ID of the organization for which to retrieve settings.
-  const GetOrganizationSettingsArgs({
-    required this.organization,
-  });
-
+  required final pulumi.Input<String> organization,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'organization': organization,
-    };
+    return <String, dynamic>{'organization': organization};
   }
 
-  factory GetOrganizationSettingsArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationSettingsArgs(
-      organization: pulumi.Input.fromValue(map['organization'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organization: pulumi.decodeInput(
+        map['organization'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

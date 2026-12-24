@@ -2,22 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetActionGroupWebhookReceiverAadAuth {
-  final pulumi.Input<String> identifierUri;
-  final pulumi.Input<String> objectId;
+class const GetActionGroupWebhookReceiverAadAuth({
+  required final pulumi.Input<String> identifierUri,
+  required final pulumi.Input<String> objectId,
+
   /// The Tenant ID for the subscription containing this Event Hub.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [GetActionGroupWebhookReceiverAadAuth].
-  /// [identifierUri] Required.
-  /// [objectId] Required.
-  /// [tenantId] The Tenant ID for the subscription containing this Event Hub.
-  const GetActionGroupWebhookReceiverAadAuth({
-    required this.identifierUri,
-    required this.objectId,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identifierUri': identifierUri,
@@ -26,11 +17,14 @@ class GetActionGroupWebhookReceiverAadAuth {
     };
   }
 
-  factory GetActionGroupWebhookReceiverAadAuth.fromMap(Map<String, dynamic> map) {
-    return GetActionGroupWebhookReceiverAadAuth(
-      identifierUri: pulumi.Input.fromValue(map['identifierUri'] as String),
-      objectId: pulumi.Input.fromValue(map['objectId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identifierUri: pulumi.decodeInput(
+        map['identifierUri'],
+        pulumi.decodeString,
+      ),
+      objectId: pulumi.decodeInput(map['objectId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

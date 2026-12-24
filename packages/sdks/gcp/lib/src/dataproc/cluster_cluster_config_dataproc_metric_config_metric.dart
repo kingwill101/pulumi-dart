@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterClusterConfigDataprocMetricConfigMetric {
+class const ClusterClusterConfigDataprocMetricConfigMetric({
   /// One or more [available OSS metrics] (https://cloud.google.com/dataproc/docs/guides/monitoring#available_oss_metrics) to collect for the metric course.
   ///
   /// - - -
-  final pulumi.Input<List<String>?>? metricOverrides;
+  final pulumi.Input<List<String>?>? metricOverrides,
+
   /// A source for the collection of Dataproc OSS metrics (see [available OSS metrics](https://cloud.google.com//dataproc/docs/guides/monitoring#available_oss_metrics)).
-  final pulumi.Input<String> metricSource;
-
-  /// Creates a new [ClusterClusterConfigDataprocMetricConfigMetric].
-  /// [metricOverrides] One or more [available OSS metrics] (https://cloud.google.com/dataproc/docs/guides/monitoring#available_oss_metrics) to collect for the metric course.
-  /// [metricSource] A source for the collection of Dataproc OSS metrics (see [available OSS metrics](https://cloud.google.com//dataproc/docs/guides/monitoring#available_oss_metrics)).
-  const ClusterClusterConfigDataprocMetricConfigMetric({
-    this.metricOverrides,
-    required this.metricSource,
-  });
-
+  required final pulumi.Input<String> metricSource,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metricOverrides': ?metricOverrides,
@@ -25,10 +18,16 @@ class ClusterClusterConfigDataprocMetricConfigMetric {
     };
   }
 
-  factory ClusterClusterConfigDataprocMetricConfigMetric.fromMap(Map<String, dynamic> map) {
-    return ClusterClusterConfigDataprocMetricConfigMetric(
-      metricOverrides: (() { final guardedValue = map['metricOverrides']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      metricSource: pulumi.Input.fromValue(map['metricSource'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metricOverrides: pulumi.decodeOptionalInput(
+        map['metricOverrides'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      metricSource: pulumi.decodeInput(
+        map['metricSource'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

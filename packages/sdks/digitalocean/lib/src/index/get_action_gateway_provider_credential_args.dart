@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getActionGatewayProviderCredential.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_action_gateway_provider_credential_get_action_gateway_provider_credential_args_doc}
-class GetActionGatewayProviderCredentialArgs {
+class const GetActionGatewayProviderCredentialArgs({
   /// The label of the credential.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The ID of the provider credential.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// and `displayName` - (Optional) The slug of the credential's tool provider and the credential's label. Both must be set. The label is matched ignoring case.
-  final pulumi.Input<String?>? toolProvider;
-
-  /// Creates a new [GetActionGatewayProviderCredentialArgs].
-  /// [displayName] The label of the credential.
-  /// [id] The ID of the provider credential.
-  /// [toolProvider] and `displayName` - (Optional) The slug of the credential's tool provider and the credential's label. Both must be set. The label is matched ignoring case.
-  const GetActionGatewayProviderCredentialArgs({
-    this.displayName,
-    this.id,
-    this.toolProvider,
-  });
-
+  final pulumi.Input<String?>? toolProvider,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -32,11 +24,17 @@ class GetActionGatewayProviderCredentialArgs {
     };
   }
 
-  factory GetActionGatewayProviderCredentialArgs.fromMap(Map<String, dynamic> map) {
-    return GetActionGatewayProviderCredentialArgs(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      toolProvider: (() { final guardedValue = map['toolProvider']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      toolProvider: pulumi.decodeOptionalInput(
+        map['toolProvider'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

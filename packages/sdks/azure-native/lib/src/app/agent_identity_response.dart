@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Agent identity configuration
-class AgentIdentityResponse {
+class const AgentIdentityResponse({
   /// Client ID (GUID) for the agent identity
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// Indicates whether the agent identity is enabled
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// Initial sponsor group ID (required for agent identity)
-  final pulumi.Input<String> initialSponsorGroupId;
-
-  /// Creates a new [AgentIdentityResponse].
-  /// [clientId] Client ID (GUID) for the agent identity
-  /// [enabled] Indicates whether the agent identity is enabled
-  /// [initialSponsorGroupId] Initial sponsor group ID (required for agent identity)
-  const AgentIdentityResponse({
-    required this.clientId,
-    required this.enabled,
-    required this.initialSponsorGroupId,
-  });
-
+  required final pulumi.Input<String> initialSponsorGroupId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -29,11 +21,14 @@ class AgentIdentityResponse {
     };
   }
 
-  factory AgentIdentityResponse.fromMap(Map<String, dynamic> map) {
-    return AgentIdentityResponse(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      initialSponsorGroupId: pulumi.Input.fromValue(map['initialSponsorGroupId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      initialSponsorGroupId: pulumi.decodeInput(
+        map['initialSponsorGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

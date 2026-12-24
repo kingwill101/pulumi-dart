@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TrafficManagerAzureEndpointSubnet {
+class const TrafficManagerAzureEndpointSubnet({
   /// The first IP Address in this subnet.
-  final pulumi.Input<String> first;
+  required final pulumi.Input<String> first,
+
   /// The last IP Address in this subnet.
-  final pulumi.Input<String?>? last;
+  final pulumi.Input<String?>? last,
+
   /// The block size (number of leading bits in the subnet mask).
-  final pulumi.Input<int?>? scope;
-
-  /// Creates a new [TrafficManagerAzureEndpointSubnet].
-  /// [first] The first IP Address in this subnet.
-  /// [last] The last IP Address in this subnet.
-  /// [scope] The block size (number of leading bits in the subnet mask).
-  const TrafficManagerAzureEndpointSubnet({
-    required this.first,
-    this.last,
-    this.scope,
-  });
-
+  final pulumi.Input<int?>? scope,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'first': first,
-      'last': ?last,
-      'scope': ?scope,
-    };
+    return <String, dynamic>{'first': first, 'last': ?last, 'scope': ?scope};
   }
 
-  factory TrafficManagerAzureEndpointSubnet.fromMap(Map<String, dynamic> map) {
-    return TrafficManagerAzureEndpointSubnet(
-      first: pulumi.Input.fromValue(map['first'] as String),
-      last: (() { final guardedValue = map['last']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      first: pulumi.decodeInput(map['first'], pulumi.decodeString),
+      last: pulumi.decodeOptionalInput(map['last'], pulumi.decodeString),
+      scope: pulumi.decodeOptionalInput(map['scope'], pulumi.decodeInt),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_statistics_response.dart';
 import 'read_only_following_database_args.dart';
 import 'system_data_response.dart';
@@ -161,29 +162,41 @@ import 'system_data_response.dart';
 class ReadOnlyFollowingDatabase extends pulumi.CustomResource {
   /// The name of the attached database configuration cluster
   late final pulumi.Output<String> attachedDatabaseConfigurationName;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The time the data should be kept in cache for fast queries in TimeSpan.
   late final pulumi.Output<String?> hotCachePeriod;
+
   /// Kind of the database
   /// Expected value is 'ReadOnlyFollowing'.
   late final pulumi.Output<String> kind;
+
   /// The name of the leader cluster
   late final pulumi.Output<String> leaderClusterResourceId;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The principals modification kind of the database
   late final pulumi.Output<String> principalsModificationKind;
+
   /// The provisioned state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The time the data should be kept before it stops being accessible to queries in TimeSpan.
   late final pulumi.Output<String> softDeletePeriod;
+
   /// The statistics of the database.
   late final pulumi.Output<DatabaseStatisticsResponse> statistics;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -196,23 +209,35 @@ class ReadOnlyFollowingDatabase extends pulumi.CustomResource {
     ReadOnlyFollowingDatabaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:synapse:ReadOnlyFollowingDatabase',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    attachedDatabaseConfigurationName = registerOutput<String>('attachedDatabaseConfigurationName');
+         'azure-native:synapse:ReadOnlyFollowingDatabase',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    attachedDatabaseConfigurationName = registerOutput<String>(
+      'attachedDatabaseConfigurationName',
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     hotCachePeriod = registerOutput<String?>('hotCachePeriod');
     kind = registerOutput<String>('kind');
     leaderClusterResourceId = registerOutput<String>('leaderClusterResourceId');
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    principalsModificationKind = registerOutput<String>('principalsModificationKind');
+    principalsModificationKind = registerOutput<String>(
+      'principalsModificationKind',
+    );
     provisioningState = registerOutput<String>('provisioningState');
     softDeletePeriod = registerOutput<String>('softDeletePeriod');
-    statistics = registerOutput<DatabaseStatisticsResponse>('statistics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseStatisticsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    statistics = registerOutput<DatabaseStatisticsResponse>(
+      'statistics',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatabaseStatisticsResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -225,18 +250,30 @@ class ReadOnlyFollowingDatabase extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    attachedDatabaseConfigurationName = registerOutput<String>('attachedDatabaseConfigurationName');
+    attachedDatabaseConfigurationName = registerOutput<String>(
+      'attachedDatabaseConfigurationName',
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     hotCachePeriod = registerOutput<String?>('hotCachePeriod');
     kind = registerOutput<String>('kind');
     leaderClusterResourceId = registerOutput<String>('leaderClusterResourceId');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    principalsModificationKind = registerOutput<String>('principalsModificationKind');
+    name = registerOutput<String>('name');
+    principalsModificationKind = registerOutput<String>(
+      'principalsModificationKind',
+    );
     provisioningState = registerOutput<String>('provisioningState');
     softDeletePeriod = registerOutput<String>('softDeletePeriod');
-    statistics = registerOutput<DatabaseStatisticsResponse>('statistics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseStatisticsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    statistics = registerOutput<DatabaseStatisticsResponse>(
+      'statistics',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatabaseStatisticsResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

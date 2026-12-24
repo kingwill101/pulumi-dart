@@ -1,34 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'encryption.dart';
 
 /// The object that contains details of encryption used on the workspace.
-class WorkspaceEncryptionParameter {
+class const WorkspaceEncryptionParameter({
   /// The type of variable that this is
-  final pulumi.Input<dynamic>? type;
+  final pulumi.Input<dynamic>? type,
+
   /// The value which should be used for this field.
-  final pulumi.Input<Encryption?>? value;
-
-  /// Creates a new [WorkspaceEncryptionParameter].
-  /// [type] The type of variable that this is
-  /// [value] The value which should be used for this field.
-  const WorkspaceEncryptionParameter({
-    this.type,
-    this.value,
-  });
-
+  final pulumi.Input<Encryption?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'type': ?type,
-      'value': ?pulumi.Input.mapOptionalInputValue<Encryption, Map<String, dynamic>>(value, (value) => value.toMap()),
+      'value':
+          ?pulumi.Input.mapOptionalInputValue<Encryption, Map<String, dynamic>>(
+            value,
+            (value) => value.toMap(),
+          ),
     };
   }
 
-  factory WorkspaceEncryptionParameter.fromMap(Map<String, dynamic> map) {
-    return WorkspaceEncryptionParameter(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Encryption.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
+      value: pulumi.decodeOptionalObjectInput(map['value'], Encryption.fromMap),
     );
   }
 }

@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ProductPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_product_policy_product_policy_args_doc}
-class ProductPolicyArgs {
+class const ProductPolicyArgs({
   /// The name of the API Management Service. Changing this forces a new resource to be created.
-  final pulumi.Input<String> apiManagementName;
+  required final pulumi.Input<String> apiManagementName,
+
   /// The ID of the API Management Product within the API Management Service. Changing this forces a new resource to be created.
-  final pulumi.Input<String> productId;
+  required final pulumi.Input<String> productId,
+
   /// The name of the Resource Group in which the API Management Service exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The XML Content for this Policy.
-  final pulumi.Input<String?>? xmlContent;
+  final pulumi.Input<String?>? xmlContent,
+
   /// A link to a Policy XML Document, which must be publicly available.
-  final pulumi.Input<String?>? xmlLink;
-
-  /// Creates a new [ProductPolicyArgs].
-  /// [apiManagementName] The name of the API Management Service. Changing this forces a new resource to be created.
-  /// [productId] The ID of the API Management Product within the API Management Service. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the Resource Group in which the API Management Service exists. Changing this forces a new resource to be created.
-  /// [xmlContent] The XML Content for this Policy.
-  /// [xmlLink] A link to a Policy XML Document, which must be publicly available.
-  const ProductPolicyArgs({
-    required this.apiManagementName,
-    required this.productId,
-    required this.resourceGroupName,
-    this.xmlContent,
-    this.xmlLink,
-  });
-
+  final pulumi.Input<String?>? xmlLink,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiManagementName': apiManagementName,
@@ -42,13 +32,22 @@ class ProductPolicyArgs {
     };
   }
 
-  factory ProductPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return ProductPolicyArgs(
-      apiManagementName: pulumi.Input.fromValue(map['apiManagementName'] as String),
-      productId: pulumi.Input.fromValue(map['productId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      xmlContent: (() { final guardedValue = map['xmlContent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      xmlLink: (() { final guardedValue = map['xmlLink']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiManagementName: pulumi.decodeInput(
+        map['apiManagementName'],
+        pulumi.decodeString,
+      ),
+      productId: pulumi.decodeInput(map['productId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      xmlContent: pulumi.decodeOptionalInput(
+        map['xmlContent'],
+        pulumi.decodeString,
+      ),
+      xmlLink: pulumi.decodeOptionalInput(map['xmlLink'], pulumi.decodeString),
     );
   }
 }

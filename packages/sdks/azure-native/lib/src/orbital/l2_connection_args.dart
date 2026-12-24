@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'l2_connections_properties_edge_site.dart';
 import 'l2_connections_properties_ground_station.dart';
 import 'l2_connections_properties_ground_station_partner_router.dart';
@@ -9,53 +10,53 @@ import 'l2_connections_properties_ground_station_partner_router.dart';
 /// The set of arguments for L2Connection.
 /// {@endtemplate}
 /// {@macro pulumi_orbital_l2_connection_args_doc}
-class L2ConnectionArgs {
+class const L2ConnectionArgs({
   /// A reference to an Microsoft.Orbital/edgeSites resource to route traffic for.
-  final pulumi.Input<L2ConnectionsPropertiesEdgeSite> edgeSite;
+  required final pulumi.Input<L2ConnectionsPropertiesEdgeSite> edgeSite,
+
   /// A reference to an Microsoft.Orbital/groundStations resource to route traffic for.
-  final pulumi.Input<L2ConnectionsPropertiesGroundStation> groundStation;
+  required final pulumi.Input<L2ConnectionsPropertiesGroundStation>
+  groundStation,
+
   /// The name of the partner router to establish a connection to within the ground station.
-  final pulumi.Input<L2ConnectionsPropertiesGroundStationPartnerRouter> groundStationPartnerRouter;
+  required final pulumi.Input<L2ConnectionsPropertiesGroundStationPartnerRouter>
+  groundStationPartnerRouter,
+
   /// L2 Connection name.
-  final pulumi.Input<String?>? l2ConnectionName;
+  final pulumi.Input<String?>? l2ConnectionName,
+
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The unique name of the partner router that cross-connects with the Orbital Edge Router at the edge site.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The VLAN ID for the L2 connection.
-  final pulumi.Input<int> vlanId;
-
-  /// Creates a new [L2ConnectionArgs].
-  /// [edgeSite] A reference to an Microsoft.Orbital/edgeSites resource to route traffic for.
-  /// [groundStation] A reference to an Microsoft.Orbital/groundStations resource to route traffic for.
-  /// [groundStationPartnerRouter] The name of the partner router to establish a connection to within the ground station.
-  /// [l2ConnectionName] L2 Connection name.
-  /// [location] The geo-location where the resource lives
-  /// [name] The unique name of the partner router that cross-connects with the Orbital Edge Router at the edge site.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [tags] Resource tags.
-  /// [vlanId] The VLAN ID for the L2 connection.
-  const L2ConnectionArgs({
-    required this.edgeSite,
-    required this.groundStation,
-    required this.groundStationPartnerRouter,
-    this.l2ConnectionName,
-    this.location,
-    required this.name,
-    required this.resourceGroupName,
-    this.tags,
-    required this.vlanId,
-  });
-
+  required final pulumi.Input<int> vlanId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'edgeSite': pulumi.Input.mapInputValue<L2ConnectionsPropertiesEdgeSite, Map<String, dynamic>>(edgeSite, (value) => value.toMap()),
-      'groundStation': pulumi.Input.mapInputValue<L2ConnectionsPropertiesGroundStation, Map<String, dynamic>>(groundStation, (value) => value.toMap()),
-      'groundStationPartnerRouter': pulumi.Input.mapInputValue<L2ConnectionsPropertiesGroundStationPartnerRouter, Map<String, dynamic>>(groundStationPartnerRouter, (value) => value.toMap()),
+      'edgeSite':
+          pulumi.Input.mapInputValue<
+            L2ConnectionsPropertiesEdgeSite,
+            Map<String, dynamic>
+          >(edgeSite, (value) => value.toMap()),
+      'groundStation':
+          pulumi.Input.mapInputValue<
+            L2ConnectionsPropertiesGroundStation,
+            Map<String, dynamic>
+          >(groundStation, (value) => value.toMap()),
+      'groundStationPartnerRouter':
+          pulumi.Input.mapInputValue<
+            L2ConnectionsPropertiesGroundStationPartnerRouter,
+            Map<String, dynamic>
+          >(groundStationPartnerRouter, (value) => value.toMap()),
       'l2ConnectionName': ?l2ConnectionName,
       'location': ?location,
       'name': name,
@@ -65,17 +66,38 @@ class L2ConnectionArgs {
     };
   }
 
-  factory L2ConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return L2ConnectionArgs(
-      edgeSite: pulumi.Input.fromValue(L2ConnectionsPropertiesEdgeSite.fromMap((map['edgeSite']! as Map).cast<String, dynamic>())),
-      groundStation: pulumi.Input.fromValue(L2ConnectionsPropertiesGroundStation.fromMap((map['groundStation']! as Map).cast<String, dynamic>())),
-      groundStationPartnerRouter: pulumi.Input.fromValue(L2ConnectionsPropertiesGroundStationPartnerRouter.fromMap((map['groundStationPartnerRouter']! as Map).cast<String, dynamic>())),
-      l2ConnectionName: (() { final guardedValue = map['l2ConnectionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      vlanId: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['vlanId'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      edgeSite: pulumi.decodeObjectInput(
+        map['edgeSite'],
+        L2ConnectionsPropertiesEdgeSite.fromMap,
+      ),
+      groundStation: pulumi.decodeObjectInput(
+        map['groundStation'],
+        L2ConnectionsPropertiesGroundStation.fromMap,
+      ),
+      groundStationPartnerRouter: pulumi.decodeObjectInput(
+        map['groundStationPartnerRouter'],
+        L2ConnectionsPropertiesGroundStationPartnerRouter.fromMap,
+      ),
+      l2ConnectionName: pulumi.decodeOptionalInput(
+        map['l2ConnectionName'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      vlanId: pulumi.decodeInput(map['vlanId'], pulumi.decodeInt),
     );
   }
 }

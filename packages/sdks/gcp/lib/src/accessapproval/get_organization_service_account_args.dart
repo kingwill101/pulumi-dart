@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationServiceAccount.
 /// {@endtemplate}
 /// {@macro pulumi_accessapproval_get_organization_service_account_get_organization_service_account_args_doc}
-class GetOrganizationServiceAccountArgs {
+class const GetOrganizationServiceAccountArgs({
   /// The organization ID the service account was created for.
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetOrganizationServiceAccountArgs].
-  /// [organizationId] The organization ID the service account was created for.
-  const GetOrganizationServiceAccountArgs({
-    required this.organizationId,
-  });
-
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'organizationId': organizationId,
-    };
+    return <String, dynamic>{'organizationId': organizationId};
   }
 
-  factory GetOrganizationServiceAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationServiceAccountArgs(
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

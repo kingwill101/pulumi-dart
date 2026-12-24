@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'registry_task_schedule_run_now_args.dart';
 import 'registry_task_schedule_run_now_state.dart';
 
@@ -332,11 +333,11 @@ class RegistryTaskScheduleRunNow extends pulumi.CustomResource {
     RegistryTaskScheduleRunNowArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/registryTaskScheduleRunNow:RegistryTaskScheduleRunNow',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:containerservice/registryTaskScheduleRunNow:RegistryTaskScheduleRunNow',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     containerRegistryTaskId = registerOutput<String>('containerRegistryTaskId');
   }
 
@@ -359,11 +360,11 @@ class RegistryTaskScheduleRunNow extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/registryTaskScheduleRunNow:RegistryTaskScheduleRunNow',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:containerservice/registryTaskScheduleRunNow:RegistryTaskScheduleRunNow',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     containerRegistryTaskId = registerOutput<String>('containerRegistryTaskId');
   }
 

@@ -2,16 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetHealthCheckGrpcTlsHealthCheck {
+class const GetHealthCheckGrpcTlsHealthCheck({
   /// The gRPC service name for the health check.
   /// The value of grpcServiceName has the following meanings by convention:
   /// - Empty serviceName means the overall status of all services at the backend.
   /// - Non-empty serviceName means the health of that gRPC service, as defined by the owner of the service.
   /// The grpcServiceName can only be ASCII.
-  final pulumi.Input<String> grpcServiceName;
+  required final pulumi.Input<String> grpcServiceName,
+
   /// The port number for the health check request.
   /// Must be specified if portSpecification is USE_FIXED_PORT. Valid values are 1 through 65535.
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// Specifies how port is selected for health checking, can be one of the
   /// following values:
   ///
@@ -25,18 +27,8 @@ class GetHealthCheckGrpcTlsHealthCheck {
   /// checking.
   ///
   /// If not specified, gRPC with TLS health check follows behavior specified in the 'port' field. Possible values: ["USE_FIXED_PORT", "USE_NAMED_PORT", "USE_SERVING_PORT"]
-  final pulumi.Input<String> portSpecification;
-
-  /// Creates a new [GetHealthCheckGrpcTlsHealthCheck].
-  /// [grpcServiceName] The gRPC service name for the health check.
-  /// [port] The port number for the health check request.
-  /// [portSpecification] Specifies how port is selected for health checking, can be one of the
-  const GetHealthCheckGrpcTlsHealthCheck({
-    required this.grpcServiceName,
-    required this.port,
-    required this.portSpecification,
-  });
-
+  required final pulumi.Input<String> portSpecification,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'grpcServiceName': grpcServiceName,
@@ -45,11 +37,17 @@ class GetHealthCheckGrpcTlsHealthCheck {
     };
   }
 
-  factory GetHealthCheckGrpcTlsHealthCheck.fromMap(Map<String, dynamic> map) {
-    return GetHealthCheckGrpcTlsHealthCheck(
-      grpcServiceName: pulumi.Input.fromValue(map['grpcServiceName'] as String),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      portSpecification: pulumi.Input.fromValue(map['portSpecification'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      grpcServiceName: pulumi.decodeInput(
+        map['grpcServiceName'],
+        pulumi.decodeString,
+      ),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      portSpecification: pulumi.decodeInput(
+        map['portSpecification'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

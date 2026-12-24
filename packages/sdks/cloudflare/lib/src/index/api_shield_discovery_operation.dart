@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_shield_discovery_operation_args.dart';
 import 'api_shield_discovery_operation_state.dart';
 
@@ -134,11 +135,13 @@ import 'api_shield_discovery_operation_state.dart';
 class ApiShieldDiscoveryOperation extends pulumi.CustomResource {
   /// UUID.
   late final pulumi.Output<String> discoveryId;
+
   /// Mark state of operation in API Discovery
   /// * `review` - Mark operation as for review
   /// * `ignored` - Mark operation as ignored
   /// Available values: "review", "ignored".
   late final pulumi.Output<String?> state;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -151,11 +154,11 @@ class ApiShieldDiscoveryOperation extends pulumi.CustomResource {
     ApiShieldDiscoveryOperationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/apiShieldDiscoveryOperation:ApiShieldDiscoveryOperation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/apiShieldDiscoveryOperation:ApiShieldDiscoveryOperation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     discoveryId = registerOutput<String>('discoveryId');
     state = registerOutput<String?>('state');
     zoneId = registerOutput<String>('zoneId');
@@ -180,11 +183,11 @@ class ApiShieldDiscoveryOperation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/apiShieldDiscoveryOperation:ApiShieldDiscoveryOperation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/apiShieldDiscoveryOperation:ApiShieldDiscoveryOperation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     discoveryId = registerOutput<String>('discoveryId');
     this.state = registerOutput<String?>('state');
     zoneId = registerOutput<String>('zoneId');

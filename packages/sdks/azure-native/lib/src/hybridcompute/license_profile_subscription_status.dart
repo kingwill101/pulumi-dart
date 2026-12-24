@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates the subscription status of the product.
-enum LicenseProfileSubscriptionStatus implements pulumi.PulumiEnum<String> {
+enum LicenseProfileSubscriptionStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUnknown("Unknown"),
   valueEnabling("Enabling"),
   valueEnabled("Enabled"),
@@ -9,16 +10,16 @@ enum LicenseProfileSubscriptionStatus implements pulumi.PulumiEnum<String> {
   valueDisabling("Disabling"),
   valueFailed("Failed");
 
-  const LicenseProfileSubscriptionStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LicenseProfileSubscriptionStatus fromValue(String value) {
-    for (final item in LicenseProfileSubscriptionStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LicenseProfileSubscriptionStatus value: $value');
-  }
+  static LicenseProfileSubscriptionStatus fromValue(String value) =>
+      switch (value) {
+        "Unknown" => .valueUnknown,
+        "Enabling" => .valueEnabling,
+        "Enabled" => .valueEnabled,
+        "Disabled" => .valueDisabled,
+        "Disabling" => .valueDisabling,
+        "Failed" => .valueFailed,
+        _ => throw ArgumentError(
+          'Unknown LicenseProfileSubscriptionStatus value: $value',
+        ),
+      };
 }

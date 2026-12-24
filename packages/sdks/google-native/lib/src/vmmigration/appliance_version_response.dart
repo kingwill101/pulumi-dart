@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes an appliance version.
-class ApplianceVersionResponse {
+class const ApplianceVersionResponse({
   /// Determine whether it's critical to upgrade the appliance to this version.
-  final pulumi.Input<bool> critical;
+  required final pulumi.Input<bool> critical,
+
   /// Link to a page that contains the version release notes.
-  final pulumi.Input<String> releaseNotesUri;
+  required final pulumi.Input<String> releaseNotesUri,
+
   /// A link for downloading the version.
-  final pulumi.Input<String> uri;
+  required final pulumi.Input<String> uri,
+
   /// The appliance version.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [ApplianceVersionResponse].
-  /// [critical] Determine whether it's critical to upgrade the appliance to this version.
-  /// [releaseNotesUri] Link to a page that contains the version release notes.
-  /// [uri] A link for downloading the version.
-  /// [version] The appliance version.
-  const ApplianceVersionResponse({
-    required this.critical,
-    required this.releaseNotesUri,
-    required this.uri,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'critical': critical,
@@ -34,12 +25,15 @@ class ApplianceVersionResponse {
     };
   }
 
-  factory ApplianceVersionResponse.fromMap(Map<String, dynamic> map) {
-    return ApplianceVersionResponse(
-      critical: pulumi.Input.fromValue(map['critical'] as bool),
-      releaseNotesUri: pulumi.Input.fromValue(map['releaseNotesUri'] as String),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      critical: pulumi.decodeInput(map['critical'], pulumi.decodeBool),
+      releaseNotesUri: pulumi.decodeInput(
+        map['releaseNotesUri'],
+        pulumi.decodeString,
+      ),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

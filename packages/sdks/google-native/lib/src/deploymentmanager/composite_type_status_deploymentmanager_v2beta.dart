@@ -1,21 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum CompositeTypeStatusDeploymentmanagerV2beta implements pulumi.PulumiEnum<String> {
+enum CompositeTypeStatusDeploymentmanagerV2beta(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   unknownStatus("UNKNOWN_STATUS"),
   deprecated("DEPRECATED"),
   experimental("EXPERIMENTAL"),
   supported("SUPPORTED");
 
-  const CompositeTypeStatusDeploymentmanagerV2beta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CompositeTypeStatusDeploymentmanagerV2beta fromValue(String value) {
-    for (final item in CompositeTypeStatusDeploymentmanagerV2beta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CompositeTypeStatusDeploymentmanagerV2beta value: $value');
-  }
+  static CompositeTypeStatusDeploymentmanagerV2beta fromValue(String value) =>
+      switch (value) {
+        "UNKNOWN_STATUS" => .unknownStatus,
+        "DEPRECATED" => .deprecated,
+        "EXPERIMENTAL" => .experimental,
+        "SUPPORTED" => .supported,
+        _ => throw ArgumentError(
+          'Unknown CompositeTypeStatusDeploymentmanagerV2beta value: $value',
+        ),
+      };
 }

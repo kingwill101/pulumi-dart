@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cache_args.dart';
 import 'get_cache_result.dart';
 import 'get_enterprise_database_args.dart';
@@ -164,11 +165,13 @@ pulumi.Output<GetCacheResult> getCacheOutput(
   GetCacheArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:redis/getCache:getCache',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCacheResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:redis/getCache:getCache',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCacheResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Redis Enterprise Database
@@ -340,9 +343,11 @@ pulumi.Output<GetEnterpriseDatabaseResult> getEnterpriseDatabaseOutput(
   GetEnterpriseDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:redis/getEnterpriseDatabase:getEnterpriseDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnterpriseDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:redis/getEnterpriseDatabase:getEnterpriseDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnterpriseDatabaseResult.fromMap);
 }

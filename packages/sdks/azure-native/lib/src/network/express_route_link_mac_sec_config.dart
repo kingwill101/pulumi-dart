@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ExpressRouteLink Mac Security Configuration.
-class ExpressRouteLinkMacSecConfig {
+class const ExpressRouteLinkMacSecConfig({
   /// Keyvault Secret Identifier URL containing Mac security CAK key.
-  final pulumi.Input<String?>? cakSecretIdentifier;
+  final pulumi.Input<String?>? cakSecretIdentifier,
+
   /// Mac security cipher.
-  final pulumi.Input<dynamic>? cipher;
+  final pulumi.Input<dynamic>? cipher,
+
   /// Keyvault Secret Identifier URL containing Mac security CKN key.
-  final pulumi.Input<String?>? cknSecretIdentifier;
+  final pulumi.Input<String?>? cknSecretIdentifier,
+
   /// Sci mode enabled/disabled.
-  final pulumi.Input<dynamic>? sciState;
-
-  /// Creates a new [ExpressRouteLinkMacSecConfig].
-  /// [cakSecretIdentifier] Keyvault Secret Identifier URL containing Mac security CAK key.
-  /// [cipher] Mac security cipher.
-  /// [cknSecretIdentifier] Keyvault Secret Identifier URL containing Mac security CKN key.
-  /// [sciState] Sci mode enabled/disabled.
-  const ExpressRouteLinkMacSecConfig({
-    this.cakSecretIdentifier,
-    this.cipher,
-    this.cknSecretIdentifier,
-    this.sciState,
-  });
-
+  final pulumi.Input<dynamic>? sciState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cakSecretIdentifier': ?cakSecretIdentifier,
@@ -34,12 +25,18 @@ class ExpressRouteLinkMacSecConfig {
     };
   }
 
-  factory ExpressRouteLinkMacSecConfig.fromMap(Map<String, dynamic> map) {
-    return ExpressRouteLinkMacSecConfig(
-      cakSecretIdentifier: (() { final guardedValue = map['cakSecretIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cipher: (() { final guardedValue = map['cipher']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      cknSecretIdentifier: (() { final guardedValue = map['cknSecretIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sciState: (() { final guardedValue = map['sciState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cakSecretIdentifier: pulumi.decodeOptionalInput(
+        map['cakSecretIdentifier'],
+        pulumi.decodeString,
+      ),
+      cipher: pulumi.decodeOptionalInput(map['cipher'], (value) => value),
+      cknSecretIdentifier: pulumi.decodeOptionalInput(
+        map['cknSecretIdentifier'],
+        pulumi.decodeString,
+      ),
+      sciState: pulumi.decodeOptionalInput(map['sciState'], (value) => value),
     );
   }
 }

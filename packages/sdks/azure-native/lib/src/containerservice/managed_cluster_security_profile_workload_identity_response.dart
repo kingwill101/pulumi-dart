@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Workload identity settings for the security profile.
-class ManagedClusterSecurityProfileWorkloadIdentityResponse {
+class const ManagedClusterSecurityProfileWorkloadIdentityResponse({
   /// Whether to enable workload identity.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [ManagedClusterSecurityProfileWorkloadIdentityResponse].
-  /// [enabled] Whether to enable workload identity.
-  const ManagedClusterSecurityProfileWorkloadIdentityResponse({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory ManagedClusterSecurityProfileWorkloadIdentityResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedClusterSecurityProfileWorkloadIdentityResponse(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

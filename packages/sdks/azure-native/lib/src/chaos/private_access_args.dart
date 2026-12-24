@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for PrivateAccess.
 /// {@endtemplate}
 /// {@macro pulumi_chaos_private_access_args_doc}
-class PrivateAccessArgs {
+class const PrivateAccessArgs({
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the private access resource that is being created. Supported characters for the name are a-z, A-Z, 0-9, _ and -. The maximum name length is 80 characters.
-  final pulumi.Input<String?>? privateAccessName;
+  final pulumi.Input<String?>? privateAccessName,
+
   /// Public Network Access Control for PrivateAccess resource.
-  final pulumi.Input<dynamic>? publicNetworkAccess;
+  final pulumi.Input<dynamic>? publicNetworkAccess,
+
   /// String that represents an Azure resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [PrivateAccessArgs].
-  /// [location] The geo-location where the resource lives
-  /// [privateAccessName] The name of the private access resource that is being created. Supported characters for the name are a-z, A-Z, 0-9, _ and -. The maximum name length is 80 characters.
-  /// [publicNetworkAccess] Public Network Access Control for PrivateAccess resource.
-  /// [resourceGroupName] String that represents an Azure resource group.
-  /// [tags] Resource tags.
-  const PrivateAccessArgs({
-    this.location,
-    this.privateAccessName,
-    this.publicNetworkAccess,
-    required this.resourceGroupName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -42,13 +32,28 @@ class PrivateAccessArgs {
     };
   }
 
-  factory PrivateAccessArgs.fromMap(Map<String, dynamic> map) {
-    return PrivateAccessArgs(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateAccessName: (() { final guardedValue = map['privateAccessName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicNetworkAccess: (() { final guardedValue = map['publicNetworkAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      privateAccessName: pulumi.decodeOptionalInput(
+        map['privateAccessName'],
+        pulumi.decodeString,
+      ),
+      publicNetworkAccess: pulumi.decodeOptionalInput(
+        map['publicNetworkAccess'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

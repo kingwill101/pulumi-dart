@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'topic_rule_destination_args.dart';
 import 'topic_rule_destination_state.dart';
 import 'topic_rule_destination_vpc_configuration.dart';
@@ -145,12 +146,16 @@ import 'topic_rule_destination_vpc_configuration.dart';
 class TopicRuleDestination extends pulumi.CustomResource {
   /// The ARN of the topic rule destination
   late final pulumi.Output<String> arn;
+
   /// Whether or not to enable the destination. Default: `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration of the VPC connection. For more info, see the [AWS documentation](https://docs.aws.amazon.com/iot/latest/developerguide/vpc-rule-action.html).
-  late final pulumi.Output<TopicRuleDestinationVpcConfiguration> vpcConfiguration;
+  late final pulumi.Output<TopicRuleDestinationVpcConfiguration>
+  vpcConfiguration;
 
   /// Creates a new [TopicRuleDestination].
   /// [name] The Pulumi resource name.
@@ -161,15 +166,21 @@ class TopicRuleDestination extends pulumi.CustomResource {
     TopicRuleDestinationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iot/topicRuleDestination:TopicRuleDestination',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:iot/topicRuleDestination:TopicRuleDestination',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     enabled = registerOutput<bool?>('enabled');
     region = registerOutput<String>('region');
-    vpcConfiguration = registerOutput<TopicRuleDestinationVpcConfiguration>('vpcConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TopicRuleDestinationVpcConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConfiguration = registerOutput<TopicRuleDestinationVpcConfiguration>(
+      'vpcConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TopicRuleDestinationVpcConfiguration.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [TopicRuleDestination] resource's state with the given [name] and [id].
@@ -191,15 +202,21 @@ class TopicRuleDestination extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iot/topicRuleDestination:TopicRuleDestination',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:iot/topicRuleDestination:TopicRuleDestination',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     enabled = registerOutput<bool?>('enabled');
     region = registerOutput<String>('region');
-    vpcConfiguration = registerOutput<TopicRuleDestinationVpcConfiguration>('vpcConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TopicRuleDestinationVpcConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConfiguration = registerOutput<TopicRuleDestinationVpcConfiguration>(
+      'vpcConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TopicRuleDestinationVpcConfiguration.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [TopicRuleDestination] resource.
@@ -214,6 +231,12 @@ class TopicRuleDestination extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     enabled = registerOutput<bool?>('enabled');
     region = registerOutput<String>('region');
-    vpcConfiguration = registerOutput<TopicRuleDestinationVpcConfiguration>('vpcConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TopicRuleDestinationVpcConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcConfiguration = registerOutput<TopicRuleDestinationVpcConfiguration>(
+      'vpcConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TopicRuleDestinationVpcConfiguration.fromMap,
+      ),
+    );
   }
 }

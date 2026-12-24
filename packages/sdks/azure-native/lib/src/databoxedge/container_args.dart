@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Container.
 /// {@endtemplate}
 /// {@macro pulumi_databoxedge_container_args_doc}
-class ContainerArgs {
+class const ContainerArgs({
   /// The container name.
-  final pulumi.Input<String?>? containerName;
+  final pulumi.Input<String?>? containerName,
+
   /// DataFormat for Container
-  final pulumi.Input<dynamic> dataFormat;
+  required final pulumi.Input<dynamic> dataFormat,
+
   /// The device name.
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The Storage Account Name
-  final pulumi.Input<String> storageAccountName;
-
-  /// Creates a new [ContainerArgs].
-  /// [containerName] The container name.
-  /// [dataFormat] DataFormat for Container
-  /// [deviceName] The device name.
-  /// [resourceGroupName] The resource group name.
-  /// [storageAccountName] The Storage Account Name
-  const ContainerArgs({
-    this.containerName,
-    required this.dataFormat,
-    required this.deviceName,
-    required this.resourceGroupName,
-    required this.storageAccountName,
-  });
-
+  required final pulumi.Input<String> storageAccountName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerName': ?containerName,
@@ -42,13 +32,22 @@ class ContainerArgs {
     };
   }
 
-  factory ContainerArgs.fromMap(Map<String, dynamic> map) {
-    return ContainerArgs(
-      containerName: (() { final guardedValue = map['containerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataFormat: pulumi.Input.fromValue(map['dataFormat']),
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      storageAccountName: pulumi.Input.fromValue(map['storageAccountName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerName: pulumi.decodeOptionalInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      dataFormat: pulumi.decodeInput(map['dataFormat'], (value) => value),
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      storageAccountName: pulumi.decodeInput(
+        map['storageAccountName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

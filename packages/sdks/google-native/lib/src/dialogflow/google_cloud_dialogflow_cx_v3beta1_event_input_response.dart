@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the event to trigger.
-class GoogleCloudDialogflowCxV3beta1EventInputResponse {
+class const GoogleCloudDialogflowCxV3beta1EventInputResponse({
   /// Name of the event.
-  final pulumi.Input<String> event;
-
-  /// Creates a new [GoogleCloudDialogflowCxV3beta1EventInputResponse].
-  /// [event] Name of the event.
-  const GoogleCloudDialogflowCxV3beta1EventInputResponse({
-    required this.event,
-  });
-
+  required final pulumi.Input<String> event,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'event': event,
-    };
+    return <String, dynamic>{'event': event};
   }
 
-  factory GoogleCloudDialogflowCxV3beta1EventInputResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowCxV3beta1EventInputResponse(
-      event: pulumi.Input.fromValue(map['event'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(event: pulumi.decodeInput(map['event'], pulumi.decodeString));
   }
 }

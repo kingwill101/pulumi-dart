@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Site load balancing.
-enum SiteLoadBalancing implements pulumi.PulumiEnum<String> {
+enum SiteLoadBalancing(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueWeightedRoundRobin("WeightedRoundRobin"),
   valueLeastRequests("LeastRequests"),
   valueLeastResponseTime("LeastResponseTime"),
@@ -10,16 +11,14 @@ enum SiteLoadBalancing implements pulumi.PulumiEnum<String> {
   valuePerSiteRoundRobin("PerSiteRoundRobin"),
   valueLeastRequestsWithTieBreaker("LeastRequestsWithTieBreaker");
 
-  const SiteLoadBalancing(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SiteLoadBalancing fromValue(String value) {
-    for (final item in SiteLoadBalancing.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SiteLoadBalancing value: $value');
-  }
+  static SiteLoadBalancing fromValue(String value) => switch (value) {
+    "WeightedRoundRobin" => .valueWeightedRoundRobin,
+    "LeastRequests" => .valueLeastRequests,
+    "LeastResponseTime" => .valueLeastResponseTime,
+    "WeightedTotalTraffic" => .valueWeightedTotalTraffic,
+    "RequestHash" => .valueRequestHash,
+    "PerSiteRoundRobin" => .valuePerSiteRoundRobin,
+    "LeastRequestsWithTieBreaker" => .valueLeastRequestsWithTieBreaker,
+    _ => throw ArgumentError('Unknown SiteLoadBalancing value: $value'),
+  };
 }

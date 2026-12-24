@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Cloud shell console properties.
-class ConsolePropertiesResponse {
+class const ConsolePropertiesResponse({
   /// The operating system type of the cloud shell.
-  final pulumi.Input<String> osType;
+  required final pulumi.Input<String> osType,
+
   /// Provisioning state of the console.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Uri of the console.
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [ConsolePropertiesResponse].
-  /// [osType] The operating system type of the cloud shell.
-  /// [provisioningState] Provisioning state of the console.
-  /// [uri] Uri of the console.
-  const ConsolePropertiesResponse({
-    required this.osType,
-    required this.provisioningState,
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'osType': osType,
@@ -29,11 +21,14 @@ class ConsolePropertiesResponse {
     };
   }
 
-  factory ConsolePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ConsolePropertiesResponse(
-      osType: pulumi.Input.fromValue(map['osType'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      osType: pulumi.decodeInput(map['osType'], pulumi.decodeString),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

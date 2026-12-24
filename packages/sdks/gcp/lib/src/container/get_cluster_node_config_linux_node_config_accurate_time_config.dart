@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodeConfigLinuxNodeConfigAccurateTimeConfig {
+class const GetClusterNodeConfigLinuxNodeConfigAccurateTimeConfig({
   /// Whether to enable accurate time synchronization with PTP-KVM.
-  final pulumi.Input<bool> enablePtpKvmTimeSync;
-
-  /// Creates a new [GetClusterNodeConfigLinuxNodeConfigAccurateTimeConfig].
-  /// [enablePtpKvmTimeSync] Whether to enable accurate time synchronization with PTP-KVM.
-  const GetClusterNodeConfigLinuxNodeConfigAccurateTimeConfig({
-    required this.enablePtpKvmTimeSync,
-  });
-
+  required final pulumi.Input<bool> enablePtpKvmTimeSync,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enablePtpKvmTimeSync': enablePtpKvmTimeSync,
-    };
+    return <String, dynamic>{'enablePtpKvmTimeSync': enablePtpKvmTimeSync};
   }
 
-  factory GetClusterNodeConfigLinuxNodeConfigAccurateTimeConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodeConfigLinuxNodeConfigAccurateTimeConfig(
-      enablePtpKvmTimeSync: pulumi.Input.fromValue(map['enablePtpKvmTimeSync'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enablePtpKvmTimeSync: pulumi.decodeInput(
+        map['enablePtpKvmTimeSync'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

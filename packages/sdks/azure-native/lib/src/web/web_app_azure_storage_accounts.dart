@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_storage_info_value_response.dart';
 import 'web_app_azure_storage_accounts_args.dart';
 
@@ -210,12 +211,17 @@ import 'web_app_azure_storage_accounts_args.dart';
 class WebAppAzureStorageAccounts extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Kind of resource.
   late final pulumi.Output<String?> kind;
+
   /// Resource Name.
   late final pulumi.Output<String> name;
+
   /// Azure storage accounts.
-  late final pulumi.Output<Map<String, AzureStorageInfoValueResponse>> properties;
+  late final pulumi.Output<Map<String, AzureStorageInfoValueResponse>>
+  properties;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -228,15 +234,24 @@ class WebAppAzureStorageAccounts extends pulumi.CustomResource {
     WebAppAzureStorageAccountsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:web:WebAppAzureStorageAccounts',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:web:WebAppAzureStorageAccounts',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     kind = registerOutput<String?>('kind');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<Map<String, AzureStorageInfoValueResponse>>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<AzureStorageInfoValueResponse>(guardedValue, (value) => AzureStorageInfoValueResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    properties = registerOutput<Map<String, AzureStorageInfoValueResponse>>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(
+          value,
+          AzureStorageInfoValueResponse.fromMap,
+        ),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -251,8 +266,17 @@ class WebAppAzureStorageAccounts extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     kind = registerOutput<String?>('kind');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<Map<String, AzureStorageInfoValueResponse>>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<AzureStorageInfoValueResponse>(guardedValue, (value) => AzureStorageInfoValueResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    properties = registerOutput<Map<String, AzureStorageInfoValueResponse>>(
+      'properties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(
+          value,
+          AzureStorageInfoValueResponse.fromMap,
+        ),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

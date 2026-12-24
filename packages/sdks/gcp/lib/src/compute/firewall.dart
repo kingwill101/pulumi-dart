@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_allow.dart';
 import 'firewall_args.dart';
 import 'firewall_deny.dart';
@@ -501,8 +502,10 @@ class Firewall extends pulumi.CustomResource {
   /// connection.
   /// Structure is documented below.
   late final pulumi.Output<List<FirewallAllow>?> allows;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -510,36 +513,45 @@ class Firewall extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The list of DENY rules specified by this firewall. Each rule specifies
   /// a protocol and port-range tuple that describes a denied connection.
   /// Structure is documented below.
   late final pulumi.Output<List<FirewallDeny>?> denies;
+
   /// An optional description of this resource. Provide this property when
   /// you create the resource.
   late final pulumi.Output<String?> description;
+
   /// If destination ranges are specified, the firewall will apply only to
   /// traffic that has destination IP address in these ranges. These ranges
   /// must be expressed in CIDR format. IPv4 or IPv6 ranges are supported.
   late final pulumi.Output<List<String>> destinationRanges;
+
   /// Direction of traffic to which this firewall applies; default is
   /// INGRESS. Note: For INGRESS traffic, one of `sourceRanges`,
   /// `sourceTags` or `sourceServiceAccounts` is required.
   /// Possible values are: `INGRESS`, `EGRESS`.
   late final pulumi.Output<String> direction;
+
   /// Denotes whether the firewall rule is disabled, i.e not applied to the
   /// network it is associated with. When set to true, the firewall rule is
   /// not enforced and the network behaves as if it did not exist. If this
   /// is unspecified, the firewall rule will be enabled.
   late final pulumi.Output<bool?> disabled;
+
   /// This field denotes whether to enable logging for a particular firewall rule.
   /// If logging is enabled, logs will be exported to Stackdriver. Deprecated in favor of `logConfig`
   late final pulumi.Output<bool> enableLogging;
+
   /// The unique identifier number for the resource. This identifier is defined by the server.
   late final pulumi.Output<int> firewallId;
+
   /// This field denotes the logging options for a particular firewall rule.
   /// If defined, logging is enabled, and logs will be exported to Cloud Logging.
   /// Structure is documented below.
   late final pulumi.Output<FirewallLogConfig?> logConfig;
+
   /// Name of the resource. Provided by the client when the resource is
   /// created. The name must be 1-63 characters long, and comply with
   /// RFC1035. Specifically, the name must be 1-63 characters long and match
@@ -548,11 +560,14 @@ class Firewall extends pulumi.CustomResource {
   /// characters must be a dash, lowercase letter, or digit, except the last
   /// character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// The name or selfLink of the network to attach this firewall to.
   late final pulumi.Output<String> network;
+
   /// Additional params passed with the request, but not persisted as part of resource payload
   /// Structure is documented below.
   late final pulumi.Output<FirewallParams?> params;
+
   /// Priority for this rule. This is an integer between 0 and 65535, both
   /// inclusive. When not specified, the value assumed is 1000. Relative
   /// priorities determine precedence of conflicting rules. Lower value of
@@ -560,11 +575,14 @@ class Firewall extends pulumi.CustomResource {
   /// higher precedence than a rule with priority 1). DENY rules take
   /// precedence over ALLOW rules having equal priority.
   late final pulumi.Output<int?> priority;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// If source ranges are specified, the firewall will apply only to
   /// traffic that has source IP address in these ranges. These ranges must
   /// be expressed in CIDR format. One or both of sourceRanges and
@@ -575,6 +593,7 @@ class Firewall extends pulumi.CustomResource {
   /// apply. IPv4 or IPv6 ranges are supported. For INGRESS traffic, one of
   /// `sourceRanges`, `sourceTags` or `sourceServiceAccounts` is required.
   late final pulumi.Output<List<String>?> sourceRanges;
+
   /// If source service accounts are specified, the firewall will apply only
   /// to traffic originating from an instance with a service account in this
   /// list. Source service accounts cannot be used to control traffic to an
@@ -588,6 +607,7 @@ class Firewall extends pulumi.CustomResource {
   /// used at the same time as sourceTags or targetTags. For INGRESS traffic,
   /// one of `sourceRanges`, `sourceTags` or `sourceServiceAccounts` is required.
   late final pulumi.Output<List<String>?> sourceServiceAccounts;
+
   /// If source tags are specified, the firewall will apply only to traffic
   /// with source IP that belongs to a tag listed in source tags. Source
   /// tags cannot be used to control traffic to an instance's external IP
@@ -599,6 +619,7 @@ class Firewall extends pulumi.CustomResource {
   /// to match both properties for the firewall to apply. For INGRESS traffic,
   /// one of `sourceRanges`, `sourceTags` or `sourceServiceAccounts` is required.
   late final pulumi.Output<List<String>?> sourceTags;
+
   /// A list of service accounts indicating sets of instances located in the
   /// network that may make network connections as specified in allowed[].
   /// targetServiceAccounts cannot be used at the same time as targetTags or
@@ -606,6 +627,7 @@ class Firewall extends pulumi.CustomResource {
   /// specified, the firewall rule applies to all instances on the specified
   /// network.
   late final pulumi.Output<List<String>?> targetServiceAccounts;
+
   /// A list of instance tags indicating sets of instances located in the
   /// network that may make network connections as specified in allowed[].
   /// If no targetTags are specified, the firewall rule applies to all
@@ -621,33 +643,89 @@ class Firewall extends pulumi.CustomResource {
     FirewallArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/firewall:Firewall',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    allows = registerOutput<List<FirewallAllow>?>('allows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallAllow>(guardedValue, (value) => FirewallAllow.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:compute/firewall:Firewall',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    allows = registerOutput<List<FirewallAllow>?>(
+      'allows',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallAllow.fromMap),
+      ),
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    denies = registerOutput<List<FirewallDeny>?>('denies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallDeny>(guardedValue, (value) => FirewallDeny.fromMap((value as Map).cast<String, dynamic>())); });
+    denies = registerOutput<List<FirewallDeny>?>(
+      'denies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallDeny.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    destinationRanges = registerOutput<List<String>>('destinationRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    destinationRanges = registerOutput<List<String>>(
+      'destinationRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     direction = registerOutput<String>('direction');
     disabled = registerOutput<bool?>('disabled');
     enableLogging = registerOutput<bool>('enableLogging');
     firewallId = registerOutput<int>('firewallId');
-    logConfig = registerOutput<FirewallLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logConfig = registerOutput<FirewallLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FirewallLogConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
-    params = registerOutput<FirewallParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<FirewallParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FirewallParams.fromMap),
+    );
     priority = registerOutput<int?>('priority');
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
-    sourceRanges = registerOutput<List<String>?>('sourceRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sourceServiceAccounts = registerOutput<List<String>?>('sourceServiceAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sourceTags = registerOutput<List<String>?>('sourceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    targetServiceAccounts = registerOutput<List<String>?>('targetServiceAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    targetTags = registerOutput<List<String>?>('targetTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sourceRanges = registerOutput<List<String>?>(
+      'sourceRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sourceServiceAccounts = registerOutput<List<String>?>(
+      'sourceServiceAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sourceTags = registerOutput<List<String>?>(
+      'sourceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    targetServiceAccounts = registerOutput<List<String>?>(
+      'targetServiceAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    targetTags = registerOutput<List<String>?>(
+      'targetTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Firewall] resource's state with the given [name] and [id].
@@ -669,33 +747,89 @@ class Firewall extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/firewall:Firewall',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allows = registerOutput<List<FirewallAllow>?>('allows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallAllow>(guardedValue, (value) => FirewallAllow.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:compute/firewall:Firewall',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allows = registerOutput<List<FirewallAllow>?>(
+      'allows',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallAllow.fromMap),
+      ),
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    denies = registerOutput<List<FirewallDeny>?>('denies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallDeny>(guardedValue, (value) => FirewallDeny.fromMap((value as Map).cast<String, dynamic>())); });
+    denies = registerOutput<List<FirewallDeny>?>(
+      'denies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallDeny.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    destinationRanges = registerOutput<List<String>>('destinationRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    destinationRanges = registerOutput<List<String>>(
+      'destinationRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     direction = registerOutput<String>('direction');
     disabled = registerOutput<bool?>('disabled');
     enableLogging = registerOutput<bool>('enableLogging');
     firewallId = registerOutput<int>('firewallId');
-    logConfig = registerOutput<FirewallLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logConfig = registerOutput<FirewallLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FirewallLogConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
-    params = registerOutput<FirewallParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<FirewallParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FirewallParams.fromMap),
+    );
     priority = registerOutput<int?>('priority');
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
-    sourceRanges = registerOutput<List<String>?>('sourceRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sourceServiceAccounts = registerOutput<List<String>?>('sourceServiceAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sourceTags = registerOutput<List<String>?>('sourceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    targetServiceAccounts = registerOutput<List<String>?>('targetServiceAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    targetTags = registerOutput<List<String>?>('targetTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sourceRanges = registerOutput<List<String>?>(
+      'sourceRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sourceServiceAccounts = registerOutput<List<String>?>(
+      'sourceServiceAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sourceTags = registerOutput<List<String>?>(
+      'sourceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    targetServiceAccounts = registerOutput<List<String>?>(
+      'targetServiceAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    targetTags = registerOutput<List<String>?>(
+      'targetTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Firewall] resource.
@@ -707,27 +841,83 @@ class Firewall extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allows = registerOutput<List<FirewallAllow>?>('allows', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallAllow>(guardedValue, (value) => FirewallAllow.fromMap((value as Map).cast<String, dynamic>())); });
+    allows = registerOutput<List<FirewallAllow>?>(
+      'allows',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallAllow.fromMap),
+      ),
+    );
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    denies = registerOutput<List<FirewallDeny>?>('denies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallDeny>(guardedValue, (value) => FirewallDeny.fromMap((value as Map).cast<String, dynamic>())); });
+    denies = registerOutput<List<FirewallDeny>?>(
+      'denies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallDeny.fromMap),
+      ),
+    );
     description = registerOutput<String?>('description');
-    destinationRanges = registerOutput<List<String>>('destinationRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    destinationRanges = registerOutput<List<String>>(
+      'destinationRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     direction = registerOutput<String>('direction');
     disabled = registerOutput<bool?>('disabled');
     enableLogging = registerOutput<bool>('enableLogging');
     firewallId = registerOutput<int>('firewallId');
-    logConfig = registerOutput<FirewallLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    logConfig = registerOutput<FirewallLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FirewallLogConfig.fromMap),
+    );
+    name = registerOutput<String>('name');
     network = registerOutput<String>('network');
-    params = registerOutput<FirewallParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FirewallParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<FirewallParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FirewallParams.fromMap),
+    );
     priority = registerOutput<int?>('priority');
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
-    sourceRanges = registerOutput<List<String>?>('sourceRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sourceServiceAccounts = registerOutput<List<String>?>('sourceServiceAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sourceTags = registerOutput<List<String>?>('sourceTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    targetServiceAccounts = registerOutput<List<String>?>('targetServiceAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    targetTags = registerOutput<List<String>?>('targetTags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sourceRanges = registerOutput<List<String>?>(
+      'sourceRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sourceServiceAccounts = registerOutput<List<String>?>(
+      'sourceServiceAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sourceTags = registerOutput<List<String>?>(
+      'sourceTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    targetServiceAccounts = registerOutput<List<String>?>(
+      'targetServiceAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    targetTags = registerOutput<List<String>?>(
+      'targetTags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

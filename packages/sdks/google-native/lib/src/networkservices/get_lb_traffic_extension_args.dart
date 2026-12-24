@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLbTrafficExtension.
 /// {@endtemplate}
 /// {@macro pulumi_networkservices_v1beta1_get_lb_traffic_extension_args_doc}
-class GetLbTrafficExtensionArgs {
-  final pulumi.Input<String> lbTrafficExtensionId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetLbTrafficExtensionArgs].
-  /// [lbTrafficExtensionId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetLbTrafficExtensionArgs({
-    required this.lbTrafficExtensionId,
-    required this.location,
-    this.project,
-  });
-
+class const GetLbTrafficExtensionArgs({
+  required final pulumi.Input<String> lbTrafficExtensionId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lbTrafficExtensionId': lbTrafficExtensionId,
@@ -29,11 +19,14 @@ class GetLbTrafficExtensionArgs {
     };
   }
 
-  factory GetLbTrafficExtensionArgs.fromMap(Map<String, dynamic> map) {
-    return GetLbTrafficExtensionArgs(
-      lbTrafficExtensionId: pulumi.Input.fromValue(map['lbTrafficExtensionId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lbTrafficExtensionId: pulumi.decodeInput(
+        map['lbTrafficExtensionId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

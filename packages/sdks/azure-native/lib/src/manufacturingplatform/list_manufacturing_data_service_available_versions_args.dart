@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listManufacturingDataServiceAvailableVersions.
 /// {@endtemplate}
 /// {@macro pulumi_manufacturingplatform_list_manufacturing_data_service_available_versions_args_doc}
-class ListManufacturingDataServiceAvailableVersionsArgs {
+class const ListManufacturingDataServiceAvailableVersionsArgs({
   /// Name.
-  final pulumi.Input<String> mdsResourceName;
+  required final pulumi.Input<String> mdsResourceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListManufacturingDataServiceAvailableVersionsArgs].
-  /// [mdsResourceName] Name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListManufacturingDataServiceAvailableVersionsArgs({
-    required this.mdsResourceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mdsResourceName': mdsResourceName,
@@ -27,10 +20,16 @@ class ListManufacturingDataServiceAvailableVersionsArgs {
     };
   }
 
-  factory ListManufacturingDataServiceAvailableVersionsArgs.fromMap(Map<String, dynamic> map) {
-    return ListManufacturingDataServiceAvailableVersionsArgs(
-      mdsResourceName: pulumi.Input.fromValue(map['mdsResourceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mdsResourceName: pulumi.decodeInput(
+        map['mdsResourceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

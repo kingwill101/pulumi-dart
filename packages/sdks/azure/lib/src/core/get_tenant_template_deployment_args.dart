@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTenantTemplateDeployment.
 /// {@endtemplate}
 /// {@macro pulumi_core_get_tenant_template_deployment_get_tenant_template_deployment_args_doc}
-class GetTenantTemplateDeploymentArgs {
+class const GetTenantTemplateDeploymentArgs({
   /// The name of this Tenant Template Deployment.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetTenantTemplateDeploymentArgs].
-  /// [name] The name of this Tenant Template Deployment.
-  const GetTenantTemplateDeploymentArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetTenantTemplateDeploymentArgs.fromMap(Map<String, dynamic> map) {
-    return GetTenantTemplateDeploymentArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

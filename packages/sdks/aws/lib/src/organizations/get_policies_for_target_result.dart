@@ -1,27 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getPoliciesForTarget.
-class GetPoliciesForTargetResult {
-  final String? filter;
+class const GetPoliciesForTargetResult({
+  final String? filter,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// List of all the policy IDs found.
-  final List<String>? ids;
-  final String? targetId;
-
-  /// Creates a new [GetPoliciesForTargetResult].
-  /// [filter] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [ids] List of all the policy IDs found.
-  /// [targetId] Optional.
-  const GetPoliciesForTargetResult({
-    this.filter,
-    this.id,
-    this.ids,
-    this.targetId,
-  });
-
+  final List<String>? ids,
+  final String? targetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filter': ?filter,
@@ -31,12 +22,15 @@ class GetPoliciesForTargetResult {
     };
   }
 
-  factory GetPoliciesForTargetResult.fromMap(Map<String, dynamic> map) {
-    return GetPoliciesForTargetResult(
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ids: (() { final guardedValue = map['ids']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      targetId: (() { final guardedValue = map['targetId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filter: pulumi.decodeOptional(map['filter'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ids: pulumi.decodeOptional(
+        map['ids'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      targetId: pulumi.decodeOptional(map['targetId'], pulumi.decodeString),
     );
   }
 }

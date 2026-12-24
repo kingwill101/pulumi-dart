@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EvaluationJobInferenceConfigModelBedrockModelPerformanceConfig {
+class const EvaluationJobInferenceConfigModelBedrockModelPerformanceConfig({
   /// Whether to use the latency-optimized or standard version of the model. Valid values: `standard`, `optimized`.
-  final pulumi.Input<String?>? latency;
-
-  /// Creates a new [EvaluationJobInferenceConfigModelBedrockModelPerformanceConfig].
-  /// [latency] Whether to use the latency-optimized or standard version of the model. Valid values: `standard`, `optimized`.
-  const EvaluationJobInferenceConfigModelBedrockModelPerformanceConfig({
-    this.latency,
-  });
-
+  final pulumi.Input<String?>? latency,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'latency': ?latency,
-    };
+    return <String, dynamic>{'latency': ?latency};
   }
 
-  factory EvaluationJobInferenceConfigModelBedrockModelPerformanceConfig.fromMap(Map<String, dynamic> map) {
-    return EvaluationJobInferenceConfigModelBedrockModelPerformanceConfig(
-      latency: (() { final guardedValue = map['latency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      latency: pulumi.decodeOptionalInput(map['latency'], pulumi.decodeString),
     );
   }
 }

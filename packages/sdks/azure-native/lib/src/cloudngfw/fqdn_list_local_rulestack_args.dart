@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for FqdnListLocalRulestack.
 /// {@endtemplate}
 /// {@macro pulumi_cloudngfw_fqdn_list_local_rulestack_args_doc}
-class FqdnListLocalRulestackArgs {
+class const FqdnListLocalRulestackArgs({
   /// comment for this object
-  final pulumi.Input<String?>? auditComment;
+  final pulumi.Input<String?>? auditComment,
+
   /// fqdn object description
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// fqdn list
-  final pulumi.Input<List<String>> fqdnList;
+  required final pulumi.Input<List<String>> fqdnList,
+
   /// LocalRulestack resource name
-  final pulumi.Input<String> localRulestackName;
+  required final pulumi.Input<String> localRulestackName,
+
   /// fqdn list name
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [FqdnListLocalRulestackArgs].
-  /// [auditComment] comment for this object
-  /// [description] fqdn object description
-  /// [fqdnList] fqdn list
-  /// [localRulestackName] LocalRulestack resource name
-  /// [name] fqdn list name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const FqdnListLocalRulestackArgs({
-    this.auditComment,
-    this.description,
-    required this.fqdnList,
-    required this.localRulestackName,
-    this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'auditComment': ?auditComment,
@@ -47,14 +36,29 @@ class FqdnListLocalRulestackArgs {
     };
   }
 
-  factory FqdnListLocalRulestackArgs.fromMap(Map<String, dynamic> map) {
-    return FqdnListLocalRulestackArgs(
-      auditComment: (() { final guardedValue = map['auditComment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fqdnList: pulumi.Input.fromValue((map['fqdnList'] as List).cast<String>()),
-      localRulestackName: pulumi.Input.fromValue(map['localRulestackName'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      auditComment: pulumi.decodeOptionalInput(
+        map['auditComment'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      fqdnList: pulumi.decodeInput(
+        map['fqdnList'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      localRulestackName: pulumi.decodeInput(
+        map['localRulestackName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

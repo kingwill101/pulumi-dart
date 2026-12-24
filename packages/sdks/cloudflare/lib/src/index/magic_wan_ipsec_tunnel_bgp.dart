@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MagicWanIpsecTunnelBgp {
+class const MagicWanIpsecTunnelBgp({
   /// ASN used on the customer end of the BGP session
-  final pulumi.Input<int> customerAsn;
+  required final pulumi.Input<int> customerAsn,
+
   /// UUID of the BGP filter profile to apply to routes advertised by Cloudflare.
-  final pulumi.Input<String?>? exportFilterId;
+  final pulumi.Input<String?>? exportFilterId,
+
   /// Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table.
-  final pulumi.Input<List<String>?>? extraPrefixes;
+  final pulumi.Input<List<String>?>? extraPrefixes,
+
   /// UUID of the BGP filter profile to apply to routes advertised to Cloudflare.
-  final pulumi.Input<String?>? importFilterId;
+  final pulumi.Input<String?>? importFilterId,
+
   /// MD5 key to use for session authentication.
-  final pulumi.Input<String?>? md5Key;
-
-  /// Creates a new [MagicWanIpsecTunnelBgp].
-  /// [customerAsn] ASN used on the customer end of the BGP session
-  /// [exportFilterId] UUID of the BGP filter profile to apply to routes advertised by Cloudflare.
-  /// [extraPrefixes] Prefixes in this list will be advertised to the customer device, in addition to the routes in the Magic routing table.
-  /// [importFilterId] UUID of the BGP filter profile to apply to routes advertised to Cloudflare.
-  /// [md5Key] MD5 key to use for session authentication.
-  const MagicWanIpsecTunnelBgp({
-    required this.customerAsn,
-    this.exportFilterId,
-    this.extraPrefixes,
-    this.importFilterId,
-    this.md5Key,
-  });
-
+  final pulumi.Input<String?>? md5Key,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerAsn': customerAsn,
@@ -38,13 +28,22 @@ class MagicWanIpsecTunnelBgp {
     };
   }
 
-  factory MagicWanIpsecTunnelBgp.fromMap(Map<String, dynamic> map) {
-    return MagicWanIpsecTunnelBgp(
-      customerAsn: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['customerAsn'])),
-      exportFilterId: (() { final guardedValue = map['exportFilterId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      extraPrefixes: (() { final guardedValue = map['extraPrefixes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      importFilterId: (() { final guardedValue = map['importFilterId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      md5Key: (() { final guardedValue = map['md5Key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerAsn: pulumi.decodeInput(map['customerAsn'], pulumi.decodeInt),
+      exportFilterId: pulumi.decodeOptionalInput(
+        map['exportFilterId'],
+        pulumi.decodeString,
+      ),
+      extraPrefixes: pulumi.decodeOptionalInput(
+        map['extraPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      importFilterId: pulumi.decodeOptionalInput(
+        map['importFilterId'],
+        pulumi.decodeString,
+      ),
+      md5Key: pulumi.decodeOptionalInput(map['md5Key'], pulumi.decodeString),
     );
   }
 }

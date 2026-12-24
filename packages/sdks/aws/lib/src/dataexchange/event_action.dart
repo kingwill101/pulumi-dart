@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_action_action.dart';
 import 'event_action_args.dart';
 import 'event_action_event.dart';
@@ -241,15 +242,20 @@ class EventAction extends pulumi.CustomResource {
   /// Describes the action to take.
   /// Described in `action` Configuration Block below.
   late final pulumi.Output<EventActionAction> action;
+
   /// ARN of the event action.
   late final pulumi.Output<String> arn;
+
   /// Date and time when the resource was created.
   late final pulumi.Output<String> createdAt;
+
   /// Describes the event that triggers the `action`.
   /// Described in `event` Configuration Block below.
   late final pulumi.Output<EventActionEvent> event;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Data and time when the resource was last updated.
   late final pulumi.Output<String> updatedAt;
 
@@ -262,15 +268,23 @@ class EventAction extends pulumi.CustomResource {
     EventActionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dataexchange/eventAction:EventAction',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    action = registerOutput<EventActionAction>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventActionAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:dataexchange/eventAction:EventAction',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    action = registerOutput<EventActionAction>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventActionAction.fromMap),
+    );
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
-    event = registerOutput<EventActionEvent>('event', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventActionEvent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    event = registerOutput<EventActionEvent>(
+      'event',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventActionEvent.fromMap),
+    );
     region = registerOutput<String>('region');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -294,15 +308,23 @@ class EventAction extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dataexchange/eventAction:EventAction',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    action = registerOutput<EventActionAction>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventActionAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:dataexchange/eventAction:EventAction',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    action = registerOutput<EventActionAction>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventActionAction.fromMap),
+    );
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
-    event = registerOutput<EventActionEvent>('event', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventActionEvent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    event = registerOutput<EventActionEvent>(
+      'event',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventActionEvent.fromMap),
+    );
     region = registerOutput<String>('region');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -316,10 +338,18 @@ class EventAction extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    action = registerOutput<EventActionAction>('action', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventActionAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    action = registerOutput<EventActionAction>(
+      'action',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventActionAction.fromMap),
+    );
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
-    event = registerOutput<EventActionEvent>('event', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventActionEvent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    event = registerOutput<EventActionEvent>(
+      'event',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventActionEvent.fromMap),
+    );
     region = registerOutput<String>('region');
     updatedAt = registerOutput<String>('updatedAt');
   }

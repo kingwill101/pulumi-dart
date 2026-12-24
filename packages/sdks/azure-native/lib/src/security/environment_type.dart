@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of the environment data.
-enum EnvironmentType implements pulumi.PulumiEnum<String> {
+enum EnvironmentType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   awsAccount("AwsAccount"),
   gcpProject("GcpProject"),
   githubScope("GithubScope"),
@@ -10,16 +11,14 @@ enum EnvironmentType implements pulumi.PulumiEnum<String> {
   dockerHubOrganization("DockerHubOrganization"),
   jFrogArtifactory("JFrogArtifactory");
 
-  const EnvironmentType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnvironmentType fromValue(String value) {
-    for (final item in EnvironmentType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnvironmentType value: $value');
-  }
+  static EnvironmentType fromValue(String value) => switch (value) {
+    "AwsAccount" => .awsAccount,
+    "GcpProject" => .gcpProject,
+    "GithubScope" => .githubScope,
+    "AzureDevOpsScope" => .azureDevOpsScope,
+    "GitlabScope" => .gitlabScope,
+    "DockerHubOrganization" => .dockerHubOrganization,
+    "JFrogArtifactory" => .jFrogArtifactory,
+    _ => throw ArgumentError('Unknown EnvironmentType value: $value'),
+  };
 }

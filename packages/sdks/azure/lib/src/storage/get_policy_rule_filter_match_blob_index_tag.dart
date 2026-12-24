@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPolicyRuleFilterMatchBlobIndexTag {
+class const GetPolicyRuleFilterMatchBlobIndexTag({
   /// The filter tag name used for tag based filtering for blob objects.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The comparison operator which is used for object comparison and filtering. Possible value is `==`. Defaults to `==`.
-  final pulumi.Input<String> operation;
+  required final pulumi.Input<String> operation,
+
   /// The filter tag value used for tag based filtering for blob objects.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetPolicyRuleFilterMatchBlobIndexTag].
-  /// [name] The filter tag name used for tag based filtering for blob objects.
-  /// [operation] The comparison operator which is used for object comparison and filtering. Possible value is `==`. Defaults to `==`.
-  /// [value] The filter tag value used for tag based filtering for blob objects.
-  const GetPolicyRuleFilterMatchBlobIndexTag({
-    required this.name,
-    required this.operation,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -28,11 +20,11 @@ class GetPolicyRuleFilterMatchBlobIndexTag {
     };
   }
 
-  factory GetPolicyRuleFilterMatchBlobIndexTag.fromMap(Map<String, dynamic> map) {
-    return GetPolicyRuleFilterMatchBlobIndexTag(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      operation: pulumi.Input.fromValue(map['operation'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      operation: pulumi.decodeInput(map['operation'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

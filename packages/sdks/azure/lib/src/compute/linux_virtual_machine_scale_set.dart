@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'linux_virtual_machine_scale_set_additional_capabilities.dart';
 import 'linux_virtual_machine_scale_set_admin_ssh_key.dart';
 import 'linux_virtual_machine_scale_set_args.dart';
@@ -539,155 +540,221 @@ import 'linux_virtual_machine_scale_set_termination_notification.dart';
 /// ```
 class LinuxVirtualMachineScaleSet extends pulumi.CustomResource {
   /// An `additionalCapabilities` block as defined below.
-  late final pulumi.Output<LinuxVirtualMachineScaleSetAdditionalCapabilities?> additionalCapabilities;
+  late final pulumi.Output<LinuxVirtualMachineScaleSetAdditionalCapabilities?>
+  additionalCapabilities;
+
   /// The Password which should be used for the local-administrator on this Virtual Machine. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** When an `adminPassword` is specified `disablePasswordAuthentication` must be set to `false`.
   ///
   /// &gt; **Note:** One of either `adminPassword` or `adminSshKey` must be specified.
   late final pulumi.Output<String?> adminPassword;
+
   /// One or more `adminSshKey` blocks as defined below.
   ///
   /// &gt; **Note:** One of either `adminPassword` or `adminSshKey` must be specified.
-  late final pulumi.Output<List<LinuxVirtualMachineScaleSetAdminSshKey>?> adminSshKeys;
+  late final pulumi.Output<List<LinuxVirtualMachineScaleSetAdminSshKey>?>
+  adminSshKeys;
+
   /// The username of the local administrator on each Virtual Machine Scale Set instance. Changing this forces a new resource to be created.
   late final pulumi.Output<String> adminUsername;
+
   /// An `automaticInstanceRepair` block as defined below. To enable the automatic instance repair, this Virtual Machine Scale Set must have a valid `healthProbeId` or an [Application Health Extension](https://docs.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-health-extension).
   ///
   /// &gt; **Note:** For more information about Automatic Instance Repair, please refer to the [product documentation](https://docs.microsoft.com/azure/virtual-machine-scale-sets/virtual-machine-scale-sets-automatic-instance-repairs).
-  late final pulumi.Output<LinuxVirtualMachineScaleSetAutomaticInstanceRepair> automaticInstanceRepair;
+  late final pulumi.Output<LinuxVirtualMachineScaleSetAutomaticInstanceRepair>
+  automaticInstanceRepair;
+
   /// An `automaticOsUpgradePolicy` block as defined below. This can only be specified when `upgradeMode` is set to either `Automatic` or `Rolling`.
-  late final pulumi.Output<LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy?> automaticOsUpgradePolicy;
+  late final pulumi.Output<LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy?>
+  automaticOsUpgradePolicy;
+
   /// A `bootDiagnostics` block as defined below.
-  late final pulumi.Output<LinuxVirtualMachineScaleSetBootDiagnostics?> bootDiagnostics;
+  late final pulumi.Output<LinuxVirtualMachineScaleSetBootDiagnostics?>
+  bootDiagnostics;
+
   /// Specifies the ID of the Capacity Reservation Group which the Virtual Machine Scale Set should be allocated to. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** `capacityReservationGroupId` cannot be used with `proximityPlacementGroupId`
   ///
   /// &gt; **Note:** `singlePlacementGroup` must be set to `false` when `capacityReservationGroupId` is specified.
   late final pulumi.Output<String?> capacityReservationGroupId;
+
   /// The prefix which should be used for the name of the Virtual Machines in this Scale Set. If unspecified this defaults to the value for the `name` field. If the value of the `name` field is not a valid `computerNamePrefix`, then you must specify `computerNamePrefix`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> computerNamePrefix;
+
   /// The Base64-Encoded Custom Data which should be used for this Virtual Machine Scale Set.
   ///
   /// &gt; **Note:** When Custom Data has been configured, it's not possible to remove it without tainting the Virtual Machine Scale Set, due to a limitation of the Azure API.
   late final pulumi.Output<String?> customData;
+
   /// One or more `dataDisk` blocks as defined below.
-  late final pulumi.Output<List<LinuxVirtualMachineScaleSetDataDisk>?> dataDisks;
+  late final pulumi.Output<List<LinuxVirtualMachineScaleSetDataDisk>?>
+  dataDisks;
+
   /// Should Password Authentication be disabled on this Virtual Machine Scale Set? Defaults to `true`.
   ///
   /// &gt; **Note:** In general we'd recommend using SSH Keys for authentication rather than Passwords - but there's tradeoff's to each - please [see this thread for more information](https://security.stackexchange.com/questions/69407/why-is-using-an-ssh-key-more-secure-than-using-passwords).
   ///
   /// &gt; **Note:** When a `adminPassword` is specified `disablePasswordAuthentication` must be set to `false`.
   late final pulumi.Output<bool?> disablePasswordAuthentication;
+
   /// Should Virtual Machine Extensions be run on Overprovisioned Virtual Machines in the Scale Set? Defaults to `false`.
   late final pulumi.Output<bool?> doNotRunExtensionsOnOverprovisionedMachines;
+
   /// Specifies the Edge Zone within the Azure Region where this Linux Virtual Machine Scale Set should exist. Changing this forces a new Linux Virtual Machine Scale Set to be created.
   late final pulumi.Output<String?> edgeZone;
+
   /// Should all of the disks (including the temp disk) attached to this Virtual Machine be encrypted by enabling Encryption at Host?
   late final pulumi.Output<bool?> encryptionAtHostEnabled;
+
   /// Specifies the eviction policy for Virtual Machines in this Scale Set. Possible values are `Deallocate` and `Delete`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** This can only be configured when `priority` is set to `Spot`.
   late final pulumi.Output<String?> evictionPolicy;
+
   /// Should extension operations be allowed on the Virtual Machine Scale Set? Possible values are `true` or `false`. Defaults to `true`. Changing this forces a new Linux Virtual Machine Scale Set to be created.
   ///
   /// &gt; **Note:** `extensionOperationsEnabled` may only be set to `false` if there are no extensions defined in the `extension` field.
   late final pulumi.Output<bool?> extensionOperationsEnabled;
+
   /// One or more `extension` blocks as defined below
-  late final pulumi.Output<List<LinuxVirtualMachineScaleSetExtension>> extensions;
+  late final pulumi.Output<List<LinuxVirtualMachineScaleSetExtension>>
+  extensions;
+
   /// Specifies the duration allocated for all extensions to start. The time duration should be between `15` minutes and `120` minutes (inclusive) and should be specified in ISO 8601 format. Defaults to `PT1H30M`.
   late final pulumi.Output<String?> extensionsTimeBudget;
+
   /// One or more `galleryApplication` blocks as defined below.
-  late final pulumi.Output<List<LinuxVirtualMachineScaleSetGalleryApplication>?> galleryApplications;
+  late final pulumi.Output<List<LinuxVirtualMachineScaleSetGalleryApplication>?>
+  galleryApplications;
+
   /// The ID of a Load Balancer Probe which should be used to determine the health of an instance. This is Required and can only be specified when `upgradeMode` is set to `Automatic` or `Rolling`.
   late final pulumi.Output<String?> healthProbeId;
+
   /// Specifies the ID of the dedicated host group that the virtual machine scale set resides in. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> hostGroupId;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<LinuxVirtualMachineScaleSetIdentity?> identity;
+
   /// The number of Virtual Machines in the Scale Set. Defaults to `0`.
   ///
   /// &gt; **NOTE:** If you're using AutoScaling, you may wish to use [`Ignore Changes` functionality](https://www.pulumi.com/docs/intro/concepts/programming-model/#ignorechanges) to ignore changes to this field.
   late final pulumi.Output<int?> instances;
+
   /// The Azure location where the Linux Virtual Machine Scale Set should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The maximum price you're willing to pay for each Virtual Machine in this Scale Set, in US Dollars; which must be greater than the current spot price. If this bid price falls below the current spot price the Virtual Machines in the Scale Set will be evicted using the `evictionPolicy`. Defaults to `-1`, which means that each Virtual Machine in this Scale Set should not be evicted for price reasons.
   ///
   /// &gt; **Note:** This can only be configured when `priority` is set to `Spot`.
   late final pulumi.Output<double?> maxBidPrice;
+
   /// The name of the Linux Virtual Machine Scale Set. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `networkInterface` blocks as defined below.
-  late final pulumi.Output<List<LinuxVirtualMachineScaleSetNetworkInterface>> networkInterfaces;
+  late final pulumi.Output<List<LinuxVirtualMachineScaleSetNetworkInterface>>
+  networkInterfaces;
+
   /// An `osDisk` block as defined below.
   late final pulumi.Output<LinuxVirtualMachineScaleSetOsDisk> osDisk;
+
   /// Should Azure over-provision Virtual Machines in this Scale Set? This means that multiple Virtual Machines will be provisioned and Azure will keep the instances which become available first - which improves provisioning success rates and improves deployment time. You're not billed for these over-provisioned VM's and they don't count towards the Subscription Quota. Defaults to `true`.
   late final pulumi.Output<bool?> overprovision;
+
   /// A `plan` block as defined below. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** When using an image from Azure Marketplace a `plan` must be specified.
   late final pulumi.Output<LinuxVirtualMachineScaleSetPlan?> plan;
+
   /// Specifies the number of fault domains that are used by this Linux Virtual Machine Scale Set. Changing this forces a new resource to be created.
   late final pulumi.Output<int> platformFaultDomainCount;
+
   /// The Priority of this Virtual Machine Scale Set. Possible values are `Regular` and `Spot`. Defaults to `Regular`. Changing this value forces a new resource.
   ///
   /// &gt; **Note:** When `priority` is set to `Spot` an `evictionPolicy` must be specified.
   late final pulumi.Output<String?> priority;
+
   /// Should the Azure VM Agent be provisioned on each Virtual Machine in the Scale Set? Defaults to `true`. Changing this value forces a new resource to be created.
   late final pulumi.Output<bool?> provisionVmAgent;
+
   /// The ID of the Proximity Placement Group in which the Virtual Machine Scale Set should be assigned to. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> proximityPlacementGroupId;
+
   /// Should resilient VM creation be enabled? When enabled, the service will attempt to create VMs in alternative fault domains or zones if the primary location fails during creation. Defaults to `false`.
   ///
   /// &gt; **Note:** `resilientVmCreationEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
   late final pulumi.Output<bool?> resilientVmCreationEnabled;
+
   /// Should resilient VM deletion be enabled? When enabled, the service will use a more resilient deletion process that attempts to gracefully handle failures during VM termination. Defaults to `false`.
   ///
   /// &gt; **Note:** `resilientVmDeletionEnabled` is currently not supported in the `austriaeast`, `belgiumcentral`, `centraluseuap`, `chilecentral`, `indonesiacentral`, `israelnorthwest`, `malaysiawest`, `mexicocentral`, `newzealandnorth`, `southcentralus2`, `southindia`, `southeastus3`, `southwestus`, `eastasia`, `eastus`, `southcentralus`, `southeastasia`, and `westeurope` regions.
   late final pulumi.Output<bool?> resilientVmDeletionEnabled;
+
   /// The name of the Resource Group in which the Linux Virtual Machine Scale Set should be exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `rollingUpgradePolicy` block as defined below. This is Required and can only be specified when `upgradeMode` is set to `Automatic` or `Rolling`. Changing this forces a new resource to be created.
-  late final pulumi.Output<LinuxVirtualMachineScaleSetRollingUpgradePolicy?> rollingUpgradePolicy;
+  late final pulumi.Output<LinuxVirtualMachineScaleSetRollingUpgradePolicy?>
+  rollingUpgradePolicy;
+
   /// A `scaleIn` block as defined below.
   late final pulumi.Output<LinuxVirtualMachineScaleSetScaleIn?> scaleIn;
+
   /// One or more `secret` blocks as defined below.
   late final pulumi.Output<List<LinuxVirtualMachineScaleSetSecret>?> secrets;
+
   /// Specifies whether secure boot should be enabled on the virtual machine. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> secureBootEnabled;
+
   /// Should this Virtual Machine Scale Set be limited to a Single Placement Group, which means the number of instances will be capped at 100 Virtual Machines. Defaults to `true`.
   late final pulumi.Output<bool?> singlePlacementGroup;
+
   /// The Virtual Machine SKU for the Scale Set, such as `Standard_D4_v5`.
   late final pulumi.Output<String> sku;
+
   /// The ID of an Image which each Virtual Machine in this Scale Set should be based on. Possible Image ID types include `Image ID`, `Shared Image ID`, `Shared Image Version ID`, `Community Gallery Image ID`, `Community Gallery Image Version ID`, `Shared Gallery Image ID` and `Shared Gallery Image Version ID`.
   ///
   /// &gt; **Note:** One of either `sourceImageId` or `sourceImageReference` must be set.
   late final pulumi.Output<String?> sourceImageId;
+
   /// A `sourceImageReference` block as defined below.
   ///
   /// &gt; **Note:** One of either `sourceImageId` or `sourceImageReference` must be set.
-  late final pulumi.Output<LinuxVirtualMachineScaleSetSourceImageReference?> sourceImageReference;
+  late final pulumi.Output<LinuxVirtualMachineScaleSetSourceImageReference?>
+  sourceImageReference;
+
   /// A `spotRestore` block as defined below.
   late final pulumi.Output<LinuxVirtualMachineScaleSetSpotRestore> spotRestore;
+
   /// A mapping of tags which should be assigned to this Virtual Machine Scale Set.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A `terminationNotification` block as defined below.
-  late final pulumi.Output<LinuxVirtualMachineScaleSetTerminationNotification> terminationNotification;
+  late final pulumi.Output<LinuxVirtualMachineScaleSetTerminationNotification>
+  terminationNotification;
+
   /// The Unique ID for this Linux Virtual Machine Scale Set.
   late final pulumi.Output<String> uniqueId;
+
   /// Specifies how Upgrades (e.g. changing the Image/SKU) should be performed to Virtual Machine Instances. Possible values are `Automatic`, `Manual` and `Rolling`. Defaults to `Manual`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** If rolling upgrades are configured and running on a Linux Virtual Machine Scale Set, they will be cancelled when Terraform tries to destroy the resource.
   late final pulumi.Output<String?> upgradeMode;
+
   /// The Base64-Encoded User Data which should be used for this Virtual Machine Scale Set.
   late final pulumi.Output<String?> userData;
+
   /// Specifies whether vTPM should be enabled on the virtual machine. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> vtpmEnabled;
+
   /// Should the Virtual Machines in this Scale Set be strictly evenly distributed across Availability Zones? Defaults to `false`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** This can only be set to `true` when one or more `zones` are configured.
   late final pulumi.Output<bool?> zoneBalance;
+
   /// Specifies a list of Availability Zones in which this Linux Virtual Machine Scale Set should be located.
   ///
   /// &gt; **Note:** Updating `zones` to remove an existing zone forces a new Virtual Machine Scale Set to be created.
@@ -702,67 +769,229 @@ class LinuxVirtualMachineScaleSet extends pulumi.CustomResource {
     LinuxVirtualMachineScaleSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/linuxVirtualMachineScaleSet:LinuxVirtualMachineScaleSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['adminPassword', 'customData'],
-        ) {
-    additionalCapabilities = registerOutput<LinuxVirtualMachineScaleSetAdditionalCapabilities?>('additionalCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetAdditionalCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:compute/linuxVirtualMachineScaleSet:LinuxVirtualMachineScaleSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['adminPassword', 'customData'],
+       ) {
+    additionalCapabilities =
+        registerOutput<LinuxVirtualMachineScaleSetAdditionalCapabilities?>(
+          'additionalCapabilities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetAdditionalCapabilities.fromMap,
+          ),
+        );
     adminPassword = registerOutput<String?>('adminPassword', isSecret: true);
-    adminSshKeys = registerOutput<List<LinuxVirtualMachineScaleSetAdminSshKey>?>('adminSshKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetAdminSshKey>(guardedValue, (value) => LinuxVirtualMachineScaleSetAdminSshKey.fromMap((value as Map).cast<String, dynamic>())); });
+    adminSshKeys =
+        registerOutput<List<LinuxVirtualMachineScaleSetAdminSshKey>?>(
+          'adminSshKeys',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LinuxVirtualMachineScaleSetAdminSshKey.fromMap,
+            ),
+          ),
+        );
     adminUsername = registerOutput<String>('adminUsername');
-    automaticInstanceRepair = registerOutput<LinuxVirtualMachineScaleSetAutomaticInstanceRepair>('automaticInstanceRepair', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetAutomaticInstanceRepair.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automaticOsUpgradePolicy = registerOutput<LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy?>('automaticOsUpgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bootDiagnostics = registerOutput<LinuxVirtualMachineScaleSetBootDiagnostics?>('bootDiagnostics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetBootDiagnostics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    capacityReservationGroupId = registerOutput<String?>('capacityReservationGroupId');
+    automaticInstanceRepair =
+        registerOutput<LinuxVirtualMachineScaleSetAutomaticInstanceRepair>(
+          'automaticInstanceRepair',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetAutomaticInstanceRepair.fromMap,
+          ),
+        );
+    automaticOsUpgradePolicy =
+        registerOutput<LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy?>(
+          'automaticOsUpgradePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy.fromMap,
+          ),
+        );
+    bootDiagnostics =
+        registerOutput<LinuxVirtualMachineScaleSetBootDiagnostics?>(
+          'bootDiagnostics',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetBootDiagnostics.fromMap,
+          ),
+        );
+    capacityReservationGroupId = registerOutput<String?>(
+      'capacityReservationGroupId',
+    );
     computerNamePrefix = registerOutput<String>('computerNamePrefix');
     customData = registerOutput<String?>('customData', isSecret: true);
-    dataDisks = registerOutput<List<LinuxVirtualMachineScaleSetDataDisk>?>('dataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetDataDisk>(guardedValue, (value) => LinuxVirtualMachineScaleSetDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    disablePasswordAuthentication = registerOutput<bool?>('disablePasswordAuthentication');
-    doNotRunExtensionsOnOverprovisionedMachines = registerOutput<bool?>('doNotRunExtensionsOnOverprovisionedMachines');
+    dataDisks = registerOutput<List<LinuxVirtualMachineScaleSetDataDisk>?>(
+      'dataDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxVirtualMachineScaleSetDataDisk.fromMap,
+        ),
+      ),
+    );
+    disablePasswordAuthentication = registerOutput<bool?>(
+      'disablePasswordAuthentication',
+    );
+    doNotRunExtensionsOnOverprovisionedMachines = registerOutput<bool?>(
+      'doNotRunExtensionsOnOverprovisionedMachines',
+    );
     edgeZone = registerOutput<String?>('edgeZone');
     encryptionAtHostEnabled = registerOutput<bool?>('encryptionAtHostEnabled');
     evictionPolicy = registerOutput<String?>('evictionPolicy');
-    extensionOperationsEnabled = registerOutput<bool?>('extensionOperationsEnabled');
-    extensions = registerOutput<List<LinuxVirtualMachineScaleSetExtension>>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetExtension>(guardedValue, (value) => LinuxVirtualMachineScaleSetExtension.fromMap((value as Map).cast<String, dynamic>())); });
+    extensionOperationsEnabled = registerOutput<bool?>(
+      'extensionOperationsEnabled',
+    );
+    extensions = registerOutput<List<LinuxVirtualMachineScaleSetExtension>>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxVirtualMachineScaleSetExtension.fromMap,
+        ),
+      ),
+    );
     extensionsTimeBudget = registerOutput<String?>('extensionsTimeBudget');
-    galleryApplications = registerOutput<List<LinuxVirtualMachineScaleSetGalleryApplication>?>('galleryApplications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetGalleryApplication>(guardedValue, (value) => LinuxVirtualMachineScaleSetGalleryApplication.fromMap((value as Map).cast<String, dynamic>())); });
+    galleryApplications =
+        registerOutput<List<LinuxVirtualMachineScaleSetGalleryApplication>?>(
+          'galleryApplications',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LinuxVirtualMachineScaleSetGalleryApplication.fromMap,
+            ),
+          ),
+        );
     healthProbeId = registerOutput<String?>('healthProbeId');
     hostGroupId = registerOutput<String?>('hostGroupId');
-    identity = registerOutput<LinuxVirtualMachineScaleSetIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<LinuxVirtualMachineScaleSetIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxVirtualMachineScaleSetIdentity.fromMap,
+      ),
+    );
     instances = registerOutput<int?>('instances');
     location = registerOutput<String>('location');
     maxBidPrice = registerOutput<double?>('maxBidPrice');
     this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<LinuxVirtualMachineScaleSetNetworkInterface>>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetNetworkInterface>(guardedValue, (value) => LinuxVirtualMachineScaleSetNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    osDisk = registerOutput<LinuxVirtualMachineScaleSetOsDisk>('osDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetOsDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkInterfaces =
+        registerOutput<List<LinuxVirtualMachineScaleSetNetworkInterface>>(
+          'networkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LinuxVirtualMachineScaleSetNetworkInterface.fromMap,
+            ),
+          ),
+        );
+    osDisk = registerOutput<LinuxVirtualMachineScaleSetOsDisk>(
+      'osDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxVirtualMachineScaleSetOsDisk.fromMap,
+      ),
+    );
     overprovision = registerOutput<bool?>('overprovision');
-    plan = registerOutput<LinuxVirtualMachineScaleSetPlan?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    plan = registerOutput<LinuxVirtualMachineScaleSetPlan?>(
+      'plan',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxVirtualMachineScaleSetPlan.fromMap,
+      ),
+    );
     platformFaultDomainCount = registerOutput<int>('platformFaultDomainCount');
     priority = registerOutput<String?>('priority');
     provisionVmAgent = registerOutput<bool?>('provisionVmAgent');
-    proximityPlacementGroupId = registerOutput<String?>('proximityPlacementGroupId');
-    resilientVmCreationEnabled = registerOutput<bool?>('resilientVmCreationEnabled');
-    resilientVmDeletionEnabled = registerOutput<bool?>('resilientVmDeletionEnabled');
+    proximityPlacementGroupId = registerOutput<String?>(
+      'proximityPlacementGroupId',
+    );
+    resilientVmCreationEnabled = registerOutput<bool?>(
+      'resilientVmCreationEnabled',
+    );
+    resilientVmDeletionEnabled = registerOutput<bool?>(
+      'resilientVmDeletionEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rollingUpgradePolicy = registerOutput<LinuxVirtualMachineScaleSetRollingUpgradePolicy?>('rollingUpgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetRollingUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scaleIn = registerOutput<LinuxVirtualMachineScaleSetScaleIn?>('scaleIn', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetScaleIn.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secrets = registerOutput<List<LinuxVirtualMachineScaleSetSecret>?>('secrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetSecret>(guardedValue, (value) => LinuxVirtualMachineScaleSetSecret.fromMap((value as Map).cast<String, dynamic>())); });
+    rollingUpgradePolicy =
+        registerOutput<LinuxVirtualMachineScaleSetRollingUpgradePolicy?>(
+          'rollingUpgradePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetRollingUpgradePolicy.fromMap,
+          ),
+        );
+    scaleIn = registerOutput<LinuxVirtualMachineScaleSetScaleIn?>(
+      'scaleIn',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxVirtualMachineScaleSetScaleIn.fromMap,
+      ),
+    );
+    secrets = registerOutput<List<LinuxVirtualMachineScaleSetSecret>?>(
+      'secrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxVirtualMachineScaleSetSecret.fromMap,
+        ),
+      ),
+    );
     secureBootEnabled = registerOutput<bool?>('secureBootEnabled');
     singlePlacementGroup = registerOutput<bool?>('singlePlacementGroup');
     sku = registerOutput<String>('sku');
     sourceImageId = registerOutput<String?>('sourceImageId');
-    sourceImageReference = registerOutput<LinuxVirtualMachineScaleSetSourceImageReference?>('sourceImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetSourceImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spotRestore = registerOutput<LinuxVirtualMachineScaleSetSpotRestore>('spotRestore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetSpotRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    terminationNotification = registerOutput<LinuxVirtualMachineScaleSetTerminationNotification>('terminationNotification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetTerminationNotification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceImageReference =
+        registerOutput<LinuxVirtualMachineScaleSetSourceImageReference?>(
+          'sourceImageReference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetSourceImageReference.fromMap,
+          ),
+        );
+    spotRestore = registerOutput<LinuxVirtualMachineScaleSetSpotRestore>(
+      'spotRestore',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxVirtualMachineScaleSetSpotRestore.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    terminationNotification =
+        registerOutput<LinuxVirtualMachineScaleSetTerminationNotification>(
+          'terminationNotification',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetTerminationNotification.fromMap,
+          ),
+        );
     uniqueId = registerOutput<String>('uniqueId');
     upgradeMode = registerOutput<String?>('upgradeMode');
     userData = registerOutput<String?>('userData');
     vtpmEnabled = registerOutput<bool?>('vtpmEnabled');
     zoneBalance = registerOutput<bool?>('zoneBalance');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [LinuxVirtualMachineScaleSet] resource's state with the given [name] and [id].
@@ -784,66 +1013,228 @@ class LinuxVirtualMachineScaleSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/linuxVirtualMachineScaleSet:LinuxVirtualMachineScaleSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalCapabilities = registerOutput<LinuxVirtualMachineScaleSetAdditionalCapabilities?>('additionalCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetAdditionalCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:compute/linuxVirtualMachineScaleSet:LinuxVirtualMachineScaleSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalCapabilities =
+        registerOutput<LinuxVirtualMachineScaleSetAdditionalCapabilities?>(
+          'additionalCapabilities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetAdditionalCapabilities.fromMap,
+          ),
+        );
     adminPassword = registerOutput<String?>('adminPassword', isSecret: true);
-    adminSshKeys = registerOutput<List<LinuxVirtualMachineScaleSetAdminSshKey>?>('adminSshKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetAdminSshKey>(guardedValue, (value) => LinuxVirtualMachineScaleSetAdminSshKey.fromMap((value as Map).cast<String, dynamic>())); });
+    adminSshKeys =
+        registerOutput<List<LinuxVirtualMachineScaleSetAdminSshKey>?>(
+          'adminSshKeys',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LinuxVirtualMachineScaleSetAdminSshKey.fromMap,
+            ),
+          ),
+        );
     adminUsername = registerOutput<String>('adminUsername');
-    automaticInstanceRepair = registerOutput<LinuxVirtualMachineScaleSetAutomaticInstanceRepair>('automaticInstanceRepair', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetAutomaticInstanceRepair.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automaticOsUpgradePolicy = registerOutput<LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy?>('automaticOsUpgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bootDiagnostics = registerOutput<LinuxVirtualMachineScaleSetBootDiagnostics?>('bootDiagnostics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetBootDiagnostics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    capacityReservationGroupId = registerOutput<String?>('capacityReservationGroupId');
+    automaticInstanceRepair =
+        registerOutput<LinuxVirtualMachineScaleSetAutomaticInstanceRepair>(
+          'automaticInstanceRepair',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetAutomaticInstanceRepair.fromMap,
+          ),
+        );
+    automaticOsUpgradePolicy =
+        registerOutput<LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy?>(
+          'automaticOsUpgradePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy.fromMap,
+          ),
+        );
+    bootDiagnostics =
+        registerOutput<LinuxVirtualMachineScaleSetBootDiagnostics?>(
+          'bootDiagnostics',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetBootDiagnostics.fromMap,
+          ),
+        );
+    capacityReservationGroupId = registerOutput<String?>(
+      'capacityReservationGroupId',
+    );
     computerNamePrefix = registerOutput<String>('computerNamePrefix');
     customData = registerOutput<String?>('customData', isSecret: true);
-    dataDisks = registerOutput<List<LinuxVirtualMachineScaleSetDataDisk>?>('dataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetDataDisk>(guardedValue, (value) => LinuxVirtualMachineScaleSetDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    disablePasswordAuthentication = registerOutput<bool?>('disablePasswordAuthentication');
-    doNotRunExtensionsOnOverprovisionedMachines = registerOutput<bool?>('doNotRunExtensionsOnOverprovisionedMachines');
+    dataDisks = registerOutput<List<LinuxVirtualMachineScaleSetDataDisk>?>(
+      'dataDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxVirtualMachineScaleSetDataDisk.fromMap,
+        ),
+      ),
+    );
+    disablePasswordAuthentication = registerOutput<bool?>(
+      'disablePasswordAuthentication',
+    );
+    doNotRunExtensionsOnOverprovisionedMachines = registerOutput<bool?>(
+      'doNotRunExtensionsOnOverprovisionedMachines',
+    );
     edgeZone = registerOutput<String?>('edgeZone');
     encryptionAtHostEnabled = registerOutput<bool?>('encryptionAtHostEnabled');
     evictionPolicy = registerOutput<String?>('evictionPolicy');
-    extensionOperationsEnabled = registerOutput<bool?>('extensionOperationsEnabled');
-    extensions = registerOutput<List<LinuxVirtualMachineScaleSetExtension>>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetExtension>(guardedValue, (value) => LinuxVirtualMachineScaleSetExtension.fromMap((value as Map).cast<String, dynamic>())); });
+    extensionOperationsEnabled = registerOutput<bool?>(
+      'extensionOperationsEnabled',
+    );
+    extensions = registerOutput<List<LinuxVirtualMachineScaleSetExtension>>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxVirtualMachineScaleSetExtension.fromMap,
+        ),
+      ),
+    );
     extensionsTimeBudget = registerOutput<String?>('extensionsTimeBudget');
-    galleryApplications = registerOutput<List<LinuxVirtualMachineScaleSetGalleryApplication>?>('galleryApplications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetGalleryApplication>(guardedValue, (value) => LinuxVirtualMachineScaleSetGalleryApplication.fromMap((value as Map).cast<String, dynamic>())); });
+    galleryApplications =
+        registerOutput<List<LinuxVirtualMachineScaleSetGalleryApplication>?>(
+          'galleryApplications',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LinuxVirtualMachineScaleSetGalleryApplication.fromMap,
+            ),
+          ),
+        );
     healthProbeId = registerOutput<String?>('healthProbeId');
     hostGroupId = registerOutput<String?>('hostGroupId');
-    identity = registerOutput<LinuxVirtualMachineScaleSetIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<LinuxVirtualMachineScaleSetIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxVirtualMachineScaleSetIdentity.fromMap,
+      ),
+    );
     instances = registerOutput<int?>('instances');
     location = registerOutput<String>('location');
     maxBidPrice = registerOutput<double?>('maxBidPrice');
     this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<LinuxVirtualMachineScaleSetNetworkInterface>>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetNetworkInterface>(guardedValue, (value) => LinuxVirtualMachineScaleSetNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    osDisk = registerOutput<LinuxVirtualMachineScaleSetOsDisk>('osDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetOsDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkInterfaces =
+        registerOutput<List<LinuxVirtualMachineScaleSetNetworkInterface>>(
+          'networkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LinuxVirtualMachineScaleSetNetworkInterface.fromMap,
+            ),
+          ),
+        );
+    osDisk = registerOutput<LinuxVirtualMachineScaleSetOsDisk>(
+      'osDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxVirtualMachineScaleSetOsDisk.fromMap,
+      ),
+    );
     overprovision = registerOutput<bool?>('overprovision');
-    plan = registerOutput<LinuxVirtualMachineScaleSetPlan?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    plan = registerOutput<LinuxVirtualMachineScaleSetPlan?>(
+      'plan',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxVirtualMachineScaleSetPlan.fromMap,
+      ),
+    );
     platformFaultDomainCount = registerOutput<int>('platformFaultDomainCount');
     priority = registerOutput<String?>('priority');
     provisionVmAgent = registerOutput<bool?>('provisionVmAgent');
-    proximityPlacementGroupId = registerOutput<String?>('proximityPlacementGroupId');
-    resilientVmCreationEnabled = registerOutput<bool?>('resilientVmCreationEnabled');
-    resilientVmDeletionEnabled = registerOutput<bool?>('resilientVmDeletionEnabled');
+    proximityPlacementGroupId = registerOutput<String?>(
+      'proximityPlacementGroupId',
+    );
+    resilientVmCreationEnabled = registerOutput<bool?>(
+      'resilientVmCreationEnabled',
+    );
+    resilientVmDeletionEnabled = registerOutput<bool?>(
+      'resilientVmDeletionEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rollingUpgradePolicy = registerOutput<LinuxVirtualMachineScaleSetRollingUpgradePolicy?>('rollingUpgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetRollingUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scaleIn = registerOutput<LinuxVirtualMachineScaleSetScaleIn?>('scaleIn', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetScaleIn.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secrets = registerOutput<List<LinuxVirtualMachineScaleSetSecret>?>('secrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetSecret>(guardedValue, (value) => LinuxVirtualMachineScaleSetSecret.fromMap((value as Map).cast<String, dynamic>())); });
+    rollingUpgradePolicy =
+        registerOutput<LinuxVirtualMachineScaleSetRollingUpgradePolicy?>(
+          'rollingUpgradePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetRollingUpgradePolicy.fromMap,
+          ),
+        );
+    scaleIn = registerOutput<LinuxVirtualMachineScaleSetScaleIn?>(
+      'scaleIn',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxVirtualMachineScaleSetScaleIn.fromMap,
+      ),
+    );
+    secrets = registerOutput<List<LinuxVirtualMachineScaleSetSecret>?>(
+      'secrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxVirtualMachineScaleSetSecret.fromMap,
+        ),
+      ),
+    );
     secureBootEnabled = registerOutput<bool?>('secureBootEnabled');
     singlePlacementGroup = registerOutput<bool?>('singlePlacementGroup');
     sku = registerOutput<String>('sku');
     sourceImageId = registerOutput<String?>('sourceImageId');
-    sourceImageReference = registerOutput<LinuxVirtualMachineScaleSetSourceImageReference?>('sourceImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetSourceImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spotRestore = registerOutput<LinuxVirtualMachineScaleSetSpotRestore>('spotRestore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetSpotRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    terminationNotification = registerOutput<LinuxVirtualMachineScaleSetTerminationNotification>('terminationNotification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetTerminationNotification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceImageReference =
+        registerOutput<LinuxVirtualMachineScaleSetSourceImageReference?>(
+          'sourceImageReference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetSourceImageReference.fromMap,
+          ),
+        );
+    spotRestore = registerOutput<LinuxVirtualMachineScaleSetSpotRestore>(
+      'spotRestore',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxVirtualMachineScaleSetSpotRestore.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    terminationNotification =
+        registerOutput<LinuxVirtualMachineScaleSetTerminationNotification>(
+          'terminationNotification',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetTerminationNotification.fromMap,
+          ),
+        );
     uniqueId = registerOutput<String>('uniqueId');
     upgradeMode = registerOutput<String?>('upgradeMode');
     userData = registerOutput<String?>('userData');
     vtpmEnabled = registerOutput<bool?>('vtpmEnabled');
     zoneBalance = registerOutput<bool?>('zoneBalance');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LinuxVirtualMachineScaleSet] resource.
@@ -853,63 +1244,225 @@ class LinuxVirtualMachineScaleSet extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['adminPassword', 'customData'],
+        additionalSecretOutputs: const ['adminPassword', 'customData'],
         isResourceReference: true,
       ) {
-    additionalCapabilities = registerOutput<LinuxVirtualMachineScaleSetAdditionalCapabilities?>('additionalCapabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetAdditionalCapabilities.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    additionalCapabilities =
+        registerOutput<LinuxVirtualMachineScaleSetAdditionalCapabilities?>(
+          'additionalCapabilities',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetAdditionalCapabilities.fromMap,
+          ),
+        );
     adminPassword = registerOutput<String?>('adminPassword', isSecret: true);
-    adminSshKeys = registerOutput<List<LinuxVirtualMachineScaleSetAdminSshKey>?>('adminSshKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetAdminSshKey>(guardedValue, (value) => LinuxVirtualMachineScaleSetAdminSshKey.fromMap((value as Map).cast<String, dynamic>())); });
+    adminSshKeys =
+        registerOutput<List<LinuxVirtualMachineScaleSetAdminSshKey>?>(
+          'adminSshKeys',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LinuxVirtualMachineScaleSetAdminSshKey.fromMap,
+            ),
+          ),
+        );
     adminUsername = registerOutput<String>('adminUsername');
-    automaticInstanceRepair = registerOutput<LinuxVirtualMachineScaleSetAutomaticInstanceRepair>('automaticInstanceRepair', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetAutomaticInstanceRepair.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automaticOsUpgradePolicy = registerOutput<LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy?>('automaticOsUpgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bootDiagnostics = registerOutput<LinuxVirtualMachineScaleSetBootDiagnostics?>('bootDiagnostics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetBootDiagnostics.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    capacityReservationGroupId = registerOutput<String?>('capacityReservationGroupId');
+    automaticInstanceRepair =
+        registerOutput<LinuxVirtualMachineScaleSetAutomaticInstanceRepair>(
+          'automaticInstanceRepair',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetAutomaticInstanceRepair.fromMap,
+          ),
+        );
+    automaticOsUpgradePolicy =
+        registerOutput<LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy?>(
+          'automaticOsUpgradePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetAutomaticOsUpgradePolicy.fromMap,
+          ),
+        );
+    bootDiagnostics =
+        registerOutput<LinuxVirtualMachineScaleSetBootDiagnostics?>(
+          'bootDiagnostics',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetBootDiagnostics.fromMap,
+          ),
+        );
+    capacityReservationGroupId = registerOutput<String?>(
+      'capacityReservationGroupId',
+    );
     computerNamePrefix = registerOutput<String>('computerNamePrefix');
     customData = registerOutput<String?>('customData', isSecret: true);
-    dataDisks = registerOutput<List<LinuxVirtualMachineScaleSetDataDisk>?>('dataDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetDataDisk>(guardedValue, (value) => LinuxVirtualMachineScaleSetDataDisk.fromMap((value as Map).cast<String, dynamic>())); });
-    disablePasswordAuthentication = registerOutput<bool?>('disablePasswordAuthentication');
-    doNotRunExtensionsOnOverprovisionedMachines = registerOutput<bool?>('doNotRunExtensionsOnOverprovisionedMachines');
+    dataDisks = registerOutput<List<LinuxVirtualMachineScaleSetDataDisk>?>(
+      'dataDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxVirtualMachineScaleSetDataDisk.fromMap,
+        ),
+      ),
+    );
+    disablePasswordAuthentication = registerOutput<bool?>(
+      'disablePasswordAuthentication',
+    );
+    doNotRunExtensionsOnOverprovisionedMachines = registerOutput<bool?>(
+      'doNotRunExtensionsOnOverprovisionedMachines',
+    );
     edgeZone = registerOutput<String?>('edgeZone');
     encryptionAtHostEnabled = registerOutput<bool?>('encryptionAtHostEnabled');
     evictionPolicy = registerOutput<String?>('evictionPolicy');
-    extensionOperationsEnabled = registerOutput<bool?>('extensionOperationsEnabled');
-    extensions = registerOutput<List<LinuxVirtualMachineScaleSetExtension>>('extensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetExtension>(guardedValue, (value) => LinuxVirtualMachineScaleSetExtension.fromMap((value as Map).cast<String, dynamic>())); });
+    extensionOperationsEnabled = registerOutput<bool?>(
+      'extensionOperationsEnabled',
+    );
+    extensions = registerOutput<List<LinuxVirtualMachineScaleSetExtension>>(
+      'extensions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxVirtualMachineScaleSetExtension.fromMap,
+        ),
+      ),
+    );
     extensionsTimeBudget = registerOutput<String?>('extensionsTimeBudget');
-    galleryApplications = registerOutput<List<LinuxVirtualMachineScaleSetGalleryApplication>?>('galleryApplications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetGalleryApplication>(guardedValue, (value) => LinuxVirtualMachineScaleSetGalleryApplication.fromMap((value as Map).cast<String, dynamic>())); });
+    galleryApplications =
+        registerOutput<List<LinuxVirtualMachineScaleSetGalleryApplication>?>(
+          'galleryApplications',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LinuxVirtualMachineScaleSetGalleryApplication.fromMap,
+            ),
+          ),
+        );
     healthProbeId = registerOutput<String?>('healthProbeId');
     hostGroupId = registerOutput<String?>('hostGroupId');
-    identity = registerOutput<LinuxVirtualMachineScaleSetIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<LinuxVirtualMachineScaleSetIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxVirtualMachineScaleSetIdentity.fromMap,
+      ),
+    );
     instances = registerOutput<int?>('instances');
     location = registerOutput<String>('location');
     maxBidPrice = registerOutput<double?>('maxBidPrice');
-    this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<LinuxVirtualMachineScaleSetNetworkInterface>>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetNetworkInterface>(guardedValue, (value) => LinuxVirtualMachineScaleSetNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    osDisk = registerOutput<LinuxVirtualMachineScaleSetOsDisk>('osDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetOsDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkInterfaces =
+        registerOutput<List<LinuxVirtualMachineScaleSetNetworkInterface>>(
+          'networkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              LinuxVirtualMachineScaleSetNetworkInterface.fromMap,
+            ),
+          ),
+        );
+    osDisk = registerOutput<LinuxVirtualMachineScaleSetOsDisk>(
+      'osDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxVirtualMachineScaleSetOsDisk.fromMap,
+      ),
+    );
     overprovision = registerOutput<bool?>('overprovision');
-    plan = registerOutput<LinuxVirtualMachineScaleSetPlan?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetPlan.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    plan = registerOutput<LinuxVirtualMachineScaleSetPlan?>(
+      'plan',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxVirtualMachineScaleSetPlan.fromMap,
+      ),
+    );
     platformFaultDomainCount = registerOutput<int>('platformFaultDomainCount');
     priority = registerOutput<String?>('priority');
     provisionVmAgent = registerOutput<bool?>('provisionVmAgent');
-    proximityPlacementGroupId = registerOutput<String?>('proximityPlacementGroupId');
-    resilientVmCreationEnabled = registerOutput<bool?>('resilientVmCreationEnabled');
-    resilientVmDeletionEnabled = registerOutput<bool?>('resilientVmDeletionEnabled');
+    proximityPlacementGroupId = registerOutput<String?>(
+      'proximityPlacementGroupId',
+    );
+    resilientVmCreationEnabled = registerOutput<bool?>(
+      'resilientVmCreationEnabled',
+    );
+    resilientVmDeletionEnabled = registerOutput<bool?>(
+      'resilientVmDeletionEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rollingUpgradePolicy = registerOutput<LinuxVirtualMachineScaleSetRollingUpgradePolicy?>('rollingUpgradePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetRollingUpgradePolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    scaleIn = registerOutput<LinuxVirtualMachineScaleSetScaleIn?>('scaleIn', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetScaleIn.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    secrets = registerOutput<List<LinuxVirtualMachineScaleSetSecret>?>('secrets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LinuxVirtualMachineScaleSetSecret>(guardedValue, (value) => LinuxVirtualMachineScaleSetSecret.fromMap((value as Map).cast<String, dynamic>())); });
+    rollingUpgradePolicy =
+        registerOutput<LinuxVirtualMachineScaleSetRollingUpgradePolicy?>(
+          'rollingUpgradePolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetRollingUpgradePolicy.fromMap,
+          ),
+        );
+    scaleIn = registerOutput<LinuxVirtualMachineScaleSetScaleIn?>(
+      'scaleIn',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxVirtualMachineScaleSetScaleIn.fromMap,
+      ),
+    );
+    secrets = registerOutput<List<LinuxVirtualMachineScaleSetSecret>?>(
+      'secrets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          LinuxVirtualMachineScaleSetSecret.fromMap,
+        ),
+      ),
+    );
     secureBootEnabled = registerOutput<bool?>('secureBootEnabled');
     singlePlacementGroup = registerOutput<bool?>('singlePlacementGroup');
     sku = registerOutput<String>('sku');
     sourceImageId = registerOutput<String?>('sourceImageId');
-    sourceImageReference = registerOutput<LinuxVirtualMachineScaleSetSourceImageReference?>('sourceImageReference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetSourceImageReference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spotRestore = registerOutput<LinuxVirtualMachineScaleSetSpotRestore>('spotRestore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetSpotRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    terminationNotification = registerOutput<LinuxVirtualMachineScaleSetTerminationNotification>('terminationNotification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinuxVirtualMachineScaleSetTerminationNotification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceImageReference =
+        registerOutput<LinuxVirtualMachineScaleSetSourceImageReference?>(
+          'sourceImageReference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetSourceImageReference.fromMap,
+          ),
+        );
+    spotRestore = registerOutput<LinuxVirtualMachineScaleSetSpotRestore>(
+      'spotRestore',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LinuxVirtualMachineScaleSetSpotRestore.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    terminationNotification =
+        registerOutput<LinuxVirtualMachineScaleSetTerminationNotification>(
+          'terminationNotification',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            LinuxVirtualMachineScaleSetTerminationNotification.fromMap,
+          ),
+        );
     uniqueId = registerOutput<String>('uniqueId');
     upgradeMode = registerOutput<String?>('upgradeMode');
     userData = registerOutput<String?>('userData');
     vtpmEnabled = registerOutput<bool?>('vtpmEnabled');
     zoneBalance = registerOutput<bool?>('zoneBalance');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -1,55 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 import 'token_credentials_properties_response.dart';
 
 /// Result data returned by getToken.
-class GetTokenResult {
+class const GetTokenResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The creation date of scope map.
-  final String? creationDate;
+  final String? creationDate,
+
   /// The credentials that can be used for authenticating the token.
-  final TokenCredentialsPropertiesResponse? credentials;
+  final TokenCredentialsPropertiesResponse? credentials,
+
   /// The resource ID.
-  final String? id;
+  final String? id,
+
   /// The name of the resource.
-  final String? name;
+  final String? name,
+
   /// Provisioning state of the resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The resource ID of the scope map to which the token will be associated with.
-  final String? scopeMapId;
+  final String? scopeMapId,
+
   /// The status of the token example enabled or disabled.
-  final String? status;
+  final String? status,
+
   /// Metadata pertaining to creation and last modification of the resource.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource.
-  final String? type;
-
-  /// Creates a new [GetTokenResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [creationDate] The creation date of scope map.
-  /// [credentials] The credentials that can be used for authenticating the token.
-  /// [id] The resource ID.
-  /// [name] The name of the resource.
-  /// [provisioningState] Provisioning state of the resource.
-  /// [scopeMapId] The resource ID of the scope map to which the token will be associated with.
-  /// [status] The status of the token example enabled or disabled.
-  /// [systemData] Metadata pertaining to creation and last modification of the resource.
-  /// [type] The type of the resource.
-  const GetTokenResult({
-    this.azureApiVersion,
-    this.creationDate,
-    this.credentials,
-    this.id,
-    this.name,
-    this.provisioningState,
-    this.scopeMapId,
-    this.status,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -65,18 +52,33 @@ class GetTokenResult {
     };
   }
 
-  factory GetTokenResult.fromMap(Map<String, dynamic> map) {
-    return GetTokenResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      creationDate: (() { final guardedValue = map['creationDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      credentials: (() { final guardedValue = map['credentials']; if (guardedValue == null) return null; return TokenCredentialsPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      scopeMapId: (() { final guardedValue = map['scopeMapId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      creationDate: pulumi.decodeOptional(
+        map['creationDate'],
+        pulumi.decodeString,
+      ),
+      credentials: pulumi.decodeNullableObject(
+        map['credentials'],
+        TokenCredentialsPropertiesResponse.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      scopeMapId: pulumi.decodeOptional(map['scopeMapId'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

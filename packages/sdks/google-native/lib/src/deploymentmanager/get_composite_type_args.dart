@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCompositeType.
 /// {@endtemplate}
 /// {@macro pulumi_deploymentmanager_alpha_get_composite_type_args_doc}
-class GetCompositeTypeArgs {
-  final pulumi.Input<String> compositeType;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetCompositeTypeArgs].
-  /// [compositeType] Required.
-  /// [project] Optional.
-  const GetCompositeTypeArgs({
-    required this.compositeType,
-    this.project,
-  });
-
+class const GetCompositeTypeArgs({
+  required final pulumi.Input<String> compositeType,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compositeType': compositeType,
@@ -25,10 +17,13 @@ class GetCompositeTypeArgs {
     };
   }
 
-  factory GetCompositeTypeArgs.fromMap(Map<String, dynamic> map) {
-    return GetCompositeTypeArgs(
-      compositeType: pulumi.Input.fromValue(map['compositeType'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      compositeType: pulumi.decodeInput(
+        map['compositeType'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

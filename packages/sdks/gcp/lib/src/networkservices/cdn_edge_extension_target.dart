@@ -2,28 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CdnEdgeExtensionTarget {
+class const CdnEdgeExtensionTarget({
   /// A list of references to the resources that are targeted by CdnEdgeExtension.
   /// Types of resources supported: EdgeCacheService.
   /// The format can be `projects/{project}/locations/{location}/edgeCacheServices/{edgeCacheService}` or
   /// `//networkservices.googleapis.com/projects/{project}/locations/{location}/edgeCacheServices/{edgeCacheService}`.
-  final pulumi.Input<List<String>> resources;
-
-  /// Creates a new [CdnEdgeExtensionTarget].
-  /// [resources] A list of references to the resources that are targeted by CdnEdgeExtension.
-  const CdnEdgeExtensionTarget({
-    required this.resources,
-  });
-
+  required final pulumi.Input<List<String>> resources,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resources': resources,
-    };
+    return <String, dynamic>{'resources': resources};
   }
 
-  factory CdnEdgeExtensionTarget.fromMap(Map<String, dynamic> map) {
-    return CdnEdgeExtensionTarget(
-      resources: pulumi.Input.fromValue((map['resources'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resources: pulumi.decodeInput(
+        map['resources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

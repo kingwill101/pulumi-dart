@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the state of the license.
-enum LicenseState implements pulumi.PulumiEnum<String> {
+enum LicenseState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueActivated("Activated"),
   valueDeactivated("Deactivated");
 
-  const LicenseState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LicenseState fromValue(String value) {
-    for (final item in LicenseState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LicenseState value: $value');
-  }
+  static LicenseState fromValue(String value) => switch (value) {
+    "Activated" => .valueActivated,
+    "Deactivated" => .valueDeactivated,
+    _ => throw ArgumentError('Unknown LicenseState value: $value'),
+  };
 }

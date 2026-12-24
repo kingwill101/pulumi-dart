@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_args.dart';
 import 'get_account_result.dart';
 import 'get_mongo_database_args.dart';
@@ -161,11 +162,13 @@ pulumi.Output<GetAccountResult> getAccountOutput(
   GetAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:cosmosdb/getAccount:getAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:cosmosdb/getAccount:getAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Cosmos DB Mongo Database.
@@ -326,11 +329,13 @@ pulumi.Output<GetMongoDatabaseResult> getMongoDatabaseOutput(
   GetMongoDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:cosmosdb/getMongoDatabase:getMongoDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMongoDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:cosmosdb/getMongoDatabase:getMongoDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMongoDatabaseResult.fromMap);
 }
 
 /// Use this data source to access information about Cosmos DB Restorable Database Accounts.
@@ -480,15 +485,18 @@ Future<GetRestorableDatabaseAccountsResult> getRestorableDatabaseAccounts(
   return GetRestorableDatabaseAccountsResult.fromMap(result);
 }
 
-pulumi.Output<GetRestorableDatabaseAccountsResult> getRestorableDatabaseAccountsOutput(
+pulumi.Output<GetRestorableDatabaseAccountsResult>
+getRestorableDatabaseAccountsOutput(
   GetRestorableDatabaseAccountsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:cosmosdb/getRestorableDatabaseAccounts:getRestorableDatabaseAccounts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRestorableDatabaseAccountsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:cosmosdb/getRestorableDatabaseAccounts:getRestorableDatabaseAccounts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRestorableDatabaseAccountsResult.fromMap);
 }
 
 /// Use this data source to access information about an existing CosmosDB SQL Database.
@@ -635,11 +643,13 @@ pulumi.Output<GetSqlDatabaseResult> getSqlDatabaseOutput(
   GetSqlDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:cosmosdb/getSqlDatabase:getSqlDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:cosmosdb/getSqlDatabase:getSqlDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlDatabaseResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Cosmos DB SQL Role Definition.
@@ -786,9 +796,11 @@ pulumi.Output<GetSqlRoleDefinitionResult> getSqlRoleDefinitionOutput(
   GetSqlRoleDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:cosmosdb/getSqlRoleDefinition:getSqlRoleDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSqlRoleDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:cosmosdb/getSqlRoleDefinition:getSqlRoleDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSqlRoleDefinitionResult.fromMap);
 }

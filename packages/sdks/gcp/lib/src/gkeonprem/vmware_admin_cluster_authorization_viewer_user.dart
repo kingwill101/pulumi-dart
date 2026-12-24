@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VmwareAdminClusterAuthorizationViewerUser {
+class const VmwareAdminClusterAuthorizationViewerUser({
   /// The name of the user, e.g. `my-gcp-id@gmail.com`.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [VmwareAdminClusterAuthorizationViewerUser].
-  /// [username] The name of the user, e.g. `my-gcp-id@gmail.com`.
-  const VmwareAdminClusterAuthorizationViewerUser({
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'username': username,
-    };
+    return <String, dynamic>{'username': username};
   }
 
-  factory VmwareAdminClusterAuthorizationViewerUser.fromMap(Map<String, dynamic> map) {
-    return VmwareAdminClusterAuthorizationViewerUser(
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

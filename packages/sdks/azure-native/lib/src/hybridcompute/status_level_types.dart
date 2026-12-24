@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The level code.
-enum StatusLevelTypes implements pulumi.PulumiEnum<String> {
+enum StatusLevelTypes(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueInfo("Info"),
   valueWarning("Warning"),
   valueError("Error");
 
-  const StatusLevelTypes(this.wireValue);
-  @override
-  final String wireValue;
-
-  static StatusLevelTypes fromValue(String value) {
-    for (final item in StatusLevelTypes.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown StatusLevelTypes value: $value');
-  }
+  static StatusLevelTypes fromValue(String value) => switch (value) {
+    "Info" => .valueInfo,
+    "Warning" => .valueWarning,
+    "Error" => .valueError,
+    _ => throw ArgumentError('Unknown StatusLevelTypes value: $value'),
+  };
 }

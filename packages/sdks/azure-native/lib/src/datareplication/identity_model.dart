@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Identity model.
-class IdentityModel {
+class const IdentityModel({
   /// Gets or sets the authority of the SPN with which fabric agent communicates to service.
-  final pulumi.Input<String> aadAuthority;
+  required final pulumi.Input<String> aadAuthority,
+
   /// Gets or sets the client/application Id of the SPN with which fabric agent communicates to service.
-  final pulumi.Input<String> applicationId;
+  required final pulumi.Input<String> applicationId,
+
   /// Gets or sets the audience of the SPN with which fabric agent communicates to service.
-  final pulumi.Input<String> audience;
+  required final pulumi.Input<String> audience,
+
   /// Gets or sets the object Id of the SPN with which fabric agent communicates to service.
-  final pulumi.Input<String> objectId;
+  required final pulumi.Input<String> objectId,
+
   /// Gets or sets the tenant Id of the SPN with which fabric agent communicates to service.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [IdentityModel].
-  /// [aadAuthority] Gets or sets the authority of the SPN with which fabric agent communicates to service.
-  /// [applicationId] Gets or sets the client/application Id of the SPN with which fabric agent communicates to service.
-  /// [audience] Gets or sets the audience of the SPN with which fabric agent communicates to service.
-  /// [objectId] Gets or sets the object Id of the SPN with which fabric agent communicates to service.
-  /// [tenantId] Gets or sets the tenant Id of the SPN with which fabric agent communicates to service.
-  const IdentityModel({
-    required this.aadAuthority,
-    required this.applicationId,
-    required this.audience,
-    required this.objectId,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aadAuthority': aadAuthority,
@@ -39,13 +29,19 @@ class IdentityModel {
     };
   }
 
-  factory IdentityModel.fromMap(Map<String, dynamic> map) {
-    return IdentityModel(
-      aadAuthority: pulumi.Input.fromValue(map['aadAuthority'] as String),
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
-      audience: pulumi.Input.fromValue(map['audience'] as String),
-      objectId: pulumi.Input.fromValue(map['objectId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aadAuthority: pulumi.decodeInput(
+        map['aadAuthority'],
+        pulumi.decodeString,
+      ),
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      audience: pulumi.decodeInput(map['audience'], pulumi.decodeString),
+      objectId: pulumi.decodeInput(map['objectId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

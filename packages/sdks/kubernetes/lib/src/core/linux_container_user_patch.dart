@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// LinuxContainerUser represents user identity information in Linux containers
-class LinuxContainerUserPatch {
+class const LinuxContainerUserPatch({
   /// GID is the primary gid initially attached to the first process in the container
-  final pulumi.Input<int?>? gid;
+  final pulumi.Input<int?>? gid,
+
   /// SupplementalGroups are the supplemental groups initially attached to the first process in the container
-  final pulumi.Input<List<int>?>? supplementalGroups;
+  final pulumi.Input<List<int>?>? supplementalGroups,
+
   /// UID is the primary uid initially attached to the first process in the container
-  final pulumi.Input<int?>? uid;
-
-  /// Creates a new [LinuxContainerUserPatch].
-  /// [gid] GID is the primary gid initially attached to the first process in the container
-  /// [supplementalGroups] SupplementalGroups are the supplemental groups initially attached to the first process in the container
-  /// [uid] UID is the primary uid initially attached to the first process in the container
-  const LinuxContainerUserPatch({
-    this.gid,
-    this.supplementalGroups,
-    this.uid,
-  });
-
+  final pulumi.Input<int?>? uid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gid': ?gid,
@@ -29,11 +21,14 @@ class LinuxContainerUserPatch {
     };
   }
 
-  factory LinuxContainerUserPatch.fromMap(Map<String, dynamic> map) {
-    return LinuxContainerUserPatch(
-      gid: (() { final guardedValue = map['gid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      supplementalGroups: (() { final guardedValue = map['supplementalGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
-      uid: (() { final guardedValue = map['uid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gid: pulumi.decodeOptionalInput(map['gid'], pulumi.decodeInt),
+      supplementalGroups: pulumi.decodeOptionalInput(
+        map['supplementalGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      uid: pulumi.decodeOptionalInput(map['uid'], pulumi.decodeInt),
     );
   }
 }

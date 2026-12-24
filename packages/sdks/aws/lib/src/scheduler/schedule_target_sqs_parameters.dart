@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScheduleTargetSqsParameters {
+class const ScheduleTargetSqsParameters({
   /// FIFO message group ID to use as the target.
-  final pulumi.Input<String?>? messageGroupId;
-
-  /// Creates a new [ScheduleTargetSqsParameters].
-  /// [messageGroupId] FIFO message group ID to use as the target.
-  const ScheduleTargetSqsParameters({
-    this.messageGroupId,
-  });
-
+  final pulumi.Input<String?>? messageGroupId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'messageGroupId': ?messageGroupId,
-    };
+    return <String, dynamic>{'messageGroupId': ?messageGroupId};
   }
 
-  factory ScheduleTargetSqsParameters.fromMap(Map<String, dynamic> map) {
-    return ScheduleTargetSqsParameters(
-      messageGroupId: (() { final guardedValue = map['messageGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      messageGroupId: pulumi.decodeOptionalInput(
+        map['messageGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

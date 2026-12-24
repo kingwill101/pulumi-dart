@@ -1,29 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getZeroTrustConnectivitySettings.
-class GetZeroTrustConnectivitySettingsResult {
+class const GetZeroTrustConnectivitySettingsResult({
   /// Cloudflare account ID
-  final String? accountId;
+  final String? accountId,
+
   /// A flag to enable the ICMP proxy for the account network.
-  final bool? icmpProxyEnabled;
+  final bool? icmpProxyEnabled,
+
   /// Cloudflare account ID
-  final String? id;
+  final String? id,
+
   /// A flag to enable WARP to WARP traffic.
-  final bool? offrampWarpEnabled;
-
-  /// Creates a new [GetZeroTrustConnectivitySettingsResult].
-  /// [accountId] Cloudflare account ID
-  /// [icmpProxyEnabled] A flag to enable the ICMP proxy for the account network.
-  /// [id] Cloudflare account ID
-  /// [offrampWarpEnabled] A flag to enable WARP to WARP traffic.
-  const GetZeroTrustConnectivitySettingsResult({
-    this.accountId,
-    this.icmpProxyEnabled,
-    this.id,
-    this.offrampWarpEnabled,
-  });
-
+  final bool? offrampWarpEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -33,12 +25,18 @@ class GetZeroTrustConnectivitySettingsResult {
     };
   }
 
-  factory GetZeroTrustConnectivitySettingsResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustConnectivitySettingsResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      icmpProxyEnabled: (() { final guardedValue = map['icmpProxyEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      offrampWarpEnabled: (() { final guardedValue = map['offrampWarpEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      icmpProxyEnabled: pulumi.decodeOptional(
+        map['icmpProxyEnabled'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      offrampWarpEnabled: pulumi.decodeOptional(
+        map['offrampWarpEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

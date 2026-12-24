@@ -6,12 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AuthorizedOrgsDesc.
 /// {@endtemplate}
 /// {@macro pulumi_accesscontextmanager_authorized_orgs_desc_authorized_orgs_desc_args_doc}
-class AuthorizedOrgsDescArgs {
+class const AuthorizedOrgsDescArgs({
   /// The type of entities that need to use the authorization relationship during
   /// evaluation, such as a device. Valid values are "ASSET_TYPE_DEVICE" and
   /// "ASSET_TYPE_CREDENTIAL_STRENGTH".
   /// Possible values are: `ASSET_TYPE_DEVICE`, `ASSET_TYPE_CREDENTIAL_STRENGTH`.
-  final pulumi.Input<String?>? assetType;
+  final pulumi.Input<String?>? assetType,
+
   /// The direction of the authorization relationship between this organization
   /// and the organizations listed in the "orgs" field. The valid values for this
   /// field include the following:
@@ -27,48 +28,35 @@ class AuthorizedOrgsDescArgs {
   /// "AUTHORIZATION_DIRECTION_FROM" as the authorization direction in their
   /// "AuthorizedOrgsDesc" resource.
   /// Possible values are: `AUTHORIZATION_DIRECTION_TO`, `AUTHORIZATION_DIRECTION_FROM`.
-  final pulumi.Input<String?>? authorizationDirection;
+  final pulumi.Input<String?>? authorizationDirection,
+
   /// A granular control type for authorization levels. Valid value is "AUTHORIZATION_TYPE_TRUST".
   /// Possible values are: `AUTHORIZATION_TYPE_TRUST`.
-  final pulumi.Input<String?>? authorizationType;
+  final pulumi.Input<String?>? authorizationType,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// Resource name for the `AuthorizedOrgsDesc`. Format:
   /// `accessPolicies/{access_policy}/authorizedOrgsDescs/{authorized_orgs_desc}`.
   /// The `authorizedOrgsDesc` component must begin with a letter, followed by
   /// alphanumeric characters or `_`.
   /// After you create an `AuthorizedOrgsDesc`, you cannot change its `name`.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The list of organization ids in this AuthorizedOrgsDesc.
   /// Format: `organizations/&lt;org_number&gt;`
   /// Example: `organizations/123456`
-  final pulumi.Input<List<String>?>? orgs;
+  final pulumi.Input<List<String>?>? orgs,
+
   /// Required. Resource name for the access policy which owns this `AuthorizedOrgsDesc`.
-  final pulumi.Input<String> parent;
-
-  /// Creates a new [AuthorizedOrgsDescArgs].
-  /// [assetType] The type of entities that need to use the authorization relationship during
-  /// [authorizationDirection] The direction of the authorization relationship between this organization
-  /// [authorizationType] A granular control type for authorization levels. Valid value is "AUTHORIZATION_TYPE_TRUST".
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [name] Resource name for the `AuthorizedOrgsDesc`. Format:
-  /// [orgs] The list of organization ids in this AuthorizedOrgsDesc.
-  /// [parent] Required. Resource name for the access policy which owns this `AuthorizedOrgsDesc`.
-  const AuthorizedOrgsDescArgs({
-    this.assetType,
-    this.authorizationDirection,
-    this.authorizationType,
-    this.deletionPolicy,
-    this.name,
-    this.orgs,
-    required this.parent,
-  });
-
+  required final pulumi.Input<String> parent,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assetType': ?assetType,
@@ -81,15 +69,30 @@ class AuthorizedOrgsDescArgs {
     };
   }
 
-  factory AuthorizedOrgsDescArgs.fromMap(Map<String, dynamic> map) {
-    return AuthorizedOrgsDescArgs(
-      assetType: (() { final guardedValue = map['assetType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authorizationDirection: (() { final guardedValue = map['authorizationDirection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authorizationType: (() { final guardedValue = map['authorizationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      orgs: (() { final guardedValue = map['orgs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      parent: pulumi.Input.fromValue(map['parent'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assetType: pulumi.decodeOptionalInput(
+        map['assetType'],
+        pulumi.decodeString,
+      ),
+      authorizationDirection: pulumi.decodeOptionalInput(
+        map['authorizationDirection'],
+        pulumi.decodeString,
+      ),
+      authorizationType: pulumi.decodeOptionalInput(
+        map['authorizationType'],
+        pulumi.decodeString,
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      orgs: pulumi.decodeOptionalInput(
+        map['orgs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      parent: pulumi.decodeInput(map['parent'], pulumi.decodeString),
     );
   }
 }

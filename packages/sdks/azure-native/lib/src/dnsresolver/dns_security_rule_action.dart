@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The action to take on DNS requests that match the DNS security rule.
-class DnsSecurityRuleAction {
+class const DnsSecurityRuleAction({
   /// The type of action to take.
-  final pulumi.Input<dynamic>? actionType;
+  final pulumi.Input<dynamic>? actionType,
+
   /// The response code for block actions.
-  final pulumi.Input<dynamic>? blockResponseCode;
-
-  /// Creates a new [DnsSecurityRuleAction].
-  /// [actionType] The type of action to take.
-  /// [blockResponseCode] The response code for block actions.
-  const DnsSecurityRuleAction({
-    this.actionType,
-    this.blockResponseCode,
-  });
-
+  final pulumi.Input<dynamic>? blockResponseCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionType': ?actionType,
@@ -24,10 +17,16 @@ class DnsSecurityRuleAction {
     };
   }
 
-  factory DnsSecurityRuleAction.fromMap(Map<String, dynamic> map) {
-    return DnsSecurityRuleAction(
-      actionType: (() { final guardedValue = map['actionType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      blockResponseCode: (() { final guardedValue = map['blockResponseCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionType: pulumi.decodeOptionalInput(
+        map['actionType'],
+        (value) => value,
+      ),
+      blockResponseCode: pulumi.decodeOptionalInput(
+        map['blockResponseCode'],
+        (value) => value,
+      ),
     );
   }
 }

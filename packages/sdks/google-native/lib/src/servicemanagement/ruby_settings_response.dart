@@ -1,28 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'common_language_settings_response.dart';
 
 /// Settings for Ruby client libraries.
-class RubySettingsResponse {
+class const RubySettingsResponse({
   /// Some settings.
-  final pulumi.Input<CommonLanguageSettingsResponse> common;
-
-  /// Creates a new [RubySettingsResponse].
-  /// [common] Some settings.
-  const RubySettingsResponse({
-    required this.common,
-  });
-
+  required final pulumi.Input<CommonLanguageSettingsResponse> common,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'common': pulumi.Input.mapInputValue<CommonLanguageSettingsResponse, Map<String, dynamic>>(common, (value) => value.toMap()),
+      'common':
+          pulumi.Input.mapInputValue<
+            CommonLanguageSettingsResponse,
+            Map<String, dynamic>
+          >(common, (value) => value.toMap()),
     };
   }
 
-  factory RubySettingsResponse.fromMap(Map<String, dynamic> map) {
-    return RubySettingsResponse(
-      common: pulumi.Input.fromValue(CommonLanguageSettingsResponse.fromMap((map['common']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      common: pulumi.decodeObjectInput(
+        map['common'],
+        CommonLanguageSettingsResponse.fromMap,
+      ),
     );
   }
 }

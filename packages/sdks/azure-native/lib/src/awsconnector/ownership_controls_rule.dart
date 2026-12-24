@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of OwnershipControlsRule
-class OwnershipControlsRule {
+class const OwnershipControlsRule({
   /// Specifies an object ownership rule.
-  final pulumi.Input<dynamic>? objectOwnership;
-
-  /// Creates a new [OwnershipControlsRule].
-  /// [objectOwnership] Specifies an object ownership rule.
-  const OwnershipControlsRule({
-    this.objectOwnership,
-  });
-
+  final pulumi.Input<dynamic>? objectOwnership,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'objectOwnership': ?objectOwnership,
-    };
+    return <String, dynamic>{'objectOwnership': ?objectOwnership};
   }
 
-  factory OwnershipControlsRule.fromMap(Map<String, dynamic> map) {
-    return OwnershipControlsRule(
-      objectOwnership: (() { final guardedValue = map['objectOwnership']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      objectOwnership: pulumi.decodeOptionalInput(
+        map['objectOwnership'],
+        (value) => value,
+      ),
     );
   }
 }

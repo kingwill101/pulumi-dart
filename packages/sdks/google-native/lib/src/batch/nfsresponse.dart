@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents an NFS volume.
-class NFSResponse {
+class const NFSResponse({
   /// Remote source path exported from the NFS, e.g., "/share".
-  final pulumi.Input<String> remotePath;
+  required final pulumi.Input<String> remotePath,
+
   /// The IP address of the NFS.
-  final pulumi.Input<String> server;
-
-  /// Creates a new [NFSResponse].
-  /// [remotePath] Remote source path exported from the NFS, e.g., "/share".
-  /// [server] The IP address of the NFS.
-  const NFSResponse({
-    required this.remotePath,
-    required this.server,
-  });
-
+  required final pulumi.Input<String> server,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'remotePath': remotePath,
-      'server': server,
-    };
+    return <String, dynamic>{'remotePath': remotePath, 'server': server};
   }
 
-  factory NFSResponse.fromMap(Map<String, dynamic> map) {
-    return NFSResponse(
-      remotePath: pulumi.Input.fromValue(map['remotePath'] as String),
-      server: pulumi.Input.fromValue(map['server'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      remotePath: pulumi.decodeInput(map['remotePath'], pulumi.decodeString),
+      server: pulumi.decodeInput(map['server'], pulumi.decodeString),
     );
   }
 }

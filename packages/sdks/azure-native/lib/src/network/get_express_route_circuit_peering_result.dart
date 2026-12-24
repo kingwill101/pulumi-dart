@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'express_route_circuit_connection_response.dart';
 import 'express_route_circuit_peering_config_response.dart';
 import 'express_route_circuit_stats_response.dart';
@@ -10,117 +11,94 @@ import 'peer_express_route_circuit_connection_response.dart';
 import 'sub_resource_response.dart';
 
 /// Result data returned by getExpressRouteCircuitPeering.
-class GetExpressRouteCircuitPeeringResult {
+class const GetExpressRouteCircuitPeeringResult({
   /// The Azure ASN.
-  final int? azureASN;
+  final int? azureASN,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The list of circuit connections associated with Azure Private Peering for this circuit.
-  final List<ExpressRouteCircuitConnectionResponse>? connections;
+  final List<ExpressRouteCircuitConnectionResponse>? connections,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final String? etag;
+  final String? etag,
+
   /// The ExpressRoute connection.
-  final ExpressRouteConnectionIdResponse? expressRouteConnection;
+  final ExpressRouteConnectionIdResponse? expressRouteConnection,
+
   /// The GatewayManager Etag.
-  final String? gatewayManagerEtag;
+  final String? gatewayManagerEtag,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// The IPv6 peering configuration.
-  final Ipv6ExpressRouteCircuitPeeringConfigResponse? ipv6PeeringConfig;
+  final Ipv6ExpressRouteCircuitPeeringConfigResponse? ipv6PeeringConfig,
+
   /// Who was the last to modify the peering.
-  final String? lastModifiedBy;
+  final String? lastModifiedBy,
+
   /// The Microsoft peering configuration.
-  final ExpressRouteCircuitPeeringConfigResponse? microsoftPeeringConfig;
+  final ExpressRouteCircuitPeeringConfigResponse? microsoftPeeringConfig,
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  final String? name;
+  final String? name,
+
   /// The peer ASN.
-  final double? peerASN;
+  final double? peerASN,
+
   /// The list of peered circuit connections associated with Azure Private Peering for this circuit.
-  final List<PeerExpressRouteCircuitConnectionResponse>? peeredConnections;
+  final List<PeerExpressRouteCircuitConnectionResponse>? peeredConnections,
+
   /// The peering type.
-  final String? peeringType;
+  final String? peeringType,
+
   /// The primary port.
-  final String? primaryAzurePort;
+  final String? primaryAzurePort,
+
   /// The primary address prefix.
-  final String? primaryPeerAddressPrefix;
+  final String? primaryPeerAddressPrefix,
+
   /// The provisioning state of the express route circuit peering resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The reference to the RouteFilter resource.
-  final SubResourceResponse? routeFilter;
+  final SubResourceResponse? routeFilter,
+
   /// The secondary port.
-  final String? secondaryAzurePort;
+  final String? secondaryAzurePort,
+
   /// The secondary address prefix.
-  final String? secondaryPeerAddressPrefix;
+  final String? secondaryPeerAddressPrefix,
+
   /// The shared key.
-  final String? sharedKey;
+  final String? sharedKey,
+
   /// The peering state.
-  final String? state;
+  final String? state,
+
   /// The peering stats of express route circuit.
-  final ExpressRouteCircuitStatsResponse? stats;
+  final ExpressRouteCircuitStatsResponse? stats,
+
   /// Type of the resource.
-  final String? type;
+  final String? type,
+
   /// The VLAN ID.
-  final int? vlanId;
-
-  /// Creates a new [GetExpressRouteCircuitPeeringResult].
-  /// [azureASN] The Azure ASN.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [connections] The list of circuit connections associated with Azure Private Peering for this circuit.
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [expressRouteConnection] The ExpressRoute connection.
-  /// [gatewayManagerEtag] The GatewayManager Etag.
-  /// [id] Resource ID.
-  /// [ipv6PeeringConfig] The IPv6 peering configuration.
-  /// [lastModifiedBy] Who was the last to modify the peering.
-  /// [microsoftPeeringConfig] The Microsoft peering configuration.
-  /// [name] The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  /// [peerASN] The peer ASN.
-  /// [peeredConnections] The list of peered circuit connections associated with Azure Private Peering for this circuit.
-  /// [peeringType] The peering type.
-  /// [primaryAzurePort] The primary port.
-  /// [primaryPeerAddressPrefix] The primary address prefix.
-  /// [provisioningState] The provisioning state of the express route circuit peering resource.
-  /// [routeFilter] The reference to the RouteFilter resource.
-  /// [secondaryAzurePort] The secondary port.
-  /// [secondaryPeerAddressPrefix] The secondary address prefix.
-  /// [sharedKey] The shared key.
-  /// [state] The peering state.
-  /// [stats] The peering stats of express route circuit.
-  /// [type] Type of the resource.
-  /// [vlanId] The VLAN ID.
-  const GetExpressRouteCircuitPeeringResult({
-    this.azureASN,
-    this.azureApiVersion,
-    this.connections,
-    this.etag,
-    this.expressRouteConnection,
-    this.gatewayManagerEtag,
-    this.id,
-    this.ipv6PeeringConfig,
-    this.lastModifiedBy,
-    this.microsoftPeeringConfig,
-    this.name,
-    this.peerASN,
-    this.peeredConnections,
-    this.peeringType,
-    this.primaryAzurePort,
-    this.primaryPeerAddressPrefix,
-    this.provisioningState,
-    this.routeFilter,
-    this.secondaryAzurePort,
-    this.secondaryPeerAddressPrefix,
-    this.sharedKey,
-    this.state,
-    this.stats,
-    this.type,
-    this.vlanId,
-  });
-
+  final int? vlanId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureASN': ?azureASN,
       'azureApiVersion': ?azureApiVersion,
-      'connections': ?(() { final guardedValue = connections; if (guardedValue == null) return null; return pulumi.Input.encodeList<ExpressRouteCircuitConnectionResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'connections': ?switch (connections) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            ExpressRouteCircuitConnectionResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'etag': ?etag,
       'expressRouteConnection': ?expressRouteConnection?.toMap(),
       'gatewayManagerEtag': ?gatewayManagerEtag,
@@ -130,7 +108,14 @@ class GetExpressRouteCircuitPeeringResult {
       'microsoftPeeringConfig': ?microsoftPeeringConfig?.toMap(),
       'name': ?name,
       'peerASN': ?peerASN,
-      'peeredConnections': ?(() { final guardedValue = peeredConnections; if (guardedValue == null) return null; return pulumi.Input.encodeList<PeerExpressRouteCircuitConnectionResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'peeredConnections': ?switch (peeredConnections) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            PeerExpressRouteCircuitConnectionResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'peeringType': ?peeringType,
       'primaryAzurePort': ?primaryAzurePort,
       'primaryPeerAddressPrefix': ?primaryPeerAddressPrefix,
@@ -146,33 +131,87 @@ class GetExpressRouteCircuitPeeringResult {
     };
   }
 
-  factory GetExpressRouteCircuitPeeringResult.fromMap(Map<String, dynamic> map) {
-    return GetExpressRouteCircuitPeeringResult(
-      azureASN: (() { final guardedValue = map['azureASN']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connections: (() { final guardedValue = map['connections']; if (guardedValue == null) return null; return pulumi.Input.decodeList<ExpressRouteCircuitConnectionResponse>(guardedValue, (value) => ExpressRouteCircuitConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      expressRouteConnection: (() { final guardedValue = map['expressRouteConnection']; if (guardedValue == null) return null; return ExpressRouteConnectionIdResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      gatewayManagerEtag: (() { final guardedValue = map['gatewayManagerEtag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ipv6PeeringConfig: (() { final guardedValue = map['ipv6PeeringConfig']; if (guardedValue == null) return null; return Ipv6ExpressRouteCircuitPeeringConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      lastModifiedBy: (() { final guardedValue = map['lastModifiedBy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      microsoftPeeringConfig: (() { final guardedValue = map['microsoftPeeringConfig']; if (guardedValue == null) return null; return ExpressRouteCircuitPeeringConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      peerASN: (() { final guardedValue = map['peerASN']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      peeredConnections: (() { final guardedValue = map['peeredConnections']; if (guardedValue == null) return null; return pulumi.Input.decodeList<PeerExpressRouteCircuitConnectionResponse>(guardedValue, (value) => PeerExpressRouteCircuitConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      peeringType: (() { final guardedValue = map['peeringType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      primaryAzurePort: (() { final guardedValue = map['primaryAzurePort']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      primaryPeerAddressPrefix: (() { final guardedValue = map['primaryPeerAddressPrefix']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      routeFilter: (() { final guardedValue = map['routeFilter']; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      secondaryAzurePort: (() { final guardedValue = map['secondaryAzurePort']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secondaryPeerAddressPrefix: (() { final guardedValue = map['secondaryPeerAddressPrefix']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sharedKey: (() { final guardedValue = map['sharedKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      stats: (() { final guardedValue = map['stats']; if (guardedValue == null) return null; return ExpressRouteCircuitStatsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vlanId: (() { final guardedValue = map['vlanId']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureASN: pulumi.decodeOptional(map['azureASN'], pulumi.decodeInt),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      connections: pulumi.decodeOptional(
+        map['connections'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExpressRouteCircuitConnectionResponse.fromMap,
+        ),
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      expressRouteConnection: pulumi.decodeNullableObject(
+        map['expressRouteConnection'],
+        ExpressRouteConnectionIdResponse.fromMap,
+      ),
+      gatewayManagerEtag: pulumi.decodeOptional(
+        map['gatewayManagerEtag'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ipv6PeeringConfig: pulumi.decodeNullableObject(
+        map['ipv6PeeringConfig'],
+        Ipv6ExpressRouteCircuitPeeringConfigResponse.fromMap,
+      ),
+      lastModifiedBy: pulumi.decodeOptional(
+        map['lastModifiedBy'],
+        pulumi.decodeString,
+      ),
+      microsoftPeeringConfig: pulumi.decodeNullableObject(
+        map['microsoftPeeringConfig'],
+        ExpressRouteCircuitPeeringConfigResponse.fromMap,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      peerASN: pulumi.decodeOptional(map['peerASN'], pulumi.decodeNumber),
+      peeredConnections: pulumi.decodeOptional(
+        map['peeredConnections'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          PeerExpressRouteCircuitConnectionResponse.fromMap,
+        ),
+      ),
+      peeringType: pulumi.decodeOptional(
+        map['peeringType'],
+        pulumi.decodeString,
+      ),
+      primaryAzurePort: pulumi.decodeOptional(
+        map['primaryAzurePort'],
+        pulumi.decodeString,
+      ),
+      primaryPeerAddressPrefix: pulumi.decodeOptional(
+        map['primaryPeerAddressPrefix'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      routeFilter: pulumi.decodeNullableObject(
+        map['routeFilter'],
+        SubResourceResponse.fromMap,
+      ),
+      secondaryAzurePort: pulumi.decodeOptional(
+        map['secondaryAzurePort'],
+        pulumi.decodeString,
+      ),
+      secondaryPeerAddressPrefix: pulumi.decodeOptional(
+        map['secondaryPeerAddressPrefix'],
+        pulumi.decodeString,
+      ),
+      sharedKey: pulumi.decodeOptional(map['sharedKey'], pulumi.decodeString),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      stats: pulumi.decodeNullableObject(
+        map['stats'],
+        ExpressRouteCircuitStatsResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      vlanId: pulumi.decodeOptional(map['vlanId'], pulumi.decodeInt),
     );
   }
 }

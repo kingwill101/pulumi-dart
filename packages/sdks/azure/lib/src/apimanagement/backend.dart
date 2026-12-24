@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backend_args.dart';
 import 'backend_circuit_breaker_rule.dart';
 import 'backend_credentials.dart';
@@ -269,28 +270,40 @@ import 'backend_tls.dart';
 class Backend extends pulumi.CustomResource {
   /// The Name of the API Management Service where this backend should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiManagementName;
+
   /// A `circuitBreakerRule` block as documented below.
   late final pulumi.Output<BackendCircuitBreakerRule?> circuitBreakerRule;
+
   /// A `credentials` block as documented below.
   late final pulumi.Output<BackendCredentials?> credentials;
+
   /// The description of the backend.
   late final pulumi.Output<String?> description;
+
   /// The name of the API Management backend. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The protocol used by the backend host. Possible values are `http` or `soap`.
   late final pulumi.Output<String> protocol;
+
   /// A `proxy` block as documented below.
   late final pulumi.Output<BackendProxy?> proxy;
+
   /// The Name of the Resource Group where the API Management Service exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The management URI of the backend host in an external system. This URI can be the ARM Resource ID of Logic Apps, Function Apps or API Apps, or the management endpoint of a Service Fabric cluster.
   late final pulumi.Output<String?> resourceId;
+
   /// A `serviceFabricCluster` block as documented below.
   late final pulumi.Output<BackendServiceFabricCluster?> serviceFabricCluster;
+
   /// The title of the backend.
   late final pulumi.Output<String?> title;
+
   /// A `tls` block as documented below.
   late final pulumi.Output<BackendTls?> tls;
+
   /// The backend host URL should be specified in the format `"https://backend.com/api"`, avoiding trailing slashes (/) to minimize misconfiguration risks. Azure API Management instance will append the backend resource name to this URL. This URL typically serves as the `base-url` in the [`set-backend-service`](https://learn.microsoft.com/azure/api-management/set-backend-service-policy) policy, enabling seamless transitions from frontend to backend.
   late final pulumi.Output<String> url;
 
@@ -303,23 +316,41 @@ class Backend extends pulumi.CustomResource {
     BackendArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/backend:Backend',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:apimanagement/backend:Backend',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
-    circuitBreakerRule = registerOutput<BackendCircuitBreakerRule?>('circuitBreakerRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackendCircuitBreakerRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    credentials = registerOutput<BackendCredentials?>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackendCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    circuitBreakerRule = registerOutput<BackendCircuitBreakerRule?>(
+      'circuitBreakerRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BackendCircuitBreakerRule.fromMap),
+    );
+    credentials = registerOutput<BackendCredentials?>(
+      'credentials',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BackendCredentials.fromMap),
+    );
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     protocol = registerOutput<String>('protocol');
-    proxy = registerOutput<BackendProxy?>('proxy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackendProxy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    proxy = registerOutput<BackendProxy?>(
+      'proxy',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BackendProxy.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     resourceId = registerOutput<String?>('resourceId');
-    serviceFabricCluster = registerOutput<BackendServiceFabricCluster?>('serviceFabricCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackendServiceFabricCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceFabricCluster = registerOutput<BackendServiceFabricCluster?>(
+      'serviceFabricCluster',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BackendServiceFabricCluster.fromMap),
+    );
     title = registerOutput<String?>('title');
-    tls = registerOutput<BackendTls?>('tls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackendTls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tls = registerOutput<BackendTls?>(
+      'tls',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BackendTls.fromMap),
+    );
     url = registerOutput<String>('url');
   }
 
@@ -342,23 +373,41 @@ class Backend extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/backend:Backend',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/backend:Backend',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
-    circuitBreakerRule = registerOutput<BackendCircuitBreakerRule?>('circuitBreakerRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackendCircuitBreakerRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    credentials = registerOutput<BackendCredentials?>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackendCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    circuitBreakerRule = registerOutput<BackendCircuitBreakerRule?>(
+      'circuitBreakerRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BackendCircuitBreakerRule.fromMap),
+    );
+    credentials = registerOutput<BackendCredentials?>(
+      'credentials',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BackendCredentials.fromMap),
+    );
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     protocol = registerOutput<String>('protocol');
-    proxy = registerOutput<BackendProxy?>('proxy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackendProxy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    proxy = registerOutput<BackendProxy?>(
+      'proxy',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BackendProxy.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     resourceId = registerOutput<String?>('resourceId');
-    serviceFabricCluster = registerOutput<BackendServiceFabricCluster?>('serviceFabricCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackendServiceFabricCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceFabricCluster = registerOutput<BackendServiceFabricCluster?>(
+      'serviceFabricCluster',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BackendServiceFabricCluster.fromMap),
+    );
     title = registerOutput<String?>('title');
-    tls = registerOutput<BackendTls?>('tls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackendTls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tls = registerOutput<BackendTls?>(
+      'tls',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BackendTls.fromMap),
+    );
     url = registerOutput<String>('url');
   }
 
@@ -372,17 +421,35 @@ class Backend extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
-    circuitBreakerRule = registerOutput<BackendCircuitBreakerRule?>('circuitBreakerRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackendCircuitBreakerRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    credentials = registerOutput<BackendCredentials?>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackendCredentials.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    circuitBreakerRule = registerOutput<BackendCircuitBreakerRule?>(
+      'circuitBreakerRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BackendCircuitBreakerRule.fromMap),
+    );
+    credentials = registerOutput<BackendCredentials?>(
+      'credentials',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BackendCredentials.fromMap),
+    );
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     protocol = registerOutput<String>('protocol');
-    proxy = registerOutput<BackendProxy?>('proxy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackendProxy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    proxy = registerOutput<BackendProxy?>(
+      'proxy',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BackendProxy.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     resourceId = registerOutput<String?>('resourceId');
-    serviceFabricCluster = registerOutput<BackendServiceFabricCluster?>('serviceFabricCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackendServiceFabricCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceFabricCluster = registerOutput<BackendServiceFabricCluster?>(
+      'serviceFabricCluster',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BackendServiceFabricCluster.fromMap),
+    );
     title = registerOutput<String?>('title');
-    tls = registerOutput<BackendTls?>('tls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BackendTls.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tls = registerOutput<BackendTls?>(
+      'tls',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BackendTls.fromMap),
+    );
     url = registerOutput<String>('url');
   }
 }

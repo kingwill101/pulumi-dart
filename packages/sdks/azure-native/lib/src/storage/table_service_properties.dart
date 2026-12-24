@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cors_rules_response.dart';
 import 'table_service_properties_args.dart';
 
@@ -498,10 +499,13 @@ import 'table_service_properties_args.dart';
 class TableServiceProperties extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Specifies CORS rules for the Table service. You can include up to five CorsRule elements in the request. If no CorsRule elements are included in the request body, all CORS rules will be deleted, and CORS will be disabled for the Table service.
   late final pulumi.Output<CorsRulesResponse?> cors;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -514,13 +518,17 @@ class TableServiceProperties extends pulumi.CustomResource {
     TableServicePropertiesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:storage:TableServiceProperties',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:storage:TableServiceProperties',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    cors = registerOutput<CorsRulesResponse?>('cors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CorsRulesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cors = registerOutput<CorsRulesResponse?>(
+      'cors',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CorsRulesResponse.fromMap),
+    );
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
@@ -535,8 +543,12 @@ class TableServiceProperties extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    cors = registerOutput<CorsRulesResponse?>('cors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CorsRulesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    cors = registerOutput<CorsRulesResponse?>(
+      'cors',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CorsRulesResponse.fromMap),
+    );
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
 }

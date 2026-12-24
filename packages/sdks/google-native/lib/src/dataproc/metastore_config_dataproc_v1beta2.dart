@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies a Metastore configuration.
-class MetastoreConfigDataprocV1beta2 {
+class const MetastoreConfigDataprocV1beta2({
   /// Resource name of an existing Dataproc Metastore service.Example: projects/[project_id]/locations/[dataproc_region]/services/[service-name]
-  final pulumi.Input<String> dataprocMetastoreService;
-
-  /// Creates a new [MetastoreConfigDataprocV1beta2].
-  /// [dataprocMetastoreService] Resource name of an existing Dataproc Metastore service.Example: projects/[project_id]/locations/[dataproc_region]/services/[service-name]
-  const MetastoreConfigDataprocV1beta2({
-    required this.dataprocMetastoreService,
-  });
-
+  required final pulumi.Input<String> dataprocMetastoreService,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataprocMetastoreService': dataprocMetastoreService,
     };
   }
 
-  factory MetastoreConfigDataprocV1beta2.fromMap(Map<String, dynamic> map) {
-    return MetastoreConfigDataprocV1beta2(
-      dataprocMetastoreService: pulumi.Input.fromValue(map['dataprocMetastoreService'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataprocMetastoreService: pulumi.decodeInput(
+        map['dataprocMetastoreService'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

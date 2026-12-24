@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties for ConfigurationReference Resource
-class ConfigurationReferencePropertiesResponse {
+class const ConfigurationReferencePropertiesResponse({
   /// ArmId of Configuration resource
-  final pulumi.Input<String?>? configurationResourceId;
+  final pulumi.Input<String?>? configurationResourceId,
+
   /// The status of the last operation.
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [ConfigurationReferencePropertiesResponse].
-  /// [configurationResourceId] ArmId of Configuration resource
-  /// [provisioningState] The status of the last operation.
-  const ConfigurationReferencePropertiesResponse({
-    this.configurationResourceId,
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationResourceId': ?configurationResourceId,
@@ -24,10 +17,16 @@ class ConfigurationReferencePropertiesResponse {
     };
   }
 
-  factory ConfigurationReferencePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ConfigurationReferencePropertiesResponse(
-      configurationResourceId: (() { final guardedValue = map['configurationResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationResourceId: pulumi.decodeOptionalInput(
+        map['configurationResourceId'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

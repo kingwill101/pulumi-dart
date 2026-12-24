@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateLink.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_private_link_args_doc}
-class GetPrivateLinkArgs {
+class const GetPrivateLinkArgs({
   /// The name of the private link resource. Must be unique within the resource group and follow Azure naming conventions.
-  final pulumi.Input<String> privateLinkName;
+  required final pulumi.Input<String> privateLinkName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPrivateLinkArgs].
-  /// [privateLinkName] The name of the private link resource. Must be unique within the resource group and follow Azure naming conventions.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetPrivateLinkArgs({
-    required this.privateLinkName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateLinkName': privateLinkName,
@@ -27,10 +20,16 @@ class GetPrivateLinkArgs {
     };
   }
 
-  factory GetPrivateLinkArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateLinkArgs(
-      privateLinkName: pulumi.Input.fromValue(map['privateLinkName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateLinkName: pulumi.decodeInput(
+        map['privateLinkName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

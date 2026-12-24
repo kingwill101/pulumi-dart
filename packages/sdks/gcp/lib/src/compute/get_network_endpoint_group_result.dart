@@ -1,59 +1,36 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getNetworkEndpointGroup.
-class GetNetworkEndpointGroupResult {
+class const GetNetworkEndpointGroupResult({
   /// The NEG default port.
-  final int? defaultPort;
-  final String? deletionPolicy;
+  final int? defaultPort,
+  final String? deletionPolicy,
+
   /// The NEG description.
-  final String? description;
-  final int? generatedId;
+  final String? description,
+  final int? generatedId,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
+  final String? id,
+  final String? name,
+
   /// The network to which all network endpoints in the NEG belong.
-  final String? network;
+  final String? network,
+
   /// Type of network endpoints in this network endpoint group.
-  final String? networkEndpointType;
-  final String? project;
-  final String? selfLink;
+  final String? networkEndpointType,
+  final String? project,
+  final String? selfLink,
+
   /// Number of network endpoints in the network endpoint group.
-  final int? size;
+  final int? size,
+
   /// subnetwork to which all network endpoints in the NEG belong.
-  final String? subnetwork;
-  final String? zone;
-
-  /// Creates a new [GetNetworkEndpointGroupResult].
-  /// [defaultPort] The NEG default port.
-  /// [deletionPolicy] Optional.
-  /// [description] The NEG description.
-  /// [generatedId] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [network] The network to which all network endpoints in the NEG belong.
-  /// [networkEndpointType] Type of network endpoints in this network endpoint group.
-  /// [project] Optional.
-  /// [selfLink] Optional.
-  /// [size] Number of network endpoints in the network endpoint group.
-  /// [subnetwork] subnetwork to which all network endpoints in the NEG belong.
-  /// [zone] Optional.
-  const GetNetworkEndpointGroupResult({
-    this.defaultPort,
-    this.deletionPolicy,
-    this.description,
-    this.generatedId,
-    this.id,
-    this.name,
-    this.network,
-    this.networkEndpointType,
-    this.project,
-    this.selfLink,
-    this.size,
-    this.subnetwork,
-    this.zone,
-  });
-
+  final String? subnetwork,
+  final String? zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultPort': ?defaultPort,
@@ -72,21 +49,30 @@ class GetNetworkEndpointGroupResult {
     };
   }
 
-  factory GetNetworkEndpointGroupResult.fromMap(Map<String, dynamic> map) {
-    return GetNetworkEndpointGroupResult(
-      defaultPort: (() { final guardedValue = map['defaultPort']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      generatedId: (() { final guardedValue = map['generatedId']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      network: (() { final guardedValue = map['network']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      networkEndpointType: (() { final guardedValue = map['networkEndpointType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      selfLink: (() { final guardedValue = map['selfLink']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      size: (() { final guardedValue = map['size']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      subnetwork: (() { final guardedValue = map['subnetwork']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zone: (() { final guardedValue = map['zone']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultPort: pulumi.decodeOptional(map['defaultPort'], pulumi.decodeInt),
+      deletionPolicy: pulumi.decodeOptional(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      generatedId: pulumi.decodeOptional(map['generatedId'], pulumi.decodeInt),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      network: pulumi.decodeOptional(map['network'], pulumi.decodeString),
+      networkEndpointType: pulumi.decodeOptional(
+        map['networkEndpointType'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
+      selfLink: pulumi.decodeOptional(map['selfLink'], pulumi.decodeString),
+      size: pulumi.decodeOptional(map['size'], pulumi.decodeInt),
+      subnetwork: pulumi.decodeOptional(map['subnetwork'], pulumi.decodeString),
+      zone: pulumi.decodeOptional(map['zone'], pulumi.decodeString),
     );
   }
 }

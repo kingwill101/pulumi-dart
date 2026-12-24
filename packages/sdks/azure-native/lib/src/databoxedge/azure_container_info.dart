@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure container mapping of the endpoint.
-class AzureContainerInfo {
+class const AzureContainerInfo({
   /// Container name (Based on the data format specified, this represents the name of Azure Files/Page blob/Block blob).
-  final pulumi.Input<String> containerName;
+  required final pulumi.Input<String> containerName,
+
   /// Storage format used for the file represented by the share.
-  final pulumi.Input<dynamic> dataFormat;
+  required final pulumi.Input<dynamic> dataFormat,
+
   /// ID of the storage account credential used to access storage.
-  final pulumi.Input<String> storageAccountCredentialId;
-
-  /// Creates a new [AzureContainerInfo].
-  /// [containerName] Container name (Based on the data format specified, this represents the name of Azure Files/Page blob/Block blob).
-  /// [dataFormat] Storage format used for the file represented by the share.
-  /// [storageAccountCredentialId] ID of the storage account credential used to access storage.
-  const AzureContainerInfo({
-    required this.containerName,
-    required this.dataFormat,
-    required this.storageAccountCredentialId,
-  });
-
+  required final pulumi.Input<String> storageAccountCredentialId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerName': containerName,
@@ -29,11 +21,17 @@ class AzureContainerInfo {
     };
   }
 
-  factory AzureContainerInfo.fromMap(Map<String, dynamic> map) {
-    return AzureContainerInfo(
-      containerName: pulumi.Input.fromValue(map['containerName'] as String),
-      dataFormat: pulumi.Input.fromValue(map['dataFormat']),
-      storageAccountCredentialId: pulumi.Input.fromValue(map['storageAccountCredentialId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerName: pulumi.decodeInput(
+        map['containerName'],
+        pulumi.decodeString,
+      ),
+      dataFormat: pulumi.decodeInput(map['dataFormat'], (value) => value),
+      storageAccountCredentialId: pulumi.decodeInput(
+        map['storageAccountCredentialId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

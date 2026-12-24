@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStream.
 /// {@endtemplate}
 /// {@macro pulumi_datastream_v1_get_stream_args_doc}
-class GetStreamArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> streamId;
-
-  /// Creates a new [GetStreamArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [streamId] Required.
-  const GetStreamArgs({
-    required this.location,
-    this.project,
-    required this.streamId,
-  });
-
+class const GetStreamArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> streamId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetStreamArgs {
     };
   }
 
-  factory GetStreamArgs.fromMap(Map<String, dynamic> map) {
-    return GetStreamArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      streamId: pulumi.Input.fromValue(map['streamId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      streamId: pulumi.decodeInput(map['streamId'], pulumi.decodeString),
     );
   }
 }

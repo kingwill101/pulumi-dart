@@ -1,70 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_admin_contact_extra_param.dart';
 
-class DomainAdminContact {
+class const DomainAdminContact({
   /// First line of the contact's address.
-  final pulumi.Input<String?>? addressLine1;
+  final pulumi.Input<String?>? addressLine1,
+
   /// Second line of contact's address, if any.
-  final pulumi.Input<String?>? addressLine2;
+  final pulumi.Input<String?>? addressLine2,
+
   /// The city of the contact's address.
-  final pulumi.Input<String?>? city;
+  final pulumi.Input<String?>? city,
+
   /// Indicates whether the contact is a person, company, association, or public organization. See the [AWS API documentation](https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_ContactDetail.html#Route53Domains-Type-domains_ContactDetail-ContactType) for valid values.
-  final pulumi.Input<String?>? contactType;
+  final pulumi.Input<String?>? contactType,
+
   /// Code for the country of the contact's address. See the [AWS API documentation](https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_ContactDetail.html#Route53Domains-Type-domains_ContactDetail-CountryCode) for valid values.
-  final pulumi.Input<String?>? countryCode;
+  final pulumi.Input<String?>? countryCode,
+
   /// Email address of the contact.
-  final pulumi.Input<String?>? email;
+  final pulumi.Input<String?>? email,
+
   /// A list of name-value pairs for parameters required by certain top-level domains.
-  final pulumi.Input<List<DomainAdminContactExtraParam>?>? extraParams;
+  final pulumi.Input<List<DomainAdminContactExtraParam>?>? extraParams,
+
   /// Fax number of the contact. Phone number must be specified in the format "+[country dialing code].[number including any area code]".
-  final pulumi.Input<String?>? fax;
+  final pulumi.Input<String?>? fax,
+
   /// First name of contact.
-  final pulumi.Input<String?>? firstName;
+  final pulumi.Input<String?>? firstName,
+
   /// Last name of contact.
-  final pulumi.Input<String?>? lastName;
+  final pulumi.Input<String?>? lastName,
+
   /// Name of the organization for contact types other than `PERSON`.
-  final pulumi.Input<String?>? organizationName;
+  final pulumi.Input<String?>? organizationName,
+
   /// The phone number of the contact. Phone number must be specified in the format "+[country dialing code].[number including any area code]".
-  final pulumi.Input<String?>? phoneNumber;
+  final pulumi.Input<String?>? phoneNumber,
+
   /// The state or province of the contact's city.
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// The zip or postal code of the contact's address.
-  final pulumi.Input<String?>? zipCode;
-
-  /// Creates a new [DomainAdminContact].
-  /// [addressLine1] First line of the contact's address.
-  /// [addressLine2] Second line of contact's address, if any.
-  /// [city] The city of the contact's address.
-  /// [contactType] Indicates whether the contact is a person, company, association, or public organization. See the [AWS API documentation](https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_ContactDetail.html#Route53Domains-Type-domains_ContactDetail-ContactType) for valid values.
-  /// [countryCode] Code for the country of the contact's address. See the [AWS API documentation](https://docs.aws.amazon.com/Route53/latest/APIReference/API_domains_ContactDetail.html#Route53Domains-Type-domains_ContactDetail-CountryCode) for valid values.
-  /// [email] Email address of the contact.
-  /// [extraParams] A list of name-value pairs for parameters required by certain top-level domains.
-  /// [fax] Fax number of the contact. Phone number must be specified in the format "+[country dialing code].[number including any area code]".
-  /// [firstName] First name of contact.
-  /// [lastName] Last name of contact.
-  /// [organizationName] Name of the organization for contact types other than `PERSON`.
-  /// [phoneNumber] The phone number of the contact. Phone number must be specified in the format "+[country dialing code].[number including any area code]".
-  /// [state] The state or province of the contact's city.
-  /// [zipCode] The zip or postal code of the contact's address.
-  const DomainAdminContact({
-    this.addressLine1,
-    this.addressLine2,
-    this.city,
-    this.contactType,
-    this.countryCode,
-    this.email,
-    this.extraParams,
-    this.fax,
-    this.firstName,
-    this.lastName,
-    this.organizationName,
-    this.phoneNumber,
-    this.state,
-    this.zipCode,
-  });
-
+  final pulumi.Input<String?>? zipCode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressLine1': ?addressLine1,
@@ -73,7 +55,18 @@ class DomainAdminContact {
       'contactType': ?contactType,
       'countryCode': ?countryCode,
       'email': ?email,
-      'extraParams': ?pulumi.Input.mapOptionalInputValue<List<DomainAdminContactExtraParam>, List<Map<String, dynamic>>>(extraParams, (value) => pulumi.Input.encodeList<DomainAdminContactExtraParam, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'extraParams':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<DomainAdminContactExtraParam>,
+            List<Map<String, dynamic>>
+          >(
+            extraParams,
+            (value) =>
+                pulumi.Input.encodeList<
+                  DomainAdminContactExtraParam,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'fax': ?fax,
       'firstName': ?firstName,
       'lastName': ?lastName,
@@ -84,22 +77,52 @@ class DomainAdminContact {
     };
   }
 
-  factory DomainAdminContact.fromMap(Map<String, dynamic> map) {
-    return DomainAdminContact(
-      addressLine1: (() { final guardedValue = map['addressLine1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      addressLine2: (() { final guardedValue = map['addressLine2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      city: (() { final guardedValue = map['city']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      contactType: (() { final guardedValue = map['contactType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      countryCode: (() { final guardedValue = map['countryCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      extraParams: (() { final guardedValue = map['extraParams']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DomainAdminContactExtraParam>(guardedValue, (value) => DomainAdminContactExtraParam.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      fax: (() { final guardedValue = map['fax']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      firstName: (() { final guardedValue = map['firstName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastName: (() { final guardedValue = map['lastName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationName: (() { final guardedValue = map['organizationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      phoneNumber: (() { final guardedValue = map['phoneNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zipCode: (() { final guardedValue = map['zipCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressLine1: pulumi.decodeOptionalInput(
+        map['addressLine1'],
+        pulumi.decodeString,
+      ),
+      addressLine2: pulumi.decodeOptionalInput(
+        map['addressLine2'],
+        pulumi.decodeString,
+      ),
+      city: pulumi.decodeOptionalInput(map['city'], pulumi.decodeString),
+      contactType: pulumi.decodeOptionalInput(
+        map['contactType'],
+        pulumi.decodeString,
+      ),
+      countryCode: pulumi.decodeOptionalInput(
+        map['countryCode'],
+        pulumi.decodeString,
+      ),
+      email: pulumi.decodeOptionalInput(map['email'], pulumi.decodeString),
+      extraParams: pulumi.decodeOptionalInput(
+        map['extraParams'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          DomainAdminContactExtraParam.fromMap,
+        ),
+      ),
+      fax: pulumi.decodeOptionalInput(map['fax'], pulumi.decodeString),
+      firstName: pulumi.decodeOptionalInput(
+        map['firstName'],
+        pulumi.decodeString,
+      ),
+      lastName: pulumi.decodeOptionalInput(
+        map['lastName'],
+        pulumi.decodeString,
+      ),
+      organizationName: pulumi.decodeOptionalInput(
+        map['organizationName'],
+        pulumi.decodeString,
+      ),
+      phoneNumber: pulumi.decodeOptionalInput(
+        map['phoneNumber'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      zipCode: pulumi.decodeOptionalInput(map['zipCode'], pulumi.decodeString),
     );
   }
 }

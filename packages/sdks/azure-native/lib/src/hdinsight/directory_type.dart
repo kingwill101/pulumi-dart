@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The directory type.
-enum DirectoryType implements pulumi.PulumiEnum<String> {
+enum DirectoryType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueActiveDirectory("ActiveDirectory");
 
-  const DirectoryType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DirectoryType fromValue(String value) {
-    for (final item in DirectoryType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DirectoryType value: $value');
-  }
+  static DirectoryType fromValue(String value) => switch (value) {
+    "ActiveDirectory" => .valueActiveDirectory,
+    _ => throw ArgumentError('Unknown DirectoryType value: $value'),
+  };
 }

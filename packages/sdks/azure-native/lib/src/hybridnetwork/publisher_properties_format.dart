@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// publisher properties.
-class PublisherPropertiesFormat {
+class const PublisherPropertiesFormat({
   /// The publisher scope.
-  final pulumi.Input<dynamic>? scope;
-
-  /// Creates a new [PublisherPropertiesFormat].
-  /// [scope] The publisher scope.
-  const PublisherPropertiesFormat({
-    this.scope,
-  });
-
+  final pulumi.Input<dynamic>? scope,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scope': ?scope,
-    };
+    return <String, dynamic>{'scope': ?scope};
   }
 
-  factory PublisherPropertiesFormat.fromMap(Map<String, dynamic> map) {
-    return PublisherPropertiesFormat(
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scope: pulumi.decodeOptionalInput(map['scope'], (value) => value),
     );
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Cross-Origin Resource Sharing (CORS) settings.
-class SignalRCorsSettingsResponse {
+class const SignalRCorsSettingsResponse({
   /// Gets or sets the list of origins that should be allowed to make cross-origin calls (for example: http://example.com:12345). Use "*" to allow all. If omitted, allow all by default.
-  final pulumi.Input<List<String>?>? allowedOrigins;
-
-  /// Creates a new [SignalRCorsSettingsResponse].
-  /// [allowedOrigins] Gets or sets the list of origins that should be allowed to make cross-origin calls (for example: http://example.com:12345). Use "*" to allow all. If omitted, allow all by default.
-  const SignalRCorsSettingsResponse({
-    this.allowedOrigins,
-  });
-
+  final pulumi.Input<List<String>?>? allowedOrigins,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowedOrigins': ?allowedOrigins,
-    };
+    return <String, dynamic>{'allowedOrigins': ?allowedOrigins};
   }
 
-  factory SignalRCorsSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return SignalRCorsSettingsResponse(
-      allowedOrigins: (() { final guardedValue = map['allowedOrigins']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedOrigins: pulumi.decodeOptionalInput(
+        map['allowedOrigins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

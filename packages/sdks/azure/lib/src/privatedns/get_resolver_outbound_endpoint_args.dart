@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getResolverOutboundEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_privatedns_get_resolver_outbound_endpoint_get_resolver_outbound_endpoint_args_doc}
-class GetResolverOutboundEndpointArgs {
+class const GetResolverOutboundEndpointArgs({
   /// Name of the Private DNS Resolver Outbound Endpoint.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// ID of the Private DNS Resolver Outbound Endpoint.
-  final pulumi.Input<String> privateDnsResolverId;
-
-  /// Creates a new [GetResolverOutboundEndpointArgs].
-  /// [name] Name of the Private DNS Resolver Outbound Endpoint.
-  /// [privateDnsResolverId] ID of the Private DNS Resolver Outbound Endpoint.
-  const GetResolverOutboundEndpointArgs({
-    required this.name,
-    required this.privateDnsResolverId,
-  });
-
+  required final pulumi.Input<String> privateDnsResolverId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetResolverOutboundEndpointArgs {
     };
   }
 
-  factory GetResolverOutboundEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return GetResolverOutboundEndpointArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      privateDnsResolverId: pulumi.Input.fromValue(map['privateDnsResolverId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      privateDnsResolverId: pulumi.decodeInput(
+        map['privateDnsResolverId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

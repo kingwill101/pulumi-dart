@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_configuration_authorizer_config.dart';
 import 'domain_configuration_tls_config.dart';
 
@@ -8,65 +9,52 @@ import 'domain_configuration_tls_config.dart';
 /// The set of arguments for DomainConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_iot_domain_configuration_domain_configuration_args_doc}
-class DomainConfigurationArgs {
+class const DomainConfigurationArgs({
   /// An enumerated string that speciﬁes the application-layer protocol. Valid values are `SECURE_MQTT`, `MQTT_WSS`, `HTTPS` or `DEFAULT`.
-  final pulumi.Input<String?>? applicationProtocol;
+  final pulumi.Input<String?>? applicationProtocol,
+
   /// An enumerated string that speciﬁes the authentication type. Valid values are `CUSTOM_AUTH_X509`, `CUSTOM_AUTH`, `AWS_X509`, `AWS_SIGV4` or `DEFAULT`.
-  final pulumi.Input<String?>? authenticationType;
+  final pulumi.Input<String?>? authenticationType,
+
   /// An object that specifies the authorization service for a domain. See the `authorizerConfig` Block below for details.
-  final pulumi.Input<DomainConfigurationAuthorizerConfig?>? authorizerConfig;
+  final pulumi.Input<DomainConfigurationAuthorizerConfig?>? authorizerConfig,
+
   /// Fully-qualified domain name.
-  final pulumi.Input<String?>? domainName;
+  final pulumi.Input<String?>? domainName,
+
   /// The name of the domain configuration. This value must be unique to a region.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The ARNs of the certificates that IoT passes to the device during the TLS handshake. Currently you can specify only one certificate ARN. This value is not required for Amazon Web Services-managed domains. When using a custom `domainName`, the cert must include it.
-  final pulumi.Input<List<String>?>? serverCertificateArns;
+  final pulumi.Input<List<String>?>? serverCertificateArns,
+
   /// The type of service delivered by the endpoint. Note: Amazon Web Services IoT Core currently supports only the `DATA` service type.
-  final pulumi.Input<String?>? serviceType;
+  final pulumi.Input<String?>? serviceType,
+
   /// The status to which the domain configuration should be set. Valid values are `ENABLED` and `DISABLED`.
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// Map of tags to assign to this resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// An object that specifies the TLS configuration for a domain. See the `tlsConfig` Block below for details.
-  final pulumi.Input<DomainConfigurationTlsConfig?>? tlsConfig;
+  final pulumi.Input<DomainConfigurationTlsConfig?>? tlsConfig,
+
   /// The certificate used to validate the server certificate and prove domain name ownership. This certificate must be signed by a public certificate authority. This value is not required for Amazon Web Services-managed domains.
-  final pulumi.Input<String?>? validationCertificateArn;
-
-  /// Creates a new [DomainConfigurationArgs].
-  /// [applicationProtocol] An enumerated string that speciﬁes the application-layer protocol. Valid values are `SECURE_MQTT`, `MQTT_WSS`, `HTTPS` or `DEFAULT`.
-  /// [authenticationType] An enumerated string that speciﬁes the authentication type. Valid values are `CUSTOM_AUTH_X509`, `CUSTOM_AUTH`, `AWS_X509`, `AWS_SIGV4` or `DEFAULT`.
-  /// [authorizerConfig] An object that specifies the authorization service for a domain. See the `authorizerConfig` Block below for details.
-  /// [domainName] Fully-qualified domain name.
-  /// [name] The name of the domain configuration. This value must be unique to a region.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [serverCertificateArns] The ARNs of the certificates that IoT passes to the device during the TLS handshake. Currently you can specify only one certificate ARN. This value is not required for Amazon Web Services-managed domains. When using a custom `domainName`, the cert must include it.
-  /// [serviceType] The type of service delivered by the endpoint. Note: Amazon Web Services IoT Core currently supports only the `DATA` service type.
-  /// [status] The status to which the domain configuration should be set. Valid values are `ENABLED` and `DISABLED`.
-  /// [tags] Map of tags to assign to this resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tlsConfig] An object that specifies the TLS configuration for a domain. See the `tlsConfig` Block below for details.
-  /// [validationCertificateArn] The certificate used to validate the server certificate and prove domain name ownership. This certificate must be signed by a public certificate authority. This value is not required for Amazon Web Services-managed domains.
-  const DomainConfigurationArgs({
-    this.applicationProtocol,
-    this.authenticationType,
-    this.authorizerConfig,
-    this.domainName,
-    this.name,
-    this.region,
-    this.serverCertificateArns,
-    this.serviceType,
-    this.status,
-    this.tags,
-    this.tlsConfig,
-    this.validationCertificateArn,
-  });
-
+  final pulumi.Input<String?>? validationCertificateArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationProtocol': ?applicationProtocol,
       'authenticationType': ?authenticationType,
-      'authorizerConfig': ?pulumi.Input.mapOptionalInputValue<DomainConfigurationAuthorizerConfig, Map<String, dynamic>>(authorizerConfig, (value) => value.toMap()),
+      'authorizerConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            DomainConfigurationAuthorizerConfig,
+            Map<String, dynamic>
+          >(authorizerConfig, (value) => value.toMap()),
       'domainName': ?domainName,
       'name': ?name,
       'region': ?region,
@@ -74,25 +62,56 @@ class DomainConfigurationArgs {
       'serviceType': ?serviceType,
       'status': ?status,
       'tags': ?tags,
-      'tlsConfig': ?pulumi.Input.mapOptionalInputValue<DomainConfigurationTlsConfig, Map<String, dynamic>>(tlsConfig, (value) => value.toMap()),
+      'tlsConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            DomainConfigurationTlsConfig,
+            Map<String, dynamic>
+          >(tlsConfig, (value) => value.toMap()),
       'validationCertificateArn': ?validationCertificateArn,
     };
   }
 
-  factory DomainConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return DomainConfigurationArgs(
-      applicationProtocol: (() { final guardedValue = map['applicationProtocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authenticationType: (() { final guardedValue = map['authenticationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authorizerConfig: (() { final guardedValue = map['authorizerConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DomainConfigurationAuthorizerConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      domainName: (() { final guardedValue = map['domainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverCertificateArns: (() { final guardedValue = map['serverCertificateArns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      serviceType: (() { final guardedValue = map['serviceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tlsConfig: (() { final guardedValue = map['tlsConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DomainConfigurationTlsConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      validationCertificateArn: (() { final guardedValue = map['validationCertificateArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationProtocol: pulumi.decodeOptionalInput(
+        map['applicationProtocol'],
+        pulumi.decodeString,
+      ),
+      authenticationType: pulumi.decodeOptionalInput(
+        map['authenticationType'],
+        pulumi.decodeString,
+      ),
+      authorizerConfig: pulumi.decodeOptionalObjectInput(
+        map['authorizerConfig'],
+        DomainConfigurationAuthorizerConfig.fromMap,
+      ),
+      domainName: pulumi.decodeOptionalInput(
+        map['domainName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      serverCertificateArns: pulumi.decodeOptionalInput(
+        map['serverCertificateArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      serviceType: pulumi.decodeOptionalInput(
+        map['serviceType'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tlsConfig: pulumi.decodeOptionalObjectInput(
+        map['tlsConfig'],
+        DomainConfigurationTlsConfig.fromMap,
+      ),
+      validationCertificateArn: pulumi.decodeOptionalInput(
+        map['validationCertificateArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

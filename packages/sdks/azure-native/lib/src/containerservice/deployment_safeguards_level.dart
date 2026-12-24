@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The deployment safeguards level. Possible values are Warn and Enforce
-enum DeploymentSafeguardsLevel implements pulumi.PulumiEnum<String> {
+enum DeploymentSafeguardsLevel(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   warn("Warn"),
   enforce("Enforce");
 
-  const DeploymentSafeguardsLevel(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DeploymentSafeguardsLevel fromValue(String value) {
-    for (final item in DeploymentSafeguardsLevel.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DeploymentSafeguardsLevel value: $value');
-  }
+  static DeploymentSafeguardsLevel fromValue(String value) => switch (value) {
+    "Warn" => .warn,
+    "Enforce" => .enforce,
+    _ => throw ArgumentError('Unknown DeploymentSafeguardsLevel value: $value'),
+  };
 }

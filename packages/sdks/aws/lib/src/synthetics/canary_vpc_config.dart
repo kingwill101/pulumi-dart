@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CanaryVpcConfig {
+class const CanaryVpcConfig({
   /// If `true`, allow outbound IPv6 traffic on VPC canaries that are connected to dual-stack subnets. The default is `false`.
-  final pulumi.Input<bool?>? ipv6AllowedForDualStack;
+  final pulumi.Input<bool?>? ipv6AllowedForDualStack,
+
   /// IDs of the security groups for this canary.
-  final pulumi.Input<List<String>?>? securityGroupIds;
+  final pulumi.Input<List<String>?>? securityGroupIds,
+
   /// IDs of the subnets where this canary is to run.
-  final pulumi.Input<List<String>?>? subnetIds;
+  final pulumi.Input<List<String>?>? subnetIds,
+
   /// ID of the VPC where this canary is to run.
-  final pulumi.Input<String?>? vpcId;
-
-  /// Creates a new [CanaryVpcConfig].
-  /// [ipv6AllowedForDualStack] If `true`, allow outbound IPv6 traffic on VPC canaries that are connected to dual-stack subnets. The default is `false`.
-  /// [securityGroupIds] IDs of the security groups for this canary.
-  /// [subnetIds] IDs of the subnets where this canary is to run.
-  /// [vpcId] ID of the VPC where this canary is to run.
-  const CanaryVpcConfig({
-    this.ipv6AllowedForDualStack,
-    this.securityGroupIds,
-    this.subnetIds,
-    this.vpcId,
-  });
-
+  final pulumi.Input<String?>? vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipv6AllowedForDualStack': ?ipv6AllowedForDualStack,
@@ -33,12 +24,21 @@ class CanaryVpcConfig {
     };
   }
 
-  factory CanaryVpcConfig.fromMap(Map<String, dynamic> map) {
-    return CanaryVpcConfig(
-      ipv6AllowedForDualStack: (() { final guardedValue = map['ipv6AllowedForDualStack']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      securityGroupIds: (() { final guardedValue = map['securityGroupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subnetIds: (() { final guardedValue = map['subnetIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipv6AllowedForDualStack: pulumi.decodeOptionalInput(
+        map['ipv6AllowedForDualStack'],
+        pulumi.decodeBool,
+      ),
+      securityGroupIds: pulumi.decodeOptionalInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeOptionalInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vpcId: pulumi.decodeOptionalInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

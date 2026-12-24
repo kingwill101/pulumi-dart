@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'notification_policy_webhooks_args.dart';
 import 'notification_policy_webhooks_state.dart';
 
@@ -148,19 +149,26 @@ import 'notification_policy_webhooks_state.dart';
 class NotificationPolicyWebhooks extends pulumi.CustomResource {
   /// The account id
   late final pulumi.Output<String> accountId;
+
   /// Timestamp of when the webhook destination was created.
   late final pulumi.Output<String> createdAt;
+
   /// Timestamp of the last time an attempt to dispatch a notification to this webhook failed.
   late final pulumi.Output<String> lastFailure;
+
   /// Timestamp of the last time Cloudflare was able to successfully dispatch a notification using this webhook.
   late final pulumi.Output<String> lastSuccess;
+
   /// The name of the webhook destination. This will be included in the request body when you receive a webhook notification.
   late final pulumi.Output<String> name;
+
   /// Optional secret that will be passed in the `cf-webhook-auth` header when dispatching generic webhook notifications or formatted for supported destinations. Secrets are not returned in any API response body.
   late final pulumi.Output<String?> secret;
+
   /// Type of webhook endpoint.
   /// Available values: "datadog", "discord", "feishu", "gchat", "generic", "opsgenie", "slack", "splunk".
   late final pulumi.Output<String> type;
+
   /// The POST endpoint to call when dispatching a notification.
   late final pulumi.Output<String> url;
 
@@ -173,12 +181,12 @@ class NotificationPolicyWebhooks extends pulumi.CustomResource {
     NotificationPolicyWebhooksArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/notificationPolicyWebhooks:NotificationPolicyWebhooks',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['secret'],
-        ) {
+         'cloudflare:index/notificationPolicyWebhooks:NotificationPolicyWebhooks',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['secret'],
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     lastFailure = registerOutput<String>('lastFailure');
@@ -208,11 +216,11 @@ class NotificationPolicyWebhooks extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/notificationPolicyWebhooks:NotificationPolicyWebhooks',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/notificationPolicyWebhooks:NotificationPolicyWebhooks',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     lastFailure = registerOutput<String>('lastFailure');
@@ -230,14 +238,14 @@ class NotificationPolicyWebhooks extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['secret'],
+        additionalSecretOutputs: const ['secret'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     lastFailure = registerOutput<String>('lastFailure');
     lastSuccess = registerOutput<String>('lastSuccess');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     secret = registerOutput<String?>('secret', isSecret: true);
     type = registerOutput<String>('type');
     url = registerOutput<String>('url');

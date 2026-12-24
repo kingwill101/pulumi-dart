@@ -1,23 +1,28 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'object_access_control_project_team.dart';
 
 /// Input properties used for looking up and filtering ObjectAccessControl resources.
-class ObjectAccessControlState {
+class const ObjectAccessControlState({
   /// The name of the bucket.
-  final pulumi.Input<String?>? bucket;
+  final pulumi.Input<String?>? bucket,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// The domain associated with the entity.
-  final pulumi.Input<String?>? domain;
+  final pulumi.Input<String?>? domain,
+
   /// The email address associated with the entity.
-  final pulumi.Input<String?>? email;
+  final pulumi.Input<String?>? email,
+
   /// The entity holding the permission, in one of the following forms:
   /// * user-{{userId}}
   /// * user-{{email}} (such as "user-liz@example.com")
@@ -27,44 +32,25 @@ class ObjectAccessControlState {
   /// * project-team-{{projectId}}
   /// * allUsers
   /// * allAuthenticatedUsers
-  final pulumi.Input<String?>? entity;
+  final pulumi.Input<String?>? entity,
+
   /// The ID for the entity
-  final pulumi.Input<String?>? entityId;
+  final pulumi.Input<String?>? entityId,
+
   /// The content generation of the object, if applied to an object.
-  final pulumi.Input<int?>? generation;
+  final pulumi.Input<int?>? generation,
+
   /// The name of the object to apply the access control to.
-  final pulumi.Input<String?>? object_;
+  final pulumi.Input<String?>? object_,
+
   /// The project team associated with the entity
   /// Structure is documented below.
-  final pulumi.Input<List<ObjectAccessControlProjectTeam>?>? projectTeams;
+  final pulumi.Input<List<ObjectAccessControlProjectTeam>?>? projectTeams,
+
   /// The access permission for the entity.
   /// Possible values are: `OWNER`, `READER`.
-  final pulumi.Input<String?>? role;
-
-  /// Creates a new [ObjectAccessControlState].
-  /// [bucket] The name of the bucket.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [domain] The domain associated with the entity.
-  /// [email] The email address associated with the entity.
-  /// [entity] The entity holding the permission, in one of the following forms:
-  /// [entityId] The ID for the entity
-  /// [generation] The content generation of the object, if applied to an object.
-  /// [object_] The name of the object to apply the access control to.
-  /// [projectTeams] The project team associated with the entity
-  /// [role] The access permission for the entity.
-  const ObjectAccessControlState({
-    this.bucket,
-    this.deletionPolicy,
-    this.domain,
-    this.email,
-    this.entity,
-    this.entityId,
-    this.generation,
-    this.object_,
-    this.projectTeams,
-    this.role,
-  });
-
+  final pulumi.Input<String?>? role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': ?bucket,
@@ -75,23 +61,49 @@ class ObjectAccessControlState {
       'entityId': ?entityId,
       'generation': ?generation,
       'object': ?object_,
-      'projectTeams': ?pulumi.Input.mapOptionalInputValue<List<ObjectAccessControlProjectTeam>, List<Map<String, dynamic>>>(projectTeams, (value) => pulumi.Input.encodeList<ObjectAccessControlProjectTeam, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'projectTeams':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ObjectAccessControlProjectTeam>,
+            List<Map<String, dynamic>>
+          >(
+            projectTeams,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ObjectAccessControlProjectTeam,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'role': ?role,
     };
   }
 
-  factory ObjectAccessControlState.fromMap(Map<String, dynamic> map) {
-    return ObjectAccessControlState(
-      bucket: (() { final guardedValue = map['bucket']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      email: (() { final guardedValue = map['email']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      entity: (() { final guardedValue = map['entity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      entityId: (() { final guardedValue = map['entityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      generation: (() { final guardedValue = map['generation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      object_: (() { final guardedValue = map['object']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      projectTeams: (() { final guardedValue = map['projectTeams']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ObjectAccessControlProjectTeam>(guardedValue, (value) => ObjectAccessControlProjectTeam.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeOptionalInput(map['bucket'], pulumi.decodeString),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      domain: pulumi.decodeOptionalInput(map['domain'], pulumi.decodeString),
+      email: pulumi.decodeOptionalInput(map['email'], pulumi.decodeString),
+      entity: pulumi.decodeOptionalInput(map['entity'], pulumi.decodeString),
+      entityId: pulumi.decodeOptionalInput(
+        map['entityId'],
+        pulumi.decodeString,
+      ),
+      generation: pulumi.decodeOptionalInput(
+        map['generation'],
+        pulumi.decodeInt,
+      ),
+      object_: pulumi.decodeOptionalInput(map['object'], pulumi.decodeString),
+      projectTeams: pulumi.decodeOptionalInput(
+        map['projectTeams'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ObjectAccessControlProjectTeam.fromMap,
+        ),
+      ),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
     );
   }
 }

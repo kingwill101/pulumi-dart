@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGradientaiAgentsAgentTemplateModelAgreement {
+class const GetGradientaiAgentsAgentTemplateModelAgreement({
   /// Description of the agreement
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Name of the agreement
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// URL of the agreement
-  final pulumi.Input<String?>? url;
+  final pulumi.Input<String?>? url,
+
   /// UUID of the agreement
-  final pulumi.Input<String?>? uuid;
-
-  /// Creates a new [GetGradientaiAgentsAgentTemplateModelAgreement].
-  /// [description] Description of the agreement
-  /// [name] Name of the agreement
-  /// [url] URL of the agreement
-  /// [uuid] UUID of the agreement
-  const GetGradientaiAgentsAgentTemplateModelAgreement({
-    this.description,
-    this.name,
-    this.url,
-    this.uuid,
-  });
-
+  final pulumi.Input<String?>? uuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -33,12 +24,15 @@ class GetGradientaiAgentsAgentTemplateModelAgreement {
     };
   }
 
-  factory GetGradientaiAgentsAgentTemplateModelAgreement.fromMap(Map<String, dynamic> map) {
-    return GetGradientaiAgentsAgentTemplateModelAgreement(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uuid: (() { final guardedValue = map['uuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
+      uuid: pulumi.decodeOptionalInput(map['uuid'], pulumi.decodeString),
     );
   }
 }

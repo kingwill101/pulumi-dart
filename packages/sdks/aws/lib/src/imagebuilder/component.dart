@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'component_args.dart';
 import 'component_state.dart';
 
@@ -145,40 +146,57 @@ import 'component_state.dart';
 class Component extends pulumi.CustomResource {
   /// (Required) ARN of the component.
   late final pulumi.Output<String> arn;
+
   /// Change description of the component.
   late final pulumi.Output<String?> changeDescription;
+
   /// Inline YAML string with data of the component. Exactly one of `data` and `uri` can be specified. the provider will only perform drift detection of its value when present in a configuration.
   late final pulumi.Output<String> data;
+
   /// Date the component was created.
   late final pulumi.Output<String> dateCreated;
+
   /// Description of the component.
   late final pulumi.Output<String?> description;
+
   /// Encryption status of the component.
   late final pulumi.Output<bool> encrypted;
+
   /// ARN of the KMS Key used to encrypt the component.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// Name of the component.
   late final pulumi.Output<String> name;
+
   /// Owner of the component.
   late final pulumi.Output<String> owner;
+
   /// Platform of the component.
   late final pulumi.Output<String> platform;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether to retain the old version when the resource is destroyed or replacement is necessary. Defaults to `false`.
   late final pulumi.Output<bool?> skipDestroy;
+
   /// Set of Operating Systems (OS) supported by the component.
   late final pulumi.Output<List<String>?> supportedOsVersions;
+
   /// Key-value map of resource tags for the component. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Type of the component.
   late final pulumi.Output<String> type;
+
   /// S3 URI with data of the component. Exactly one of `data` and `uri` can be specified.
   ///
   /// &gt; **NOTE:** Updating `data` or `uri` requires specifying a new `version`. This causes replacement of the resource. The `skipDestroy` argument can be used to retain the old version.
   late final pulumi.Output<String?> uri;
+
   /// Version of the component.
   ///
   /// The following arguments are optional:
@@ -193,11 +211,11 @@ class Component extends pulumi.CustomResource {
     ComponentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:imagebuilder/component:Component',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:imagebuilder/component:Component',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     changeDescription = registerOutput<String?>('changeDescription');
     data = registerOutput<String>('data');
@@ -210,9 +228,27 @@ class Component extends pulumi.CustomResource {
     platform = registerOutput<String>('platform');
     region = registerOutput<String>('region');
     skipDestroy = registerOutput<bool?>('skipDestroy');
-    supportedOsVersions = registerOutput<List<String>?>('supportedOsVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    supportedOsVersions = registerOutput<List<String>?>(
+      'supportedOsVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uri = registerOutput<String?>('uri');
     version = registerOutput<String>('version');
@@ -237,11 +273,11 @@ class Component extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:imagebuilder/component:Component',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:imagebuilder/component:Component',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     changeDescription = registerOutput<String?>('changeDescription');
     data = registerOutput<String>('data');
@@ -254,9 +290,27 @@ class Component extends pulumi.CustomResource {
     platform = registerOutput<String>('platform');
     region = registerOutput<String>('region');
     skipDestroy = registerOutput<bool?>('skipDestroy');
-    supportedOsVersions = registerOutput<List<String>?>('supportedOsVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    supportedOsVersions = registerOutput<List<String>?>(
+      'supportedOsVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uri = registerOutput<String?>('uri');
     version = registerOutput<String>('version');
@@ -278,14 +332,32 @@ class Component extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     encrypted = registerOutput<bool>('encrypted');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
     platform = registerOutput<String>('platform');
     region = registerOutput<String>('region');
     skipDestroy = registerOutput<bool?>('skipDestroy');
-    supportedOsVersions = registerOutput<List<String>?>('supportedOsVersions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    supportedOsVersions = registerOutput<List<String>?>(
+      'supportedOsVersions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uri = registerOutput<String?>('uri');
     version = registerOutput<String>('version');

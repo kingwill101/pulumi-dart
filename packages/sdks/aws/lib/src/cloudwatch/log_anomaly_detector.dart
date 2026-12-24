@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'log_anomaly_detector_args.dart';
 import 'log_anomaly_detector_state.dart';
 
@@ -220,21 +221,28 @@ import 'log_anomaly_detector_state.dart';
 class LogAnomalyDetector extends pulumi.CustomResource {
   /// Number of days to have visibility on an anomaly. After this time period has elapsed for an anomaly, it will be automatically baselined and the anomaly detector will treat new occurrences of a similar anomaly as normal. Therefore, if you do not correct the cause of an anomaly during the time period specified in `anomalyVisibilityTime`, it will be considered normal going forward and will not be detected as an anomaly. Valid Range: Minimum value of 7. Maximum value of 90.
   late final pulumi.Output<int> anomalyVisibilityTime;
+
   /// ARN of the log anomaly detector that you just created.
   late final pulumi.Output<String> arn;
+
   /// Name for this anomaly detector.
   late final pulumi.Output<String?> detectorName;
   late final pulumi.Output<bool> enabled;
+
   /// Specifies how often the anomaly detector is to run and look for anomalies. Set this value according to the frequency that the log group receives new logs. For example, if the log group receives new log events every 10 minutes, then 15 minutes might be a good setting for `evaluationFrequency`. Valid Values: `ONE_MIN | FIVE_MIN | TEN_MIN | FIFTEEN_MIN | THIRTY_MIN | ONE_HOUR`.
   late final pulumi.Output<String?> evaluationFrequency;
+
   /// You can use this parameter to limit the anomaly detection model to examine only log events that match the pattern you specify here. For more information, see [Filter and Pattern Syntax](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html).
   late final pulumi.Output<String?> filterPattern;
+
   /// Optionally assigns a AWS KMS key to secure this anomaly detector and its findings. If a key is assigned, the anomalies found and the model used by this detector are encrypted at rest with the key. If a key is assigned to an anomaly detector, a user must have permissions for both this key and for the anomaly detector to retrieve information about the anomalies that it finds.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// Array containing the ARN of the log group that this anomaly detector will watch. You can specify only one log group ARN.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<List<String>> logGroupArnLists;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<Map<String, String>?> tags;
@@ -249,11 +257,11 @@ class LogAnomalyDetector extends pulumi.CustomResource {
     LogAnomalyDetectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/logAnomalyDetector:LogAnomalyDetector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudwatch/logAnomalyDetector:LogAnomalyDetector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     anomalyVisibilityTime = registerOutput<int>('anomalyVisibilityTime');
     arn = registerOutput<String>('arn');
     detectorName = registerOutput<String?>('detectorName');
@@ -261,10 +269,28 @@ class LogAnomalyDetector extends pulumi.CustomResource {
     evaluationFrequency = registerOutput<String?>('evaluationFrequency');
     filterPattern = registerOutput<String?>('filterPattern');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    logGroupArnLists = registerOutput<List<String>>('logGroupArnLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    logGroupArnLists = registerOutput<List<String>>(
+      'logGroupArnLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [LogAnomalyDetector] resource's state with the given [name] and [id].
@@ -286,11 +312,11 @@ class LogAnomalyDetector extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/logAnomalyDetector:LogAnomalyDetector',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatch/logAnomalyDetector:LogAnomalyDetector',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     anomalyVisibilityTime = registerOutput<int>('anomalyVisibilityTime');
     arn = registerOutput<String>('arn');
     detectorName = registerOutput<String?>('detectorName');
@@ -298,10 +324,28 @@ class LogAnomalyDetector extends pulumi.CustomResource {
     evaluationFrequency = registerOutput<String?>('evaluationFrequency');
     filterPattern = registerOutput<String?>('filterPattern');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    logGroupArnLists = registerOutput<List<String>>('logGroupArnLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    logGroupArnLists = registerOutput<List<String>>(
+      'logGroupArnLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LogAnomalyDetector] resource.
@@ -320,9 +364,27 @@ class LogAnomalyDetector extends pulumi.CustomResource {
     evaluationFrequency = registerOutput<String?>('evaluationFrequency');
     filterPattern = registerOutput<String?>('filterPattern');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    logGroupArnLists = registerOutput<List<String>>('logGroupArnLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    logGroupArnLists = registerOutput<List<String>>(
+      'logGroupArnLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

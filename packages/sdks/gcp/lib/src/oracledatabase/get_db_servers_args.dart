@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDbServers.
 /// {@endtemplate}
 /// {@macro pulumi_oracledatabase_get_db_servers_get_db_servers_args_doc}
-class GetDbServersArgs {
+class const GetDbServersArgs({
   /// The Exadata Infrastructure id.
-  final pulumi.Input<String> cloudExadataInfrastructure;
+  required final pulumi.Input<String> cloudExadataInfrastructure,
+
   /// The location of resource.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The project to which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDbServersArgs].
-  /// [cloudExadataInfrastructure] The Exadata Infrastructure id.
-  /// [location] The location of resource.
-  /// [project] The project to which the resource belongs. If it
-  const GetDbServersArgs({
-    required this.cloudExadataInfrastructure,
-    required this.location,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudExadataInfrastructure': cloudExadataInfrastructure,
@@ -33,11 +25,14 @@ class GetDbServersArgs {
     };
   }
 
-  factory GetDbServersArgs.fromMap(Map<String, dynamic> map) {
-    return GetDbServersArgs(
-      cloudExadataInfrastructure: pulumi.Input.fromValue(map['cloudExadataInfrastructure'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudExadataInfrastructure: pulumi.decodeInput(
+        map['cloudExadataInfrastructure'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

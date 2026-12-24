@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'edge_cache_service_args.dart';
 import 'edge_cache_service_log_config.dart';
 import 'edge_cache_service_routing.dart';
@@ -3060,49 +3061,65 @@ class EdgeCacheService extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A human-readable description of the resource.
   late final pulumi.Output<String?> description;
+
   /// Disables HTTP/2.
   /// HTTP/2 (h2) is enabled by default and recommended for performance. HTTP/2 improves connection re-use and reduces connection setup overhead by sending multiple streams over the same connection.
   /// Some legacy HTTP clients may have issues with HTTP/2 connections due to broken HTTP/2 implementations. Setting this to true will prevent HTTP/2 from being advertised and negotiated.
   late final pulumi.Output<bool?> disableHttp2;
+
   /// HTTP/3 (IETF QUIC) and Google QUIC are enabled by default.
   late final pulumi.Output<bool> disableQuic;
+
   /// Resource URL that points at the Cloud Armor edge security policy that is applied on each request against the EdgeCacheService.
   late final pulumi.Output<String?> edgeSecurityPolicy;
+
   /// URLs to sslCertificate resources that are used to authenticate connections between users and the EdgeCacheService.
   /// Note that only "global" certificates with a "scope" of "EDGE_CACHE" can be attached to an EdgeCacheService.
   late final pulumi.Output<List<String>?> edgeSslCertificates;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The IPv4 addresses associated with this service. Addresses are static for the lifetime of the service.
   late final pulumi.Output<List<String>> ipv4Addresses;
+
   /// The IPv6 addresses associated with this service. Addresses are static for the lifetime of the service.
   late final pulumi.Output<List<String>> ipv6Addresses;
+
   /// Set of label tags associated with the EdgeCache resource.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Specifies the logging options for the traffic served by this service. If logging is enabled, logs will be exported to Cloud Logging.
   /// Structure is documented below.
   late final pulumi.Output<EdgeCacheServiceLogConfig?> logConfig;
+
   /// Name of the resource; provided by the client when the resource is created.
   /// The name must be 1-64 characters long, and match the regular expression [a-zA-Z][a-zA-Z0-9_-]* which means the first character must be a letter,
   /// and all following characters must be a dash, underscore, letter or digit.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Require TLS (HTTPS) for all clients connecting to this service.
   /// Clients who connect over HTTP (port 80) will receive a HTTP 301 to the same URL over HTTPS (port 443).
   /// You must have at least one (1) edgeSslCertificate specified to enable this.
   late final pulumi.Output<bool> requireTls;
+
   /// Defines how requests are routed, modified, cached and/or which origin content is filled from.
   /// Structure is documented below.
   late final pulumi.Output<EdgeCacheServiceRouting> routing;
+
   /// URL of the SslPolicy resource that will be associated with the EdgeCacheService.
   /// If not set, the EdgeCacheService has no SSL policy configured, and will default to the "COMPATIBLE" policy.
   late final pulumi.Output<String?> sslPolicy;
@@ -3116,28 +3133,74 @@ class EdgeCacheService extends pulumi.CustomResource {
     EdgeCacheServiceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkservices/edgeCacheService:EdgeCacheService',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:networkservices/edgeCacheService:EdgeCacheService',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disableHttp2 = registerOutput<bool?>('disableHttp2');
     disableQuic = registerOutput<bool>('disableQuic');
     edgeSecurityPolicy = registerOutput<String?>('edgeSecurityPolicy');
-    edgeSslCertificates = registerOutput<List<String>?>('edgeSslCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    ipv4Addresses = registerOutput<List<String>>('ipv4Addresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ipv6Addresses = registerOutput<List<String>>('ipv6Addresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    logConfig = registerOutput<EdgeCacheServiceLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EdgeCacheServiceLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    edgeSslCertificates = registerOutput<List<String>?>(
+      'edgeSslCertificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    ipv4Addresses = registerOutput<List<String>>(
+      'ipv4Addresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ipv6Addresses = registerOutput<List<String>>(
+      'ipv6Addresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    logConfig = registerOutput<EdgeCacheServiceLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EdgeCacheServiceLogConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     requireTls = registerOutput<bool>('requireTls');
-    routing = registerOutput<EdgeCacheServiceRouting>('routing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EdgeCacheServiceRouting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routing = registerOutput<EdgeCacheServiceRouting>(
+      'routing',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EdgeCacheServiceRouting.fromMap),
+    );
     sslPolicy = registerOutput<String?>('sslPolicy');
   }
 
@@ -3160,27 +3223,73 @@ class EdgeCacheService extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkservices/edgeCacheService:EdgeCacheService',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:networkservices/edgeCacheService:EdgeCacheService',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     disableHttp2 = registerOutput<bool?>('disableHttp2');
     disableQuic = registerOutput<bool>('disableQuic');
     edgeSecurityPolicy = registerOutput<String?>('edgeSecurityPolicy');
-    edgeSslCertificates = registerOutput<List<String>?>('edgeSslCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    ipv4Addresses = registerOutput<List<String>>('ipv4Addresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ipv6Addresses = registerOutput<List<String>>('ipv6Addresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    logConfig = registerOutput<EdgeCacheServiceLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EdgeCacheServiceLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    edgeSslCertificates = registerOutput<List<String>?>(
+      'edgeSslCertificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    ipv4Addresses = registerOutput<List<String>>(
+      'ipv4Addresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ipv6Addresses = registerOutput<List<String>>(
+      'ipv6Addresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    logConfig = registerOutput<EdgeCacheServiceLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EdgeCacheServiceLogConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     requireTls = registerOutput<bool>('requireTls');
-    routing = registerOutput<EdgeCacheServiceRouting>('routing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EdgeCacheServiceRouting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routing = registerOutput<EdgeCacheServiceRouting>(
+      'routing',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EdgeCacheServiceRouting.fromMap),
+    );
     sslPolicy = registerOutput<String?>('sslPolicy');
   }
 
@@ -3191,7 +3300,7 @@ class EdgeCacheService extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -3199,17 +3308,63 @@ class EdgeCacheService extends pulumi.CustomResource {
     disableHttp2 = registerOutput<bool?>('disableHttp2');
     disableQuic = registerOutput<bool>('disableQuic');
     edgeSecurityPolicy = registerOutput<String?>('edgeSecurityPolicy');
-    edgeSslCertificates = registerOutput<List<String>?>('edgeSslCertificates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    ipv4Addresses = registerOutput<List<String>>('ipv4Addresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    ipv6Addresses = registerOutput<List<String>>('ipv6Addresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    logConfig = registerOutput<EdgeCacheServiceLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EdgeCacheServiceLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    edgeSslCertificates = registerOutput<List<String>?>(
+      'edgeSslCertificates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    ipv4Addresses = registerOutput<List<String>>(
+      'ipv4Addresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    ipv6Addresses = registerOutput<List<String>>(
+      'ipv6Addresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    logConfig = registerOutput<EdgeCacheServiceLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EdgeCacheServiceLogConfig.fromMap),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     requireTls = registerOutput<bool>('requireTls');
-    routing = registerOutput<EdgeCacheServiceRouting>('routing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EdgeCacheServiceRouting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    routing = registerOutput<EdgeCacheServiceRouting>(
+      'routing',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EdgeCacheServiceRouting.fromMap),
+    );
     sslPolicy = registerOutput<String?>('sslPolicy');
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'member_detector_feature_additional_configuration.dart';
 import 'member_detector_feature_args.dart';
 import 'member_detector_feature_state.dart';
@@ -410,14 +411,20 @@ import 'member_detector_feature_state.dart';
 class MemberDetectorFeature extends pulumi.CustomResource {
   /// Member account ID to be updated.
   late final pulumi.Output<String> accountId;
+
   /// Additional feature configuration block. If omitted, Terraform does not track changes to additional configurations that AWS manages for the feature. Removing a previously declared `additionalConfiguration` block leaves the setting unchanged in AWS; to change a setting, update its `status` instead. See below.
-  late final pulumi.Output<List<MemberDetectorFeatureAdditionalConfiguration>?> additionalConfigurations;
+  late final pulumi.Output<List<MemberDetectorFeatureAdditionalConfiguration>?>
+  additionalConfigurations;
+
   /// Amazon GuardDuty detector ID.
   late final pulumi.Output<String> detectorId;
+
   /// Name of the detector feature. Valid values: `S3_DATA_EVENTS`, `EKS_AUDIT_LOGS`, `EBS_MALWARE_PROTECTION`, `RDS_LOGIN_EVENTS`, `EKS_RUNTIME_MONITORING`,`RUNTIME_MONITORING`, `LAMBDA_NETWORK_LOGS`.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of the detector feature. Valid values: `ENABLED`, `DISABLED`.
   late final pulumi.Output<String> status;
 
@@ -430,13 +437,23 @@ class MemberDetectorFeature extends pulumi.CustomResource {
     MemberDetectorFeatureArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:guardduty/memberDetectorFeature:MemberDetectorFeature',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:guardduty/memberDetectorFeature:MemberDetectorFeature',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    additionalConfigurations = registerOutput<List<MemberDetectorFeatureAdditionalConfiguration>?>('additionalConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MemberDetectorFeatureAdditionalConfiguration>(guardedValue, (value) => MemberDetectorFeatureAdditionalConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    additionalConfigurations =
+        registerOutput<List<MemberDetectorFeatureAdditionalConfiguration>?>(
+          'additionalConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MemberDetectorFeatureAdditionalConfiguration.fromMap,
+            ),
+          ),
+        );
     detectorId = registerOutput<String>('detectorId');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
@@ -462,13 +479,23 @@ class MemberDetectorFeature extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:guardduty/memberDetectorFeature:MemberDetectorFeature',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:guardduty/memberDetectorFeature:MemberDetectorFeature',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    additionalConfigurations = registerOutput<List<MemberDetectorFeatureAdditionalConfiguration>?>('additionalConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MemberDetectorFeatureAdditionalConfiguration>(guardedValue, (value) => MemberDetectorFeatureAdditionalConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    additionalConfigurations =
+        registerOutput<List<MemberDetectorFeatureAdditionalConfiguration>?>(
+          'additionalConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MemberDetectorFeatureAdditionalConfiguration.fromMap,
+            ),
+          ),
+        );
     detectorId = registerOutput<String>('detectorId');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
@@ -485,9 +512,19 @@ class MemberDetectorFeature extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    additionalConfigurations = registerOutput<List<MemberDetectorFeatureAdditionalConfiguration>?>('additionalConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MemberDetectorFeatureAdditionalConfiguration>(guardedValue, (value) => MemberDetectorFeatureAdditionalConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    additionalConfigurations =
+        registerOutput<List<MemberDetectorFeatureAdditionalConfiguration>?>(
+          'additionalConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MemberDetectorFeatureAdditionalConfiguration.fromMap,
+            ),
+          ),
+        );
     detectorId = registerOutput<String>('detectorId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
   }

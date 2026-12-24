@@ -1,18 +1,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'revision_tag_args.dart';
 
 /// Creates a new revision tag for a Pulumi ESC environment. Revision tags are named references that point to specific revision numbers, similar to Git tags. They allow pinning a stable reference to a known-good version of an environment. Tagged versions can be used in imports and Pulumi stack configuration (e.g., myproject/env@prod) to ensure stable references unaffected by subsequent changes. The built-in 'latest' tag always points to the most recent revision.
 class RevisionTag extends pulumi.CustomResource {
   /// The timestamp when the tag was created.
   late final pulumi.Output<String> created;
+
   /// The login name of the user who last edited the tag.
   late final pulumi.Output<String?> editorLogin;
+
   /// The display name of the user who last edited the tag.
   late final pulumi.Output<String?> editorName;
+
   /// The timestamp when the tag was last modified.
   late final pulumi.Output<String> modified;
+
   /// The name of the tag.
   late final pulumi.Output<String> name;
+
   /// The revision number this tag points to.
   late final pulumi.Output<int> revision;
 
@@ -25,11 +31,11 @@ class RevisionTag extends pulumi.CustomResource {
     RevisionTagArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:api/esc:RevisionTag',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'pulumiservice:api/esc:RevisionTag',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     created = registerOutput<String>('created');
     editorLogin = registerOutput<String?>('editorLogin');
     editorName = registerOutput<String?>('editorName');
@@ -51,7 +57,7 @@ class RevisionTag extends pulumi.CustomResource {
     editorLogin = registerOutput<String?>('editorLogin');
     editorName = registerOutput<String?>('editorName');
     modified = registerOutput<String>('modified');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     revision = registerOutput<int>('revision');
   }
 }

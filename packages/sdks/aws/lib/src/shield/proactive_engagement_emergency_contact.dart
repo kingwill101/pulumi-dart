@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProactiveEngagementEmergencyContact {
+class const ProactiveEngagementEmergencyContact({
   /// Additional notes regarding the contact.
-  final pulumi.Input<String?>? contactNotes;
+  final pulumi.Input<String?>? contactNotes,
+
   /// A valid email address that will be used for this contact.
-  final pulumi.Input<String> emailAddress;
+  required final pulumi.Input<String> emailAddress,
+
   /// A phone number, starting with `+` and up to 15 digits that will be used for this contact.
-  final pulumi.Input<String?>? phoneNumber;
-
-  /// Creates a new [ProactiveEngagementEmergencyContact].
-  /// [contactNotes] Additional notes regarding the contact.
-  /// [emailAddress] A valid email address that will be used for this contact.
-  /// [phoneNumber] A phone number, starting with `+` and up to 15 digits that will be used for this contact.
-  const ProactiveEngagementEmergencyContact({
-    this.contactNotes,
-    required this.emailAddress,
-    this.phoneNumber,
-  });
-
+  final pulumi.Input<String?>? phoneNumber,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contactNotes': ?contactNotes,
@@ -28,11 +20,20 @@ class ProactiveEngagementEmergencyContact {
     };
   }
 
-  factory ProactiveEngagementEmergencyContact.fromMap(Map<String, dynamic> map) {
-    return ProactiveEngagementEmergencyContact(
-      contactNotes: (() { final guardedValue = map['contactNotes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      emailAddress: pulumi.Input.fromValue(map['emailAddress'] as String),
-      phoneNumber: (() { final guardedValue = map['phoneNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contactNotes: pulumi.decodeOptionalInput(
+        map['contactNotes'],
+        pulumi.decodeString,
+      ),
+      emailAddress: pulumi.decodeInput(
+        map['emailAddress'],
+        pulumi.decodeString,
+      ),
+      phoneNumber: pulumi.decodeOptionalInput(
+        map['phoneNumber'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

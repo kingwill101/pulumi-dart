@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getJobTrigger.
 /// {@endtemplate}
 /// {@macro pulumi_dlp_v2_get_job_trigger_args_doc}
-class GetJobTriggerArgs {
-  final pulumi.Input<String> jobTriggerId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetJobTriggerArgs].
-  /// [jobTriggerId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetJobTriggerArgs({
-    required this.jobTriggerId,
-    required this.location,
-    this.project,
-  });
-
+class const GetJobTriggerArgs({
+  required final pulumi.Input<String> jobTriggerId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'jobTriggerId': jobTriggerId,
@@ -29,11 +19,14 @@ class GetJobTriggerArgs {
     };
   }
 
-  factory GetJobTriggerArgs.fromMap(Map<String, dynamic> map) {
-    return GetJobTriggerArgs(
-      jobTriggerId: pulumi.Input.fromValue(map['jobTriggerId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      jobTriggerId: pulumi.decodeInput(
+        map['jobTriggerId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

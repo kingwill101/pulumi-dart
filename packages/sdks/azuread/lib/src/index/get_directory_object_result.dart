@@ -1,36 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDirectoryObject.
-class GetDirectoryObjectResult {
+class const GetDirectoryObjectResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? objectId;
-  final String? type;
-
-  /// Creates a new [GetDirectoryObjectResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [objectId] Optional.
-  /// [type] Optional.
-  const GetDirectoryObjectResult({
-    this.id,
-    this.objectId,
-    this.type,
-  });
-
+  final String? id,
+  final String? objectId,
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'objectId': ?objectId,
-      'type': ?type,
-    };
+    return <String, dynamic>{'id': ?id, 'objectId': ?objectId, 'type': ?type};
   }
 
-  factory GetDirectoryObjectResult.fromMap(Map<String, dynamic> map) {
-    return GetDirectoryObjectResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      objectId: pulumi.decodeOptional(map['objectId'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

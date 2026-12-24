@@ -1,37 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getGroup.
-class GetGroupResult {
+class const GetGroupResult({
   /// The create time timestamp.
-  final String? createTime;
+  final String? createTime,
+
   /// User-provided description of the group.
-  final String? description;
+  final String? description,
+
   /// Display name is a user defined name for this group which can be updated.
-  final String? displayName;
+  final String? displayName,
+
   /// Immutable. The target type of this group.
-  final String? migrationTargetType;
+  final String? migrationTargetType,
+
   /// The Group name.
-  final String? name;
+  final String? name,
+
   /// The update time timestamp.
-  final String? updateTime;
-
-  /// Creates a new [GetGroupResult].
-  /// [createTime] The create time timestamp.
-  /// [description] User-provided description of the group.
-  /// [displayName] Display name is a user defined name for this group which can be updated.
-  /// [migrationTargetType] Immutable. The target type of this group.
-  /// [name] The Group name.
-  /// [updateTime] The update time timestamp.
-  const GetGroupResult({
-    this.createTime,
-    this.description,
-    this.displayName,
-    this.migrationTargetType,
-    this.name,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -43,14 +33,23 @@ class GetGroupResult {
     };
   }
 
-  factory GetGroupResult.fromMap(Map<String, dynamic> map) {
-    return GetGroupResult(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      migrationTargetType: (() { final guardedValue = map['migrationTargetType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      migrationTargetType: pulumi.decodeOptional(
+        map['migrationTargetType'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

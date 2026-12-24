@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DiagnosticBackendResponseDataMaskingHeader {
+class const DiagnosticBackendResponseDataMaskingHeader({
   /// The data masking mode. Possible values are `Mask` and `Hide` for `queryParams`. The only possible value is `Mask` for `headers`.
-  final pulumi.Input<String> mode;
+  required final pulumi.Input<String> mode,
+
   /// The name of the header or the query parameter to mask.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [DiagnosticBackendResponseDataMaskingHeader].
-  /// [mode] The data masking mode. Possible values are `Mask` and `Hide` for `queryParams`. The only possible value is `Mask` for `headers`.
-  /// [value] The name of the header or the query parameter to mask.
-  const DiagnosticBackendResponseDataMaskingHeader({
-    required this.mode,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': mode,
-      'value': value,
-    };
+    return <String, dynamic>{'mode': mode, 'value': value};
   }
 
-  factory DiagnosticBackendResponseDataMaskingHeader.fromMap(Map<String, dynamic> map) {
-    return DiagnosticBackendResponseDataMaskingHeader(
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeInput(map['mode'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSubscriptionIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_pubsub_v1beta2_get_subscription_iam_policy_pubsub_v1beta2_args_doc}
-class GetSubscriptionIamPolicyPubsubV1beta2Args {
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> subscriptionId;
-
-  /// Creates a new [GetSubscriptionIamPolicyPubsubV1beta2Args].
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  /// [subscriptionId] Required.
-  const GetSubscriptionIamPolicyPubsubV1beta2Args({
-    this.optionsRequestedPolicyVersion,
-    this.project,
-    required this.subscriptionId,
-  });
-
+class const GetSubscriptionIamPolicyPubsubV1beta2Args({
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'optionsRequestedPolicyVersion': ?optionsRequestedPolicyVersion,
@@ -29,11 +19,17 @@ class GetSubscriptionIamPolicyPubsubV1beta2Args {
     };
   }
 
-  factory GetSubscriptionIamPolicyPubsubV1beta2Args.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionIamPolicyPubsubV1beta2Args(
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionId: pulumi.Input.fromValue(map['subscriptionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      subscriptionId: pulumi.decodeInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

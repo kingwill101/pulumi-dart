@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRaiTopic.
 /// {@endtemplate}
 /// {@macro pulumi_cognitiveservices_get_rai_topic_args_doc}
-class GetRaiTopicArgs {
+class const GetRaiTopicArgs({
   /// The name of Cognitive Services account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the Rai Topic associated with the Cognitive Services Account
-  final pulumi.Input<String> raiTopicName;
+  required final pulumi.Input<String> raiTopicName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetRaiTopicArgs].
-  /// [accountName] The name of Cognitive Services account.
-  /// [raiTopicName] The name of the Rai Topic associated with the Cognitive Services Account
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetRaiTopicArgs({
-    required this.accountName,
-    required this.raiTopicName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,17 @@ class GetRaiTopicArgs {
     };
   }
 
-  factory GetRaiTopicArgs.fromMap(Map<String, dynamic> map) {
-    return GetRaiTopicArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      raiTopicName: pulumi.Input.fromValue(map['raiTopicName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      raiTopicName: pulumi.decodeInput(
+        map['raiTopicName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

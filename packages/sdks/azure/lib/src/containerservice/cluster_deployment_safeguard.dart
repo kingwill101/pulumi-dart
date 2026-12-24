@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_deployment_safeguard_args.dart';
 import 'cluster_deployment_safeguard_state.dart';
 
@@ -347,10 +348,13 @@ import 'cluster_deployment_safeguard_state.dart';
 class ClusterDeploymentSafeguard extends pulumi.CustomResource {
   /// A list of Kubernetes namespace names that should be excluded from Deployment Safeguards enforcement. This allows certain namespaces to bypass the configured policies.
   late final pulumi.Output<List<String>?> excludedNamespaces;
+
   /// Specifies the Kubernetes Cluster ID for which Deployment Safeguards should be configured. Changing this forces a new resource to be created.
   late final pulumi.Output<String> kubernetesClusterId;
+
   /// The level of Deployment Safeguards enforcement. Possible values are `Warn` and `Enforce`.
   late final pulumi.Output<String> level;
+
   /// The Pod Security Standards level to enforce. Possible values are `Baseline`, `Privileged`, and `Restricted`. Defaults to `Privileged`.
   late final pulumi.Output<String?> podSecurityStandardsLevel;
 
@@ -363,15 +367,23 @@ class ClusterDeploymentSafeguard extends pulumi.CustomResource {
     ClusterDeploymentSafeguardArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/clusterDeploymentSafeguard:ClusterDeploymentSafeguard',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    excludedNamespaces = registerOutput<List<String>?>('excludedNamespaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:containerservice/clusterDeploymentSafeguard:ClusterDeploymentSafeguard',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    excludedNamespaces = registerOutput<List<String>?>(
+      'excludedNamespaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     kubernetesClusterId = registerOutput<String>('kubernetesClusterId');
     level = registerOutput<String>('level');
-    podSecurityStandardsLevel = registerOutput<String?>('podSecurityStandardsLevel');
+    podSecurityStandardsLevel = registerOutput<String?>(
+      'podSecurityStandardsLevel',
+    );
   }
 
   /// Gets an existing [ClusterDeploymentSafeguard] resource's state with the given [name] and [id].
@@ -393,15 +405,23 @@ class ClusterDeploymentSafeguard extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/clusterDeploymentSafeguard:ClusterDeploymentSafeguard',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    excludedNamespaces = registerOutput<List<String>?>('excludedNamespaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:containerservice/clusterDeploymentSafeguard:ClusterDeploymentSafeguard',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    excludedNamespaces = registerOutput<List<String>?>(
+      'excludedNamespaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     kubernetesClusterId = registerOutput<String>('kubernetesClusterId');
     level = registerOutput<String>('level');
-    podSecurityStandardsLevel = registerOutput<String?>('podSecurityStandardsLevel');
+    podSecurityStandardsLevel = registerOutput<String?>(
+      'podSecurityStandardsLevel',
+    );
   }
 
   /// Creates a typed reference to an existing [ClusterDeploymentSafeguard] resource.
@@ -413,9 +433,17 @@ class ClusterDeploymentSafeguard extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    excludedNamespaces = registerOutput<List<String>?>('excludedNamespaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    excludedNamespaces = registerOutput<List<String>?>(
+      'excludedNamespaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     kubernetesClusterId = registerOutput<String>('kubernetesClusterId');
     level = registerOutput<String>('level');
-    podSecurityStandardsLevel = registerOutput<String?>('podSecurityStandardsLevel');
+    podSecurityStandardsLevel = registerOutput<String?>(
+      'podSecurityStandardsLevel',
+    );
   }
 }

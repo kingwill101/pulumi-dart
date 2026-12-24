@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupRuleRuleLabel {
+class const RuleGroupRuleRuleLabel({
   /// Label string.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [RuleGroupRuleRuleLabel].
-  /// [name] Label string.
-  const RuleGroupRuleRuleLabel({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory RuleGroupRuleRuleLabel.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleRuleLabel(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

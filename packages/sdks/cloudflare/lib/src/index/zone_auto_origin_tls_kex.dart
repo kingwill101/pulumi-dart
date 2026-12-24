@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zone_auto_origin_tls_kex_args.dart';
 import 'zone_auto_origin_tls_kex_state.dart';
 
@@ -124,6 +125,7 @@ import 'zone_auto_origin_tls_kex_state.dart';
 class ZoneAutoOriginTlsKex extends pulumi.CustomResource {
   /// Controls enablement of Auto-Origin TLS KEX selection for the zone.
   late final pulumi.Output<bool> enabled;
+
   /// Last time this setting was modified.
   late final pulumi.Output<String> modifiedOn;
   late final pulumi.Output<String> zoneId;
@@ -137,11 +139,11 @@ class ZoneAutoOriginTlsKex extends pulumi.CustomResource {
     ZoneAutoOriginTlsKexArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zoneAutoOriginTlsKex:ZoneAutoOriginTlsKex',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zoneAutoOriginTlsKex:ZoneAutoOriginTlsKex',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     enabled = registerOutput<bool>('enabled');
     modifiedOn = registerOutput<String>('modifiedOn');
     zoneId = registerOutput<String>('zoneId');
@@ -166,11 +168,11 @@ class ZoneAutoOriginTlsKex extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zoneAutoOriginTlsKex:ZoneAutoOriginTlsKex',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zoneAutoOriginTlsKex:ZoneAutoOriginTlsKex',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     enabled = registerOutput<bool>('enabled');
     modifiedOn = registerOutput<String>('modifiedOn');
     zoneId = registerOutput<String>('zoneId');

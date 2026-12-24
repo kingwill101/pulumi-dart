@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConversationProfileHumanAgentAssistantConfigHumanAgentSuggestionConfigFeatureConfigSuggestionTriggerSettings {
+class const ConversationProfileHumanAgentAssistantConfigHumanAgentSuggestionConfigFeatureConfigSuggestionTriggerSettings({
   /// Do not trigger if last utterance is small talk.
-  final pulumi.Input<bool?>? noSmallTalk;
+  final pulumi.Input<bool?>? noSmallTalk,
+
   /// Only trigger suggestion if participant role of last utterance is END_USER.
-  final pulumi.Input<bool?>? onlyEndUser;
-
-  /// Creates a new [ConversationProfileHumanAgentAssistantConfigHumanAgentSuggestionConfigFeatureConfigSuggestionTriggerSettings].
-  /// [noSmallTalk] Do not trigger if last utterance is small talk.
-  /// [onlyEndUser] Only trigger suggestion if participant role of last utterance is END_USER.
-  const ConversationProfileHumanAgentAssistantConfigHumanAgentSuggestionConfigFeatureConfigSuggestionTriggerSettings({
-    this.noSmallTalk,
-    this.onlyEndUser,
-  });
-
+  final pulumi.Input<bool?>? onlyEndUser,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'noSmallTalk': ?noSmallTalk,
@@ -23,10 +16,16 @@ class ConversationProfileHumanAgentAssistantConfigHumanAgentSuggestionConfigFeat
     };
   }
 
-  factory ConversationProfileHumanAgentAssistantConfigHumanAgentSuggestionConfigFeatureConfigSuggestionTriggerSettings.fromMap(Map<String, dynamic> map) {
-    return ConversationProfileHumanAgentAssistantConfigHumanAgentSuggestionConfigFeatureConfigSuggestionTriggerSettings(
-      noSmallTalk: (() { final guardedValue = map['noSmallTalk']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      onlyEndUser: (() { final guardedValue = map['onlyEndUser']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      noSmallTalk: pulumi.decodeOptionalInput(
+        map['noSmallTalk'],
+        pulumi.decodeBool,
+      ),
+      onlyEndUser: pulumi.decodeOptionalInput(
+        map['onlyEndUser'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

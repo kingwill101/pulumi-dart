@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DateTimeVariable.
 /// {@endtemplate}
 /// {@macro pulumi_automation_date_time_variable_date_time_variable_args_doc}
-class DateTimeVariableArgs {
+class const DateTimeVariableArgs({
   /// The name of the automation account in which the Variable is created. Changing this forces a new resource to be created.
-  final pulumi.Input<String> automationAccountName;
+  required final pulumi.Input<String> automationAccountName,
+
   /// The description of the Automation Variable.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Specifies if the Automation Variable is encrypted. Defaults to `false`.
-  final pulumi.Input<bool?>? encrypted;
+  final pulumi.Input<bool?>? encrypted,
+
   /// The name of the Automation Variable. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the resource group in which to create the Automation Variable. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The value of the Automation Variable in the [RFC3339 Section 5.6 Internet Date/Time Format](https://tools.ietf.org/html/rfc3339#section-5.6).
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [DateTimeVariableArgs].
-  /// [automationAccountName] The name of the automation account in which the Variable is created. Changing this forces a new resource to be created.
-  /// [description] The description of the Automation Variable.
-  /// [encrypted] Specifies if the Automation Variable is encrypted. Defaults to `false`.
-  /// [name] The name of the Automation Variable. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group in which to create the Automation Variable. Changing this forces a new resource to be created.
-  /// [value] The value of the Automation Variable in the [RFC3339 Section 5.6 Internet Date/Time Format](https://tools.ietf.org/html/rfc3339#section-5.6).
-  const DateTimeVariableArgs({
-    required this.automationAccountName,
-    this.description,
-    this.encrypted,
-    this.name,
-    required this.resourceGroupName,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automationAccountName': automationAccountName,
@@ -47,14 +36,26 @@ class DateTimeVariableArgs {
     };
   }
 
-  factory DateTimeVariableArgs.fromMap(Map<String, dynamic> map) {
-    return DateTimeVariableArgs(
-      automationAccountName: pulumi.Input.fromValue(map['automationAccountName'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      encrypted: (() { final guardedValue = map['encrypted']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automationAccountName: pulumi.decodeInput(
+        map['automationAccountName'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      encrypted: pulumi.decodeOptionalInput(
+        map['encrypted'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

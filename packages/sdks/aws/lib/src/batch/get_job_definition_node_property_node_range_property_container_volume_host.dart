@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeHost {
+class const GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeHost({
   /// Path on the host container instance that's presented to the container.
-  final pulumi.Input<String> sourcePath;
-
-  /// Creates a new [GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeHost].
-  /// [sourcePath] Path on the host container instance that's presented to the container.
-  const GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeHost({
-    required this.sourcePath,
-  });
-
+  required final pulumi.Input<String> sourcePath,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sourcePath': sourcePath,
-    };
+    return <String, dynamic>{'sourcePath': sourcePath};
   }
 
-  factory GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeHost.fromMap(Map<String, dynamic> map) {
-    return GetJobDefinitionNodePropertyNodeRangePropertyContainerVolumeHost(
-      sourcePath: pulumi.Input.fromValue(map['sourcePath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourcePath: pulumi.decodeInput(map['sourcePath'], pulumi.decodeString),
     );
   }
 }

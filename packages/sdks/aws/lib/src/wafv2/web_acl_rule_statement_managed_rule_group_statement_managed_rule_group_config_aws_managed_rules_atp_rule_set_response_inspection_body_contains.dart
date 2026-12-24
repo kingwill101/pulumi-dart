@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesAtpRuleSetResponseInspectionBodyContains {
-  final pulumi.Input<List<String>> failureStrings;
-  final pulumi.Input<List<String>> successStrings;
-
-  /// Creates a new [WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesAtpRuleSetResponseInspectionBodyContains].
-  /// [failureStrings] Required.
-  /// [successStrings] Required.
-  const WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesAtpRuleSetResponseInspectionBodyContains({
-    required this.failureStrings,
-    required this.successStrings,
-  });
-
+class const WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesAtpRuleSetResponseInspectionBodyContains({
+  required final pulumi.Input<List<String>> failureStrings,
+  required final pulumi.Input<List<String>> successStrings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'failureStrings': failureStrings,
@@ -21,10 +13,16 @@ class WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManag
     };
   }
 
-  factory WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesAtpRuleSetResponseInspectionBodyContains.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesAtpRuleSetResponseInspectionBodyContains(
-      failureStrings: pulumi.Input.fromValue((map['failureStrings'] as List).cast<String>()),
-      successStrings: pulumi.Input.fromValue((map['successStrings'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failureStrings: pulumi.decodeInput(
+        map['failureStrings'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      successStrings: pulumi.decodeInput(
+        map['successStrings'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

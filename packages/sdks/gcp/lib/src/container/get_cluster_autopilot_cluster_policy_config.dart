@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterAutopilotClusterPolicyConfig {
+class const GetClusterAutopilotClusterPolicyConfig({
   /// If true, prevents standard node pools and requires only autopilot node pools.
-  final pulumi.Input<bool> noStandardNodePools;
+  required final pulumi.Input<bool> noStandardNodePools,
+
   /// If true, prevents impersonation and CSRs for GKE System users.
-  final pulumi.Input<bool> noSystemImpersonation;
+  required final pulumi.Input<bool> noSystemImpersonation,
+
   /// If true, prevents creation and mutation of resources in GKE managed namespaces and cluster-scoped GKE managed resources.
-  final pulumi.Input<bool> noSystemMutation;
+  required final pulumi.Input<bool> noSystemMutation,
+
   /// If true, unsafe webhooks are not allowed.
-  final pulumi.Input<bool> noUnsafeWebhooks;
-
-  /// Creates a new [GetClusterAutopilotClusterPolicyConfig].
-  /// [noStandardNodePools] If true, prevents standard node pools and requires only autopilot node pools.
-  /// [noSystemImpersonation] If true, prevents impersonation and CSRs for GKE System users.
-  /// [noSystemMutation] If true, prevents creation and mutation of resources in GKE managed namespaces and cluster-scoped GKE managed resources.
-  /// [noUnsafeWebhooks] If true, unsafe webhooks are not allowed.
-  const GetClusterAutopilotClusterPolicyConfig({
-    required this.noStandardNodePools,
-    required this.noSystemImpersonation,
-    required this.noSystemMutation,
-    required this.noUnsafeWebhooks,
-  });
-
+  required final pulumi.Input<bool> noUnsafeWebhooks,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'noStandardNodePools': noStandardNodePools,
@@ -33,12 +24,24 @@ class GetClusterAutopilotClusterPolicyConfig {
     };
   }
 
-  factory GetClusterAutopilotClusterPolicyConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterAutopilotClusterPolicyConfig(
-      noStandardNodePools: pulumi.Input.fromValue(map['noStandardNodePools'] as bool),
-      noSystemImpersonation: pulumi.Input.fromValue(map['noSystemImpersonation'] as bool),
-      noSystemMutation: pulumi.Input.fromValue(map['noSystemMutation'] as bool),
-      noUnsafeWebhooks: pulumi.Input.fromValue(map['noUnsafeWebhooks'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      noStandardNodePools: pulumi.decodeInput(
+        map['noStandardNodePools'],
+        pulumi.decodeBool,
+      ),
+      noSystemImpersonation: pulumi.decodeInput(
+        map['noSystemImpersonation'],
+        pulumi.decodeBool,
+      ),
+      noSystemMutation: pulumi.decodeInput(
+        map['noSystemMutation'],
+        pulumi.decodeBool,
+      ),
+      noUnsafeWebhooks: pulumi.decodeInput(
+        map['noUnsafeWebhooks'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

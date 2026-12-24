@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesParallelSourceDbus {
+class const DomainDevicesParallelSourceDbus({
   /// Specifies the channel used for the DBus source in the EGD backend.
-  final pulumi.Input<String?>? channel;
-
-  /// Creates a new [DomainDevicesParallelSourceDbus].
-  /// [channel] Specifies the channel used for the DBus source in the EGD backend.
-  const DomainDevicesParallelSourceDbus({
-    this.channel,
-  });
-
+  final pulumi.Input<String?>? channel,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'channel': ?channel,
-    };
+    return <String, dynamic>{'channel': ?channel};
   }
 
-  factory DomainDevicesParallelSourceDbus.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesParallelSourceDbus(
-      channel: (() { final guardedValue = map['channel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channel: pulumi.decodeOptionalInput(map['channel'], pulumi.decodeString),
     );
   }
 }

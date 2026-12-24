@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of key used to encrypt the data of the disk.
-enum EncryptionType implements pulumi.PulumiEnum<String> {
+enum EncryptionType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   encryptionAtRestWithPlatformKey("EncryptionAtRestWithPlatformKey"),
   encryptionAtRestWithCustomerKey("EncryptionAtRestWithCustomerKey"),
-  encryptionAtRestWithPlatformAndCustomerKeys("EncryptionAtRestWithPlatformAndCustomerKeys");
+  encryptionAtRestWithPlatformAndCustomerKeys(
+    "EncryptionAtRestWithPlatformAndCustomerKeys",
+  );
 
-  const EncryptionType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EncryptionType fromValue(String value) {
-    for (final item in EncryptionType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EncryptionType value: $value');
-  }
+  static EncryptionType fromValue(String value) => switch (value) {
+    "EncryptionAtRestWithPlatformKey" => .encryptionAtRestWithPlatformKey,
+    "EncryptionAtRestWithCustomerKey" => .encryptionAtRestWithCustomerKey,
+    "EncryptionAtRestWithPlatformAndCustomerKeys" =>
+      .encryptionAtRestWithPlatformAndCustomerKeys,
+    _ => throw ArgumentError('Unknown EncryptionType value: $value'),
+  };
 }

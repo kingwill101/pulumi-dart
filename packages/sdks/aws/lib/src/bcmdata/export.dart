@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'export_args.dart';
 import 'export_export.dart';
 import 'export_state.dart';
@@ -413,8 +414,10 @@ class Export extends pulumi.CustomResource {
   /// ARN for this export.
   /// * `export[0].export_arn` - ARN for this export.
   late final pulumi.Output<String> arn;
+
   /// Details of the export, including data query, name, description, and destination configuration. See the `export` block below.
   late final pulumi.Output<ExportExport?> export;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
@@ -424,21 +427,37 @@ class Export extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Export]. {@macro pulumi_bcmdata_export_export_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Export(
-    String name, {
-    ExportArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:bcmdata/export:Export',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Export(String name, {ExportArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:bcmdata/export:Export',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    export = registerOutput<ExportExport?>('export', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExportExport.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ExportTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExportTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    export = registerOutput<ExportExport?>(
+      'export',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ExportExport.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ExportTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExportTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Export] resource's state with the given [name] and [id].
@@ -460,16 +479,35 @@ class Export extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bcmdata/export:Export',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bcmdata/export:Export',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    export = registerOutput<ExportExport?>('export', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExportExport.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ExportTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExportTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    export = registerOutput<ExportExport?>(
+      'export',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ExportExport.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ExportTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExportTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Export] resource.
@@ -482,9 +520,28 @@ class Export extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    export = registerOutput<ExportExport?>('export', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExportExport.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ExportTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExportTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    export = registerOutput<ExportExport?>(
+      'export',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ExportExport.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ExportTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExportTimeouts.fromMap),
+    );
   }
 }

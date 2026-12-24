@@ -3,43 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ContributorManagedInsightRule resources.
-class ContributorManagedInsightRuleState {
+class const ContributorManagedInsightRuleState({
   /// ARN of the Contributor Managed Insight Rule.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of an Amazon Web Services resource that has managed Contributor Insights rules.
-  final pulumi.Input<String?>? resourceArn;
+  final pulumi.Input<String?>? resourceArn,
+
   /// Name of the Contributor Insights rule that contains data for the specified AWS resource.
-  final pulumi.Input<String?>? ruleName;
-  final pulumi.Input<String?>? state;
-  final pulumi.Input<Map<String, String>?>? tags;
-  final pulumi.Input<Map<String, String>?>? tagsAll;
+  final pulumi.Input<String?>? ruleName,
+  final pulumi.Input<String?>? state,
+  final pulumi.Input<Map<String, String>?>? tags,
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+
   /// Template name for the managed Contributor Insights rule, as returned by ListManagedInsightRules.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? templateName;
-
-  /// Creates a new [ContributorManagedInsightRuleState].
-  /// [arn] ARN of the Contributor Managed Insight Rule.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceArn] ARN of an Amazon Web Services resource that has managed Contributor Insights rules.
-  /// [ruleName] Name of the Contributor Insights rule that contains data for the specified AWS resource.
-  /// [state] Optional.
-  /// [tags] Optional.
-  /// [tagsAll] Optional.
-  /// [templateName] Template name for the managed Contributor Insights rule, as returned by ListManagedInsightRules.
-  const ContributorManagedInsightRuleState({
-    this.arn,
-    this.region,
-    this.resourceArn,
-    this.ruleName,
-    this.state,
-    this.tags,
-    this.tagsAll,
-    this.templateName,
-  });
-
+  final pulumi.Input<String?>? templateName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -53,16 +37,31 @@ class ContributorManagedInsightRuleState {
     };
   }
 
-  factory ContributorManagedInsightRuleState.fromMap(Map<String, dynamic> map) {
-    return ContributorManagedInsightRuleState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceArn: (() { final guardedValue = map['resourceArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ruleName: (() { final guardedValue = map['ruleName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      templateName: (() { final guardedValue = map['templateName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceArn: pulumi.decodeOptionalInput(
+        map['resourceArn'],
+        pulumi.decodeString,
+      ),
+      ruleName: pulumi.decodeOptionalInput(
+        map['ruleName'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      templateName: pulumi.decodeOptionalInput(
+        map['templateName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

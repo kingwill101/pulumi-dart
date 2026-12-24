@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2models_slot_multiple_values_setting.dart';
 import 'v2models_slot_obfuscation_setting.dart';
 import 'v2models_slot_sub_slot_setting.dart';
@@ -11,33 +12,46 @@ import 'v2models_slot_value_elicitation_setting.dart';
 /// The set of arguments for V2modelsSlot.
 /// {@endtemplate}
 /// {@macro pulumi_lex_v2models_slot_v2models_slot_args_doc}
-class V2modelsSlotArgs {
+class const V2modelsSlotArgs({
   /// Identifier of the bot associated with the slot.
-  final pulumi.Input<String> botId;
+  required final pulumi.Input<String> botId,
+
   /// Version of the bot associated with the slot.
-  final pulumi.Input<String> botVersion;
+  required final pulumi.Input<String> botVersion,
+
   /// Description of the slot.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Identifier of the intent that contains the slot.
-  final pulumi.Input<String> intentId;
+  required final pulumi.Input<String> intentId,
+
   /// Identifier of the language and locale that the slot will be used in.
-  final pulumi.Input<String> localeId;
+  required final pulumi.Input<String> localeId,
+
   /// Whether the slot returns multiple values in one response.
   /// See the `multipleValuesSetting` argument reference below.
-  final pulumi.Input<List<V2modelsSlotMultipleValuesSetting>?>? multipleValuesSettings;
+  final pulumi.Input<List<V2modelsSlotMultipleValuesSetting>?>?
+  multipleValuesSettings,
+
   /// Name of the slot.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Determines how slot values are used in Amazon CloudWatch logs.
   /// See the `obfuscationSetting` argument reference below.
-  final pulumi.Input<List<V2modelsSlotObfuscationSetting>?>? obfuscationSettings;
+  final pulumi.Input<List<V2modelsSlotObfuscationSetting>?>?
+  obfuscationSettings,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Unique identifier for the slot type associated with this slot.
-  final pulumi.Input<String?>? slotTypeId;
+  final pulumi.Input<String?>? slotTypeId,
+
   /// Specifications for the constituent sub slots and the expression for the composite slot.
   /// See the `subSlotSetting` argument reference below.
-  final pulumi.Input<List<V2modelsSlotSubSlotSetting>?>? subSlotSettings;
-  final pulumi.Input<V2modelsSlotTimeouts?>? timeouts;
+  final pulumi.Input<List<V2modelsSlotSubSlotSetting>?>? subSlotSettings,
+  final pulumi.Input<V2modelsSlotTimeouts?>? timeouts,
+
   /// Prompts that Amazon Lex sends to the user to elicit a response that provides the value for the slot.
   /// If you configure this block without `prompt_specification.*.prompt_attempts_specification`, AWS will provide default `promptAttemptsSpecification` blocks for the initial prompt (map key `Initial`) and each retry attempt (map keys `Retry1`, `Retry2`, etc.).
   /// This will cause Terraform to report differences.
@@ -45,38 +59,9 @@ class V2modelsSlotArgs {
   /// See the `valueElicitationSetting` argument reference below.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<V2modelsSlotValueElicitationSetting> valueElicitationSetting;
-
-  /// Creates a new [V2modelsSlotArgs].
-  /// [botId] Identifier of the bot associated with the slot.
-  /// [botVersion] Version of the bot associated with the slot.
-  /// [description] Description of the slot.
-  /// [intentId] Identifier of the intent that contains the slot.
-  /// [localeId] Identifier of the language and locale that the slot will be used in.
-  /// [multipleValuesSettings] Whether the slot returns multiple values in one response.
-  /// [name] Name of the slot.
-  /// [obfuscationSettings] Determines how slot values are used in Amazon CloudWatch logs.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [slotTypeId] Unique identifier for the slot type associated with this slot.
-  /// [subSlotSettings] Specifications for the constituent sub slots and the expression for the composite slot.
-  /// [timeouts] Optional.
-  /// [valueElicitationSetting] Prompts that Amazon Lex sends to the user to elicit a response that provides the value for the slot.
-  const V2modelsSlotArgs({
-    required this.botId,
-    required this.botVersion,
-    this.description,
-    required this.intentId,
-    required this.localeId,
-    this.multipleValuesSettings,
-    this.name,
-    this.obfuscationSettings,
-    this.region,
-    this.slotTypeId,
-    this.subSlotSettings,
-    this.timeouts,
-    required this.valueElicitationSetting,
-  });
-
+  required final pulumi.Input<V2modelsSlotValueElicitationSetting>
+  valueElicitationSetting,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'botId': botId,
@@ -84,32 +69,101 @@ class V2modelsSlotArgs {
       'description': ?description,
       'intentId': intentId,
       'localeId': localeId,
-      'multipleValuesSettings': ?pulumi.Input.mapOptionalInputValue<List<V2modelsSlotMultipleValuesSetting>, List<Map<String, dynamic>>>(multipleValuesSettings, (value) => pulumi.Input.encodeList<V2modelsSlotMultipleValuesSetting, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'multipleValuesSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<V2modelsSlotMultipleValuesSetting>,
+            List<Map<String, dynamic>>
+          >(
+            multipleValuesSettings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  V2modelsSlotMultipleValuesSetting,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'name': ?name,
-      'obfuscationSettings': ?pulumi.Input.mapOptionalInputValue<List<V2modelsSlotObfuscationSetting>, List<Map<String, dynamic>>>(obfuscationSettings, (value) => pulumi.Input.encodeList<V2modelsSlotObfuscationSetting, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'obfuscationSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<V2modelsSlotObfuscationSetting>,
+            List<Map<String, dynamic>>
+          >(
+            obfuscationSettings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  V2modelsSlotObfuscationSetting,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'region': ?region,
       'slotTypeId': ?slotTypeId,
-      'subSlotSettings': ?pulumi.Input.mapOptionalInputValue<List<V2modelsSlotSubSlotSetting>, List<Map<String, dynamic>>>(subSlotSettings, (value) => pulumi.Input.encodeList<V2modelsSlotSubSlotSetting, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<V2modelsSlotTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
-      'valueElicitationSetting': pulumi.Input.mapInputValue<V2modelsSlotValueElicitationSetting, Map<String, dynamic>>(valueElicitationSetting, (value) => value.toMap()),
+      'subSlotSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<V2modelsSlotSubSlotSetting>,
+            List<Map<String, dynamic>>
+          >(
+            subSlotSettings,
+            (value) =>
+                pulumi.Input.encodeList<
+                  V2modelsSlotSubSlotSetting,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            V2modelsSlotTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
+      'valueElicitationSetting':
+          pulumi.Input.mapInputValue<
+            V2modelsSlotValueElicitationSetting,
+            Map<String, dynamic>
+          >(valueElicitationSetting, (value) => value.toMap()),
     };
   }
 
-  factory V2modelsSlotArgs.fromMap(Map<String, dynamic> map) {
-    return V2modelsSlotArgs(
-      botId: pulumi.Input.fromValue(map['botId'] as String),
-      botVersion: pulumi.Input.fromValue(map['botVersion'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      intentId: pulumi.Input.fromValue(map['intentId'] as String),
-      localeId: pulumi.Input.fromValue(map['localeId'] as String),
-      multipleValuesSettings: (() { final guardedValue = map['multipleValuesSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<V2modelsSlotMultipleValuesSetting>(guardedValue, (value) => V2modelsSlotMultipleValuesSetting.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      obfuscationSettings: (() { final guardedValue = map['obfuscationSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<V2modelsSlotObfuscationSetting>(guardedValue, (value) => V2modelsSlotObfuscationSetting.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      slotTypeId: (() { final guardedValue = map['slotTypeId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subSlotSettings: (() { final guardedValue = map['subSlotSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<V2modelsSlotSubSlotSetting>(guardedValue, (value) => V2modelsSlotSubSlotSetting.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(V2modelsSlotTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      valueElicitationSetting: pulumi.Input.fromValue(V2modelsSlotValueElicitationSetting.fromMap((map['valueElicitationSetting']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      botId: pulumi.decodeInput(map['botId'], pulumi.decodeString),
+      botVersion: pulumi.decodeInput(map['botVersion'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      intentId: pulumi.decodeInput(map['intentId'], pulumi.decodeString),
+      localeId: pulumi.decodeInput(map['localeId'], pulumi.decodeString),
+      multipleValuesSettings: pulumi.decodeOptionalInput(
+        map['multipleValuesSettings'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          V2modelsSlotMultipleValuesSetting.fromMap,
+        ),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      obfuscationSettings: pulumi.decodeOptionalInput(
+        map['obfuscationSettings'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          V2modelsSlotObfuscationSetting.fromMap,
+        ),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      slotTypeId: pulumi.decodeOptionalInput(
+        map['slotTypeId'],
+        pulumi.decodeString,
+      ),
+      subSlotSettings: pulumi.decodeOptionalInput(
+        map['subSlotSettings'],
+        (value) =>
+            pulumi.decodeObjectList(value, V2modelsSlotSubSlotSetting.fromMap),
+      ),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        V2modelsSlotTimeouts.fromMap,
+      ),
+      valueElicitationSetting: pulumi.decodeObjectInput(
+        map['valueElicitationSetting'],
+        V2modelsSlotValueElicitationSetting.fromMap,
+      ),
     );
   }
 }

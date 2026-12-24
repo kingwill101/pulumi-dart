@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getListener.
 /// {@endtemplate}
 /// {@macro pulumi_vpclattice_get_listener_get_listener_args_doc}
-class GetListenerArgs {
+class const GetListenerArgs({
   /// ID or ARN of the listener
-  final pulumi.Input<String> listenerIdentifier;
+  required final pulumi.Input<String> listenerIdentifier,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID or ARN of the service network
-  final pulumi.Input<String> serviceIdentifier;
+  required final pulumi.Input<String> serviceIdentifier,
+
   /// List of tags associated with the listener.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetListenerArgs].
-  /// [listenerIdentifier] ID or ARN of the listener
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [serviceIdentifier] ID or ARN of the service network
-  /// [tags] List of tags associated with the listener.
-  const GetListenerArgs({
-    required this.listenerIdentifier,
-    this.region,
-    required this.serviceIdentifier,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'listenerIdentifier': listenerIdentifier,
@@ -37,12 +28,21 @@ class GetListenerArgs {
     };
   }
 
-  factory GetListenerArgs.fromMap(Map<String, dynamic> map) {
-    return GetListenerArgs(
-      listenerIdentifier: pulumi.Input.fromValue(map['listenerIdentifier'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceIdentifier: pulumi.Input.fromValue(map['serviceIdentifier'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      listenerIdentifier: pulumi.decodeInput(
+        map['listenerIdentifier'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      serviceIdentifier: pulumi.decodeInput(
+        map['serviceIdentifier'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

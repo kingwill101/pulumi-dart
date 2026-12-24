@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceTaskSpecContainerSpecHost {
+class const ServiceTaskSpecContainerSpecHost({
   /// The name of the host
-  final pulumi.Input<String> host;
+  required final pulumi.Input<String> host,
+
   /// The ip of the host
-  final pulumi.Input<String> ip;
-
-  /// Creates a new [ServiceTaskSpecContainerSpecHost].
-  /// [host] The name of the host
-  /// [ip] The ip of the host
-  const ServiceTaskSpecContainerSpecHost({
-    required this.host,
-    required this.ip,
-  });
-
+  required final pulumi.Input<String> ip,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'host': host,
-      'ip': ip,
-    };
+    return <String, dynamic>{'host': host, 'ip': ip};
   }
 
-  factory ServiceTaskSpecContainerSpecHost.fromMap(Map<String, dynamic> map) {
-    return ServiceTaskSpecContainerSpecHost(
-      host: pulumi.Input.fromValue(map['host'] as String),
-      ip: pulumi.Input.fromValue(map['ip'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      host: pulumi.decodeInput(map['host'], pulumi.decodeString),
+      ip: pulumi.decodeInput(map['ip'], pulumi.decodeString),
     );
   }
 }

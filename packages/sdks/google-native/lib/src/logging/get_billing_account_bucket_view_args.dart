@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBillingAccountBucketView.
 /// {@endtemplate}
 /// {@macro pulumi_logging_v2_get_billing_account_bucket_view_args_doc}
-class GetBillingAccountBucketViewArgs {
-  final pulumi.Input<String> billingAccountId;
-  final pulumi.Input<String> bucketId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> viewId;
-
-  /// Creates a new [GetBillingAccountBucketViewArgs].
-  /// [billingAccountId] Required.
-  /// [bucketId] Required.
-  /// [location] Required.
-  /// [viewId] Required.
-  const GetBillingAccountBucketViewArgs({
-    required this.billingAccountId,
-    required this.bucketId,
-    required this.location,
-    required this.viewId,
-  });
-
+class const GetBillingAccountBucketViewArgs({
+  required final pulumi.Input<String> billingAccountId,
+  required final pulumi.Input<String> bucketId,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> viewId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountId': billingAccountId,
@@ -33,12 +21,15 @@ class GetBillingAccountBucketViewArgs {
     };
   }
 
-  factory GetBillingAccountBucketViewArgs.fromMap(Map<String, dynamic> map) {
-    return GetBillingAccountBucketViewArgs(
-      billingAccountId: pulumi.Input.fromValue(map['billingAccountId'] as String),
-      bucketId: pulumi.Input.fromValue(map['bucketId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      viewId: pulumi.Input.fromValue(map['viewId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountId: pulumi.decodeInput(
+        map['billingAccountId'],
+        pulumi.decodeString,
+      ),
+      bucketId: pulumi.decodeInput(map['bucketId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      viewId: pulumi.decodeInput(map['viewId'], pulumi.decodeString),
     );
   }
 }

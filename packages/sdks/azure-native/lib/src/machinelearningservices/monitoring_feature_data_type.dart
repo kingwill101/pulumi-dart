@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] Specifies the data type of the metric threshold.
-enum MonitoringFeatureDataType implements pulumi.PulumiEnum<String> {
+enum MonitoringFeatureDataType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   numerical("Numerical"),
   categorical("Categorical");
 
-  const MonitoringFeatureDataType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MonitoringFeatureDataType fromValue(String value) {
-    for (final item in MonitoringFeatureDataType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MonitoringFeatureDataType value: $value');
-  }
+  static MonitoringFeatureDataType fromValue(String value) => switch (value) {
+    "Numerical" => .numerical,
+    "Categorical" => .categorical,
+    _ => throw ArgumentError('Unknown MonitoringFeatureDataType value: $value'),
+  };
 }

@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AccessPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_redis_access_policy_args_doc}
-class AccessPolicyArgs {
+class const AccessPolicyArgs({
   /// The name of the access policy that is being added to the Redis cache.
-  final pulumi.Input<String?>? accessPolicyName;
+  final pulumi.Input<String?>? accessPolicyName,
+
   /// The name of the Redis cache.
-  final pulumi.Input<String> cacheName;
+  required final pulumi.Input<String> cacheName,
+
   /// Permissions for the access policy. Learn how to configure permissions at https://aka.ms/redis/AADPreRequisites
-  final pulumi.Input<String> permissions;
+  required final pulumi.Input<String> permissions,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [AccessPolicyArgs].
-  /// [accessPolicyName] The name of the access policy that is being added to the Redis cache.
-  /// [cacheName] The name of the Redis cache.
-  /// [permissions] Permissions for the access policy. Learn how to configure permissions at https://aka.ms/redis/AADPreRequisites
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const AccessPolicyArgs({
-    this.accessPolicyName,
-    required this.cacheName,
-    required this.permissions,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessPolicyName': ?accessPolicyName,
@@ -37,12 +28,18 @@ class AccessPolicyArgs {
     };
   }
 
-  factory AccessPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return AccessPolicyArgs(
-      accessPolicyName: (() { final guardedValue = map['accessPolicyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cacheName: pulumi.Input.fromValue(map['cacheName'] as String),
-      permissions: pulumi.Input.fromValue(map['permissions'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessPolicyName: pulumi.decodeOptionalInput(
+        map['accessPolicyName'],
+        pulumi.decodeString,
+      ),
+      cacheName: pulumi.decodeInput(map['cacheName'], pulumi.decodeString),
+      permissions: pulumi.decodeInput(map['permissions'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

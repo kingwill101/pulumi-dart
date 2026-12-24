@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_agent_args.dart';
 import 'get_agent_dialogflow_v3beta1_args.dart';
 import 'get_agent_dialogflow_v3beta1_result.dart';
@@ -122,11 +123,13 @@ pulumi.Output<GetContextResult> getContextOutput(
   GetContextArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2:getContext',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContextResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2:getContext',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContextResult.fromMap);
 }
 
 /// Retrieves the specific conversation.
@@ -149,11 +152,13 @@ pulumi.Output<GetConversationResult> getConversationOutput(
   GetConversationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2:getConversation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConversationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2:getConversation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConversationResult.fromMap);
 }
 
 /// Retrieves the specified conversation dataset.
@@ -176,11 +181,13 @@ pulumi.Output<GetConversationDatasetResult> getConversationDatasetOutput(
   GetConversationDatasetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2:getConversationDataset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConversationDatasetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2:getConversationDataset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConversationDatasetResult.fromMap);
 }
 
 /// Gets conversation model.
@@ -203,11 +210,13 @@ pulumi.Output<GetConversationModelResult> getConversationModelOutput(
   GetConversationModelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2:getConversationModel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConversationModelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2:getConversationModel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConversationModelResult.fromMap);
 }
 
 /// Retrieves the specified conversation profile.
@@ -230,11 +239,13 @@ pulumi.Output<GetConversationProfileResult> getConversationProfileOutput(
   GetConversationProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2:getConversationProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConversationProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2:getConversationProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConversationProfileResult.fromMap);
 }
 
 /// Retrieves the specified document.
@@ -257,11 +268,13 @@ pulumi.Output<GetDocumentResult> getDocumentOutput(
   GetDocumentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2:getDocument',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDocumentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2:getDocument',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDocumentResult.fromMap);
 }
 
 /// Retrieves the specified entity type.
@@ -284,11 +297,13 @@ pulumi.Output<GetEntityTypeResult> getEntityTypeOutput(
   GetEntityTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2:getEntityType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntityTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2:getEntityType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntityTypeResult.fromMap);
 }
 
 /// Retrieves the specified agent environment.
@@ -311,11 +326,13 @@ pulumi.Output<GetEnvironmentResult> getEnvironmentOutput(
   GetEnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2:getEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2:getEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentResult.fromMap);
 }
 
 /// Gets an evaluation of conversation model.
@@ -338,11 +355,13 @@ pulumi.Output<GetEvaluationResult> getEvaluationOutput(
   GetEvaluationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2:getEvaluation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEvaluationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2:getEvaluation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEvaluationResult.fromMap);
 }
 
 /// Retrieves the specified intent.
@@ -365,11 +384,13 @@ pulumi.Output<GetIntentResult> getIntentOutput(
   GetIntentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2:getIntent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2:getIntent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntentResult.fromMap);
 }
 
 /// Retrieves the specified knowledge base.
@@ -392,11 +413,13 @@ pulumi.Output<GetKnowledgeBaseResult> getKnowledgeBaseOutput(
   GetKnowledgeBaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2:getKnowledgeBase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKnowledgeBaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2:getKnowledgeBase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKnowledgeBaseResult.fromMap);
 }
 
 /// Retrieves a conversation participant.
@@ -419,11 +442,13 @@ pulumi.Output<GetParticipantResult> getParticipantOutput(
   GetParticipantArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2:getParticipant',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetParticipantResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2:getParticipant',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetParticipantResult.fromMap);
 }
 
 /// Retrieves the specified session entity type. This method doesn't work with Google Assistant integration. Contact Dialogflow support if you need to use session entities with Google Assistant integration.
@@ -446,11 +471,13 @@ pulumi.Output<GetSessionEntityTypeResult> getSessionEntityTypeOutput(
   GetSessionEntityTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2:getSessionEntityType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSessionEntityTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2:getSessionEntityType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSessionEntityTypeResult.fromMap);
 }
 
 /// Retrieves the specified agent version.
@@ -473,11 +500,13 @@ pulumi.Output<GetVersionResult> getVersionOutput(
   GetVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2:getVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2:getVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVersionResult.fromMap);
 }
 
 /// Retrieves the specified context.
@@ -496,15 +525,18 @@ Future<GetContextDialogflowV2beta1Result> getContextDialogflowV2beta1(
   return GetContextDialogflowV2beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetContextDialogflowV2beta1Result> getContextDialogflowV2beta1Output(
+pulumi.Output<GetContextDialogflowV2beta1Result>
+getContextDialogflowV2beta1Output(
   GetContextDialogflowV2beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2beta1:getContext',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContextDialogflowV2beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2beta1:getContext',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContextDialogflowV2beta1Result.fromMap);
 }
 
 /// Retrieves the specific conversation.
@@ -523,21 +555,25 @@ Future<GetConversationDialogflowV2beta1Result> getConversationDialogflowV2beta1(
   return GetConversationDialogflowV2beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetConversationDialogflowV2beta1Result> getConversationDialogflowV2beta1Output(
+pulumi.Output<GetConversationDialogflowV2beta1Result>
+getConversationDialogflowV2beta1Output(
   GetConversationDialogflowV2beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2beta1:getConversation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConversationDialogflowV2beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2beta1:getConversation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConversationDialogflowV2beta1Result.fromMap);
 }
 
 /// Retrieves the specified conversation profile.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dialogflow_v2beta1_get_conversation_profile_dialogflow_v2beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetConversationProfileDialogflowV2beta1Result> getConversationProfileDialogflowV2beta1(
+Future<GetConversationProfileDialogflowV2beta1Result>
+getConversationProfileDialogflowV2beta1(
   GetConversationProfileDialogflowV2beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -550,15 +586,18 @@ Future<GetConversationProfileDialogflowV2beta1Result> getConversationProfileDial
   return GetConversationProfileDialogflowV2beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetConversationProfileDialogflowV2beta1Result> getConversationProfileDialogflowV2beta1Output(
+pulumi.Output<GetConversationProfileDialogflowV2beta1Result>
+getConversationProfileDialogflowV2beta1Output(
   GetConversationProfileDialogflowV2beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2beta1:getConversationProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConversationProfileDialogflowV2beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2beta1:getConversationProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConversationProfileDialogflowV2beta1Result.fromMap);
 }
 
 /// Retrieves the specified document. Note: The `projects.agent.knowledgeBases.documents` resource is deprecated; only use `projects.knowledgeBases.documents`.
@@ -577,15 +616,18 @@ Future<GetDocumentDialogflowV2beta1Result> getDocumentDialogflowV2beta1(
   return GetDocumentDialogflowV2beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetDocumentDialogflowV2beta1Result> getDocumentDialogflowV2beta1Output(
+pulumi.Output<GetDocumentDialogflowV2beta1Result>
+getDocumentDialogflowV2beta1Output(
   GetDocumentDialogflowV2beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2beta1:getDocument',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDocumentDialogflowV2beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2beta1:getDocument',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDocumentDialogflowV2beta1Result.fromMap);
 }
 
 /// Retrieves the specified entity type.
@@ -604,15 +646,18 @@ Future<GetEntityTypeDialogflowV2beta1Result> getEntityTypeDialogflowV2beta1(
   return GetEntityTypeDialogflowV2beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetEntityTypeDialogflowV2beta1Result> getEntityTypeDialogflowV2beta1Output(
+pulumi.Output<GetEntityTypeDialogflowV2beta1Result>
+getEntityTypeDialogflowV2beta1Output(
   GetEntityTypeDialogflowV2beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2beta1:getEntityType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntityTypeDialogflowV2beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2beta1:getEntityType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntityTypeDialogflowV2beta1Result.fromMap);
 }
 
 /// Retrieves the specified agent environment.
@@ -631,15 +676,18 @@ Future<GetEnvironmentDialogflowV2beta1Result> getEnvironmentDialogflowV2beta1(
   return GetEnvironmentDialogflowV2beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetEnvironmentDialogflowV2beta1Result> getEnvironmentDialogflowV2beta1Output(
+pulumi.Output<GetEnvironmentDialogflowV2beta1Result>
+getEnvironmentDialogflowV2beta1Output(
   GetEnvironmentDialogflowV2beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2beta1:getEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentDialogflowV2beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2beta1:getEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentDialogflowV2beta1Result.fromMap);
 }
 
 /// Retrieves the specified intent.
@@ -658,21 +706,25 @@ Future<GetIntentDialogflowV2beta1Result> getIntentDialogflowV2beta1(
   return GetIntentDialogflowV2beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetIntentDialogflowV2beta1Result> getIntentDialogflowV2beta1Output(
+pulumi.Output<GetIntentDialogflowV2beta1Result>
+getIntentDialogflowV2beta1Output(
   GetIntentDialogflowV2beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2beta1:getIntent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntentDialogflowV2beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2beta1:getIntent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntentDialogflowV2beta1Result.fromMap);
 }
 
 /// Retrieves the specified knowledge base. Note: The `projects.agent.knowledgeBases` resource is deprecated; only use `projects.knowledgeBases`.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dialogflow_v2beta1_get_knowledge_base_dialogflow_v2beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetKnowledgeBaseDialogflowV2beta1Result> getKnowledgeBaseDialogflowV2beta1(
+Future<GetKnowledgeBaseDialogflowV2beta1Result>
+getKnowledgeBaseDialogflowV2beta1(
   GetKnowledgeBaseDialogflowV2beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -685,15 +737,18 @@ Future<GetKnowledgeBaseDialogflowV2beta1Result> getKnowledgeBaseDialogflowV2beta
   return GetKnowledgeBaseDialogflowV2beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetKnowledgeBaseDialogflowV2beta1Result> getKnowledgeBaseDialogflowV2beta1Output(
+pulumi.Output<GetKnowledgeBaseDialogflowV2beta1Result>
+getKnowledgeBaseDialogflowV2beta1Output(
   GetKnowledgeBaseDialogflowV2beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2beta1:getKnowledgeBase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKnowledgeBaseDialogflowV2beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2beta1:getKnowledgeBase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKnowledgeBaseDialogflowV2beta1Result.fromMap);
 }
 
 /// Retrieves a conversation participant.
@@ -712,21 +767,25 @@ Future<GetParticipantDialogflowV2beta1Result> getParticipantDialogflowV2beta1(
   return GetParticipantDialogflowV2beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetParticipantDialogflowV2beta1Result> getParticipantDialogflowV2beta1Output(
+pulumi.Output<GetParticipantDialogflowV2beta1Result>
+getParticipantDialogflowV2beta1Output(
   GetParticipantDialogflowV2beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2beta1:getParticipant',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetParticipantDialogflowV2beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2beta1:getParticipant',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetParticipantDialogflowV2beta1Result.fromMap);
 }
 
 /// Retrieves the specified session entity type. This method doesn't work with Google Assistant integration. Contact Dialogflow support if you need to use session entities with Google Assistant integration.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dialogflow_v2beta1_get_session_entity_type_dialogflow_v2beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSessionEntityTypeDialogflowV2beta1Result> getSessionEntityTypeDialogflowV2beta1(
+Future<GetSessionEntityTypeDialogflowV2beta1Result>
+getSessionEntityTypeDialogflowV2beta1(
   GetSessionEntityTypeDialogflowV2beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -739,15 +798,18 @@ Future<GetSessionEntityTypeDialogflowV2beta1Result> getSessionEntityTypeDialogfl
   return GetSessionEntityTypeDialogflowV2beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetSessionEntityTypeDialogflowV2beta1Result> getSessionEntityTypeDialogflowV2beta1Output(
+pulumi.Output<GetSessionEntityTypeDialogflowV2beta1Result>
+getSessionEntityTypeDialogflowV2beta1Output(
   GetSessionEntityTypeDialogflowV2beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2beta1:getSessionEntityType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSessionEntityTypeDialogflowV2beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2beta1:getSessionEntityType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSessionEntityTypeDialogflowV2beta1Result.fromMap);
 }
 
 /// Retrieves the specified agent version.
@@ -766,15 +828,18 @@ Future<GetVersionDialogflowV2beta1Result> getVersionDialogflowV2beta1(
   return GetVersionDialogflowV2beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetVersionDialogflowV2beta1Result> getVersionDialogflowV2beta1Output(
+pulumi.Output<GetVersionDialogflowV2beta1Result>
+getVersionDialogflowV2beta1Output(
   GetVersionDialogflowV2beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v2beta1:getVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVersionDialogflowV2beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v2beta1:getVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVersionDialogflowV2beta1Result.fromMap);
 }
 
 /// Retrieves the specified agent.
@@ -797,11 +862,13 @@ pulumi.Output<GetAgentResult> getAgentOutput(
   GetAgentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3:getAgent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3:getAgent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentResult.fromMap);
 }
 
 /// Retrieves the specified entity type.
@@ -824,11 +891,13 @@ pulumi.Output<GetEntityTypeDialogflowV3Result> getEntityTypeDialogflowV3Output(
   GetEntityTypeDialogflowV3Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3:getEntityType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntityTypeDialogflowV3Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3:getEntityType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntityTypeDialogflowV3Result.fromMap);
 }
 
 /// Retrieves the specified Environment.
@@ -847,15 +916,18 @@ Future<GetEnvironmentDialogflowV3Result> getEnvironmentDialogflowV3(
   return GetEnvironmentDialogflowV3Result.fromMap(result);
 }
 
-pulumi.Output<GetEnvironmentDialogflowV3Result> getEnvironmentDialogflowV3Output(
+pulumi.Output<GetEnvironmentDialogflowV3Result>
+getEnvironmentDialogflowV3Output(
   GetEnvironmentDialogflowV3Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3:getEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentDialogflowV3Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3:getEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentDialogflowV3Result.fromMap);
 }
 
 /// Retrieves the specified Experiment.
@@ -878,11 +950,13 @@ pulumi.Output<GetExperimentResult> getExperimentOutput(
   GetExperimentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3:getExperiment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExperimentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3:getExperiment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExperimentResult.fromMap);
 }
 
 /// Retrieves the specified flow.
@@ -905,11 +979,13 @@ pulumi.Output<GetFlowResult> getFlowOutput(
   GetFlowArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3:getFlow',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFlowResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3:getFlow',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFlowResult.fromMap);
 }
 
 /// Retrieves the specified intent.
@@ -932,11 +1008,13 @@ pulumi.Output<GetIntentDialogflowV3Result> getIntentDialogflowV3Output(
   GetIntentDialogflowV3Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3:getIntent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntentDialogflowV3Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3:getIntent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntentDialogflowV3Result.fromMap);
 }
 
 /// Retrieves the specified page.
@@ -959,11 +1037,13 @@ pulumi.Output<GetPageResult> getPageOutput(
   GetPageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3:getPage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3:getPage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPageResult.fromMap);
 }
 
 /// Retrieves the specified SecuritySettings. The returned settings may be stale by up to 1 minute.
@@ -986,11 +1066,13 @@ pulumi.Output<GetSecuritySettingResult> getSecuritySettingOutput(
   GetSecuritySettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3:getSecuritySetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecuritySettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3:getSecuritySetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecuritySettingResult.fromMap);
 }
 
 /// Retrieves the specified session entity type.
@@ -1009,15 +1091,18 @@ Future<GetSessionEntityTypeDialogflowV3Result> getSessionEntityTypeDialogflowV3(
   return GetSessionEntityTypeDialogflowV3Result.fromMap(result);
 }
 
-pulumi.Output<GetSessionEntityTypeDialogflowV3Result> getSessionEntityTypeDialogflowV3Output(
+pulumi.Output<GetSessionEntityTypeDialogflowV3Result>
+getSessionEntityTypeDialogflowV3Output(
   GetSessionEntityTypeDialogflowV3Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3:getSessionEntityType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSessionEntityTypeDialogflowV3Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3:getSessionEntityType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSessionEntityTypeDialogflowV3Result.fromMap);
 }
 
 /// Gets a test case.
@@ -1040,11 +1125,13 @@ pulumi.Output<GetTestCaseResult> getTestCaseOutput(
   GetTestCaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3:getTestCase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTestCaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3:getTestCase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTestCaseResult.fromMap);
 }
 
 /// Retrieves the specified TransitionRouteGroup.
@@ -1067,11 +1154,13 @@ pulumi.Output<GetTransitionRouteGroupResult> getTransitionRouteGroupOutput(
   GetTransitionRouteGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3:getTransitionRouteGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTransitionRouteGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3:getTransitionRouteGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTransitionRouteGroupResult.fromMap);
 }
 
 /// Retrieves the specified Version.
@@ -1094,11 +1183,13 @@ pulumi.Output<GetVersionDialogflowV3Result> getVersionDialogflowV3Output(
   GetVersionDialogflowV3Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3:getVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVersionDialogflowV3Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3:getVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVersionDialogflowV3Result.fromMap);
 }
 
 /// Retrieves the specified webhook.
@@ -1121,11 +1212,13 @@ pulumi.Output<GetWebhookResult> getWebhookOutput(
   GetWebhookArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3:getWebhook',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebhookResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3:getWebhook',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebhookResult.fromMap);
 }
 
 /// Retrieves the specified agent.
@@ -1148,11 +1241,13 @@ pulumi.Output<GetAgentDialogflowV3beta1Result> getAgentDialogflowV3beta1Output(
   GetAgentDialogflowV3beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3beta1:getAgent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentDialogflowV3beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3beta1:getAgent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentDialogflowV3beta1Result.fromMap);
 }
 
 /// Retrieves the specified entity type.
@@ -1171,15 +1266,18 @@ Future<GetEntityTypeDialogflowV3beta1Result> getEntityTypeDialogflowV3beta1(
   return GetEntityTypeDialogflowV3beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetEntityTypeDialogflowV3beta1Result> getEntityTypeDialogflowV3beta1Output(
+pulumi.Output<GetEntityTypeDialogflowV3beta1Result>
+getEntityTypeDialogflowV3beta1Output(
   GetEntityTypeDialogflowV3beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3beta1:getEntityType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntityTypeDialogflowV3beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3beta1:getEntityType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntityTypeDialogflowV3beta1Result.fromMap);
 }
 
 /// Retrieves the specified Environment.
@@ -1198,15 +1296,18 @@ Future<GetEnvironmentDialogflowV3beta1Result> getEnvironmentDialogflowV3beta1(
   return GetEnvironmentDialogflowV3beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetEnvironmentDialogflowV3beta1Result> getEnvironmentDialogflowV3beta1Output(
+pulumi.Output<GetEnvironmentDialogflowV3beta1Result>
+getEnvironmentDialogflowV3beta1Output(
   GetEnvironmentDialogflowV3beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3beta1:getEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnvironmentDialogflowV3beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3beta1:getEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnvironmentDialogflowV3beta1Result.fromMap);
 }
 
 /// Retrieves the specified Experiment.
@@ -1225,15 +1326,18 @@ Future<GetExperimentDialogflowV3beta1Result> getExperimentDialogflowV3beta1(
   return GetExperimentDialogflowV3beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetExperimentDialogflowV3beta1Result> getExperimentDialogflowV3beta1Output(
+pulumi.Output<GetExperimentDialogflowV3beta1Result>
+getExperimentDialogflowV3beta1Output(
   GetExperimentDialogflowV3beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3beta1:getExperiment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExperimentDialogflowV3beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3beta1:getExperiment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExperimentDialogflowV3beta1Result.fromMap);
 }
 
 /// Retrieves the specified flow.
@@ -1256,11 +1360,13 @@ pulumi.Output<GetFlowDialogflowV3beta1Result> getFlowDialogflowV3beta1Output(
   GetFlowDialogflowV3beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3beta1:getFlow',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFlowDialogflowV3beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3beta1:getFlow',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFlowDialogflowV3beta1Result.fromMap);
 }
 
 /// Retrieves the specified intent.
@@ -1279,15 +1385,18 @@ Future<GetIntentDialogflowV3beta1Result> getIntentDialogflowV3beta1(
   return GetIntentDialogflowV3beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetIntentDialogflowV3beta1Result> getIntentDialogflowV3beta1Output(
+pulumi.Output<GetIntentDialogflowV3beta1Result>
+getIntentDialogflowV3beta1Output(
   GetIntentDialogflowV3beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3beta1:getIntent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntentDialogflowV3beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3beta1:getIntent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntentDialogflowV3beta1Result.fromMap);
 }
 
 /// Retrieves the specified page.
@@ -1310,17 +1419,20 @@ pulumi.Output<GetPageDialogflowV3beta1Result> getPageDialogflowV3beta1Output(
   GetPageDialogflowV3beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3beta1:getPage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPageDialogflowV3beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3beta1:getPage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPageDialogflowV3beta1Result.fromMap);
 }
 
 /// Retrieves the specified SecuritySettings. The returned settings may be stale by up to 1 minute.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dialogflow_v3beta1_get_security_setting_dialogflow_v3beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSecuritySettingDialogflowV3beta1Result> getSecuritySettingDialogflowV3beta1(
+Future<GetSecuritySettingDialogflowV3beta1Result>
+getSecuritySettingDialogflowV3beta1(
   GetSecuritySettingDialogflowV3beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1333,21 +1445,25 @@ Future<GetSecuritySettingDialogflowV3beta1Result> getSecuritySettingDialogflowV3
   return GetSecuritySettingDialogflowV3beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetSecuritySettingDialogflowV3beta1Result> getSecuritySettingDialogflowV3beta1Output(
+pulumi.Output<GetSecuritySettingDialogflowV3beta1Result>
+getSecuritySettingDialogflowV3beta1Output(
   GetSecuritySettingDialogflowV3beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3beta1:getSecuritySetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecuritySettingDialogflowV3beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3beta1:getSecuritySetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecuritySettingDialogflowV3beta1Result.fromMap);
 }
 
 /// Retrieves the specified session entity type.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dialogflow_v3beta1_get_session_entity_type_dialogflow_v3beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSessionEntityTypeDialogflowV3beta1Result> getSessionEntityTypeDialogflowV3beta1(
+Future<GetSessionEntityTypeDialogflowV3beta1Result>
+getSessionEntityTypeDialogflowV3beta1(
   GetSessionEntityTypeDialogflowV3beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1360,15 +1476,18 @@ Future<GetSessionEntityTypeDialogflowV3beta1Result> getSessionEntityTypeDialogfl
   return GetSessionEntityTypeDialogflowV3beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetSessionEntityTypeDialogflowV3beta1Result> getSessionEntityTypeDialogflowV3beta1Output(
+pulumi.Output<GetSessionEntityTypeDialogflowV3beta1Result>
+getSessionEntityTypeDialogflowV3beta1Output(
   GetSessionEntityTypeDialogflowV3beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3beta1:getSessionEntityType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSessionEntityTypeDialogflowV3beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3beta1:getSessionEntityType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSessionEntityTypeDialogflowV3beta1Result.fromMap);
 }
 
 /// Gets a test case.
@@ -1387,21 +1506,25 @@ Future<GetTestCaseDialogflowV3beta1Result> getTestCaseDialogflowV3beta1(
   return GetTestCaseDialogflowV3beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetTestCaseDialogflowV3beta1Result> getTestCaseDialogflowV3beta1Output(
+pulumi.Output<GetTestCaseDialogflowV3beta1Result>
+getTestCaseDialogflowV3beta1Output(
   GetTestCaseDialogflowV3beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3beta1:getTestCase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTestCaseDialogflowV3beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3beta1:getTestCase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTestCaseDialogflowV3beta1Result.fromMap);
 }
 
 /// Retrieves the specified TransitionRouteGroup.
 /// [args] Arguments passed to this invoke. {@macro pulumi_dialogflow_v3beta1_get_transition_route_group_dialogflow_v3beta1_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetTransitionRouteGroupDialogflowV3beta1Result> getTransitionRouteGroupDialogflowV3beta1(
+Future<GetTransitionRouteGroupDialogflowV3beta1Result>
+getTransitionRouteGroupDialogflowV3beta1(
   GetTransitionRouteGroupDialogflowV3beta1Args args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1414,15 +1537,18 @@ Future<GetTransitionRouteGroupDialogflowV3beta1Result> getTransitionRouteGroupDi
   return GetTransitionRouteGroupDialogflowV3beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetTransitionRouteGroupDialogflowV3beta1Result> getTransitionRouteGroupDialogflowV3beta1Output(
+pulumi.Output<GetTransitionRouteGroupDialogflowV3beta1Result>
+getTransitionRouteGroupDialogflowV3beta1Output(
   GetTransitionRouteGroupDialogflowV3beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3beta1:getTransitionRouteGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTransitionRouteGroupDialogflowV3beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3beta1:getTransitionRouteGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTransitionRouteGroupDialogflowV3beta1Result.fromMap);
 }
 
 /// Retrieves the specified Version.
@@ -1441,15 +1567,18 @@ Future<GetVersionDialogflowV3beta1Result> getVersionDialogflowV3beta1(
   return GetVersionDialogflowV3beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetVersionDialogflowV3beta1Result> getVersionDialogflowV3beta1Output(
+pulumi.Output<GetVersionDialogflowV3beta1Result>
+getVersionDialogflowV3beta1Output(
   GetVersionDialogflowV3beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3beta1:getVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVersionDialogflowV3beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3beta1:getVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVersionDialogflowV3beta1Result.fromMap);
 }
 
 /// Retrieves the specified webhook.
@@ -1468,13 +1597,16 @@ Future<GetWebhookDialogflowV3beta1Result> getWebhookDialogflowV3beta1(
   return GetWebhookDialogflowV3beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetWebhookDialogflowV3beta1Result> getWebhookDialogflowV3beta1Output(
+pulumi.Output<GetWebhookDialogflowV3beta1Result>
+getWebhookDialogflowV3beta1Output(
   GetWebhookDialogflowV3beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:dialogflow/v3beta1:getWebhook',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebhookDialogflowV3beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:dialogflow/v3beta1:getWebhook',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebhookDialogflowV3beta1Result.fromMap);
 }

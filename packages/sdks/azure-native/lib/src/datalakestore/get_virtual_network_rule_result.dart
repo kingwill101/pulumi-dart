@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getVirtualNetworkRule.
-class GetVirtualNetworkRuleResult {
+class const GetVirtualNetworkRuleResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The resource identifier.
-  final String? id;
+  final String? id,
+
   /// The resource name.
-  final String? name;
+  final String? name,
+
   /// The resource identifier for the subnet.
-  final String? subnetId;
+  final String? subnetId,
+
   /// The resource type.
-  final String? type;
-
-  /// Creates a new [GetVirtualNetworkRuleResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] The resource identifier.
-  /// [name] The resource name.
-  /// [subnetId] The resource identifier for the subnet.
-  /// [type] The resource type.
-  const GetVirtualNetworkRuleResult({
-    this.azureApiVersion,
-    this.id,
-    this.name,
-    this.subnetId,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -38,13 +29,16 @@ class GetVirtualNetworkRuleResult {
     };
   }
 
-  factory GetVirtualNetworkRuleResult.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkRuleResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      subnetId: (() { final guardedValue = map['subnetId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      subnetId: pulumi.decodeOptional(map['subnetId'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

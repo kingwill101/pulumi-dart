@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Document processor properties
-class DocumentProcessorPropertiesResponse {
+class const DocumentProcessorPropertiesResponse({
   /// The managed resource provisioning state.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// The ID (GUID) of an SharePoint Online (SPO) tenant associated with this document processor resource
-  final pulumi.Input<String> spoTenantId;
+  required final pulumi.Input<String> spoTenantId,
+
   /// The URL of an SharePoint Online (SPO) tenant associated with this document processor resource
-  final pulumi.Input<String> spoTenantUrl;
-
-  /// Creates a new [DocumentProcessorPropertiesResponse].
-  /// [provisioningState] The managed resource provisioning state.
-  /// [spoTenantId] The ID (GUID) of an SharePoint Online (SPO) tenant associated with this document processor resource
-  /// [spoTenantUrl] The URL of an SharePoint Online (SPO) tenant associated with this document processor resource
-  const DocumentProcessorPropertiesResponse({
-    required this.provisioningState,
-    required this.spoTenantId,
-    required this.spoTenantUrl,
-  });
-
+  required final pulumi.Input<String> spoTenantUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'provisioningState': provisioningState,
@@ -29,11 +21,17 @@ class DocumentProcessorPropertiesResponse {
     };
   }
 
-  factory DocumentProcessorPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return DocumentProcessorPropertiesResponse(
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      spoTenantId: pulumi.Input.fromValue(map['spoTenantId'] as String),
-      spoTenantUrl: pulumi.Input.fromValue(map['spoTenantUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      spoTenantId: pulumi.decodeInput(map['spoTenantId'], pulumi.decodeString),
+      spoTenantUrl: pulumi.decodeInput(
+        map['spoTenantUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

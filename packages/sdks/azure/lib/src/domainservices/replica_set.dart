@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'replica_set_args.dart';
 import 'replica_set_state.dart';
 
@@ -1926,14 +1927,19 @@ import 'replica_set_state.dart';
 class ReplicaSet extends pulumi.CustomResource {
   /// A list of subnet IP addresses for the domain controllers in this Replica Set, typically two.
   late final pulumi.Output<List<String>> domainControllerIpAddresses;
+
   /// The ID of the Domain Service for which to create this Replica Set. Changing this forces a new resource to be created.
   late final pulumi.Output<String> domainServiceId;
+
   /// The publicly routable IP address for the domain controllers in this Replica Set.
   late final pulumi.Output<String> externalAccessIpAddress;
+
   /// The Azure location where this Replica Set should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The current service status for the replica set.
   late final pulumi.Output<String> serviceStatus;
+
   /// The ID of the subnet in which to place this Replica Set. Changing this forces a new resource to be created.
   late final pulumi.Output<String> subnetId;
 
@@ -1946,12 +1952,18 @@ class ReplicaSet extends pulumi.CustomResource {
     ReplicaSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:domainservices/replicaSet:ReplicaSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    domainControllerIpAddresses = registerOutput<List<String>>('domainControllerIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:domainservices/replicaSet:ReplicaSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    domainControllerIpAddresses = registerOutput<List<String>>(
+      'domainControllerIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     domainServiceId = registerOutput<String>('domainServiceId');
     externalAccessIpAddress = registerOutput<String>('externalAccessIpAddress');
     location = registerOutput<String>('location');
@@ -1978,12 +1990,18 @@ class ReplicaSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:domainservices/replicaSet:ReplicaSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    domainControllerIpAddresses = registerOutput<List<String>>('domainControllerIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:domainservices/replicaSet:ReplicaSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    domainControllerIpAddresses = registerOutput<List<String>>(
+      'domainControllerIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     domainServiceId = registerOutput<String>('domainServiceId');
     externalAccessIpAddress = registerOutput<String>('externalAccessIpAddress');
     location = registerOutput<String>('location');
@@ -2000,7 +2018,13 @@ class ReplicaSet extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    domainControllerIpAddresses = registerOutput<List<String>>('domainControllerIpAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    domainControllerIpAddresses = registerOutput<List<String>>(
+      'domainControllerIpAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     domainServiceId = registerOutput<String>('domainServiceId');
     externalAccessIpAddress = registerOutput<String>('externalAccessIpAddress');
     location = registerOutput<String>('location');

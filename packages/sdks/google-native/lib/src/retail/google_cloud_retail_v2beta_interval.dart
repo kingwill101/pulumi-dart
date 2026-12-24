@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A floating point interval.
-class GoogleCloudRetailV2betaInterval {
+class const GoogleCloudRetailV2betaInterval({
   /// Exclusive upper bound.
-  final pulumi.Input<double?>? exclusiveMaximum;
+  final pulumi.Input<double?>? exclusiveMaximum,
+
   /// Exclusive lower bound.
-  final pulumi.Input<double?>? exclusiveMinimum;
+  final pulumi.Input<double?>? exclusiveMinimum,
+
   /// Inclusive upper bound.
-  final pulumi.Input<double?>? maximum;
+  final pulumi.Input<double?>? maximum,
+
   /// Inclusive lower bound.
-  final pulumi.Input<double?>? minimum;
-
-  /// Creates a new [GoogleCloudRetailV2betaInterval].
-  /// [exclusiveMaximum] Exclusive upper bound.
-  /// [exclusiveMinimum] Exclusive lower bound.
-  /// [maximum] Inclusive upper bound.
-  /// [minimum] Inclusive lower bound.
-  const GoogleCloudRetailV2betaInterval({
-    this.exclusiveMaximum,
-    this.exclusiveMinimum,
-    this.maximum,
-    this.minimum,
-  });
-
+  final pulumi.Input<double?>? minimum,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'exclusiveMaximum': ?exclusiveMaximum,
@@ -34,12 +25,18 @@ class GoogleCloudRetailV2betaInterval {
     };
   }
 
-  factory GoogleCloudRetailV2betaInterval.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudRetailV2betaInterval(
-      exclusiveMaximum: (() { final guardedValue = map['exclusiveMaximum']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      exclusiveMinimum: (() { final guardedValue = map['exclusiveMinimum']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      maximum: (() { final guardedValue = map['maximum']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      minimum: (() { final guardedValue = map['minimum']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exclusiveMaximum: pulumi.decodeOptionalInput(
+        map['exclusiveMaximum'],
+        pulumi.decodeNumber,
+      ),
+      exclusiveMinimum: pulumi.decodeOptionalInput(
+        map['exclusiveMinimum'],
+        pulumi.decodeNumber,
+      ),
+      maximum: pulumi.decodeOptionalInput(map['maximum'], pulumi.decodeNumber),
+      minimum: pulumi.decodeOptionalInput(map['minimum'], pulumi.decodeNumber),
     );
   }
 }

@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetNetworkInsightsAnalysisForwardPathComponentSecurityGroupRulePortRange {
-  final pulumi.Input<int> from;
-  final pulumi.Input<int> to;
-
-  /// Creates a new [GetNetworkInsightsAnalysisForwardPathComponentSecurityGroupRulePortRange].
-  /// [from] Required.
-  /// [to] Required.
-  const GetNetworkInsightsAnalysisForwardPathComponentSecurityGroupRulePortRange({
-    required this.from,
-    required this.to,
-  });
-
+class const GetNetworkInsightsAnalysisForwardPathComponentSecurityGroupRulePortRange({
+  required final pulumi.Input<int> from,
+  required final pulumi.Input<int> to,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'from': from,
-      'to': to,
-    };
+    return <String, dynamic>{'from': from, 'to': to};
   }
 
-  factory GetNetworkInsightsAnalysisForwardPathComponentSecurityGroupRulePortRange.fromMap(Map<String, dynamic> map) {
-    return GetNetworkInsightsAnalysisForwardPathComponentSecurityGroupRulePortRange(
-      from: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['from'])),
-      to: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['to'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      from: pulumi.decodeInput(map['from'], pulumi.decodeInt),
+      to: pulumi.decodeInput(map['to'], pulumi.decodeInt),
     );
   }
 }

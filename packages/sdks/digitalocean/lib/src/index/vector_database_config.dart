@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VectorDatabaseConfig {
+class const VectorDatabaseConfig({
   /// The default vector quantization method applied to new collections.
-  final pulumi.Input<String?>? defaultQuantization;
+  final pulumi.Input<String?>? defaultQuantization,
+
   /// Whether Weaviate's auto-schema feature is enabled.
-  final pulumi.Input<bool?>? enableAutoSchema;
+  final pulumi.Input<bool?>? enableAutoSchema,
+
   /// The Weaviate engine version used by the vector database.
-  final pulumi.Input<String?>? weaviateVersion;
-
-  /// Creates a new [VectorDatabaseConfig].
-  /// [defaultQuantization] The default vector quantization method applied to new collections.
-  /// [enableAutoSchema] Whether Weaviate's auto-schema feature is enabled.
-  /// [weaviateVersion] The Weaviate engine version used by the vector database.
-  const VectorDatabaseConfig({
-    this.defaultQuantization,
-    this.enableAutoSchema,
-    this.weaviateVersion,
-  });
-
+  final pulumi.Input<String?>? weaviateVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultQuantization': ?defaultQuantization,
@@ -28,11 +20,20 @@ class VectorDatabaseConfig {
     };
   }
 
-  factory VectorDatabaseConfig.fromMap(Map<String, dynamic> map) {
-    return VectorDatabaseConfig(
-      defaultQuantization: (() { final guardedValue = map['defaultQuantization']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enableAutoSchema: (() { final guardedValue = map['enableAutoSchema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      weaviateVersion: (() { final guardedValue = map['weaviateVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultQuantization: pulumi.decodeOptionalInput(
+        map['defaultQuantization'],
+        pulumi.decodeString,
+      ),
+      enableAutoSchema: pulumi.decodeOptionalInput(
+        map['enableAutoSchema'],
+        pulumi.decodeBool,
+      ),
+      weaviateVersion: pulumi.decodeOptionalInput(
+        map['weaviateVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineBufferOptions {
+class const PipelineBufferOptions({
   /// Whether persistent buffering should be enabled.
-  final pulumi.Input<bool> persistentBufferEnabled;
-
-  /// Creates a new [PipelineBufferOptions].
-  /// [persistentBufferEnabled] Whether persistent buffering should be enabled.
-  const PipelineBufferOptions({
-    required this.persistentBufferEnabled,
-  });
-
+  required final pulumi.Input<bool> persistentBufferEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'persistentBufferEnabled': persistentBufferEnabled,
     };
   }
 
-  factory PipelineBufferOptions.fromMap(Map<String, dynamic> map) {
-    return PipelineBufferOptions(
-      persistentBufferEnabled: pulumi.Input.fromValue(map['persistentBufferEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      persistentBufferEnabled: pulumi.decodeInput(
+        map['persistentBufferEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

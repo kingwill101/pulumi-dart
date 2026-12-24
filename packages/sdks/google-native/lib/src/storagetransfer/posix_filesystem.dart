@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A POSIX filesystem resource.
-class PosixFilesystem {
+class const PosixFilesystem({
   /// Root directory path to the filesystem.
-  final pulumi.Input<String?>? rootDirectory;
-
-  /// Creates a new [PosixFilesystem].
-  /// [rootDirectory] Root directory path to the filesystem.
-  const PosixFilesystem({
-    this.rootDirectory,
-  });
-
+  final pulumi.Input<String?>? rootDirectory,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'rootDirectory': ?rootDirectory,
-    };
+    return <String, dynamic>{'rootDirectory': ?rootDirectory};
   }
 
-  factory PosixFilesystem.fromMap(Map<String, dynamic> map) {
-    return PosixFilesystem(
-      rootDirectory: (() { final guardedValue = map['rootDirectory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      rootDirectory: pulumi.decodeOptionalInput(
+        map['rootDirectory'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

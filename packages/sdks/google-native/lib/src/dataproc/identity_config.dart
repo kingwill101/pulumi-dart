@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Identity related configuration, including service account based secure multi-tenancy user mappings.
-class IdentityConfig {
+class const IdentityConfig({
   /// Map of user to service account.
-  final pulumi.Input<Map<String, String>> userServiceAccountMapping;
-
-  /// Creates a new [IdentityConfig].
-  /// [userServiceAccountMapping] Map of user to service account.
-  const IdentityConfig({
-    required this.userServiceAccountMapping,
-  });
-
+  required final pulumi.Input<Map<String, String>> userServiceAccountMapping,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'userServiceAccountMapping': userServiceAccountMapping,
     };
   }
 
-  factory IdentityConfig.fromMap(Map<String, dynamic> map) {
-    return IdentityConfig(
-      userServiceAccountMapping: pulumi.Input.fromValue((map['userServiceAccountMapping'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      userServiceAccountMapping: pulumi.decodeInput(
+        map['userServiceAccountMapping'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

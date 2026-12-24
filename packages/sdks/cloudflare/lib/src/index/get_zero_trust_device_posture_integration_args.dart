@@ -6,19 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustDevicePostureIntegration.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_device_posture_integration_get_zero_trust_device_posture_integration_args_doc}
-class GetZeroTrustDevicePostureIntegrationArgs {
-  final pulumi.Input<String?>? accountId;
+class const GetZeroTrustDevicePostureIntegrationArgs({
+  final pulumi.Input<String?>? accountId,
+
   /// API UUID.
-  final pulumi.Input<String> integrationId;
-
-  /// Creates a new [GetZeroTrustDevicePostureIntegrationArgs].
-  /// [accountId] Optional.
-  /// [integrationId] API UUID.
-  const GetZeroTrustDevicePostureIntegrationArgs({
-    this.accountId,
-    required this.integrationId,
-  });
-
+  required final pulumi.Input<String> integrationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -26,10 +19,16 @@ class GetZeroTrustDevicePostureIntegrationArgs {
     };
   }
 
-  factory GetZeroTrustDevicePostureIntegrationArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDevicePostureIntegrationArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      integrationId: pulumi.Input.fromValue(map['integrationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      integrationId: pulumi.decodeInput(
+        map['integrationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

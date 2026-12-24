@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPublicCloudConnector.
 /// {@endtemplate}
 /// {@macro pulumi_hybridconnectivity_get_public_cloud_connector_args_doc}
-class GetPublicCloudConnectorArgs {
+class const GetPublicCloudConnectorArgs({
   /// Represent public cloud connectors resource.
-  final pulumi.Input<String> publicCloudConnector;
+  required final pulumi.Input<String> publicCloudConnector,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPublicCloudConnectorArgs].
-  /// [publicCloudConnector] Represent public cloud connectors resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetPublicCloudConnectorArgs({
-    required this.publicCloudConnector,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'publicCloudConnector': publicCloudConnector,
@@ -27,10 +20,16 @@ class GetPublicCloudConnectorArgs {
     };
   }
 
-  factory GetPublicCloudConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetPublicCloudConnectorArgs(
-      publicCloudConnector: pulumi.Input.fromValue(map['publicCloudConnector'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      publicCloudConnector: pulumi.decodeInput(
+        map['publicCloudConnector'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

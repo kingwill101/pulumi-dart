@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'oauth_client_credential_args.dart';
 import 'oauth_client_credential_state.dart';
 
@@ -263,6 +264,7 @@ class OauthClientCredential extends pulumi.CustomResource {
   /// mitigations](https://cloud.google.com/iam/docs/workforce-oauth-app#security)
   /// **Note**: This property is sensitive and will not be displayed in the plan.
   late final pulumi.Output<String> clientSecret;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -270,25 +272,32 @@ class OauthClientCredential extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Whether the OauthClientCredential is disabled. You cannot use a
   /// disabled OauthClientCredential.
   late final pulumi.Output<bool?> disabled;
+
   /// A user-specified display name of the OauthClientCredential.
   /// Cannot exceed 32 characters.
   late final pulumi.Output<String?> displayName;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Immutable. Identifier. The resource name of the OauthClientCredential.
   /// Format:
   /// `projects/{project}/locations/{location}/oauthClients/{oauth_client}/credentials/{credential}`
   late final pulumi.Output<String> name;
+
   /// Required. The ID to use for the OauthClientCredential, which becomes the
   /// final component of the resource name. This value should be 4-32 characters,
   /// and may contain the characters [a-z0-9-]. The prefix `gcp-` is
   /// reserved for use by Google, and may not be specified.
   late final pulumi.Output<String> oauthClientCredentialId;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> oauthclient;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -302,12 +311,12 @@ class OauthClientCredential extends pulumi.CustomResource {
     OauthClientCredentialArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iam/oauthClientCredential:OauthClientCredential',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['clientSecret'],
-        ) {
+         'gcp:iam/oauthClientCredential:OauthClientCredential',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['clientSecret'],
+       ) {
     clientSecret = registerOutput<String>('clientSecret', isSecret: true);
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disabled = registerOutput<bool?>('disabled');
@@ -338,11 +347,11 @@ class OauthClientCredential extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iam/oauthClientCredential:OauthClientCredential',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:iam/oauthClientCredential:OauthClientCredential',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clientSecret = registerOutput<String>('clientSecret', isSecret: true);
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disabled = registerOutput<bool?>('disabled');
@@ -361,7 +370,7 @@ class OauthClientCredential extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['clientSecret'],
+        additionalSecretOutputs: const ['clientSecret'],
         isResourceReference: true,
       ) {
     clientSecret = registerOutput<String>('clientSecret', isSecret: true);
@@ -369,7 +378,7 @@ class OauthClientCredential extends pulumi.CustomResource {
     disabled = registerOutput<bool?>('disabled');
     displayName = registerOutput<String?>('displayName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     oauthClientCredentialId = registerOutput<String>('oauthClientCredentialId');
     oauthclient = registerOutput<String>('oauthclient');
     project = registerOutput<String>('project');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'role_assignment_args.dart';
 import 'system_data_response.dart';
 
@@ -463,34 +464,49 @@ import 'system_data_response.dart';
 class RoleAssignment extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The conditions on the role assignment. This limits the resources it can be assigned to. e.g.: @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'
   late final pulumi.Output<String?> condition;
+
   /// Version of the condition. Currently the only accepted value is '2.0'
   late final pulumi.Output<String?> conditionVersion;
+
   /// Id of the user who created the assignment
   late final pulumi.Output<String> createdBy;
+
   /// Time it was created
   late final pulumi.Output<String> createdOn;
+
   /// Id of the delegated managed identity resource
   late final pulumi.Output<String?> delegatedManagedIdentityResourceId;
+
   /// Description of role assignment
   late final pulumi.Output<String?> description;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The principal ID.
   late final pulumi.Output<String> principalId;
+
   /// The principal type of the assigned principal ID.
   late final pulumi.Output<String?> principalType;
+
   /// The role definition ID.
   late final pulumi.Output<String> roleDefinitionId;
+
   /// The role assignment scope.
   late final pulumi.Output<String> scope;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Id of the user who updated the assignment
   late final pulumi.Output<String> updatedBy;
+
   /// Time it was updated
   late final pulumi.Output<String> updatedOn;
 
@@ -503,24 +519,30 @@ class RoleAssignment extends pulumi.CustomResource {
     RoleAssignmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:authorization:RoleAssignment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:authorization:RoleAssignment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     condition = registerOutput<String?>('condition');
     conditionVersion = registerOutput<String?>('conditionVersion');
     createdBy = registerOutput<String>('createdBy');
     createdOn = registerOutput<String>('createdOn');
-    delegatedManagedIdentityResourceId = registerOutput<String?>('delegatedManagedIdentityResourceId');
+    delegatedManagedIdentityResourceId = registerOutput<String?>(
+      'delegatedManagedIdentityResourceId',
+    );
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     principalId = registerOutput<String>('principalId');
     principalType = registerOutput<String?>('principalType');
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
     scope = registerOutput<String>('scope');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     updatedBy = registerOutput<String>('updatedBy');
     updatedOn = registerOutput<String>('updatedOn');
@@ -540,14 +562,20 @@ class RoleAssignment extends pulumi.CustomResource {
     conditionVersion = registerOutput<String?>('conditionVersion');
     createdBy = registerOutput<String>('createdBy');
     createdOn = registerOutput<String>('createdOn');
-    delegatedManagedIdentityResourceId = registerOutput<String?>('delegatedManagedIdentityResourceId');
+    delegatedManagedIdentityResourceId = registerOutput<String?>(
+      'delegatedManagedIdentityResourceId',
+    );
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     principalId = registerOutput<String>('principalId');
     principalType = registerOutput<String?>('principalType');
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
     scope = registerOutput<String>('scope');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     updatedBy = registerOutput<String>('updatedBy');
     updatedOn = registerOutput<String>('updatedOn');

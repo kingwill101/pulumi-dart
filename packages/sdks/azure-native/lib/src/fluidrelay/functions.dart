@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_fluid_relay_private_endpoint_connection_args.dart';
 import 'get_fluid_relay_private_endpoint_connection_result.dart';
 import 'get_fluid_relay_server_args.dart';
@@ -11,7 +12,8 @@ import 'list_fluid_relay_server_keys_result.dart';
 /// Uses Azure REST API version 2025-06-20-preview.
 /// [args] Arguments passed to this invoke. {@macro pulumi_fluidrelay_get_fluid_relay_private_endpoint_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetFluidRelayPrivateEndpointConnectionResult> getFluidRelayPrivateEndpointConnection(
+Future<GetFluidRelayPrivateEndpointConnectionResult>
+getFluidRelayPrivateEndpointConnection(
   GetFluidRelayPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -24,15 +26,18 @@ Future<GetFluidRelayPrivateEndpointConnectionResult> getFluidRelayPrivateEndpoin
   return GetFluidRelayPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetFluidRelayPrivateEndpointConnectionResult> getFluidRelayPrivateEndpointConnectionOutput(
+pulumi.Output<GetFluidRelayPrivateEndpointConnectionResult>
+getFluidRelayPrivateEndpointConnectionOutput(
   GetFluidRelayPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:fluidrelay:getFluidRelayPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFluidRelayPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:fluidrelay:getFluidRelayPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFluidRelayPrivateEndpointConnectionResult.fromMap);
 }
 
 /// A FluidRelay Server.
@@ -59,11 +64,13 @@ pulumi.Output<GetFluidRelayServerResult> getFluidRelayServerOutput(
   GetFluidRelayServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:fluidrelay:getFluidRelayServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFluidRelayServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:fluidrelay:getFluidRelayServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFluidRelayServerResult.fromMap);
 }
 
 /// The set of available keys for this server.
@@ -90,9 +97,11 @@ pulumi.Output<ListFluidRelayServerKeysResult> listFluidRelayServerKeysOutput(
   ListFluidRelayServerKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:fluidrelay:listFluidRelayServerKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListFluidRelayServerKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:fluidrelay:listFluidRelayServerKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListFluidRelayServerKeysResult.fromMap);
 }

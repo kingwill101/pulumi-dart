@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'archive_rule_args.dart';
 import 'archive_rule_filter.dart';
 import 'archive_rule_state.dart';
@@ -235,10 +236,13 @@ import 'archive_rule_state.dart';
 class ArchiveRule extends pulumi.CustomResource {
   /// Analyzer name.
   late final pulumi.Output<String> analyzerName;
+
   /// Filter criteria for the archive rule. See Filter for more details.
   late final pulumi.Output<List<ArchiveRuleFilter>> filters;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Rule name.
   late final pulumi.Output<String> ruleName;
 
@@ -251,13 +255,19 @@ class ArchiveRule extends pulumi.CustomResource {
     ArchiveRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:accessanalyzer/archiveRule:ArchiveRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:accessanalyzer/archiveRule:ArchiveRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     analyzerName = registerOutput<String>('analyzerName');
-    filters = registerOutput<List<ArchiveRuleFilter>>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ArchiveRuleFilter>(guardedValue, (value) => ArchiveRuleFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    filters = registerOutput<List<ArchiveRuleFilter>>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ArchiveRuleFilter.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     ruleName = registerOutput<String>('ruleName');
   }
@@ -281,13 +291,19 @@ class ArchiveRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:accessanalyzer/archiveRule:ArchiveRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:accessanalyzer/archiveRule:ArchiveRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     analyzerName = registerOutput<String>('analyzerName');
-    filters = registerOutput<List<ArchiveRuleFilter>>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ArchiveRuleFilter>(guardedValue, (value) => ArchiveRuleFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    filters = registerOutput<List<ArchiveRuleFilter>>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ArchiveRuleFilter.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     ruleName = registerOutput<String>('ruleName');
   }
@@ -302,7 +318,13 @@ class ArchiveRule extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     analyzerName = registerOutput<String>('analyzerName');
-    filters = registerOutput<List<ArchiveRuleFilter>>('filters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ArchiveRuleFilter>(guardedValue, (value) => ArchiveRuleFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    filters = registerOutput<List<ArchiveRuleFilter>>(
+      'filters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ArchiveRuleFilter.fromMap),
+      ),
+    );
     region = registerOutput<String>('region');
     ruleName = registerOutput<String>('ruleName');
   }

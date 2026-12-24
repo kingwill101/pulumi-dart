@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An action that can manipulate an http header.
-class HeaderAction {
+class const HeaderAction({
   /// Which type of manipulation to apply to the header.
-  final pulumi.Input<dynamic> headerActionType;
+  required final pulumi.Input<dynamic> headerActionType,
+
   /// The name of the header this action will apply to.
-  final pulumi.Input<String> headerName;
+  required final pulumi.Input<String> headerName,
+
   /// The value to update the given header name with. This value is not used if the actionType is Delete.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [HeaderAction].
-  /// [headerActionType] Which type of manipulation to apply to the header.
-  /// [headerName] The name of the header this action will apply to.
-  /// [value] The value to update the given header name with. This value is not used if the actionType is Delete.
-  const HeaderAction({
-    required this.headerActionType,
-    required this.headerName,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headerActionType': headerActionType,
@@ -29,11 +21,14 @@ class HeaderAction {
     };
   }
 
-  factory HeaderAction.fromMap(Map<String, dynamic> map) {
-    return HeaderAction(
-      headerActionType: pulumi.Input.fromValue(map['headerActionType']),
-      headerName: pulumi.Input.fromValue(map['headerName'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerActionType: pulumi.decodeInput(
+        map['headerActionType'],
+        (value) => value,
+      ),
+      headerName: pulumi.decodeInput(map['headerName'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_resource_provider_args.dart';
 import 'custom_rpaction_route_definition_response.dart';
 import 'custom_rpresource_type_route_definition_response.dart';
@@ -236,21 +237,31 @@ import 'custom_rpvalidations_response.dart';
 /// ```
 class CustomResourceProvider extends pulumi.CustomResource {
   /// A list of actions that the custom resource provider implements.
-  late final pulumi.Output<List<CustomRPActionRouteDefinitionResponse>?> actions;
+  late final pulumi.Output<List<CustomRPActionRouteDefinitionResponse>?>
+  actions;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Resource location
   late final pulumi.Output<String> location;
+
   /// Resource name
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the resource provider.
   late final pulumi.Output<String> provisioningState;
+
   /// A list of resource types that the custom resource provider implements.
-  late final pulumi.Output<List<CustomRPResourceTypeRouteDefinitionResponse>?> resourceTypes;
+  late final pulumi.Output<List<CustomRPResourceTypeRouteDefinitionResponse>?>
+  resourceTypes;
+
   /// Resource tags
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type
   late final pulumi.Output<String> type;
+
   /// A list of validations to run on the custom resource provider's requests.
   late final pulumi.Output<List<CustomRPValidationsResponse>?> validations;
 
@@ -263,20 +274,52 @@ class CustomResourceProvider extends pulumi.CustomResource {
     CustomResourceProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:customproviders:CustomResourceProvider',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actions = registerOutput<List<CustomRPActionRouteDefinitionResponse>?>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRPActionRouteDefinitionResponse>(guardedValue, (value) => CustomRPActionRouteDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure-native:customproviders:CustomResourceProvider',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actions = registerOutput<List<CustomRPActionRouteDefinitionResponse>?>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CustomRPActionRouteDefinitionResponse.fromMap,
+        ),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    resourceTypes = registerOutput<List<CustomRPResourceTypeRouteDefinitionResponse>?>('resourceTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRPResourceTypeRouteDefinitionResponse>(guardedValue, (value) => CustomRPResourceTypeRouteDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    resourceTypes =
+        registerOutput<List<CustomRPResourceTypeRouteDefinitionResponse>?>(
+          'resourceTypes',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CustomRPResourceTypeRouteDefinitionResponse.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    validations = registerOutput<List<CustomRPValidationsResponse>?>('validations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRPValidationsResponse>(guardedValue, (value) => CustomRPValidationsResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    validations = registerOutput<List<CustomRPValidationsResponse>?>(
+      'validations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomRPValidationsResponse.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CustomResourceProvider] resource.
@@ -288,14 +331,46 @@ class CustomResourceProvider extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actions = registerOutput<List<CustomRPActionRouteDefinitionResponse>?>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRPActionRouteDefinitionResponse>(guardedValue, (value) => CustomRPActionRouteDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    actions = registerOutput<List<CustomRPActionRouteDefinitionResponse>?>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          CustomRPActionRouteDefinitionResponse.fromMap,
+        ),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    resourceTypes = registerOutput<List<CustomRPResourceTypeRouteDefinitionResponse>?>('resourceTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRPResourceTypeRouteDefinitionResponse>(guardedValue, (value) => CustomRPResourceTypeRouteDefinitionResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    resourceTypes =
+        registerOutput<List<CustomRPResourceTypeRouteDefinitionResponse>?>(
+          'resourceTypes',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CustomRPResourceTypeRouteDefinitionResponse.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    validations = registerOutput<List<CustomRPValidationsResponse>?>('validations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRPValidationsResponse>(guardedValue, (value) => CustomRPValidationsResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    validations = registerOutput<List<CustomRPValidationsResponse>?>(
+      'validations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomRPValidationsResponse.fromMap),
+      ),
+    );
   }
 }

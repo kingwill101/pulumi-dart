@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Resource.
 /// {@endtemplate}
 /// {@macro pulumi_index_resource_args_doc}
-class ResourceArgs {
-  final pulumi.Input<String> base64;
-
-  /// Creates a new [ResourceArgs].
-  /// [base64] Required.
-  const ResourceArgs({
-    required this.base64,
-  });
-
+class const ResourceArgs({
+  required final pulumi.Input<String> base64,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'base64': base64,
     };
   }
 
-  factory ResourceArgs.fromMap(Map<String, dynamic> map) {
-    return ResourceArgs(
-      base64: pulumi.Input.fromValue(map['base64'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      base64: pulumi.decodeInput(map['base64'], pulumi.decodeString),
     );
   }
 }

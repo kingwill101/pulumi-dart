@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessPackageAssignmentPolicyQuestionTextLocalizedText {
+class const AccessPackageAssignmentPolicyQuestionTextLocalizedText({
   /// The localized content of this question
-  final pulumi.Input<String> content;
+  required final pulumi.Input<String> content,
+
   /// The language code of this question content
-  final pulumi.Input<String> languageCode;
-
-  /// Creates a new [AccessPackageAssignmentPolicyQuestionTextLocalizedText].
-  /// [content] The localized content of this question
-  /// [languageCode] The language code of this question content
-  const AccessPackageAssignmentPolicyQuestionTextLocalizedText({
-    required this.content,
-    required this.languageCode,
-  });
-
+  required final pulumi.Input<String> languageCode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'content': content,
-      'languageCode': languageCode,
-    };
+    return <String, dynamic>{'content': content, 'languageCode': languageCode};
   }
 
-  factory AccessPackageAssignmentPolicyQuestionTextLocalizedText.fromMap(Map<String, dynamic> map) {
-    return AccessPackageAssignmentPolicyQuestionTextLocalizedText(
-      content: pulumi.Input.fromValue(map['content'] as String),
-      languageCode: pulumi.Input.fromValue(map['languageCode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      content: pulumi.decodeInput(map['content'], pulumi.decodeString),
+      languageCode: pulumi.decodeInput(
+        map['languageCode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

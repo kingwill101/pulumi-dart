@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings concerning key vault encryption for a configuration store.
-class KeyVaultProperties {
+class const KeyVaultProperties({
   /// The name of key used to encrypt data.
-  final pulumi.Input<String?>? keyName;
+  final pulumi.Input<String?>? keyName,
+
   /// The key version of the key used to encrypt data.
-  final pulumi.Input<String?>? keyVersion;
+  final pulumi.Input<String?>? keyVersion,
+
   /// The URI of the key vault key used to encrypt data.
-  final pulumi.Input<String?>? keyvaultUri;
-
-  /// Creates a new [KeyVaultProperties].
-  /// [keyName] The name of key used to encrypt data.
-  /// [keyVersion] The key version of the key used to encrypt data.
-  /// [keyvaultUri] The URI of the key vault key used to encrypt data.
-  const KeyVaultProperties({
-    this.keyName,
-    this.keyVersion,
-    this.keyvaultUri,
-  });
-
+  final pulumi.Input<String?>? keyvaultUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyName': ?keyName,
@@ -29,11 +21,17 @@ class KeyVaultProperties {
     };
   }
 
-  factory KeyVaultProperties.fromMap(Map<String, dynamic> map) {
-    return KeyVaultProperties(
-      keyName: (() { final guardedValue = map['keyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVersion: (() { final guardedValue = map['keyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyvaultUri: (() { final guardedValue = map['keyvaultUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyName: pulumi.decodeOptionalInput(map['keyName'], pulumi.decodeString),
+      keyVersion: pulumi.decodeOptionalInput(
+        map['keyVersion'],
+        pulumi.decodeString,
+      ),
+      keyvaultUri: pulumi.decodeOptionalInput(
+        map['keyvaultUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

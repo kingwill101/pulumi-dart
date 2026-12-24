@@ -1,57 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'field_selector_attributes.dart';
 import 'label_selector_attributes.dart';
 
 /// ResourceAttributes includes the authorization attributes available for resource requests to the Authorizer interface
-class ResourceAttributes {
+class const ResourceAttributes({
   /// fieldSelector describes the limitation on access based on field.  It can only limit access, not broaden it.
-  final pulumi.Input<FieldSelectorAttributes?>? fieldSelector;
+  final pulumi.Input<FieldSelectorAttributes?>? fieldSelector,
+
   /// group is the API Group of the Resource.  "*" means all.
-  final pulumi.Input<String?>? group;
+  final pulumi.Input<String?>? group,
+
   /// labelSelector describes the limitation on access based on labels.  It can only limit access, not broaden it.
-  final pulumi.Input<LabelSelectorAttributes?>? labelSelector;
+  final pulumi.Input<LabelSelectorAttributes?>? labelSelector,
+
   /// name is the name of the resource being requested for a "get" or deleted for a "delete". "" (empty) means all.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// namespace is the namespace of the action being requested.  Currently, there is no distinction between no namespace and all namespaces "" (empty) is defaulted for LocalSubjectAccessReviews "" (empty) is empty for cluster-scoped resources "" (empty) means "all" for namespace scoped resources from a SubjectAccessReview or SelfSubjectAccessReview
-  final pulumi.Input<String?>? namespace;
+  final pulumi.Input<String?>? namespace,
+
   /// resource is one of the existing resource types.  "*" means all.
-  final pulumi.Input<String?>? resource;
+  final pulumi.Input<String?>? resource,
+
   /// subresource is one of the existing resource types.  "" means none.
-  final pulumi.Input<String?>? subresource;
+  final pulumi.Input<String?>? subresource,
+
   /// verb is a kubernetes resource API verb, like: get, list, watch, create, update, delete, proxy.  "*" means all.
-  final pulumi.Input<String?>? verb;
+  final pulumi.Input<String?>? verb,
+
   /// version is the API Version of the Resource.  "*" means all.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [ResourceAttributes].
-  /// [fieldSelector] fieldSelector describes the limitation on access based on field.  It can only limit access, not broaden it.
-  /// [group] group is the API Group of the Resource.  "*" means all.
-  /// [labelSelector] labelSelector describes the limitation on access based on labels.  It can only limit access, not broaden it.
-  /// [name] name is the name of the resource being requested for a "get" or deleted for a "delete". "" (empty) means all.
-  /// [namespace] namespace is the namespace of the action being requested.  Currently, there is no distinction between no namespace and all namespaces "" (empty) is defaulted for LocalSubjectAccessReviews "" (empty) is empty for cluster-scoped resources "" (empty) means "all" for namespace scoped resources from a SubjectAccessReview or SelfSubjectAccessReview
-  /// [resource] resource is one of the existing resource types.  "*" means all.
-  /// [subresource] subresource is one of the existing resource types.  "" means none.
-  /// [verb] verb is a kubernetes resource API verb, like: get, list, watch, create, update, delete, proxy.  "*" means all.
-  /// [version] version is the API Version of the Resource.  "*" means all.
-  const ResourceAttributes({
-    this.fieldSelector,
-    this.group,
-    this.labelSelector,
-    this.name,
-    this.namespace,
-    this.resource,
-    this.subresource,
-    this.verb,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'fieldSelector': ?pulumi.Input.mapOptionalInputValue<FieldSelectorAttributes, Map<String, dynamic>>(fieldSelector, (value) => value.toMap()),
+      'fieldSelector':
+          ?pulumi.Input.mapOptionalInputValue<
+            FieldSelectorAttributes,
+            Map<String, dynamic>
+          >(fieldSelector, (value) => value.toMap()),
       'group': ?group,
-      'labelSelector': ?pulumi.Input.mapOptionalInputValue<LabelSelectorAttributes, Map<String, dynamic>>(labelSelector, (value) => value.toMap()),
+      'labelSelector':
+          ?pulumi.Input.mapOptionalInputValue<
+            LabelSelectorAttributes,
+            Map<String, dynamic>
+          >(labelSelector, (value) => value.toMap()),
       'name': ?name,
       'namespace': ?namespace,
       'resource': ?resource,
@@ -61,17 +56,32 @@ class ResourceAttributes {
     };
   }
 
-  factory ResourceAttributes.fromMap(Map<String, dynamic> map) {
-    return ResourceAttributes(
-      fieldSelector: (() { final guardedValue = map['fieldSelector']; if (guardedValue == null) return null; return pulumi.Input.fromValue(FieldSelectorAttributes.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      group: (() { final guardedValue = map['group']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labelSelector: (() { final guardedValue = map['labelSelector']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LabelSelectorAttributes.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      namespace: (() { final guardedValue = map['namespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resource: (() { final guardedValue = map['resource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subresource: (() { final guardedValue = map['subresource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      verb: (() { final guardedValue = map['verb']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fieldSelector: pulumi.decodeOptionalObjectInput(
+        map['fieldSelector'],
+        FieldSelectorAttributes.fromMap,
+      ),
+      group: pulumi.decodeOptionalInput(map['group'], pulumi.decodeString),
+      labelSelector: pulumi.decodeOptionalObjectInput(
+        map['labelSelector'],
+        LabelSelectorAttributes.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      namespace: pulumi.decodeOptionalInput(
+        map['namespace'],
+        pulumi.decodeString,
+      ),
+      resource: pulumi.decodeOptionalInput(
+        map['resource'],
+        pulumi.decodeString,
+      ),
+      subresource: pulumi.decodeOptionalInput(
+        map['subresource'],
+        pulumi.decodeString,
+      ),
+      verb: pulumi.decodeOptionalInput(map['verb'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

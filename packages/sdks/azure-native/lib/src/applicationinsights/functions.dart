@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_analytics_item_args.dart';
 import 'get_analytics_item_result.dart';
 import 'get_component_args.dart';
@@ -49,11 +50,13 @@ pulumi.Output<GetAnalyticsItemResult> getAnalyticsItemOutput(
   GetAnalyticsItemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applicationinsights:getAnalyticsItem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAnalyticsItemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applicationinsights:getAnalyticsItem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAnalyticsItemResult.fromMap);
 }
 
 /// Returns an Application Insights component.
@@ -80,11 +83,13 @@ pulumi.Output<GetComponentResult> getComponentOutput(
   GetComponentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applicationinsights:getComponent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetComponentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applicationinsights:getComponent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetComponentResult.fromMap);
 }
 
 /// Returns current billing features for an Application Insights component.
@@ -92,7 +97,8 @@ pulumi.Output<GetComponentResult> getComponentOutput(
 /// Uses Azure REST API version 2015-05-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_applicationinsights_get_component_current_billing_feature_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetComponentCurrentBillingFeatureResult> getComponentCurrentBillingFeature(
+Future<GetComponentCurrentBillingFeatureResult>
+getComponentCurrentBillingFeature(
   GetComponentCurrentBillingFeatureArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -105,15 +111,18 @@ Future<GetComponentCurrentBillingFeatureResult> getComponentCurrentBillingFeatur
   return GetComponentCurrentBillingFeatureResult.fromMap(result);
 }
 
-pulumi.Output<GetComponentCurrentBillingFeatureResult> getComponentCurrentBillingFeatureOutput(
+pulumi.Output<GetComponentCurrentBillingFeatureResult>
+getComponentCurrentBillingFeatureOutput(
   GetComponentCurrentBillingFeatureArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applicationinsights:getComponentCurrentBillingFeature',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetComponentCurrentBillingFeatureResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applicationinsights:getComponentCurrentBillingFeature',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetComponentCurrentBillingFeatureResult.fromMap);
 }
 
 /// Returns the current linked storage settings for an Application Insights component.
@@ -134,15 +143,18 @@ Future<GetComponentLinkedStorageAccountResult> getComponentLinkedStorageAccount(
   return GetComponentLinkedStorageAccountResult.fromMap(result);
 }
 
-pulumi.Output<GetComponentLinkedStorageAccountResult> getComponentLinkedStorageAccountOutput(
+pulumi.Output<GetComponentLinkedStorageAccountResult>
+getComponentLinkedStorageAccountOutput(
   GetComponentLinkedStorageAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applicationinsights:getComponentLinkedStorageAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetComponentLinkedStorageAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applicationinsights:getComponentLinkedStorageAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetComponentLinkedStorageAccountResult.fromMap);
 }
 
 /// Get the Continuous Export configuration for this export id.
@@ -167,11 +179,13 @@ pulumi.Output<GetExportConfigurationResult> getExportConfigurationOutput(
   GetExportConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applicationinsights:getExportConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExportConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applicationinsights:getExportConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExportConfigurationResult.fromMap);
 }
 
 /// Get a single favorite by its FavoriteId, defined within an Application Insights component.
@@ -196,11 +210,13 @@ pulumi.Output<GetFavoriteResult> getFavoriteOutput(
   GetFavoriteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applicationinsights:getFavorite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFavoriteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applicationinsights:getFavorite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFavoriteResult.fromMap);
 }
 
 /// **Gets an access token for live metrics stream data.**
@@ -227,11 +243,13 @@ pulumi.Output<GetLiveTokenResult> getLiveTokenOutput(
   GetLiveTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applicationinsights:getLiveToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLiveTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applicationinsights:getLiveToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLiveTokenResult.fromMap);
 }
 
 /// Get a single private workbook by its resourceName.
@@ -258,11 +276,13 @@ pulumi.Output<GetMyWorkbookResult> getMyWorkbookOutput(
   GetMyWorkbookArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applicationinsights:getMyWorkbook',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMyWorkbookResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applicationinsights:getMyWorkbook',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMyWorkbookResult.fromMap);
 }
 
 /// Get the ProactiveDetection configuration for this configuration id.
@@ -272,7 +292,8 @@ pulumi.Output<GetMyWorkbookResult> getMyWorkbookOutput(
 /// Other available API versions: 2015-05-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native applicationinsights [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_applicationinsights_get_proactive_detection_configuration_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetProactiveDetectionConfigurationResult> getProactiveDetectionConfiguration(
+Future<GetProactiveDetectionConfigurationResult>
+getProactiveDetectionConfiguration(
   GetProactiveDetectionConfigurationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -285,15 +306,18 @@ Future<GetProactiveDetectionConfigurationResult> getProactiveDetectionConfigurat
   return GetProactiveDetectionConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetProactiveDetectionConfigurationResult> getProactiveDetectionConfigurationOutput(
+pulumi.Output<GetProactiveDetectionConfigurationResult>
+getProactiveDetectionConfigurationOutput(
   GetProactiveDetectionConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applicationinsights:getProactiveDetectionConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProactiveDetectionConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applicationinsights:getProactiveDetectionConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProactiveDetectionConfigurationResult.fromMap);
 }
 
 /// Returns a file test result for the matching test
@@ -318,11 +342,13 @@ pulumi.Output<GetTestResultFileResult> getTestResultFileOutput(
   GetTestResultFileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applicationinsights:getTestResultFile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTestResultFileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applicationinsights:getTestResultFile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTestResultFileResult.fromMap);
 }
 
 /// Get a specific Application Insights web test definition.
@@ -349,11 +375,13 @@ pulumi.Output<GetWebTestResult> getWebTestOutput(
   GetWebTestArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applicationinsights:getWebTest',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebTestResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applicationinsights:getWebTest',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebTestResult.fromMap);
 }
 
 /// Get a single workbook by its resourceName.
@@ -380,11 +408,13 @@ pulumi.Output<GetWorkbookResult> getWorkbookOutput(
   GetWorkbookArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applicationinsights:getWorkbook',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkbookResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applicationinsights:getWorkbook',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkbookResult.fromMap);
 }
 
 /// Get a single workbook template by its resourceName.
@@ -411,21 +441,21 @@ pulumi.Output<GetWorkbookTemplateResult> getWorkbookTemplateOutput(
   GetWorkbookTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applicationinsights:getWorkbookTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkbookTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applicationinsights:getWorkbookTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkbookTemplateResult.fromMap);
 }
 
 /// list date to migrate to new pricing model.
 ///
 /// Uses Azure REST API version 2017-10-01.
 /// [options] Invoke options controlling this call.
-Future<ListEASubscriptionListMigrationDatePostResult> listEASubscriptionListMigrationDatePost(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<ListEASubscriptionListMigrationDatePostResult>
+listEASubscriptionListMigrationDatePost({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'azure-native:applicationinsights:listEASubscriptionListMigrationDatePost',
@@ -435,13 +465,15 @@ Future<ListEASubscriptionListMigrationDatePostResult> listEASubscriptionListMigr
   return ListEASubscriptionListMigrationDatePostResult.fromMap(result);
 }
 
-pulumi.Output<ListEASubscriptionListMigrationDatePostResult> listEASubscriptionListMigrationDatePostOutput(
-  {
+pulumi.Output<ListEASubscriptionListMigrationDatePostResult>
+listEASubscriptionListMigrationDatePostOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:applicationinsights:listEASubscriptionListMigrationDatePost',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(ListEASubscriptionListMigrationDatePostResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:applicationinsights:listEASubscriptionListMigrationDatePost',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(ListEASubscriptionListMigrationDatePostResult.fromMap);
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelHlsIngestIngestEndpoint {
+class const ChannelHlsIngestIngestEndpoint({
   /// Password
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// URL
-  final pulumi.Input<String?>? url;
+  final pulumi.Input<String?>? url,
+
   /// Username
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [ChannelHlsIngestIngestEndpoint].
-  /// [password] Password
-  /// [url] URL
-  /// [username] Username
-  const ChannelHlsIngestIngestEndpoint({
-    this.password,
-    this.url,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'password': ?password,
@@ -28,11 +20,17 @@ class ChannelHlsIngestIngestEndpoint {
     };
   }
 
-  factory ChannelHlsIngestIngestEndpoint.fromMap(Map<String, dynamic> map) {
-    return ChannelHlsIngestIngestEndpoint(
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GroupQuotaSubscriptionIdResponseProperties {
+class const GroupQuotaSubscriptionIdResponseProperties({
   /// Status of this subscriptionId being associated with the GroupQuotasEntity.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// An Azure subscriptionId.
-  final pulumi.Input<String?>? subscriptionId;
-
-  /// Creates a new [GroupQuotaSubscriptionIdResponseProperties].
-  /// [provisioningState] Status of this subscriptionId being associated with the GroupQuotasEntity.
-  /// [subscriptionId] An Azure subscriptionId.
-  const GroupQuotaSubscriptionIdResponseProperties({
-    required this.provisioningState,
-    this.subscriptionId,
-  });
-
+  final pulumi.Input<String?>? subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'provisioningState': provisioningState,
@@ -23,10 +16,16 @@ class GroupQuotaSubscriptionIdResponseProperties {
     };
   }
 
-  factory GroupQuotaSubscriptionIdResponseProperties.fromMap(Map<String, dynamic> map) {
-    return GroupQuotaSubscriptionIdResponseProperties(
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

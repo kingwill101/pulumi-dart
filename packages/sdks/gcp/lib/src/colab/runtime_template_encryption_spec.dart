@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuntimeTemplateEncryptionSpec {
+class const RuntimeTemplateEncryptionSpec({
   /// The Cloud KMS encryption key (customer-managed encryption key) used to protect the runtime.
-  final pulumi.Input<String?>? kmsKeyName;
-
-  /// Creates a new [RuntimeTemplateEncryptionSpec].
-  /// [kmsKeyName] The Cloud KMS encryption key (customer-managed encryption key) used to protect the runtime.
-  const RuntimeTemplateEncryptionSpec({
-    this.kmsKeyName,
-  });
-
+  final pulumi.Input<String?>? kmsKeyName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKeyName': ?kmsKeyName,
-    };
+    return <String, dynamic>{'kmsKeyName': ?kmsKeyName};
   }
 
-  factory RuntimeTemplateEncryptionSpec.fromMap(Map<String, dynamic> map) {
-    return RuntimeTemplateEncryptionSpec(
-      kmsKeyName: (() { final guardedValue = map['kmsKeyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyName: pulumi.decodeOptionalInput(
+        map['kmsKeyName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

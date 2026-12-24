@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies current state of tabs.
-class TabState {
+class const TabState({
   /// Current tab.
-  final pulumi.Input<dynamic>? currentTab;
+  final pulumi.Input<dynamic>? currentTab,
+
   /// visited tabs.
-  final pulumi.Input<List<dynamic>?>? visitedTabs;
-
-  /// Creates a new [TabState].
-  /// [currentTab] Current tab.
-  /// [visitedTabs] visited tabs.
-  const TabState({
-    this.currentTab,
-    this.visitedTabs,
-  });
-
+  final pulumi.Input<List<dynamic>?>? visitedTabs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'currentTab': ?currentTab,
@@ -24,10 +17,16 @@ class TabState {
     };
   }
 
-  factory TabState.fromMap(Map<String, dynamic> map) {
-    return TabState(
-      currentTab: (() { final guardedValue = map['currentTab']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      visitedTabs: (() { final guardedValue = map['visitedTabs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      currentTab: pulumi.decodeOptionalInput(
+        map['currentTab'],
+        (value) => value,
+      ),
+      visitedTabs: pulumi.decodeOptionalInput(
+        map['visitedTabs'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

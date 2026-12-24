@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum JobJobBenefitsItemJobsV4 implements pulumi.PulumiEnum<String> {
+enum JobJobBenefitsItemJobsV4(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   jobBenefitUnspecified("JOB_BENEFIT_UNSPECIFIED"),
   childCare("CHILD_CARE"),
   dental("DENTAL"),
@@ -14,16 +15,19 @@ enum JobJobBenefitsItemJobsV4 implements pulumi.PulumiEnum<String> {
   vacation("VACATION"),
   vision("VISION");
 
-  const JobJobBenefitsItemJobsV4(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobJobBenefitsItemJobsV4 fromValue(String value) {
-    for (final item in JobJobBenefitsItemJobsV4.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobJobBenefitsItemJobsV4 value: $value');
-  }
+  static JobJobBenefitsItemJobsV4 fromValue(String value) => switch (value) {
+    "JOB_BENEFIT_UNSPECIFIED" => .jobBenefitUnspecified,
+    "CHILD_CARE" => .childCare,
+    "DENTAL" => .dental,
+    "DOMESTIC_PARTNER" => .domesticPartner,
+    "FLEXIBLE_HOURS" => .flexibleHours,
+    "MEDICAL" => .medical,
+    "LIFE_INSURANCE" => .lifeInsurance,
+    "PARENTAL_LEAVE" => .parentalLeave,
+    "RETIREMENT_PLAN" => .retirementPlan,
+    "SICK_DAYS" => .sickDays,
+    "VACATION" => .vacation,
+    "VISION" => .vision,
+    _ => throw ArgumentError('Unknown JobJobBenefitsItemJobsV4 value: $value'),
+  };
 }

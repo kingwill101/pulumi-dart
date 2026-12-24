@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_args.dart';
 import 'workspace_state.dart';
 import 'workspace_workspace_properties.dart';
@@ -288,28 +289,40 @@ import 'workspace_workspace_properties.dart';
 class Workspace extends pulumi.CustomResource {
   /// ID of the bundle for the WorkSpace.
   late final pulumi.Output<String> bundleId;
+
   /// Name of the WorkSpace, as seen by the operating system.
   late final pulumi.Output<String> computerName;
+
   /// ID of the directory for the WorkSpace.
   late final pulumi.Output<String> directoryId;
+
   /// IP address of the WorkSpace.
   late final pulumi.Output<String> ipAddress;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether the data stored on the root volume is encrypted.
   late final pulumi.Output<bool?> rootVolumeEncryptionEnabled;
+
   /// Operational state of the WorkSpace.
   late final pulumi.Output<String> state;
+
   /// Tags for the WorkSpace. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// User name of the user for the WorkSpace. This user name must exist in the directory for the WorkSpace.
   late final pulumi.Output<String> userName;
+
   /// Whether the data stored on the user volume is encrypted.
   late final pulumi.Output<bool?> userVolumeEncryptionEnabled;
+
   /// ARN of a symmetric AWS KMS customer master key (CMK) used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric CMKs.
   late final pulumi.Output<String?> volumeEncryptionKey;
+
   /// WorkSpace properties. Defined below.
   late final pulumi.Output<WorkspaceWorkspaceProperties> workspaceProperties;
 
@@ -322,24 +335,46 @@ class Workspace extends pulumi.CustomResource {
     WorkspaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workspaces/workspace:Workspace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:workspaces/workspace:Workspace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     bundleId = registerOutput<String>('bundleId');
     computerName = registerOutput<String>('computerName');
     directoryId = registerOutput<String>('directoryId');
     ipAddress = registerOutput<String>('ipAddress');
     region = registerOutput<String>('region');
-    rootVolumeEncryptionEnabled = registerOutput<bool?>('rootVolumeEncryptionEnabled');
+    rootVolumeEncryptionEnabled = registerOutput<bool?>(
+      'rootVolumeEncryptionEnabled',
+    );
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     userName = registerOutput<String>('userName');
-    userVolumeEncryptionEnabled = registerOutput<bool?>('userVolumeEncryptionEnabled');
+    userVolumeEncryptionEnabled = registerOutput<bool?>(
+      'userVolumeEncryptionEnabled',
+    );
     volumeEncryptionKey = registerOutput<String?>('volumeEncryptionKey');
-    workspaceProperties = registerOutput<WorkspaceWorkspaceProperties>('workspaceProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceWorkspaceProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workspaceProperties = registerOutput<WorkspaceWorkspaceProperties>(
+      'workspaceProperties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkspaceWorkspaceProperties.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [Workspace] resource's state with the given [name] and [id].
@@ -361,24 +396,46 @@ class Workspace extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workspaces/workspace:Workspace',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:workspaces/workspace:Workspace',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bundleId = registerOutput<String>('bundleId');
     computerName = registerOutput<String>('computerName');
     directoryId = registerOutput<String>('directoryId');
     ipAddress = registerOutput<String>('ipAddress');
     region = registerOutput<String>('region');
-    rootVolumeEncryptionEnabled = registerOutput<bool?>('rootVolumeEncryptionEnabled');
+    rootVolumeEncryptionEnabled = registerOutput<bool?>(
+      'rootVolumeEncryptionEnabled',
+    );
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     userName = registerOutput<String>('userName');
-    userVolumeEncryptionEnabled = registerOutput<bool?>('userVolumeEncryptionEnabled');
+    userVolumeEncryptionEnabled = registerOutput<bool?>(
+      'userVolumeEncryptionEnabled',
+    );
     volumeEncryptionKey = registerOutput<String?>('volumeEncryptionKey');
-    workspaceProperties = registerOutput<WorkspaceWorkspaceProperties>('workspaceProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceWorkspaceProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workspaceProperties = registerOutput<WorkspaceWorkspaceProperties>(
+      'workspaceProperties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkspaceWorkspaceProperties.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Workspace] resource.
@@ -395,13 +452,35 @@ class Workspace extends pulumi.CustomResource {
     directoryId = registerOutput<String>('directoryId');
     ipAddress = registerOutput<String>('ipAddress');
     region = registerOutput<String>('region');
-    rootVolumeEncryptionEnabled = registerOutput<bool?>('rootVolumeEncryptionEnabled');
+    rootVolumeEncryptionEnabled = registerOutput<bool?>(
+      'rootVolumeEncryptionEnabled',
+    );
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     userName = registerOutput<String>('userName');
-    userVolumeEncryptionEnabled = registerOutput<bool?>('userVolumeEncryptionEnabled');
+    userVolumeEncryptionEnabled = registerOutput<bool?>(
+      'userVolumeEncryptionEnabled',
+    );
     volumeEncryptionKey = registerOutput<String?>('volumeEncryptionKey');
-    workspaceProperties = registerOutput<WorkspaceWorkspaceProperties>('workspaceProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceWorkspaceProperties.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workspaceProperties = registerOutput<WorkspaceWorkspaceProperties>(
+      'workspaceProperties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkspaceWorkspaceProperties.fromMap,
+      ),
+    );
   }
 }

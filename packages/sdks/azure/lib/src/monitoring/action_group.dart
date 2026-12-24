@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'action_group_args.dart';
 import 'action_group_arm_role_receiver.dart';
 import 'action_group_automation_runbook_receiver.dart';
@@ -822,36 +823,57 @@ import 'action_group_webhook_receiver.dart';
 class ActionGroup extends pulumi.CustomResource {
   /// One or more `armRoleReceiver` blocks as defined below.
   late final pulumi.Output<List<ActionGroupArmRoleReceiver>?> armRoleReceivers;
+
   /// One or more `automationRunbookReceiver` blocks as defined below.
-  late final pulumi.Output<List<ActionGroupAutomationRunbookReceiver>?> automationRunbookReceivers;
+  late final pulumi.Output<List<ActionGroupAutomationRunbookReceiver>?>
+  automationRunbookReceivers;
+
   /// One or more `azureAppPushReceiver` blocks as defined below.
-  late final pulumi.Output<List<ActionGroupAzureAppPushReceiver>?> azureAppPushReceivers;
+  late final pulumi.Output<List<ActionGroupAzureAppPushReceiver>?>
+  azureAppPushReceivers;
+
   /// One or more `azureFunctionReceiver` blocks as defined below.
-  late final pulumi.Output<List<ActionGroupAzureFunctionReceiver>?> azureFunctionReceivers;
+  late final pulumi.Output<List<ActionGroupAzureFunctionReceiver>?>
+  azureFunctionReceivers;
+
   /// One or more `emailReceiver` blocks as defined below.
   late final pulumi.Output<List<ActionGroupEmailReceiver>?> emailReceivers;
+
   /// Whether this action group is enabled. If an action group is not enabled, then none of its receivers will receive communications. Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// One or more `eventHubReceiver` blocks as defined below.
-  late final pulumi.Output<List<ActionGroupEventHubReceiver>?> eventHubReceivers;
+  late final pulumi.Output<List<ActionGroupEventHubReceiver>?>
+  eventHubReceivers;
+
   /// One or more `itsmReceiver` blocks as defined below.
   late final pulumi.Output<List<ActionGroupItsmReceiver>?> itsmReceivers;
+
   /// The Azure Region where the Action Group should exist. Changing this forces a new Action Group to be created. Defaults to `global`.
   late final pulumi.Output<String> location;
+
   /// One or more `logicAppReceiver` blocks as defined below.
-  late final pulumi.Output<List<ActionGroupLogicAppReceiver>?> logicAppReceivers;
+  late final pulumi.Output<List<ActionGroupLogicAppReceiver>?>
+  logicAppReceivers;
+
   /// The name of the Action Group. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group in which to create the Action Group instance. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The short name of the action group. This will be used in SMS messages.
   late final pulumi.Output<String> shortName;
+
   /// One or more `smsReceiver` blocks as defined below.
   late final pulumi.Output<List<ActionGroupSmsReceiver>?> smsReceivers;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// One or more `voiceReceiver` blocks as defined below.
   late final pulumi.Output<List<ActionGroupVoiceReceiver>?> voiceReceivers;
+
   /// One or more `webhookReceiver` blocks as defined below.
   late final pulumi.Output<List<ActionGroupWebhookReceiver>?> webhookReceivers;
 
@@ -864,28 +886,120 @@ class ActionGroup extends pulumi.CustomResource {
     ActionGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:monitoring/actionGroup:ActionGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    armRoleReceivers = registerOutput<List<ActionGroupArmRoleReceiver>?>('armRoleReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupArmRoleReceiver>(guardedValue, (value) => ActionGroupArmRoleReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    automationRunbookReceivers = registerOutput<List<ActionGroupAutomationRunbookReceiver>?>('automationRunbookReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupAutomationRunbookReceiver>(guardedValue, (value) => ActionGroupAutomationRunbookReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    azureAppPushReceivers = registerOutput<List<ActionGroupAzureAppPushReceiver>?>('azureAppPushReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupAzureAppPushReceiver>(guardedValue, (value) => ActionGroupAzureAppPushReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    azureFunctionReceivers = registerOutput<List<ActionGroupAzureFunctionReceiver>?>('azureFunctionReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupAzureFunctionReceiver>(guardedValue, (value) => ActionGroupAzureFunctionReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    emailReceivers = registerOutput<List<ActionGroupEmailReceiver>?>('emailReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupEmailReceiver>(guardedValue, (value) => ActionGroupEmailReceiver.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:monitoring/actionGroup:ActionGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    armRoleReceivers = registerOutput<List<ActionGroupArmRoleReceiver>?>(
+      'armRoleReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupArmRoleReceiver.fromMap),
+      ),
+    );
+    automationRunbookReceivers =
+        registerOutput<List<ActionGroupAutomationRunbookReceiver>?>(
+          'automationRunbookReceivers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ActionGroupAutomationRunbookReceiver.fromMap,
+            ),
+          ),
+        );
+    azureAppPushReceivers =
+        registerOutput<List<ActionGroupAzureAppPushReceiver>?>(
+          'azureAppPushReceivers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ActionGroupAzureAppPushReceiver.fromMap,
+            ),
+          ),
+        );
+    azureFunctionReceivers =
+        registerOutput<List<ActionGroupAzureFunctionReceiver>?>(
+          'azureFunctionReceivers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ActionGroupAzureFunctionReceiver.fromMap,
+            ),
+          ),
+        );
+    emailReceivers = registerOutput<List<ActionGroupEmailReceiver>?>(
+      'emailReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupEmailReceiver.fromMap),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
-    eventHubReceivers = registerOutput<List<ActionGroupEventHubReceiver>?>('eventHubReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupEventHubReceiver>(guardedValue, (value) => ActionGroupEventHubReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    itsmReceivers = registerOutput<List<ActionGroupItsmReceiver>?>('itsmReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupItsmReceiver>(guardedValue, (value) => ActionGroupItsmReceiver.fromMap((value as Map).cast<String, dynamic>())); });
+    eventHubReceivers = registerOutput<List<ActionGroupEventHubReceiver>?>(
+      'eventHubReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupEventHubReceiver.fromMap),
+      ),
+    );
+    itsmReceivers = registerOutput<List<ActionGroupItsmReceiver>?>(
+      'itsmReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupItsmReceiver.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    logicAppReceivers = registerOutput<List<ActionGroupLogicAppReceiver>?>('logicAppReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupLogicAppReceiver>(guardedValue, (value) => ActionGroupLogicAppReceiver.fromMap((value as Map).cast<String, dynamic>())); });
+    logicAppReceivers = registerOutput<List<ActionGroupLogicAppReceiver>?>(
+      'logicAppReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupLogicAppReceiver.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     shortName = registerOutput<String>('shortName');
-    smsReceivers = registerOutput<List<ActionGroupSmsReceiver>?>('smsReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupSmsReceiver>(guardedValue, (value) => ActionGroupSmsReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    voiceReceivers = registerOutput<List<ActionGroupVoiceReceiver>?>('voiceReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupVoiceReceiver>(guardedValue, (value) => ActionGroupVoiceReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    webhookReceivers = registerOutput<List<ActionGroupWebhookReceiver>?>('webhookReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupWebhookReceiver>(guardedValue, (value) => ActionGroupWebhookReceiver.fromMap((value as Map).cast<String, dynamic>())); });
+    smsReceivers = registerOutput<List<ActionGroupSmsReceiver>?>(
+      'smsReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupSmsReceiver.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    voiceReceivers = registerOutput<List<ActionGroupVoiceReceiver>?>(
+      'voiceReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupVoiceReceiver.fromMap),
+      ),
+    );
+    webhookReceivers = registerOutput<List<ActionGroupWebhookReceiver>?>(
+      'webhookReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupWebhookReceiver.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [ActionGroup] resource's state with the given [name] and [id].
@@ -907,28 +1021,120 @@ class ActionGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:monitoring/actionGroup:ActionGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    armRoleReceivers = registerOutput<List<ActionGroupArmRoleReceiver>?>('armRoleReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupArmRoleReceiver>(guardedValue, (value) => ActionGroupArmRoleReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    automationRunbookReceivers = registerOutput<List<ActionGroupAutomationRunbookReceiver>?>('automationRunbookReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupAutomationRunbookReceiver>(guardedValue, (value) => ActionGroupAutomationRunbookReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    azureAppPushReceivers = registerOutput<List<ActionGroupAzureAppPushReceiver>?>('azureAppPushReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupAzureAppPushReceiver>(guardedValue, (value) => ActionGroupAzureAppPushReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    azureFunctionReceivers = registerOutput<List<ActionGroupAzureFunctionReceiver>?>('azureFunctionReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupAzureFunctionReceiver>(guardedValue, (value) => ActionGroupAzureFunctionReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    emailReceivers = registerOutput<List<ActionGroupEmailReceiver>?>('emailReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupEmailReceiver>(guardedValue, (value) => ActionGroupEmailReceiver.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:monitoring/actionGroup:ActionGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    armRoleReceivers = registerOutput<List<ActionGroupArmRoleReceiver>?>(
+      'armRoleReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupArmRoleReceiver.fromMap),
+      ),
+    );
+    automationRunbookReceivers =
+        registerOutput<List<ActionGroupAutomationRunbookReceiver>?>(
+          'automationRunbookReceivers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ActionGroupAutomationRunbookReceiver.fromMap,
+            ),
+          ),
+        );
+    azureAppPushReceivers =
+        registerOutput<List<ActionGroupAzureAppPushReceiver>?>(
+          'azureAppPushReceivers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ActionGroupAzureAppPushReceiver.fromMap,
+            ),
+          ),
+        );
+    azureFunctionReceivers =
+        registerOutput<List<ActionGroupAzureFunctionReceiver>?>(
+          'azureFunctionReceivers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ActionGroupAzureFunctionReceiver.fromMap,
+            ),
+          ),
+        );
+    emailReceivers = registerOutput<List<ActionGroupEmailReceiver>?>(
+      'emailReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupEmailReceiver.fromMap),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
-    eventHubReceivers = registerOutput<List<ActionGroupEventHubReceiver>?>('eventHubReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupEventHubReceiver>(guardedValue, (value) => ActionGroupEventHubReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    itsmReceivers = registerOutput<List<ActionGroupItsmReceiver>?>('itsmReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupItsmReceiver>(guardedValue, (value) => ActionGroupItsmReceiver.fromMap((value as Map).cast<String, dynamic>())); });
+    eventHubReceivers = registerOutput<List<ActionGroupEventHubReceiver>?>(
+      'eventHubReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupEventHubReceiver.fromMap),
+      ),
+    );
+    itsmReceivers = registerOutput<List<ActionGroupItsmReceiver>?>(
+      'itsmReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupItsmReceiver.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    logicAppReceivers = registerOutput<List<ActionGroupLogicAppReceiver>?>('logicAppReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupLogicAppReceiver>(guardedValue, (value) => ActionGroupLogicAppReceiver.fromMap((value as Map).cast<String, dynamic>())); });
+    logicAppReceivers = registerOutput<List<ActionGroupLogicAppReceiver>?>(
+      'logicAppReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupLogicAppReceiver.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     shortName = registerOutput<String>('shortName');
-    smsReceivers = registerOutput<List<ActionGroupSmsReceiver>?>('smsReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupSmsReceiver>(guardedValue, (value) => ActionGroupSmsReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    voiceReceivers = registerOutput<List<ActionGroupVoiceReceiver>?>('voiceReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupVoiceReceiver>(guardedValue, (value) => ActionGroupVoiceReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    webhookReceivers = registerOutput<List<ActionGroupWebhookReceiver>?>('webhookReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupWebhookReceiver>(guardedValue, (value) => ActionGroupWebhookReceiver.fromMap((value as Map).cast<String, dynamic>())); });
+    smsReceivers = registerOutput<List<ActionGroupSmsReceiver>?>(
+      'smsReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupSmsReceiver.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    voiceReceivers = registerOutput<List<ActionGroupVoiceReceiver>?>(
+      'voiceReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupVoiceReceiver.fromMap),
+      ),
+    );
+    webhookReceivers = registerOutput<List<ActionGroupWebhookReceiver>?>(
+      'webhookReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupWebhookReceiver.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ActionGroup] resource.
@@ -940,22 +1146,114 @@ class ActionGroup extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    armRoleReceivers = registerOutput<List<ActionGroupArmRoleReceiver>?>('armRoleReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupArmRoleReceiver>(guardedValue, (value) => ActionGroupArmRoleReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    automationRunbookReceivers = registerOutput<List<ActionGroupAutomationRunbookReceiver>?>('automationRunbookReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupAutomationRunbookReceiver>(guardedValue, (value) => ActionGroupAutomationRunbookReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    azureAppPushReceivers = registerOutput<List<ActionGroupAzureAppPushReceiver>?>('azureAppPushReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupAzureAppPushReceiver>(guardedValue, (value) => ActionGroupAzureAppPushReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    azureFunctionReceivers = registerOutput<List<ActionGroupAzureFunctionReceiver>?>('azureFunctionReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupAzureFunctionReceiver>(guardedValue, (value) => ActionGroupAzureFunctionReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    emailReceivers = registerOutput<List<ActionGroupEmailReceiver>?>('emailReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupEmailReceiver>(guardedValue, (value) => ActionGroupEmailReceiver.fromMap((value as Map).cast<String, dynamic>())); });
+    armRoleReceivers = registerOutput<List<ActionGroupArmRoleReceiver>?>(
+      'armRoleReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupArmRoleReceiver.fromMap),
+      ),
+    );
+    automationRunbookReceivers =
+        registerOutput<List<ActionGroupAutomationRunbookReceiver>?>(
+          'automationRunbookReceivers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ActionGroupAutomationRunbookReceiver.fromMap,
+            ),
+          ),
+        );
+    azureAppPushReceivers =
+        registerOutput<List<ActionGroupAzureAppPushReceiver>?>(
+          'azureAppPushReceivers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ActionGroupAzureAppPushReceiver.fromMap,
+            ),
+          ),
+        );
+    azureFunctionReceivers =
+        registerOutput<List<ActionGroupAzureFunctionReceiver>?>(
+          'azureFunctionReceivers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ActionGroupAzureFunctionReceiver.fromMap,
+            ),
+          ),
+        );
+    emailReceivers = registerOutput<List<ActionGroupEmailReceiver>?>(
+      'emailReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupEmailReceiver.fromMap),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
-    eventHubReceivers = registerOutput<List<ActionGroupEventHubReceiver>?>('eventHubReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupEventHubReceiver>(guardedValue, (value) => ActionGroupEventHubReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    itsmReceivers = registerOutput<List<ActionGroupItsmReceiver>?>('itsmReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupItsmReceiver>(guardedValue, (value) => ActionGroupItsmReceiver.fromMap((value as Map).cast<String, dynamic>())); });
+    eventHubReceivers = registerOutput<List<ActionGroupEventHubReceiver>?>(
+      'eventHubReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupEventHubReceiver.fromMap),
+      ),
+    );
+    itsmReceivers = registerOutput<List<ActionGroupItsmReceiver>?>(
+      'itsmReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupItsmReceiver.fromMap),
+      ),
+    );
     location = registerOutput<String>('location');
-    logicAppReceivers = registerOutput<List<ActionGroupLogicAppReceiver>?>('logicAppReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupLogicAppReceiver>(guardedValue, (value) => ActionGroupLogicAppReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    logicAppReceivers = registerOutput<List<ActionGroupLogicAppReceiver>?>(
+      'logicAppReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupLogicAppReceiver.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     shortName = registerOutput<String>('shortName');
-    smsReceivers = registerOutput<List<ActionGroupSmsReceiver>?>('smsReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupSmsReceiver>(guardedValue, (value) => ActionGroupSmsReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    voiceReceivers = registerOutput<List<ActionGroupVoiceReceiver>?>('voiceReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupVoiceReceiver>(guardedValue, (value) => ActionGroupVoiceReceiver.fromMap((value as Map).cast<String, dynamic>())); });
-    webhookReceivers = registerOutput<List<ActionGroupWebhookReceiver>?>('webhookReceivers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ActionGroupWebhookReceiver>(guardedValue, (value) => ActionGroupWebhookReceiver.fromMap((value as Map).cast<String, dynamic>())); });
+    smsReceivers = registerOutput<List<ActionGroupSmsReceiver>?>(
+      'smsReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupSmsReceiver.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    voiceReceivers = registerOutput<List<ActionGroupVoiceReceiver>?>(
+      'voiceReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupVoiceReceiver.fromMap),
+      ),
+    );
+    webhookReceivers = registerOutput<List<ActionGroupWebhookReceiver>?>(
+      'webhookReceivers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ActionGroupWebhookReceiver.fromMap),
+      ),
+    );
   }
 }

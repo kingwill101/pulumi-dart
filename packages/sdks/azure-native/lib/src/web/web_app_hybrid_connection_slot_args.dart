@@ -6,65 +6,47 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WebAppHybridConnectionSlot.
 /// {@endtemplate}
 /// {@macro pulumi_web_web_app_hybrid_connection_slot_args_doc}
-class WebAppHybridConnectionSlotArgs {
+class const WebAppHybridConnectionSlotArgs({
   /// The hostname of the endpoint.
-  final pulumi.Input<String?>? hostname;
+  final pulumi.Input<String?>? hostname,
+
   /// Kind of resource.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// The name of the web app.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The namespace for this hybrid connection.
-  final pulumi.Input<String> namespaceName;
+  required final pulumi.Input<String> namespaceName,
+
   /// The port of the endpoint.
-  final pulumi.Input<int?>? port;
+  final pulumi.Input<int?>? port,
+
   /// The ARM URI to the Service Bus relay.
-  final pulumi.Input<String?>? relayArmUri;
+  final pulumi.Input<String?>? relayArmUri,
+
   /// The name of the Service Bus relay.
-  final pulumi.Input<String?>? relayName;
+  final pulumi.Input<String?>? relayName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Service Bus key which has Send permissions. This is used to authenticate to Service Bus.
-  final pulumi.Input<String?>? sendKeyName;
+  final pulumi.Input<String?>? sendKeyName,
+
   /// The value of the Service Bus key. This is used to authenticate to Service Bus. In ARM this key will not be returned
   /// normally, use the POST /listKeys API instead.
-  final pulumi.Input<String?>? sendKeyValue;
+  final pulumi.Input<String?>? sendKeyValue,
+
   /// The name of the Service Bus namespace.
-  final pulumi.Input<String?>? serviceBusNamespace;
+  final pulumi.Input<String?>? serviceBusNamespace,
+
   /// The suffix for the service bus endpoint. By default this is .servicebus.windows.net
-  final pulumi.Input<String?>? serviceBusSuffix;
+  final pulumi.Input<String?>? serviceBusSuffix,
+
   /// The name of the slot for the web app.
-  final pulumi.Input<String> slot;
-
-  /// Creates a new [WebAppHybridConnectionSlotArgs].
-  /// [hostname] The hostname of the endpoint.
-  /// [kind] Kind of resource.
-  /// [name] The name of the web app.
-  /// [namespaceName] The namespace for this hybrid connection.
-  /// [port] The port of the endpoint.
-  /// [relayArmUri] The ARM URI to the Service Bus relay.
-  /// [relayName] The name of the Service Bus relay.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sendKeyName] The name of the Service Bus key which has Send permissions. This is used to authenticate to Service Bus.
-  /// [sendKeyValue] The value of the Service Bus key. This is used to authenticate to Service Bus. In ARM this key will not be returned
-  /// [serviceBusNamespace] The name of the Service Bus namespace.
-  /// [serviceBusSuffix] The suffix for the service bus endpoint. By default this is .servicebus.windows.net
-  /// [slot] The name of the slot for the web app.
-  const WebAppHybridConnectionSlotArgs({
-    this.hostname,
-    this.kind,
-    required this.name,
-    required this.namespaceName,
-    this.port,
-    this.relayArmUri,
-    this.relayName,
-    required this.resourceGroupName,
-    this.sendKeyName,
-    this.sendKeyValue,
-    this.serviceBusNamespace,
-    this.serviceBusSuffix,
-    required this.slot,
-  });
-
+  required final pulumi.Input<String> slot,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostname': ?hostname,
@@ -83,21 +65,48 @@ class WebAppHybridConnectionSlotArgs {
     };
   }
 
-  factory WebAppHybridConnectionSlotArgs.fromMap(Map<String, dynamic> map) {
-    return WebAppHybridConnectionSlotArgs(
-      hostname: (() { final guardedValue = map['hostname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      namespaceName: pulumi.Input.fromValue(map['namespaceName'] as String),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      relayArmUri: (() { final guardedValue = map['relayArmUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      relayName: (() { final guardedValue = map['relayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sendKeyName: (() { final guardedValue = map['sendKeyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sendKeyValue: (() { final guardedValue = map['sendKeyValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceBusNamespace: (() { final guardedValue = map['serviceBusNamespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceBusSuffix: (() { final guardedValue = map['serviceBusSuffix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      slot: pulumi.Input.fromValue(map['slot'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostname: pulumi.decodeOptionalInput(
+        map['hostname'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      namespaceName: pulumi.decodeInput(
+        map['namespaceName'],
+        pulumi.decodeString,
+      ),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
+      relayArmUri: pulumi.decodeOptionalInput(
+        map['relayArmUri'],
+        pulumi.decodeString,
+      ),
+      relayName: pulumi.decodeOptionalInput(
+        map['relayName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sendKeyName: pulumi.decodeOptionalInput(
+        map['sendKeyName'],
+        pulumi.decodeString,
+      ),
+      sendKeyValue: pulumi.decodeOptionalInput(
+        map['sendKeyValue'],
+        pulumi.decodeString,
+      ),
+      serviceBusNamespace: pulumi.decodeOptionalInput(
+        map['serviceBusNamespace'],
+        pulumi.decodeString,
+      ),
+      serviceBusSuffix: pulumi.decodeOptionalInput(
+        map['serviceBusSuffix'],
+        pulumi.decodeString,
+      ),
+      slot: pulumi.decodeInput(map['slot'], pulumi.decodeString),
     );
   }
 }

@@ -2,49 +2,55 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkspaceWorkspaceProperties {
+class const WorkspaceWorkspaceProperties({
   /// Compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
-  final pulumi.Input<String?>? computeTypeName;
+  final pulumi.Input<String?>? computeTypeName,
+
   /// Size of the root volume.
-  final pulumi.Input<int?>? rootVolumeSizeGib;
+  final pulumi.Input<int?>? rootVolumeSizeGib,
+
   /// Running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
-  final pulumi.Input<String?>? runningMode;
+  final pulumi.Input<String?>? runningMode,
+
   /// Time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
-  final pulumi.Input<int?>? runningModeAutoStopTimeoutInMinutes;
+  final pulumi.Input<int?>? runningModeAutoStopTimeoutInMinutes,
+
   /// Size of the user storage.
-  final pulumi.Input<int?>? userVolumeSizeGib;
-
-  /// Creates a new [WorkspaceWorkspaceProperties].
-  /// [computeTypeName] Compute type. For more information, see [Amazon WorkSpaces Bundles](http://aws.amazon.com/workspaces/details/#Amazon_WorkSpaces_Bundles). Valid values are `VALUE`, `STANDARD`, `PERFORMANCE`, `POWER`, `GRAPHICS`, `POWERPRO`, `GENERALPURPOSE_4XLARGE`, `GENERALPURPOSE_8XLARGE`, `GRAPHICSPRO`, `GRAPHICS_G4DN`, `GRAPHICSPRO_G4DN`, `GRAPHICS_G6_XLARGE`, `GRAPHICS_G6_2XLARGE`, `GRAPHICS_G6_4XLARGE`, `GRAPHICS_G6_8XLARGE`, `GRAPHICS_G6_16XLARGE`, `GRAPHICS_GR6_4XLARGE`, `GRAPHICS_GR6_8XLARGE`, `GRAPHICS_G6F_LARGE`, `GRAPHICS_G6F_XLARGE`, `GRAPHICS_G6F_2XLARGE`, `GRAPHICS_G6F_4XLARGE`, and `GRAPHICS_GR6F_4XLARGE`.
-  /// [rootVolumeSizeGib] Size of the root volume.
-  /// [runningMode] Running mode. For more information, see [Manage the WorkSpace Running Mode](https://docs.aws.amazon.com/workspaces/latest/adminguide/running-mode.html). Valid values are `AUTO_STOP` and `ALWAYS_ON`.
-  /// [runningModeAutoStopTimeoutInMinutes] Time after a user logs off when WorkSpaces are automatically stopped. Configured in 60-minute intervals.
-  /// [userVolumeSizeGib] Size of the user storage.
-  const WorkspaceWorkspaceProperties({
-    this.computeTypeName,
-    this.rootVolumeSizeGib,
-    this.runningMode,
-    this.runningModeAutoStopTimeoutInMinutes,
-    this.userVolumeSizeGib,
-  });
-
+  final pulumi.Input<int?>? userVolumeSizeGib,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'computeTypeName': ?computeTypeName,
       'rootVolumeSizeGib': ?rootVolumeSizeGib,
       'runningMode': ?runningMode,
-      'runningModeAutoStopTimeoutInMinutes': ?runningModeAutoStopTimeoutInMinutes,
+      'runningModeAutoStopTimeoutInMinutes':
+          ?runningModeAutoStopTimeoutInMinutes,
       'userVolumeSizeGib': ?userVolumeSizeGib,
     };
   }
 
-  factory WorkspaceWorkspaceProperties.fromMap(Map<String, dynamic> map) {
-    return WorkspaceWorkspaceProperties(
-      computeTypeName: (() { final guardedValue = map['computeTypeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rootVolumeSizeGib: (() { final guardedValue = map['rootVolumeSizeGib']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      runningMode: (() { final guardedValue = map['runningMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runningModeAutoStopTimeoutInMinutes: (() { final guardedValue = map['runningModeAutoStopTimeoutInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      userVolumeSizeGib: (() { final guardedValue = map['userVolumeSizeGib']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      computeTypeName: pulumi.decodeOptionalInput(
+        map['computeTypeName'],
+        pulumi.decodeString,
+      ),
+      rootVolumeSizeGib: pulumi.decodeOptionalInput(
+        map['rootVolumeSizeGib'],
+        pulumi.decodeInt,
+      ),
+      runningMode: pulumi.decodeOptionalInput(
+        map['runningMode'],
+        pulumi.decodeString,
+      ),
+      runningModeAutoStopTimeoutInMinutes: pulumi.decodeOptionalInput(
+        map['runningModeAutoStopTimeoutInMinutes'],
+        pulumi.decodeInt,
+      ),
+      userVolumeSizeGib: pulumi.decodeOptionalInput(
+        map['userVolumeSizeGib'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

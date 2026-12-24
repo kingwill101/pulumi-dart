@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CxPageKnowledgeConnectorSettingsTriggerFulfillmentMessageTelephonyTransferCall {
+class const CxPageKnowledgeConnectorSettingsTriggerFulfillmentMessageTelephonyTransferCall({
   /// Transfer the call to a phone number in E.164 format.
-  final pulumi.Input<String> phoneNumber;
-
-  /// Creates a new [CxPageKnowledgeConnectorSettingsTriggerFulfillmentMessageTelephonyTransferCall].
-  /// [phoneNumber] Transfer the call to a phone number in E.164 format.
-  const CxPageKnowledgeConnectorSettingsTriggerFulfillmentMessageTelephonyTransferCall({
-    required this.phoneNumber,
-  });
-
+  required final pulumi.Input<String> phoneNumber,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'phoneNumber': phoneNumber,
-    };
+    return <String, dynamic>{'phoneNumber': phoneNumber};
   }
 
-  factory CxPageKnowledgeConnectorSettingsTriggerFulfillmentMessageTelephonyTransferCall.fromMap(Map<String, dynamic> map) {
-    return CxPageKnowledgeConnectorSettingsTriggerFulfillmentMessageTelephonyTransferCall(
-      phoneNumber: pulumi.Input.fromValue(map['phoneNumber'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      phoneNumber: pulumi.decodeInput(map['phoneNumber'], pulumi.decodeString),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of the appliance resource.
-class ApplianceResourceDetailsResponse {
+class const ApplianceResourceDetailsResponse({
   /// A value indicating the total capacity of appliance resource.
-  final pulumi.Input<double> capacity;
+  required final pulumi.Input<double> capacity,
+
   /// A value indicating the utilization percentage by gateway agent on appliance.
-  final pulumi.Input<double> processUtilization;
+  required final pulumi.Input<double> processUtilization,
+
   /// A value indicating the status of appliance resource.
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// A value indicating the total utilization percentage for all processes on the appliance.
-  final pulumi.Input<double> totalUtilization;
-
-  /// Creates a new [ApplianceResourceDetailsResponse].
-  /// [capacity] A value indicating the total capacity of appliance resource.
-  /// [processUtilization] A value indicating the utilization percentage by gateway agent on appliance.
-  /// [status] A value indicating the status of appliance resource.
-  /// [totalUtilization] A value indicating the total utilization percentage for all processes on the appliance.
-  const ApplianceResourceDetailsResponse({
-    required this.capacity,
-    required this.processUtilization,
-    required this.status,
-    required this.totalUtilization,
-  });
-
+  required final pulumi.Input<double> totalUtilization,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacity': capacity,
@@ -34,12 +25,18 @@ class ApplianceResourceDetailsResponse {
     };
   }
 
-  factory ApplianceResourceDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return ApplianceResourceDetailsResponse(
-      capacity: pulumi.Input.fromValue((map['capacity'] as num).toDouble()),
-      processUtilization: pulumi.Input.fromValue((map['processUtilization'] as num).toDouble()),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      totalUtilization: pulumi.Input.fromValue((map['totalUtilization'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacity: pulumi.decodeInput(map['capacity'], pulumi.decodeNumber),
+      processUtilization: pulumi.decodeInput(
+        map['processUtilization'],
+        pulumi.decodeNumber,
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      totalUtilization: pulumi.decodeInput(
+        map['totalUtilization'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

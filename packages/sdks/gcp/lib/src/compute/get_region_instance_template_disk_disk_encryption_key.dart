@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRegionInstanceTemplateDiskDiskEncryptionKey {
+class const GetRegionInstanceTemplateDiskDiskEncryptionKey({
   /// The self link of the encryption key that is stored in Google Cloud KMS
-  final pulumi.Input<String> kmsKeySelfLink;
+  required final pulumi.Input<String> kmsKeySelfLink,
+
   /// The service account being used for the encryption request for the given KMS key. If absent, the Compute Engine default service account is used.
-  final pulumi.Input<String> kmsKeyServiceAccount;
-
-  /// Creates a new [GetRegionInstanceTemplateDiskDiskEncryptionKey].
-  /// [kmsKeySelfLink] The self link of the encryption key that is stored in Google Cloud KMS
-  /// [kmsKeyServiceAccount] The service account being used for the encryption request for the given KMS key. If absent, the Compute Engine default service account is used.
-  const GetRegionInstanceTemplateDiskDiskEncryptionKey({
-    required this.kmsKeySelfLink,
-    required this.kmsKeyServiceAccount,
-  });
-
+  required final pulumi.Input<String> kmsKeyServiceAccount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kmsKeySelfLink': kmsKeySelfLink,
@@ -23,10 +16,16 @@ class GetRegionInstanceTemplateDiskDiskEncryptionKey {
     };
   }
 
-  factory GetRegionInstanceTemplateDiskDiskEncryptionKey.fromMap(Map<String, dynamic> map) {
-    return GetRegionInstanceTemplateDiskDiskEncryptionKey(
-      kmsKeySelfLink: pulumi.Input.fromValue(map['kmsKeySelfLink'] as String),
-      kmsKeyServiceAccount: pulumi.Input.fromValue(map['kmsKeyServiceAccount'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeySelfLink: pulumi.decodeInput(
+        map['kmsKeySelfLink'],
+        pulumi.decodeString,
+      ),
+      kmsKeyServiceAccount: pulumi.decodeInput(
+        map['kmsKeyServiceAccount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

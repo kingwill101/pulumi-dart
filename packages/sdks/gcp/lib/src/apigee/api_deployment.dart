@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_deployment_args.dart';
 import 'api_deployment_state.dart';
 
@@ -40,14 +41,19 @@ class ApiDeployment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The Apigee Environment associated with the Apigee API deployment.
   late final pulumi.Output<String> environment;
+
   /// The Apigee Organization associated with the Apigee API deployment.
   late final pulumi.Output<String> orgId;
+
   /// The Apigee API associated with the Apigee API deployment.
   late final pulumi.Output<String> proxyId;
+
   /// The revision of the API proxy to be deployed.
   late final pulumi.Output<String> revision;
+
   /// The Google Cloud IAM service account to use as the identity for the deployed proxy. The format must be `{ACCOUNT_ID}@{PROJECT}.iam.gserviceaccount.com`.
   late final pulumi.Output<String?> serviceAccount;
 
@@ -60,11 +66,11 @@ class ApiDeployment extends pulumi.CustomResource {
     ApiDeploymentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/apiDeployment:ApiDeployment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigee/apiDeployment:ApiDeployment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     environment = registerOutput<String>('environment');
     orgId = registerOutput<String>('orgId');
@@ -92,11 +98,11 @@ class ApiDeployment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/apiDeployment:ApiDeployment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/apiDeployment:ApiDeployment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     environment = registerOutput<String>('environment');
     orgId = registerOutput<String>('orgId');

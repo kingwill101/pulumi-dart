@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVpnSite.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_vpn_site_args_doc}
-class GetVpnSiteArgs {
+class const GetVpnSiteArgs({
   /// The resource group name of the VpnSite.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the VpnSite being retrieved.
-  final pulumi.Input<String> vpnSiteName;
-
-  /// Creates a new [GetVpnSiteArgs].
-  /// [resourceGroupName] The resource group name of the VpnSite.
-  /// [vpnSiteName] The name of the VpnSite being retrieved.
-  const GetVpnSiteArgs({
-    required this.resourceGroupName,
-    required this.vpnSiteName,
-  });
-
+  required final pulumi.Input<String> vpnSiteName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetVpnSiteArgs {
     };
   }
 
-  factory GetVpnSiteArgs.fromMap(Map<String, dynamic> map) {
-    return GetVpnSiteArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vpnSiteName: pulumi.Input.fromValue(map['vpnSiteName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vpnSiteName: pulumi.decodeInput(map['vpnSiteName'], pulumi.decodeString),
     );
   }
 }

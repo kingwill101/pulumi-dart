@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// LUN to expose the Azure Managed Disk.
-class IscsiLunResponse {
+class const IscsiLunResponse({
   /// Specifies the Logical Unit Number of the iSCSI LUN.
-  final pulumi.Input<int> lun;
+  required final pulumi.Input<int> lun,
+
   /// Azure Resource ID of the Managed Disk.
-  final pulumi.Input<String> managedDiskAzureResourceId;
+  required final pulumi.Input<String> managedDiskAzureResourceId,
+
   /// User defined name for iSCSI LUN; example: "lun0"
-  final pulumi.Input<String> name;
-
-  /// Creates a new [IscsiLunResponse].
-  /// [lun] Specifies the Logical Unit Number of the iSCSI LUN.
-  /// [managedDiskAzureResourceId] Azure Resource ID of the Managed Disk.
-  /// [name] User defined name for iSCSI LUN; example: "lun0"
-  const IscsiLunResponse({
-    required this.lun,
-    required this.managedDiskAzureResourceId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lun': lun,
@@ -29,11 +21,14 @@ class IscsiLunResponse {
     };
   }
 
-  factory IscsiLunResponse.fromMap(Map<String, dynamic> map) {
-    return IscsiLunResponse(
-      lun: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['lun'])),
-      managedDiskAzureResourceId: pulumi.Input.fromValue(map['managedDiskAzureResourceId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lun: pulumi.decodeInput(map['lun'], pulumi.decodeInt),
+      managedDiskAzureResourceId: pulumi.decodeInput(
+        map['managedDiskAzureResourceId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

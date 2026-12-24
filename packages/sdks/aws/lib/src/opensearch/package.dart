@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'package_args.dart';
 import 'package_package_source.dart';
 import 'package_state.dart';
@@ -273,18 +274,25 @@ import 'package_state.dart';
 class Package extends pulumi.CustomResource {
   /// Current version of the package.
   late final pulumi.Output<String> availablePackageVersion;
+
   /// Engine version that the package is compatible with. This argument is required and only valid when `packageType` is `ZIP-PLUGIN`. Format: `OpenSearch_X.Y` or `Elasticsearch_X.Y`, where `X` and `Y` are the major and minor version numbers, respectively.
   late final pulumi.Output<String?> engineVersion;
+
   /// Description of the package.
   late final pulumi.Output<String?> packageDescription;
+
   /// ID of the package.
   late final pulumi.Output<String> packageId;
+
   /// Unique name for the package.
   late final pulumi.Output<String> packageName;
+
   /// Configuration block for the package source options.
   late final pulumi.Output<PackagePackageSource> packageSource;
+
   /// Type of package. Valid values are `TXT-DICTIONARY`, `ZIP-PLUGIN`, `PACKAGE-LICENSE` and `PACKAGE-CONFIG`.
   late final pulumi.Output<String> packageType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -297,17 +305,21 @@ class Package extends pulumi.CustomResource {
     PackageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearch/package:Package',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:opensearch/package:Package',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     availablePackageVersion = registerOutput<String>('availablePackageVersion');
     engineVersion = registerOutput<String?>('engineVersion');
     packageDescription = registerOutput<String?>('packageDescription');
     packageId = registerOutput<String>('packageId');
     packageName = registerOutput<String>('packageName');
-    packageSource = registerOutput<PackagePackageSource>('packageSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PackagePackageSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    packageSource = registerOutput<PackagePackageSource>(
+      'packageSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PackagePackageSource.fromMap),
+    );
     packageType = registerOutput<String>('packageType');
     region = registerOutput<String>('region');
   }
@@ -331,17 +343,21 @@ class Package extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearch/package:Package',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:opensearch/package:Package',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     availablePackageVersion = registerOutput<String>('availablePackageVersion');
     engineVersion = registerOutput<String?>('engineVersion');
     packageDescription = registerOutput<String?>('packageDescription');
     packageId = registerOutput<String>('packageId');
     packageName = registerOutput<String>('packageName');
-    packageSource = registerOutput<PackagePackageSource>('packageSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PackagePackageSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    packageSource = registerOutput<PackagePackageSource>(
+      'packageSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PackagePackageSource.fromMap),
+    );
     packageType = registerOutput<String>('packageType');
     region = registerOutput<String>('region');
   }
@@ -360,7 +376,11 @@ class Package extends pulumi.CustomResource {
     packageDescription = registerOutput<String?>('packageDescription');
     packageId = registerOutput<String>('packageId');
     packageName = registerOutput<String>('packageName');
-    packageSource = registerOutput<PackagePackageSource>('packageSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PackagePackageSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    packageSource = registerOutput<PackagePackageSource>(
+      'packageSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PackagePackageSource.fromMap),
+    );
     packageType = registerOutput<String>('packageType');
     region = registerOutput<String>('region');
   }

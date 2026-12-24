@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tunnel_config_args.dart';
 import 'tunnel_config_config.dart';
 import 'tunnel_config_state.dart';
@@ -503,14 +504,18 @@ import 'tunnel_config_state.dart';
 class TunnelConfig extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// The tunnel configuration and ingress rules.
   late final pulumi.Output<TunnelConfigConfig?> config;
   late final pulumi.Output<String> createdAt;
+
   /// Indicates if this is a locally or remotely configured tunnel. If `local`, manage the tunnel using a YAML file on the origin machine. If `cloudflare`, manage the tunnel's configuration on the Zero Trust dashboard.
   /// Available values: "local", "cloudflare".
   late final pulumi.Output<String> source;
+
   /// UUID of the tunnel.
   late final pulumi.Output<String> tunnelId;
+
   /// The version of the Tunnel Configuration.
   late final pulumi.Output<int> version;
 
@@ -523,13 +528,17 @@ class TunnelConfig extends pulumi.CustomResource {
     TunnelConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/tunnelConfig:TunnelConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/tunnelConfig:TunnelConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<TunnelConfigConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TunnelConfigConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<TunnelConfigConfig?>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TunnelConfigConfig.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
     source = registerOutput<String>('source');
     tunnelId = registerOutput<String>('tunnelId');
@@ -555,13 +564,17 @@ class TunnelConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/tunnelConfig:TunnelConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/tunnelConfig:TunnelConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<TunnelConfigConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TunnelConfigConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<TunnelConfigConfig?>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TunnelConfigConfig.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
     source = registerOutput<String>('source');
     tunnelId = registerOutput<String>('tunnelId');
@@ -578,7 +591,11 @@ class TunnelConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    config = registerOutput<TunnelConfigConfig?>('config', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TunnelConfigConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    config = registerOutput<TunnelConfigConfig?>(
+      'config',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TunnelConfigConfig.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
     source = registerOutput<String>('source');
     tunnelId = registerOutput<String>('tunnelId');

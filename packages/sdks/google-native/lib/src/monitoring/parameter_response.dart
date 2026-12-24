@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Preview: Parameter value applied to the aggregation function. This is a preview feature and may be subject to change before final release.
-class ParameterResponse {
+class const ParameterResponse({
   /// A floating-point parameter value.
-  final pulumi.Input<double> doubleValue;
+  required final pulumi.Input<double> doubleValue,
+
   /// An integer parameter value.
-  final pulumi.Input<String> intValue;
-
-  /// Creates a new [ParameterResponse].
-  /// [doubleValue] A floating-point parameter value.
-  /// [intValue] An integer parameter value.
-  const ParameterResponse({
-    required this.doubleValue,
-    required this.intValue,
-  });
-
+  required final pulumi.Input<String> intValue,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'doubleValue': doubleValue,
-      'intValue': intValue,
-    };
+    return <String, dynamic>{'doubleValue': doubleValue, 'intValue': intValue};
   }
 
-  factory ParameterResponse.fromMap(Map<String, dynamic> map) {
-    return ParameterResponse(
-      doubleValue: pulumi.Input.fromValue((map['doubleValue'] as num).toDouble()),
-      intValue: pulumi.Input.fromValue(map['intValue'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      doubleValue: pulumi.decodeInput(map['doubleValue'], pulumi.decodeNumber),
+      intValue: pulumi.decodeInput(map['intValue'], pulumi.decodeString),
     );
   }
 }

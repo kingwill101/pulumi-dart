@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_managednetwork_get_managed_network_args_doc}
-class GetManagedNetworkArgs {
+class const GetManagedNetworkArgs({
   /// The name of the Managed Network.
-  final pulumi.Input<String> managedNetworkName;
+  required final pulumi.Input<String> managedNetworkName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetManagedNetworkArgs].
-  /// [managedNetworkName] The name of the Managed Network.
-  /// [resourceGroupName] The name of the resource group.
-  const GetManagedNetworkArgs({
-    required this.managedNetworkName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managedNetworkName': managedNetworkName,
@@ -27,10 +20,16 @@ class GetManagedNetworkArgs {
     };
   }
 
-  factory GetManagedNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedNetworkArgs(
-      managedNetworkName: pulumi.Input.fromValue(map['managedNetworkName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedNetworkName: pulumi.decodeInput(
+        map['managedNetworkName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

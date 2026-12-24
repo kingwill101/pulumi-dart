@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ProductGroup.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_product_group_product_group_args_doc}
-class ProductGroupArgs {
+class const ProductGroupArgs({
   /// The name of the API Management Service. Changing this forces a new resource to be created.
-  final pulumi.Input<String> apiManagementName;
+  required final pulumi.Input<String> apiManagementName,
+
   /// The Name of the API Management Group within the API Management Service. Changing this forces a new resource to be created.
-  final pulumi.Input<String> groupName;
+  required final pulumi.Input<String> groupName,
+
   /// The ID of the API Management Product within the API Management Service. Changing this forces a new resource to be created.
-  final pulumi.Input<String> productId;
+  required final pulumi.Input<String> productId,
+
   /// The name of the Resource Group in which the API Management Service exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ProductGroupArgs].
-  /// [apiManagementName] The name of the API Management Service. Changing this forces a new resource to be created.
-  /// [groupName] The Name of the API Management Group within the API Management Service. Changing this forces a new resource to be created.
-  /// [productId] The ID of the API Management Product within the API Management Service. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the Resource Group in which the API Management Service exists. Changing this forces a new resource to be created.
-  const ProductGroupArgs({
-    required this.apiManagementName,
-    required this.groupName,
-    required this.productId,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiManagementName': apiManagementName,
@@ -37,12 +28,18 @@ class ProductGroupArgs {
     };
   }
 
-  factory ProductGroupArgs.fromMap(Map<String, dynamic> map) {
-    return ProductGroupArgs(
-      apiManagementName: pulumi.Input.fromValue(map['apiManagementName'] as String),
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
-      productId: pulumi.Input.fromValue(map['productId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiManagementName: pulumi.decodeInput(
+        map['apiManagementName'],
+        pulumi.decodeString,
+      ),
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
+      productId: pulumi.decodeInput(map['productId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'multi_region_access_point_routes_args.dart';
 import 'multi_region_access_point_routes_route.dart';
 import 'multi_region_access_point_routes_state.dart';
@@ -557,10 +558,13 @@ import 'multi_region_access_point_routes_state.dart';
 class MultiRegionAccessPointRoutes extends pulumi.CustomResource {
   /// AWS account ID for the owner of the Multi-Region Access Point. Defaults to automatically determined account ID of the Terraform AWS provider.
   late final pulumi.Output<String> accountId;
+
   /// ARN of the Multi-Region Access Point.
   late final pulumi.Output<String> mrap;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Route configurations. At least one route must have a `trafficDialPercentage` of `100`. See `route` below.
   late final pulumi.Output<List<MultiRegionAccessPointRoutesRoute>> routes;
 
@@ -573,15 +577,24 @@ class MultiRegionAccessPointRoutes extends pulumi.CustomResource {
     MultiRegionAccessPointRoutesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3control/multiRegionAccessPointRoutes:MultiRegionAccessPointRoutes',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3control/multiRegionAccessPointRoutes:MultiRegionAccessPointRoutes',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     mrap = registerOutput<String>('mrap');
     region = registerOutput<String>('region');
-    routes = registerOutput<List<MultiRegionAccessPointRoutesRoute>>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MultiRegionAccessPointRoutesRoute>(guardedValue, (value) => MultiRegionAccessPointRoutesRoute.fromMap((value as Map).cast<String, dynamic>())); });
+    routes = registerOutput<List<MultiRegionAccessPointRoutesRoute>>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MultiRegionAccessPointRoutesRoute.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [MultiRegionAccessPointRoutes] resource's state with the given [name] and [id].
@@ -603,15 +616,24 @@ class MultiRegionAccessPointRoutes extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3control/multiRegionAccessPointRoutes:MultiRegionAccessPointRoutes',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3control/multiRegionAccessPointRoutes:MultiRegionAccessPointRoutes',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     mrap = registerOutput<String>('mrap');
     region = registerOutput<String>('region');
-    routes = registerOutput<List<MultiRegionAccessPointRoutesRoute>>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MultiRegionAccessPointRoutesRoute>(guardedValue, (value) => MultiRegionAccessPointRoutesRoute.fromMap((value as Map).cast<String, dynamic>())); });
+    routes = registerOutput<List<MultiRegionAccessPointRoutesRoute>>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MultiRegionAccessPointRoutesRoute.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [MultiRegionAccessPointRoutes] resource.
@@ -626,6 +648,15 @@ class MultiRegionAccessPointRoutes extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     mrap = registerOutput<String>('mrap');
     region = registerOutput<String>('region');
-    routes = registerOutput<List<MultiRegionAccessPointRoutesRoute>>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MultiRegionAccessPointRoutesRoute>(guardedValue, (value) => MultiRegionAccessPointRoutesRoute.fromMap((value as Map).cast<String, dynamic>())); });
+    routes = registerOutput<List<MultiRegionAccessPointRoutesRoute>>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          MultiRegionAccessPointRoutesRoute.fromMap,
+        ),
+      ),
+    );
   }
 }

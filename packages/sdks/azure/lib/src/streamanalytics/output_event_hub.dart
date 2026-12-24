@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'output_event_hub_args.dart';
 import 'output_event_hub_serialization.dart';
 import 'output_event_hub_state.dart';
@@ -385,24 +386,34 @@ import 'output_event_hub_state.dart';
 class OutputEventHub extends pulumi.CustomResource {
   /// The authentication mode for the Stream Output. Possible values are `Msi` and `ConnectionString`. Defaults to `ConnectionString`.
   late final pulumi.Output<String?> authenticationMode;
+
   /// The name of the Event Hub.
   late final pulumi.Output<String> eventhubName;
+
   /// The name of the Stream Output. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The column that is used for the Event Hub partition key.
   late final pulumi.Output<String?> partitionKey;
+
   /// A list of property columns to add to the Event Hub output.
   late final pulumi.Output<List<String>?> propertyColumns;
+
   /// The name of the Resource Group where the Stream Analytics Job exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `serialization` block as defined below.
   late final pulumi.Output<OutputEventHubSerialization> serialization;
+
   /// The namespace that is associated with the desired Event Hub, Service Bus Queue, Service Bus Topic, etc.
   late final pulumi.Output<String> servicebusNamespace;
+
   /// The shared access policy key for the specified shared access policy. Required when `authenticationMode` is set to `ConnectionString`.
   late final pulumi.Output<String?> sharedAccessPolicyKey;
+
   /// The shared access policy name for the Event Hub, Service Bus Queue, Service Bus Topic, etc. Required when `authenticationMode` is set to `ConnectionString`.
   late final pulumi.Output<String?> sharedAccessPolicyName;
+
   /// The name of the Stream Analytics Job. Changing this forces a new resource to be created.
   late final pulumi.Output<String> streamAnalyticsJobName;
 
@@ -415,21 +426,34 @@ class OutputEventHub extends pulumi.CustomResource {
     OutputEventHubArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/outputEventHub:OutputEventHub',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['sharedAccessPolicyKey'],
-        ) {
+         'azure:streamanalytics/outputEventHub:OutputEventHub',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['sharedAccessPolicyKey'],
+       ) {
     authenticationMode = registerOutput<String?>('authenticationMode');
     eventhubName = registerOutput<String>('eventhubName');
     this.name = registerOutput<String>('name');
     partitionKey = registerOutput<String?>('partitionKey');
-    propertyColumns = registerOutput<List<String>?>('propertyColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    propertyColumns = registerOutput<List<String>?>(
+      'propertyColumns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    serialization = registerOutput<OutputEventHubSerialization>('serialization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OutputEventHubSerialization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serialization = registerOutput<OutputEventHubSerialization>(
+      'serialization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OutputEventHubSerialization.fromMap),
+    );
     servicebusNamespace = registerOutput<String>('servicebusNamespace');
-    sharedAccessPolicyKey = registerOutput<String?>('sharedAccessPolicyKey', isSecret: true);
+    sharedAccessPolicyKey = registerOutput<String?>(
+      'sharedAccessPolicyKey',
+      isSecret: true,
+    );
     sharedAccessPolicyName = registerOutput<String?>('sharedAccessPolicyName');
     streamAnalyticsJobName = registerOutput<String>('streamAnalyticsJobName');
   }
@@ -453,20 +477,33 @@ class OutputEventHub extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/outputEventHub:OutputEventHub',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:streamanalytics/outputEventHub:OutputEventHub',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     authenticationMode = registerOutput<String?>('authenticationMode');
     eventhubName = registerOutput<String>('eventhubName');
     this.name = registerOutput<String>('name');
     partitionKey = registerOutput<String?>('partitionKey');
-    propertyColumns = registerOutput<List<String>?>('propertyColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    propertyColumns = registerOutput<List<String>?>(
+      'propertyColumns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    serialization = registerOutput<OutputEventHubSerialization>('serialization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OutputEventHubSerialization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serialization = registerOutput<OutputEventHubSerialization>(
+      'serialization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OutputEventHubSerialization.fromMap),
+    );
     servicebusNamespace = registerOutput<String>('servicebusNamespace');
-    sharedAccessPolicyKey = registerOutput<String?>('sharedAccessPolicyKey', isSecret: true);
+    sharedAccessPolicyKey = registerOutput<String?>(
+      'sharedAccessPolicyKey',
+      isSecret: true,
+    );
     sharedAccessPolicyName = registerOutput<String?>('sharedAccessPolicyName');
     streamAnalyticsJobName = registerOutput<String>('streamAnalyticsJobName');
   }
@@ -478,18 +515,31 @@ class OutputEventHub extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['sharedAccessPolicyKey'],
+        additionalSecretOutputs: const ['sharedAccessPolicyKey'],
         isResourceReference: true,
       ) {
     authenticationMode = registerOutput<String?>('authenticationMode');
     eventhubName = registerOutput<String>('eventhubName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     partitionKey = registerOutput<String?>('partitionKey');
-    propertyColumns = registerOutput<List<String>?>('propertyColumns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    propertyColumns = registerOutput<List<String>?>(
+      'propertyColumns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    serialization = registerOutput<OutputEventHubSerialization>('serialization', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OutputEventHubSerialization.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serialization = registerOutput<OutputEventHubSerialization>(
+      'serialization',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OutputEventHubSerialization.fromMap),
+    );
     servicebusNamespace = registerOutput<String>('servicebusNamespace');
-    sharedAccessPolicyKey = registerOutput<String?>('sharedAccessPolicyKey', isSecret: true);
+    sharedAccessPolicyKey = registerOutput<String?>(
+      'sharedAccessPolicyKey',
+      isSecret: true,
+    );
     sharedAccessPolicyName = registerOutput<String?>('sharedAccessPolicyName');
     streamAnalyticsJobName = registerOutput<String>('streamAnalyticsJobName');
   }

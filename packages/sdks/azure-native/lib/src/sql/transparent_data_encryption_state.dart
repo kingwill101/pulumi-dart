@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the state of the transparent data encryption.
-enum TransparentDataEncryptionState implements pulumi.PulumiEnum<String> {
+enum TransparentDataEncryptionState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEnabled("Enabled"),
   valueDisabled("Disabled");
 
-  const TransparentDataEncryptionState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TransparentDataEncryptionState fromValue(String value) {
-    for (final item in TransparentDataEncryptionState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TransparentDataEncryptionState value: $value');
-  }
+  static TransparentDataEncryptionState fromValue(String value) =>
+      switch (value) {
+        "Enabled" => .valueEnabled,
+        "Disabled" => .valueDisabled,
+        _ => throw ArgumentError(
+          'Unknown TransparentDataEncryptionState value: $value',
+        ),
+      };
 }

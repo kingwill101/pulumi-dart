@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionInstanceGroupManager.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_region_instance_group_manager_compute_beta_args_doc}
-class GetRegionInstanceGroupManagerComputeBetaArgs {
-  final pulumi.Input<String> instanceGroupManager;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetRegionInstanceGroupManagerComputeBetaArgs].
-  /// [instanceGroupManager] Required.
-  /// [project] Optional.
-  /// [region] Required.
-  const GetRegionInstanceGroupManagerComputeBetaArgs({
-    required this.instanceGroupManager,
-    this.project,
-    required this.region,
-  });
-
+class const GetRegionInstanceGroupManagerComputeBetaArgs({
+  required final pulumi.Input<String> instanceGroupManager,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceGroupManager': instanceGroupManager,
@@ -29,11 +19,14 @@ class GetRegionInstanceGroupManagerComputeBetaArgs {
     };
   }
 
-  factory GetRegionInstanceGroupManagerComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionInstanceGroupManagerComputeBetaArgs(
-      instanceGroupManager: pulumi.Input.fromValue(map['instanceGroupManager'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceGroupManager: pulumi.decodeInput(
+        map['instanceGroupManager'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

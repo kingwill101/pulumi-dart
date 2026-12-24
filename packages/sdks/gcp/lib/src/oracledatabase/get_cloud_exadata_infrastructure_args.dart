@@ -6,27 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCloudExadataInfrastructure.
 /// {@endtemplate}
 /// {@macro pulumi_oracledatabase_get_cloud_exadata_infrastructure_get_cloud_exadata_infrastructure_args_doc}
-class GetCloudExadataInfrastructureArgs {
+class const GetCloudExadataInfrastructureArgs({
   /// The ID of the ExadataInfrastructure.
-  final pulumi.Input<String> cloudExadataInfrastructureId;
+  required final pulumi.Input<String> cloudExadataInfrastructureId,
+
   /// The location of the resource.
   ///
   /// - - -
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The project to which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetCloudExadataInfrastructureArgs].
-  /// [cloudExadataInfrastructureId] The ID of the ExadataInfrastructure.
-  /// [location] The location of the resource.
-  /// [project] The project to which the resource belongs. If it
-  const GetCloudExadataInfrastructureArgs({
-    required this.cloudExadataInfrastructureId,
-    required this.location,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudExadataInfrastructureId': cloudExadataInfrastructureId,
@@ -35,11 +27,14 @@ class GetCloudExadataInfrastructureArgs {
     };
   }
 
-  factory GetCloudExadataInfrastructureArgs.fromMap(Map<String, dynamic> map) {
-    return GetCloudExadataInfrastructureArgs(
-      cloudExadataInfrastructureId: pulumi.Input.fromValue(map['cloudExadataInfrastructureId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudExadataInfrastructureId: pulumi.decodeInput(
+        map['cloudExadataInfrastructureId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

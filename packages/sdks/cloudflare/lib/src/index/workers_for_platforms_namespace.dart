@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workers_for_platforms_namespace_args.dart';
 import 'workers_for_platforms_namespace_state.dart';
 
@@ -142,22 +143,31 @@ import 'workers_for_platforms_namespace_state.dart';
 class WorkersForPlatformsNamespace extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Identifier.
   late final pulumi.Output<String> createdBy;
+
   /// When the script was created.
   late final pulumi.Output<String> createdOn;
+
   /// Identifier.
   late final pulumi.Output<String> modifiedBy;
+
   /// When the script was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// The name of the dispatch namespace.
   late final pulumi.Output<String?> name;
+
   /// API Resource UUID tag.
   late final pulumi.Output<String> namespaceId;
+
   /// Name of the Workers for Platforms dispatch namespace.
   late final pulumi.Output<String> namespaceName;
+
   /// The current number of scripts in this Dispatch Namespace.
   late final pulumi.Output<int> scriptCount;
+
   /// Whether the Workers in the namespace are executed in a "trusted" manner. When a Worker is trusted, it has access to the shared caches for the zone in the Cache API, and has access to the `request.cf` object on incoming Requests. When a Worker is untrusted, caches are not shared across the zone, and `request.cf` is undefined. By default, Workers in a namespace are "untrusted".
   late final pulumi.Output<bool> trustedWorkers;
 
@@ -170,11 +180,11 @@ class WorkersForPlatformsNamespace extends pulumi.CustomResource {
     WorkersForPlatformsNamespaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workersForPlatformsNamespace:WorkersForPlatformsNamespace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/workersForPlatformsNamespace:WorkersForPlatformsNamespace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdBy = registerOutput<String>('createdBy');
     createdOn = registerOutput<String>('createdOn');
@@ -206,11 +216,11 @@ class WorkersForPlatformsNamespace extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workersForPlatformsNamespace:WorkersForPlatformsNamespace',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/workersForPlatformsNamespace:WorkersForPlatformsNamespace',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdBy = registerOutput<String>('createdBy');
     createdOn = registerOutput<String>('createdOn');
@@ -237,7 +247,7 @@ class WorkersForPlatformsNamespace extends pulumi.CustomResource {
     createdOn = registerOutput<String>('createdOn');
     modifiedBy = registerOutput<String>('modifiedBy');
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String?>('name');
+    name = registerOutput<String?>('name');
     namespaceId = registerOutput<String>('namespaceId');
     namespaceName = registerOutput<String>('namespaceName');
     scriptCount = registerOutput<int>('scriptCount');

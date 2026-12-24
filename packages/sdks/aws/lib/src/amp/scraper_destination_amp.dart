@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScraperDestinationAmp {
+class const ScraperDestinationAmp({
   /// ARN of the prometheus workspace.
-  final pulumi.Input<String> workspaceArn;
-
-  /// Creates a new [ScraperDestinationAmp].
-  /// [workspaceArn] ARN of the prometheus workspace.
-  const ScraperDestinationAmp({
-    required this.workspaceArn,
-  });
-
+  required final pulumi.Input<String> workspaceArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'workspaceArn': workspaceArn,
-    };
+    return <String, dynamic>{'workspaceArn': workspaceArn};
   }
 
-  factory ScraperDestinationAmp.fromMap(Map<String, dynamic> map) {
-    return ScraperDestinationAmp(
-      workspaceArn: pulumi.Input.fromValue(map['workspaceArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      workspaceArn: pulumi.decodeInput(
+        map['workspaceArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

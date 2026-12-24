@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The name of the SKU for the tenant.
-enum B2CResourceSKUName implements pulumi.PulumiEnum<String> {
+enum B2CResourceSKUName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueStandard("Standard"),
   valuePremiumP1("PremiumP1"),
   valuePremiumP2("PremiumP2");
 
-  const B2CResourceSKUName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static B2CResourceSKUName fromValue(String value) {
-    for (final item in B2CResourceSKUName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown B2CResourceSKUName value: $value');
-  }
+  static B2CResourceSKUName fromValue(String value) => switch (value) {
+    "Standard" => .valueStandard,
+    "PremiumP1" => .valuePremiumP1,
+    "PremiumP2" => .valuePremiumP2,
+    _ => throw ArgumentError('Unknown B2CResourceSKUName value: $value'),
+  };
 }

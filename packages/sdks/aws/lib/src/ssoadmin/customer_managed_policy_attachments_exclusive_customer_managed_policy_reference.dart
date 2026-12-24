@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CustomerManagedPolicyAttachmentsExclusiveCustomerManagedPolicyReference {
+class const CustomerManagedPolicyAttachmentsExclusiveCustomerManagedPolicyReference({
   /// Name of the customer managed IAM Policy to be attached.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The path to the IAM policy to be attached. The default is `/`. See [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-friendly-names) for more information.
-  final pulumi.Input<String?>? path;
-
-  /// Creates a new [CustomerManagedPolicyAttachmentsExclusiveCustomerManagedPolicyReference].
-  /// [name] Name of the customer managed IAM Policy to be attached.
-  /// [path] The path to the IAM policy to be attached. The default is `/`. See [IAM Identifiers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-friendly-names) for more information.
-  const CustomerManagedPolicyAttachmentsExclusiveCustomerManagedPolicyReference({
-    required this.name,
-    this.path,
-  });
-
+  final pulumi.Input<String?>? path,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'path': ?path,
-    };
+    return <String, dynamic>{'name': name, 'path': ?path};
   }
 
-  factory CustomerManagedPolicyAttachmentsExclusiveCustomerManagedPolicyReference.fromMap(Map<String, dynamic> map) {
-    return CustomerManagedPolicyAttachmentsExclusiveCustomerManagedPolicyReference(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterAddonsConfigGcpFilestoreCsiDriverConfig {
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetClusterAddonsConfigGcpFilestoreCsiDriverConfig].
-  /// [enabled] Required.
-  const GetClusterAddonsConfigGcpFilestoreCsiDriverConfig({
-    required this.enabled,
-  });
-
+class const GetClusterAddonsConfigGcpFilestoreCsiDriverConfig({
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetClusterAddonsConfigGcpFilestoreCsiDriverConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterAddonsConfigGcpFilestoreCsiDriverConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

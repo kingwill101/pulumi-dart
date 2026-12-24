@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualNetworkGatewayNatRule.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_virtual_network_gateway_nat_rule_args_doc}
-class GetVirtualNetworkGatewayNatRuleArgs {
+class const GetVirtualNetworkGatewayNatRuleArgs({
   /// The name of the nat rule.
-  final pulumi.Input<String> natRuleName;
+  required final pulumi.Input<String> natRuleName,
+
   /// The resource group name of the Virtual Network Gateway.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the gateway.
-  final pulumi.Input<String> virtualNetworkGatewayName;
-
-  /// Creates a new [GetVirtualNetworkGatewayNatRuleArgs].
-  /// [natRuleName] The name of the nat rule.
-  /// [resourceGroupName] The resource group name of the Virtual Network Gateway.
-  /// [virtualNetworkGatewayName] The name of the gateway.
-  const GetVirtualNetworkGatewayNatRuleArgs({
-    required this.natRuleName,
-    required this.resourceGroupName,
-    required this.virtualNetworkGatewayName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkGatewayName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'natRuleName': natRuleName,
@@ -32,11 +24,17 @@ class GetVirtualNetworkGatewayNatRuleArgs {
     };
   }
 
-  factory GetVirtualNetworkGatewayNatRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkGatewayNatRuleArgs(
-      natRuleName: pulumi.Input.fromValue(map['natRuleName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualNetworkGatewayName: pulumi.Input.fromValue(map['virtualNetworkGatewayName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      natRuleName: pulumi.decodeInput(map['natRuleName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkGatewayName: pulumi.decodeInput(
+        map['virtualNetworkGatewayName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

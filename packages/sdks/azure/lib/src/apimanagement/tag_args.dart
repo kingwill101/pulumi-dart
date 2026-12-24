@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Tag.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_tag_tag_args_doc}
-class TagArgs {
+class const TagArgs({
   /// The ID of the API Management. Changing this forces a new API Management Tag to be created.
-  final pulumi.Input<String> apiManagementId;
+  required final pulumi.Input<String> apiManagementId,
+
   /// The display name of the API Management Tag. Defaults to the `name`.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The name which should be used for this API Management Tag. Changing this forces a new API Management Tag to be created. The name must be unique in the API Management Service.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [TagArgs].
-  /// [apiManagementId] The ID of the API Management. Changing this forces a new API Management Tag to be created.
-  /// [displayName] The display name of the API Management Tag. Defaults to the `name`.
-  /// [name] The name which should be used for this API Management Tag. Changing this forces a new API Management Tag to be created. The name must be unique in the API Management Service.
-  const TagArgs({
-    required this.apiManagementId,
-    this.displayName,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiManagementId': apiManagementId,
@@ -32,11 +24,17 @@ class TagArgs {
     };
   }
 
-  factory TagArgs.fromMap(Map<String, dynamic> map) {
-    return TagArgs(
-      apiManagementId: pulumi.Input.fromValue(map['apiManagementId'] as String),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiManagementId: pulumi.decodeInput(
+        map['apiManagementId'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

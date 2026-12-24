@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceServicePropertyExtendedMetadataValue {
+class const ServiceServicePropertyExtendedMetadataValue({
   /// (Output)
   /// The resource name for the Extended Metadata Schema.
-  final pulumi.Input<String?>? extendedMetadataSchema;
+  final pulumi.Input<String?>? extendedMetadataSchema,
+
   /// (Output)
   /// The metadata contents as a JSON string.
-  final pulumi.Input<String?>? metadataStruct;
-
-  /// Creates a new [ServiceServicePropertyExtendedMetadataValue].
-  /// [extendedMetadataSchema] (Output)
-  /// [metadataStruct] (Output)
-  const ServiceServicePropertyExtendedMetadataValue({
-    this.extendedMetadataSchema,
-    this.metadataStruct,
-  });
-
+  final pulumi.Input<String?>? metadataStruct,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'extendedMetadataSchema': ?extendedMetadataSchema,
@@ -25,10 +18,16 @@ class ServiceServicePropertyExtendedMetadataValue {
     };
   }
 
-  factory ServiceServicePropertyExtendedMetadataValue.fromMap(Map<String, dynamic> map) {
-    return ServiceServicePropertyExtendedMetadataValue(
-      extendedMetadataSchema: (() { final guardedValue = map['extendedMetadataSchema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadataStruct: (() { final guardedValue = map['metadataStruct']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      extendedMetadataSchema: pulumi.decodeOptionalInput(
+        map['extendedMetadataSchema'],
+        pulumi.decodeString,
+      ),
+      metadataStruct: pulumi.decodeOptionalInput(
+        map['metadataStruct'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

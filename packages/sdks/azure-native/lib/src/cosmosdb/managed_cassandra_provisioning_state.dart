@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The status of the resource at the time the operation was called.
-enum ManagedCassandraProvisioningState implements pulumi.PulumiEnum<String> {
+enum ManagedCassandraProvisioningState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueCreating("Creating"),
   valueUpdating("Updating"),
   valueDeleting("Deleting"),
@@ -9,16 +10,16 @@ enum ManagedCassandraProvisioningState implements pulumi.PulumiEnum<String> {
   valueFailed("Failed"),
   valueCanceled("Canceled");
 
-  const ManagedCassandraProvisioningState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ManagedCassandraProvisioningState fromValue(String value) {
-    for (final item in ManagedCassandraProvisioningState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ManagedCassandraProvisioningState value: $value');
-  }
+  static ManagedCassandraProvisioningState fromValue(String value) =>
+      switch (value) {
+        "Creating" => .valueCreating,
+        "Updating" => .valueUpdating,
+        "Deleting" => .valueDeleting,
+        "Succeeded" => .valueSucceeded,
+        "Failed" => .valueFailed,
+        "Canceled" => .valueCanceled,
+        _ => throw ArgumentError(
+          'Unknown ManagedCassandraProvisioningState value: $value',
+        ),
+      };
 }

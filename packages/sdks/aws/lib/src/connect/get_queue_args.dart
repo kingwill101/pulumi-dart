@@ -6,34 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getQueue.
 /// {@endtemplate}
 /// {@macro pulumi_connect_get_queue_get_queue_args_doc}
-class GetQueueArgs {
+class const GetQueueArgs({
   /// Reference to the hosting Amazon Connect Instance
-  final pulumi.Input<String> instanceId;
+  required final pulumi.Input<String> instanceId,
+
   /// Returns information on a specific Queue by name
   ///
   /// &gt; **NOTE:** `instanceId` and one of either `name` or `queueId` is required.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Returns information on a specific Queue by Queue ID
-  final pulumi.Input<String?>? queueId;
+  final pulumi.Input<String?>? queueId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags assigned to the Queue.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetQueueArgs].
-  /// [instanceId] Reference to the hosting Amazon Connect Instance
-  /// [name] Returns information on a specific Queue by name
-  /// [queueId] Returns information on a specific Queue by Queue ID
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags assigned to the Queue.
-  const GetQueueArgs({
-    required this.instanceId,
-    this.name,
-    this.queueId,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceId': instanceId,
@@ -44,13 +34,16 @@ class GetQueueArgs {
     };
   }
 
-  factory GetQueueArgs.fromMap(Map<String, dynamic> map) {
-    return GetQueueArgs(
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queueId: (() { final guardedValue = map['queueId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      queueId: pulumi.decodeOptionalInput(map['queueId'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

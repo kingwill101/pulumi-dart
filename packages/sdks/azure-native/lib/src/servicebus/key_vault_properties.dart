@@ -1,45 +1,50 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_assigned_identity_properties.dart';
 
 /// Properties to configure keyVault Properties
-class KeyVaultProperties {
-  final pulumi.Input<UserAssignedIdentityProperties?>? identity;
+class const KeyVaultProperties({
+  final pulumi.Input<UserAssignedIdentityProperties?>? identity,
+
   /// Name of the Key from KeyVault
-  final pulumi.Input<String?>? keyName;
+  final pulumi.Input<String?>? keyName,
+
   /// Uri of KeyVault
-  final pulumi.Input<String?>? keyVaultUri;
+  final pulumi.Input<String?>? keyVaultUri,
+
   /// Version of KeyVault
-  final pulumi.Input<String?>? keyVersion;
-
-  /// Creates a new [KeyVaultProperties].
-  /// [identity] Optional.
-  /// [keyName] Name of the Key from KeyVault
-  /// [keyVaultUri] Uri of KeyVault
-  /// [keyVersion] Version of KeyVault
-  const KeyVaultProperties({
-    this.identity,
-    this.keyName,
-    this.keyVaultUri,
-    this.keyVersion,
-  });
-
+  final pulumi.Input<String?>? keyVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'identity': ?pulumi.Input.mapOptionalInputValue<UserAssignedIdentityProperties, Map<String, dynamic>>(identity, (value) => value.toMap()),
+      'identity':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserAssignedIdentityProperties,
+            Map<String, dynamic>
+          >(identity, (value) => value.toMap()),
       'keyName': ?keyName,
       'keyVaultUri': ?keyVaultUri,
       'keyVersion': ?keyVersion,
     };
   }
 
-  factory KeyVaultProperties.fromMap(Map<String, dynamic> map) {
-    return KeyVaultProperties(
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserAssignedIdentityProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      keyName: (() { final guardedValue = map['keyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultUri: (() { final guardedValue = map['keyVaultUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVersion: (() { final guardedValue = map['keyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identity: pulumi.decodeOptionalObjectInput(
+        map['identity'],
+        UserAssignedIdentityProperties.fromMap,
+      ),
+      keyName: pulumi.decodeOptionalInput(map['keyName'], pulumi.decodeString),
+      keyVaultUri: pulumi.decodeOptionalInput(
+        map['keyVaultUri'],
+        pulumi.decodeString,
+      ),
+      keyVersion: pulumi.decodeOptionalInput(
+        map['keyVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

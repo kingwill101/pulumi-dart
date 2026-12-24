@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLoadBalancerRandomSteering {
+class const GetLoadBalancerRandomSteering({
   /// The default weight for pools in the load balancer that are not specified in the poolWeights map.
-  final pulumi.Input<double> defaultWeight;
+  required final pulumi.Input<double> defaultWeight,
+
   /// A mapping of pool IDs to custom weights. The weight is relative to other pools in the load balancer.
-  final pulumi.Input<Map<String, double>> poolWeights;
-
-  /// Creates a new [GetLoadBalancerRandomSteering].
-  /// [defaultWeight] The default weight for pools in the load balancer that are not specified in the poolWeights map.
-  /// [poolWeights] A mapping of pool IDs to custom weights. The weight is relative to other pools in the load balancer.
-  const GetLoadBalancerRandomSteering({
-    required this.defaultWeight,
-    required this.poolWeights,
-  });
-
+  required final pulumi.Input<Map<String, double>> poolWeights,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultWeight': defaultWeight,
@@ -23,10 +16,16 @@ class GetLoadBalancerRandomSteering {
     };
   }
 
-  factory GetLoadBalancerRandomSteering.fromMap(Map<String, dynamic> map) {
-    return GetLoadBalancerRandomSteering(
-      defaultWeight: pulumi.Input.fromValue((map['defaultWeight'] as num).toDouble()),
-      poolWeights: pulumi.Input.fromValue((map['poolWeights'] as Map).cast<String, double>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultWeight: pulumi.decodeInput(
+        map['defaultWeight'],
+        pulumi.decodeNumber,
+      ),
+      poolWeights: pulumi.decodeInput(
+        map['poolWeights'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeNumber),
+      ),
     );
   }
 }

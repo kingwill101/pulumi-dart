@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SqlAvailabilityGroupStaticIPListenerPropertiesResponseIpV4AddressesAndMasks {
+class const SqlAvailabilityGroupStaticIPListenerPropertiesResponseIpV4AddressesAndMasks({
   /// IPV4 address
-  final pulumi.Input<String?>? ipAddress;
+  final pulumi.Input<String?>? ipAddress,
+
   /// IPV4 netmask
-  final pulumi.Input<String?>? mask;
-
-  /// Creates a new [SqlAvailabilityGroupStaticIPListenerPropertiesResponseIpV4AddressesAndMasks].
-  /// [ipAddress] IPV4 address
-  /// [mask] IPV4 netmask
-  const SqlAvailabilityGroupStaticIPListenerPropertiesResponseIpV4AddressesAndMasks({
-    this.ipAddress,
-    this.mask,
-  });
-
+  final pulumi.Input<String?>? mask,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ipAddress': ?ipAddress,
-      'mask': ?mask,
-    };
+    return <String, dynamic>{'ipAddress': ?ipAddress, 'mask': ?mask};
   }
 
-  factory SqlAvailabilityGroupStaticIPListenerPropertiesResponseIpV4AddressesAndMasks.fromMap(Map<String, dynamic> map) {
-    return SqlAvailabilityGroupStaticIPListenerPropertiesResponseIpV4AddressesAndMasks(
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mask: (() { final guardedValue = map['mask']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddress: pulumi.decodeOptionalInput(
+        map['ipAddress'],
+        pulumi.decodeString,
+      ),
+      mask: pulumi.decodeOptionalInput(map['mask'], pulumi.decodeString),
     );
   }
 }

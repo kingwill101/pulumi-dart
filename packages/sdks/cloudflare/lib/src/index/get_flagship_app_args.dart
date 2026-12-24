@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFlagshipApp.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_flagship_app_get_flagship_app_args_doc}
-class GetFlagshipAppArgs {
+class const GetFlagshipAppArgs({
   /// Cloudflare account ID that owns the Flagship app.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Flagship app ID returned when the app was created.
-  final pulumi.Input<String> appId;
-
-  /// Creates a new [GetFlagshipAppArgs].
-  /// [accountId] Cloudflare account ID that owns the Flagship app.
-  /// [appId] Flagship app ID returned when the app was created.
-  const GetFlagshipAppArgs({
-    required this.accountId,
-    required this.appId,
-  });
-
+  required final pulumi.Input<String> appId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-      'appId': appId,
-    };
+    return <String, dynamic>{'accountId': accountId, 'appId': appId};
   }
 
-  factory GetFlagshipAppArgs.fromMap(Map<String, dynamic> map) {
-    return GetFlagshipAppArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      appId: pulumi.Input.fromValue(map['appId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
     );
   }
 }

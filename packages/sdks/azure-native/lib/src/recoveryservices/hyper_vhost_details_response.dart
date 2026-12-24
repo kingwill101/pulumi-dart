@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Hyper-V host details.
-class HyperVHostDetailsResponse {
+class const HyperVHostDetailsResponse({
   /// The Hyper-V host Id.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The Mars agent version.
-  final pulumi.Input<String> marsAgentVersion;
+  required final pulumi.Input<String> marsAgentVersion,
+
   /// The Hyper-V host name.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [HyperVHostDetailsResponse].
-  /// [id] The Hyper-V host Id.
-  /// [marsAgentVersion] The Mars agent version.
-  /// [name] The Hyper-V host name.
-  const HyperVHostDetailsResponse({
-    required this.id,
-    required this.marsAgentVersion,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -29,11 +21,14 @@ class HyperVHostDetailsResponse {
     };
   }
 
-  factory HyperVHostDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return HyperVHostDetailsResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      marsAgentVersion: pulumi.Input.fromValue(map['marsAgentVersion'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      marsAgentVersion: pulumi.decodeInput(
+        map['marsAgentVersion'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

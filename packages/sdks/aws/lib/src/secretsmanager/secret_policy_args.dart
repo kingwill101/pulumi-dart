@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SecretPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_secretsmanager_secret_policy_secret_policy_args_doc}
-class SecretPolicyArgs {
+class const SecretPolicyArgs({
   /// Makes an optional API call to Zelkova to validate the Resource Policy to prevent broad access to your secret.
-  final pulumi.Input<bool?>? blockPublicPolicy;
+  final pulumi.Input<bool?>? blockPublicPolicy,
+
   /// Valid JSON document representing a [resource policy](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-based-policies.html). Unlike `aws.secretsmanager.Secret`, where `policy` can be set to `"{}"` to delete the policy, `"{}"` is not a valid policy since `policy` is required.
-  final pulumi.Input<String> policy;
+  required final pulumi.Input<String> policy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Secret ARN.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> secretArn;
-
-  /// Creates a new [SecretPolicyArgs].
-  /// [blockPublicPolicy] Makes an optional API call to Zelkova to validate the Resource Policy to prevent broad access to your secret.
-  /// [policy] Valid JSON document representing a [resource policy](https://docs.aws.amazon.com/secretsmanager/latest/userguide/auth-and-access_resource-based-policies.html). Unlike `aws.secretsmanager.Secret`, where `policy` can be set to `"{}"` to delete the policy, `"{}"` is not a valid policy since `policy` is required.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [secretArn] Secret ARN.
-  const SecretPolicyArgs({
-    this.blockPublicPolicy,
-    required this.policy,
-    this.region,
-    required this.secretArn,
-  });
-
+  required final pulumi.Input<String> secretArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'blockPublicPolicy': ?blockPublicPolicy,
@@ -39,12 +30,15 @@ class SecretPolicyArgs {
     };
   }
 
-  factory SecretPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return SecretPolicyArgs(
-      blockPublicPolicy: (() { final guardedValue = map['blockPublicPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      policy: pulumi.Input.fromValue(map['policy'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretArn: pulumi.Input.fromValue(map['secretArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      blockPublicPolicy: pulumi.decodeOptionalInput(
+        map['blockPublicPolicy'],
+        pulumi.decodeBool,
+      ),
+      policy: pulumi.decodeInput(map['policy'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      secretArn: pulumi.decodeInput(map['secretArn'], pulumi.decodeString),
     );
   }
 }

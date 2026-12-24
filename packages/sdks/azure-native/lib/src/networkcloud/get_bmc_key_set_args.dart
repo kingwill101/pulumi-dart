@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBmcKeySet.
 /// {@endtemplate}
 /// {@macro pulumi_networkcloud_get_bmc_key_set_args_doc}
-class GetBmcKeySetArgs {
+class const GetBmcKeySetArgs({
   /// The name of the baseboard management controller key set.
-  final pulumi.Input<String> bmcKeySetName;
+  required final pulumi.Input<String> bmcKeySetName,
+
   /// The name of the cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetBmcKeySetArgs].
-  /// [bmcKeySetName] The name of the baseboard management controller key set.
-  /// [clusterName] The name of the cluster.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetBmcKeySetArgs({
-    required this.bmcKeySetName,
-    required this.clusterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bmcKeySetName': bmcKeySetName,
@@ -32,11 +24,17 @@ class GetBmcKeySetArgs {
     };
   }
 
-  factory GetBmcKeySetArgs.fromMap(Map<String, dynamic> map) {
-    return GetBmcKeySetArgs(
-      bmcKeySetName: pulumi.Input.fromValue(map['bmcKeySetName'] as String),
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bmcKeySetName: pulumi.decodeInput(
+        map['bmcKeySetName'],
+        pulumi.decodeString,
+      ),
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

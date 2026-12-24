@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVcenterCredentials.
 /// {@endtemplate}
 /// {@macro pulumi_vmwareengine_get_vcenter_credentials_get_vcenter_credentials_args_doc}
-class GetVcenterCredentialsArgs {
+class const GetVcenterCredentialsArgs({
   /// The resource name of the private cloud which contains the Vcenter.
-  final pulumi.Input<String> parent;
-
-  /// Creates a new [GetVcenterCredentialsArgs].
-  /// [parent] The resource name of the private cloud which contains the Vcenter.
-  const GetVcenterCredentialsArgs({
-    required this.parent,
-  });
-
+  required final pulumi.Input<String> parent,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'parent': parent,
-    };
+    return <String, dynamic>{'parent': parent};
   }
 
-  factory GetVcenterCredentialsArgs.fromMap(Map<String, dynamic> map) {
-    return GetVcenterCredentialsArgs(
-      parent: pulumi.Input.fromValue(map['parent'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(parent: pulumi.decodeInput(map['parent'], pulumi.decodeString));
   }
 }

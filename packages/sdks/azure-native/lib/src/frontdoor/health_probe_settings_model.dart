@@ -6,16 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class HealthProbeSettingsModel {
   /// Whether to enable health probes to be made against backends defined under backendPools. Health probes can only be disabled if there is a single enabled backend in single enabled backend pool.
   final pulumi.Input<dynamic>? enabledState;
+
   /// Configures which HTTP method to use to probe the backends defined under backendPools.
   final pulumi.Input<dynamic>? healthProbeMethod;
+
   /// Resource ID.
   final pulumi.Input<String?>? id;
+
   /// The number of seconds between health probes.
   final pulumi.Input<int?>? intervalInSeconds;
+
   /// Resource name.
   final pulumi.Input<String?>? name;
+
   /// The path to use for the health probe. Default is /
   final pulumi.Input<String?>? path;
+
   /// Protocol scheme to use for this probe
   final pulumi.Input<dynamic>? protocol;
 
@@ -27,7 +33,7 @@ class HealthProbeSettingsModel {
   /// [name] Resource name.
   /// [path] The path to use for the health probe. Default is /
   /// [protocol] Protocol scheme to use for this probe
-  HealthProbeSettingsModel({
+  new({
     this.enabledState,
     pulumi.Input<dynamic>? healthProbeMethod,
     this.id,
@@ -49,15 +55,24 @@ class HealthProbeSettingsModel {
     };
   }
 
-  factory HealthProbeSettingsModel.fromMap(Map<String, dynamic> map) {
-    return HealthProbeSettingsModel(
-      enabledState: (() { final guardedValue = map['enabledState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      healthProbeMethod: (() { final guardedValue = map['healthProbeMethod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      intervalInSeconds: (() { final guardedValue = map['intervalInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      protocol: (() { final guardedValue = map['protocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabledState: pulumi.decodeOptionalInput(
+        map['enabledState'],
+        (value) => value,
+      ),
+      healthProbeMethod: pulumi.decodeOptionalInput(
+        map['healthProbeMethod'],
+        (value) => value,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      intervalInSeconds: pulumi.decodeOptionalInput(
+        map['intervalInSeconds'],
+        pulumi.decodeInt,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      protocol: pulumi.decodeOptionalInput(map['protocol'], (value) => value),
     );
   }
 }

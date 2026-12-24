@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Auto scaling settings.
-class Autoscale {
+class const Autoscale({
   /// Number of slots to be scaled when needed.
-  final pulumi.Input<String?>? maxSlots;
-
-  /// Creates a new [Autoscale].
-  /// [maxSlots] Number of slots to be scaled when needed.
-  const Autoscale({
-    this.maxSlots,
-  });
-
+  final pulumi.Input<String?>? maxSlots,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxSlots': ?maxSlots,
-    };
+    return <String, dynamic>{'maxSlots': ?maxSlots};
   }
 
-  factory Autoscale.fromMap(Map<String, dynamic> map) {
-    return Autoscale(
-      maxSlots: (() { final guardedValue = map['maxSlots']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxSlots: pulumi.decodeOptionalInput(
+        map['maxSlots'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

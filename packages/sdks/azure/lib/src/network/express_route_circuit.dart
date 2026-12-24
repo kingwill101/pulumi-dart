@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'express_route_circuit_args.dart';
 import 'express_route_circuit_sku.dart';
 import 'express_route_circuit_state.dart';
@@ -252,38 +253,52 @@ import 'express_route_circuit_state.dart';
 class ExpressRouteCircuit extends pulumi.CustomResource {
   /// Allow the circuit to interact with classic (RDFE) resources. Defaults to `false`.
   late final pulumi.Output<bool?> allowClassicOperations;
+
   /// The authorization key. This can be used to set up an ExpressRoute Circuit with an ExpressRoute Port from another subscription.
   late final pulumi.Output<String?> authorizationKey;
+
   /// The bandwidth in Gbps of the circuit being created on the Express Route Port.
   ///
   /// &gt; **Note:** The `expressRoutePortId` and the `bandwidthInGbps` should be set together and they conflict with `serviceProviderName`, `peeringLocation` and `bandwidthInMbps`.
   late final pulumi.Output<double?> bandwidthInGbps;
+
   /// The bandwidth in Mbps of the circuit being created on the Service Provider.
   ///
   /// &gt; **Note:** Once you increase your bandwidth, you will not be able to decrease it to its previous value.
   ///
   /// &gt; **Note:** The `serviceProviderName`, the `peeringLocation` and the `bandwidthInMbps` should be set together and they conflict with `expressRoutePortId` and `bandwidthInGbps`.
   late final pulumi.Output<int?> bandwidthInMbps;
+
   /// The ID of the Express Route Port this Express Route Circuit is based on. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> expressRoutePortId;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the ExpressRoute circuit. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the peering location and **not** the Azure resource location. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> peeringLocation;
+
   /// Enable [rate limiting](https://learn.microsoft.com/en-us/azure/expressroute/rate-limit) for the circuit. Only works with ExpressRoute Ports. Defaults to `false`.
   late final pulumi.Output<bool?> rateLimitingEnabled;
+
   /// The name of the resource group in which to create the ExpressRoute circuit. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The string needed by the service provider to provision the ExpressRoute circuit.
   late final pulumi.Output<String> serviceKey;
+
   /// The name of the ExpressRoute Service Provider. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> serviceProviderName;
+
   /// The ExpressRoute circuit provisioning state from your chosen service provider. Possible values are `NotProvisioned`, `Provisioning`, `Provisioned`, and `Deprovisioning`.
   late final pulumi.Output<String> serviceProviderProvisioningState;
+
   /// A `sku` block for the ExpressRoute circuit as documented below.
   late final pulumi.Output<ExpressRouteCircuitSku> sku;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -296,14 +311,17 @@ class ExpressRouteCircuit extends pulumi.CustomResource {
     ExpressRouteCircuitArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/expressRouteCircuit:ExpressRouteCircuit',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['authorizationKey', 'serviceKey'],
-        ) {
+         'azure:network/expressRouteCircuit:ExpressRouteCircuit',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['authorizationKey', 'serviceKey'],
+       ) {
     allowClassicOperations = registerOutput<bool?>('allowClassicOperations');
-    authorizationKey = registerOutput<String?>('authorizationKey', isSecret: true);
+    authorizationKey = registerOutput<String?>(
+      'authorizationKey',
+      isSecret: true,
+    );
     bandwidthInGbps = registerOutput<double?>('bandwidthInGbps');
     bandwidthInMbps = registerOutput<int?>('bandwidthInMbps');
     expressRoutePortId = registerOutput<String?>('expressRoutePortId');
@@ -314,9 +332,21 @@ class ExpressRouteCircuit extends pulumi.CustomResource {
     resourceGroupName = registerOutput<String>('resourceGroupName');
     serviceKey = registerOutput<String>('serviceKey', isSecret: true);
     serviceProviderName = registerOutput<String?>('serviceProviderName');
-    serviceProviderProvisioningState = registerOutput<String>('serviceProviderProvisioningState');
-    sku = registerOutput<ExpressRouteCircuitSku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExpressRouteCircuitSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceProviderProvisioningState = registerOutput<String>(
+      'serviceProviderProvisioningState',
+    );
+    sku = registerOutput<ExpressRouteCircuitSku>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExpressRouteCircuitSku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ExpressRouteCircuit] resource's state with the given [name] and [id].
@@ -338,13 +368,16 @@ class ExpressRouteCircuit extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/expressRouteCircuit:ExpressRouteCircuit',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/expressRouteCircuit:ExpressRouteCircuit',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowClassicOperations = registerOutput<bool?>('allowClassicOperations');
-    authorizationKey = registerOutput<String?>('authorizationKey', isSecret: true);
+    authorizationKey = registerOutput<String?>(
+      'authorizationKey',
+      isSecret: true,
+    );
     bandwidthInGbps = registerOutput<double?>('bandwidthInGbps');
     bandwidthInMbps = registerOutput<int?>('bandwidthInMbps');
     expressRoutePortId = registerOutput<String?>('expressRoutePortId');
@@ -355,9 +388,21 @@ class ExpressRouteCircuit extends pulumi.CustomResource {
     resourceGroupName = registerOutput<String>('resourceGroupName');
     serviceKey = registerOutput<String>('serviceKey', isSecret: true);
     serviceProviderName = registerOutput<String?>('serviceProviderName');
-    serviceProviderProvisioningState = registerOutput<String>('serviceProviderProvisioningState');
-    sku = registerOutput<ExpressRouteCircuitSku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExpressRouteCircuitSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceProviderProvisioningState = registerOutput<String>(
+      'serviceProviderProvisioningState',
+    );
+    sku = registerOutput<ExpressRouteCircuitSku>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExpressRouteCircuitSku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ExpressRouteCircuit] resource.
@@ -367,23 +412,38 @@ class ExpressRouteCircuit extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['authorizationKey', 'serviceKey'],
+        additionalSecretOutputs: const ['authorizationKey', 'serviceKey'],
         isResourceReference: true,
       ) {
     allowClassicOperations = registerOutput<bool?>('allowClassicOperations');
-    authorizationKey = registerOutput<String?>('authorizationKey', isSecret: true);
+    authorizationKey = registerOutput<String?>(
+      'authorizationKey',
+      isSecret: true,
+    );
     bandwidthInGbps = registerOutput<double?>('bandwidthInGbps');
     bandwidthInMbps = registerOutput<int?>('bandwidthInMbps');
     expressRoutePortId = registerOutput<String?>('expressRoutePortId');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     peeringLocation = registerOutput<String?>('peeringLocation');
     rateLimitingEnabled = registerOutput<bool?>('rateLimitingEnabled');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     serviceKey = registerOutput<String>('serviceKey', isSecret: true);
     serviceProviderName = registerOutput<String?>('serviceProviderName');
-    serviceProviderProvisioningState = registerOutput<String>('serviceProviderProvisioningState');
-    sku = registerOutput<ExpressRouteCircuitSku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExpressRouteCircuitSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceProviderProvisioningState = registerOutput<String>(
+      'serviceProviderProvisioningState',
+    );
+    sku = registerOutput<ExpressRouteCircuitSku>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExpressRouteCircuitSku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

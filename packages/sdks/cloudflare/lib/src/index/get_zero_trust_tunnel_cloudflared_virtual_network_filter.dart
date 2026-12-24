@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustTunnelCloudflaredVirtualNetworkFilter {
+class const GetZeroTrustTunnelCloudflaredVirtualNetworkFilter({
   /// UUID of the virtual network.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// If `true`, only include the default virtual network. If `false`, exclude the default virtual network. If empty, all virtual networks will be included.
-  final pulumi.Input<bool?>? isDefault;
+  final pulumi.Input<bool?>? isDefault,
+
   /// If `true`, only include the default virtual network. If `false`, exclude the default virtual network. If empty, all virtual networks will be included.
-  final pulumi.Input<bool?>? isDefaultNetwork;
+  final pulumi.Input<bool?>? isDefaultNetwork,
+
   /// If `true`, only include deleted virtual networks. If `false`, exclude deleted virtual networks. If empty, all virtual networks will be included.
-  final pulumi.Input<bool?>? isDeleted;
+  final pulumi.Input<bool?>? isDeleted,
+
   /// A user-friendly name for the virtual network.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [GetZeroTrustTunnelCloudflaredVirtualNetworkFilter].
-  /// [id] UUID of the virtual network.
-  /// [isDefault] If `true`, only include the default virtual network. If `false`, exclude the default virtual network. If empty, all virtual networks will be included.
-  /// [isDefaultNetwork] If `true`, only include the default virtual network. If `false`, exclude the default virtual network. If empty, all virtual networks will be included.
-  /// [isDeleted] If `true`, only include deleted virtual networks. If `false`, exclude deleted virtual networks. If empty, all virtual networks will be included.
-  /// [name] A user-friendly name for the virtual network.
-  const GetZeroTrustTunnelCloudflaredVirtualNetworkFilter({
-    this.id,
-    this.isDefault,
-    this.isDefaultNetwork,
-    this.isDeleted,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -38,13 +28,22 @@ class GetZeroTrustTunnelCloudflaredVirtualNetworkFilter {
     };
   }
 
-  factory GetZeroTrustTunnelCloudflaredVirtualNetworkFilter.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustTunnelCloudflaredVirtualNetworkFilter(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isDefault: (() { final guardedValue = map['isDefault']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isDefaultNetwork: (() { final guardedValue = map['isDefaultNetwork']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isDeleted: (() { final guardedValue = map['isDeleted']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      isDefault: pulumi.decodeOptionalInput(
+        map['isDefault'],
+        pulumi.decodeBool,
+      ),
+      isDefaultNetwork: pulumi.decodeOptionalInput(
+        map['isDefaultNetwork'],
+        pulumi.decodeBool,
+      ),
+      isDeleted: pulumi.decodeOptionalInput(
+        map['isDeleted'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

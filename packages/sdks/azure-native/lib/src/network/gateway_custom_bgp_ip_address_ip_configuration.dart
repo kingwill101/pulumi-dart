@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// GatewayCustomBgpIpAddressIpConfiguration for a virtual network gateway connection.
-class GatewayCustomBgpIpAddressIpConfiguration {
+class const GatewayCustomBgpIpAddressIpConfiguration({
   /// The custom BgpPeeringAddress which belongs to IpconfigurationId.
-  final pulumi.Input<String> customBgpIpAddress;
+  required final pulumi.Input<String> customBgpIpAddress,
+
   /// The IpconfigurationId of ipconfiguration which belongs to gateway.
-  final pulumi.Input<String> ipConfigurationId;
-
-  /// Creates a new [GatewayCustomBgpIpAddressIpConfiguration].
-  /// [customBgpIpAddress] The custom BgpPeeringAddress which belongs to IpconfigurationId.
-  /// [ipConfigurationId] The IpconfigurationId of ipconfiguration which belongs to gateway.
-  const GatewayCustomBgpIpAddressIpConfiguration({
-    required this.customBgpIpAddress,
-    required this.ipConfigurationId,
-  });
-
+  required final pulumi.Input<String> ipConfigurationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customBgpIpAddress': customBgpIpAddress,
@@ -24,10 +17,16 @@ class GatewayCustomBgpIpAddressIpConfiguration {
     };
   }
 
-  factory GatewayCustomBgpIpAddressIpConfiguration.fromMap(Map<String, dynamic> map) {
-    return GatewayCustomBgpIpAddressIpConfiguration(
-      customBgpIpAddress: pulumi.Input.fromValue(map['customBgpIpAddress'] as String),
-      ipConfigurationId: pulumi.Input.fromValue(map['ipConfigurationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customBgpIpAddress: pulumi.decodeInput(
+        map['customBgpIpAddress'],
+        pulumi.decodeString,
+      ),
+      ipConfigurationId: pulumi.decodeInput(
+        map['ipConfigurationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

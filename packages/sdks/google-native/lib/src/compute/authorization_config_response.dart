@@ -1,28 +1,37 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'rbac_policy_response.dart';
 
 /// [Deprecated] Authorization configuration provides service-level and method-level access control for a service. control for a service.
-class AuthorizationConfigResponse {
+class const AuthorizationConfigResponse({
   /// List of RbacPolicies.
-  final pulumi.Input<List<RbacPolicyResponse>> policies;
-
-  /// Creates a new [AuthorizationConfigResponse].
-  /// [policies] List of RbacPolicies.
-  const AuthorizationConfigResponse({
-    required this.policies,
-  });
-
+  required final pulumi.Input<List<RbacPolicyResponse>> policies,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'policies': pulumi.Input.mapInputValue<List<RbacPolicyResponse>, List<Map<String, dynamic>>>(policies, (value) => pulumi.Input.encodeList<RbacPolicyResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'policies':
+          pulumi.Input.mapInputValue<
+            List<RbacPolicyResponse>,
+            List<Map<String, dynamic>>
+          >(
+            policies,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RbacPolicyResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory AuthorizationConfigResponse.fromMap(Map<String, dynamic> map) {
-    return AuthorizationConfigResponse(
-      policies: pulumi.Input.fromValue(pulumi.Input.decodeList<RbacPolicyResponse>(map['policies']!, (value) => RbacPolicyResponse.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policies: pulumi.decodeInput(
+        map['policies'],
+        (value) => pulumi.decodeObjectList(value, RbacPolicyResponse.fromMap),
+      ),
     );
   }
 }

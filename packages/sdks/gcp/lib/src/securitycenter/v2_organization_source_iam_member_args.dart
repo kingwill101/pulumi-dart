@@ -1,14 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2_organization_source_iam_member_condition.dart';
 
 /// {@template pulumi_securitycenter_v2_organization_source_iam_member_v2_organization_source_iam_member_args_doc}
 /// The set of arguments for V2OrganizationSourceIamMember.
 /// {@endtemplate}
 /// {@macro pulumi_securitycenter_v2_organization_source_iam_member_v2_organization_source_iam_member_args_doc}
-class V2OrganizationSourceIamMemberArgs {
-  final pulumi.Input<V2OrganizationSourceIamMemberCondition?>? condition;
+class const V2OrganizationSourceIamMemberArgs({
+  final pulumi.Input<V2OrganizationSourceIamMemberCondition?>? condition,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -21,35 +23,28 @@ class V2OrganizationSourceIamMemberArgs {
   /// * **projectEditor:projectid**: Editors of the given project. For example, "projectEditor:my-example-project"
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **Federated identities**: One or more federated identities in a workload or workforce identity pool, workload running on GKE, etc. Refer to the [Principal identifiers documentation](https://cloud.google.com/iam/docs/principal-identifiers#allow) for examples of targets and valid configuration. For example, "principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/joe@example.com"
-  final pulumi.Input<String> member;
+  required final pulumi.Input<String> member,
+
   /// The organization whose Cloud Security Command Center the Source
   /// lives in.
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> organization;
+  required final pulumi.Input<String> organization,
+
   /// The role that should be applied. Only one
   /// `gcp.securitycenter.V2OrganizationSourceIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String> role;
+  required final pulumi.Input<String> role,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> source;
-
-  /// Creates a new [V2OrganizationSourceIamMemberArgs].
-  /// [condition] Optional.
-  /// [member] Identities that will be granted the privilege in `role`.
-  /// [organization] The organization whose Cloud Security Command Center the Source
-  /// [role] The role that should be applied. Only one
-  /// [source] Used to find the parent resource to bind the IAM policy to
-  const V2OrganizationSourceIamMemberArgs({
-    this.condition,
-    required this.member,
-    required this.organization,
-    required this.role,
-    required this.source,
-  });
-
+  required final pulumi.Input<String> source,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': ?pulumi.Input.mapOptionalInputValue<V2OrganizationSourceIamMemberCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            V2OrganizationSourceIamMemberCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'member': member,
       'organization': organization,
       'role': role,
@@ -57,13 +52,19 @@ class V2OrganizationSourceIamMemberArgs {
     };
   }
 
-  factory V2OrganizationSourceIamMemberArgs.fromMap(Map<String, dynamic> map) {
-    return V2OrganizationSourceIamMemberArgs(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(V2OrganizationSourceIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      member: pulumi.Input.fromValue(map['member'] as String),
-      organization: pulumi.Input.fromValue(map['organization'] as String),
-      role: pulumi.Input.fromValue(map['role'] as String),
-      source: pulumi.Input.fromValue(map['source'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        V2OrganizationSourceIamMemberCondition.fromMap,
+      ),
+      member: pulumi.decodeInput(map['member'], pulumi.decodeString),
+      organization: pulumi.decodeInput(
+        map['organization'],
+        pulumi.decodeString,
+      ),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
+      source: pulumi.decodeInput(map['source'], pulumi.decodeString),
     );
   }
 }

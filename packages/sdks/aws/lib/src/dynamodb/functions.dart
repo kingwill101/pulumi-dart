@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_backups_args.dart';
 import 'get_backups_result.dart';
 import 'get_table_args.dart';
@@ -132,11 +133,13 @@ pulumi.Output<GetBackupsResult> getBackupsOutput(
   GetBackupsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:dynamodb/getBackups:getBackups',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:dynamodb/getBackups:getBackups',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupsResult.fromMap);
 }
 
 /// Provides information about a DynamoDB table.
@@ -261,11 +264,13 @@ pulumi.Output<GetTableResult> getTableOutput(
   GetTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:dynamodb/getTable:getTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:dynamodb/getTable:getTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTableResult.fromMap);
 }
 
 /// Data source for retrieving a value from an AWS DynamoDB table.
@@ -446,11 +451,13 @@ pulumi.Output<GetTableItemResult> getTableItemOutput(
   GetTableItemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:dynamodb/getTableItem:getTableItem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTableItemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:dynamodb/getTableItem:getTableItem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTableItemResult.fromMap);
 }
 
 /// Returns a list of all AWS DynamoDB table names in a region.
@@ -581,9 +588,11 @@ pulumi.Output<GetTablesResult> getTablesOutput(
   GetTablesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:dynamodb/getTables:getTables',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTablesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:dynamodb/getTables:getTables',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTablesResult.fromMap);
 }

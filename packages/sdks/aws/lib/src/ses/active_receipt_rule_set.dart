@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'active_receipt_rule_set_args.dart';
 import 'active_receipt_rule_set_state.dart';
 
@@ -117,8 +118,10 @@ import 'active_receipt_rule_set_state.dart';
 class ActiveReceiptRuleSet extends pulumi.CustomResource {
   /// SES receipt rule set ARN.
   late final pulumi.Output<String> arn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Name of the rule set
   late final pulumi.Output<String> ruleSetName;
 
@@ -131,11 +134,11 @@ class ActiveReceiptRuleSet extends pulumi.CustomResource {
     ActiveReceiptRuleSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ses/activeReceiptRuleSet:ActiveReceiptRuleSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ses/activeReceiptRuleSet:ActiveReceiptRuleSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     region = registerOutput<String>('region');
     ruleSetName = registerOutput<String>('ruleSetName');
@@ -160,11 +163,11 @@ class ActiveReceiptRuleSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ses/activeReceiptRuleSet:ActiveReceiptRuleSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ses/activeReceiptRuleSet:ActiveReceiptRuleSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     region = registerOutput<String>('region');
     ruleSetName = registerOutput<String>('ruleSetName');

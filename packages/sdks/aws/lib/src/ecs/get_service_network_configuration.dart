@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceNetworkConfiguration {
+class const GetServiceNetworkConfiguration({
   /// Whether tasks receive public IP addresses
-  final pulumi.Input<bool> assignPublicIp;
+  required final pulumi.Input<bool> assignPublicIp,
+
   /// Security groups associated with tasks
-  final pulumi.Input<List<String>> securityGroups;
+  required final pulumi.Input<List<String>> securityGroups,
+
   /// Subnets associated with tasks
-  final pulumi.Input<List<String>> subnets;
-
-  /// Creates a new [GetServiceNetworkConfiguration].
-  /// [assignPublicIp] Whether tasks receive public IP addresses
-  /// [securityGroups] Security groups associated with tasks
-  /// [subnets] Subnets associated with tasks
-  const GetServiceNetworkConfiguration({
-    required this.assignPublicIp,
-    required this.securityGroups,
-    required this.subnets,
-  });
-
+  required final pulumi.Input<List<String>> subnets,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assignPublicIp': assignPublicIp,
@@ -28,11 +20,20 @@ class GetServiceNetworkConfiguration {
     };
   }
 
-  factory GetServiceNetworkConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetServiceNetworkConfiguration(
-      assignPublicIp: pulumi.Input.fromValue(map['assignPublicIp'] as bool),
-      securityGroups: pulumi.Input.fromValue((map['securityGroups'] as List).cast<String>()),
-      subnets: pulumi.Input.fromValue((map['subnets'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assignPublicIp: pulumi.decodeInput(
+        map['assignPublicIp'],
+        pulumi.decodeBool,
+      ),
+      securityGroups: pulumi.decodeInput(
+        map['securityGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnets: pulumi.decodeInput(
+        map['subnets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

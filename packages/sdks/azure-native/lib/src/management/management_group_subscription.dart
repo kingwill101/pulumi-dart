@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'descendant_parent_group_info_response.dart';
 import 'management_group_subscription_args.dart';
 import 'system_data_response.dart';
@@ -139,18 +140,25 @@ import 'system_data_response.dart';
 class ManagementGroupSubscription extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The friendly name of the subscription.
   late final pulumi.Output<String?> displayName;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The ID of the parent management group.
   late final pulumi.Output<DescendantParentGroupInfoResponse?> parent;
+
   /// The state of the subscription.
   late final pulumi.Output<String?> state;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The AAD Tenant ID associated with the subscription. For example, 00000000-0000-0000-0000-000000000000
   late final pulumi.Output<String?> tenant;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -163,17 +171,27 @@ class ManagementGroupSubscription extends pulumi.CustomResource {
     ManagementGroupSubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:management:ManagementGroupSubscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:management:ManagementGroupSubscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     displayName = registerOutput<String?>('displayName');
     this.name = registerOutput<String>('name');
-    parent = registerOutput<DescendantParentGroupInfoResponse?>('parent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DescendantParentGroupInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    parent = registerOutput<DescendantParentGroupInfoResponse?>(
+      'parent',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DescendantParentGroupInfoResponse.fromMap,
+      ),
+    );
     state = registerOutput<String?>('state');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     tenant = registerOutput<String?>('tenant');
     type = registerOutput<String>('type');
   }
@@ -189,10 +207,20 @@ class ManagementGroupSubscription extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     displayName = registerOutput<String?>('displayName');
-    this.name = registerOutput<String>('name');
-    parent = registerOutput<DescendantParentGroupInfoResponse?>('parent', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DescendantParentGroupInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    parent = registerOutput<DescendantParentGroupInfoResponse?>(
+      'parent',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DescendantParentGroupInfoResponse.fromMap,
+      ),
+    );
     state = registerOutput<String?>('state');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     tenant = registerOutput<String?>('tenant');
     type = registerOutput<String>('type');
   }

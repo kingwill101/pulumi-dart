@@ -1,28 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'status_response.dart';
 
 /// Further data for the failed state.
-class FailedDataResponse {
+class const FailedDataResponse({
   /// The error that caused the queued resource to enter the FAILED state.
-  final pulumi.Input<StatusResponse> error;
-
-  /// Creates a new [FailedDataResponse].
-  /// [error] The error that caused the queued resource to enter the FAILED state.
-  const FailedDataResponse({
-    required this.error,
-  });
-
+  required final pulumi.Input<StatusResponse> error,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'error': pulumi.Input.mapInputValue<StatusResponse, Map<String, dynamic>>(error, (value) => value.toMap()),
+      'error': pulumi.Input.mapInputValue<StatusResponse, Map<String, dynamic>>(
+        error,
+        (value) => value.toMap(),
+      ),
     };
   }
 
-  factory FailedDataResponse.fromMap(Map<String, dynamic> map) {
-    return FailedDataResponse(
-      error: pulumi.Input.fromValue(StatusResponse.fromMap((map['error']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      error: pulumi.decodeObjectInput(map['error'], StatusResponse.fromMap),
     );
   }
 }

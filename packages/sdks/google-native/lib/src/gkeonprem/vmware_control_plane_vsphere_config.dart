@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies control plane node config.
-class VmwareControlPlaneVsphereConfig {
+class const VmwareControlPlaneVsphereConfig({
   /// The Vsphere datastore used by the control plane Node.
-  final pulumi.Input<String?>? datastore;
+  final pulumi.Input<String?>? datastore,
+
   /// The Vsphere storage policy used by the control plane Node.
-  final pulumi.Input<String?>? storagePolicyName;
-
-  /// Creates a new [VmwareControlPlaneVsphereConfig].
-  /// [datastore] The Vsphere datastore used by the control plane Node.
-  /// [storagePolicyName] The Vsphere storage policy used by the control plane Node.
-  const VmwareControlPlaneVsphereConfig({
-    this.datastore,
-    this.storagePolicyName,
-  });
-
+  final pulumi.Input<String?>? storagePolicyName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datastore': ?datastore,
@@ -24,10 +17,16 @@ class VmwareControlPlaneVsphereConfig {
     };
   }
 
-  factory VmwareControlPlaneVsphereConfig.fromMap(Map<String, dynamic> map) {
-    return VmwareControlPlaneVsphereConfig(
-      datastore: (() { final guardedValue = map['datastore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storagePolicyName: (() { final guardedValue = map['storagePolicyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datastore: pulumi.decodeOptionalInput(
+        map['datastore'],
+        pulumi.decodeString,
+      ),
+      storagePolicyName: pulumi.decodeOptionalInput(
+        map['storagePolicyName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

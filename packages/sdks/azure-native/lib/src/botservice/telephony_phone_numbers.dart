@@ -3,52 +3,37 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A telephone number for the Telephony channel
-class TelephonyPhoneNumbers {
+class const TelephonyPhoneNumbers({
   /// The endpoint of ACS.
-  final pulumi.Input<String?>? acsEndpoint;
+  final pulumi.Input<String?>? acsEndpoint,
+
   /// The resource id of ACS.
-  final pulumi.Input<String?>? acsResourceId;
+  final pulumi.Input<String?>? acsResourceId,
+
   /// The secret of ACS.
-  final pulumi.Input<String?>? acsSecret;
+  final pulumi.Input<String?>? acsSecret,
+
   /// The service region of cognitive service.
-  final pulumi.Input<String?>? cognitiveServiceRegion;
+  final pulumi.Input<String?>? cognitiveServiceRegion,
+
   /// The resource id of cognitive service.
-  final pulumi.Input<String?>? cognitiveServiceResourceId;
+  final pulumi.Input<String?>? cognitiveServiceResourceId,
+
   /// The subscription key of cognitive service.
-  final pulumi.Input<String?>? cognitiveServiceSubscriptionKey;
+  final pulumi.Input<String?>? cognitiveServiceSubscriptionKey,
+
   /// The default locale of the phone number.
-  final pulumi.Input<String?>? defaultLocale;
+  final pulumi.Input<String?>? defaultLocale,
+
   /// The element id.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Optional Property that will determine the offering type of the phone.
-  final pulumi.Input<String?>? offerType;
+  final pulumi.Input<String?>? offerType,
+
   /// The phone number.
-  final pulumi.Input<String?>? phoneNumber;
-
-  /// Creates a new [TelephonyPhoneNumbers].
-  /// [acsEndpoint] The endpoint of ACS.
-  /// [acsResourceId] The resource id of ACS.
-  /// [acsSecret] The secret of ACS.
-  /// [cognitiveServiceRegion] The service region of cognitive service.
-  /// [cognitiveServiceResourceId] The resource id of cognitive service.
-  /// [cognitiveServiceSubscriptionKey] The subscription key of cognitive service.
-  /// [defaultLocale] The default locale of the phone number.
-  /// [id] The element id.
-  /// [offerType] Optional Property that will determine the offering type of the phone.
-  /// [phoneNumber] The phone number.
-  const TelephonyPhoneNumbers({
-    this.acsEndpoint,
-    this.acsResourceId,
-    this.acsSecret,
-    this.cognitiveServiceRegion,
-    this.cognitiveServiceResourceId,
-    this.cognitiveServiceSubscriptionKey,
-    this.defaultLocale,
-    this.id,
-    this.offerType,
-    this.phoneNumber,
-  });
-
+  final pulumi.Input<String?>? phoneNumber,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acsEndpoint': ?acsEndpoint,
@@ -64,18 +49,45 @@ class TelephonyPhoneNumbers {
     };
   }
 
-  factory TelephonyPhoneNumbers.fromMap(Map<String, dynamic> map) {
-    return TelephonyPhoneNumbers(
-      acsEndpoint: (() { final guardedValue = map['acsEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      acsResourceId: (() { final guardedValue = map['acsResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      acsSecret: (() { final guardedValue = map['acsSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cognitiveServiceRegion: (() { final guardedValue = map['cognitiveServiceRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cognitiveServiceResourceId: (() { final guardedValue = map['cognitiveServiceResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cognitiveServiceSubscriptionKey: (() { final guardedValue = map['cognitiveServiceSubscriptionKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      defaultLocale: (() { final guardedValue = map['defaultLocale']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      offerType: (() { final guardedValue = map['offerType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      phoneNumber: (() { final guardedValue = map['phoneNumber']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acsEndpoint: pulumi.decodeOptionalInput(
+        map['acsEndpoint'],
+        pulumi.decodeString,
+      ),
+      acsResourceId: pulumi.decodeOptionalInput(
+        map['acsResourceId'],
+        pulumi.decodeString,
+      ),
+      acsSecret: pulumi.decodeOptionalInput(
+        map['acsSecret'],
+        pulumi.decodeString,
+      ),
+      cognitiveServiceRegion: pulumi.decodeOptionalInput(
+        map['cognitiveServiceRegion'],
+        pulumi.decodeString,
+      ),
+      cognitiveServiceResourceId: pulumi.decodeOptionalInput(
+        map['cognitiveServiceResourceId'],
+        pulumi.decodeString,
+      ),
+      cognitiveServiceSubscriptionKey: pulumi.decodeOptionalInput(
+        map['cognitiveServiceSubscriptionKey'],
+        pulumi.decodeString,
+      ),
+      defaultLocale: pulumi.decodeOptionalInput(
+        map['defaultLocale'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      offerType: pulumi.decodeOptionalInput(
+        map['offerType'],
+        pulumi.decodeString,
+      ),
+      phoneNumber: pulumi.decodeOptionalInput(
+        map['phoneNumber'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

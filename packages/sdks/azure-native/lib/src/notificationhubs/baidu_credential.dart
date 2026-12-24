@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Description of a NotificationHub BaiduCredential.
-class BaiduCredential {
+class const BaiduCredential({
   /// Gets or sets baidu Api Key.
-  final pulumi.Input<String> baiduApiKey;
+  required final pulumi.Input<String> baiduApiKey,
+
   /// Gets or sets baidu Endpoint.
-  final pulumi.Input<String> baiduEndPoint;
+  required final pulumi.Input<String> baiduEndPoint,
+
   /// Gets or sets baidu Secret Key
-  final pulumi.Input<String> baiduSecretKey;
-
-  /// Creates a new [BaiduCredential].
-  /// [baiduApiKey] Gets or sets baidu Api Key.
-  /// [baiduEndPoint] Gets or sets baidu Endpoint.
-  /// [baiduSecretKey] Gets or sets baidu Secret Key
-  const BaiduCredential({
-    required this.baiduApiKey,
-    required this.baiduEndPoint,
-    required this.baiduSecretKey,
-  });
-
+  required final pulumi.Input<String> baiduSecretKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'baiduApiKey': baiduApiKey,
@@ -29,11 +21,17 @@ class BaiduCredential {
     };
   }
 
-  factory BaiduCredential.fromMap(Map<String, dynamic> map) {
-    return BaiduCredential(
-      baiduApiKey: pulumi.Input.fromValue(map['baiduApiKey'] as String),
-      baiduEndPoint: pulumi.Input.fromValue(map['baiduEndPoint'] as String),
-      baiduSecretKey: pulumi.Input.fromValue(map['baiduSecretKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      baiduApiKey: pulumi.decodeInput(map['baiduApiKey'], pulumi.decodeString),
+      baiduEndPoint: pulumi.decodeInput(
+        map['baiduEndPoint'],
+        pulumi.decodeString,
+      ),
+      baiduSecretKey: pulumi.decodeInput(
+        map['baiduSecretKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

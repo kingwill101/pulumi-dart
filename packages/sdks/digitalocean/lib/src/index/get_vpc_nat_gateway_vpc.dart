@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVpcNatGatewayVpc {
+class const GetVpcNatGatewayVpc({
   /// Indicates if this is the default VPC NAT Gateway in the VPC
-  final pulumi.Input<bool> defaultGateway;
+  required final pulumi.Input<bool> defaultGateway,
+
   /// Gateway IP of the VPC NAT Gateway
-  final pulumi.Input<String> gatewayIp;
+  required final pulumi.Input<String> gatewayIp,
+
   /// ID of the ingress subnet in the VPC
-  final pulumi.Input<String> subnetUuid;
+  required final pulumi.Input<String> subnetUuid,
+
   /// ID of the ingress VPC
-  final pulumi.Input<String> vpcUuid;
-
-  /// Creates a new [GetVpcNatGatewayVpc].
-  /// [defaultGateway] Indicates if this is the default VPC NAT Gateway in the VPC
-  /// [gatewayIp] Gateway IP of the VPC NAT Gateway
-  /// [subnetUuid] ID of the ingress subnet in the VPC
-  /// [vpcUuid] ID of the ingress VPC
-  const GetVpcNatGatewayVpc({
-    required this.defaultGateway,
-    required this.gatewayIp,
-    required this.subnetUuid,
-    required this.vpcUuid,
-  });
-
+  required final pulumi.Input<String> vpcUuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultGateway': defaultGateway,
@@ -33,12 +24,15 @@ class GetVpcNatGatewayVpc {
     };
   }
 
-  factory GetVpcNatGatewayVpc.fromMap(Map<String, dynamic> map) {
-    return GetVpcNatGatewayVpc(
-      defaultGateway: pulumi.Input.fromValue(map['defaultGateway'] as bool),
-      gatewayIp: pulumi.Input.fromValue(map['gatewayIp'] as String),
-      subnetUuid: pulumi.Input.fromValue(map['subnetUuid'] as String),
-      vpcUuid: pulumi.Input.fromValue(map['vpcUuid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultGateway: pulumi.decodeInput(
+        map['defaultGateway'],
+        pulumi.decodeBool,
+      ),
+      gatewayIp: pulumi.decodeInput(map['gatewayIp'], pulumi.decodeString),
+      subnetUuid: pulumi.decodeInput(map['subnetUuid'], pulumi.decodeString),
+      vpcUuid: pulumi.decodeInput(map['vpcUuid'], pulumi.decodeString),
     );
   }
 }

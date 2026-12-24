@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Hourly Schedule properties used to create NetApp snapshot policy
-class ElasticSnapshotPolicyHourlyScheduleResponse {
+class const ElasticSnapshotPolicyHourlyScheduleResponse({
   /// Indicates which minute snapshot should be taken
-  final pulumi.Input<int?>? minute;
+  final pulumi.Input<int?>? minute,
+
   /// Hourly snapshot count to keep
-  final pulumi.Input<int?>? snapshotsToKeep;
-
-  /// Creates a new [ElasticSnapshotPolicyHourlyScheduleResponse].
-  /// [minute] Indicates which minute snapshot should be taken
-  /// [snapshotsToKeep] Hourly snapshot count to keep
-  const ElasticSnapshotPolicyHourlyScheduleResponse({
-    this.minute,
-    this.snapshotsToKeep,
-  });
-
+  final pulumi.Input<int?>? snapshotsToKeep,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'minute': ?minute,
@@ -24,10 +17,13 @@ class ElasticSnapshotPolicyHourlyScheduleResponse {
     };
   }
 
-  factory ElasticSnapshotPolicyHourlyScheduleResponse.fromMap(Map<String, dynamic> map) {
-    return ElasticSnapshotPolicyHourlyScheduleResponse(
-      minute: (() { final guardedValue = map['minute']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      snapshotsToKeep: (() { final guardedValue = map['snapshotsToKeep']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      minute: pulumi.decodeOptionalInput(map['minute'], pulumi.decodeInt),
+      snapshotsToKeep: pulumi.decodeOptionalInput(
+        map['snapshotsToKeep'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

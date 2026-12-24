@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'xss_match_set_args.dart';
 import 'xss_match_set_state.dart';
 import 'xss_match_set_xss_match_tuple.dart';
@@ -217,8 +218,10 @@ import 'xss_match_set_xss_match_tuple.dart';
 class XssMatchSet extends pulumi.CustomResource {
   /// Name of the set.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Parts of web requests that you want to inspect for cross-site scripting attacks. See `xssMatchTuple` Block below for details.
   late final pulumi.Output<List<XssMatchSetXssMatchTuple>?> xssMatchTuples;
 
@@ -231,14 +234,21 @@ class XssMatchSet extends pulumi.CustomResource {
     XssMatchSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafregional/xssMatchSet:XssMatchSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:wafregional/xssMatchSet:XssMatchSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    xssMatchTuples = registerOutput<List<XssMatchSetXssMatchTuple>?>('xssMatchTuples', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<XssMatchSetXssMatchTuple>(guardedValue, (value) => XssMatchSetXssMatchTuple.fromMap((value as Map).cast<String, dynamic>())); });
+    xssMatchTuples = registerOutput<List<XssMatchSetXssMatchTuple>?>(
+      'xssMatchTuples',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, XssMatchSetXssMatchTuple.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [XssMatchSet] resource's state with the given [name] and [id].
@@ -260,14 +270,21 @@ class XssMatchSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafregional/xssMatchSet:XssMatchSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:wafregional/xssMatchSet:XssMatchSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    xssMatchTuples = registerOutput<List<XssMatchSetXssMatchTuple>?>('xssMatchTuples', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<XssMatchSetXssMatchTuple>(guardedValue, (value) => XssMatchSetXssMatchTuple.fromMap((value as Map).cast<String, dynamic>())); });
+    xssMatchTuples = registerOutput<List<XssMatchSetXssMatchTuple>?>(
+      'xssMatchTuples',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, XssMatchSetXssMatchTuple.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [XssMatchSet] resource.
@@ -279,8 +296,15 @@ class XssMatchSet extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    xssMatchTuples = registerOutput<List<XssMatchSetXssMatchTuple>?>('xssMatchTuples', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<XssMatchSetXssMatchTuple>(guardedValue, (value) => XssMatchSetXssMatchTuple.fromMap((value as Map).cast<String, dynamic>())); });
+    xssMatchTuples = registerOutput<List<XssMatchSetXssMatchTuple>?>(
+      'xssMatchTuples',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, XssMatchSetXssMatchTuple.fromMap),
+      ),
+    );
   }
 }

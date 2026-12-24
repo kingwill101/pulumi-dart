@@ -1,45 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getManagedInstanceAdministrator.
-class GetManagedInstanceAdministratorResult {
+class const GetManagedInstanceAdministratorResult({
   /// Type of the managed instance administrator.
-  final String? administratorType;
+  final String? administratorType,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Login name of the managed instance administrator.
-  final String? login;
+  final String? login,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// SID (object ID) of the managed instance administrator.
-  final String? sid;
+  final String? sid,
+
   /// Tenant ID of the managed instance administrator.
-  final String? tenantId;
+  final String? tenantId,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetManagedInstanceAdministratorResult].
-  /// [administratorType] Type of the managed instance administrator.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] Resource ID.
-  /// [login] Login name of the managed instance administrator.
-  /// [name] Resource name.
-  /// [sid] SID (object ID) of the managed instance administrator.
-  /// [tenantId] Tenant ID of the managed instance administrator.
-  /// [type] Resource type.
-  const GetManagedInstanceAdministratorResult({
-    this.administratorType,
-    this.azureApiVersion,
-    this.id,
-    this.login,
-    this.name,
-    this.sid,
-    this.tenantId,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'administratorType': ?administratorType,
@@ -53,16 +41,22 @@ class GetManagedInstanceAdministratorResult {
     };
   }
 
-  factory GetManagedInstanceAdministratorResult.fromMap(Map<String, dynamic> map) {
-    return GetManagedInstanceAdministratorResult(
-      administratorType: (() { final guardedValue = map['administratorType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      login: (() { final guardedValue = map['login']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sid: (() { final guardedValue = map['sid']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      administratorType: pulumi.decodeOptional(
+        map['administratorType'],
+        pulumi.decodeString,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      login: pulumi.decodeOptional(map['login'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      sid: pulumi.decodeOptional(map['sid'], pulumi.decodeString),
+      tenantId: pulumi.decodeOptional(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'r2_bucket_sippy_args.dart';
 import 'r2_bucket_sippy_destination.dart';
 import 'r2_bucket_sippy_source.dart';
@@ -215,14 +216,19 @@ import 'r2_bucket_sippy_state.dart';
 class R2BucketSippy extends pulumi.CustomResource {
   /// Cloudflare account ID that owns the R2 resource.
   late final pulumi.Output<String> accountId;
+
   /// Name of the bucket.
   late final pulumi.Output<String> bucketName;
+
   /// R2 bucket to copy objects to.
   late final pulumi.Output<R2BucketSippyDestination?> destination;
+
   /// State of Sippy for this bucket.
   late final pulumi.Output<bool> enabled;
+
   /// Jurisdiction of the bucket
   late final pulumi.Output<String> jurisdiction;
+
   /// AWS S3 bucket to copy objects from.
   late final pulumi.Output<R2BucketSippySource?> source;
 
@@ -235,17 +241,25 @@ class R2BucketSippy extends pulumi.CustomResource {
     R2BucketSippyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/r2BucketSippy:R2BucketSippy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/r2BucketSippy:R2BucketSippy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     bucketName = registerOutput<String>('bucketName');
-    destination = registerOutput<R2BucketSippyDestination?>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return R2BucketSippyDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destination = registerOutput<R2BucketSippyDestination?>(
+      'destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, R2BucketSippyDestination.fromMap),
+    );
     enabled = registerOutput<bool>('enabled');
     jurisdiction = registerOutput<String>('jurisdiction');
-    source = registerOutput<R2BucketSippySource?>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return R2BucketSippySource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<R2BucketSippySource?>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, R2BucketSippySource.fromMap),
+    );
   }
 
   /// Gets an existing [R2BucketSippy] resource's state with the given [name] and [id].
@@ -267,17 +281,25 @@ class R2BucketSippy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/r2BucketSippy:R2BucketSippy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/r2BucketSippy:R2BucketSippy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     bucketName = registerOutput<String>('bucketName');
-    destination = registerOutput<R2BucketSippyDestination?>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return R2BucketSippyDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destination = registerOutput<R2BucketSippyDestination?>(
+      'destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, R2BucketSippyDestination.fromMap),
+    );
     enabled = registerOutput<bool>('enabled');
     jurisdiction = registerOutput<String>('jurisdiction');
-    source = registerOutput<R2BucketSippySource?>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return R2BucketSippySource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<R2BucketSippySource?>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, R2BucketSippySource.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [R2BucketSippy] resource.
@@ -291,9 +313,17 @@ class R2BucketSippy extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     bucketName = registerOutput<String>('bucketName');
-    destination = registerOutput<R2BucketSippyDestination?>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return R2BucketSippyDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    destination = registerOutput<R2BucketSippyDestination?>(
+      'destination',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, R2BucketSippyDestination.fromMap),
+    );
     enabled = registerOutput<bool>('enabled');
     jurisdiction = registerOutput<String>('jurisdiction');
-    source = registerOutput<R2BucketSippySource?>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return R2BucketSippySource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<R2BucketSippySource?>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, R2BucketSippySource.fromMap),
+    );
   }
 }

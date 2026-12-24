@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTableGlobalSecondaryIndexOnDemandThroughput {
-  final pulumi.Input<int> maxReadRequestUnits;
-  final pulumi.Input<int> maxWriteRequestUnits;
-
-  /// Creates a new [GetTableGlobalSecondaryIndexOnDemandThroughput].
-  /// [maxReadRequestUnits] Required.
-  /// [maxWriteRequestUnits] Required.
-  const GetTableGlobalSecondaryIndexOnDemandThroughput({
-    required this.maxReadRequestUnits,
-    required this.maxWriteRequestUnits,
-  });
-
+class const GetTableGlobalSecondaryIndexOnDemandThroughput({
+  required final pulumi.Input<int> maxReadRequestUnits,
+  required final pulumi.Input<int> maxWriteRequestUnits,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxReadRequestUnits': maxReadRequestUnits,
@@ -21,10 +13,16 @@ class GetTableGlobalSecondaryIndexOnDemandThroughput {
     };
   }
 
-  factory GetTableGlobalSecondaryIndexOnDemandThroughput.fromMap(Map<String, dynamic> map) {
-    return GetTableGlobalSecondaryIndexOnDemandThroughput(
-      maxReadRequestUnits: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxReadRequestUnits'])),
-      maxWriteRequestUnits: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxWriteRequestUnits'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxReadRequestUnits: pulumi.decodeInput(
+        map['maxReadRequestUnits'],
+        pulumi.decodeInt,
+      ),
+      maxWriteRequestUnits: pulumi.decodeInput(
+        map['maxWriteRequestUnits'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

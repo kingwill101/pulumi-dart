@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for buildAllowPermissions.
 /// {@endtemplate}
 /// {@macro pulumi_index_build_allow_permissions_args_doc}
-class BuildAllowPermissionsArgs {
+class const BuildAllowPermissionsArgs({
   /// The set of scopes to grant globally (e.g. `stack:read`, `environment:open`, `organization:billingManager`). Discover valid scope names via the `getOrganizationRoleScopes` data source.
-  final pulumi.Input<List<String>> permissions;
-
-  /// Creates a new [BuildAllowPermissionsArgs].
-  /// [permissions] The set of scopes to grant globally (e.g. `stack:read`, `environment:open`, `organization:billingManager`). Discover valid scope names via the `getOrganizationRoleScopes` data source.
-  const BuildAllowPermissionsArgs({
-    required this.permissions,
-  });
-
+  required final pulumi.Input<List<String>> permissions,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'permissions': permissions,
-    };
+    return <String, dynamic>{'permissions': permissions};
   }
 
-  factory BuildAllowPermissionsArgs.fromMap(Map<String, dynamic> map) {
-    return BuildAllowPermissionsArgs(
-      permissions: pulumi.Input.fromValue((map['permissions'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      permissions: pulumi.decodeInput(
+        map['permissions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

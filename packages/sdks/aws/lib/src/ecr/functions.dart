@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_authorization_token_args.dart';
 import 'get_authorization_token_result.dart';
 import 'get_credentials_args.dart';
@@ -130,11 +131,13 @@ pulumi.Output<GetAuthorizationTokenResult> getAuthorizationTokenOutput(
   GetAuthorizationTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ecr/getAuthorizationToken:getAuthorizationToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthorizationTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ecr/getAuthorizationToken:getAuthorizationToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthorizationTokenResult.fromMap);
 }
 
 /// [args] Arguments passed to this invoke. {@macro pulumi_ecr_get_credentials_get_credentials_args_doc}
@@ -156,11 +159,13 @@ pulumi.Output<GetCredentialsResult> getCredentialsOutput(
   GetCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ecr/getCredentials:getCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ecr/getCredentials:getCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCredentialsResult.fromMap);
 }
 
 /// The ECR Image data source allows the details of an image with a particular tag or digest to be retrieved.
@@ -292,11 +297,13 @@ pulumi.Output<GetImageResult> getImageOutput(
   GetImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ecr/getImage:getImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ecr/getImage:getImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImageResult.fromMap);
 }
 
 /// The ECR Images data source allows the list of images in a specified repository to be retrieved.
@@ -389,11 +396,13 @@ pulumi.Output<GetImagesResult> getImagesOutput(
   GetImagesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ecr/getImages:getImages',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImagesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ecr/getImages:getImages',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImagesResult.fromMap);
 }
 
 /// Generates an ECR lifecycle policy document in JSON format. Can be used with resources such as the `aws.ecr.LifecyclePolicy` resource.
@@ -634,15 +643,18 @@ Future<GetLifecyclePolicyDocumentResult> getLifecyclePolicyDocument(
   return GetLifecyclePolicyDocumentResult.fromMap(result);
 }
 
-pulumi.Output<GetLifecyclePolicyDocumentResult> getLifecyclePolicyDocumentOutput(
+pulumi.Output<GetLifecyclePolicyDocumentResult>
+getLifecyclePolicyDocumentOutput(
   GetLifecyclePolicyDocumentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ecr/getLifecyclePolicyDocument:getLifecyclePolicyDocument',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLifecyclePolicyDocumentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ecr/getLifecyclePolicyDocument:getLifecyclePolicyDocument',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLifecyclePolicyDocumentResult.fromMap);
 }
 
 /// The ECR Pull Through Cache Rule data source allows the upstream registry URL and registry ID to be retrieved for a Pull Through Cache Rule.
@@ -767,11 +779,13 @@ pulumi.Output<GetPullThroughCacheRuleResult> getPullThroughCacheRuleOutput(
   GetPullThroughCacheRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ecr/getPullThroughCacheRule:getPullThroughCacheRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPullThroughCacheRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ecr/getPullThroughCacheRule:getPullThroughCacheRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPullThroughCacheRuleResult.fromMap);
 }
 
 /// Data source for providing information on AWS ECR (Elastic Container Registry) Repositories.
@@ -888,11 +902,13 @@ pulumi.Output<GetRepositoriesResult> getRepositoriesOutput(
   GetRepositoriesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ecr/getRepositories:getRepositories',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoriesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ecr/getRepositories:getRepositories',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoriesResult.fromMap);
 }
 
 /// The ECR Repository data source allows the ARN, Repository URI and Registry ID to be retrieved for an ECR repository.
@@ -1017,11 +1033,13 @@ pulumi.Output<GetRepositoryResult> getRepositoryOutput(
   GetRepositoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ecr/getRepository:getRepository',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ecr/getRepository:getRepository',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoryResult.fromMap);
 }
 
 /// The ECR Repository Creation Template data source allows the template details to be retrieved for a Repository Creation Template.
@@ -1142,13 +1160,16 @@ Future<GetRepositoryCreationTemplateResult> getRepositoryCreationTemplate(
   return GetRepositoryCreationTemplateResult.fromMap(result);
 }
 
-pulumi.Output<GetRepositoryCreationTemplateResult> getRepositoryCreationTemplateOutput(
+pulumi.Output<GetRepositoryCreationTemplateResult>
+getRepositoryCreationTemplateOutput(
   GetRepositoryCreationTemplateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ecr/getRepositoryCreationTemplate:getRepositoryCreationTemplate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRepositoryCreationTemplateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ecr/getRepositoryCreationTemplate:getRepositoryCreationTemplate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRepositoryCreationTemplateResult.fromMap);
 }

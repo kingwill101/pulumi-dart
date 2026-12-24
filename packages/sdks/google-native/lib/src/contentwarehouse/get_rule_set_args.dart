@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRuleSet.
 /// {@endtemplate}
 /// {@macro pulumi_contentwarehouse_v1_get_rule_set_args_doc}
-class GetRuleSetArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> ruleSetId;
-
-  /// Creates a new [GetRuleSetArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [ruleSetId] Required.
-  const GetRuleSetArgs({
-    required this.location,
-    this.project,
-    required this.ruleSetId,
-  });
-
+class const GetRuleSetArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> ruleSetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetRuleSetArgs {
     };
   }
 
-  factory GetRuleSetArgs.fromMap(Map<String, dynamic> map) {
-    return GetRuleSetArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ruleSetId: pulumi.Input.fromValue(map['ruleSetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      ruleSetId: pulumi.decodeInput(map['ruleSetId'], pulumi.decodeString),
     );
   }
 }

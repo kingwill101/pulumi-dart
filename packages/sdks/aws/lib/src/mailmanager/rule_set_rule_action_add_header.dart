@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleSetRuleActionAddHeader {
+class const RuleSetRuleActionAddHeader({
   /// Header name. Must begin with `X-`.
-  final pulumi.Input<String> headerName;
+  required final pulumi.Input<String> headerName,
+
   /// Header value.
-  final pulumi.Input<String> headerValue;
-
-  /// Creates a new [RuleSetRuleActionAddHeader].
-  /// [headerName] Header name. Must begin with `X-`.
-  /// [headerValue] Header value.
-  const RuleSetRuleActionAddHeader({
-    required this.headerName,
-    required this.headerValue,
-  });
-
+  required final pulumi.Input<String> headerValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headerName': headerName,
@@ -23,10 +16,10 @@ class RuleSetRuleActionAddHeader {
     };
   }
 
-  factory RuleSetRuleActionAddHeader.fromMap(Map<String, dynamic> map) {
-    return RuleSetRuleActionAddHeader(
-      headerName: pulumi.Input.fromValue(map['headerName'] as String),
-      headerValue: pulumi.Input.fromValue(map['headerValue'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerName: pulumi.decodeInput(map['headerName'], pulumi.decodeString),
+      headerValue: pulumi.decodeInput(map['headerValue'], pulumi.decodeString),
     );
   }
 }

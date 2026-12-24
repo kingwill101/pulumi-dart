@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'occurence_args.dart';
 import 'occurence_attestation.dart';
 import 'occurence_state.dart';
@@ -540,8 +541,10 @@ class Occurence extends pulumi.CustomResource {
   /// which authority this attestation was intended to sign.
   /// Structure is documented below.
   late final pulumi.Output<OccurenceAttestation> attestation;
+
   /// The time when the repository was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -549,25 +552,32 @@ class Occurence extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The note kind which explicitly denotes which of the occurrence
   /// details are specified. This field can be used as a filter in list
   /// requests.
   late final pulumi.Output<String> kind;
+
   /// The name of the occurrence.
   late final pulumi.Output<String> name;
+
   /// The analysis note associated with this occurrence, in the form of
   /// projects/[PROJECT]/notes/[NOTE_ID]. This field can be used as a
   /// filter in list requests.
   late final pulumi.Output<String> noteName;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// A description of actions that can be taken to remedy the note.
   late final pulumi.Output<String?> remediation;
+
   /// Required. Immutable. A URI that represents the resource for which
   /// the occurrence applies. For example,
   /// https://gcr.io/project/image@sha256:123abc for a Docker image.
   late final pulumi.Output<String> resourceUri;
+
   /// The time when the repository was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -580,12 +590,16 @@ class Occurence extends pulumi.CustomResource {
     OccurenceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:containeranalysis/occurence:Occurence',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    attestation = registerOutput<OccurenceAttestation>('attestation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OccurenceAttestation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:containeranalysis/occurence:Occurence',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    attestation = registerOutput<OccurenceAttestation>(
+      'attestation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OccurenceAttestation.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     kind = registerOutput<String>('kind');
@@ -616,12 +630,16 @@ class Occurence extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:containeranalysis/occurence:Occurence',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    attestation = registerOutput<OccurenceAttestation>('attestation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OccurenceAttestation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:containeranalysis/occurence:Occurence',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    attestation = registerOutput<OccurenceAttestation>(
+      'attestation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OccurenceAttestation.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     kind = registerOutput<String>('kind');
@@ -642,11 +660,15 @@ class Occurence extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    attestation = registerOutput<OccurenceAttestation>('attestation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OccurenceAttestation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attestation = registerOutput<OccurenceAttestation>(
+      'attestation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OccurenceAttestation.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     kind = registerOutput<String>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     noteName = registerOutput<String>('noteName');
     project = registerOutput<String>('project');
     remediation = registerOutput<String?>('remediation');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'function_javascript_uda_args.dart';
 import 'function_javascript_uda_input.dart';
 import 'function_javascript_uda_output.dart';
@@ -355,12 +356,16 @@ import 'function_javascript_uda_state.dart';
 class FunctionJavascriptUda extends pulumi.CustomResource {
   /// One or more `input` blocks as defined below.
   late final pulumi.Output<List<FunctionJavascriptUdaInput>> inputs;
+
   /// The name of the JavaScript UDA Function. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// An `output` block as defined below.
   late final pulumi.Output<FunctionJavascriptUdaOutput> output;
+
   /// The JavaScript of this UDA Function.
   late final pulumi.Output<String> script;
+
   /// The resource ID of the Stream Analytics Job where this Function should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> streamAnalyticsJobId;
 
@@ -373,14 +378,25 @@ class FunctionJavascriptUda extends pulumi.CustomResource {
     FunctionJavascriptUdaArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/functionJavascriptUda:FunctionJavascriptUda',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    inputs = registerOutput<List<FunctionJavascriptUdaInput>>('inputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FunctionJavascriptUdaInput>(guardedValue, (value) => FunctionJavascriptUdaInput.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:streamanalytics/functionJavascriptUda:FunctionJavascriptUda',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    inputs = registerOutput<List<FunctionJavascriptUdaInput>>(
+      'inputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FunctionJavascriptUdaInput.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    output = registerOutput<FunctionJavascriptUdaOutput>('output', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionJavascriptUdaOutput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    output = registerOutput<FunctionJavascriptUdaOutput>(
+      'output',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionJavascriptUdaOutput.fromMap),
+    );
     script = registerOutput<String>('script');
     streamAnalyticsJobId = registerOutput<String>('streamAnalyticsJobId');
   }
@@ -404,14 +420,25 @@ class FunctionJavascriptUda extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/functionJavascriptUda:FunctionJavascriptUda',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    inputs = registerOutput<List<FunctionJavascriptUdaInput>>('inputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FunctionJavascriptUdaInput>(guardedValue, (value) => FunctionJavascriptUdaInput.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:streamanalytics/functionJavascriptUda:FunctionJavascriptUda',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    inputs = registerOutput<List<FunctionJavascriptUdaInput>>(
+      'inputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FunctionJavascriptUdaInput.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    output = registerOutput<FunctionJavascriptUdaOutput>('output', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionJavascriptUdaOutput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    output = registerOutput<FunctionJavascriptUdaOutput>(
+      'output',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionJavascriptUdaOutput.fromMap),
+    );
     script = registerOutput<String>('script');
     streamAnalyticsJobId = registerOutput<String>('streamAnalyticsJobId');
   }
@@ -425,9 +452,20 @@ class FunctionJavascriptUda extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    inputs = registerOutput<List<FunctionJavascriptUdaInput>>('inputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FunctionJavascriptUdaInput>(guardedValue, (value) => FunctionJavascriptUdaInput.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    output = registerOutput<FunctionJavascriptUdaOutput>('output', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionJavascriptUdaOutput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputs = registerOutput<List<FunctionJavascriptUdaInput>>(
+      'inputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FunctionJavascriptUdaInput.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    output = registerOutput<FunctionJavascriptUdaOutput>(
+      'output',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionJavascriptUdaOutput.fromMap),
+    );
     script = registerOutput<String>('script');
     streamAnalyticsJobId = registerOutput<String>('streamAnalyticsJobId');
   }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Web proxy configuration.
-class WebProxyConfigurationResponse {
+class const WebProxyConfigurationResponse({
   /// Bypass list for the web proxy.
-  final pulumi.Input<List<String>?>? bypassList;
+  final pulumi.Input<List<String>?>? bypassList,
+
   /// Connection URI of the web proxy.
-  final pulumi.Input<String?>? connectionUri;
+  final pulumi.Input<String?>? connectionUri,
+
   /// Port of the web proxy.
-  final pulumi.Input<String?>? port;
-
-  /// Creates a new [WebProxyConfigurationResponse].
-  /// [bypassList] Bypass list for the web proxy.
-  /// [connectionUri] Connection URI of the web proxy.
-  /// [port] Port of the web proxy.
-  const WebProxyConfigurationResponse({
-    this.bypassList,
-    this.connectionUri,
-    this.port,
-  });
-
+  final pulumi.Input<String?>? port,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bypassList': ?bypassList,
@@ -29,11 +21,17 @@ class WebProxyConfigurationResponse {
     };
   }
 
-  factory WebProxyConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return WebProxyConfigurationResponse(
-      bypassList: (() { final guardedValue = map['bypassList']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      connectionUri: (() { final guardedValue = map['connectionUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bypassList: pulumi.decodeOptionalInput(
+        map['bypassList'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      connectionUri: pulumi.decodeOptionalInput(
+        map['connectionUri'],
+        pulumi.decodeString,
+      ),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeString),
     );
   }
 }

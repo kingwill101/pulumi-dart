@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'classification_training_settings.dart';
 import 'mltable_job_input.dart';
 import 'table_vertical_featurization_settings.dart';
@@ -10,41 +11,57 @@ import 'table_vertical_limit_settings.dart';
 class Classification {
   /// Columns to use for CVSplit data.
   final pulumi.Input<List<String>?>? cvSplitColumnNames;
+
   /// Featurization inputs needed for AutoML job.
-  final pulumi.Input<TableVerticalFeaturizationSettings?>? featurizationSettings;
+  final pulumi.Input<TableVerticalFeaturizationSettings?>?
+  featurizationSettings;
+
   /// Execution constraints for AutoMLJob.
   final pulumi.Input<TableVerticalLimitSettings?>? limitSettings;
+
   /// Enum for setting log verbosity.
   final pulumi.Input<dynamic>? logVerbosity;
+
   /// Number of cross validation folds to be applied on training dataset
   /// when validation dataset is not provided.
   final pulumi.Input<dynamic>? nCrossValidations;
+
   /// Positive label for binary metrics calculation.
   final pulumi.Input<String?>? positiveLabel;
+
   /// Primary metrics for classification tasks.
   final pulumi.Input<dynamic>? primaryMetric;
+
   /// Target column name: This is prediction values column.
   /// Also known as label column name in context of classification tasks.
   final pulumi.Input<String?>? targetColumnName;
+
   /// AutoMLJob Task type.
   /// Expected value is 'Classification'.
   final pulumi.Input<String> taskType;
+
   /// Test data input.
   final pulumi.Input<MLTableJobInput?>? testData;
+
   /// The fraction of test dataset that needs to be set aside for validation purpose.
   /// Values between (0.0 , 1.0)
   /// Applied when validation dataset is not provided.
   final pulumi.Input<double?>? testDataSize;
+
   /// [Required] Training data input.
   final pulumi.Input<MLTableJobInput> trainingData;
+
   /// Inputs for training phase for an AutoML Job.
   final pulumi.Input<ClassificationTrainingSettings?>? trainingSettings;
+
   /// Validation data inputs.
   final pulumi.Input<MLTableJobInput?>? validationData;
+
   /// The fraction of training dataset that needs to be set aside for validation purpose.
   /// Values between (0.0 , 1.0)
   /// Applied when validation dataset is not provided.
   final pulumi.Input<double?>? validationDataSize;
+
   /// The name of the sample weight column. Automated ML supports a weighted column as an input, causing rows in the data to be weighted up or down.
   final pulumi.Input<String?>? weightColumnName;
 
@@ -65,7 +82,7 @@ class Classification {
   /// [validationData] Validation data inputs.
   /// [validationDataSize] The fraction of training dataset that needs to be set aside for validation purpose.
   /// [weightColumnName] The name of the sample weight column. Automated ML supports a weighted column as an input, causing rows in the data to be weighted up or down.
-  Classification({
+  new({
     this.cvSplitColumnNames,
     this.featurizationSettings,
     this.limitSettings,
@@ -82,47 +99,117 @@ class Classification {
     this.validationData,
     this.validationDataSize,
     this.weightColumnName,
-  }) : logVerbosity = logVerbosity ?? pulumi.Input.fromValue('Info'), primaryMetric = primaryMetric ?? pulumi.Input.fromValue('AUCWeighted');
+  }) : logVerbosity = logVerbosity ?? pulumi.Input.fromValue('Info'),
+       primaryMetric = primaryMetric ?? pulumi.Input.fromValue('AUCWeighted');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cvSplitColumnNames': ?cvSplitColumnNames,
-      'featurizationSettings': ?pulumi.Input.mapOptionalInputValue<TableVerticalFeaturizationSettings, Map<String, dynamic>>(featurizationSettings, (value) => value.toMap()),
-      'limitSettings': ?pulumi.Input.mapOptionalInputValue<TableVerticalLimitSettings, Map<String, dynamic>>(limitSettings, (value) => value.toMap()),
+      'featurizationSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            TableVerticalFeaturizationSettings,
+            Map<String, dynamic>
+          >(featurizationSettings, (value) => value.toMap()),
+      'limitSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            TableVerticalLimitSettings,
+            Map<String, dynamic>
+          >(limitSettings, (value) => value.toMap()),
       'logVerbosity': ?logVerbosity,
       'nCrossValidations': ?nCrossValidations,
       'positiveLabel': ?positiveLabel,
       'primaryMetric': ?primaryMetric,
       'targetColumnName': ?targetColumnName,
       'taskType': taskType,
-      'testData': ?pulumi.Input.mapOptionalInputValue<MLTableJobInput, Map<String, dynamic>>(testData, (value) => value.toMap()),
+      'testData':
+          ?pulumi.Input.mapOptionalInputValue<
+            MLTableJobInput,
+            Map<String, dynamic>
+          >(testData, (value) => value.toMap()),
       'testDataSize': ?testDataSize,
-      'trainingData': pulumi.Input.mapInputValue<MLTableJobInput, Map<String, dynamic>>(trainingData, (value) => value.toMap()),
-      'trainingSettings': ?pulumi.Input.mapOptionalInputValue<ClassificationTrainingSettings, Map<String, dynamic>>(trainingSettings, (value) => value.toMap()),
-      'validationData': ?pulumi.Input.mapOptionalInputValue<MLTableJobInput, Map<String, dynamic>>(validationData, (value) => value.toMap()),
+      'trainingData':
+          pulumi.Input.mapInputValue<MLTableJobInput, Map<String, dynamic>>(
+            trainingData,
+            (value) => value.toMap(),
+          ),
+      'trainingSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            ClassificationTrainingSettings,
+            Map<String, dynamic>
+          >(trainingSettings, (value) => value.toMap()),
+      'validationData':
+          ?pulumi.Input.mapOptionalInputValue<
+            MLTableJobInput,
+            Map<String, dynamic>
+          >(validationData, (value) => value.toMap()),
       'validationDataSize': ?validationDataSize,
       'weightColumnName': ?weightColumnName,
     };
   }
 
-  factory Classification.fromMap(Map<String, dynamic> map) {
-    return Classification(
-      cvSplitColumnNames: (() { final guardedValue = map['cvSplitColumnNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      featurizationSettings: (() { final guardedValue = map['featurizationSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TableVerticalFeaturizationSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      limitSettings: (() { final guardedValue = map['limitSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TableVerticalLimitSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      logVerbosity: (() { final guardedValue = map['logVerbosity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      nCrossValidations: (() { final guardedValue = map['nCrossValidations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      positiveLabel: (() { final guardedValue = map['positiveLabel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryMetric: (() { final guardedValue = map['primaryMetric']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      targetColumnName: (() { final guardedValue = map['targetColumnName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      taskType: pulumi.Input.fromValue(map['taskType'] as String),
-      testData: (() { final guardedValue = map['testData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MLTableJobInput.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      testDataSize: (() { final guardedValue = map['testDataSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      trainingData: pulumi.Input.fromValue(MLTableJobInput.fromMap((map['trainingData']! as Map).cast<String, dynamic>())),
-      trainingSettings: (() { final guardedValue = map['trainingSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ClassificationTrainingSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      validationData: (() { final guardedValue = map['validationData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MLTableJobInput.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      validationDataSize: (() { final guardedValue = map['validationDataSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      weightColumnName: (() { final guardedValue = map['weightColumnName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cvSplitColumnNames: pulumi.decodeOptionalInput(
+        map['cvSplitColumnNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      featurizationSettings: pulumi.decodeOptionalObjectInput(
+        map['featurizationSettings'],
+        TableVerticalFeaturizationSettings.fromMap,
+      ),
+      limitSettings: pulumi.decodeOptionalObjectInput(
+        map['limitSettings'],
+        TableVerticalLimitSettings.fromMap,
+      ),
+      logVerbosity: pulumi.decodeOptionalInput(
+        map['logVerbosity'],
+        (value) => value,
+      ),
+      nCrossValidations: pulumi.decodeOptionalInput(
+        map['nCrossValidations'],
+        (value) => value,
+      ),
+      positiveLabel: pulumi.decodeOptionalInput(
+        map['positiveLabel'],
+        pulumi.decodeString,
+      ),
+      primaryMetric: pulumi.decodeOptionalInput(
+        map['primaryMetric'],
+        (value) => value,
+      ),
+      targetColumnName: pulumi.decodeOptionalInput(
+        map['targetColumnName'],
+        pulumi.decodeString,
+      ),
+      taskType: pulumi.decodeInput(map['taskType'], pulumi.decodeString),
+      testData: pulumi.decodeOptionalObjectInput(
+        map['testData'],
+        MLTableJobInput.fromMap,
+      ),
+      testDataSize: pulumi.decodeOptionalInput(
+        map['testDataSize'],
+        pulumi.decodeNumber,
+      ),
+      trainingData: pulumi.decodeObjectInput(
+        map['trainingData'],
+        MLTableJobInput.fromMap,
+      ),
+      trainingSettings: pulumi.decodeOptionalObjectInput(
+        map['trainingSettings'],
+        ClassificationTrainingSettings.fromMap,
+      ),
+      validationData: pulumi.decodeOptionalObjectInput(
+        map['validationData'],
+        MLTableJobInput.fromMap,
+      ),
+      validationDataSize: pulumi.decodeOptionalInput(
+        map['validationDataSize'],
+        pulumi.decodeNumber,
+      ),
+      weightColumnName: pulumi.decodeOptionalInput(
+        map['weightColumnName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskBackingStoreSourceNetworkConfig {
+class const DomainDevicesDiskBackingStoreSourceNetworkConfig({
   /// Specifies a file for loading additional network configuration in the backing store source.
-  final pulumi.Input<String> file;
-
-  /// Creates a new [DomainDevicesDiskBackingStoreSourceNetworkConfig].
-  /// [file] Specifies a file for loading additional network configuration in the backing store source.
-  const DomainDevicesDiskBackingStoreSourceNetworkConfig({
-    required this.file,
-  });
-
+  required final pulumi.Input<String> file,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'file': file,
-    };
+    return <String, dynamic>{'file': file};
   }
 
-  factory DomainDevicesDiskBackingStoreSourceNetworkConfig.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskBackingStoreSourceNetworkConfig(
-      file: pulumi.Input.fromValue(map['file'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(file: pulumi.decodeInput(map['file'], pulumi.decodeString));
   }
 }

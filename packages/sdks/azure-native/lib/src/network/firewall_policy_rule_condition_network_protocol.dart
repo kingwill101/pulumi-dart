@@ -1,22 +1,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Network protocol of a Rule condition.
-enum FirewallPolicyRuleConditionNetworkProtocol implements pulumi.PulumiEnum<String> {
+enum FirewallPolicyRuleConditionNetworkProtocol(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   valueTCP("TCP"),
   valueUDP("UDP"),
   valueAny("Any"),
   valueICMP("ICMP");
 
-  const FirewallPolicyRuleConditionNetworkProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FirewallPolicyRuleConditionNetworkProtocol fromValue(String value) {
-    for (final item in FirewallPolicyRuleConditionNetworkProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FirewallPolicyRuleConditionNetworkProtocol value: $value');
-  }
+  static FirewallPolicyRuleConditionNetworkProtocol fromValue(String value) =>
+      switch (value) {
+        "TCP" => .valueTCP,
+        "UDP" => .valueUDP,
+        "Any" => .valueAny,
+        "ICMP" => .valueICMP,
+        _ => throw ArgumentError(
+          'Unknown FirewallPolicyRuleConditionNetworkProtocol value: $value',
+        ),
+      };
 }

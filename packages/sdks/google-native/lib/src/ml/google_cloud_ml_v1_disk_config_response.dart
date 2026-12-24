@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents the config of disk options.
-class GoogleCloudMlV1DiskConfigResponse {
+class const GoogleCloudMlV1DiskConfigResponse({
   /// Size in GB of the boot disk (default is 100GB).
-  final pulumi.Input<int> bootDiskSizeGb;
+  required final pulumi.Input<int> bootDiskSizeGb,
+
   /// Type of the boot disk (default is "pd-ssd"). Valid values: "pd-ssd" (Persistent Disk Solid State Drive) or "pd-standard" (Persistent Disk Hard Disk Drive).
-  final pulumi.Input<String> bootDiskType;
-
-  /// Creates a new [GoogleCloudMlV1DiskConfigResponse].
-  /// [bootDiskSizeGb] Size in GB of the boot disk (default is 100GB).
-  /// [bootDiskType] Type of the boot disk (default is "pd-ssd"). Valid values: "pd-ssd" (Persistent Disk Solid State Drive) or "pd-standard" (Persistent Disk Hard Disk Drive).
-  const GoogleCloudMlV1DiskConfigResponse({
-    required this.bootDiskSizeGb,
-    required this.bootDiskType,
-  });
-
+  required final pulumi.Input<String> bootDiskType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bootDiskSizeGb': bootDiskSizeGb,
@@ -24,10 +17,16 @@ class GoogleCloudMlV1DiskConfigResponse {
     };
   }
 
-  factory GoogleCloudMlV1DiskConfigResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudMlV1DiskConfigResponse(
-      bootDiskSizeGb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['bootDiskSizeGb'])),
-      bootDiskType: pulumi.Input.fromValue(map['bootDiskType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bootDiskSizeGb: pulumi.decodeInput(
+        map['bootDiskSizeGb'],
+        pulumi.decodeInt,
+      ),
+      bootDiskType: pulumi.decodeInput(
+        map['bootDiskType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

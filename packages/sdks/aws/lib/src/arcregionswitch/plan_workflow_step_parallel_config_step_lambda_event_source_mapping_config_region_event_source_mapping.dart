@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanWorkflowStepParallelConfigStepLambdaEventSourceMappingConfigRegionEventSourceMapping {
+class const PlanWorkflowStepParallelConfigStepLambdaEventSourceMappingConfigRegionEventSourceMapping({
   /// ARN of the event source mapping.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// ARN of the cross-account role to assume.
-  final pulumi.Input<String?>? crossAccountRole;
+  final pulumi.Input<String?>? crossAccountRole,
+
   /// External ID for cross-account role assumption.
-  final pulumi.Input<String?>? externalId;
+  final pulumi.Input<String?>? externalId,
+
   /// AWS region.
-  final pulumi.Input<String> region;
-
-  /// Creates a new [PlanWorkflowStepParallelConfigStepLambdaEventSourceMappingConfigRegionEventSourceMapping].
-  /// [arn] ARN of the event source mapping.
-  /// [crossAccountRole] ARN of the cross-account role to assume.
-  /// [externalId] External ID for cross-account role assumption.
-  /// [region] AWS region.
-  const PlanWorkflowStepParallelConfigStepLambdaEventSourceMappingConfigRegionEventSourceMapping({
-    required this.arn,
-    this.crossAccountRole,
-    this.externalId,
-    required this.region,
-  });
-
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': arn,
@@ -33,12 +24,18 @@ class PlanWorkflowStepParallelConfigStepLambdaEventSourceMappingConfigRegionEven
     };
   }
 
-  factory PlanWorkflowStepParallelConfigStepLambdaEventSourceMappingConfigRegionEventSourceMapping.fromMap(Map<String, dynamic> map) {
-    return PlanWorkflowStepParallelConfigStepLambdaEventSourceMappingConfigRegionEventSourceMapping(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      crossAccountRole: (() { final guardedValue = map['crossAccountRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      externalId: (() { final guardedValue = map['externalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      crossAccountRole: pulumi.decodeOptionalInput(
+        map['crossAccountRole'],
+        pulumi.decodeString,
+      ),
+      externalId: pulumi.decodeOptionalInput(
+        map['externalId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

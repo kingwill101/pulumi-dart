@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGremlinResourceGremlinGraph.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_get_gremlin_resource_gremlin_graph_args_doc}
-class GetGremlinResourceGremlinGraphArgs {
+class const GetGremlinResourceGremlinGraphArgs({
   /// Cosmos DB database account name.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Cosmos DB database name.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// Cosmos DB graph name.
-  final pulumi.Input<String> graphName;
+  required final pulumi.Input<String> graphName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetGremlinResourceGremlinGraphArgs].
-  /// [accountName] Cosmos DB database account name.
-  /// [databaseName] Cosmos DB database name.
-  /// [graphName] Cosmos DB graph name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetGremlinResourceGremlinGraphArgs({
-    required this.accountName,
-    required this.databaseName,
-    required this.graphName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -37,12 +28,18 @@ class GetGremlinResourceGremlinGraphArgs {
     };
   }
 
-  factory GetGremlinResourceGremlinGraphArgs.fromMap(Map<String, dynamic> map) {
-    return GetGremlinResourceGremlinGraphArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      graphName: pulumi.Input.fromValue(map['graphName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      graphName: pulumi.decodeInput(map['graphName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

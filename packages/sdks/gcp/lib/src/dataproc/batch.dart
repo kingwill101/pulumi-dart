@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'batch_args.dart';
 import 'batch_environment_config.dart';
 import 'batch_pyspark_batch.dart';
@@ -2314,10 +2315,13 @@ class Batch extends pulumi.CustomResource {
   /// The ID to use for the batch, which will become the final component of the batch's resource name.
   /// This value must be 4-63 characters. Valid characters are /[a-z][0-9]-/.
   late final pulumi.Output<String?> batchId;
+
   /// The time when the batch was created.
   late final pulumi.Output<String> createTime;
+
   /// The email address of the user who created the batch.
   late final pulumi.Output<String> creator;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2325,57 +2329,76 @@ class Batch extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Environment configuration for the batch execution.
   /// Structure is documented below.
   late final pulumi.Output<BatchEnvironmentConfig?> environmentConfig;
+
   /// The labels to associate with this batch.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location in which the batch will be created in.
   late final pulumi.Output<String?> location;
+
   /// The resource name of the batch.
   late final pulumi.Output<String> name;
+
   /// The resource name of the operation associated with this batch.
   late final pulumi.Output<String> operation;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// PySpark batch config.
   /// Structure is documented below.
   late final pulumi.Output<BatchPysparkBatch?> pysparkBatch;
+
   /// Runtime configuration for the batch execution.
   /// Structure is documented below.
   late final pulumi.Output<BatchRuntimeConfig?> runtimeConfig;
+
   /// Runtime information about batch execution.
   /// Structure is documented below.
   late final pulumi.Output<List<BatchRuntimeInfo>> runtimeInfos;
+
   /// Spark batch config.
   /// Structure is documented below.
   late final pulumi.Output<BatchSparkBatch?> sparkBatch;
+
   /// SparkR batch config.
   /// Structure is documented below.
   late final pulumi.Output<BatchSparkRBatch?> sparkRBatch;
+
   /// Spark SQL batch config.
   /// Structure is documented below.
   late final pulumi.Output<BatchSparkSqlBatch?> sparkSqlBatch;
+
   /// (Output)
   /// The state of the batch at this point in history. For possible values, see the [API documentation](https://cloud.google.com/dataproc-serverless/docs/reference/rest/v1/projects.locations.batches#State).
   late final pulumi.Output<String> state;
+
   /// Historical state information for the batch.
   /// Structure is documented below.
   late final pulumi.Output<List<BatchStateHistory>> stateHistories;
+
   /// (Output)
   /// Details about the state at this point in history.
   late final pulumi.Output<String> stateMessage;
+
   /// Batch state details, such as a failure description if the state is FAILED.
   late final pulumi.Output<String> stateTime;
+
   /// A batch UUID (Unique Universal Identifier). The service generates this value when it creates the batch.
   late final pulumi.Output<String> uuid;
 
@@ -2383,37 +2406,90 @@ class Batch extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Batch]. {@macro pulumi_dataproc_batch_batch_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Batch(
-    String name, {
-    BatchArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:dataproc/batch:Batch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+  Batch(String name, {BatchArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:dataproc/batch:Batch',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+      ) {
     batchId = registerOutput<String?>('batchId');
     createTime = registerOutput<String>('createTime');
     creator = registerOutput<String>('creator');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    environmentConfig = registerOutput<BatchEnvironmentConfig?>('environmentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchEnvironmentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    environmentConfig = registerOutput<BatchEnvironmentConfig?>(
+      'environmentConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchEnvironmentConfig.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     operation = registerOutput<String>('operation');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    pysparkBatch = registerOutput<BatchPysparkBatch?>('pysparkBatch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchPysparkBatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    runtimeConfig = registerOutput<BatchRuntimeConfig?>('runtimeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchRuntimeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    runtimeInfos = registerOutput<List<BatchRuntimeInfo>>('runtimeInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BatchRuntimeInfo>(guardedValue, (value) => BatchRuntimeInfo.fromMap((value as Map).cast<String, dynamic>())); });
-    sparkBatch = registerOutput<BatchSparkBatch?>('sparkBatch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchSparkBatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sparkRBatch = registerOutput<BatchSparkRBatch?>('sparkRBatch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchSparkRBatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sparkSqlBatch = registerOutput<BatchSparkSqlBatch?>('sparkSqlBatch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchSparkSqlBatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    pysparkBatch = registerOutput<BatchPysparkBatch?>(
+      'pysparkBatch',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchPysparkBatch.fromMap),
+    );
+    runtimeConfig = registerOutput<BatchRuntimeConfig?>(
+      'runtimeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchRuntimeConfig.fromMap),
+    );
+    runtimeInfos = registerOutput<List<BatchRuntimeInfo>>(
+      'runtimeInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BatchRuntimeInfo.fromMap),
+      ),
+    );
+    sparkBatch = registerOutput<BatchSparkBatch?>(
+      'sparkBatch',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchSparkBatch.fromMap),
+    );
+    sparkRBatch = registerOutput<BatchSparkRBatch?>(
+      'sparkRBatch',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchSparkRBatch.fromMap),
+    );
+    sparkSqlBatch = registerOutput<BatchSparkSqlBatch?>(
+      'sparkSqlBatch',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchSparkSqlBatch.fromMap),
+    );
     state = registerOutput<String>('state');
-    stateHistories = registerOutput<List<BatchStateHistory>>('stateHistories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BatchStateHistory>(guardedValue, (value) => BatchStateHistory.fromMap((value as Map).cast<String, dynamic>())); });
+    stateHistories = registerOutput<List<BatchStateHistory>>(
+      'stateHistories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BatchStateHistory.fromMap),
+      ),
+    );
     stateMessage = registerOutput<String>('stateMessage');
     stateTime = registerOutput<String>('stateTime');
     uuid = registerOutput<String>('uuid');
@@ -2438,31 +2514,87 @@ class Batch extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataproc/batch:Batch',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:dataproc/batch:Batch',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     batchId = registerOutput<String?>('batchId');
     createTime = registerOutput<String>('createTime');
     creator = registerOutput<String>('creator');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    environmentConfig = registerOutput<BatchEnvironmentConfig?>('environmentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchEnvironmentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    environmentConfig = registerOutput<BatchEnvironmentConfig?>(
+      'environmentConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchEnvironmentConfig.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     operation = registerOutput<String>('operation');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    pysparkBatch = registerOutput<BatchPysparkBatch?>('pysparkBatch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchPysparkBatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    runtimeConfig = registerOutput<BatchRuntimeConfig?>('runtimeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchRuntimeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    runtimeInfos = registerOutput<List<BatchRuntimeInfo>>('runtimeInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BatchRuntimeInfo>(guardedValue, (value) => BatchRuntimeInfo.fromMap((value as Map).cast<String, dynamic>())); });
-    sparkBatch = registerOutput<BatchSparkBatch?>('sparkBatch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchSparkBatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sparkRBatch = registerOutput<BatchSparkRBatch?>('sparkRBatch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchSparkRBatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sparkSqlBatch = registerOutput<BatchSparkSqlBatch?>('sparkSqlBatch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchSparkSqlBatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    pysparkBatch = registerOutput<BatchPysparkBatch?>(
+      'pysparkBatch',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchPysparkBatch.fromMap),
+    );
+    runtimeConfig = registerOutput<BatchRuntimeConfig?>(
+      'runtimeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchRuntimeConfig.fromMap),
+    );
+    runtimeInfos = registerOutput<List<BatchRuntimeInfo>>(
+      'runtimeInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BatchRuntimeInfo.fromMap),
+      ),
+    );
+    sparkBatch = registerOutput<BatchSparkBatch?>(
+      'sparkBatch',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchSparkBatch.fromMap),
+    );
+    sparkRBatch = registerOutput<BatchSparkRBatch?>(
+      'sparkRBatch',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchSparkRBatch.fromMap),
+    );
+    sparkSqlBatch = registerOutput<BatchSparkSqlBatch?>(
+      'sparkSqlBatch',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchSparkSqlBatch.fromMap),
+    );
     this.state = registerOutput<String>('state');
-    stateHistories = registerOutput<List<BatchStateHistory>>('stateHistories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BatchStateHistory>(guardedValue, (value) => BatchStateHistory.fromMap((value as Map).cast<String, dynamic>())); });
+    stateHistories = registerOutput<List<BatchStateHistory>>(
+      'stateHistories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BatchStateHistory.fromMap),
+      ),
+    );
     stateMessage = registerOutput<String>('stateMessage');
     stateTime = registerOutput<String>('stateTime');
     uuid = registerOutput<String>('uuid');
@@ -2475,29 +2607,85 @@ class Batch extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     batchId = registerOutput<String?>('batchId');
     createTime = registerOutput<String>('createTime');
     creator = registerOutput<String>('creator');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    environmentConfig = registerOutput<BatchEnvironmentConfig?>('environmentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchEnvironmentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    environmentConfig = registerOutput<BatchEnvironmentConfig?>(
+      'environmentConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchEnvironmentConfig.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     operation = registerOutput<String>('operation');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    pysparkBatch = registerOutput<BatchPysparkBatch?>('pysparkBatch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchPysparkBatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    runtimeConfig = registerOutput<BatchRuntimeConfig?>('runtimeConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchRuntimeConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    runtimeInfos = registerOutput<List<BatchRuntimeInfo>>('runtimeInfos', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BatchRuntimeInfo>(guardedValue, (value) => BatchRuntimeInfo.fromMap((value as Map).cast<String, dynamic>())); });
-    sparkBatch = registerOutput<BatchSparkBatch?>('sparkBatch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchSparkBatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sparkRBatch = registerOutput<BatchSparkRBatch?>('sparkRBatch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchSparkRBatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sparkSqlBatch = registerOutput<BatchSparkSqlBatch?>('sparkSqlBatch', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BatchSparkSqlBatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    pysparkBatch = registerOutput<BatchPysparkBatch?>(
+      'pysparkBatch',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchPysparkBatch.fromMap),
+    );
+    runtimeConfig = registerOutput<BatchRuntimeConfig?>(
+      'runtimeConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchRuntimeConfig.fromMap),
+    );
+    runtimeInfos = registerOutput<List<BatchRuntimeInfo>>(
+      'runtimeInfos',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BatchRuntimeInfo.fromMap),
+      ),
+    );
+    sparkBatch = registerOutput<BatchSparkBatch?>(
+      'sparkBatch',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchSparkBatch.fromMap),
+    );
+    sparkRBatch = registerOutput<BatchSparkRBatch?>(
+      'sparkRBatch',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchSparkRBatch.fromMap),
+    );
+    sparkSqlBatch = registerOutput<BatchSparkSqlBatch?>(
+      'sparkSqlBatch',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BatchSparkSqlBatch.fromMap),
+    );
     state = registerOutput<String>('state');
-    stateHistories = registerOutput<List<BatchStateHistory>>('stateHistories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BatchStateHistory>(guardedValue, (value) => BatchStateHistory.fromMap((value as Map).cast<String, dynamic>())); });
+    stateHistories = registerOutput<List<BatchStateHistory>>(
+      'stateHistories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BatchStateHistory.fromMap),
+      ),
+    );
     stateMessage = registerOutput<String>('stateMessage');
     stateTime = registerOutput<String>('stateTime');
     uuid = registerOutput<String>('uuid');

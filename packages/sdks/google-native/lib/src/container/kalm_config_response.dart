@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration options for the KALM addon.
-class KalmConfigResponse {
+class const KalmConfigResponse({
   /// Whether KALM is enabled for this cluster.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [KalmConfigResponse].
-  /// [enabled] Whether KALM is enabled for this cluster.
-  const KalmConfigResponse({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory KalmConfigResponse.fromMap(Map<String, dynamic> map) {
-    return KalmConfigResponse(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

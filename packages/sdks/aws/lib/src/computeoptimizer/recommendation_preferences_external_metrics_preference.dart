@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RecommendationPreferencesExternalMetricsPreference {
+class const RecommendationPreferencesExternalMetricsPreference({
   /// The source options for external metrics preferences. Valid values: `Datadog`, `Dynatrace`, `NewRelic`, `Instana`.
-  final pulumi.Input<String> source;
-
-  /// Creates a new [RecommendationPreferencesExternalMetricsPreference].
-  /// [source] The source options for external metrics preferences. Valid values: `Datadog`, `Dynatrace`, `NewRelic`, `Instana`.
-  const RecommendationPreferencesExternalMetricsPreference({
-    required this.source,
-  });
-
+  required final pulumi.Input<String> source,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'source': source,
-    };
+    return <String, dynamic>{'source': source};
   }
 
-  factory RecommendationPreferencesExternalMetricsPreference.fromMap(Map<String, dynamic> map) {
-    return RecommendationPreferencesExternalMetricsPreference(
-      source: pulumi.Input.fromValue(map['source'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(source: pulumi.decodeInput(map['source'], pulumi.decodeString));
   }
 }

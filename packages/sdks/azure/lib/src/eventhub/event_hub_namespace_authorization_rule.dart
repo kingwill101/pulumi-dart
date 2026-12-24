@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_hub_namespace_authorization_rule_args.dart';
 import 'event_hub_namespace_authorization_rule_state.dart';
 
@@ -283,28 +284,39 @@ import 'event_hub_namespace_authorization_rule_state.dart';
 class EventHubNamespaceAuthorizationRule extends pulumi.CustomResource {
   /// Grants listen access to this this Authorization Rule. Defaults to `false`.
   late final pulumi.Output<bool?> listen;
+
   /// Grants manage access to this this Authorization Rule. When this property is `true` - both `listen` and `send` must be too. Defaults to `false`.
   late final pulumi.Output<bool?> manage;
+
   /// Specifies the name of the Authorization Rule. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the name of the EventHub Namespace. Changing this forces a new resource to be created.
   late final pulumi.Output<String> namespaceName;
+
   /// The Primary Connection String for the Authorization Rule.
   late final pulumi.Output<String> primaryConnectionString;
+
   /// The alias of the Primary Connection String for the Authorization Rule, which is generated when disaster recovery is enabled.
   late final pulumi.Output<String> primaryConnectionStringAlias;
+
   /// The Primary Key for the Authorization Rule.
   late final pulumi.Output<String> primaryKey;
+
   /// The name of the resource group in which the EventHub Namespace exists. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** At least one of the 3 permissions below needs to be set.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The Secondary Connection String for the Authorization Rule.
   late final pulumi.Output<String> secondaryConnectionString;
+
   /// The alias of the Secondary Connection String for the Authorization Rule, which is generated when disaster recovery is enabled.
   late final pulumi.Output<String> secondaryConnectionStringAlias;
+
   /// The Secondary Key for the Authorization Rule.
   late final pulumi.Output<String> secondaryKey;
+
   /// Grants send access to this this Authorization Rule. Defaults to `false`.
   late final pulumi.Output<bool?> send;
 
@@ -317,22 +329,41 @@ class EventHubNamespaceAuthorizationRule extends pulumi.CustomResource {
     EventHubNamespaceAuthorizationRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventhub/eventHubNamespaceAuthorizationRule:EventHubNamespaceAuthorizationRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['primaryConnectionString', 'primaryConnectionStringAlias', 'primaryKey', 'secondaryConnectionString', 'secondaryConnectionStringAlias', 'secondaryKey'],
-        ) {
+         'azure:eventhub/eventHubNamespaceAuthorizationRule:EventHubNamespaceAuthorizationRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'primaryConnectionString',
+           'primaryConnectionStringAlias',
+           'primaryKey',
+           'secondaryConnectionString',
+           'secondaryConnectionStringAlias',
+           'secondaryKey',
+         ],
+       ) {
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
     this.name = registerOutput<String>('name');
     namespaceName = registerOutput<String>('namespaceName');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
-    primaryConnectionStringAlias = registerOutput<String>('primaryConnectionStringAlias', isSecret: true);
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
+    primaryConnectionStringAlias = registerOutput<String>(
+      'primaryConnectionStringAlias',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
-    secondaryConnectionStringAlias = registerOutput<String>('secondaryConnectionStringAlias', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
+    secondaryConnectionStringAlias = registerOutput<String>(
+      'secondaryConnectionStringAlias',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     send = registerOutput<bool?>('send');
   }
@@ -356,21 +387,33 @@ class EventHubNamespaceAuthorizationRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventhub/eventHubNamespaceAuthorizationRule:EventHubNamespaceAuthorizationRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:eventhub/eventHubNamespaceAuthorizationRule:EventHubNamespaceAuthorizationRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
     this.name = registerOutput<String>('name');
     namespaceName = registerOutput<String>('namespaceName');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
-    primaryConnectionStringAlias = registerOutput<String>('primaryConnectionStringAlias', isSecret: true);
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
+    primaryConnectionStringAlias = registerOutput<String>(
+      'primaryConnectionStringAlias',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
-    secondaryConnectionStringAlias = registerOutput<String>('secondaryConnectionStringAlias', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
+    secondaryConnectionStringAlias = registerOutput<String>(
+      'secondaryConnectionStringAlias',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     send = registerOutput<bool?>('send');
   }
@@ -382,19 +425,38 @@ class EventHubNamespaceAuthorizationRule extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['primaryConnectionString', 'primaryConnectionStringAlias', 'primaryKey', 'secondaryConnectionString', 'secondaryConnectionStringAlias', 'secondaryKey'],
+        additionalSecretOutputs: const [
+          'primaryConnectionString',
+          'primaryConnectionStringAlias',
+          'primaryKey',
+          'secondaryConnectionString',
+          'secondaryConnectionStringAlias',
+          'secondaryKey',
+        ],
         isResourceReference: true,
       ) {
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namespaceName = registerOutput<String>('namespaceName');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
-    primaryConnectionStringAlias = registerOutput<String>('primaryConnectionStringAlias', isSecret: true);
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
+    primaryConnectionStringAlias = registerOutput<String>(
+      'primaryConnectionStringAlias',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
-    secondaryConnectionStringAlias = registerOutput<String>('secondaryConnectionStringAlias', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
+    secondaryConnectionStringAlias = registerOutput<String>(
+      'secondaryConnectionStringAlias',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     send = registerOutput<bool?>('send');
   }

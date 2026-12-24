@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_api_key_args.dart';
 import 'workspace_api_key_state.dart';
 
@@ -134,14 +135,19 @@ import 'workspace_api_key_state.dart';
 class WorkspaceApiKey extends pulumi.CustomResource {
   /// Key token in JSON format. Use this value as a bearer token to authenticate HTTP requests to the workspace.
   late final pulumi.Output<String> key;
+
   /// Name of the API key. Key names must be unique to the workspace.
   late final pulumi.Output<String> keyName;
+
   /// Permission level of the API key. Valid values are `VIEWER`, `EDITOR`, or `ADMIN`.
   late final pulumi.Output<String> keyRole;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Time in seconds until the API key expires. Keys can be valid for up to 30 days.
   late final pulumi.Output<int> secondsToLive;
+
   /// ID of the workspace that the API key is valid for.
   late final pulumi.Output<String> workspaceId;
 
@@ -154,12 +160,12 @@ class WorkspaceApiKey extends pulumi.CustomResource {
     WorkspaceApiKeyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:grafana/workspaceApiKey:WorkspaceApiKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['key'],
-        ) {
+         'aws:grafana/workspaceApiKey:WorkspaceApiKey',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['key'],
+       ) {
     key = registerOutput<String>('key', isSecret: true);
     keyName = registerOutput<String>('keyName');
     keyRole = registerOutput<String>('keyRole');
@@ -187,11 +193,11 @@ class WorkspaceApiKey extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:grafana/workspaceApiKey:WorkspaceApiKey',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:grafana/workspaceApiKey:WorkspaceApiKey',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     key = registerOutput<String>('key', isSecret: true);
     keyName = registerOutput<String>('keyName');
     keyRole = registerOutput<String>('keyRole');
@@ -207,7 +213,7 @@ class WorkspaceApiKey extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['key'],
+        additionalSecretOutputs: const ['key'],
         isResourceReference: true,
       ) {
     key = registerOutput<String>('key', isSecret: true);

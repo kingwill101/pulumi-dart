@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'server_endpoint_cloud_tiering_status_response.dart';
 import 'server_endpoint_provisioning_status_response.dart';
 import 'server_endpoint_recall_status_response.dart';
@@ -10,54 +12,80 @@ import 'system_data_response.dart';
 class GetServerEndpointResult {
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// Cloud Tiering.
   final String? cloudTiering;
+
   /// Cloud tiering status. Only populated if cloud tiering is enabled.
   final ServerEndpointCloudTieringStatusResponse? cloudTieringStatus;
+
   /// Friendly Name
   final String? friendlyName;
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
   final String? id;
+
   /// Policy for how namespace and files are recalled during FastDr.
   final String? initialDownloadPolicy;
+
   /// Policy for how the initial upload sync session is performed.
   final String? initialUploadPolicy;
+
   /// Resource Last Operation Name
   final String? lastOperationName;
+
   /// ServerEndpoint lastWorkflowId
   final String? lastWorkflowId;
+
   /// Policy for enabling follow-the-sun business models: link local cache to cloud behavior to pre-populate before local access.
   final String? localCacheMode;
+
   /// The name of the resource
   final String? name;
+
   /// Offline data transfer
   final String? offlineDataTransfer;
+
   /// Offline data transfer share name
   final String? offlineDataTransferShareName;
+
   /// Offline data transfer storage account resource ID
   final String? offlineDataTransferStorageAccountResourceId;
+
   /// Offline data transfer storage account tenant ID
   final String? offlineDataTransferStorageAccountTenantId;
+
   /// ServerEndpoint Provisioning State
   final String? provisioningState;
+
   /// Recall status. Only populated if cloud tiering is enabled.
   final ServerEndpointRecallStatusResponse? recallStatus;
+
   /// Server Endpoint provisioning status
-  final ServerEndpointProvisioningStatusResponse? serverEndpointProvisioningStatus;
+  final ServerEndpointProvisioningStatusResponse?
+  serverEndpointProvisioningStatus;
+
   /// Server Local path.
   final String? serverLocalPath;
+
   /// Server name
   final String? serverName;
+
   /// Server Resource Id.
   final String? serverResourceId;
+
   /// Server Endpoint sync status
   final ServerEndpointSyncStatusResponse? syncStatus;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   final SystemDataResponse? systemData;
+
   /// Tier files older than days.
   final int? tierFilesOlderThanDays;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   final String? type;
+
   /// Level of free space to be maintained by Cloud Tiering if it is enabled.
   final int? volumeFreeSpacePercent;
 
@@ -88,7 +116,7 @@ class GetServerEndpointResult {
   /// [tierFilesOlderThanDays] Tier files older than days.
   /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   /// [volumeFreeSpacePercent] Level of free space to be maintained by Cloud Tiering if it is enabled.
-  GetServerEndpointResult({
+  new({
     this.azureApiVersion,
     this.cloudTiering,
     this.cloudTieringStatus,
@@ -115,7 +143,10 @@ class GetServerEndpointResult {
     this.tierFilesOlderThanDays,
     this.type,
     this.volumeFreeSpacePercent,
-  }) : initialDownloadPolicy = initialDownloadPolicy ?? 'NamespaceThenModifiedFiles', initialUploadPolicy = initialUploadPolicy ?? 'Merge', localCacheMode = localCacheMode ?? 'UpdateLocallyCachedFiles';
+  }) : initialDownloadPolicy =
+           initialDownloadPolicy ?? 'NamespaceThenModifiedFiles',
+       initialUploadPolicy = initialUploadPolicy ?? 'Merge',
+       localCacheMode = localCacheMode ?? 'UpdateLocallyCachedFiles';
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -132,11 +163,14 @@ class GetServerEndpointResult {
       'name': ?name,
       'offlineDataTransfer': ?offlineDataTransfer,
       'offlineDataTransferShareName': ?offlineDataTransferShareName,
-      'offlineDataTransferStorageAccountResourceId': ?offlineDataTransferStorageAccountResourceId,
-      'offlineDataTransferStorageAccountTenantId': ?offlineDataTransferStorageAccountTenantId,
+      'offlineDataTransferStorageAccountResourceId':
+          ?offlineDataTransferStorageAccountResourceId,
+      'offlineDataTransferStorageAccountTenantId':
+          ?offlineDataTransferStorageAccountTenantId,
       'provisioningState': ?provisioningState,
       'recallStatus': ?recallStatus?.toMap(),
-      'serverEndpointProvisioningStatus': ?serverEndpointProvisioningStatus?.toMap(),
+      'serverEndpointProvisioningStatus': ?serverEndpointProvisioningStatus
+          ?.toMap(),
       'serverLocalPath': ?serverLocalPath,
       'serverName': ?serverName,
       'serverResourceId': ?serverResourceId,
@@ -148,34 +182,100 @@ class GetServerEndpointResult {
     };
   }
 
-  factory GetServerEndpointResult.fromMap(Map<String, dynamic> map) {
-    return GetServerEndpointResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      cloudTiering: (() { final guardedValue = map['cloudTiering']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      cloudTieringStatus: (() { final guardedValue = map['cloudTieringStatus']; if (guardedValue == null) return null; return ServerEndpointCloudTieringStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      friendlyName: (() { final guardedValue = map['friendlyName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      initialDownloadPolicy: (() { final guardedValue = map['initialDownloadPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      initialUploadPolicy: (() { final guardedValue = map['initialUploadPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastOperationName: (() { final guardedValue = map['lastOperationName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastWorkflowId: (() { final guardedValue = map['lastWorkflowId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      localCacheMode: (() { final guardedValue = map['localCacheMode']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      offlineDataTransfer: (() { final guardedValue = map['offlineDataTransfer']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      offlineDataTransferShareName: (() { final guardedValue = map['offlineDataTransferShareName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      offlineDataTransferStorageAccountResourceId: (() { final guardedValue = map['offlineDataTransferStorageAccountResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      offlineDataTransferStorageAccountTenantId: (() { final guardedValue = map['offlineDataTransferStorageAccountTenantId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      recallStatus: (() { final guardedValue = map['recallStatus']; if (guardedValue == null) return null; return ServerEndpointRecallStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      serverEndpointProvisioningStatus: (() { final guardedValue = map['serverEndpointProvisioningStatus']; if (guardedValue == null) return null; return ServerEndpointProvisioningStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      serverLocalPath: (() { final guardedValue = map['serverLocalPath']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serverName: (() { final guardedValue = map['serverName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serverResourceId: (() { final guardedValue = map['serverResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      syncStatus: (() { final guardedValue = map['syncStatus']; if (guardedValue == null) return null; return ServerEndpointSyncStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tierFilesOlderThanDays: (() { final guardedValue = map['tierFilesOlderThanDays']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      volumeFreeSpacePercent: (() { final guardedValue = map['volumeFreeSpacePercent']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      cloudTiering: pulumi.decodeOptional(
+        map['cloudTiering'],
+        pulumi.decodeString,
+      ),
+      cloudTieringStatus: pulumi.decodeNullableObject(
+        map['cloudTieringStatus'],
+        ServerEndpointCloudTieringStatusResponse.fromMap,
+      ),
+      friendlyName: pulumi.decodeOptional(
+        map['friendlyName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      initialDownloadPolicy: pulumi.decodeOptional(
+        map['initialDownloadPolicy'],
+        pulumi.decodeString,
+      ),
+      initialUploadPolicy: pulumi.decodeOptional(
+        map['initialUploadPolicy'],
+        pulumi.decodeString,
+      ),
+      lastOperationName: pulumi.decodeOptional(
+        map['lastOperationName'],
+        pulumi.decodeString,
+      ),
+      lastWorkflowId: pulumi.decodeOptional(
+        map['lastWorkflowId'],
+        pulumi.decodeString,
+      ),
+      localCacheMode: pulumi.decodeOptional(
+        map['localCacheMode'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      offlineDataTransfer: pulumi.decodeOptional(
+        map['offlineDataTransfer'],
+        pulumi.decodeString,
+      ),
+      offlineDataTransferShareName: pulumi.decodeOptional(
+        map['offlineDataTransferShareName'],
+        pulumi.decodeString,
+      ),
+      offlineDataTransferStorageAccountResourceId: pulumi.decodeOptional(
+        map['offlineDataTransferStorageAccountResourceId'],
+        pulumi.decodeString,
+      ),
+      offlineDataTransferStorageAccountTenantId: pulumi.decodeOptional(
+        map['offlineDataTransferStorageAccountTenantId'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      recallStatus: pulumi.decodeNullableObject(
+        map['recallStatus'],
+        ServerEndpointRecallStatusResponse.fromMap,
+      ),
+      serverEndpointProvisioningStatus: pulumi.decodeNullableObject(
+        map['serverEndpointProvisioningStatus'],
+        ServerEndpointProvisioningStatusResponse.fromMap,
+      ),
+      serverLocalPath: pulumi.decodeOptional(
+        map['serverLocalPath'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeOptional(map['serverName'], pulumi.decodeString),
+      serverResourceId: pulumi.decodeOptional(
+        map['serverResourceId'],
+        pulumi.decodeString,
+      ),
+      syncStatus: pulumi.decodeNullableObject(
+        map['syncStatus'],
+        ServerEndpointSyncStatusResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tierFilesOlderThanDays: pulumi.decodeOptional(
+        map['tierFilesOlderThanDays'],
+        pulumi.decodeInt,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      volumeFreeSpacePercent: pulumi.decodeOptional(
+        map['volumeFreeSpacePercent'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WasmPluginUsedBy {
+class const WasmPluginUsedBy({
   /// Identifier. Name of the WasmPlugin resource.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [WasmPluginUsedBy].
-  /// [name] Identifier. Name of the WasmPlugin resource.
-  const WasmPluginUsedBy({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory WasmPluginUsedBy.fromMap(Map<String, dynamic> map) {
-    return WasmPluginUsedBy(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

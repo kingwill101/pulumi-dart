@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Connection string for the mongo cluster
-class ConnectionStringResponse {
+class const ConnectionStringResponse({
   /// Value of the connection string
-  final pulumi.Input<String> connectionString;
+  required final pulumi.Input<String> connectionString,
+
   /// Description of the connection string
-  final pulumi.Input<String> description;
-
-  /// Creates a new [ConnectionStringResponse].
-  /// [connectionString] Value of the connection string
-  /// [description] Description of the connection string
-  const ConnectionStringResponse({
-    required this.connectionString,
-    required this.description,
-  });
-
+  required final pulumi.Input<String> description,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionString': connectionString,
@@ -24,10 +17,13 @@ class ConnectionStringResponse {
     };
   }
 
-  factory ConnectionStringResponse.fromMap(Map<String, dynamic> map) {
-    return ConnectionStringResponse(
-      connectionString: pulumi.Input.fromValue(map['connectionString'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionString: pulumi.decodeInput(
+        map['connectionString'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
     );
   }
 }

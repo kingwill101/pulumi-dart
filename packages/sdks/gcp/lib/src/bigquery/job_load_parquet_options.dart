@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobLoadParquetOptions {
+class const JobLoadParquetOptions({
   /// If sourceFormat is set to PARQUET, indicates whether to use schema inference specifically for Parquet LIST logical type.
-  final pulumi.Input<bool?>? enableListInference;
+  final pulumi.Input<bool?>? enableListInference,
+
   /// If sourceFormat is set to PARQUET, indicates whether to infer Parquet ENUM logical type as STRING instead of BYTES by default.
-  final pulumi.Input<bool?>? enumAsString;
-
-  /// Creates a new [JobLoadParquetOptions].
-  /// [enableListInference] If sourceFormat is set to PARQUET, indicates whether to use schema inference specifically for Parquet LIST logical type.
-  /// [enumAsString] If sourceFormat is set to PARQUET, indicates whether to infer Parquet ENUM logical type as STRING instead of BYTES by default.
-  const JobLoadParquetOptions({
-    this.enableListInference,
-    this.enumAsString,
-  });
-
+  final pulumi.Input<bool?>? enumAsString,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableListInference': ?enableListInference,
@@ -23,10 +16,16 @@ class JobLoadParquetOptions {
     };
   }
 
-  factory JobLoadParquetOptions.fromMap(Map<String, dynamic> map) {
-    return JobLoadParquetOptions(
-      enableListInference: (() { final guardedValue = map['enableListInference']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enumAsString: (() { final guardedValue = map['enumAsString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableListInference: pulumi.decodeOptionalInput(
+        map['enableListInference'],
+        pulumi.decodeBool,
+      ),
+      enumAsString: pulumi.decodeOptionalInput(
+        map['enumAsString'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

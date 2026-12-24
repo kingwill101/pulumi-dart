@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkflowRun {
+class const WorkflowRun({
   /// Describes the status of the workflow run
-  final pulumi.Input<dynamic>? workflowRunStatus;
-
-  /// Creates a new [WorkflowRun].
-  /// [workflowRunStatus] Describes the status of the workflow run
-  const WorkflowRun({
-    this.workflowRunStatus,
-  });
-
+  final pulumi.Input<dynamic>? workflowRunStatus,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'workflowRunStatus': ?workflowRunStatus,
-    };
+    return <String, dynamic>{'workflowRunStatus': ?workflowRunStatus};
   }
 
-  factory WorkflowRun.fromMap(Map<String, dynamic> map) {
-    return WorkflowRun(
-      workflowRunStatus: (() { final guardedValue = map['workflowRunStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      workflowRunStatus: pulumi.decodeOptionalInput(
+        map['workflowRunStatus'],
+        (value) => value,
+      ),
     );
   }
 }

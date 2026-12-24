@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFqdnListGlobalRulestack.
 /// {@endtemplate}
 /// {@macro pulumi_cloudngfw_get_fqdn_list_global_rulestack_args_doc}
-class GetFqdnListGlobalRulestackArgs {
+class const GetFqdnListGlobalRulestackArgs({
   /// GlobalRulestack resource name
-  final pulumi.Input<String> globalRulestackName;
+  required final pulumi.Input<String> globalRulestackName,
+
   /// fqdn list name
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetFqdnListGlobalRulestackArgs].
-  /// [globalRulestackName] GlobalRulestack resource name
-  /// [name] fqdn list name
-  const GetFqdnListGlobalRulestackArgs({
-    required this.globalRulestackName,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'globalRulestackName': globalRulestackName,
@@ -27,10 +20,13 @@ class GetFqdnListGlobalRulestackArgs {
     };
   }
 
-  factory GetFqdnListGlobalRulestackArgs.fromMap(Map<String, dynamic> map) {
-    return GetFqdnListGlobalRulestackArgs(
-      globalRulestackName: pulumi.Input.fromValue(map['globalRulestackName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      globalRulestackName: pulumi.decodeInput(
+        map['globalRulestackName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

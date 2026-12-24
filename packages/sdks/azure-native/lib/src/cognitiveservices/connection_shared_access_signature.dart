@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionSharedAccessSignature {
-  final pulumi.Input<String?>? sas;
-
-  /// Creates a new [ConnectionSharedAccessSignature].
-  /// [sas] Optional.
-  const ConnectionSharedAccessSignature({
-    this.sas,
-  });
-
+class const ConnectionSharedAccessSignature({
+  final pulumi.Input<String?>? sas,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sas': ?sas,
-    };
+    return <String, dynamic>{'sas': ?sas};
   }
 
-  factory ConnectionSharedAccessSignature.fromMap(Map<String, dynamic> map) {
-    return ConnectionSharedAccessSignature(
-      sas: (() { final guardedValue = map['sas']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sas: pulumi.decodeOptionalInput(map['sas'], pulumi.decodeString),
     );
   }
 }

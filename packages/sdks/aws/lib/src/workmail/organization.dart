@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_args.dart';
 import 'organization_state.dart';
 import 'organization_timeouts.dart';
@@ -134,36 +135,51 @@ import 'organization_timeouts.dart';
 class Organization extends pulumi.CustomResource {
   /// ARN of the Organization.
   late final pulumi.Output<String> arn;
+
   /// Date and time (RFC3339) at which the organization became active.
   late final pulumi.Output<String> completedDate;
+
   /// Default mail domain for the organization.
   late final pulumi.Output<String> defaultMailDomain;
+
   /// Whether to delete the AWS Directory Service directory associated with the organization on destroy. To update this value after creation, run `pulumi up` before running `terraform destroy`. Defaults to `false`.
   late final pulumi.Output<bool?> deleteDirectory;
+
   /// Whether to delete the IAM Identity Center application associated with the organization on destroy. To update this value after creation, run `pulumi up` before running `terraform destroy`. Defaults to `false`.
   late final pulumi.Output<bool?> deleteIdentityCenterApplication;
+
   /// ID of an existing directory to associate with the organization. Changing this creates a new resource.
   late final pulumi.Output<String> directoryId;
+
   /// Type of the associated directory.
   late final pulumi.Output<String> directoryType;
+
   /// Whether to enable interoperability between WorkMail and Microsoft Exchange. Changing this creates a new resource.
   late final pulumi.Output<bool> interoperabilityEnabled;
+
   /// ARN of a customer-managed KMS key to encrypt the organization's data. If omitted, AWS managed keys are used. Changing this creates a new resource.
   late final pulumi.Output<String?> kmsKeyArn;
+
   /// User ID of the migration admin if migration is enabled.
   late final pulumi.Output<String> migrationAdmin;
+
   /// Alias for the organization. Must be unique globally. Changing this creates a new resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> organizationAlias;
+
   /// ID of the WorkMail Organization.
   late final pulumi.Output<String> organizationId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// State of the organization.
   late final pulumi.Output<String> state;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<OrganizationTimeouts?> timeouts;
@@ -177,16 +193,18 @@ class Organization extends pulumi.CustomResource {
     OrganizationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workmail/organization:Organization',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:workmail/organization:Organization',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     completedDate = registerOutput<String>('completedDate');
     defaultMailDomain = registerOutput<String>('defaultMailDomain');
     deleteDirectory = registerOutput<bool?>('deleteDirectory');
-    deleteIdentityCenterApplication = registerOutput<bool?>('deleteIdentityCenterApplication');
+    deleteIdentityCenterApplication = registerOutput<bool?>(
+      'deleteIdentityCenterApplication',
+    );
     directoryId = registerOutput<String>('directoryId');
     directoryType = registerOutput<String>('directoryType');
     interoperabilityEnabled = registerOutput<bool>('interoperabilityEnabled');
@@ -196,9 +214,25 @@ class Organization extends pulumi.CustomResource {
     organizationId = registerOutput<String>('organizationId');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<OrganizationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<OrganizationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OrganizationTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Organization] resource's state with the given [name] and [id].
@@ -220,16 +254,18 @@ class Organization extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workmail/organization:Organization',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:workmail/organization:Organization',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     completedDate = registerOutput<String>('completedDate');
     defaultMailDomain = registerOutput<String>('defaultMailDomain');
     deleteDirectory = registerOutput<bool?>('deleteDirectory');
-    deleteIdentityCenterApplication = registerOutput<bool?>('deleteIdentityCenterApplication');
+    deleteIdentityCenterApplication = registerOutput<bool?>(
+      'deleteIdentityCenterApplication',
+    );
     directoryId = registerOutput<String>('directoryId');
     directoryType = registerOutput<String>('directoryType');
     interoperabilityEnabled = registerOutput<bool>('interoperabilityEnabled');
@@ -239,9 +275,25 @@ class Organization extends pulumi.CustomResource {
     organizationId = registerOutput<String>('organizationId');
     region = registerOutput<String>('region');
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<OrganizationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<OrganizationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OrganizationTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Organization] resource.
@@ -257,7 +309,9 @@ class Organization extends pulumi.CustomResource {
     completedDate = registerOutput<String>('completedDate');
     defaultMailDomain = registerOutput<String>('defaultMailDomain');
     deleteDirectory = registerOutput<bool?>('deleteDirectory');
-    deleteIdentityCenterApplication = registerOutput<bool?>('deleteIdentityCenterApplication');
+    deleteIdentityCenterApplication = registerOutput<bool?>(
+      'deleteIdentityCenterApplication',
+    );
     directoryId = registerOutput<String>('directoryId');
     directoryType = registerOutput<String>('directoryType');
     interoperabilityEnabled = registerOutput<bool>('interoperabilityEnabled');
@@ -267,8 +321,24 @@ class Organization extends pulumi.CustomResource {
     organizationId = registerOutput<String>('organizationId');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<OrganizationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<OrganizationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OrganizationTimeouts.fromMap),
+    );
   }
 }

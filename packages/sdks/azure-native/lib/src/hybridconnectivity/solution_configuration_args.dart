@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SolutionConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_hybridconnectivity_solution_configuration_args_doc}
-class SolutionConfigurationArgs {
+class const SolutionConfigurationArgs({
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
+  required final pulumi.Input<String> resourceUri,
+
   /// Represent Solution Configuration Resource.
-  final pulumi.Input<String?>? solutionConfiguration;
+  final pulumi.Input<String?>? solutionConfiguration,
+
   /// Solution settings
-  final pulumi.Input<Map<String, String>?>? solutionSettings;
+  final pulumi.Input<Map<String, String>?>? solutionSettings,
+
   /// The type of the solution
-  final pulumi.Input<String> solutionType;
-
-  /// Creates a new [SolutionConfigurationArgs].
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  /// [solutionConfiguration] Represent Solution Configuration Resource.
-  /// [solutionSettings] Solution settings
-  /// [solutionType] The type of the solution
-  const SolutionConfigurationArgs({
-    required this.resourceUri,
-    this.solutionConfiguration,
-    this.solutionSettings,
-    required this.solutionType,
-  });
-
+  required final pulumi.Input<String> solutionType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceUri': resourceUri,
@@ -37,12 +28,21 @@ class SolutionConfigurationArgs {
     };
   }
 
-  factory SolutionConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return SolutionConfigurationArgs(
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
-      solutionConfiguration: (() { final guardedValue = map['solutionConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      solutionSettings: (() { final guardedValue = map['solutionSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      solutionType: pulumi.Input.fromValue(map['solutionType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
+      solutionConfiguration: pulumi.decodeOptionalInput(
+        map['solutionConfiguration'],
+        pulumi.decodeString,
+      ),
+      solutionSettings: pulumi.decodeOptionalInput(
+        map['solutionSettings'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      solutionType: pulumi.decodeInput(
+        map['solutionType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

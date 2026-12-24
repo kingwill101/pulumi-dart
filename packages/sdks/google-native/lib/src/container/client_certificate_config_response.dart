@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for client certificates on the cluster.
-class ClientCertificateConfigResponse {
+class const ClientCertificateConfigResponse({
   /// Issue a client certificate.
-  final pulumi.Input<bool> issueClientCertificate;
-
-  /// Creates a new [ClientCertificateConfigResponse].
-  /// [issueClientCertificate] Issue a client certificate.
-  const ClientCertificateConfigResponse({
-    required this.issueClientCertificate,
-  });
-
+  required final pulumi.Input<bool> issueClientCertificate,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'issueClientCertificate': issueClientCertificate,
-    };
+    return <String, dynamic>{'issueClientCertificate': issueClientCertificate};
   }
 
-  factory ClientCertificateConfigResponse.fromMap(Map<String, dynamic> map) {
-    return ClientCertificateConfigResponse(
-      issueClientCertificate: pulumi.Input.fromValue(map['issueClientCertificate'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      issueClientCertificate: pulumi.decodeInput(
+        map['issueClientCertificate'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

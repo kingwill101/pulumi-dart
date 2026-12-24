@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Compute properties for data flow activity.
-class ExecuteDataFlowActivityTypePropertiesCompute {
+class const ExecuteDataFlowActivityTypePropertiesCompute({
   /// Compute type of the cluster which will execute data flow job. Possible values include: 'General', 'MemoryOptimized', 'ComputeOptimized'. Type: string (or Expression with resultType string)
-  final pulumi.Input<dynamic>? computeType;
+  final pulumi.Input<dynamic>? computeType,
+
   /// Core count of the cluster which will execute data flow job. Supported values are: 8, 16, 32, 48, 80, 144 and 272. Type: integer (or Expression with resultType integer)
-  final pulumi.Input<dynamic>? coreCount;
-
-  /// Creates a new [ExecuteDataFlowActivityTypePropertiesCompute].
-  /// [computeType] Compute type of the cluster which will execute data flow job. Possible values include: 'General', 'MemoryOptimized', 'ComputeOptimized'. Type: string (or Expression with resultType string)
-  /// [coreCount] Core count of the cluster which will execute data flow job. Supported values are: 8, 16, 32, 48, 80, 144 and 272. Type: integer (or Expression with resultType integer)
-  const ExecuteDataFlowActivityTypePropertiesCompute({
-    this.computeType,
-    this.coreCount,
-  });
-
+  final pulumi.Input<dynamic>? coreCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'computeType': ?computeType,
@@ -24,10 +17,13 @@ class ExecuteDataFlowActivityTypePropertiesCompute {
     };
   }
 
-  factory ExecuteDataFlowActivityTypePropertiesCompute.fromMap(Map<String, dynamic> map) {
-    return ExecuteDataFlowActivityTypePropertiesCompute(
-      computeType: (() { final guardedValue = map['computeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      coreCount: (() { final guardedValue = map['coreCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      computeType: pulumi.decodeOptionalInput(
+        map['computeType'],
+        (value) => value,
+      ),
+      coreCount: pulumi.decodeOptionalInput(map['coreCount'], (value) => value),
     );
   }
 }

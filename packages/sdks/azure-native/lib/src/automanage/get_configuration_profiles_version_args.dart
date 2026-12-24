@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfigurationProfilesVersion.
 /// {@endtemplate}
 /// {@macro pulumi_automanage_get_configuration_profiles_version_args_doc}
-class GetConfigurationProfilesVersionArgs {
+class const GetConfigurationProfilesVersionArgs({
   /// The configuration profile name.
-  final pulumi.Input<String> configurationProfileName;
+  required final pulumi.Input<String> configurationProfileName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The configuration profile version name.
-  final pulumi.Input<String> versionName;
-
-  /// Creates a new [GetConfigurationProfilesVersionArgs].
-  /// [configurationProfileName] The configuration profile name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [versionName] The configuration profile version name.
-  const GetConfigurationProfilesVersionArgs({
-    required this.configurationProfileName,
-    required this.resourceGroupName,
-    required this.versionName,
-  });
-
+  required final pulumi.Input<String> versionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationProfileName': configurationProfileName,
@@ -32,11 +24,17 @@ class GetConfigurationProfilesVersionArgs {
     };
   }
 
-  factory GetConfigurationProfilesVersionArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationProfilesVersionArgs(
-      configurationProfileName: pulumi.Input.fromValue(map['configurationProfileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      versionName: pulumi.Input.fromValue(map['versionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationProfileName: pulumi.decodeInput(
+        map['configurationProfileName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      versionName: pulumi.decodeInput(map['versionName'], pulumi.decodeString),
     );
   }
 }

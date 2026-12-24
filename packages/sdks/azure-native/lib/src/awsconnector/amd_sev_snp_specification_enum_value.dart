@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of AmdSevSnpSpecificationEnumValue
-class AmdSevSnpSpecificationEnumValue {
+class const AmdSevSnpSpecificationEnumValue({
   /// Property value
-  final pulumi.Input<dynamic>? value;
-
-  /// Creates a new [AmdSevSnpSpecificationEnumValue].
-  /// [value] Property value
-  const AmdSevSnpSpecificationEnumValue({
-    this.value,
-  });
-
+  final pulumi.Input<dynamic>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory AmdSevSnpSpecificationEnumValue.fromMap(Map<String, dynamic> map) {
-    return AmdSevSnpSpecificationEnumValue(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], (value) => value),
     );
   }
 }

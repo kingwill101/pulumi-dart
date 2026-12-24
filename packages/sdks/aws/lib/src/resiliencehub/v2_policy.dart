@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2_policy_args.dart';
 import 'v2_policy_availability_slo.dart';
 import 'v2_policy_data_recovery.dart';
@@ -677,28 +678,39 @@ import 'v2_policy_state.dart';
 class V2Policy extends pulumi.CustomResource {
   /// ARN of the policy.
   late final pulumi.Output<String> arn;
+
   /// Availability SLO configuration. See `availabilitySlo` Block below.
   late final pulumi.Output<V2PolicyAvailabilitySlo?> availabilitySlo;
+
   /// Data recovery configuration. See `dataRecovery` Block below.
   late final pulumi.Output<V2PolicyDataRecovery?> dataRecovery;
+
   /// Description of the policy.
   late final pulumi.Output<String?> description;
+
   /// KMS key ARN.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// Multi-AZ disaster recovery configuration. See `multiAz` Block below.
   late final pulumi.Output<V2PolicyMultiAz?> multiAz;
+
   /// Multi-region disaster recovery configuration. See `multiRegion` Block below.
   late final pulumi.Output<V2PolicyMultiRegion?> multiRegion;
+
   /// Name of the policy. Changing this value requires creating a new resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether the policy is shared with other member accounts of the organization. Only applicable if the policy owner is a management account or delegated administrator. Defaults to `false`.
   late final pulumi.Output<bool> sharingEnabled;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -711,23 +723,51 @@ class V2Policy extends pulumi.CustomResource {
     V2PolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:resiliencehub/v2Policy:V2Policy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:resiliencehub/v2Policy:V2Policy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    availabilitySlo = registerOutput<V2PolicyAvailabilitySlo?>('availabilitySlo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyAvailabilitySlo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataRecovery = registerOutput<V2PolicyDataRecovery?>('dataRecovery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyDataRecovery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    availabilitySlo = registerOutput<V2PolicyAvailabilitySlo?>(
+      'availabilitySlo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2PolicyAvailabilitySlo.fromMap),
+    );
+    dataRecovery = registerOutput<V2PolicyDataRecovery?>(
+      'dataRecovery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2PolicyDataRecovery.fromMap),
+    );
     description = registerOutput<String?>('description');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    multiAz = registerOutput<V2PolicyMultiAz?>('multiAz', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyMultiAz.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    multiRegion = registerOutput<V2PolicyMultiRegion?>('multiRegion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyMultiRegion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    multiAz = registerOutput<V2PolicyMultiAz?>(
+      'multiAz',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2PolicyMultiAz.fromMap),
+    );
+    multiRegion = registerOutput<V2PolicyMultiRegion?>(
+      'multiRegion',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2PolicyMultiRegion.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     sharingEnabled = registerOutput<bool>('sharingEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [V2Policy] resource's state with the given [name] and [id].
@@ -749,23 +789,51 @@ class V2Policy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:resiliencehub/v2Policy:V2Policy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:resiliencehub/v2Policy:V2Policy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    availabilitySlo = registerOutput<V2PolicyAvailabilitySlo?>('availabilitySlo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyAvailabilitySlo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataRecovery = registerOutput<V2PolicyDataRecovery?>('dataRecovery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyDataRecovery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    availabilitySlo = registerOutput<V2PolicyAvailabilitySlo?>(
+      'availabilitySlo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2PolicyAvailabilitySlo.fromMap),
+    );
+    dataRecovery = registerOutput<V2PolicyDataRecovery?>(
+      'dataRecovery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2PolicyDataRecovery.fromMap),
+    );
     description = registerOutput<String?>('description');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    multiAz = registerOutput<V2PolicyMultiAz?>('multiAz', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyMultiAz.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    multiRegion = registerOutput<V2PolicyMultiRegion?>('multiRegion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyMultiRegion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    multiAz = registerOutput<V2PolicyMultiAz?>(
+      'multiAz',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2PolicyMultiAz.fromMap),
+    );
+    multiRegion = registerOutput<V2PolicyMultiRegion?>(
+      'multiRegion',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2PolicyMultiRegion.fromMap),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     sharingEnabled = registerOutput<bool>('sharingEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [V2Policy] resource.
@@ -778,16 +846,44 @@ class V2Policy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    availabilitySlo = registerOutput<V2PolicyAvailabilitySlo?>('availabilitySlo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyAvailabilitySlo.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataRecovery = registerOutput<V2PolicyDataRecovery?>('dataRecovery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyDataRecovery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    availabilitySlo = registerOutput<V2PolicyAvailabilitySlo?>(
+      'availabilitySlo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2PolicyAvailabilitySlo.fromMap),
+    );
+    dataRecovery = registerOutput<V2PolicyDataRecovery?>(
+      'dataRecovery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2PolicyDataRecovery.fromMap),
+    );
     description = registerOutput<String?>('description');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    multiAz = registerOutput<V2PolicyMultiAz?>('multiAz', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyMultiAz.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    multiRegion = registerOutput<V2PolicyMultiRegion?>('multiRegion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2PolicyMultiRegion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    multiAz = registerOutput<V2PolicyMultiAz?>(
+      'multiAz',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2PolicyMultiAz.fromMap),
+    );
+    multiRegion = registerOutput<V2PolicyMultiRegion?>(
+      'multiRegion',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, V2PolicyMultiRegion.fromMap),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     sharingEnabled = registerOutput<bool>('sharingEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

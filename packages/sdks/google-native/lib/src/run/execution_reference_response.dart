@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Reference to an Execution. Use /Executions.GetExecution with the given name to get full execution including the latest status.
-class ExecutionReferenceResponse {
+class const ExecutionReferenceResponse({
   /// Optional. Completion timestamp of the execution.
-  final pulumi.Input<String> completionTimestamp;
+  required final pulumi.Input<String> completionTimestamp,
+
   /// Optional. Creation timestamp of the execution.
-  final pulumi.Input<String> creationTimestamp;
+  required final pulumi.Input<String> creationTimestamp,
+
   /// Optional. Name of the execution.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ExecutionReferenceResponse].
-  /// [completionTimestamp] Optional. Completion timestamp of the execution.
-  /// [creationTimestamp] Optional. Creation timestamp of the execution.
-  /// [name] Optional. Name of the execution.
-  const ExecutionReferenceResponse({
-    required this.completionTimestamp,
-    required this.creationTimestamp,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'completionTimestamp': completionTimestamp,
@@ -29,11 +21,17 @@ class ExecutionReferenceResponse {
     };
   }
 
-  factory ExecutionReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return ExecutionReferenceResponse(
-      completionTimestamp: pulumi.Input.fromValue(map['completionTimestamp'] as String),
-      creationTimestamp: pulumi.Input.fromValue(map['creationTimestamp'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      completionTimestamp: pulumi.decodeInput(
+        map['completionTimestamp'],
+        pulumi.decodeString,
+      ),
+      creationTimestamp: pulumi.decodeInput(
+        map['creationTimestamp'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

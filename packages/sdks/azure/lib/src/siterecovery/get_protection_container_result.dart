@@ -1,29 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getProtectionContainer.
-class GetProtectionContainerResult {
+class const GetProtectionContainerResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
-  final String? recoveryFabricName;
-  final String? recoveryVaultName;
-  final String? resourceGroupName;
-
-  /// Creates a new [GetProtectionContainerResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [recoveryFabricName] Optional.
-  /// [recoveryVaultName] Optional.
-  /// [resourceGroupName] Optional.
-  const GetProtectionContainerResult({
-    this.id,
-    this.name,
-    this.recoveryFabricName,
-    this.recoveryVaultName,
-    this.resourceGroupName,
-  });
-
+  final String? id,
+  final String? name,
+  final String? recoveryFabricName,
+  final String? recoveryVaultName,
+  final String? resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -34,13 +21,22 @@ class GetProtectionContainerResult {
     };
   }
 
-  factory GetProtectionContainerResult.fromMap(Map<String, dynamic> map) {
-    return GetProtectionContainerResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      recoveryFabricName: (() { final guardedValue = map['recoveryFabricName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      recoveryVaultName: (() { final guardedValue = map['recoveryVaultName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      recoveryFabricName: pulumi.decodeOptional(
+        map['recoveryFabricName'],
+        pulumi.decodeString,
+      ),
+      recoveryVaultName: pulumi.decodeOptional(
+        map['recoveryVaultName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

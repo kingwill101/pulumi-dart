@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVolumeSnapshot.
 /// {@endtemplate}
 /// {@macro pulumi_elasticsan_get_volume_snapshot_args_doc}
-class GetVolumeSnapshotArgs {
+class const GetVolumeSnapshotArgs({
   /// The name of the ElasticSan.
-  final pulumi.Input<String> elasticSanName;
+  required final pulumi.Input<String> elasticSanName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the volume snapshot within the given volume group.
-  final pulumi.Input<String> snapshotName;
+  required final pulumi.Input<String> snapshotName,
+
   /// The name of the VolumeGroup.
-  final pulumi.Input<String> volumeGroupName;
-
-  /// Creates a new [GetVolumeSnapshotArgs].
-  /// [elasticSanName] The name of the ElasticSan.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [snapshotName] The name of the volume snapshot within the given volume group.
-  /// [volumeGroupName] The name of the VolumeGroup.
-  const GetVolumeSnapshotArgs({
-    required this.elasticSanName,
-    required this.resourceGroupName,
-    required this.snapshotName,
-    required this.volumeGroupName,
-  });
-
+  required final pulumi.Input<String> volumeGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'elasticSanName': elasticSanName,
@@ -37,12 +28,24 @@ class GetVolumeSnapshotArgs {
     };
   }
 
-  factory GetVolumeSnapshotArgs.fromMap(Map<String, dynamic> map) {
-    return GetVolumeSnapshotArgs(
-      elasticSanName: pulumi.Input.fromValue(map['elasticSanName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      snapshotName: pulumi.Input.fromValue(map['snapshotName'] as String),
-      volumeGroupName: pulumi.Input.fromValue(map['volumeGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      elasticSanName: pulumi.decodeInput(
+        map['elasticSanName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      snapshotName: pulumi.decodeInput(
+        map['snapshotName'],
+        pulumi.decodeString,
+      ),
+      volumeGroupName: pulumi.decodeInput(
+        map['volumeGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

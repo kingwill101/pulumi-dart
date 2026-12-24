@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'studio_session_mapping_args.dart';
 import 'studio_session_mapping_state.dart';
 
@@ -141,14 +142,19 @@ import 'studio_session_mapping_state.dart';
 class StudioSessionMapping extends pulumi.CustomResource {
   /// The globally unique identifier (GUID) of the user or group from the Amazon Web Services SSO Identity Store.
   late final pulumi.Output<String> identityId;
+
   /// The name of the user or group from the Amazon Web Services SSO Identity Store.
   late final pulumi.Output<String> identityName;
+
   /// Specifies whether the identity to map to the Amazon EMR Studio is a `USER` or a `GROUP`.
   late final pulumi.Output<String> identityType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN for the session policy that will be applied to the user or group. You should specify the ARN for the session policy that you want to apply, not the ARN of your user role.
   late final pulumi.Output<String> sessionPolicyArn;
+
   /// The ID of the Amazon EMR Studio to which the user or group will be mapped.
   late final pulumi.Output<String> studioId;
 
@@ -161,11 +167,11 @@ class StudioSessionMapping extends pulumi.CustomResource {
     StudioSessionMappingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:emr/studioSessionMapping:StudioSessionMapping',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:emr/studioSessionMapping:StudioSessionMapping',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     identityId = registerOutput<String>('identityId');
     identityName = registerOutput<String>('identityName');
     identityType = registerOutput<String>('identityType');
@@ -193,11 +199,11 @@ class StudioSessionMapping extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:emr/studioSessionMapping:StudioSessionMapping',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:emr/studioSessionMapping:StudioSessionMapping',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     identityId = registerOutput<String>('identityId');
     identityName = registerOutput<String>('identityName');
     identityType = registerOutput<String>('identityType');

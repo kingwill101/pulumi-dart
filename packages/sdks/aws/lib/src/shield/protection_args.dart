@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Protection.
 /// {@endtemplate}
 /// {@macro pulumi_shield_protection_protection_args_doc}
-class ProtectionArgs {
+class const ProtectionArgs({
   /// A friendly name for the Protection you are creating.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// ARN of the resource to be protected.
-  final pulumi.Input<String> resourceArn;
+  required final pulumi.Input<String> resourceArn,
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ProtectionArgs].
-  /// [name] A friendly name for the Protection you are creating.
-  /// [resourceArn] ARN of the resource to be protected.
-  /// [tags] Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const ProtectionArgs({
-    this.name,
-    required this.resourceArn,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -32,11 +24,14 @@ class ProtectionArgs {
     };
   }
 
-  factory ProtectionArgs.fromMap(Map<String, dynamic> map) {
-    return ProtectionArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceArn: pulumi.Input.fromValue(map['resourceArn'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceArn: pulumi.decodeInput(map['resourceArn'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

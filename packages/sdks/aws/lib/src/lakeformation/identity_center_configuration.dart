@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'identity_center_configuration_args.dart';
 import 'identity_center_configuration_state.dart';
 
@@ -165,15 +166,19 @@ import 'identity_center_configuration_state.dart';
 class IdentityCenterConfiguration extends pulumi.CustomResource {
   /// ARN of the Lake Formation applicated integrated with IAM Identity Center.
   late final pulumi.Output<String> applicationArn;
+
   /// Identifier for the Data Catalog.
   /// By default, the account ID.
   late final pulumi.Output<String> catalogId;
+
   /// ARN of the IAM Identity Center Instance to associate.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> instanceArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the Resource Access Manager (RAM) resource share.
   late final pulumi.Output<String> resourceShare;
 
@@ -186,11 +191,11 @@ class IdentityCenterConfiguration extends pulumi.CustomResource {
     IdentityCenterConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lakeformation/identityCenterConfiguration:IdentityCenterConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:lakeformation/identityCenterConfiguration:IdentityCenterConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     applicationArn = registerOutput<String>('applicationArn');
     catalogId = registerOutput<String>('catalogId');
     instanceArn = registerOutput<String>('instanceArn');
@@ -217,11 +222,11 @@ class IdentityCenterConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lakeformation/identityCenterConfiguration:IdentityCenterConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:lakeformation/identityCenterConfiguration:IdentityCenterConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationArn = registerOutput<String>('applicationArn');
     catalogId = registerOutput<String>('catalogId');
     instanceArn = registerOutput<String>('instanceArn');

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RouteMapRuleMatchCriterion {
+class const RouteMapRuleMatchCriterion({
   /// A list of AS paths which this criterion matches.
-  final pulumi.Input<List<String>?>? asPaths;
+  final pulumi.Input<List<String>?>? asPaths,
+
   /// A list of BGP communities which this criterion matches.
-  final pulumi.Input<List<String>?>? communities;
+  final pulumi.Input<List<String>?>? communities,
+
   /// The match condition to apply the rule of the Route Map. Possible values are `Contains`, `Equals`, `NotContains`, `NotEquals` and `Unknown`.
-  final pulumi.Input<String> matchCondition;
+  required final pulumi.Input<String> matchCondition,
+
   /// A list of route prefixes which this criterion matches.
-  final pulumi.Input<List<String>?>? routePrefixes;
-
-  /// Creates a new [RouteMapRuleMatchCriterion].
-  /// [asPaths] A list of AS paths which this criterion matches.
-  /// [communities] A list of BGP communities which this criterion matches.
-  /// [matchCondition] The match condition to apply the rule of the Route Map. Possible values are `Contains`, `Equals`, `NotContains`, `NotEquals` and `Unknown`.
-  /// [routePrefixes] A list of route prefixes which this criterion matches.
-  const RouteMapRuleMatchCriterion({
-    this.asPaths,
-    this.communities,
-    required this.matchCondition,
-    this.routePrefixes,
-  });
-
+  final pulumi.Input<List<String>?>? routePrefixes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'asPaths': ?asPaths,
@@ -33,12 +24,24 @@ class RouteMapRuleMatchCriterion {
     };
   }
 
-  factory RouteMapRuleMatchCriterion.fromMap(Map<String, dynamic> map) {
-    return RouteMapRuleMatchCriterion(
-      asPaths: (() { final guardedValue = map['asPaths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      communities: (() { final guardedValue = map['communities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      matchCondition: pulumi.Input.fromValue(map['matchCondition'] as String),
-      routePrefixes: (() { final guardedValue = map['routePrefixes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      asPaths: pulumi.decodeOptionalInput(
+        map['asPaths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      communities: pulumi.decodeOptionalInput(
+        map['communities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      matchCondition: pulumi.decodeInput(
+        map['matchCondition'],
+        pulumi.decodeString,
+      ),
+      routePrefixes: pulumi.decodeOptionalInput(
+        map['routePrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,15 +1,17 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_key_restrictions.dart';
 
 /// {@template pulumi_projects_api_key_api_key_args_doc}
 /// The set of arguments for ApiKey.
 /// {@endtemplate}
 /// {@macro pulumi_projects_api_key_api_key_args_doc}
-class ApiKeyArgs {
+class const ApiKeyArgs({
   /// Defines the behavior for checking existing usage when updating a key. Possible values: `SKIP`, `CHECK`.
-  final pulumi.Input<String?>? checkExistingUsage;
+  final pulumi.Input<String?>? checkExistingUsage,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -17,40 +19,27 @@ class ApiKeyArgs {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed, and existing traffic usage will be checked. If active usage was detected in the last 7 days, the request fails.
   /// When set to "FORCE", deleting the resource will bypass the active traffic usage check.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// Human-readable display name of this API key. Modifiable by user.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The resource name of the key. The name must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. In another word, the name must match the regular expression: `a-z?`.
   ///
   ///
   ///
   /// - - -
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The project for the resource
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// Key restrictions.
-  final pulumi.Input<ApiKeyRestrictions?>? restrictions;
+  final pulumi.Input<ApiKeyRestrictions?>? restrictions,
+
   /// The email of the service account the key is bound to. If this field is specified, the key is a service account bound key and auth enabled. See [Documentation](https://cloud.google.com/docs/authentication/api-keys?#api-keys-bound-sa) for more details.
-  final pulumi.Input<String?>? serviceAccountEmail;
-
-  /// Creates a new [ApiKeyArgs].
-  /// [checkExistingUsage] Defines the behavior for checking existing usage when updating a key. Possible values: `SKIP`, `CHECK`.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
-  /// [displayName] Human-readable display name of this API key. Modifiable by user.
-  /// [name] The resource name of the key. The name must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. In another word, the name must match the regular expression: `a-z?`.
-  /// [project] The project for the resource
-  /// [restrictions] Key restrictions.
-  /// [serviceAccountEmail] The email of the service account the key is bound to. If this field is specified, the key is a service account bound key and auth enabled. See [Documentation](https://cloud.google.com/docs/authentication/api-keys?#api-keys-bound-sa) for more details.
-  const ApiKeyArgs({
-    this.checkExistingUsage,
-    this.deletionPolicy,
-    this.displayName,
-    this.name,
-    this.project,
-    this.restrictions,
-    this.serviceAccountEmail,
-  });
-
+  final pulumi.Input<String?>? serviceAccountEmail,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'checkExistingUsage': ?checkExistingUsage,
@@ -58,20 +47,39 @@ class ApiKeyArgs {
       'displayName': ?displayName,
       'name': ?name,
       'project': ?project,
-      'restrictions': ?pulumi.Input.mapOptionalInputValue<ApiKeyRestrictions, Map<String, dynamic>>(restrictions, (value) => value.toMap()),
+      'restrictions':
+          ?pulumi.Input.mapOptionalInputValue<
+            ApiKeyRestrictions,
+            Map<String, dynamic>
+          >(restrictions, (value) => value.toMap()),
       'serviceAccountEmail': ?serviceAccountEmail,
     };
   }
 
-  factory ApiKeyArgs.fromMap(Map<String, dynamic> map) {
-    return ApiKeyArgs(
-      checkExistingUsage: (() { final guardedValue = map['checkExistingUsage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restrictions: (() { final guardedValue = map['restrictions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ApiKeyRestrictions.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      serviceAccountEmail: (() { final guardedValue = map['serviceAccountEmail']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      checkExistingUsage: pulumi.decodeOptionalInput(
+        map['checkExistingUsage'],
+        pulumi.decodeString,
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      restrictions: pulumi.decodeOptionalObjectInput(
+        map['restrictions'],
+        ApiKeyRestrictions.fromMap,
+      ),
+      serviceAccountEmail: pulumi.decodeOptionalInput(
+        map['serviceAccountEmail'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

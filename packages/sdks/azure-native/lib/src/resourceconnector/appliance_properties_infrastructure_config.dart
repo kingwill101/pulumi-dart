@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains infrastructure information about the Appliance
-class AppliancePropertiesInfrastructureConfig {
+class const AppliancePropertiesInfrastructureConfig({
   /// Information about the connected appliance.
-  final pulumi.Input<dynamic>? provider;
-
-  /// Creates a new [AppliancePropertiesInfrastructureConfig].
-  /// [provider] Information about the connected appliance.
-  const AppliancePropertiesInfrastructureConfig({
-    this.provider,
-  });
-
+  final pulumi.Input<dynamic>? provider,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'provider': ?provider,
-    };
+    return <String, dynamic>{'provider': ?provider};
   }
 
-  factory AppliancePropertiesInfrastructureConfig.fromMap(Map<String, dynamic> map) {
-    return AppliancePropertiesInfrastructureConfig(
-      provider: (() { final guardedValue = map['provider']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      provider: pulumi.decodeOptionalInput(map['provider'], (value) => value),
     );
   }
 }

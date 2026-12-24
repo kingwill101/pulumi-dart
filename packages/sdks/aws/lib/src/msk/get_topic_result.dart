@@ -1,38 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getTopic.
-class GetTopicResult {
+class const GetTopicResult({
   /// ARN of the MSK topic.
-  final String? arn;
-  final String? clusterArn;
+  final String? arn,
+  final String? clusterArn,
+
   /// Aggregated Kafka configuration in JSON format for the topic.
-  final String? configs;
-  final String? name;
+  final String? configs,
+  final String? name,
+
   /// Number of partitions for the topic.
-  final int? partitionCount;
-  final String? region;
+  final int? partitionCount,
+  final String? region,
+
   /// Replication factor for the topic.
-  final int? replicationFactor;
-
-  /// Creates a new [GetTopicResult].
-  /// [arn] ARN of the MSK topic.
-  /// [clusterArn] Optional.
-  /// [configs] Aggregated Kafka configuration in JSON format for the topic.
-  /// [name] Optional.
-  /// [partitionCount] Number of partitions for the topic.
-  /// [region] Optional.
-  /// [replicationFactor] Replication factor for the topic.
-  const GetTopicResult({
-    this.arn,
-    this.clusterArn,
-    this.configs,
-    this.name,
-    this.partitionCount,
-    this.region,
-    this.replicationFactor,
-  });
-
+  final int? replicationFactor,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -45,15 +31,21 @@ class GetTopicResult {
     };
   }
 
-  factory GetTopicResult.fromMap(Map<String, dynamic> map) {
-    return GetTopicResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      clusterArn: (() { final guardedValue = map['clusterArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      configs: (() { final guardedValue = map['configs']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      partitionCount: (() { final guardedValue = map['partitionCount']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      replicationFactor: (() { final guardedValue = map['replicationFactor']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      clusterArn: pulumi.decodeOptional(map['clusterArn'], pulumi.decodeString),
+      configs: pulumi.decodeOptional(map['configs'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      partitionCount: pulumi.decodeOptional(
+        map['partitionCount'],
+        pulumi.decodeInt,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      replicationFactor: pulumi.decodeOptional(
+        map['replicationFactor'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

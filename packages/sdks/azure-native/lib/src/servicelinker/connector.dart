@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_info_response.dart';
 import 'connector_args.dart';
 import 'public_network_solution_response.dart';
@@ -240,28 +241,41 @@ import 'vnet_solution_response.dart';
 class Connector extends pulumi.CustomResource {
   /// The authentication type.
   late final pulumi.Output<dynamic> authInfo;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The application client type
   late final pulumi.Output<String?> clientType;
+
   /// The connection information consumed by applications, including secrets, connection strings.
   late final pulumi.Output<ConfigurationInfoResponse?> configurationInfo;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The provisioning state.
   late final pulumi.Output<String> provisioningState;
+
   /// The network solution.
-  late final pulumi.Output<PublicNetworkSolutionResponse?> publicNetworkSolution;
+  late final pulumi.Output<PublicNetworkSolutionResponse?>
+  publicNetworkSolution;
+
   /// connection scope in source service.
   late final pulumi.Output<String?> scope;
+
   /// An option to store secret value in secure place
   late final pulumi.Output<SecretStoreResponse?> secretStore;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The target service properties
   late final pulumi.Output<dynamic> targetService;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The VNet solution.
   late final pulumi.Output<VNetSolutionResponse?> vNetSolution;
 
@@ -274,24 +288,46 @@ class Connector extends pulumi.CustomResource {
     ConnectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:servicelinker:Connector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:servicelinker:Connector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     authInfo = registerOutput<dynamic>('authInfo');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     clientType = registerOutput<String?>('clientType');
-    configurationInfo = registerOutput<ConfigurationInfoResponse?>('configurationInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    configurationInfo = registerOutput<ConfigurationInfoResponse?>(
+      'configurationInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationInfoResponse.fromMap),
+    );
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    publicNetworkSolution = registerOutput<PublicNetworkSolutionResponse?>('publicNetworkSolution', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PublicNetworkSolutionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publicNetworkSolution = registerOutput<PublicNetworkSolutionResponse?>(
+      'publicNetworkSolution',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PublicNetworkSolutionResponse.fromMap,
+      ),
+    );
     scope = registerOutput<String?>('scope');
-    secretStore = registerOutput<SecretStoreResponse?>('secretStore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecretStoreResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    secretStore = registerOutput<SecretStoreResponse?>(
+      'secretStore',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecretStoreResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     targetService = registerOutput<dynamic>('targetService');
     type = registerOutput<String>('type');
-    vNetSolution = registerOutput<VNetSolutionResponse?>('vNetSolution', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VNetSolutionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vNetSolution = registerOutput<VNetSolutionResponse?>(
+      'vNetSolution',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VNetSolutionResponse.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Connector] resource.
@@ -306,15 +342,37 @@ class Connector extends pulumi.CustomResource {
     authInfo = registerOutput<dynamic>('authInfo');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     clientType = registerOutput<String?>('clientType');
-    configurationInfo = registerOutput<ConfigurationInfoResponse?>('configurationInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConfigurationInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    configurationInfo = registerOutput<ConfigurationInfoResponse?>(
+      'configurationInfo',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConfigurationInfoResponse.fromMap),
+    );
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    publicNetworkSolution = registerOutput<PublicNetworkSolutionResponse?>('publicNetworkSolution', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PublicNetworkSolutionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    publicNetworkSolution = registerOutput<PublicNetworkSolutionResponse?>(
+      'publicNetworkSolution',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PublicNetworkSolutionResponse.fromMap,
+      ),
+    );
     scope = registerOutput<String?>('scope');
-    secretStore = registerOutput<SecretStoreResponse?>('secretStore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecretStoreResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    secretStore = registerOutput<SecretStoreResponse?>(
+      'secretStore',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SecretStoreResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     targetService = registerOutput<dynamic>('targetService');
     type = registerOutput<String>('type');
-    vNetSolution = registerOutput<VNetSolutionResponse?>('vNetSolution', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VNetSolutionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vNetSolution = registerOutput<VNetSolutionResponse?>(
+      'vNetSolution',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VNetSolutionResponse.fromMap),
+    );
   }
 }

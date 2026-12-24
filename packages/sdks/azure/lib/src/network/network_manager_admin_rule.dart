@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_manager_admin_rule_args.dart';
 import 'network_manager_admin_rule_destination.dart';
 import 'network_manager_admin_rule_source.dart';
@@ -609,24 +610,35 @@ import 'network_manager_admin_rule_state.dart';
 class NetworkManagerAdminRule extends pulumi.CustomResource {
   /// Specifies the action allowed for this Network Manager Admin Rule. Possible values are `Allow`, `AlwaysAllow`, and `Deny`.
   late final pulumi.Output<String> action;
+
   /// Specifies the ID of the Network Manager Admin Rule Collection. Changing this forces a new Network Manager Admin Rule to be created.
   late final pulumi.Output<String> adminRuleCollectionId;
+
   /// A description of the Network Manager Admin Rule.
   late final pulumi.Output<String?> description;
+
   /// A list of string specifies the destination port ranges. Specify one or more single port number or port ranges such as `1024-65535`. Use `*` to specify any port.
   late final pulumi.Output<List<String>?> destinationPortRanges;
+
   /// One or more `destination` blocks as defined below.
-  late final pulumi.Output<List<NetworkManagerAdminRuleDestination>?> destinations;
+  late final pulumi.Output<List<NetworkManagerAdminRuleDestination>?>
+  destinations;
+
   /// Indicates if the traffic matched against the rule in inbound or outbound. Possible values are `Inbound` and `Outbound`.
   late final pulumi.Output<String> direction;
+
   /// Specifies the name which should be used for this Network Manager Admin Rule. Changing this forces a new Network Manager Admin Rule to be created.
   late final pulumi.Output<String> name;
+
   /// The priority of the rule. Possible values are integers between `1` and `4096`. The priority number must be unique for each rule in the collection. The lower the priority number, the higher the priority of the rule.
   late final pulumi.Output<int> priority;
+
   /// Specifies which network protocol this Network Manager Admin Rule applies to. Possible values are `Ah`, `Any`, `Esp`, `Icmp`, `Tcp`, and `Udp`.
   late final pulumi.Output<String> protocol;
+
   /// A list of string specifies the source port ranges. Specify one or more single port number or port ranges such as `1024-65535`. Use `*` to specify any port.
   late final pulumi.Output<List<String>?> sourcePortRanges;
+
   /// One or more `source` blocks as defined below.
   late final pulumi.Output<List<NetworkManagerAdminRuleSource>?> sources;
 
@@ -639,22 +651,52 @@ class NetworkManagerAdminRule extends pulumi.CustomResource {
     NetworkManagerAdminRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkManagerAdminRule:NetworkManagerAdminRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:network/networkManagerAdminRule:NetworkManagerAdminRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     action = registerOutput<String>('action');
     adminRuleCollectionId = registerOutput<String>('adminRuleCollectionId');
     description = registerOutput<String?>('description');
-    destinationPortRanges = registerOutput<List<String>?>('destinationPortRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    destinations = registerOutput<List<NetworkManagerAdminRuleDestination>?>('destinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkManagerAdminRuleDestination>(guardedValue, (value) => NetworkManagerAdminRuleDestination.fromMap((value as Map).cast<String, dynamic>())); });
+    destinationPortRanges = registerOutput<List<String>?>(
+      'destinationPortRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    destinations = registerOutput<List<NetworkManagerAdminRuleDestination>?>(
+      'destinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkManagerAdminRuleDestination.fromMap,
+        ),
+      ),
+    );
     direction = registerOutput<String>('direction');
     this.name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     protocol = registerOutput<String>('protocol');
-    sourcePortRanges = registerOutput<List<String>?>('sourcePortRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sources = registerOutput<List<NetworkManagerAdminRuleSource>?>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkManagerAdminRuleSource>(guardedValue, (value) => NetworkManagerAdminRuleSource.fromMap((value as Map).cast<String, dynamic>())); });
+    sourcePortRanges = registerOutput<List<String>?>(
+      'sourcePortRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sources = registerOutput<List<NetworkManagerAdminRuleSource>?>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkManagerAdminRuleSource.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [NetworkManagerAdminRule] resource's state with the given [name] and [id].
@@ -676,22 +718,52 @@ class NetworkManagerAdminRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkManagerAdminRule:NetworkManagerAdminRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/networkManagerAdminRule:NetworkManagerAdminRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     action = registerOutput<String>('action');
     adminRuleCollectionId = registerOutput<String>('adminRuleCollectionId');
     description = registerOutput<String?>('description');
-    destinationPortRanges = registerOutput<List<String>?>('destinationPortRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    destinations = registerOutput<List<NetworkManagerAdminRuleDestination>?>('destinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkManagerAdminRuleDestination>(guardedValue, (value) => NetworkManagerAdminRuleDestination.fromMap((value as Map).cast<String, dynamic>())); });
+    destinationPortRanges = registerOutput<List<String>?>(
+      'destinationPortRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    destinations = registerOutput<List<NetworkManagerAdminRuleDestination>?>(
+      'destinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkManagerAdminRuleDestination.fromMap,
+        ),
+      ),
+    );
     direction = registerOutput<String>('direction');
     this.name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     protocol = registerOutput<String>('protocol');
-    sourcePortRanges = registerOutput<List<String>?>('sourcePortRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sources = registerOutput<List<NetworkManagerAdminRuleSource>?>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkManagerAdminRuleSource>(guardedValue, (value) => NetworkManagerAdminRuleSource.fromMap((value as Map).cast<String, dynamic>())); });
+    sourcePortRanges = registerOutput<List<String>?>(
+      'sourcePortRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sources = registerOutput<List<NetworkManagerAdminRuleSource>?>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkManagerAdminRuleSource.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NetworkManagerAdminRule] resource.
@@ -706,13 +778,43 @@ class NetworkManagerAdminRule extends pulumi.CustomResource {
     action = registerOutput<String>('action');
     adminRuleCollectionId = registerOutput<String>('adminRuleCollectionId');
     description = registerOutput<String?>('description');
-    destinationPortRanges = registerOutput<List<String>?>('destinationPortRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    destinations = registerOutput<List<NetworkManagerAdminRuleDestination>?>('destinations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkManagerAdminRuleDestination>(guardedValue, (value) => NetworkManagerAdminRuleDestination.fromMap((value as Map).cast<String, dynamic>())); });
+    destinationPortRanges = registerOutput<List<String>?>(
+      'destinationPortRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    destinations = registerOutput<List<NetworkManagerAdminRuleDestination>?>(
+      'destinations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkManagerAdminRuleDestination.fromMap,
+        ),
+      ),
+    );
     direction = registerOutput<String>('direction');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     protocol = registerOutput<String>('protocol');
-    sourcePortRanges = registerOutput<List<String>?>('sourcePortRanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    sources = registerOutput<List<NetworkManagerAdminRuleSource>?>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NetworkManagerAdminRuleSource>(guardedValue, (value) => NetworkManagerAdminRuleSource.fromMap((value as Map).cast<String, dynamic>())); });
+    sourcePortRanges = registerOutput<List<String>?>(
+      'sourcePortRanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    sources = registerOutput<List<NetworkManagerAdminRuleSource>?>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          NetworkManagerAdminRuleSource.fromMap,
+        ),
+      ),
+    );
   }
 }

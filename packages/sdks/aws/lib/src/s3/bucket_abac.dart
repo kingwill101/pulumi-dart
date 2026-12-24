@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_abac_abac_status.dart';
 import 'bucket_abac_args.dart';
 import 'bucket_abac_state.dart';
@@ -187,12 +188,15 @@ import 'bucket_abac_state.dart';
 class BucketAbac extends pulumi.CustomResource {
   /// ABAC status configuration. See `abacStatus` Block for details.
   late final pulumi.Output<BucketAbacAbacStatus> abacStatus;
+
   /// General purpose bucket that you want to create the metadata configuration for.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> bucket;
+
   /// Account ID of the expected bucket owner.
   late final pulumi.Output<String?> expectedBucketOwner;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -205,12 +209,16 @@ class BucketAbac extends pulumi.CustomResource {
     BucketAbacArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketAbac:BucketAbac',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    abacStatus = registerOutput<BucketAbacAbacStatus>('abacStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketAbacAbacStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:s3/bucketAbac:BucketAbac',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    abacStatus = registerOutput<BucketAbacAbacStatus>(
+      'abacStatus',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BucketAbacAbacStatus.fromMap),
+    );
     bucket = registerOutput<String>('bucket');
     expectedBucketOwner = registerOutput<String?>('expectedBucketOwner');
     region = registerOutput<String>('region');
@@ -235,12 +243,16 @@ class BucketAbac extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketAbac:BucketAbac',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    abacStatus = registerOutput<BucketAbacAbacStatus>('abacStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketAbacAbacStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:s3/bucketAbac:BucketAbac',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    abacStatus = registerOutput<BucketAbacAbacStatus>(
+      'abacStatus',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BucketAbacAbacStatus.fromMap),
+    );
     bucket = registerOutput<String>('bucket');
     expectedBucketOwner = registerOutput<String?>('expectedBucketOwner');
     region = registerOutput<String>('region');
@@ -255,7 +267,11 @@ class BucketAbac extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    abacStatus = registerOutput<BucketAbacAbacStatus>('abacStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketAbacAbacStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    abacStatus = registerOutput<BucketAbacAbacStatus>(
+      'abacStatus',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BucketAbacAbacStatus.fromMap),
+    );
     bucket = registerOutput<String>('bucket');
     expectedBucketOwner = registerOutput<String?>('expectedBucketOwner');
     region = registerOutput<String>('region');

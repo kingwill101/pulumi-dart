@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecurityPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_security_policy_args_doc}
-class GetSecurityPolicyArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> securityPolicy;
-
-  /// Creates a new [GetSecurityPolicyArgs].
-  /// [project] Optional.
-  /// [securityPolicy] Required.
-  const GetSecurityPolicyArgs({
-    this.project,
-    required this.securityPolicy,
-  });
-
+class const GetSecurityPolicyArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> securityPolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -25,10 +17,13 @@ class GetSecurityPolicyArgs {
     };
   }
 
-  factory GetSecurityPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecurityPolicyArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityPolicy: pulumi.Input.fromValue(map['securityPolicy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      securityPolicy: pulumi.decodeInput(
+        map['securityPolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

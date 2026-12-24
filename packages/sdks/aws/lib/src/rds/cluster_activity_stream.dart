@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_activity_stream_args.dart';
 import 'cluster_activity_stream_state.dart';
 
@@ -343,14 +344,19 @@ import 'cluster_activity_stream_state.dart';
 class ClusterActivityStream extends pulumi.CustomResource {
   /// Whether the database activity stream includes engine-native audit fields. This option only applies to an Oracle DB instance. By default, no engine-native audit fields are included. Defaults `false`.
   late final pulumi.Output<bool?> engineNativeAuditFieldsIncluded;
+
   /// Name of the Amazon Kinesis data stream to be used for the database activity stream.
   late final pulumi.Output<String> kinesisStreamName;
+
   /// AWS KMS key identifier for encrypting messages in the database activity stream. The AWS KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key.
   late final pulumi.Output<String> kmsKeyId;
+
   /// Mode of the database activity stream. Database events such as a change or access generate an activity stream event. The database session can handle these events either synchronously or asynchronously. One of: `sync`, `async`.
   late final pulumi.Output<String> mode;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the DB cluster.
   late final pulumi.Output<String> resourceArn;
 
@@ -363,12 +369,14 @@ class ClusterActivityStream extends pulumi.CustomResource {
     ClusterActivityStreamArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/clusterActivityStream:ClusterActivityStream',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    engineNativeAuditFieldsIncluded = registerOutput<bool?>('engineNativeAuditFieldsIncluded');
+         'aws:rds/clusterActivityStream:ClusterActivityStream',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    engineNativeAuditFieldsIncluded = registerOutput<bool?>(
+      'engineNativeAuditFieldsIncluded',
+    );
     kinesisStreamName = registerOutput<String>('kinesisStreamName');
     kmsKeyId = registerOutput<String>('kmsKeyId');
     mode = registerOutput<String>('mode');
@@ -395,12 +403,14 @@ class ClusterActivityStream extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/clusterActivityStream:ClusterActivityStream',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    engineNativeAuditFieldsIncluded = registerOutput<bool?>('engineNativeAuditFieldsIncluded');
+         'aws:rds/clusterActivityStream:ClusterActivityStream',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    engineNativeAuditFieldsIncluded = registerOutput<bool?>(
+      'engineNativeAuditFieldsIncluded',
+    );
     kinesisStreamName = registerOutput<String>('kinesisStreamName');
     kmsKeyId = registerOutput<String>('kmsKeyId');
     mode = registerOutput<String>('mode');
@@ -417,7 +427,9 @@ class ClusterActivityStream extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    engineNativeAuditFieldsIncluded = registerOutput<bool?>('engineNativeAuditFieldsIncluded');
+    engineNativeAuditFieldsIncluded = registerOutput<bool?>(
+      'engineNativeAuditFieldsIncluded',
+    );
     kinesisStreamName = registerOutput<String>('kinesisStreamName');
     kmsKeyId = registerOutput<String>('kmsKeyId');
     mode = registerOutput<String>('mode');

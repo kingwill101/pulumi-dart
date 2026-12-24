@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'image_limit_settings_response.dart';
 import 'image_model_distribution_settings_object_detection_response.dart';
 import 'image_model_settings_object_detection_response.dart';
@@ -12,26 +13,39 @@ import 'mltable_job_input_response.dart';
 class ImageObjectDetectionResponse {
   /// [Required] Limit settings for the AutoML job.
   final pulumi.Input<ImageLimitSettingsResponse> limitSettings;
+
   /// Enum for setting log verbosity.
   final pulumi.Input<String?>? logVerbosity;
+
   /// Settings used for training the model.
   final pulumi.Input<ImageModelSettingsObjectDetectionResponse?>? modelSettings;
+
   /// Primary metrics for Image ObjectDetection task.
   final pulumi.Input<String?>? primaryMetric;
+
   /// Search space for sampling different combinations of models and their hyperparameters.
-  final pulumi.Input<List<ImageModelDistributionSettingsObjectDetectionResponse>?>? searchSpace;
+  final pulumi.Input<
+    List<ImageModelDistributionSettingsObjectDetectionResponse>?
+  >?
+  searchSpace;
+
   /// Model sweeping and hyperparameter sweeping related settings.
   final pulumi.Input<ImageSweepSettingsResponse?>? sweepSettings;
+
   /// Target column name: This is prediction values column.
   /// Also known as label column name in context of classification tasks.
   final pulumi.Input<String?>? targetColumnName;
+
   /// AutoMLJob Task type.
   /// Expected value is 'ImageObjectDetection'.
   final pulumi.Input<String> taskType;
+
   /// [Required] Training data input.
   final pulumi.Input<MLTableJobInputResponse> trainingData;
+
   /// Validation data inputs.
   final pulumi.Input<MLTableJobInputResponse?>? validationData;
+
   /// The fraction of training dataset that needs to be set aside for validation purpose.
   /// Values between (0.0 , 1.0)
   /// Applied when validation dataset is not provided.
@@ -49,7 +63,7 @@ class ImageObjectDetectionResponse {
   /// [trainingData] [Required] Training data input.
   /// [validationData] Validation data inputs.
   /// [validationDataSize] The fraction of training dataset that needs to be set aside for validation purpose.
-  ImageObjectDetectionResponse({
+  new({
     required this.limitSettings,
     pulumi.Input<String?>? logVerbosity,
     this.modelSettings,
@@ -61,37 +75,103 @@ class ImageObjectDetectionResponse {
     required this.trainingData,
     this.validationData,
     this.validationDataSize,
-  }) : logVerbosity = logVerbosity ?? pulumi.Input.fromValue('Info'), primaryMetric = primaryMetric ?? pulumi.Input.fromValue('MeanAveragePrecision');
+  }) : logVerbosity = logVerbosity ?? pulumi.Input.fromValue('Info'),
+       primaryMetric =
+           primaryMetric ?? pulumi.Input.fromValue('MeanAveragePrecision');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'limitSettings': pulumi.Input.mapInputValue<ImageLimitSettingsResponse, Map<String, dynamic>>(limitSettings, (value) => value.toMap()),
+      'limitSettings':
+          pulumi.Input.mapInputValue<
+            ImageLimitSettingsResponse,
+            Map<String, dynamic>
+          >(limitSettings, (value) => value.toMap()),
       'logVerbosity': ?logVerbosity,
-      'modelSettings': ?pulumi.Input.mapOptionalInputValue<ImageModelSettingsObjectDetectionResponse, Map<String, dynamic>>(modelSettings, (value) => value.toMap()),
+      'modelSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            ImageModelSettingsObjectDetectionResponse,
+            Map<String, dynamic>
+          >(modelSettings, (value) => value.toMap()),
       'primaryMetric': ?primaryMetric,
-      'searchSpace': ?pulumi.Input.mapOptionalInputValue<List<ImageModelDistributionSettingsObjectDetectionResponse>, List<Map<String, dynamic>>>(searchSpace, (value) => pulumi.Input.encodeList<ImageModelDistributionSettingsObjectDetectionResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'sweepSettings': ?pulumi.Input.mapOptionalInputValue<ImageSweepSettingsResponse, Map<String, dynamic>>(sweepSettings, (value) => value.toMap()),
+      'searchSpace':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ImageModelDistributionSettingsObjectDetectionResponse>,
+            List<Map<String, dynamic>>
+          >(
+            searchSpace,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ImageModelDistributionSettingsObjectDetectionResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'sweepSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            ImageSweepSettingsResponse,
+            Map<String, dynamic>
+          >(sweepSettings, (value) => value.toMap()),
       'targetColumnName': ?targetColumnName,
       'taskType': taskType,
-      'trainingData': pulumi.Input.mapInputValue<MLTableJobInputResponse, Map<String, dynamic>>(trainingData, (value) => value.toMap()),
-      'validationData': ?pulumi.Input.mapOptionalInputValue<MLTableJobInputResponse, Map<String, dynamic>>(validationData, (value) => value.toMap()),
+      'trainingData':
+          pulumi.Input.mapInputValue<
+            MLTableJobInputResponse,
+            Map<String, dynamic>
+          >(trainingData, (value) => value.toMap()),
+      'validationData':
+          ?pulumi.Input.mapOptionalInputValue<
+            MLTableJobInputResponse,
+            Map<String, dynamic>
+          >(validationData, (value) => value.toMap()),
       'validationDataSize': ?validationDataSize,
     };
   }
 
-  factory ImageObjectDetectionResponse.fromMap(Map<String, dynamic> map) {
-    return ImageObjectDetectionResponse(
-      limitSettings: pulumi.Input.fromValue(ImageLimitSettingsResponse.fromMap((map['limitSettings']! as Map).cast<String, dynamic>())),
-      logVerbosity: (() { final guardedValue = map['logVerbosity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      modelSettings: (() { final guardedValue = map['modelSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ImageModelSettingsObjectDetectionResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      primaryMetric: (() { final guardedValue = map['primaryMetric']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      searchSpace: (() { final guardedValue = map['searchSpace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ImageModelDistributionSettingsObjectDetectionResponse>(guardedValue, (value) => ImageModelDistributionSettingsObjectDetectionResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      sweepSettings: (() { final guardedValue = map['sweepSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ImageSweepSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      targetColumnName: (() { final guardedValue = map['targetColumnName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      taskType: pulumi.Input.fromValue(map['taskType'] as String),
-      trainingData: pulumi.Input.fromValue(MLTableJobInputResponse.fromMap((map['trainingData']! as Map).cast<String, dynamic>())),
-      validationData: (() { final guardedValue = map['validationData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MLTableJobInputResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      validationDataSize: (() { final guardedValue = map['validationDataSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      limitSettings: pulumi.decodeObjectInput(
+        map['limitSettings'],
+        ImageLimitSettingsResponse.fromMap,
+      ),
+      logVerbosity: pulumi.decodeOptionalInput(
+        map['logVerbosity'],
+        pulumi.decodeString,
+      ),
+      modelSettings: pulumi.decodeOptionalObjectInput(
+        map['modelSettings'],
+        ImageModelSettingsObjectDetectionResponse.fromMap,
+      ),
+      primaryMetric: pulumi.decodeOptionalInput(
+        map['primaryMetric'],
+        pulumi.decodeString,
+      ),
+      searchSpace: pulumi.decodeOptionalInput(
+        map['searchSpace'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ImageModelDistributionSettingsObjectDetectionResponse.fromMap,
+        ),
+      ),
+      sweepSettings: pulumi.decodeOptionalObjectInput(
+        map['sweepSettings'],
+        ImageSweepSettingsResponse.fromMap,
+      ),
+      targetColumnName: pulumi.decodeOptionalInput(
+        map['targetColumnName'],
+        pulumi.decodeString,
+      ),
+      taskType: pulumi.decodeInput(map['taskType'], pulumi.decodeString),
+      trainingData: pulumi.decodeObjectInput(
+        map['trainingData'],
+        MLTableJobInputResponse.fromMap,
+      ),
+      validationData: pulumi.decodeOptionalObjectInput(
+        map['validationData'],
+        MLTableJobInputResponse.fromMap,
+      ),
+      validationDataSize: pulumi.decodeOptionalInput(
+        map['validationDataSize'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

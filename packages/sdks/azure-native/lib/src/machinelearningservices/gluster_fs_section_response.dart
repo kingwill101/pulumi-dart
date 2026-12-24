@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Data specific to GlusterFS.
-class GlusterFsSectionResponse {
+class const GlusterFsSectionResponse({
   /// The server address of one of the servers that hosts the GlusterFS. Can be either the IP address or server name.
-  final pulumi.Input<String> serverAddress;
+  required final pulumi.Input<String> serverAddress,
+
   /// The name of the created GlusterFS volume.
-  final pulumi.Input<String> volumeName;
-
-  /// Creates a new [GlusterFsSectionResponse].
-  /// [serverAddress] The server address of one of the servers that hosts the GlusterFS. Can be either the IP address or server name.
-  /// [volumeName] The name of the created GlusterFS volume.
-  const GlusterFsSectionResponse({
-    required this.serverAddress,
-    required this.volumeName,
-  });
-
+  required final pulumi.Input<String> volumeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'serverAddress': serverAddress,
@@ -24,10 +17,13 @@ class GlusterFsSectionResponse {
     };
   }
 
-  factory GlusterFsSectionResponse.fromMap(Map<String, dynamic> map) {
-    return GlusterFsSectionResponse(
-      serverAddress: pulumi.Input.fromValue(map['serverAddress'] as String),
-      volumeName: pulumi.Input.fromValue(map['volumeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serverAddress: pulumi.decodeInput(
+        map['serverAddress'],
+        pulumi.decodeString,
+      ),
+      volumeName: pulumi.decodeInput(map['volumeName'], pulumi.decodeString),
     );
   }
 }

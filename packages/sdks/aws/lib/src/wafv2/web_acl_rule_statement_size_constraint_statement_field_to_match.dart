@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_acl_rule_statement_size_constraint_statement_field_to_match_body.dart';
 import 'web_acl_rule_statement_size_constraint_statement_field_to_match_cookies.dart';
 import 'web_acl_rule_statement_size_constraint_statement_field_to_match_header.dart';
@@ -12,103 +13,224 @@ import 'web_acl_rule_statement_size_constraint_statement_field_to_match_single_h
 import 'web_acl_rule_statement_size_constraint_statement_field_to_match_single_query_argument.dart';
 import 'web_acl_rule_statement_size_constraint_statement_field_to_match_uri_fragment.dart';
 
-class WebAclRuleStatementSizeConstraintStatementFieldToMatch {
+class const WebAclRuleStatementSizeConstraintStatementFieldToMatch({
   /// Inspect all query arguments.
-  final pulumi.Input<Map<String, dynamic>?>? allQueryArguments;
+  final pulumi.Input<Map<String, dynamic>?>? allQueryArguments,
+
   /// Inspect the request body as plain text. See Body below.
-  final pulumi.Input<WebAclRuleStatementSizeConstraintStatementFieldToMatchBody?>? body;
+  final pulumi.Input<
+    WebAclRuleStatementSizeConstraintStatementFieldToMatchBody?
+  >?
+  body,
+
   /// Inspect the request cookies. See Cookies below.
-  final pulumi.Input<WebAclRuleStatementSizeConstraintStatementFieldToMatchCookies?>? cookies;
+  final pulumi.Input<
+    WebAclRuleStatementSizeConstraintStatementFieldToMatchCookies?
+  >?
+  cookies,
+
   /// Inspect a string containing the list of the request's header names, ordered as they appear in the web request. See Header Order below.
-  final pulumi.Input<List<WebAclRuleStatementSizeConstraintStatementFieldToMatchHeaderOrder>?>? headerOrders;
+  final pulumi.Input<
+    List<WebAclRuleStatementSizeConstraintStatementFieldToMatchHeaderOrder>?
+  >?
+  headerOrders,
+
   /// Inspect the request headers. See Headers below.
-  final pulumi.Input<List<WebAclRuleStatementSizeConstraintStatementFieldToMatchHeader>?>? headers;
+  final pulumi.Input<
+    List<WebAclRuleStatementSizeConstraintStatementFieldToMatchHeader>?
+  >?
+  headers,
+
   /// Match against the request's JA3 fingerprint (CloudFront and ALB only). See JA3 Fingerprint below.
-  final pulumi.Input<WebAclRuleStatementSizeConstraintStatementFieldToMatchJa3Fingerprint?>? ja3Fingerprint;
+  final pulumi.Input<
+    WebAclRuleStatementSizeConstraintStatementFieldToMatchJa3Fingerprint?
+  >?
+  ja3Fingerprint,
+
   /// Match against the request's JA4 fingerprint (CloudFront and ALB only). See JA4 Fingerprint below.
-  final pulumi.Input<WebAclRuleStatementSizeConstraintStatementFieldToMatchJa4Fingerprint?>? ja4Fingerprint;
+  final pulumi.Input<
+    WebAclRuleStatementSizeConstraintStatementFieldToMatchJa4Fingerprint?
+  >?
+  ja4Fingerprint,
+
   /// Inspect the request body as JSON. See JSON Body below.
-  final pulumi.Input<WebAclRuleStatementSizeConstraintStatementFieldToMatchJsonBody?>? jsonBody;
+  final pulumi.Input<
+    WebAclRuleStatementSizeConstraintStatementFieldToMatchJsonBody?
+  >?
+  jsonBody,
+
   /// Inspect the HTTP method.
-  final pulumi.Input<Map<String, dynamic>?>? method;
+  final pulumi.Input<Map<String, dynamic>?>? method,
+
   /// Inspect the query string.
-  final pulumi.Input<Map<String, dynamic>?>? queryString;
+  final pulumi.Input<Map<String, dynamic>?>? queryString,
+
   /// Inspect a single header. See Single Header below.
-  final pulumi.Input<WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleHeader?>? singleHeader;
+  final pulumi.Input<
+    WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleHeader?
+  >?
+  singleHeader,
+
   /// Inspect a single query argument. See Single Query Argument below.
-  final pulumi.Input<WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleQueryArgument?>? singleQueryArgument;
+  final pulumi.Input<
+    WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleQueryArgument?
+  >?
+  singleQueryArgument,
+
   /// Inspect fragments of the request URI. See URI Fragment below.
-  final pulumi.Input<WebAclRuleStatementSizeConstraintStatementFieldToMatchUriFragment?>? uriFragment;
+  final pulumi.Input<
+    WebAclRuleStatementSizeConstraintStatementFieldToMatchUriFragment?
+  >?
+  uriFragment,
+
   /// Inspect the request URI path.
-  final pulumi.Input<Map<String, dynamic>?>? uriPath;
-
-  /// Creates a new [WebAclRuleStatementSizeConstraintStatementFieldToMatch].
-  /// [allQueryArguments] Inspect all query arguments.
-  /// [body] Inspect the request body as plain text. See Body below.
-  /// [cookies] Inspect the request cookies. See Cookies below.
-  /// [headerOrders] Inspect a string containing the list of the request's header names, ordered as they appear in the web request. See Header Order below.
-  /// [headers] Inspect the request headers. See Headers below.
-  /// [ja3Fingerprint] Match against the request's JA3 fingerprint (CloudFront and ALB only). See JA3 Fingerprint below.
-  /// [ja4Fingerprint] Match against the request's JA4 fingerprint (CloudFront and ALB only). See JA4 Fingerprint below.
-  /// [jsonBody] Inspect the request body as JSON. See JSON Body below.
-  /// [method] Inspect the HTTP method.
-  /// [queryString] Inspect the query string.
-  /// [singleHeader] Inspect a single header. See Single Header below.
-  /// [singleQueryArgument] Inspect a single query argument. See Single Query Argument below.
-  /// [uriFragment] Inspect fragments of the request URI. See URI Fragment below.
-  /// [uriPath] Inspect the request URI path.
-  const WebAclRuleStatementSizeConstraintStatementFieldToMatch({
-    this.allQueryArguments,
-    this.body,
-    this.cookies,
-    this.headerOrders,
-    this.headers,
-    this.ja3Fingerprint,
-    this.ja4Fingerprint,
-    this.jsonBody,
-    this.method,
-    this.queryString,
-    this.singleHeader,
-    this.singleQueryArgument,
-    this.uriFragment,
-    this.uriPath,
-  });
-
+  final pulumi.Input<Map<String, dynamic>?>? uriPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allQueryArguments': ?allQueryArguments,
-      'body': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementSizeConstraintStatementFieldToMatchBody, Map<String, dynamic>>(body, (value) => value.toMap()),
-      'cookies': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementSizeConstraintStatementFieldToMatchCookies, Map<String, dynamic>>(cookies, (value) => value.toMap()),
-      'headerOrders': ?pulumi.Input.mapOptionalInputValue<List<WebAclRuleStatementSizeConstraintStatementFieldToMatchHeaderOrder>, List<Map<String, dynamic>>>(headerOrders, (value) => pulumi.Input.encodeList<WebAclRuleStatementSizeConstraintStatementFieldToMatchHeaderOrder, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'headers': ?pulumi.Input.mapOptionalInputValue<List<WebAclRuleStatementSizeConstraintStatementFieldToMatchHeader>, List<Map<String, dynamic>>>(headers, (value) => pulumi.Input.encodeList<WebAclRuleStatementSizeConstraintStatementFieldToMatchHeader, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'ja3Fingerprint': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementSizeConstraintStatementFieldToMatchJa3Fingerprint, Map<String, dynamic>>(ja3Fingerprint, (value) => value.toMap()),
-      'ja4Fingerprint': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementSizeConstraintStatementFieldToMatchJa4Fingerprint, Map<String, dynamic>>(ja4Fingerprint, (value) => value.toMap()),
-      'jsonBody': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementSizeConstraintStatementFieldToMatchJsonBody, Map<String, dynamic>>(jsonBody, (value) => value.toMap()),
+      'body':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementSizeConstraintStatementFieldToMatchBody,
+            Map<String, dynamic>
+          >(body, (value) => value.toMap()),
+      'cookies':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementSizeConstraintStatementFieldToMatchCookies,
+            Map<String, dynamic>
+          >(cookies, (value) => value.toMap()),
+      'headerOrders':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              WebAclRuleStatementSizeConstraintStatementFieldToMatchHeaderOrder
+            >,
+            List<Map<String, dynamic>>
+          >(
+            headerOrders,
+            (value) =>
+                pulumi.Input.encodeList<
+                  WebAclRuleStatementSizeConstraintStatementFieldToMatchHeaderOrder,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'headers':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<WebAclRuleStatementSizeConstraintStatementFieldToMatchHeader>,
+            List<Map<String, dynamic>>
+          >(
+            headers,
+            (value) =>
+                pulumi.Input.encodeList<
+                  WebAclRuleStatementSizeConstraintStatementFieldToMatchHeader,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'ja3Fingerprint':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementSizeConstraintStatementFieldToMatchJa3Fingerprint,
+            Map<String, dynamic>
+          >(ja3Fingerprint, (value) => value.toMap()),
+      'ja4Fingerprint':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementSizeConstraintStatementFieldToMatchJa4Fingerprint,
+            Map<String, dynamic>
+          >(ja4Fingerprint, (value) => value.toMap()),
+      'jsonBody':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementSizeConstraintStatementFieldToMatchJsonBody,
+            Map<String, dynamic>
+          >(jsonBody, (value) => value.toMap()),
       'method': ?method,
       'queryString': ?queryString,
-      'singleHeader': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleHeader, Map<String, dynamic>>(singleHeader, (value) => value.toMap()),
-      'singleQueryArgument': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleQueryArgument, Map<String, dynamic>>(singleQueryArgument, (value) => value.toMap()),
-      'uriFragment': ?pulumi.Input.mapOptionalInputValue<WebAclRuleStatementSizeConstraintStatementFieldToMatchUriFragment, Map<String, dynamic>>(uriFragment, (value) => value.toMap()),
+      'singleHeader':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleHeader,
+            Map<String, dynamic>
+          >(singleHeader, (value) => value.toMap()),
+      'singleQueryArgument':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleQueryArgument,
+            Map<String, dynamic>
+          >(singleQueryArgument, (value) => value.toMap()),
+      'uriFragment':
+          ?pulumi.Input.mapOptionalInputValue<
+            WebAclRuleStatementSizeConstraintStatementFieldToMatchUriFragment,
+            Map<String, dynamic>
+          >(uriFragment, (value) => value.toMap()),
       'uriPath': ?uriPath,
     };
   }
 
-  factory WebAclRuleStatementSizeConstraintStatementFieldToMatch.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleStatementSizeConstraintStatementFieldToMatch(
-      allQueryArguments: (() { final guardedValue = map['allQueryArguments']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      body: (() { final guardedValue = map['body']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementSizeConstraintStatementFieldToMatchBody.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      cookies: (() { final guardedValue = map['cookies']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementSizeConstraintStatementFieldToMatchCookies.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      headerOrders: (() { final guardedValue = map['headerOrders']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<WebAclRuleStatementSizeConstraintStatementFieldToMatchHeaderOrder>(guardedValue, (value) => WebAclRuleStatementSizeConstraintStatementFieldToMatchHeaderOrder.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      headers: (() { final guardedValue = map['headers']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<WebAclRuleStatementSizeConstraintStatementFieldToMatchHeader>(guardedValue, (value) => WebAclRuleStatementSizeConstraintStatementFieldToMatchHeader.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      ja3Fingerprint: (() { final guardedValue = map['ja3Fingerprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementSizeConstraintStatementFieldToMatchJa3Fingerprint.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      ja4Fingerprint: (() { final guardedValue = map['ja4Fingerprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementSizeConstraintStatementFieldToMatchJa4Fingerprint.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      jsonBody: (() { final guardedValue = map['jsonBody']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementSizeConstraintStatementFieldToMatchJsonBody.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      method: (() { final guardedValue = map['method']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      queryString: (() { final guardedValue = map['queryString']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      singleHeader: (() { final guardedValue = map['singleHeader']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleHeader.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      singleQueryArgument: (() { final guardedValue = map['singleQueryArgument']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleQueryArgument.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      uriFragment: (() { final guardedValue = map['uriFragment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WebAclRuleStatementSizeConstraintStatementFieldToMatchUriFragment.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      uriPath: (() { final guardedValue = map['uriPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allQueryArguments: pulumi.decodeOptionalInput(
+        map['allQueryArguments'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      body: pulumi.decodeOptionalObjectInput(
+        map['body'],
+        WebAclRuleStatementSizeConstraintStatementFieldToMatchBody.fromMap,
+      ),
+      cookies: pulumi.decodeOptionalObjectInput(
+        map['cookies'],
+        WebAclRuleStatementSizeConstraintStatementFieldToMatchCookies.fromMap,
+      ),
+      headerOrders: pulumi.decodeOptionalInput(
+        map['headerOrders'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          WebAclRuleStatementSizeConstraintStatementFieldToMatchHeaderOrder
+              .fromMap,
+        ),
+      ),
+      headers: pulumi.decodeOptionalInput(
+        map['headers'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          WebAclRuleStatementSizeConstraintStatementFieldToMatchHeader.fromMap,
+        ),
+      ),
+      ja3Fingerprint: pulumi.decodeOptionalObjectInput(
+        map['ja3Fingerprint'],
+        WebAclRuleStatementSizeConstraintStatementFieldToMatchJa3Fingerprint
+            .fromMap,
+      ),
+      ja4Fingerprint: pulumi.decodeOptionalObjectInput(
+        map['ja4Fingerprint'],
+        WebAclRuleStatementSizeConstraintStatementFieldToMatchJa4Fingerprint
+            .fromMap,
+      ),
+      jsonBody: pulumi.decodeOptionalObjectInput(
+        map['jsonBody'],
+        WebAclRuleStatementSizeConstraintStatementFieldToMatchJsonBody.fromMap,
+      ),
+      method: pulumi.decodeOptionalInput(
+        map['method'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      queryString: pulumi.decodeOptionalInput(
+        map['queryString'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      singleHeader: pulumi.decodeOptionalObjectInput(
+        map['singleHeader'],
+        WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleHeader
+            .fromMap,
+      ),
+      singleQueryArgument: pulumi.decodeOptionalObjectInput(
+        map['singleQueryArgument'],
+        WebAclRuleStatementSizeConstraintStatementFieldToMatchSingleQueryArgument
+            .fromMap,
+      ),
+      uriFragment: pulumi.decodeOptionalObjectInput(
+        map['uriFragment'],
+        WebAclRuleStatementSizeConstraintStatementFieldToMatchUriFragment
+            .fromMap,
+      ),
+      uriPath: pulumi.decodeOptionalInput(
+        map['uriPath'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
     );
   }
 }

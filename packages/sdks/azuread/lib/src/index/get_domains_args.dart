@@ -6,38 +6,27 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDomains.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_domains_get_domains_args_doc}
-class GetDomainsArgs {
+class const GetDomainsArgs({
   /// Set to `true` to only return domains whose DNS is managed by Microsoft 365. Defaults to `false`.
-  final pulumi.Input<bool?>? adminManaged;
+  final pulumi.Input<bool?>? adminManaged,
+
   /// Set to `true` if unverified Azure AD domains should be included. Defaults to `false`.
-  final pulumi.Input<bool?>? includeUnverified;
+  final pulumi.Input<bool?>? includeUnverified,
+
   /// Set to `true` to only return the default domain.
-  final pulumi.Input<bool?>? onlyDefault;
+  final pulumi.Input<bool?>? onlyDefault,
+
   /// Set to `true` to only return the initial domain, which is your primary Azure Active Directory tenant domain. Defaults to `false`.
-  final pulumi.Input<bool?>? onlyInitial;
+  final pulumi.Input<bool?>? onlyInitial,
+
   /// Set to `true` to only return verified root domains. Excludes subdomains and unverified domains.
-  final pulumi.Input<bool?>? onlyRoot;
+  final pulumi.Input<bool?>? onlyRoot,
+
   /// A list of supported services that must be supported by a domain. Possible values include `Email`, `Sharepoint`, `EmailInternalRelayOnly`, `OfficeCommunicationsOnline`, `SharePointDefaultDomain`, `FullRedelegation`, `SharePointPublic`, `OrgIdAuthentication`, `Yammer` and `Intune`.
   ///
   /// &gt; **Note on filters** If `includeUnverified` is set to `true`, you cannot specify `onlyDefault` or `onlyInitial`. Additionally, you cannot combine `onlyDefault` with `onlyInitial`.
-  final pulumi.Input<List<String>?>? supportsServices;
-
-  /// Creates a new [GetDomainsArgs].
-  /// [adminManaged] Set to `true` to only return domains whose DNS is managed by Microsoft 365. Defaults to `false`.
-  /// [includeUnverified] Set to `true` if unverified Azure AD domains should be included. Defaults to `false`.
-  /// [onlyDefault] Set to `true` to only return the default domain.
-  /// [onlyInitial] Set to `true` to only return the initial domain, which is your primary Azure Active Directory tenant domain. Defaults to `false`.
-  /// [onlyRoot] Set to `true` to only return verified root domains. Excludes subdomains and unverified domains.
-  /// [supportsServices] A list of supported services that must be supported by a domain. Possible values include `Email`, `Sharepoint`, `EmailInternalRelayOnly`, `OfficeCommunicationsOnline`, `SharePointDefaultDomain`, `FullRedelegation`, `SharePointPublic`, `OrgIdAuthentication`, `Yammer` and `Intune`.
-  const GetDomainsArgs({
-    this.adminManaged,
-    this.includeUnverified,
-    this.onlyDefault,
-    this.onlyInitial,
-    this.onlyRoot,
-    this.supportsServices,
-  });
-
+  final pulumi.Input<List<String>?>? supportsServices,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adminManaged': ?adminManaged,
@@ -49,14 +38,29 @@ class GetDomainsArgs {
     };
   }
 
-  factory GetDomainsArgs.fromMap(Map<String, dynamic> map) {
-    return GetDomainsArgs(
-      adminManaged: (() { final guardedValue = map['adminManaged']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      includeUnverified: (() { final guardedValue = map['includeUnverified']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      onlyDefault: (() { final guardedValue = map['onlyDefault']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      onlyInitial: (() { final guardedValue = map['onlyInitial']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      onlyRoot: (() { final guardedValue = map['onlyRoot']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      supportsServices: (() { final guardedValue = map['supportsServices']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminManaged: pulumi.decodeOptionalInput(
+        map['adminManaged'],
+        pulumi.decodeBool,
+      ),
+      includeUnverified: pulumi.decodeOptionalInput(
+        map['includeUnverified'],
+        pulumi.decodeBool,
+      ),
+      onlyDefault: pulumi.decodeOptionalInput(
+        map['onlyDefault'],
+        pulumi.decodeBool,
+      ),
+      onlyInitial: pulumi.decodeOptionalInput(
+        map['onlyInitial'],
+        pulumi.decodeBool,
+      ),
+      onlyRoot: pulumi.decodeOptionalInput(map['onlyRoot'], pulumi.decodeBool),
+      supportsServices: pulumi.decodeOptionalInput(
+        map['supportsServices'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

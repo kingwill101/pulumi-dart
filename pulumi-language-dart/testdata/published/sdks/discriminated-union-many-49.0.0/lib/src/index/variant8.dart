@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Variant8 {
-  final pulumi.Input<String> discriminantKind;
-  final pulumi.Input<String?>? payload;
-  final pulumi.Input<int?>? size;
-
-  /// Creates a new [Variant8].
-  /// [discriminantKind] Required.
-  /// [payload] Optional.
-  /// [size] Optional.
-  const Variant8({
-    required this.discriminantKind,
-    this.payload,
-    this.size,
-  });
-
+class const Variant8({
+  required final pulumi.Input<String> discriminantKind,
+  final pulumi.Input<String?>? payload,
+  final pulumi.Input<int?>? size,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'discriminantKind': discriminantKind,
@@ -25,11 +15,11 @@ class Variant8 {
     };
   }
 
-  factory Variant8.fromMap(Map<String, dynamic> map) {
-    return Variant8(
-      discriminantKind: pulumi.Input.fromValue(map['discriminantKind'] as String),
-      payload: (() { final guardedValue = map['payload']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      size: (() { final guardedValue = map['size']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      discriminantKind: pulumi.decodeInput(map['discriminantKind'], pulumi.decodeString),
+      payload: pulumi.decodeOptionalInput(map['payload'], pulumi.decodeString),
+      size: pulumi.decodeOptionalInput(map['size'], pulumi.decodeInt),
     );
   }
 }

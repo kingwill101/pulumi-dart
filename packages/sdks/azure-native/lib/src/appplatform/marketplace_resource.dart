@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Purchasing 3rd Party product for one Azure Spring Apps instance
-class MarketplaceResource {
+class const MarketplaceResource({
   /// The plan id of the 3rd Party Artifact that is being procured.
-  final pulumi.Input<String?>? plan;
+  final pulumi.Input<String?>? plan,
+
   /// The 3rd Party artifact that is being procured.
-  final pulumi.Input<String?>? product;
+  final pulumi.Input<String?>? product,
+
   /// The publisher id of the 3rd Party Artifact that is being bought.
-  final pulumi.Input<String?>? publisher;
-
-  /// Creates a new [MarketplaceResource].
-  /// [plan] The plan id of the 3rd Party Artifact that is being procured.
-  /// [product] The 3rd Party artifact that is being procured.
-  /// [publisher] The publisher id of the 3rd Party Artifact that is being bought.
-  const MarketplaceResource({
-    this.plan,
-    this.product,
-    this.publisher,
-  });
-
+  final pulumi.Input<String?>? publisher,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'plan': ?plan,
@@ -29,11 +21,14 @@ class MarketplaceResource {
     };
   }
 
-  factory MarketplaceResource.fromMap(Map<String, dynamic> map) {
-    return MarketplaceResource(
-      plan: (() { final guardedValue = map['plan']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      product: (() { final guardedValue = map['product']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publisher: (() { final guardedValue = map['publisher']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      plan: pulumi.decodeOptionalInput(map['plan'], pulumi.decodeString),
+      product: pulumi.decodeOptionalInput(map['product'], pulumi.decodeString),
+      publisher: pulumi.decodeOptionalInput(
+        map['publisher'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

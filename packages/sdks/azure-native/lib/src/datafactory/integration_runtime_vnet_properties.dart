@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VNet properties for managed integration runtime.
-class IntegrationRuntimeVNetProperties {
+class const IntegrationRuntimeVNetProperties({
   /// Resource IDs of the public IP addresses that this integration runtime will use.
-  final pulumi.Input<List<String>?>? publicIPs;
+  final pulumi.Input<List<String>?>? publicIPs,
+
   /// The name of the subnet this integration runtime will join.
-  final pulumi.Input<String?>? subnet;
+  final pulumi.Input<String?>? subnet,
+
   /// The ID of subnet, to which this Azure-SSIS integration runtime will be joined.
-  final pulumi.Input<String?>? subnetId;
+  final pulumi.Input<String?>? subnetId,
+
   /// The ID of the VNet that this integration runtime will join.
-  final pulumi.Input<String?>? vNetId;
-
-  /// Creates a new [IntegrationRuntimeVNetProperties].
-  /// [publicIPs] Resource IDs of the public IP addresses that this integration runtime will use.
-  /// [subnet] The name of the subnet this integration runtime will join.
-  /// [subnetId] The ID of subnet, to which this Azure-SSIS integration runtime will be joined.
-  /// [vNetId] The ID of the VNet that this integration runtime will join.
-  const IntegrationRuntimeVNetProperties({
-    this.publicIPs,
-    this.subnet,
-    this.subnetId,
-    this.vNetId,
-  });
-
+  final pulumi.Input<String?>? vNetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'publicIPs': ?publicIPs,
@@ -34,12 +25,18 @@ class IntegrationRuntimeVNetProperties {
     };
   }
 
-  factory IntegrationRuntimeVNetProperties.fromMap(Map<String, dynamic> map) {
-    return IntegrationRuntimeVNetProperties(
-      publicIPs: (() { final guardedValue = map['publicIPs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subnet: (() { final guardedValue = map['subnet']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetId: (() { final guardedValue = map['subnetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vNetId: (() { final guardedValue = map['vNetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      publicIPs: pulumi.decodeOptionalInput(
+        map['publicIPs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnet: pulumi.decodeOptionalInput(map['subnet'], pulumi.decodeString),
+      subnetId: pulumi.decodeOptionalInput(
+        map['subnetId'],
+        pulumi.decodeString,
+      ),
+      vNetId: pulumi.decodeOptionalInput(map['vNetId'], pulumi.decodeString),
     );
   }
 }

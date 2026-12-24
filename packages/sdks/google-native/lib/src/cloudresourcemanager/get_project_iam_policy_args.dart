@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProjectIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_cloudresourcemanager_v1_get_project_iam_policy_args_doc}
-class GetProjectIamPolicyArgs {
-  final pulumi.Input<String> resource;
-
-  /// Creates a new [GetProjectIamPolicyArgs].
-  /// [resource] Required.
-  const GetProjectIamPolicyArgs({
-    required this.resource,
-  });
-
+class const GetProjectIamPolicyArgs({
+  required final pulumi.Input<String> resource,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resource': resource,
-    };
+    return <String, dynamic>{'resource': resource};
   }
 
-  factory GetProjectIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetProjectIamPolicyArgs(
-      resource: pulumi.Input.fromValue(map['resource'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resource: pulumi.decodeInput(map['resource'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_rai_blocklist_args.dart';
 import 'account_rai_blocklist_state.dart';
 
@@ -243,10 +244,13 @@ import 'account_rai_blocklist_state.dart';
 class AccountRaiBlocklist extends pulumi.CustomResource {
   /// The ID of the Cognitive Services Account. Changing this forces a new Cognitive Account Rai Blocklist to be created.
   late final pulumi.Output<String> cognitiveAccountId;
+
   /// A short description for the Cognitive Account Rai Blocklist.
   late final pulumi.Output<String?> description;
+
   /// The name of the Cognitive Account Rai Blocklist. Changing this forces a new Cognitive Account Rai Blocklist to be created.
   late final pulumi.Output<String> name;
+
   /// A mapping of tags assigned to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -259,15 +263,21 @@ class AccountRaiBlocklist extends pulumi.CustomResource {
     AccountRaiBlocklistArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cognitive/accountRaiBlocklist:AccountRaiBlocklist',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:cognitive/accountRaiBlocklist:AccountRaiBlocklist',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     cognitiveAccountId = registerOutput<String>('cognitiveAccountId');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AccountRaiBlocklist] resource's state with the given [name] and [id].
@@ -289,15 +299,21 @@ class AccountRaiBlocklist extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cognitive/accountRaiBlocklist:AccountRaiBlocklist',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:cognitive/accountRaiBlocklist:AccountRaiBlocklist',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cognitiveAccountId = registerOutput<String>('cognitiveAccountId');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AccountRaiBlocklist] resource.
@@ -311,7 +327,13 @@ class AccountRaiBlocklist extends pulumi.CustomResource {
       ) {
     cognitiveAccountId = registerOutput<String>('cognitiveAccountId');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

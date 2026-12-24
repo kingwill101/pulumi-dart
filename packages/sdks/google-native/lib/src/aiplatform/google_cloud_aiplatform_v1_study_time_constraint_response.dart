@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Time-based Constraint for Study
-class GoogleCloudAiplatformV1StudyTimeConstraintResponse {
+class const GoogleCloudAiplatformV1StudyTimeConstraintResponse({
   /// Compares the wallclock time to this time. Must use UTC timezone.
-  final pulumi.Input<String> endTime;
+  required final pulumi.Input<String> endTime,
+
   /// Counts the wallclock time passed since the creation of this Study.
-  final pulumi.Input<String> maxDuration;
-
-  /// Creates a new [GoogleCloudAiplatformV1StudyTimeConstraintResponse].
-  /// [endTime] Compares the wallclock time to this time. Must use UTC timezone.
-  /// [maxDuration] Counts the wallclock time passed since the creation of this Study.
-  const GoogleCloudAiplatformV1StudyTimeConstraintResponse({
-    required this.endTime,
-    required this.maxDuration,
-  });
-
+  required final pulumi.Input<String> maxDuration,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'endTime': endTime,
-      'maxDuration': maxDuration,
-    };
+    return <String, dynamic>{'endTime': endTime, 'maxDuration': maxDuration};
   }
 
-  factory GoogleCloudAiplatformV1StudyTimeConstraintResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1StudyTimeConstraintResponse(
-      endTime: pulumi.Input.fromValue(map['endTime'] as String),
-      maxDuration: pulumi.Input.fromValue(map['maxDuration'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTime: pulumi.decodeInput(map['endTime'], pulumi.decodeString),
+      maxDuration: pulumi.decodeInput(map['maxDuration'], pulumi.decodeString),
     );
   }
 }

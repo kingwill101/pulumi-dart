@@ -5,31 +5,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// SecretEnvSource selects a Secret to populate the environment variables with.
 ///
 /// The contents of the target Secret's Data field will represent the key-value pairs as environment variables.
-class SecretEnvSourcePatch {
+class const SecretEnvSourcePatch({
   /// Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specify whether the Secret must be defined
-  final pulumi.Input<bool?>? optional;
-
-  /// Creates a new [SecretEnvSourcePatch].
-  /// [name] Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-  /// [optional] Specify whether the Secret must be defined
-  const SecretEnvSourcePatch({
-    this.name,
-    this.optional,
-  });
-
+  final pulumi.Input<bool?>? optional,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'optional': ?optional,
-    };
+    return <String, dynamic>{'name': ?name, 'optional': ?optional};
   }
 
-  factory SecretEnvSourcePatch.fromMap(Map<String, dynamic> map) {
-    return SecretEnvSourcePatch(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      optional: (() { final guardedValue = map['optional']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      optional: pulumi.decodeOptionalInput(map['optional'], pulumi.decodeBool),
     );
   }
 }

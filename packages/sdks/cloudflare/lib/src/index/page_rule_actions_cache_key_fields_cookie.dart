@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PageRuleActionsCacheKeyFieldsCookie {
-  final pulumi.Input<List<String>?>? checkPresences;
-  final pulumi.Input<List<String>?>? includes;
-
-  /// Creates a new [PageRuleActionsCacheKeyFieldsCookie].
-  /// [checkPresences] Optional.
-  /// [includes] Optional.
-  const PageRuleActionsCacheKeyFieldsCookie({
-    this.checkPresences,
-    this.includes,
-  });
-
+class const PageRuleActionsCacheKeyFieldsCookie({
+  final pulumi.Input<List<String>?>? checkPresences,
+  final pulumi.Input<List<String>?>? includes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'checkPresences': ?checkPresences,
@@ -21,10 +13,16 @@ class PageRuleActionsCacheKeyFieldsCookie {
     };
   }
 
-  factory PageRuleActionsCacheKeyFieldsCookie.fromMap(Map<String, dynamic> map) {
-    return PageRuleActionsCacheKeyFieldsCookie(
-      checkPresences: (() { final guardedValue = map['checkPresences']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      includes: (() { final guardedValue = map['includes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      checkPresences: pulumi.decodeOptionalInput(
+        map['checkPresences'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      includes: pulumi.decodeOptionalInput(
+        map['includes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

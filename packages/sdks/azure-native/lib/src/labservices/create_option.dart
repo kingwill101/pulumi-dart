@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates what lab virtual machines are created from.
-enum CreateOption implements pulumi.PulumiEnum<String> {
+enum CreateOption(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueImage("Image"),
   valueTemplateVM("TemplateVM");
 
-  const CreateOption(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CreateOption fromValue(String value) {
-    for (final item in CreateOption.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CreateOption value: $value');
-  }
+  static CreateOption fromValue(String value) => switch (value) {
+    "Image" => .valueImage,
+    "TemplateVM" => .valueTemplateVM,
+    _ => throw ArgumentError('Unknown CreateOption value: $value'),
+  };
 }

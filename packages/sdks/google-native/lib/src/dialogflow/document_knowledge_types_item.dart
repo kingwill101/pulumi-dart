@@ -1,22 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum DocumentKnowledgeTypesItem implements pulumi.PulumiEnum<String> {
+enum DocumentKnowledgeTypesItem(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   knowledgeTypeUnspecified("KNOWLEDGE_TYPE_UNSPECIFIED"),
   faq("FAQ"),
   extractiveQa("EXTRACTIVE_QA"),
   articleSuggestion("ARTICLE_SUGGESTION"),
   agentFacingSmartReply("AGENT_FACING_SMART_REPLY");
 
-  const DocumentKnowledgeTypesItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DocumentKnowledgeTypesItem fromValue(String value) {
-    for (final item in DocumentKnowledgeTypesItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DocumentKnowledgeTypesItem value: $value');
-  }
+  static DocumentKnowledgeTypesItem fromValue(String value) => switch (value) {
+    "KNOWLEDGE_TYPE_UNSPECIFIED" => .knowledgeTypeUnspecified,
+    "FAQ" => .faq,
+    "EXTRACTIVE_QA" => .extractiveQa,
+    "ARTICLE_SUGGESTION" => .articleSuggestion,
+    "AGENT_FACING_SMART_REPLY" => .agentFacingSmartReply,
+    _ => throw ArgumentError(
+      'Unknown DocumentKnowledgeTypesItem value: $value',
+    ),
+  };
 }

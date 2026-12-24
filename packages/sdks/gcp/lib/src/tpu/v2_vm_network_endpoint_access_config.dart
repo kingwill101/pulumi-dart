@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2VmNetworkEndpointAccessConfig {
+class const V2VmNetworkEndpointAccessConfig({
   /// (Output)
   /// An external IP address associated with the TPU worker.
-  final pulumi.Input<String?>? externalIp;
-
-  /// Creates a new [V2VmNetworkEndpointAccessConfig].
-  /// [externalIp] (Output)
-  const V2VmNetworkEndpointAccessConfig({
-    this.externalIp,
-  });
-
+  final pulumi.Input<String?>? externalIp,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'externalIp': ?externalIp,
-    };
+    return <String, dynamic>{'externalIp': ?externalIp};
   }
 
-  factory V2VmNetworkEndpointAccessConfig.fromMap(Map<String, dynamic> map) {
-    return V2VmNetworkEndpointAccessConfig(
-      externalIp: (() { final guardedValue = map['externalIp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      externalIp: pulumi.decodeOptionalInput(
+        map['externalIp'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

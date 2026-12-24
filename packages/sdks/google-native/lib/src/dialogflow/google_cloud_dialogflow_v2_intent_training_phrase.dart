@@ -1,41 +1,65 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_dialogflow_v2_intent_training_phrase_part.dart';
 import 'google_cloud_dialogflow_v2_intent_training_phrase_type.dart';
 
 /// Represents an example that the agent is trained on.
-class GoogleCloudDialogflowV2IntentTrainingPhrase {
+class const GoogleCloudDialogflowV2IntentTrainingPhrase({
   /// The ordered list of training phrase parts. The parts are concatenated in order to form the training phrase. Note: The API does not automatically annotate training phrases like the Dialogflow Console does. Note: Do not forget to include whitespace at part boundaries, so the training phrase is well formatted when the parts are concatenated. If the training phrase does not need to be annotated with parameters, you just need a single part with only the Part.text field set. If you want to annotate the training phrase, you must create multiple parts, where the fields of each part are populated in one of two ways: - `Part.text` is set to a part of the phrase that has no parameters. - `Part.text` is set to a part of the phrase that you want to annotate, and the `entity_type`, `alias`, and `user_defined` fields are all set.
-  final pulumi.Input<List<GoogleCloudDialogflowV2IntentTrainingPhrasePart>> parts;
+  required final pulumi.Input<
+    List<GoogleCloudDialogflowV2IntentTrainingPhrasePart>
+  >
+  parts,
+
   /// Optional. Indicates how many times this example was added to the intent. Each time a developer adds an existing sample by editing an intent or training, this counter is increased.
-  final pulumi.Input<int?>? timesAddedCount;
+  final pulumi.Input<int?>? timesAddedCount,
+
   /// The type of the training phrase.
-  final pulumi.Input<GoogleCloudDialogflowV2IntentTrainingPhraseType> type;
-
-  /// Creates a new [GoogleCloudDialogflowV2IntentTrainingPhrase].
-  /// [parts] The ordered list of training phrase parts. The parts are concatenated in order to form the training phrase. Note: The API does not automatically annotate training phrases like the Dialogflow Console does. Note: Do not forget to include whitespace at part boundaries, so the training phrase is well formatted when the parts are concatenated. If the training phrase does not need to be annotated with parameters, you just need a single part with only the Part.text field set. If you want to annotate the training phrase, you must create multiple parts, where the fields of each part are populated in one of two ways: - `Part.text` is set to a part of the phrase that has no parameters. - `Part.text` is set to a part of the phrase that you want to annotate, and the `entity_type`, `alias`, and `user_defined` fields are all set.
-  /// [timesAddedCount] Optional. Indicates how many times this example was added to the intent. Each time a developer adds an existing sample by editing an intent or training, this counter is increased.
-  /// [type] The type of the training phrase.
-  const GoogleCloudDialogflowV2IntentTrainingPhrase({
-    required this.parts,
-    this.timesAddedCount,
-    required this.type,
-  });
-
+  required final pulumi.Input<GoogleCloudDialogflowV2IntentTrainingPhraseType>
+  type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'parts': pulumi.Input.mapInputValue<List<GoogleCloudDialogflowV2IntentTrainingPhrasePart>, List<Map<String, dynamic>>>(parts, (value) => pulumi.Input.encodeList<GoogleCloudDialogflowV2IntentTrainingPhrasePart, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'parts':
+          pulumi.Input.mapInputValue<
+            List<GoogleCloudDialogflowV2IntentTrainingPhrasePart>,
+            List<Map<String, dynamic>>
+          >(
+            parts,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GoogleCloudDialogflowV2IntentTrainingPhrasePart,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'timesAddedCount': ?timesAddedCount,
-      'type': pulumi.Input.mapInputValue<GoogleCloudDialogflowV2IntentTrainingPhraseType, String>(type, (value) => value.wireValue),
+      'type':
+          pulumi.Input.mapInputValue<
+            GoogleCloudDialogflowV2IntentTrainingPhraseType,
+            String
+          >(type, (value) => value.wireValue),
     };
   }
 
-  factory GoogleCloudDialogflowV2IntentTrainingPhrase.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2IntentTrainingPhrase(
-      parts: pulumi.Input.fromValue(pulumi.Input.decodeList<GoogleCloudDialogflowV2IntentTrainingPhrasePart>(map['parts']!, (value) => GoogleCloudDialogflowV2IntentTrainingPhrasePart.fromMap((value as Map).cast<String, dynamic>()))),
-      timesAddedCount: (() { final guardedValue = map['timesAddedCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      type: pulumi.Input.fromValue(GoogleCloudDialogflowV2IntentTrainingPhraseType.fromValue(map['type']! as String)),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parts: pulumi.decodeInput(
+        map['parts'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GoogleCloudDialogflowV2IntentTrainingPhrasePart.fromMap,
+        ),
+      ),
+      timesAddedCount: pulumi.decodeOptionalInput(
+        map['timesAddedCount'],
+        pulumi.decodeInt,
+      ),
+      type: pulumi.decodeEnumInput(
+        map['type'],
+        GoogleCloudDialogflowV2IntentTrainingPhraseType.fromValue,
+      ),
     );
   }
 }

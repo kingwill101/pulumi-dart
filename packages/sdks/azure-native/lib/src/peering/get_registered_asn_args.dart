@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegisteredAsn.
 /// {@endtemplate}
 /// {@macro pulumi_peering_get_registered_asn_args_doc}
-class GetRegisteredAsnArgs {
+class const GetRegisteredAsnArgs({
   /// The name of the peering.
-  final pulumi.Input<String> peeringName;
+  required final pulumi.Input<String> peeringName,
+
   /// The name of the registered ASN.
-  final pulumi.Input<String> registeredAsnName;
+  required final pulumi.Input<String> registeredAsnName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetRegisteredAsnArgs].
-  /// [peeringName] The name of the peering.
-  /// [registeredAsnName] The name of the registered ASN.
-  /// [resourceGroupName] The name of the resource group.
-  const GetRegisteredAsnArgs({
-    required this.peeringName,
-    required this.registeredAsnName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'peeringName': peeringName,
@@ -32,11 +24,17 @@ class GetRegisteredAsnArgs {
     };
   }
 
-  factory GetRegisteredAsnArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegisteredAsnArgs(
-      peeringName: pulumi.Input.fromValue(map['peeringName'] as String),
-      registeredAsnName: pulumi.Input.fromValue(map['registeredAsnName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      peeringName: pulumi.decodeInput(map['peeringName'], pulumi.decodeString),
+      registeredAsnName: pulumi.decodeInput(
+        map['registeredAsnName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

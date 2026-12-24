@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for doGoodbye.
 /// {@endtemplate}
 /// {@macro pulumi_index_do_goodbye_args_doc}
-class DoGoodbyeArgs {
-  final pulumi.Input<String> input;
-
-  /// Creates a new [DoGoodbyeArgs].
-  /// [input] Required.
-  const DoGoodbyeArgs({
-    required this.input,
-  });
-
+class const DoGoodbyeArgs({
+  required final pulumi.Input<String> input,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'input': input,
     };
   }
 
-  factory DoGoodbyeArgs.fromMap(Map<String, dynamic> map) {
-    return DoGoodbyeArgs(
-      input: pulumi.Input.fromValue(map['input'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      input: pulumi.decodeInput(map['input'], pulumi.decodeString),
     );
   }
 }

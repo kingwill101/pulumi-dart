@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_gateway_args.dart';
 import 'agentcore_gateway_authorizer_configuration.dart';
 import 'agentcore_gateway_interceptor_configuration.dart';
@@ -958,44 +959,66 @@ import 'agentcore_gateway_workload_identity_detail.dart';
 /// ```
 class AgentcoreGateway extends pulumi.CustomResource {
   /// Configuration for request authorization. Required when `authorizerType` is set to `CUSTOM_JWT`. See `authorizerConfiguration` below.
-  late final pulumi.Output<AgentcoreGatewayAuthorizerConfiguration?> authorizerConfiguration;
+  late final pulumi.Output<AgentcoreGatewayAuthorizerConfiguration?>
+  authorizerConfiguration;
+
   /// Type of authorizer to use. Valid values: `CUSTOM_JWT`, `AWS_IAM`, `NONE`, `AUTHENTICATE_ONLY`. When set to `CUSTOM_JWT`, `authorizerConfiguration` block is required.
   late final pulumi.Output<String> authorizerType;
+
   /// Description of the gateway.
   late final pulumi.Output<String?> description;
+
   /// Exception level for the gateway. Valid values: `DEBUG`.
   late final pulumi.Output<String?> exceptionLevel;
+
   /// ARN of the Gateway.
   late final pulumi.Output<String> gatewayArn;
+
   /// Unique identifier of the Gateway.
   late final pulumi.Output<String> gatewayId;
+
   /// URL endpoint for the gateway.
   late final pulumi.Output<String> gatewayUrl;
+
   /// List of interceptor configurations for the gateway. Minimum of 1, maximum of 2. See `interceptorConfiguration` below.
-  late final pulumi.Output<List<AgentcoreGatewayInterceptorConfiguration>?> interceptorConfigurations;
+  late final pulumi.Output<List<AgentcoreGatewayInterceptorConfiguration>?>
+  interceptorConfigurations;
+
   /// ARN of the KMS key used to encrypt the gateway data.
   late final pulumi.Output<String?> kmsKeyArn;
+
   /// Name of the gateway.
   late final pulumi.Output<String> name;
+
   /// Configuration for a policy engine associated with the gateway. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies. See `policyEngineConfiguration` below.
-  late final pulumi.Output<AgentcoreGatewayPolicyEngineConfiguration?> policyEngineConfiguration;
+  late final pulumi.Output<AgentcoreGatewayPolicyEngineConfiguration?>
+  policyEngineConfiguration;
+
   /// Protocol-specific configuration for the gateway. See `protocolConfiguration` below.
-  late final pulumi.Output<AgentcoreGatewayProtocolConfiguration?> protocolConfiguration;
+  late final pulumi.Output<AgentcoreGatewayProtocolConfiguration?>
+  protocolConfiguration;
+
   /// Protocol type for the gateway. Valid values: `MCP`. Omit this argument to create a gateway that routes traffic directly to HTTP targets such as AgentCore Runtime agents (see `aws.bedrock.AgentcoreGatewayTarget` `target_configuration.http`).
   late final pulumi.Output<String> protocolType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the IAM role that the gateway assumes to access AWS services.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> roleArn;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<AgentcoreGatewayTimeouts?> timeouts;
+
   /// Workload identity details for the gateway. See `workloadIdentityDetails` below.
-  late final pulumi.Output<List<AgentcoreGatewayWorkloadIdentityDetail>> workloadIdentityDetails;
+  late final pulumi.Output<List<AgentcoreGatewayWorkloadIdentityDetail>>
+  workloadIdentityDetails;
 
   /// Creates a new [AgentcoreGateway].
   /// [name] The Pulumi resource name.
@@ -1006,30 +1029,87 @@ class AgentcoreGateway extends pulumi.CustomResource {
     AgentcoreGatewayArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreGateway:AgentcoreGateway',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    authorizerConfiguration = registerOutput<AgentcoreGatewayAuthorizerConfiguration?>('authorizerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayAuthorizerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:bedrock/agentcoreGateway:AgentcoreGateway',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    authorizerConfiguration =
+        registerOutput<AgentcoreGatewayAuthorizerConfiguration?>(
+          'authorizerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayAuthorizerConfiguration.fromMap,
+          ),
+        );
     authorizerType = registerOutput<String>('authorizerType');
     description = registerOutput<String?>('description');
     exceptionLevel = registerOutput<String?>('exceptionLevel');
     gatewayArn = registerOutput<String>('gatewayArn');
     gatewayId = registerOutput<String>('gatewayId');
     gatewayUrl = registerOutput<String>('gatewayUrl');
-    interceptorConfigurations = registerOutput<List<AgentcoreGatewayInterceptorConfiguration>?>('interceptorConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreGatewayInterceptorConfiguration>(guardedValue, (value) => AgentcoreGatewayInterceptorConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    interceptorConfigurations =
+        registerOutput<List<AgentcoreGatewayInterceptorConfiguration>?>(
+          'interceptorConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreGatewayInterceptorConfiguration.fromMap,
+            ),
+          ),
+        );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     this.name = registerOutput<String>('name');
-    policyEngineConfiguration = registerOutput<AgentcoreGatewayPolicyEngineConfiguration?>('policyEngineConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayPolicyEngineConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    protocolConfiguration = registerOutput<AgentcoreGatewayProtocolConfiguration?>('protocolConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayProtocolConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    policyEngineConfiguration =
+        registerOutput<AgentcoreGatewayPolicyEngineConfiguration?>(
+          'policyEngineConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayPolicyEngineConfiguration.fromMap,
+          ),
+        );
+    protocolConfiguration =
+        registerOutput<AgentcoreGatewayProtocolConfiguration?>(
+          'protocolConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayProtocolConfiguration.fromMap,
+          ),
+        );
     protocolType = registerOutput<String>('protocolType');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreGatewayTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    workloadIdentityDetails = registerOutput<List<AgentcoreGatewayWorkloadIdentityDetail>>('workloadIdentityDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreGatewayWorkloadIdentityDetail>(guardedValue, (value) => AgentcoreGatewayWorkloadIdentityDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreGatewayTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreGatewayTimeouts.fromMap),
+    );
+    workloadIdentityDetails =
+        registerOutput<List<AgentcoreGatewayWorkloadIdentityDetail>>(
+          'workloadIdentityDetails',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreGatewayWorkloadIdentityDetail.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [AgentcoreGateway] resource's state with the given [name] and [id].
@@ -1051,30 +1131,87 @@ class AgentcoreGateway extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/agentcoreGateway:AgentcoreGateway',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    authorizerConfiguration = registerOutput<AgentcoreGatewayAuthorizerConfiguration?>('authorizerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayAuthorizerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:bedrock/agentcoreGateway:AgentcoreGateway',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    authorizerConfiguration =
+        registerOutput<AgentcoreGatewayAuthorizerConfiguration?>(
+          'authorizerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayAuthorizerConfiguration.fromMap,
+          ),
+        );
     authorizerType = registerOutput<String>('authorizerType');
     description = registerOutput<String?>('description');
     exceptionLevel = registerOutput<String?>('exceptionLevel');
     gatewayArn = registerOutput<String>('gatewayArn');
     gatewayId = registerOutput<String>('gatewayId');
     gatewayUrl = registerOutput<String>('gatewayUrl');
-    interceptorConfigurations = registerOutput<List<AgentcoreGatewayInterceptorConfiguration>?>('interceptorConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreGatewayInterceptorConfiguration>(guardedValue, (value) => AgentcoreGatewayInterceptorConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    interceptorConfigurations =
+        registerOutput<List<AgentcoreGatewayInterceptorConfiguration>?>(
+          'interceptorConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreGatewayInterceptorConfiguration.fromMap,
+            ),
+          ),
+        );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     this.name = registerOutput<String>('name');
-    policyEngineConfiguration = registerOutput<AgentcoreGatewayPolicyEngineConfiguration?>('policyEngineConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayPolicyEngineConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    protocolConfiguration = registerOutput<AgentcoreGatewayProtocolConfiguration?>('protocolConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayProtocolConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    policyEngineConfiguration =
+        registerOutput<AgentcoreGatewayPolicyEngineConfiguration?>(
+          'policyEngineConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayPolicyEngineConfiguration.fromMap,
+          ),
+        );
+    protocolConfiguration =
+        registerOutput<AgentcoreGatewayProtocolConfiguration?>(
+          'protocolConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayProtocolConfiguration.fromMap,
+          ),
+        );
     protocolType = registerOutput<String>('protocolType');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreGatewayTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    workloadIdentityDetails = registerOutput<List<AgentcoreGatewayWorkloadIdentityDetail>>('workloadIdentityDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreGatewayWorkloadIdentityDetail>(guardedValue, (value) => AgentcoreGatewayWorkloadIdentityDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreGatewayTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreGatewayTimeouts.fromMap),
+    );
+    workloadIdentityDetails =
+        registerOutput<List<AgentcoreGatewayWorkloadIdentityDetail>>(
+          'workloadIdentityDetails',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreGatewayWorkloadIdentityDetail.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [AgentcoreGateway] resource.
@@ -1086,24 +1223,81 @@ class AgentcoreGateway extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    authorizerConfiguration = registerOutput<AgentcoreGatewayAuthorizerConfiguration?>('authorizerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayAuthorizerConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authorizerConfiguration =
+        registerOutput<AgentcoreGatewayAuthorizerConfiguration?>(
+          'authorizerConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayAuthorizerConfiguration.fromMap,
+          ),
+        );
     authorizerType = registerOutput<String>('authorizerType');
     description = registerOutput<String?>('description');
     exceptionLevel = registerOutput<String?>('exceptionLevel');
     gatewayArn = registerOutput<String>('gatewayArn');
     gatewayId = registerOutput<String>('gatewayId');
     gatewayUrl = registerOutput<String>('gatewayUrl');
-    interceptorConfigurations = registerOutput<List<AgentcoreGatewayInterceptorConfiguration>?>('interceptorConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreGatewayInterceptorConfiguration>(guardedValue, (value) => AgentcoreGatewayInterceptorConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    interceptorConfigurations =
+        registerOutput<List<AgentcoreGatewayInterceptorConfiguration>?>(
+          'interceptorConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreGatewayInterceptorConfiguration.fromMap,
+            ),
+          ),
+        );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
-    this.name = registerOutput<String>('name');
-    policyEngineConfiguration = registerOutput<AgentcoreGatewayPolicyEngineConfiguration?>('policyEngineConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayPolicyEngineConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    protocolConfiguration = registerOutput<AgentcoreGatewayProtocolConfiguration?>('protocolConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayProtocolConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    policyEngineConfiguration =
+        registerOutput<AgentcoreGatewayPolicyEngineConfiguration?>(
+          'policyEngineConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayPolicyEngineConfiguration.fromMap,
+          ),
+        );
+    protocolConfiguration =
+        registerOutput<AgentcoreGatewayProtocolConfiguration?>(
+          'protocolConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AgentcoreGatewayProtocolConfiguration.fromMap,
+          ),
+        );
     protocolType = registerOutput<String>('protocolType');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AgentcoreGatewayTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AgentcoreGatewayTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    workloadIdentityDetails = registerOutput<List<AgentcoreGatewayWorkloadIdentityDetail>>('workloadIdentityDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AgentcoreGatewayWorkloadIdentityDetail>(guardedValue, (value) => AgentcoreGatewayWorkloadIdentityDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AgentcoreGatewayTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AgentcoreGatewayTimeouts.fromMap),
+    );
+    workloadIdentityDetails =
+        registerOutput<List<AgentcoreGatewayWorkloadIdentityDetail>>(
+          'workloadIdentityDetails',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AgentcoreGatewayWorkloadIdentityDetail.fromMap,
+            ),
+          ),
+        );
   }
 }

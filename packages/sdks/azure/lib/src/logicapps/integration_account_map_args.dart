@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for IntegrationAccountMap.
 /// {@endtemplate}
 /// {@macro pulumi_logicapps_integration_account_map_integration_account_map_args_doc}
-class IntegrationAccountMapArgs {
+class const IntegrationAccountMapArgs({
   /// The content of the Logic App Integration Account Map.
-  final pulumi.Input<String> content;
+  required final pulumi.Input<String> content,
+
   /// The name of the Logic App Integration Account. Changing this forces a new Logic App Integration Account Map to be created.
-  final pulumi.Input<String> integrationAccountName;
+  required final pulumi.Input<String> integrationAccountName,
+
   /// The type of the Logic App Integration Account Map. Possible values are `Liquid`, `NotSpecified`, `Xslt`, `Xslt30` and `Xslt20`.
-  final pulumi.Input<String> mapType;
+  required final pulumi.Input<String> mapType,
+
   /// The metadata of the Logic App Integration Account Map.
-  final pulumi.Input<Map<String, String>?>? metadata;
+  final pulumi.Input<Map<String, String>?>? metadata,
+
   /// The name which should be used for this Logic App Integration Account Map. Changing this forces a new Logic App Integration Account Map to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the Resource Group where the Logic App Integration Account Map should exist. Changing this forces a new Logic App Integration Account Map to be created.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [IntegrationAccountMapArgs].
-  /// [content] The content of the Logic App Integration Account Map.
-  /// [integrationAccountName] The name of the Logic App Integration Account. Changing this forces a new Logic App Integration Account Map to be created.
-  /// [mapType] The type of the Logic App Integration Account Map. Possible values are `Liquid`, `NotSpecified`, `Xslt`, `Xslt30` and `Xslt20`.
-  /// [metadata] The metadata of the Logic App Integration Account Map.
-  /// [name] The name which should be used for this Logic App Integration Account Map. Changing this forces a new Logic App Integration Account Map to be created.
-  /// [resourceGroupName] The name of the Resource Group where the Logic App Integration Account Map should exist. Changing this forces a new Logic App Integration Account Map to be created.
-  const IntegrationAccountMapArgs({
-    required this.content,
-    required this.integrationAccountName,
-    required this.mapType,
-    this.metadata,
-    this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'content': content,
@@ -47,14 +36,23 @@ class IntegrationAccountMapArgs {
     };
   }
 
-  factory IntegrationAccountMapArgs.fromMap(Map<String, dynamic> map) {
-    return IntegrationAccountMapArgs(
-      content: pulumi.Input.fromValue(map['content'] as String),
-      integrationAccountName: pulumi.Input.fromValue(map['integrationAccountName'] as String),
-      mapType: pulumi.Input.fromValue(map['mapType'] as String),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      content: pulumi.decodeInput(map['content'], pulumi.decodeString),
+      integrationAccountName: pulumi.decodeInput(
+        map['integrationAccountName'],
+        pulumi.decodeString,
+      ),
+      mapType: pulumi.decodeInput(map['mapType'], pulumi.decodeString),
+      metadata: pulumi.decodeOptionalInput(
+        map['metadata'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

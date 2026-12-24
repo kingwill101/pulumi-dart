@@ -1,33 +1,53 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_repository_remote_repository_config_python_repository_custom_repository.dart';
 
-class GetRepositoryRemoteRepositoryConfigPythonRepository {
+class const GetRepositoryRemoteRepositoryConfigPythonRepository({
   /// [Deprecated, please use commonRepository instead] Settings for a remote repository with a custom uri.
-  final pulumi.Input<List<GetRepositoryRemoteRepositoryConfigPythonRepositoryCustomRepository>> customRepositories;
+  required final pulumi.Input<
+    List<GetRepositoryRemoteRepositoryConfigPythonRepositoryCustomRepository>
+  >
+  customRepositories,
+
   /// Address of the remote repository. Possible values: ["PYPI"]
-  final pulumi.Input<String> publicRepository;
-
-  /// Creates a new [GetRepositoryRemoteRepositoryConfigPythonRepository].
-  /// [customRepositories] [Deprecated, please use commonRepository instead] Settings for a remote repository with a custom uri.
-  /// [publicRepository] Address of the remote repository. Possible values: ["PYPI"]
-  const GetRepositoryRemoteRepositoryConfigPythonRepository({
-    required this.customRepositories,
-    required this.publicRepository,
-  });
-
+  required final pulumi.Input<String> publicRepository,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'customRepositories': pulumi.Input.mapInputValue<List<GetRepositoryRemoteRepositoryConfigPythonRepositoryCustomRepository>, List<Map<String, dynamic>>>(customRepositories, (value) => pulumi.Input.encodeList<GetRepositoryRemoteRepositoryConfigPythonRepositoryCustomRepository, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'customRepositories':
+          pulumi.Input.mapInputValue<
+            List<
+              GetRepositoryRemoteRepositoryConfigPythonRepositoryCustomRepository
+            >,
+            List<Map<String, dynamic>>
+          >(
+            customRepositories,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetRepositoryRemoteRepositoryConfigPythonRepositoryCustomRepository,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'publicRepository': publicRepository,
     };
   }
 
-  factory GetRepositoryRemoteRepositoryConfigPythonRepository.fromMap(Map<String, dynamic> map) {
-    return GetRepositoryRemoteRepositoryConfigPythonRepository(
-      customRepositories: pulumi.Input.fromValue(pulumi.Input.decodeList<GetRepositoryRemoteRepositoryConfigPythonRepositoryCustomRepository>(map['customRepositories']!, (value) => GetRepositoryRemoteRepositoryConfigPythonRepositoryCustomRepository.fromMap((value as Map).cast<String, dynamic>()))),
-      publicRepository: pulumi.Input.fromValue(map['publicRepository'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customRepositories: pulumi.decodeInput(
+        map['customRepositories'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetRepositoryRemoteRepositoryConfigPythonRepositoryCustomRepository
+              .fromMap,
+        ),
+      ),
+      publicRepository: pulumi.decodeInput(
+        map['publicRepository'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'waiting_room_additional_route.dart';
 import 'waiting_room_args.dart';
 import 'waiting_room_cookie_attributes.dart';
@@ -326,24 +327,33 @@ import 'waiting_room_state.dart';
 class WaitingRoom extends pulumi.CustomResource {
   /// Only available for the Waiting Room Advanced subscription. Additional hostname and path combinations to which this waiting room will be applied. There is an implied wildcard at the end of the path. The hostname and path combination must be unique to this and all other waiting rooms.
   late final pulumi.Output<List<WaitingRoomAdditionalRoute>> additionalRoutes;
+
   /// Configures cookie attributes for the waiting room cookie. This encrypted cookie stores a user's status in the waiting room, such as queue position.
   late final pulumi.Output<WaitingRoomCookieAttributes> cookieAttributes;
+
   /// Appends a '_' + a custom suffix to the end of Cloudflare Waiting Room's cookie name(_*cf*waitingroom). If `cookieSuffix` is "abcd", the cookie name will be `__cf_waitingroom_abcd`. This field is required if using `additionalRoutes`.
   late final pulumi.Output<String> cookieSuffix;
   late final pulumi.Output<String> createdOn;
+
   /// Only available for the Waiting Room Advanced subscription. This is a template html file that will be rendered at the edge. If no custom*page*html is provided, the default waiting room will be used. The template is based on mustache ( https://mustache.github.io/ ). There are several variables that are evaluated by the Cloudflare edge:
   late final pulumi.Output<String> customPageHtml;
+
   /// The language of the default page template. If no defaultTemplateLanguage is provided, then `en-US` (English) will be used.
   /// Available values: "en-US", "es-ES", "de-DE", "fr-FR", "it-IT", "ja-JP", "ko-KR", "pt-BR", "zh-CN", "zh-TW", "nl-NL", "pl-PL", "id-ID", "tr-TR", "ar-EG", "ru-RU", "fa-IR", "bg-BG", "hr-HR", "cs-CZ", "da-DK", "fi-FI", "lt-LT", "lv-LV", "ms-MY", "nb-NO", "ro-RO", "el-GR", "he-IL", "hi-IN", "hu-HU", "sr-BA", "sk-SK", "sl-SI", "sv-SE", "tl-PH", "th-TH", "uk-UA", "vi-VN".
   late final pulumi.Output<String> defaultTemplateLanguage;
+
   /// A note that you can use to add more details about the waiting room.
   late final pulumi.Output<String> description;
+
   /// Only available for the Waiting Room Advanced subscription. Disables automatic renewal of session cookies. If `true`, an accepted user will have sessionDuration minutes to browse the site. After that, they will have to go through the waiting room again. If `false`, a user's session cookie will be automatically renewed on every request.
   late final pulumi.Output<bool> disableSessionRenewal;
+
   /// A list of enabled origin commands.
   late final pulumi.Output<List<String>> enabledOriginCommands;
+
   /// The host name to which the waiting room will be applied (no wildcards). Please do not include the scheme (http:// or https://). The host and path combination must be unique.
   late final pulumi.Output<String> host;
+
   /// Only available for the Waiting Room Advanced subscription. If `true`, requests to the waiting room with the header `Accept: application/json` will receive a JSON response object with information on the user's status in the waiting room as opposed to the configured static HTML page. This JSON response object has one property `cfWaitingRoom` which is an object containing the following fields:
   /// 1. `inWaitingRoom`: Boolean indicating if the user is in the waiting room (always **true**).
   /// 2. `waitTimeKnown`: Boolean indicating if the current estimated wait times are accurate. If **false**, they are not available.
@@ -437,18 +447,25 @@ class WaitingRoom extends pulumi.CustomResource {
   /// }
   late final pulumi.Output<bool> jsonResponseEnabled;
   late final pulumi.Output<String> modifiedOn;
+
   /// A unique name to identify the waiting room. Only alphanumeric characters, hyphens and underscores are allowed.
   late final pulumi.Output<String> name;
+
   /// Sets the number of new users that will be let into the route every minute. This value is used as baseline for the number of users that are let in per minute. So it is possible that there is a little more or little less traffic coming to the route based on the traffic patterns at that time around the world.
   late final pulumi.Output<int> newUsersPerMinute;
+
   /// An ISO 8601 timestamp that marks when the next event will begin queueing.
   late final pulumi.Output<String> nextEventPrequeueStartTime;
+
   /// An ISO 8601 timestamp that marks when the next event will start.
   late final pulumi.Output<String> nextEventStartTime;
+
   /// Sets the path within the host to enable the waiting room on. The waiting room will be enabled for all subpaths as well. If there are two waiting rooms on the same subpath, the waiting room for the most specific path will be chosen. Wildcards and query parameters are not supported.
   late final pulumi.Output<String> path;
+
   /// If queueAll is `true`, all the traffic that is coming to a route will be sent to the waiting room. No new traffic can get to the route once this field is set and estimated time will become unavailable.
   late final pulumi.Output<bool> queueAll;
+
   /// Sets the queueing method used by the waiting room. Changing this parameter from the **default** queueing method is only available for the Waiting Room Advanced subscription. Regardless of the queueing method, if `queueAll` is enabled or an event is prequeueing, users in the waiting room will not be accepted to the origin. These users will always see a waiting room page that refreshes automatically. The valid queueing methods are:
   /// 1. `fifo` **(default)**: First-In-First-Out queue where customers gain access in the order they arrived.
   /// 2. `random`: Random queue where customers gain access randomly, regardless of arrival time.
@@ -456,15 +473,20 @@ class WaitingRoom extends pulumi.CustomResource {
   /// 4. `reject`: Users will be immediately rejected from the waiting room. As a result, no users will reach the origin website while this is enabled. This can be used if you wish to reject all traffic while performing maintenance, block traffic during a specified period of time (an event), or block traffic while events are not occurring. Consider a waiting room used for vaccine distribution that only allows traffic during sign-up events, and otherwise blocks all traffic. For this case, the waiting room uses `reject`, and its events override this with `fifo`, `random`, or `passthrough`. When this queueing method is enabled and neither `queueAll` is enabled nor an event is prequeueing, the waiting room page **will not refresh automatically**.
   /// Available values: "fifo", "random", "passthrough", "reject".
   late final pulumi.Output<String> queueingMethod;
+
   /// HTTP status code returned to a user while in the queue.
   /// Available values: 200, 202, 429.
   late final pulumi.Output<int> queueingStatusCode;
+
   /// Lifetime of a cookie (in minutes) set by Cloudflare for users who get access to the route. If a user is not seen by Cloudflare again in that time period, they will be treated as a new user that visits the route.
   late final pulumi.Output<int> sessionDuration;
+
   /// Suspends or allows traffic going to the waiting room. If set to `true`, the traffic will not go to the waiting room.
   late final pulumi.Output<bool> suspended;
+
   /// Sets the total number of active user sessions on the route at a point in time. A route is a combination of host and path on which a waiting room is available. This value is used as a baseline for the total number of active user sessions on the route. It is possible to have a situation where there are more or less active users sessions on the route based on the traffic patterns at that time around the world.
   late final pulumi.Output<int> totalActiveUsers;
+
   /// Which action to take when a bot is detected using Turnstile. `log` will
   /// have no impact on queueing behavior, simply keeping track of how many
   /// bots are detected in Waiting Room Analytics. `infiniteQueue` will send
@@ -472,6 +494,7 @@ class WaitingRoom extends pulumi.CustomResource {
   /// origin. `infiniteQueue` requires Advanced Waiting Room.
   /// Available values: "log", "infiniteQueue".
   late final pulumi.Output<String> turnstileAction;
+
   /// Which Turnstile widget type to use for detecting bot traffic. See
   /// [the Turnstile documentation](https://developers.cloudflare.com/turnstile/concepts/widget/#widget-types)
   /// for the definitions of these widget types. Set to `off` to disable the
@@ -479,6 +502,7 @@ class WaitingRoom extends pulumi.CustomResource {
   /// `off` or `invisible` requires Advanced Waiting Room.
   /// Available values: "off", "invisible", "visibleNonInteractive", "visibleManaged".
   late final pulumi.Output<String> turnstileMode;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -491,26 +515,45 @@ class WaitingRoom extends pulumi.CustomResource {
     WaitingRoomArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/waitingRoom:WaitingRoom',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    additionalRoutes = registerOutput<List<WaitingRoomAdditionalRoute>>('additionalRoutes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WaitingRoomAdditionalRoute>(guardedValue, (value) => WaitingRoomAdditionalRoute.fromMap((value as Map).cast<String, dynamic>())); });
-    cookieAttributes = registerOutput<WaitingRoomCookieAttributes>('cookieAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WaitingRoomCookieAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'cloudflare:index/waitingRoom:WaitingRoom',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    additionalRoutes = registerOutput<List<WaitingRoomAdditionalRoute>>(
+      'additionalRoutes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WaitingRoomAdditionalRoute.fromMap),
+      ),
+    );
+    cookieAttributes = registerOutput<WaitingRoomCookieAttributes>(
+      'cookieAttributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WaitingRoomCookieAttributes.fromMap),
+    );
     cookieSuffix = registerOutput<String>('cookieSuffix');
     createdOn = registerOutput<String>('createdOn');
     customPageHtml = registerOutput<String>('customPageHtml');
     defaultTemplateLanguage = registerOutput<String>('defaultTemplateLanguage');
     description = registerOutput<String>('description');
     disableSessionRenewal = registerOutput<bool>('disableSessionRenewal');
-    enabledOriginCommands = registerOutput<List<String>>('enabledOriginCommands', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    enabledOriginCommands = registerOutput<List<String>>(
+      'enabledOriginCommands',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     host = registerOutput<String>('host');
     jsonResponseEnabled = registerOutput<bool>('jsonResponseEnabled');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
     newUsersPerMinute = registerOutput<int>('newUsersPerMinute');
-    nextEventPrequeueStartTime = registerOutput<String>('nextEventPrequeueStartTime');
+    nextEventPrequeueStartTime = registerOutput<String>(
+      'nextEventPrequeueStartTime',
+    );
     nextEventStartTime = registerOutput<String>('nextEventStartTime');
     path = registerOutput<String>('path');
     queueAll = registerOutput<bool>('queueAll');
@@ -543,26 +586,45 @@ class WaitingRoom extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/waitingRoom:WaitingRoom',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalRoutes = registerOutput<List<WaitingRoomAdditionalRoute>>('additionalRoutes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WaitingRoomAdditionalRoute>(guardedValue, (value) => WaitingRoomAdditionalRoute.fromMap((value as Map).cast<String, dynamic>())); });
-    cookieAttributes = registerOutput<WaitingRoomCookieAttributes>('cookieAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WaitingRoomCookieAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'cloudflare:index/waitingRoom:WaitingRoom',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalRoutes = registerOutput<List<WaitingRoomAdditionalRoute>>(
+      'additionalRoutes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WaitingRoomAdditionalRoute.fromMap),
+      ),
+    );
+    cookieAttributes = registerOutput<WaitingRoomCookieAttributes>(
+      'cookieAttributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WaitingRoomCookieAttributes.fromMap),
+    );
     cookieSuffix = registerOutput<String>('cookieSuffix');
     createdOn = registerOutput<String>('createdOn');
     customPageHtml = registerOutput<String>('customPageHtml');
     defaultTemplateLanguage = registerOutput<String>('defaultTemplateLanguage');
     description = registerOutput<String>('description');
     disableSessionRenewal = registerOutput<bool>('disableSessionRenewal');
-    enabledOriginCommands = registerOutput<List<String>>('enabledOriginCommands', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    enabledOriginCommands = registerOutput<List<String>>(
+      'enabledOriginCommands',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     host = registerOutput<String>('host');
     jsonResponseEnabled = registerOutput<bool>('jsonResponseEnabled');
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
     newUsersPerMinute = registerOutput<int>('newUsersPerMinute');
-    nextEventPrequeueStartTime = registerOutput<String>('nextEventPrequeueStartTime');
+    nextEventPrequeueStartTime = registerOutput<String>(
+      'nextEventPrequeueStartTime',
+    );
     nextEventStartTime = registerOutput<String>('nextEventStartTime');
     path = registerOutput<String>('path');
     queueAll = registerOutput<bool>('queueAll');
@@ -585,21 +647,40 @@ class WaitingRoom extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalRoutes = registerOutput<List<WaitingRoomAdditionalRoute>>('additionalRoutes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WaitingRoomAdditionalRoute>(guardedValue, (value) => WaitingRoomAdditionalRoute.fromMap((value as Map).cast<String, dynamic>())); });
-    cookieAttributes = registerOutput<WaitingRoomCookieAttributes>('cookieAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WaitingRoomCookieAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    additionalRoutes = registerOutput<List<WaitingRoomAdditionalRoute>>(
+      'additionalRoutes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WaitingRoomAdditionalRoute.fromMap),
+      ),
+    );
+    cookieAttributes = registerOutput<WaitingRoomCookieAttributes>(
+      'cookieAttributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WaitingRoomCookieAttributes.fromMap),
+    );
     cookieSuffix = registerOutput<String>('cookieSuffix');
     createdOn = registerOutput<String>('createdOn');
     customPageHtml = registerOutput<String>('customPageHtml');
     defaultTemplateLanguage = registerOutput<String>('defaultTemplateLanguage');
     description = registerOutput<String>('description');
     disableSessionRenewal = registerOutput<bool>('disableSessionRenewal');
-    enabledOriginCommands = registerOutput<List<String>>('enabledOriginCommands', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    enabledOriginCommands = registerOutput<List<String>>(
+      'enabledOriginCommands',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     host = registerOutput<String>('host');
     jsonResponseEnabled = registerOutput<bool>('jsonResponseEnabled');
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     newUsersPerMinute = registerOutput<int>('newUsersPerMinute');
-    nextEventPrequeueStartTime = registerOutput<String>('nextEventPrequeueStartTime');
+    nextEventPrequeueStartTime = registerOutput<String>(
+      'nextEventPrequeueStartTime',
+    );
     nextEventStartTime = registerOutput<String>('nextEventStartTime');
     path = registerOutput<String>('path');
     queueAll = registerOutput<bool>('queueAll');

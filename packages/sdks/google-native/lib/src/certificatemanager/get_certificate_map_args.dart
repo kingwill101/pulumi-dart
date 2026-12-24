@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCertificateMap.
 /// {@endtemplate}
 /// {@macro pulumi_certificatemanager_v1_get_certificate_map_args_doc}
-class GetCertificateMapArgs {
-  final pulumi.Input<String> certificateMapId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetCertificateMapArgs].
-  /// [certificateMapId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetCertificateMapArgs({
-    required this.certificateMapId,
-    required this.location,
-    this.project,
-  });
-
+class const GetCertificateMapArgs({
+  required final pulumi.Input<String> certificateMapId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateMapId': certificateMapId,
@@ -29,11 +19,14 @@ class GetCertificateMapArgs {
     };
   }
 
-  factory GetCertificateMapArgs.fromMap(Map<String, dynamic> map) {
-    return GetCertificateMapArgs(
-      certificateMapId: pulumi.Input.fromValue(map['certificateMapId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateMapId: pulumi.decodeInput(
+        map['certificateMapId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

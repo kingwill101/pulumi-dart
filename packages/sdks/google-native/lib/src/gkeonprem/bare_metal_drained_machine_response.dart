@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a machine that is currently drained.
-class BareMetalDrainedMachineResponse {
+class const BareMetalDrainedMachineResponse({
   /// Drained machine IP address.
-  final pulumi.Input<String> nodeIp;
-
-  /// Creates a new [BareMetalDrainedMachineResponse].
-  /// [nodeIp] Drained machine IP address.
-  const BareMetalDrainedMachineResponse({
-    required this.nodeIp,
-  });
-
+  required final pulumi.Input<String> nodeIp,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'nodeIp': nodeIp,
-    };
+    return <String, dynamic>{'nodeIp': nodeIp};
   }
 
-  factory BareMetalDrainedMachineResponse.fromMap(Map<String, dynamic> map) {
-    return BareMetalDrainedMachineResponse(
-      nodeIp: pulumi.Input.fromValue(map['nodeIp'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(nodeIp: pulumi.decodeInput(map['nodeIp'], pulumi.decodeString));
   }
 }

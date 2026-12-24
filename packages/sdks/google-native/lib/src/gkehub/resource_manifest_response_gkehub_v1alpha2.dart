@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ResourceManifest represents a single Kubernetes resource to be applied to the cluster.
-class ResourceManifestResponseGkehubV1alpha2 {
+class const ResourceManifestResponseGkehubV1alpha2({
   /// Whether the resource provided in the manifest is `cluster_scoped`. If unset, the manifest is assumed to be namespace scoped. This field is used for REST mapping when applying the resource in a cluster.
-  final pulumi.Input<bool> clusterScoped;
+  required final pulumi.Input<bool> clusterScoped,
+
   /// YAML manifest of the resource.
-  final pulumi.Input<String> manifest;
-
-  /// Creates a new [ResourceManifestResponseGkehubV1alpha2].
-  /// [clusterScoped] Whether the resource provided in the manifest is `cluster_scoped`. If unset, the manifest is assumed to be namespace scoped. This field is used for REST mapping when applying the resource in a cluster.
-  /// [manifest] YAML manifest of the resource.
-  const ResourceManifestResponseGkehubV1alpha2({
-    required this.clusterScoped,
-    required this.manifest,
-  });
-
+  required final pulumi.Input<String> manifest,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterScoped': clusterScoped,
@@ -24,10 +17,13 @@ class ResourceManifestResponseGkehubV1alpha2 {
     };
   }
 
-  factory ResourceManifestResponseGkehubV1alpha2.fromMap(Map<String, dynamic> map) {
-    return ResourceManifestResponseGkehubV1alpha2(
-      clusterScoped: pulumi.Input.fromValue(map['clusterScoped'] as bool),
-      manifest: pulumi.Input.fromValue(map['manifest'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterScoped: pulumi.decodeInput(
+        map['clusterScoped'],
+        pulumi.decodeBool,
+      ),
+      manifest: pulumi.decodeInput(map['manifest'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkManagerConnectivityConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_network_manager_connectivity_configuration_get_network_manager_connectivity_configuration_args_doc}
-class GetNetworkManagerConnectivityConfigurationArgs {
+class const GetNetworkManagerConnectivityConfigurationArgs({
   /// The name of this Network Manager Connectivity Configuration.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the Network Manager.
-  final pulumi.Input<String> networkManagerId;
-
-  /// Creates a new [GetNetworkManagerConnectivityConfigurationArgs].
-  /// [name] The name of this Network Manager Connectivity Configuration.
-  /// [networkManagerId] The ID of the Network Manager.
-  const GetNetworkManagerConnectivityConfigurationArgs({
-    required this.name,
-    required this.networkManagerId,
-  });
-
+  required final pulumi.Input<String> networkManagerId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetNetworkManagerConnectivityConfigurationArgs {
     };
   }
 
-  factory GetNetworkManagerConnectivityConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkManagerConnectivityConfigurationArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      networkManagerId: pulumi.Input.fromValue(map['networkManagerId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      networkManagerId: pulumi.decodeInput(
+        map['networkManagerId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

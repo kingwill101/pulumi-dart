@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Detail description of the source information of the model.
-class GoogleCloudAiplatformV1ModelSourceInfoResponse {
+class const GoogleCloudAiplatformV1ModelSourceInfoResponse({
   /// If this Model is copy of another Model. If true then source_type pertains to the original.
-  final pulumi.Input<bool> copy;
+  required final pulumi.Input<bool> copy,
+
   /// Type of the model source.
-  final pulumi.Input<String> sourceType;
-
-  /// Creates a new [GoogleCloudAiplatformV1ModelSourceInfoResponse].
-  /// [copy] If this Model is copy of another Model. If true then source_type pertains to the original.
-  /// [sourceType] Type of the model source.
-  const GoogleCloudAiplatformV1ModelSourceInfoResponse({
-    required this.copy,
-    required this.sourceType,
-  });
-
+  required final pulumi.Input<String> sourceType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'copy': copy,
-      'sourceType': sourceType,
-    };
+    return <String, dynamic>{'copy': copy, 'sourceType': sourceType};
   }
 
-  factory GoogleCloudAiplatformV1ModelSourceInfoResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1ModelSourceInfoResponse(
-      copy: pulumi.Input.fromValue(map['copy'] as bool),
-      sourceType: pulumi.Input.fromValue(map['sourceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      copy: pulumi.decodeInput(map['copy'], pulumi.decodeBool),
+      sourceType: pulumi.decodeInput(map['sourceType'], pulumi.decodeString),
     );
   }
 }

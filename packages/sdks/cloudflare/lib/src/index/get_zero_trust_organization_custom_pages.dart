@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustOrganizationCustomPages {
+class const GetZeroTrustOrganizationCustomPages({
   /// The uid of the custom page to use when a user is denied access after failing a non-identity rule.
-  final pulumi.Input<String> forbidden;
+  required final pulumi.Input<String> forbidden,
+
   /// The uid of the custom page to use when a user is denied access.
-  final pulumi.Input<String> identityDenied;
-
-  /// Creates a new [GetZeroTrustOrganizationCustomPages].
-  /// [forbidden] The uid of the custom page to use when a user is denied access after failing a non-identity rule.
-  /// [identityDenied] The uid of the custom page to use when a user is denied access.
-  const GetZeroTrustOrganizationCustomPages({
-    required this.forbidden,
-    required this.identityDenied,
-  });
-
+  required final pulumi.Input<String> identityDenied,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'forbidden': forbidden,
@@ -23,10 +16,13 @@ class GetZeroTrustOrganizationCustomPages {
     };
   }
 
-  factory GetZeroTrustOrganizationCustomPages.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustOrganizationCustomPages(
-      forbidden: pulumi.Input.fromValue(map['forbidden'] as String),
-      identityDenied: pulumi.Input.fromValue(map['identityDenied'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      forbidden: pulumi.decodeInput(map['forbidden'], pulumi.decodeString),
+      identityDenied: pulumi.decodeInput(
+        map['identityDenied'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

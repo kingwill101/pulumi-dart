@@ -6,24 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustDeviceDefaultProfile.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_device_default_profile_get_zero_trust_device_default_profile_args_doc}
-class GetZeroTrustDeviceDefaultProfileArgs {
-  final pulumi.Input<String?>? accountId;
-
-  /// Creates a new [GetZeroTrustDeviceDefaultProfileArgs].
-  /// [accountId] Optional.
-  const GetZeroTrustDeviceDefaultProfileArgs({
-    this.accountId,
-  });
-
+class const GetZeroTrustDeviceDefaultProfileArgs({
+  final pulumi.Input<String?>? accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-    };
+    return <String, dynamic>{'accountId': ?accountId};
   }
 
-  factory GetZeroTrustDeviceDefaultProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDeviceDefaultProfileArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

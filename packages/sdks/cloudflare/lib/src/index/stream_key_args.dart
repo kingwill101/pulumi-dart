@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for StreamKey.
 /// {@endtemplate}
 /// {@macro pulumi_index_stream_key_stream_key_args_doc}
-class StreamKeyArgs {
+class const StreamKeyArgs({
   /// Identifier.
-  final pulumi.Input<String> accountId;
-
-  /// Creates a new [StreamKeyArgs].
-  /// [accountId] Identifier.
-  const StreamKeyArgs({
-    required this.accountId,
-  });
-
+  required final pulumi.Input<String> accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-    };
+    return <String, dynamic>{'accountId': accountId};
   }
 
-  factory StreamKeyArgs.fromMap(Map<String, dynamic> map) {
-    return StreamKeyArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
     );
   }
 }

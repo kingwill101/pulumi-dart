@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sip_trunk_args.dart';
 import 'sip_trunk_connection.dart';
 import 'sip_trunk_state.dart';
@@ -157,6 +158,7 @@ class SipTrunk extends pulumi.CustomResource {
   /// Output only. The connections of the SIP trunk.
   /// Structure is documented below.
   late final pulumi.Output<List<SipTrunkConnection>> connections;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -164,14 +166,19 @@ class SipTrunk extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. Human-readable alias for this trunk.
   late final pulumi.Output<String?> displayName;
+
   /// Required. The expected hostnames in the peer certificate from the partner that is used for TLS authentication.
   late final pulumi.Output<List<String>> expectedHostnames;
+
   /// The location of the SIP trunk.
   late final pulumi.Output<String> location;
+
   /// Identifier. The unique identifier of the SIP trunk.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -185,15 +192,27 @@ class SipTrunk extends pulumi.CustomResource {
     SipTrunkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/sipTrunk:SipTrunk',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    connections = registerOutput<List<SipTrunkConnection>>('connections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SipTrunkConnection>(guardedValue, (value) => SipTrunkConnection.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:diagflow/sipTrunk:SipTrunk',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    connections = registerOutput<List<SipTrunkConnection>>(
+      'connections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SipTrunkConnection.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    expectedHostnames = registerOutput<List<String>>('expectedHostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    expectedHostnames = registerOutput<List<String>>(
+      'expectedHostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -218,15 +237,27 @@ class SipTrunk extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/sipTrunk:SipTrunk',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    connections = registerOutput<List<SipTrunkConnection>>('connections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SipTrunkConnection>(guardedValue, (value) => SipTrunkConnection.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:diagflow/sipTrunk:SipTrunk',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    connections = registerOutput<List<SipTrunkConnection>>(
+      'connections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SipTrunkConnection.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    expectedHostnames = registerOutput<List<String>>('expectedHostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    expectedHostnames = registerOutput<List<String>>(
+      'expectedHostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -241,12 +272,24 @@ class SipTrunk extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    connections = registerOutput<List<SipTrunkConnection>>('connections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SipTrunkConnection>(guardedValue, (value) => SipTrunkConnection.fromMap((value as Map).cast<String, dynamic>())); });
+    connections = registerOutput<List<SipTrunkConnection>>(
+      'connections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SipTrunkConnection.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    expectedHostnames = registerOutput<List<String>>('expectedHostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    expectedHostnames = registerOutput<List<String>>(
+      'expectedHostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
 }

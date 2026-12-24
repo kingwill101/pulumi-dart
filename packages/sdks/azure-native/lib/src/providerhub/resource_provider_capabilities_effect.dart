@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The effect.
-enum ResourceProviderCapabilitiesEffect implements pulumi.PulumiEnum<String> {
+enum ResourceProviderCapabilitiesEffect(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   notSpecified("NotSpecified"),
   allow("Allow"),
   disallow("Disallow");
 
-  const ResourceProviderCapabilitiesEffect(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ResourceProviderCapabilitiesEffect fromValue(String value) {
-    for (final item in ResourceProviderCapabilitiesEffect.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ResourceProviderCapabilitiesEffect value: $value');
-  }
+  static ResourceProviderCapabilitiesEffect fromValue(String value) =>
+      switch (value) {
+        "NotSpecified" => .notSpecified,
+        "Allow" => .allow,
+        "Disallow" => .disallow,
+        _ => throw ArgumentError(
+          'Unknown ResourceProviderCapabilitiesEffect value: $value',
+        ),
+      };
 }

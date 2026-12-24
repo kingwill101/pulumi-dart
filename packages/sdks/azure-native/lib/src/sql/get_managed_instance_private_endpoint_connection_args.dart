@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagedInstancePrivateEndpointConnection.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_managed_instance_private_endpoint_connection_args_doc}
-class GetManagedInstancePrivateEndpointConnectionArgs {
+class const GetManagedInstancePrivateEndpointConnectionArgs({
   /// The name of the managed instance.
-  final pulumi.Input<String> managedInstanceName;
+  required final pulumi.Input<String> managedInstanceName,
+
   /// The name of the private endpoint connection.
-  final pulumi.Input<String> privateEndpointConnectionName;
+  required final pulumi.Input<String> privateEndpointConnectionName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetManagedInstancePrivateEndpointConnectionArgs].
-  /// [managedInstanceName] The name of the managed instance.
-  /// [privateEndpointConnectionName] The name of the private endpoint connection.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  const GetManagedInstancePrivateEndpointConnectionArgs({
-    required this.managedInstanceName,
-    required this.privateEndpointConnectionName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managedInstanceName': managedInstanceName,
@@ -32,11 +24,20 @@ class GetManagedInstancePrivateEndpointConnectionArgs {
     };
   }
 
-  factory GetManagedInstancePrivateEndpointConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagedInstancePrivateEndpointConnectionArgs(
-      managedInstanceName: pulumi.Input.fromValue(map['managedInstanceName'] as String),
-      privateEndpointConnectionName: pulumi.Input.fromValue(map['privateEndpointConnectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedInstanceName: pulumi.decodeInput(
+        map['managedInstanceName'],
+        pulumi.decodeString,
+      ),
+      privateEndpointConnectionName: pulumi.decodeInput(
+        map['privateEndpointConnectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

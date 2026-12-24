@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionAuthConfigOauth2ClientCredentialsClientSecret {
+class const ConnectionAuthConfigOauth2ClientCredentialsClientSecret({
   /// The resource name of the secret version in the format,
   /// format as: projects/*/secrets/*/versions/*.
-  final pulumi.Input<String> secretVersion;
-
-  /// Creates a new [ConnectionAuthConfigOauth2ClientCredentialsClientSecret].
-  /// [secretVersion] The resource name of the secret version in the format,
-  const ConnectionAuthConfigOauth2ClientCredentialsClientSecret({
-    required this.secretVersion,
-  });
-
+  required final pulumi.Input<String> secretVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretVersion': secretVersion,
-    };
+    return <String, dynamic>{'secretVersion': secretVersion};
   }
 
-  factory ConnectionAuthConfigOauth2ClientCredentialsClientSecret.fromMap(Map<String, dynamic> map) {
-    return ConnectionAuthConfigOauth2ClientCredentialsClientSecret(
-      secretVersion: pulumi.Input.fromValue(map['secretVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretVersion: pulumi.decodeInput(
+        map['secretVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

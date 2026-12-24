@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_domain_mapping_args.dart';
 import 'get_domain_mapping_result.dart';
 import 'get_job_args.dart';
@@ -38,11 +39,13 @@ pulumi.Output<GetDomainMappingResult> getDomainMappingOutput(
   GetDomainMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:run/v1:getDomainMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:run/v1:getDomainMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainMappingResult.fromMap);
 }
 
 /// Get information about a job.
@@ -65,11 +68,13 @@ pulumi.Output<GetJobResult> getJobOutput(
   GetJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:run/v1:getJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:run/v1:getJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobResult.fromMap);
 }
 
 /// Get the IAM Access Control policy currently in effect for the given job. This result does not include any inherited policies.
@@ -92,11 +97,13 @@ pulumi.Output<GetJobIamPolicyResult> getJobIamPolicyOutput(
   GetJobIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:run/v1:getJobIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:run/v1:getJobIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobIamPolicyResult.fromMap);
 }
 
 /// Gets information about a service.
@@ -119,11 +126,13 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:run/v1:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:run/v1:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }
 
 /// Gets the IAM Access Control policy currently in effect for the given Cloud Run service. This result does not include any inherited policies.
@@ -146,11 +155,13 @@ pulumi.Output<GetServiceIamPolicyResult> getServiceIamPolicyOutput(
   GetServiceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:run/v1:getServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:run/v1:getServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceIamPolicyResult.fromMap);
 }
 
 /// Gets information about a Job.
@@ -173,11 +184,13 @@ pulumi.Output<GetJobRunV2Result> getJobRunV2Output(
   GetJobRunV2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:run/v2:getJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobRunV2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:run/v2:getJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobRunV2Result.fromMap);
 }
 
 /// Gets the IAM Access Control policy currently in effect for the given Job. This result does not include any inherited policies.
@@ -200,11 +213,13 @@ pulumi.Output<GetJobIamPolicyRunV2Result> getJobIamPolicyRunV2Output(
   GetJobIamPolicyRunV2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:run/v2:getJobIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJobIamPolicyRunV2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:run/v2:getJobIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJobIamPolicyRunV2Result.fromMap);
 }
 
 /// Gets information about a Service.
@@ -227,11 +242,13 @@ pulumi.Output<GetServiceRunV2Result> getServiceRunV2Output(
   GetServiceRunV2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:run/v2:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceRunV2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:run/v2:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceRunV2Result.fromMap);
 }
 
 /// Gets the IAM Access Control policy currently in effect for the given Cloud Run Service. This result does not include any inherited policies.
@@ -254,9 +271,11 @@ pulumi.Output<GetServiceIamPolicyRunV2Result> getServiceIamPolicyRunV2Output(
   GetServiceIamPolicyRunV2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:run/v2:getServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceIamPolicyRunV2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:run/v2:getServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceIamPolicyRunV2Result.fromMap);
 }

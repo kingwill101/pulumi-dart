@@ -1,85 +1,120 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'encryption_configuration.dart';
 import 'image_scanning_configuration.dart';
 import 'lifecycle_policy.dart';
 import 'tag.dart';
 
 /// Definition of awsEcrRepository
-class AwsEcrRepositoryProperties {
+class const AwsEcrRepositoryProperties({
   /// Property arn
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// If true, deleting the repository force deletes the contents of the repository. If false, the repository must be empty before attempting to delete it. If true, deleting the repository force deletes the contents of the repository. Without a force delete, you can only delete empty repositories.
-  final pulumi.Input<bool?>? emptyOnDelete;
+  final pulumi.Input<bool?>? emptyOnDelete,
+
   /// The encryption configuration for the repository. This determines how the contents of your repository are encrypted at rest. The encryption configuration for the repository. This determines how the contents of your repository are encrypted at rest. By default, when no encryption configuration is set or the ``AES256`` encryption type is used, Amazon ECR uses server-side encryption with Amazon S3-managed encryption keys which encrypts your data at rest using an AES-256 encryption algorithm. This does not require any action on your part. For more control over the encryption of the contents of your repository, you can use server-side encryption with KMSlong key stored in KMSlong (KMS) to encrypt your images. For more information, see [Amazon ECR encryption at rest](https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html) in the *Amazon Elastic Container Registry User Guide*.
-  final pulumi.Input<EncryptionConfiguration?>? encryptionConfiguration;
+  final pulumi.Input<EncryptionConfiguration?>? encryptionConfiguration,
+
   /// The image scanning configuration for the repository. This determines whether images are scanned for known vulnerabilities after being pushed to the repository. The image scanning configuration for a repository.
-  final pulumi.Input<ImageScanningConfiguration?>? imageScanningConfiguration;
+  final pulumi.Input<ImageScanningConfiguration?>? imageScanningConfiguration,
+
   /// The tag mutability setting for the repository. If this parameter is omitted, the default setting of ``MUTABLE`` will be used which will allow image tags to be overwritten. If ``IMMUTABLE`` is specified, all image tags within the repository will be immutable which will prevent them from being overwritten.
-  final pulumi.Input<dynamic>? imageTagMutability;
+  final pulumi.Input<dynamic>? imageTagMutability,
+
   /// Creates or updates a lifecycle policy. For information about lifecycle policy syntax, see [Lifecycle policy template](https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html). The ``LifecyclePolicy`` property type specifies a lifecycle policy. For information about lifecycle policy syntax, see [Lifecycle policy template](https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html) in the *Amazon ECR User Guide*.
-  final pulumi.Input<LifecyclePolicy?>? lifecyclePolicy;
+  final pulumi.Input<LifecyclePolicy?>? lifecyclePolicy,
+
   /// The name to use for the repository. The repository name may be specified on its own (such as ``nginx-web-app``) or it can be prepended with a namespace to group the repository into a category (such as ``project-a/nginx-web-app``). If you don't specify a name, CFNlong generates a unique physical ID and uses that ID for the repository name. For more information, see [Name type](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-name.html). The repository name must start with a letter and can only contain lowercase letters, numbers, hyphens, underscores, and forward slashes.  If you specify a name, you cannot perform updates that require replacement of this resource. You can perform updates that require no or some interruption. If you must replace the resource, specify a new name.
-  final pulumi.Input<String?>? repositoryName;
+  final pulumi.Input<String?>? repositoryName,
+
   /// The JSON repository policy text to apply to the repository. For more information, see [Amazon ECR repository policies](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policy-examples.html) in the *Amazon Elastic Container Registry User Guide*.
-  final pulumi.Input<dynamic>? repositoryPolicyText;
+  final pulumi.Input<dynamic>? repositoryPolicyText,
+
   /// Property repositoryUri
-  final pulumi.Input<String?>? repositoryUri;
+  final pulumi.Input<String?>? repositoryUri,
+
   /// An array of key-value pairs to apply to this resource.
-  final pulumi.Input<List<Tag>?>? tags;
-
-  /// Creates a new [AwsEcrRepositoryProperties].
-  /// [arn] Property arn
-  /// [emptyOnDelete] If true, deleting the repository force deletes the contents of the repository. If false, the repository must be empty before attempting to delete it. If true, deleting the repository force deletes the contents of the repository. Without a force delete, you can only delete empty repositories.
-  /// [encryptionConfiguration] The encryption configuration for the repository. This determines how the contents of your repository are encrypted at rest. The encryption configuration for the repository. This determines how the contents of your repository are encrypted at rest. By default, when no encryption configuration is set or the ``AES256`` encryption type is used, Amazon ECR uses server-side encryption with Amazon S3-managed encryption keys which encrypts your data at rest using an AES-256 encryption algorithm. This does not require any action on your part. For more control over the encryption of the contents of your repository, you can use server-side encryption with KMSlong key stored in KMSlong (KMS) to encrypt your images. For more information, see [Amazon ECR encryption at rest](https://docs.aws.amazon.com/AmazonECR/latest/userguide/encryption-at-rest.html) in the *Amazon Elastic Container Registry User Guide*.
-  /// [imageScanningConfiguration] The image scanning configuration for the repository. This determines whether images are scanned for known vulnerabilities after being pushed to the repository. The image scanning configuration for a repository.
-  /// [imageTagMutability] The tag mutability setting for the repository. If this parameter is omitted, the default setting of ``MUTABLE`` will be used which will allow image tags to be overwritten. If ``IMMUTABLE`` is specified, all image tags within the repository will be immutable which will prevent them from being overwritten.
-  /// [lifecyclePolicy] Creates or updates a lifecycle policy. For information about lifecycle policy syntax, see [Lifecycle policy template](https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html). The ``LifecyclePolicy`` property type specifies a lifecycle policy. For information about lifecycle policy syntax, see [Lifecycle policy template](https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html) in the *Amazon ECR User Guide*.
-  /// [repositoryName] The name to use for the repository. The repository name may be specified on its own (such as ``nginx-web-app``) or it can be prepended with a namespace to group the repository into a category (such as ``project-a/nginx-web-app``). If you don't specify a name, CFNlong generates a unique physical ID and uses that ID for the repository name. For more information, see [Name type](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-name.html). The repository name must start with a letter and can only contain lowercase letters, numbers, hyphens, underscores, and forward slashes.  If you specify a name, you cannot perform updates that require replacement of this resource. You can perform updates that require no or some interruption. If you must replace the resource, specify a new name.
-  /// [repositoryPolicyText] The JSON repository policy text to apply to the repository. For more information, see [Amazon ECR repository policies](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-policy-examples.html) in the *Amazon Elastic Container Registry User Guide*.
-  /// [repositoryUri] Property repositoryUri
-  /// [tags] An array of key-value pairs to apply to this resource.
-  const AwsEcrRepositoryProperties({
-    this.arn,
-    this.emptyOnDelete,
-    this.encryptionConfiguration,
-    this.imageScanningConfiguration,
-    this.imageTagMutability,
-    this.lifecyclePolicy,
-    this.repositoryName,
-    this.repositoryPolicyText,
-    this.repositoryUri,
-    this.tags,
-  });
-
+  final pulumi.Input<List<Tag>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
       'emptyOnDelete': ?emptyOnDelete,
-      'encryptionConfiguration': ?pulumi.Input.mapOptionalInputValue<EncryptionConfiguration, Map<String, dynamic>>(encryptionConfiguration, (value) => value.toMap()),
-      'imageScanningConfiguration': ?pulumi.Input.mapOptionalInputValue<ImageScanningConfiguration, Map<String, dynamic>>(imageScanningConfiguration, (value) => value.toMap()),
+      'encryptionConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            EncryptionConfiguration,
+            Map<String, dynamic>
+          >(encryptionConfiguration, (value) => value.toMap()),
+      'imageScanningConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            ImageScanningConfiguration,
+            Map<String, dynamic>
+          >(imageScanningConfiguration, (value) => value.toMap()),
       'imageTagMutability': ?imageTagMutability,
-      'lifecyclePolicy': ?pulumi.Input.mapOptionalInputValue<LifecyclePolicy, Map<String, dynamic>>(lifecyclePolicy, (value) => value.toMap()),
+      'lifecyclePolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            LifecyclePolicy,
+            Map<String, dynamic>
+          >(lifecyclePolicy, (value) => value.toMap()),
       'repositoryName': ?repositoryName,
       'repositoryPolicyText': ?repositoryPolicyText,
       'repositoryUri': ?repositoryUri,
-      'tags': ?pulumi.Input.mapOptionalInputValue<List<Tag>, List<Map<String, dynamic>>>(tags, (value) => pulumi.Input.encodeList<Tag, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'tags':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<Tag>,
+            List<Map<String, dynamic>>
+          >(
+            tags,
+            (value) => pulumi.Input.encodeList<Tag, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
     };
   }
 
-  factory AwsEcrRepositoryProperties.fromMap(Map<String, dynamic> map) {
-    return AwsEcrRepositoryProperties(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      emptyOnDelete: (() { final guardedValue = map['emptyOnDelete']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      encryptionConfiguration: (() { final guardedValue = map['encryptionConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(EncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      imageScanningConfiguration: (() { final guardedValue = map['imageScanningConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ImageScanningConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      imageTagMutability: (() { final guardedValue = map['imageTagMutability']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      lifecyclePolicy: (() { final guardedValue = map['lifecyclePolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(LifecyclePolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      repositoryName: (() { final guardedValue = map['repositoryName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repositoryPolicyText: (() { final guardedValue = map['repositoryPolicyText']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      repositoryUri: (() { final guardedValue = map['repositoryUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<Tag>(guardedValue, (value) => Tag.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      emptyOnDelete: pulumi.decodeOptionalInput(
+        map['emptyOnDelete'],
+        pulumi.decodeBool,
+      ),
+      encryptionConfiguration: pulumi.decodeOptionalObjectInput(
+        map['encryptionConfiguration'],
+        EncryptionConfiguration.fromMap,
+      ),
+      imageScanningConfiguration: pulumi.decodeOptionalObjectInput(
+        map['imageScanningConfiguration'],
+        ImageScanningConfiguration.fromMap,
+      ),
+      imageTagMutability: pulumi.decodeOptionalInput(
+        map['imageTagMutability'],
+        (value) => value,
+      ),
+      lifecyclePolicy: pulumi.decodeOptionalObjectInput(
+        map['lifecyclePolicy'],
+        LifecyclePolicy.fromMap,
+      ),
+      repositoryName: pulumi.decodeOptionalInput(
+        map['repositoryName'],
+        pulumi.decodeString,
+      ),
+      repositoryPolicyText: pulumi.decodeOptionalInput(
+        map['repositoryPolicyText'],
+        (value) => value,
+      ),
+      repositoryUri: pulumi.decodeOptionalInput(
+        map['repositoryUri'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeObjectList(value, Tag.fromMap),
+      ),
     );
   }
 }

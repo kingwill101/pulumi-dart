@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of the customer managed key associated with the workspace
-class WorkspaceKeyDetailsResponse {
+class const WorkspaceKeyDetailsResponse({
   /// Workspace Key sub-resource key vault url
-  final pulumi.Input<String?>? keyVaultUrl;
+  final pulumi.Input<String?>? keyVaultUrl,
+
   /// Workspace Key sub-resource name
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [WorkspaceKeyDetailsResponse].
-  /// [keyVaultUrl] Workspace Key sub-resource key vault url
-  /// [name] Workspace Key sub-resource name
-  const WorkspaceKeyDetailsResponse({
-    this.keyVaultUrl,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyVaultUrl': ?keyVaultUrl,
-      'name': ?name,
-    };
+    return <String, dynamic>{'keyVaultUrl': ?keyVaultUrl, 'name': ?name};
   }
 
-  factory WorkspaceKeyDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return WorkspaceKeyDetailsResponse(
-      keyVaultUrl: (() { final guardedValue = map['keyVaultUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyVaultUrl: pulumi.decodeOptionalInput(
+        map['keyVaultUrl'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

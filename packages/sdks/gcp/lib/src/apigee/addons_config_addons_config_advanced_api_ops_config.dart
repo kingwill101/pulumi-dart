@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AddonsConfigAddonsConfigAdvancedApiOpsConfig {
+class const AddonsConfigAddonsConfigAdvancedApiOpsConfig({
   /// Flag that specifies whether the Advanced API Ops add-on is enabled.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [AddonsConfigAddonsConfigAdvancedApiOpsConfig].
-  /// [enabled] Flag that specifies whether the Advanced API Ops add-on is enabled.
-  const AddonsConfigAddonsConfigAdvancedApiOpsConfig({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory AddonsConfigAddonsConfigAdvancedApiOpsConfig.fromMap(Map<String, dynamic> map) {
-    return AddonsConfigAddonsConfigAdvancedApiOpsConfig(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

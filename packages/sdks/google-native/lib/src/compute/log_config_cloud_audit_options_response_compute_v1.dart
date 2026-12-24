@@ -1,34 +1,36 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authorization_logging_options_response_compute_v1.dart';
 
 /// This is deprecated and has no effect. Do not use.
-class LogConfigCloudAuditOptionsResponseComputeV1 {
+class const LogConfigCloudAuditOptionsResponseComputeV1({
   /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<AuthorizationLoggingOptionsResponseComputeV1> authorizationLoggingOptions;
+  required final pulumi.Input<AuthorizationLoggingOptionsResponseComputeV1>
+  authorizationLoggingOptions,
+
   /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<String> logName;
-
-  /// Creates a new [LogConfigCloudAuditOptionsResponseComputeV1].
-  /// [authorizationLoggingOptions] This is deprecated and has no effect. Do not use.
-  /// [logName] This is deprecated and has no effect. Do not use.
-  const LogConfigCloudAuditOptionsResponseComputeV1({
-    required this.authorizationLoggingOptions,
-    required this.logName,
-  });
-
+  required final pulumi.Input<String> logName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'authorizationLoggingOptions': pulumi.Input.mapInputValue<AuthorizationLoggingOptionsResponseComputeV1, Map<String, dynamic>>(authorizationLoggingOptions, (value) => value.toMap()),
+      'authorizationLoggingOptions':
+          pulumi.Input.mapInputValue<
+            AuthorizationLoggingOptionsResponseComputeV1,
+            Map<String, dynamic>
+          >(authorizationLoggingOptions, (value) => value.toMap()),
       'logName': logName,
     };
   }
 
-  factory LogConfigCloudAuditOptionsResponseComputeV1.fromMap(Map<String, dynamic> map) {
-    return LogConfigCloudAuditOptionsResponseComputeV1(
-      authorizationLoggingOptions: pulumi.Input.fromValue(AuthorizationLoggingOptionsResponseComputeV1.fromMap((map['authorizationLoggingOptions']! as Map).cast<String, dynamic>())),
-      logName: pulumi.Input.fromValue(map['logName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authorizationLoggingOptions: pulumi.decodeObjectInput(
+        map['authorizationLoggingOptions'],
+        AuthorizationLoggingOptionsResponseComputeV1.fromMap,
+      ),
+      logName: pulumi.decodeInput(map['logName'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ApplicationRedirectUris resources.
-class ApplicationRedirectUrisState {
+class const ApplicationRedirectUrisState({
   /// The resource ID of the application registration. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? applicationId;
+  final pulumi.Input<String?>? applicationId,
+
   /// A set of redirect URIs to assign to the application.
-  final pulumi.Input<List<String>?>? redirectUris;
+  final pulumi.Input<List<String>?>? redirectUris,
+
   /// The type of redirect URIs to manage. Must be one of: `PublicClient`, `SPA`, or `Web`. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [ApplicationRedirectUrisState].
-  /// [applicationId] The resource ID of the application registration. Changing this forces a new resource to be created.
-  /// [redirectUris] A set of redirect URIs to assign to the application.
-  /// [type] The type of redirect URIs to manage. Must be one of: `PublicClient`, `SPA`, or `Web`. Changing this forces a new resource to be created.
-  const ApplicationRedirectUrisState({
-    this.applicationId,
-    this.redirectUris,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': ?applicationId,
@@ -29,11 +21,17 @@ class ApplicationRedirectUrisState {
     };
   }
 
-  factory ApplicationRedirectUrisState.fromMap(Map<String, dynamic> map) {
-    return ApplicationRedirectUrisState(
-      applicationId: (() { final guardedValue = map['applicationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      redirectUris: (() { final guardedValue = map['redirectUris']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeOptionalInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      redirectUris: pulumi.decodeOptionalInput(
+        map['redirectUris'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

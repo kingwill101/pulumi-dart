@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAdministrator.
 /// {@endtemplate}
 /// {@macro pulumi_dbforpostgresql_get_administrator_args_doc}
-class GetAdministratorArgs {
+class const GetAdministratorArgs({
   /// Object identifier of the Microsoft Entra principal.
-  final pulumi.Input<String> objectId;
+  required final pulumi.Input<String> objectId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
-
-  /// Creates a new [GetAdministratorArgs].
-  /// [objectId] Object identifier of the Microsoft Entra principal.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serverName] The name of the server.
-  const GetAdministratorArgs({
-    required this.objectId,
-    required this.resourceGroupName,
-    required this.serverName,
-  });
-
+  required final pulumi.Input<String> serverName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'objectId': objectId,
@@ -32,11 +24,14 @@ class GetAdministratorArgs {
     };
   }
 
-  factory GetAdministratorArgs.fromMap(Map<String, dynamic> map) {
-    return GetAdministratorArgs(
-      objectId: pulumi.Input.fromValue(map['objectId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      objectId: pulumi.decodeInput(map['objectId'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
     );
   }
 }

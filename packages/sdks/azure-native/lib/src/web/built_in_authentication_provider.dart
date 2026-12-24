@@ -3,7 +3,8 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The default authentication provider to use when multiple providers are configured.
 /// This setting is only needed if multiple providers are configured and the unauthenticated client
 /// action is set to "RedirectToLoginPage".
-enum BuiltInAuthenticationProvider implements pulumi.PulumiEnum<String> {
+enum BuiltInAuthenticationProvider(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAzureActiveDirectory("AzureActiveDirectory"),
   valueFacebook("Facebook"),
   valueGoogle("Google"),
@@ -11,16 +12,16 @@ enum BuiltInAuthenticationProvider implements pulumi.PulumiEnum<String> {
   valueTwitter("Twitter"),
   valueGithub("Github");
 
-  const BuiltInAuthenticationProvider(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BuiltInAuthenticationProvider fromValue(String value) {
-    for (final item in BuiltInAuthenticationProvider.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BuiltInAuthenticationProvider value: $value');
-  }
+  static BuiltInAuthenticationProvider fromValue(String value) =>
+      switch (value) {
+        "AzureActiveDirectory" => .valueAzureActiveDirectory,
+        "Facebook" => .valueFacebook,
+        "Google" => .valueGoogle,
+        "MicrosoftAccount" => .valueMicrosoftAccount,
+        "Twitter" => .valueTwitter,
+        "Github" => .valueGithub,
+        _ => throw ArgumentError(
+          'Unknown BuiltInAuthenticationProvider value: $value',
+        ),
+      };
 }

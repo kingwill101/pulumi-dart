@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EndpointModelDeprecationPropertiesResponse {
+class const EndpointModelDeprecationPropertiesResponse({
   /// The datetime of deprecation of the fineTune Model.
-  final pulumi.Input<String?>? fineTune;
+  final pulumi.Input<String?>? fineTune,
+
   /// The datetime of deprecation of the inference Model.
-  final pulumi.Input<String?>? inference;
-
-  /// Creates a new [EndpointModelDeprecationPropertiesResponse].
-  /// [fineTune] The datetime of deprecation of the fineTune Model.
-  /// [inference] The datetime of deprecation of the inference Model.
-  const EndpointModelDeprecationPropertiesResponse({
-    this.fineTune,
-    this.inference,
-  });
-
+  final pulumi.Input<String?>? inference,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fineTune': ?fineTune,
-      'inference': ?inference,
-    };
+    return <String, dynamic>{'fineTune': ?fineTune, 'inference': ?inference};
   }
 
-  factory EndpointModelDeprecationPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return EndpointModelDeprecationPropertiesResponse(
-      fineTune: (() { final guardedValue = map['fineTune']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      inference: (() { final guardedValue = map['inference']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fineTune: pulumi.decodeOptionalInput(
+        map['fineTune'],
+        pulumi.decodeString,
+      ),
+      inference: pulumi.decodeOptionalInput(
+        map['inference'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

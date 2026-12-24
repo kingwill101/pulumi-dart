@@ -1,44 +1,49 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_vpc_attachments_filter.dart';
 
 /// Result data returned by getVpcAttachments.
-class GetVpcAttachmentsResult {
-  final List<GetVpcAttachmentsFilter>? filters;
+class const GetVpcAttachmentsResult({
+  final List<GetVpcAttachmentsFilter>? filters,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// A list of all attachments IDs matching the filter. You can retrieve more information about the attachment using the aws.ec2transitgateway.VpcAttachment data source, searching by identifier.
-  final List<String>? ids;
-  final String? region;
-
-  /// Creates a new [GetVpcAttachmentsResult].
-  /// [filters] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [ids] A list of all attachments IDs matching the filter. You can retrieve more information about the attachment using the aws.ec2transitgateway.VpcAttachment data source, searching by identifier.
-  /// [region] Optional.
-  const GetVpcAttachmentsResult({
-    this.filters,
-    this.id,
-    this.ids,
-    this.region,
-  });
-
+  final List<String>? ids,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'filters': ?(() { final guardedValue = filters; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetVpcAttachmentsFilter, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'filters': ?switch (filters) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetVpcAttachmentsFilter,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'ids': ?ids,
       'region': ?region,
     };
   }
 
-  factory GetVpcAttachmentsResult.fromMap(Map<String, dynamic> map) {
-    return GetVpcAttachmentsResult(
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetVpcAttachmentsFilter>(guardedValue, (value) => GetVpcAttachmentsFilter.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ids: (() { final guardedValue = map['ids']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filters: pulumi.decodeOptional(
+        map['filters'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetVpcAttachmentsFilter.fromMap),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ids: pulumi.decodeOptional(
+        map['ids'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

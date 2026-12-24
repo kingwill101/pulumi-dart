@@ -1,25 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by ComponentCallable.identity.
-class ComponentCallableIdentityResult {
-  final String result;
-
-  /// Creates a new [ComponentCallableIdentityResult].
-  /// [result] Required.
-  const ComponentCallableIdentityResult({
-    required this.result,
-  });
-
+class const ComponentCallableIdentityResult({
+  required final String result,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'result': result,
     };
   }
 
-  factory ComponentCallableIdentityResult.fromMap(Map<String, dynamic> map) {
-    return ComponentCallableIdentityResult(
-      result: map['result'] as String,
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      result: pulumi.decodeString(map['result']),
     );
   }
 }

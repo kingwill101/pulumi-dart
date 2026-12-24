@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for GroupSubscriptionAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_management_group_subscription_association_group_subscription_association_args_doc}
-class GroupSubscriptionAssociationArgs {
+class const GroupSubscriptionAssociationArgs({
   /// The ID of the Management Group to associate the Subscription with. Changing this forces a new Management to be created.
-  final pulumi.Input<String> managementGroupId;
+  required final pulumi.Input<String> managementGroupId,
+
   /// The ID of the Subscription to be associated with the Management Group. Changing this forces a new Management to be created.
-  final pulumi.Input<String> subscriptionId;
-
-  /// Creates a new [GroupSubscriptionAssociationArgs].
-  /// [managementGroupId] The ID of the Management Group to associate the Subscription with. Changing this forces a new Management to be created.
-  /// [subscriptionId] The ID of the Subscription to be associated with the Management Group. Changing this forces a new Management to be created.
-  const GroupSubscriptionAssociationArgs({
-    required this.managementGroupId,
-    required this.subscriptionId,
-  });
-
+  required final pulumi.Input<String> subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managementGroupId': managementGroupId,
@@ -27,10 +20,16 @@ class GroupSubscriptionAssociationArgs {
     };
   }
 
-  factory GroupSubscriptionAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return GroupSubscriptionAssociationArgs(
-      managementGroupId: pulumi.Input.fromValue(map['managementGroupId'] as String),
-      subscriptionId: pulumi.Input.fromValue(map['subscriptionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managementGroupId: pulumi.decodeInput(
+        map['managementGroupId'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for OrganizationsAccess.
 /// {@endtemplate}
 /// {@macro pulumi_servicecatalog_organizations_access_organizations_access_args_doc}
-class OrganizationsAccessArgs {
+class const OrganizationsAccessArgs({
   /// Whether to enable AWS Organizations access.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [OrganizationsAccessArgs].
-  /// [enabled] Whether to enable AWS Organizations access.
-  const OrganizationsAccessArgs({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory OrganizationsAccessArgs.fromMap(Map<String, dynamic> map) {
-    return OrganizationsAccessArgs(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

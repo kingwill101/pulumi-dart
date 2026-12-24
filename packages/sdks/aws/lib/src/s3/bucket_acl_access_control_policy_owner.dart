@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BucketAclAccessControlPolicyOwner {
+class const BucketAclAccessControlPolicyOwner({
   /// Display name of the owner.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// ID of the owner.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [BucketAclAccessControlPolicyOwner].
-  /// [displayName] Display name of the owner.
-  /// [id] ID of the owner.
-  const BucketAclAccessControlPolicyOwner({
-    this.displayName,
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'displayName': ?displayName,
-      'id': id,
-    };
+    return <String, dynamic>{'displayName': ?displayName, 'id': id};
   }
 
-  factory BucketAclAccessControlPolicyOwner.fromMap(Map<String, dynamic> map) {
-    return BucketAclAccessControlPolicyOwner(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: pulumi.Input.fromValue(map['id'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
     );
   }
 }

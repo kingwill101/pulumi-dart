@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information of community gallery if current gallery is shared to community
-class CommunityGalleryInfoResponse {
+class const CommunityGalleryInfoResponse({
   /// Contains info about whether community gallery sharing is enabled.
-  final pulumi.Input<bool> communityGalleryEnabled;
+  required final pulumi.Input<bool> communityGalleryEnabled,
+
   /// End-user license agreement for community gallery image.
-  final pulumi.Input<String?>? eula;
+  final pulumi.Input<String?>? eula,
+
   /// The prefix of the gallery name that will be displayed publicly. Visible to all users.
-  final pulumi.Input<String?>? publicNamePrefix;
+  final pulumi.Input<String?>? publicNamePrefix,
+
   /// Community gallery public name list.
-  final pulumi.Input<List<String>> publicNames;
+  required final pulumi.Input<List<String>> publicNames,
+
   /// Community gallery publisher support email. The email address of the publisher. Visible to all users.
-  final pulumi.Input<String?>? publisherContact;
+  final pulumi.Input<String?>? publisherContact,
+
   /// The link to the publisher website. Visible to all users.
-  final pulumi.Input<String?>? publisherUri;
-
-  /// Creates a new [CommunityGalleryInfoResponse].
-  /// [communityGalleryEnabled] Contains info about whether community gallery sharing is enabled.
-  /// [eula] End-user license agreement for community gallery image.
-  /// [publicNamePrefix] The prefix of the gallery name that will be displayed publicly. Visible to all users.
-  /// [publicNames] Community gallery public name list.
-  /// [publisherContact] Community gallery publisher support email. The email address of the publisher. Visible to all users.
-  /// [publisherUri] The link to the publisher website. Visible to all users.
-  const CommunityGalleryInfoResponse({
-    required this.communityGalleryEnabled,
-    this.eula,
-    this.publicNamePrefix,
-    required this.publicNames,
-    this.publisherContact,
-    this.publisherUri,
-  });
-
+  final pulumi.Input<String?>? publisherUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'communityGalleryEnabled': communityGalleryEnabled,
@@ -44,14 +33,29 @@ class CommunityGalleryInfoResponse {
     };
   }
 
-  factory CommunityGalleryInfoResponse.fromMap(Map<String, dynamic> map) {
-    return CommunityGalleryInfoResponse(
-      communityGalleryEnabled: pulumi.Input.fromValue(map['communityGalleryEnabled'] as bool),
-      eula: (() { final guardedValue = map['eula']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicNamePrefix: (() { final guardedValue = map['publicNamePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicNames: pulumi.Input.fromValue((map['publicNames'] as List).cast<String>()),
-      publisherContact: (() { final guardedValue = map['publisherContact']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publisherUri: (() { final guardedValue = map['publisherUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      communityGalleryEnabled: pulumi.decodeInput(
+        map['communityGalleryEnabled'],
+        pulumi.decodeBool,
+      ),
+      eula: pulumi.decodeOptionalInput(map['eula'], pulumi.decodeString),
+      publicNamePrefix: pulumi.decodeOptionalInput(
+        map['publicNamePrefix'],
+        pulumi.decodeString,
+      ),
+      publicNames: pulumi.decodeInput(
+        map['publicNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      publisherContact: pulumi.decodeOptionalInput(
+        map['publisherContact'],
+        pulumi.decodeString,
+      ),
+      publisherUri: pulumi.decodeOptionalInput(
+        map['publisherUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

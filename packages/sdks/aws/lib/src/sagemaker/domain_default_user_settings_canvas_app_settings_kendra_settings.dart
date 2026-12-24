@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDefaultUserSettingsCanvasAppSettingsKendraSettings {
+class const DomainDefaultUserSettingsCanvasAppSettingsKendraSettings({
   /// Describes whether the document querying feature is enabled or disabled in the Canvas application. Valid values are `ENABLED` and `DISABLED`.
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [DomainDefaultUserSettingsCanvasAppSettingsKendraSettings].
-  /// [status] Describes whether the document querying feature is enabled or disabled in the Canvas application. Valid values are `ENABLED` and `DISABLED`.
-  const DomainDefaultUserSettingsCanvasAppSettingsKendraSettings({
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'status': ?status,
-    };
+    return <String, dynamic>{'status': ?status};
   }
 
-  factory DomainDefaultUserSettingsCanvasAppSettingsKendraSettings.fromMap(Map<String, dynamic> map) {
-    return DomainDefaultUserSettingsCanvasAppSettingsKendraSettings(
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

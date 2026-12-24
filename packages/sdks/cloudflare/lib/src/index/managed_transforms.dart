@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_transforms_args.dart';
 import 'managed_transforms_managed_request_header.dart';
 import 'managed_transforms_managed_response_header.dart';
@@ -235,9 +236,13 @@ import 'managed_transforms_state.dart';
 /// ```
 class ManagedTransforms extends pulumi.CustomResource {
   /// The list of Managed Request Transforms.
-  late final pulumi.Output<List<ManagedTransformsManagedRequestHeader>?> managedRequestHeaders;
+  late final pulumi.Output<List<ManagedTransformsManagedRequestHeader>?>
+  managedRequestHeaders;
+
   /// The list of Managed Response Transforms.
-  late final pulumi.Output<List<ManagedTransformsManagedResponseHeader>?> managedResponseHeaders;
+  late final pulumi.Output<List<ManagedTransformsManagedResponseHeader>?>
+  managedResponseHeaders;
+
   /// The unique ID of the zone.
   late final pulumi.Output<String> zoneId;
 
@@ -250,13 +255,33 @@ class ManagedTransforms extends pulumi.CustomResource {
     ManagedTransformsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/managedTransforms:ManagedTransforms',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    managedRequestHeaders = registerOutput<List<ManagedTransformsManagedRequestHeader>?>('managedRequestHeaders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedTransformsManagedRequestHeader>(guardedValue, (value) => ManagedTransformsManagedRequestHeader.fromMap((value as Map).cast<String, dynamic>())); });
-    managedResponseHeaders = registerOutput<List<ManagedTransformsManagedResponseHeader>?>('managedResponseHeaders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedTransformsManagedResponseHeader>(guardedValue, (value) => ManagedTransformsManagedResponseHeader.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/managedTransforms:ManagedTransforms',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    managedRequestHeaders =
+        registerOutput<List<ManagedTransformsManagedRequestHeader>?>(
+          'managedRequestHeaders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ManagedTransformsManagedRequestHeader.fromMap,
+            ),
+          ),
+        );
+    managedResponseHeaders =
+        registerOutput<List<ManagedTransformsManagedResponseHeader>?>(
+          'managedResponseHeaders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ManagedTransformsManagedResponseHeader.fromMap,
+            ),
+          ),
+        );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -279,13 +304,33 @@ class ManagedTransforms extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/managedTransforms:ManagedTransforms',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    managedRequestHeaders = registerOutput<List<ManagedTransformsManagedRequestHeader>?>('managedRequestHeaders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedTransformsManagedRequestHeader>(guardedValue, (value) => ManagedTransformsManagedRequestHeader.fromMap((value as Map).cast<String, dynamic>())); });
-    managedResponseHeaders = registerOutput<List<ManagedTransformsManagedResponseHeader>?>('managedResponseHeaders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedTransformsManagedResponseHeader>(guardedValue, (value) => ManagedTransformsManagedResponseHeader.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/managedTransforms:ManagedTransforms',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    managedRequestHeaders =
+        registerOutput<List<ManagedTransformsManagedRequestHeader>?>(
+          'managedRequestHeaders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ManagedTransformsManagedRequestHeader.fromMap,
+            ),
+          ),
+        );
+    managedResponseHeaders =
+        registerOutput<List<ManagedTransformsManagedResponseHeader>?>(
+          'managedResponseHeaders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ManagedTransformsManagedResponseHeader.fromMap,
+            ),
+          ),
+        );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -298,8 +343,28 @@ class ManagedTransforms extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    managedRequestHeaders = registerOutput<List<ManagedTransformsManagedRequestHeader>?>('managedRequestHeaders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedTransformsManagedRequestHeader>(guardedValue, (value) => ManagedTransformsManagedRequestHeader.fromMap((value as Map).cast<String, dynamic>())); });
-    managedResponseHeaders = registerOutput<List<ManagedTransformsManagedResponseHeader>?>('managedResponseHeaders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedTransformsManagedResponseHeader>(guardedValue, (value) => ManagedTransformsManagedResponseHeader.fromMap((value as Map).cast<String, dynamic>())); });
+    managedRequestHeaders =
+        registerOutput<List<ManagedTransformsManagedRequestHeader>?>(
+          'managedRequestHeaders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ManagedTransformsManagedRequestHeader.fromMap,
+            ),
+          ),
+        );
+    managedResponseHeaders =
+        registerOutput<List<ManagedTransformsManagedResponseHeader>?>(
+          'managedResponseHeaders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ManagedTransformsManagedResponseHeader.fromMap,
+            ),
+          ),
+        );
     zoneId = registerOutput<String>('zoneId');
   }
 }

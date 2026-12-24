@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScheduleTargetKinesisParameters {
+class const ScheduleTargetKinesisParameters({
   /// Specifies the shard to which EventBridge Scheduler sends the event. Up to 256 characters.
-  final pulumi.Input<String> partitionKey;
-
-  /// Creates a new [ScheduleTargetKinesisParameters].
-  /// [partitionKey] Specifies the shard to which EventBridge Scheduler sends the event. Up to 256 characters.
-  const ScheduleTargetKinesisParameters({
-    required this.partitionKey,
-  });
-
+  required final pulumi.Input<String> partitionKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'partitionKey': partitionKey,
-    };
+    return <String, dynamic>{'partitionKey': partitionKey};
   }
 
-  factory ScheduleTargetKinesisParameters.fromMap(Map<String, dynamic> map) {
-    return ScheduleTargetKinesisParameters(
-      partitionKey: pulumi.Input.fromValue(map['partitionKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partitionKey: pulumi.decodeInput(
+        map['partitionKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkerVersionBindingOutboundParam {
+class const WorkerVersionBindingOutboundParam({
   /// Name of the parameter.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [WorkerVersionBindingOutboundParam].
-  /// [name] Name of the parameter.
-  const WorkerVersionBindingOutboundParam({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory WorkerVersionBindingOutboundParam.fromMap(Map<String, dynamic> map) {
-    return WorkerVersionBindingOutboundParam(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

@@ -1,35 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getQueue.
-class GetQueueResult {
+class const GetQueueResult({
   /// ARN of the queue.
-  final String? arn;
-  final String? id;
+  final String? arn,
+  final String? id,
+
   /// Same as `id`.
-  final String? name;
-  final String? region;
+  final String? name,
+  final String? region,
+
   /// Status of the queue.
-  final String? status;
+  final String? status,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetQueueResult].
-  /// [arn] ARN of the queue.
-  /// [id] Optional.
-  /// [name] Same as `id`.
-  /// [region] Optional.
-  /// [status] Status of the queue.
-  /// [tags] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const GetQueueResult({
-    this.arn,
-    this.id,
-    this.name,
-    this.region,
-    this.status,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -41,14 +29,17 @@ class GetQueueResult {
     };
   }
 
-  factory GetQueueResult.fromMap(Map<String, dynamic> map) {
-    return GetQueueResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

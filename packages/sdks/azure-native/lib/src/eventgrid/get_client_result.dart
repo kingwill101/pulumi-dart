@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'client_certificate_authentication_response.dart';
 import 'system_data_response.dart';
 
@@ -9,24 +11,35 @@ class GetClientResult {
   /// Example:
   /// "attributes": { "room": "345", "floor": 12, "deviceTypes": ["Fan", "Light"] }
   final dynamic attributes;
+
   /// The name presented by the client for authentication. The default value is the name of the resource.
   final String? authenticationName;
+
   /// The Azure API version of the resource.
   final String? azureApiVersion;
+
   /// The client certificate authentication information.
-  final ClientCertificateAuthenticationResponse? clientCertificateAuthentication;
+  final ClientCertificateAuthenticationResponse?
+  clientCertificateAuthentication;
+
   /// Description for the Client resource.
   final String? description;
+
   /// Fully qualified identifier of the resource.
   final String? id;
+
   /// Name of the resource.
   final String? name;
+
   /// Provisioning state of the Client resource.
   final String? provisioningState;
+
   /// Indicates if the client is enabled or not. Default value is Enabled.
   final String? state;
+
   /// The system metadata relating to the Event Grid resource.
   final SystemDataResponse? systemData;
+
   /// Type of the resource.
   final String? type;
 
@@ -42,7 +55,7 @@ class GetClientResult {
   /// [state] Indicates if the client is enabled or not. Default value is Enabled.
   /// [systemData] The system metadata relating to the Event Grid resource.
   /// [type] Type of the resource.
-  GetClientResult({
+  new({
     this.attributes,
     this.authenticationName,
     this.azureApiVersion,
@@ -61,7 +74,8 @@ class GetClientResult {
       'attributes': ?attributes,
       'authenticationName': ?authenticationName,
       'azureApiVersion': ?azureApiVersion,
-      'clientCertificateAuthentication': ?clientCertificateAuthentication?.toMap(),
+      'clientCertificateAuthentication': ?clientCertificateAuthentication
+          ?.toMap(),
       'description': ?description,
       'id': ?id,
       'name': ?name,
@@ -72,19 +86,37 @@ class GetClientResult {
     };
   }
 
-  factory GetClientResult.fromMap(Map<String, dynamic> map) {
-    return GetClientResult(
-      attributes: (() { final guardedValue = map['attributes']; if (guardedValue == null) return null; return guardedValue; })(),
-      authenticationName: (() { final guardedValue = map['authenticationName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      clientCertificateAuthentication: (() { final guardedValue = map['clientCertificateAuthentication']; if (guardedValue == null) return null; return ClientCertificateAuthenticationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributes: pulumi.decodeOptional(map['attributes'], (value) => value),
+      authenticationName: pulumi.decodeOptional(
+        map['authenticationName'],
+        pulumi.decodeString,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      clientCertificateAuthentication: pulumi.decodeNullableObject(
+        map['clientCertificateAuthentication'],
+        ClientCertificateAuthenticationResponse.fromMap,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

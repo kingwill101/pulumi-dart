@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The HTTP Status code to use for the redirect.
-enum HttpRouteRedirectResponseCode implements pulumi.PulumiEnum<String> {
+enum HttpRouteRedirectResponseCode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   responseCodeUnspecified("RESPONSE_CODE_UNSPECIFIED"),
   movedPermanentlyDefault("MOVED_PERMANENTLY_DEFAULT"),
   found("FOUND"),
@@ -9,16 +10,16 @@ enum HttpRouteRedirectResponseCode implements pulumi.PulumiEnum<String> {
   temporaryRedirect("TEMPORARY_REDIRECT"),
   permanentRedirect("PERMANENT_REDIRECT");
 
-  const HttpRouteRedirectResponseCode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static HttpRouteRedirectResponseCode fromValue(String value) {
-    for (final item in HttpRouteRedirectResponseCode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown HttpRouteRedirectResponseCode value: $value');
-  }
+  static HttpRouteRedirectResponseCode fromValue(String value) =>
+      switch (value) {
+        "RESPONSE_CODE_UNSPECIFIED" => .responseCodeUnspecified,
+        "MOVED_PERMANENTLY_DEFAULT" => .movedPermanentlyDefault,
+        "FOUND" => .found,
+        "SEE_OTHER" => .seeOther,
+        "TEMPORARY_REDIRECT" => .temporaryRedirect,
+        "PERMANENT_REDIRECT" => .permanentRedirect,
+        _ => throw ArgumentError(
+          'Unknown HttpRouteRedirectResponseCode value: $value',
+        ),
+      };
 }

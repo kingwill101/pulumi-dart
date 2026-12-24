@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiIndexIndexStat {
+class const AiIndexIndexStat({
   /// (Output)
   /// The number of shards in the Index.
-  final pulumi.Input<int?>? shardsCount;
+  final pulumi.Input<int?>? shardsCount,
+
   /// (Output)
   /// The number of vectors in the Index.
-  final pulumi.Input<String?>? vectorsCount;
-
-  /// Creates a new [AiIndexIndexStat].
-  /// [shardsCount] (Output)
-  /// [vectorsCount] (Output)
-  const AiIndexIndexStat({
-    this.shardsCount,
-    this.vectorsCount,
-  });
-
+  final pulumi.Input<String?>? vectorsCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'shardsCount': ?shardsCount,
@@ -25,10 +18,16 @@ class AiIndexIndexStat {
     };
   }
 
-  factory AiIndexIndexStat.fromMap(Map<String, dynamic> map) {
-    return AiIndexIndexStat(
-      shardsCount: (() { final guardedValue = map['shardsCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      vectorsCount: (() { final guardedValue = map['vectorsCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      shardsCount: pulumi.decodeOptionalInput(
+        map['shardsCount'],
+        pulumi.decodeInt,
+      ),
+      vectorsCount: pulumi.decodeOptionalInput(
+        map['vectorsCount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

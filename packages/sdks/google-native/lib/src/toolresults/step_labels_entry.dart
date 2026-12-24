@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StepLabelsEntry {
-  final pulumi.Input<String?>? key;
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [StepLabelsEntry].
-  /// [key] Optional.
-  /// [value] Optional.
-  const StepLabelsEntry({
-    this.key,
-    this.value,
-  });
-
+class const StepLabelsEntry({
+  final pulumi.Input<String?>? key,
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'value': ?value,
-    };
+    return <String, dynamic>{'key': ?key, 'value': ?value};
   }
 
-  factory StepLabelsEntry.fromMap(Map<String, dynamic> map) {
-    return StepLabelsEntry(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

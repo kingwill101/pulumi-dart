@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the azure SQL compute tier.
-enum ComputeTier implements pulumi.PulumiEnum<String> {
+enum ComputeTier(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   unknown("Unknown"),
   automatic("Automatic"),
   provisioned("Provisioned"),
   serverless("Serverless");
 
-  const ComputeTier(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ComputeTier fromValue(String value) {
-    for (final item in ComputeTier.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ComputeTier value: $value');
-  }
+  static ComputeTier fromValue(String value) => switch (value) {
+    "Unknown" => .unknown,
+    "Automatic" => .automatic,
+    "Provisioned" => .provisioned,
+    "Serverless" => .serverless,
+    _ => throw ArgumentError('Unknown ComputeTier value: $value'),
+  };
 }

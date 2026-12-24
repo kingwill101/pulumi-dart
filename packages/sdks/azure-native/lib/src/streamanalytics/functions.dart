@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cluster_args.dart';
 import 'get_cluster_result.dart';
 import 'get_function_args.dart';
@@ -36,11 +37,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:streamanalytics:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:streamanalytics:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Gets details about the specified function.
@@ -67,11 +70,13 @@ pulumi.Output<GetFunctionResult> getFunctionOutput(
   GetFunctionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:streamanalytics:getFunction',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFunctionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:streamanalytics:getFunction',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFunctionResult.fromMap);
 }
 
 /// Gets details about the specified input.
@@ -98,11 +103,13 @@ pulumi.Output<GetInputResult> getInputOutput(
   GetInputArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:streamanalytics:getInput',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInputResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:streamanalytics:getInput',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInputResult.fromMap);
 }
 
 /// Gets details about the specified output.
@@ -129,11 +136,13 @@ pulumi.Output<GetOutputResult> getOutputOutput(
   GetOutputArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:streamanalytics:getOutput',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOutputResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:streamanalytics:getOutput',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOutputResult.fromMap);
 }
 
 /// Gets information about the specified Private Endpoint.
@@ -158,11 +167,13 @@ pulumi.Output<GetPrivateEndpointResult> getPrivateEndpointOutput(
   GetPrivateEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:streamanalytics:getPrivateEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:streamanalytics:getPrivateEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointResult.fromMap);
 }
 
 /// Gets details about the specified streaming job.
@@ -189,11 +200,13 @@ pulumi.Output<GetStreamingJobResult> getStreamingJobOutput(
   GetStreamingJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:streamanalytics:getStreamingJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStreamingJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:streamanalytics:getStreamingJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStreamingJobResult.fromMap);
 }
 
 /// Lists all of the streaming jobs in the given cluster.
@@ -218,9 +231,11 @@ pulumi.Output<ListClusterStreamingJobsResult> listClusterStreamingJobsOutput(
   ListClusterStreamingJobsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:streamanalytics:listClusterStreamingJobs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListClusterStreamingJobsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:streamanalytics:listClusterStreamingJobs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListClusterStreamingJobsResult.fromMap);
 }

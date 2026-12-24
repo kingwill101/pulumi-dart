@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMembershipIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_gkehub_v1alpha2_get_membership_iam_policy_gkehub_v1alpha2_args_doc}
-class GetMembershipIamPolicyGkehubV1alpha2Args {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> membershipId;
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetMembershipIamPolicyGkehubV1alpha2Args].
-  /// [location] Required.
-  /// [membershipId] Required.
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  const GetMembershipIamPolicyGkehubV1alpha2Args({
-    required this.location,
-    required this.membershipId,
-    this.optionsRequestedPolicyVersion,
-    this.project,
-  });
-
+class const GetMembershipIamPolicyGkehubV1alpha2Args({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> membershipId,
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,18 @@ class GetMembershipIamPolicyGkehubV1alpha2Args {
     };
   }
 
-  factory GetMembershipIamPolicyGkehubV1alpha2Args.fromMap(Map<String, dynamic> map) {
-    return GetMembershipIamPolicyGkehubV1alpha2Args(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      membershipId: pulumi.Input.fromValue(map['membershipId'] as String),
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      membershipId: pulumi.decodeInput(
+        map['membershipId'],
+        pulumi.decodeString,
+      ),
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

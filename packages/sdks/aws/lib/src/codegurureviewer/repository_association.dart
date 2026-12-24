@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'repository_association_args.dart';
 import 'repository_association_kms_key_details.dart';
 import 'repository_association_repository.dart';
@@ -242,27 +243,38 @@ import 'repository_association_state.dart';
 class RepositoryAssociation extends pulumi.CustomResource {
   /// ARN identifying the repository association.
   late final pulumi.Output<String> arn;
+
   /// The ID of the repository association.
   late final pulumi.Output<String> associationId;
+
   /// ARN of an AWS CodeStar Connections connection.
   late final pulumi.Output<String> connectionArn;
+
   /// An object describing the KMS key to associate. Block is documented below.
   late final pulumi.Output<RepositoryAssociationKmsKeyDetails?> kmsKeyDetails;
+
   /// The name of the repository.
   late final pulumi.Output<String> name;
+
   /// The owner of the repository.
   late final pulumi.Output<String> owner;
+
   /// The provider type of the repository association.
   late final pulumi.Output<String> providerType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// An object describing the repository to associate. Valid values: `bitbucket`, `codecommit`, `githubEnterpriseServer`, or `s3Bucket`. Block is documented below. Note: for repositories that leverage CodeStar connections (ex. `bitbucket`, `githubEnterpriseServer`) the connection must be in `Available` status prior to creating this resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<RepositoryAssociationRepository> repository;
-  late final pulumi.Output<List<RepositoryAssociationS3RepositoryDetail>> s3RepositoryDetails;
+  late final pulumi.Output<List<RepositoryAssociationS3RepositoryDetail>>
+  s3RepositoryDetails;
+
   /// The state of the repository association.
   late final pulumi.Output<String> state;
+
   /// A description of why the repository association is in the current state.
   late final pulumi.Output<String> stateReason;
   late final pulumi.Output<Map<String, String>?> tags;
@@ -277,25 +289,59 @@ class RepositoryAssociation extends pulumi.CustomResource {
     RepositoryAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codegurureviewer/repositoryAssociation:RepositoryAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:codegurureviewer/repositoryAssociation:RepositoryAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     associationId = registerOutput<String>('associationId');
     connectionArn = registerOutput<String>('connectionArn');
-    kmsKeyDetails = registerOutput<RepositoryAssociationKmsKeyDetails?>('kmsKeyDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryAssociationKmsKeyDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kmsKeyDetails = registerOutput<RepositoryAssociationKmsKeyDetails?>(
+      'kmsKeyDetails',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryAssociationKmsKeyDetails.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
     providerType = registerOutput<String>('providerType');
     region = registerOutput<String>('region');
-    repository = registerOutput<RepositoryAssociationRepository>('repository', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryAssociationRepository.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    s3RepositoryDetails = registerOutput<List<RepositoryAssociationS3RepositoryDetail>>('s3RepositoryDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RepositoryAssociationS3RepositoryDetail>(guardedValue, (value) => RepositoryAssociationS3RepositoryDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    repository = registerOutput<RepositoryAssociationRepository>(
+      'repository',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryAssociationRepository.fromMap,
+      ),
+    );
+    s3RepositoryDetails =
+        registerOutput<List<RepositoryAssociationS3RepositoryDetail>>(
+          's3RepositoryDetails',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RepositoryAssociationS3RepositoryDetail.fromMap,
+            ),
+          ),
+        );
     state = registerOutput<String>('state');
     stateReason = registerOutput<String>('stateReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [RepositoryAssociation] resource's state with the given [name] and [id].
@@ -317,25 +363,59 @@ class RepositoryAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:codegurureviewer/repositoryAssociation:RepositoryAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:codegurureviewer/repositoryAssociation:RepositoryAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     associationId = registerOutput<String>('associationId');
     connectionArn = registerOutput<String>('connectionArn');
-    kmsKeyDetails = registerOutput<RepositoryAssociationKmsKeyDetails?>('kmsKeyDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryAssociationKmsKeyDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kmsKeyDetails = registerOutput<RepositoryAssociationKmsKeyDetails?>(
+      'kmsKeyDetails',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryAssociationKmsKeyDetails.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
     providerType = registerOutput<String>('providerType');
     region = registerOutput<String>('region');
-    repository = registerOutput<RepositoryAssociationRepository>('repository', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryAssociationRepository.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    s3RepositoryDetails = registerOutput<List<RepositoryAssociationS3RepositoryDetail>>('s3RepositoryDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RepositoryAssociationS3RepositoryDetail>(guardedValue, (value) => RepositoryAssociationS3RepositoryDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    repository = registerOutput<RepositoryAssociationRepository>(
+      'repository',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryAssociationRepository.fromMap,
+      ),
+    );
+    s3RepositoryDetails =
+        registerOutput<List<RepositoryAssociationS3RepositoryDetail>>(
+          's3RepositoryDetails',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RepositoryAssociationS3RepositoryDetail.fromMap,
+            ),
+          ),
+        );
     this.state = registerOutput<String>('state');
     stateReason = registerOutput<String>('stateReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RepositoryAssociation] resource.
@@ -350,16 +430,50 @@ class RepositoryAssociation extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     associationId = registerOutput<String>('associationId');
     connectionArn = registerOutput<String>('connectionArn');
-    kmsKeyDetails = registerOutput<RepositoryAssociationKmsKeyDetails?>('kmsKeyDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryAssociationKmsKeyDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    kmsKeyDetails = registerOutput<RepositoryAssociationKmsKeyDetails?>(
+      'kmsKeyDetails',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryAssociationKmsKeyDetails.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
     providerType = registerOutput<String>('providerType');
     region = registerOutput<String>('region');
-    repository = registerOutput<RepositoryAssociationRepository>('repository', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryAssociationRepository.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    s3RepositoryDetails = registerOutput<List<RepositoryAssociationS3RepositoryDetail>>('s3RepositoryDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RepositoryAssociationS3RepositoryDetail>(guardedValue, (value) => RepositoryAssociationS3RepositoryDetail.fromMap((value as Map).cast<String, dynamic>())); });
+    repository = registerOutput<RepositoryAssociationRepository>(
+      'repository',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RepositoryAssociationRepository.fromMap,
+      ),
+    );
+    s3RepositoryDetails =
+        registerOutput<List<RepositoryAssociationS3RepositoryDetail>>(
+          's3RepositoryDetails',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RepositoryAssociationS3RepositoryDetail.fromMap,
+            ),
+          ),
+        );
     state = registerOutput<String>('state');
     stateReason = registerOutput<String>('stateReason');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

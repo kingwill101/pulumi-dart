@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dot_net_component_args.dart';
 import 'dot_net_component_configuration_property_response.dart';
 import 'dot_net_component_service_bind_response.dart';
@@ -406,18 +407,27 @@ import 'system_data_response.dart';
 class DotNetComponent extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Type of the .NET Component.
   late final pulumi.Output<String?> componentType;
+
   /// List of .NET Components configuration properties
-  late final pulumi.Output<List<DotNetComponentConfigurationPropertyResponse>?> configurations;
+  late final pulumi.Output<List<DotNetComponentConfigurationPropertyResponse>?>
+  configurations;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Provisioning state of the .NET Component.
   late final pulumi.Output<String> provisioningState;
+
   /// List of .NET Components that are bound to the .NET component
-  late final pulumi.Output<List<DotNetComponentServiceBindResponse>?> serviceBinds;
+  late final pulumi.Output<List<DotNetComponentServiceBindResponse>?>
+  serviceBinds;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -430,18 +440,41 @@ class DotNetComponent extends pulumi.CustomResource {
     DotNetComponentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:app:DotNetComponent',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:app:DotNetComponent',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     componentType = registerOutput<String?>('componentType');
-    configurations = registerOutput<List<DotNetComponentConfigurationPropertyResponse>?>('configurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DotNetComponentConfigurationPropertyResponse>(guardedValue, (value) => DotNetComponentConfigurationPropertyResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    configurations =
+        registerOutput<List<DotNetComponentConfigurationPropertyResponse>?>(
+          'configurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DotNetComponentConfigurationPropertyResponse.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    serviceBinds = registerOutput<List<DotNetComponentServiceBindResponse>?>('serviceBinds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DotNetComponentServiceBindResponse>(guardedValue, (value) => DotNetComponentServiceBindResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceBinds = registerOutput<List<DotNetComponentServiceBindResponse>?>(
+      'serviceBinds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DotNetComponentServiceBindResponse.fromMap,
+        ),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -456,11 +489,34 @@ class DotNetComponent extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     componentType = registerOutput<String?>('componentType');
-    configurations = registerOutput<List<DotNetComponentConfigurationPropertyResponse>?>('configurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DotNetComponentConfigurationPropertyResponse>(guardedValue, (value) => DotNetComponentConfigurationPropertyResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    configurations =
+        registerOutput<List<DotNetComponentConfigurationPropertyResponse>?>(
+          'configurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DotNetComponentConfigurationPropertyResponse.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    serviceBinds = registerOutput<List<DotNetComponentServiceBindResponse>?>('serviceBinds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DotNetComponentServiceBindResponse>(guardedValue, (value) => DotNetComponentServiceBindResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceBinds = registerOutput<List<DotNetComponentServiceBindResponse>?>(
+      'serviceBinds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          DotNetComponentServiceBindResponse.fromMap,
+        ),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

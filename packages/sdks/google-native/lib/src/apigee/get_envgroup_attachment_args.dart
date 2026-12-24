@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEnvgroupAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_envgroup_attachment_args_doc}
-class GetEnvgroupAttachmentArgs {
-  final pulumi.Input<String> attachmentId;
-  final pulumi.Input<String> envgroupId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetEnvgroupAttachmentArgs].
-  /// [attachmentId] Required.
-  /// [envgroupId] Required.
-  /// [organizationId] Required.
-  const GetEnvgroupAttachmentArgs({
-    required this.attachmentId,
-    required this.envgroupId,
-    required this.organizationId,
-  });
-
+class const GetEnvgroupAttachmentArgs({
+  required final pulumi.Input<String> attachmentId,
+  required final pulumi.Input<String> envgroupId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attachmentId': attachmentId,
@@ -29,11 +19,17 @@ class GetEnvgroupAttachmentArgs {
     };
   }
 
-  factory GetEnvgroupAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetEnvgroupAttachmentArgs(
-      attachmentId: pulumi.Input.fromValue(map['attachmentId'] as String),
-      envgroupId: pulumi.Input.fromValue(map['envgroupId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attachmentId: pulumi.decodeInput(
+        map['attachmentId'],
+        pulumi.decodeString,
+      ),
+      envgroupId: pulumi.decodeInput(map['envgroupId'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

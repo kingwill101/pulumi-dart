@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Image.
 /// {@endtemplate}
 /// {@macro pulumi_azuresphere_image_args_doc}
-class ImageArgs {
+class const ImageArgs({
   /// Name of catalog
-  final pulumi.Input<String> catalogName;
+  required final pulumi.Input<String> catalogName,
+
   /// Image as a UTF-8 encoded base 64 string on image create. This field contains the image URI on image reads.
-  final pulumi.Input<String?>? image;
+  final pulumi.Input<String?>? image,
+
   /// Image ID
-  final pulumi.Input<String?>? imageId;
+  final pulumi.Input<String?>? imageId,
+
   /// Image name. Use an image GUID for GA versions of the API.
-  final pulumi.Input<String?>? imageName;
+  final pulumi.Input<String?>? imageName,
+
   /// Regional data boundary for an image
-  final pulumi.Input<dynamic>? regionalDataBoundary;
+  final pulumi.Input<dynamic>? regionalDataBoundary,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ImageArgs].
-  /// [catalogName] Name of catalog
-  /// [image] Image as a UTF-8 encoded base 64 string on image create. This field contains the image URI on image reads.
-  /// [imageId] Image ID
-  /// [imageName] Image name. Use an image GUID for GA versions of the API.
-  /// [regionalDataBoundary] Regional data boundary for an image
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ImageArgs({
-    required this.catalogName,
-    this.image,
-    this.imageId,
-    this.imageName,
-    this.regionalDataBoundary,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogName': catalogName,
@@ -47,14 +36,23 @@ class ImageArgs {
     };
   }
 
-  factory ImageArgs.fromMap(Map<String, dynamic> map) {
-    return ImageArgs(
-      catalogName: pulumi.Input.fromValue(map['catalogName'] as String),
-      image: (() { final guardedValue = map['image']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      imageId: (() { final guardedValue = map['imageId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      imageName: (() { final guardedValue = map['imageName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regionalDataBoundary: (() { final guardedValue = map['regionalDataBoundary']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogName: pulumi.decodeInput(map['catalogName'], pulumi.decodeString),
+      image: pulumi.decodeOptionalInput(map['image'], pulumi.decodeString),
+      imageId: pulumi.decodeOptionalInput(map['imageId'], pulumi.decodeString),
+      imageName: pulumi.decodeOptionalInput(
+        map['imageName'],
+        pulumi.decodeString,
+      ),
+      regionalDataBoundary: pulumi.decodeOptionalInput(
+        map['regionalDataBoundary'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

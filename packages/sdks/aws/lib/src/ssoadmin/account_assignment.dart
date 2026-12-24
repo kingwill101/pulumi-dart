@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_assignment_args.dart';
 import 'account_assignment_state.dart';
 
@@ -623,16 +624,22 @@ import 'account_assignment_state.dart';
 class AccountAssignment extends pulumi.CustomResource {
   /// ARN of the SSO Instance.
   late final pulumi.Output<String> instanceArn;
+
   /// ARN of the Permission Set that the admin wants to grant the principal access to.
   late final pulumi.Output<String> permissionSetArn;
+
   /// An identifier for an object in SSO, such as a user or group. PrincipalIds are GUIDs (For example, `f81d4fae-7dec-11d0-a765-00a0c91e6bf6`).
   late final pulumi.Output<String> principalId;
+
   /// The entity type for which the assignment will be created. Valid values: `USER`, `GROUP`.
   late final pulumi.Output<String> principalType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// An AWS account identifier, typically a 10-12 digit string.
   late final pulumi.Output<String> targetId;
+
   /// The entity type for which the assignment will be created. Valid values: `AWS_ACCOUNT`.
   late final pulumi.Output<String> targetType;
 
@@ -645,11 +652,11 @@ class AccountAssignment extends pulumi.CustomResource {
     AccountAssignmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssoadmin/accountAssignment:AccountAssignment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ssoadmin/accountAssignment:AccountAssignment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     instanceArn = registerOutput<String>('instanceArn');
     permissionSetArn = registerOutput<String>('permissionSetArn');
     principalId = registerOutput<String>('principalId');
@@ -678,11 +685,11 @@ class AccountAssignment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssoadmin/accountAssignment:AccountAssignment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ssoadmin/accountAssignment:AccountAssignment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     instanceArn = registerOutput<String>('instanceArn');
     permissionSetArn = registerOutput<String>('permissionSetArn');
     principalId = registerOutput<String>('principalId');

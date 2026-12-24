@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Datapolicyv2DataPolicyIamMemberCondition {
-  final pulumi.Input<String?>? description;
-  final pulumi.Input<String> expression;
-  final pulumi.Input<String> title;
-
-  /// Creates a new [Datapolicyv2DataPolicyIamMemberCondition].
-  /// [description] Optional.
-  /// [expression] Required.
-  /// [title] Required.
-  const Datapolicyv2DataPolicyIamMemberCondition({
-    this.description,
-    required this.expression,
-    required this.title,
-  });
-
+class const Datapolicyv2DataPolicyIamMemberCondition({
+  final pulumi.Input<String?>? description,
+  required final pulumi.Input<String> expression,
+  required final pulumi.Input<String> title,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -25,11 +15,14 @@ class Datapolicyv2DataPolicyIamMemberCondition {
     };
   }
 
-  factory Datapolicyv2DataPolicyIamMemberCondition.fromMap(Map<String, dynamic> map) {
-    return Datapolicyv2DataPolicyIamMemberCondition(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expression: pulumi.Input.fromValue(map['expression'] as String),
-      title: pulumi.Input.fromValue(map['title'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      expression: pulumi.decodeInput(map['expression'], pulumi.decodeString),
+      title: pulumi.decodeInput(map['title'], pulumi.decodeString),
     );
   }
 }

@@ -6,27 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCustomCsr.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_custom_csr_get_custom_csr_args_doc}
-class GetCustomCsrArgs {
+class const GetCustomCsrArgs({
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Custom CSR identifier tag.
-  final pulumi.Input<String?>? customCsrId;
-  final pulumi.Input<Map<String, dynamic>?>? filter;
+  final pulumi.Input<String?>? customCsrId,
+  final pulumi.Input<Map<String, dynamic>?>? filter,
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetCustomCsrArgs].
-  /// [accountId] The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
-  /// [customCsrId] Custom CSR identifier tag.
-  /// [filter] Optional.
-  /// [zoneId] The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
-  const GetCustomCsrArgs({
-    this.accountId,
-    this.customCsrId,
-    this.filter,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -36,12 +26,21 @@ class GetCustomCsrArgs {
     };
   }
 
-  factory GetCustomCsrArgs.fromMap(Map<String, dynamic> map) {
-    return GetCustomCsrArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customCsrId: (() { final guardedValue = map['customCsrId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      customCsrId: pulumi.decodeOptionalInput(
+        map['customCsrId'],
+        pulumi.decodeString,
+      ),
+      filter: pulumi.decodeOptionalInput(
+        map['filter'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

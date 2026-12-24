@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cache_args.dart';
 import 'cache_directory_settings_response.dart';
 import 'cache_encryption_settings_response.dart';
@@ -493,46 +494,69 @@ import 'system_data_response.dart';
 class Cache extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The size of this Cache, in GB.
   late final pulumi.Output<int?> cacheSizeGB;
+
   /// Specifies Directory Services settings of the cache.
-  late final pulumi.Output<CacheDirectorySettingsResponse?> directoryServicesSettings;
+  late final pulumi.Output<CacheDirectorySettingsResponse?>
+  directoryServicesSettings;
+
   /// Specifies encryption settings of the cache.
   late final pulumi.Output<CacheEncryptionSettingsResponse?> encryptionSettings;
+
   /// Health of the cache.
   late final pulumi.Output<CacheHealthResponse> health;
+
   /// The identity of the cache, if configured.
   late final pulumi.Output<CacheIdentityResponse?> identity;
+
   /// Region name string.
   late final pulumi.Output<String?> location;
+
   /// Array of IPv4 addresses that can be used by clients mounting this cache.
   late final pulumi.Output<List<String>> mountAddresses;
+
   /// Name of cache.
   late final pulumi.Output<String> name;
+
   /// Specifies network settings of the cache.
   late final pulumi.Output<CacheNetworkSettingsResponse?> networkSettings;
+
   /// Specifies the priming jobs defined in the cache.
   late final pulumi.Output<List<PrimingJobResponse>> primingJobs;
+
   /// ARM provisioning state, see https://github.com/Azure/azure-resource-manager-rpc/blob/master/v1.0/Addendum.md#provisioningstate-property
   late final pulumi.Output<String> provisioningState;
+
   /// Specifies security settings of the cache.
   late final pulumi.Output<CacheSecuritySettingsResponse?> securitySettings;
+
   /// SKU for the cache.
   late final pulumi.Output<CacheResponseSku?> sku;
+
   /// Specifies the space allocation percentage for each storage target in the cache.
-  late final pulumi.Output<List<StorageTargetSpaceAllocationResponse>> spaceAllocation;
+  late final pulumi.Output<List<StorageTargetSpaceAllocationResponse>>
+  spaceAllocation;
+
   /// Subnet used for the cache.
   late final pulumi.Output<String?> subnet;
+
   /// The system meta data relating to this resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Type of the cache; Microsoft.StorageCache/Cache
   late final pulumi.Output<String> type;
+
   /// Upgrade settings of the cache.
   late final pulumi.Output<CacheUpgradeSettingsResponse?> upgradeSettings;
+
   /// Upgrade status of the cache.
   late final pulumi.Output<CacheUpgradeStatusResponse> upgradeStatus;
+
   /// Availability zones for resources. This field should only contain a single element in the array.
   late final pulumi.Output<List<String>?> zones;
 
@@ -540,38 +564,119 @@ class Cache extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Cache]. {@macro pulumi_storagecache_cache_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Cache(
-    String name, {
-    CacheArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure-native:storagecache:Cache',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+  Cache(String name, {CacheArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure-native:storagecache:Cache',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     cacheSizeGB = registerOutput<int?>('cacheSizeGB');
-    directoryServicesSettings = registerOutput<CacheDirectorySettingsResponse?>('directoryServicesSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheDirectorySettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionSettings = registerOutput<CacheEncryptionSettingsResponse?>('encryptionSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheEncryptionSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    health = registerOutput<CacheHealthResponse>('health', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheHealthResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<CacheIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    directoryServicesSettings = registerOutput<CacheDirectorySettingsResponse?>(
+      'directoryServicesSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CacheDirectorySettingsResponse.fromMap,
+      ),
+    );
+    encryptionSettings = registerOutput<CacheEncryptionSettingsResponse?>(
+      'encryptionSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CacheEncryptionSettingsResponse.fromMap,
+      ),
+    );
+    health = registerOutput<CacheHealthResponse>(
+      'health',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CacheHealthResponse.fromMap),
+    );
+    identity = registerOutput<CacheIdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CacheIdentityResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
-    mountAddresses = registerOutput<List<String>>('mountAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    mountAddresses = registerOutput<List<String>>(
+      'mountAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    networkSettings = registerOutput<CacheNetworkSettingsResponse?>('networkSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheNetworkSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    primingJobs = registerOutput<List<PrimingJobResponse>>('primingJobs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrimingJobResponse>(guardedValue, (value) => PrimingJobResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    networkSettings = registerOutput<CacheNetworkSettingsResponse?>(
+      'networkSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CacheNetworkSettingsResponse.fromMap,
+      ),
+    );
+    primingJobs = registerOutput<List<PrimingJobResponse>>(
+      'primingJobs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PrimingJobResponse.fromMap),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    securitySettings = registerOutput<CacheSecuritySettingsResponse?>('securitySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheSecuritySettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sku = registerOutput<CacheResponseSku?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheResponseSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spaceAllocation = registerOutput<List<StorageTargetSpaceAllocationResponse>>('spaceAllocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StorageTargetSpaceAllocationResponse>(guardedValue, (value) => StorageTargetSpaceAllocationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    securitySettings = registerOutput<CacheSecuritySettingsResponse?>(
+      'securitySettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CacheSecuritySettingsResponse.fromMap,
+      ),
+    );
+    sku = registerOutput<CacheResponseSku?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CacheResponseSku.fromMap),
+    );
+    spaceAllocation =
+        registerOutput<List<StorageTargetSpaceAllocationResponse>>(
+          'spaceAllocation',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              StorageTargetSpaceAllocationResponse.fromMap,
+            ),
+          ),
+        );
     subnet = registerOutput<String?>('subnet');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    upgradeSettings = registerOutput<CacheUpgradeSettingsResponse?>('upgradeSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheUpgradeSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    upgradeStatus = registerOutput<CacheUpgradeStatusResponse>('upgradeStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheUpgradeStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    upgradeSettings = registerOutput<CacheUpgradeSettingsResponse?>(
+      'upgradeSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CacheUpgradeSettingsResponse.fromMap,
+      ),
+    );
+    upgradeStatus = registerOutput<CacheUpgradeStatusResponse>(
+      'upgradeStatus',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CacheUpgradeStatusResponse.fromMap),
+    );
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Cache] resource.
@@ -585,25 +690,109 @@ class Cache extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     cacheSizeGB = registerOutput<int?>('cacheSizeGB');
-    directoryServicesSettings = registerOutput<CacheDirectorySettingsResponse?>('directoryServicesSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheDirectorySettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    encryptionSettings = registerOutput<CacheEncryptionSettingsResponse?>('encryptionSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheEncryptionSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    health = registerOutput<CacheHealthResponse>('health', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheHealthResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<CacheIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    directoryServicesSettings = registerOutput<CacheDirectorySettingsResponse?>(
+      'directoryServicesSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CacheDirectorySettingsResponse.fromMap,
+      ),
+    );
+    encryptionSettings = registerOutput<CacheEncryptionSettingsResponse?>(
+      'encryptionSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CacheEncryptionSettingsResponse.fromMap,
+      ),
+    );
+    health = registerOutput<CacheHealthResponse>(
+      'health',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CacheHealthResponse.fromMap),
+    );
+    identity = registerOutput<CacheIdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CacheIdentityResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
-    mountAddresses = registerOutput<List<String>>('mountAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
-    networkSettings = registerOutput<CacheNetworkSettingsResponse?>('networkSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheNetworkSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    primingJobs = registerOutput<List<PrimingJobResponse>>('primingJobs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrimingJobResponse>(guardedValue, (value) => PrimingJobResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    mountAddresses = registerOutput<List<String>>(
+      'mountAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    networkSettings = registerOutput<CacheNetworkSettingsResponse?>(
+      'networkSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CacheNetworkSettingsResponse.fromMap,
+      ),
+    );
+    primingJobs = registerOutput<List<PrimingJobResponse>>(
+      'primingJobs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PrimingJobResponse.fromMap),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    securitySettings = registerOutput<CacheSecuritySettingsResponse?>('securitySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheSecuritySettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sku = registerOutput<CacheResponseSku?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheResponseSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spaceAllocation = registerOutput<List<StorageTargetSpaceAllocationResponse>>('spaceAllocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StorageTargetSpaceAllocationResponse>(guardedValue, (value) => StorageTargetSpaceAllocationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    securitySettings = registerOutput<CacheSecuritySettingsResponse?>(
+      'securitySettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CacheSecuritySettingsResponse.fromMap,
+      ),
+    );
+    sku = registerOutput<CacheResponseSku?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CacheResponseSku.fromMap),
+    );
+    spaceAllocation =
+        registerOutput<List<StorageTargetSpaceAllocationResponse>>(
+          'spaceAllocation',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              StorageTargetSpaceAllocationResponse.fromMap,
+            ),
+          ),
+        );
     subnet = registerOutput<String?>('subnet');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    upgradeSettings = registerOutput<CacheUpgradeSettingsResponse?>('upgradeSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheUpgradeSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    upgradeStatus = registerOutput<CacheUpgradeStatusResponse>('upgradeStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CacheUpgradeStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    upgradeSettings = registerOutput<CacheUpgradeSettingsResponse?>(
+      'upgradeSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CacheUpgradeSettingsResponse.fromMap,
+      ),
+    );
+    upgradeStatus = registerOutput<CacheUpgradeStatusResponse>(
+      'upgradeStatus',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CacheUpgradeStatusResponse.fromMap),
+    );
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

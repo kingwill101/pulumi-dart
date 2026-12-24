@@ -1,42 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'key_to_path.dart';
 
 /// Adapts a secret into a projected volume.
 ///
 /// The contents of the target Secret's Data field will be presented in a projected volume as files using the keys in the Data field as the file names. Note that this is identical to a secret volume source without the default mode.
-class SecretProjection {
+class const SecretProjection({
   /// items if unspecified, each key-value pair in the Data field of the referenced Secret will be projected into the volume as a file whose name is the key and content is the value. If specified, the listed keys will be projected into the specified paths, and unlisted keys will not be present. If a key is specified which is not present in the Secret, the volume setup will error unless it is marked optional. Paths must be relative and may not contain the '..' path or start with '..'.
-  final pulumi.Input<List<KeyToPath>?>? items;
+  final pulumi.Input<List<KeyToPath>?>? items,
+
   /// Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// optional field specify whether the Secret or its key must be defined
-  final pulumi.Input<bool?>? optional;
-
-  /// Creates a new [SecretProjection].
-  /// [items] items if unspecified, each key-value pair in the Data field of the referenced Secret will be projected into the volume as a file whose name is the key and content is the value. If specified, the listed keys will be projected into the specified paths, and unlisted keys will not be present. If a key is specified which is not present in the Secret, the volume setup will error unless it is marked optional. Paths must be relative and may not contain the '..' path or start with '..'.
-  /// [name] Name of the referent. This field is effectively required, but due to backwards compatibility is allowed to be empty. Instances of this type with an empty value here are almost certainly wrong. More info: https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
-  /// [optional] optional field specify whether the Secret or its key must be defined
-  const SecretProjection({
-    this.items,
-    this.name,
-    this.optional,
-  });
-
+  final pulumi.Input<bool?>? optional,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'items': ?pulumi.Input.mapOptionalInputValue<List<KeyToPath>, List<Map<String, dynamic>>>(items, (value) => pulumi.Input.encodeList<KeyToPath, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'items':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<KeyToPath>,
+            List<Map<String, dynamic>>
+          >(
+            items,
+            (value) => pulumi.Input.encodeList<KeyToPath, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
       'name': ?name,
       'optional': ?optional,
     };
   }
 
-  factory SecretProjection.fromMap(Map<String, dynamic> map) {
-    return SecretProjection(
-      items: (() { final guardedValue = map['items']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<KeyToPath>(guardedValue, (value) => KeyToPath.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      optional: (() { final guardedValue = map['optional']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      items: pulumi.decodeOptionalInput(
+        map['items'],
+        (value) => pulumi.decodeObjectList(value, KeyToPath.fromMap),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      optional: pulumi.decodeOptionalInput(map['optional'], pulumi.decodeBool),
     );
   }
 }

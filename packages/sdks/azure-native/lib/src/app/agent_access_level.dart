@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The access level of the action
-enum AgentAccessLevel implements pulumi.PulumiEnum<String> {
+enum AgentAccessLevel(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   low("Low"),
   high("High");
 
-  const AgentAccessLevel(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AgentAccessLevel fromValue(String value) {
-    for (final item in AgentAccessLevel.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AgentAccessLevel value: $value');
-  }
+  static AgentAccessLevel fromValue(String value) => switch (value) {
+    "Low" => .low,
+    "High" => .high,
+    _ => throw ArgumentError('Unknown AgentAccessLevel value: $value'),
+  };
 }

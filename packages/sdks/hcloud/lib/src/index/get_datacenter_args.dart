@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatacenter.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_datacenter_get_datacenter_args_doc}
-class GetDatacenterArgs {
+class const GetDatacenterArgs({
   /// ID of the Datacenter.
-  final pulumi.Input<int?>? id;
+  final pulumi.Input<int?>? id,
+
   /// Name of the Datacenter.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [GetDatacenterArgs].
-  /// [id] ID of the Datacenter.
-  /// [name] Name of the Datacenter.
-  const GetDatacenterArgs({
-    this.id,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': ?name,
-    };
+    return <String, dynamic>{'id': ?id, 'name': ?name};
   }
 
-  factory GetDatacenterArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatacenterArgs(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeInt),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

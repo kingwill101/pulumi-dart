@@ -2,22 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkspaceConnectionUsernamePassword {
-  final pulumi.Input<String?>? password;
+class const WorkspaceConnectionUsernamePassword({
+  final pulumi.Input<String?>? password,
+
   /// Optional, required by connections like SalesForce for extra security in addition to UsernamePassword
-  final pulumi.Input<String?>? securityToken;
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [WorkspaceConnectionUsernamePassword].
-  /// [password] Optional.
-  /// [securityToken] Optional, required by connections like SalesForce for extra security in addition to UsernamePassword
-  /// [username] Optional.
-  const WorkspaceConnectionUsernamePassword({
-    this.password,
-    this.securityToken,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? securityToken,
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'password': ?password,
@@ -26,11 +17,20 @@ class WorkspaceConnectionUsernamePassword {
     };
   }
 
-  factory WorkspaceConnectionUsernamePassword.fromMap(Map<String, dynamic> map) {
-    return WorkspaceConnectionUsernamePassword(
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityToken: (() { final guardedValue = map['securityToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      securityToken: pulumi.decodeOptionalInput(
+        map['securityToken'],
+        pulumi.decodeString,
+      ),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

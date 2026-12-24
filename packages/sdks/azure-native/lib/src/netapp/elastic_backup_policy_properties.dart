@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Elastic Backup Policy properties
-class ElasticBackupPolicyProperties {
+class const ElasticBackupPolicyProperties({
   /// Daily backups count to keep
-  final pulumi.Input<int?>? dailyBackupsToKeep;
+  final pulumi.Input<int?>? dailyBackupsToKeep,
+
   /// Monthly backups count to keep
-  final pulumi.Input<int?>? monthlyBackupsToKeep;
+  final pulumi.Input<int?>? monthlyBackupsToKeep,
+
   /// The property to identify whether Backup Policy is enabled or not
-  final pulumi.Input<dynamic>? policyState;
+  final pulumi.Input<dynamic>? policyState,
+
   /// Weekly backups count to keep
-  final pulumi.Input<int?>? weeklyBackupsToKeep;
-
-  /// Creates a new [ElasticBackupPolicyProperties].
-  /// [dailyBackupsToKeep] Daily backups count to keep
-  /// [monthlyBackupsToKeep] Monthly backups count to keep
-  /// [policyState] The property to identify whether Backup Policy is enabled or not
-  /// [weeklyBackupsToKeep] Weekly backups count to keep
-  const ElasticBackupPolicyProperties({
-    this.dailyBackupsToKeep,
-    this.monthlyBackupsToKeep,
-    this.policyState,
-    this.weeklyBackupsToKeep,
-  });
-
+  final pulumi.Input<int?>? weeklyBackupsToKeep,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dailyBackupsToKeep': ?dailyBackupsToKeep,
@@ -34,12 +25,24 @@ class ElasticBackupPolicyProperties {
     };
   }
 
-  factory ElasticBackupPolicyProperties.fromMap(Map<String, dynamic> map) {
-    return ElasticBackupPolicyProperties(
-      dailyBackupsToKeep: (() { final guardedValue = map['dailyBackupsToKeep']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      monthlyBackupsToKeep: (() { final guardedValue = map['monthlyBackupsToKeep']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      policyState: (() { final guardedValue = map['policyState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      weeklyBackupsToKeep: (() { final guardedValue = map['weeklyBackupsToKeep']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dailyBackupsToKeep: pulumi.decodeOptionalInput(
+        map['dailyBackupsToKeep'],
+        pulumi.decodeInt,
+      ),
+      monthlyBackupsToKeep: pulumi.decodeOptionalInput(
+        map['monthlyBackupsToKeep'],
+        pulumi.decodeInt,
+      ),
+      policyState: pulumi.decodeOptionalInput(
+        map['policyState'],
+        (value) => value,
+      ),
+      weeklyBackupsToKeep: pulumi.decodeOptionalInput(
+        map['weeklyBackupsToKeep'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

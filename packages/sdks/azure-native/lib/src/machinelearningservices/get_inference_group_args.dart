@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInferenceGroup.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_get_inference_group_args_doc}
-class GetInferenceGroupArgs {
+class const GetInferenceGroupArgs({
   /// InferenceGroup name.
-  final pulumi.Input<String> groupName;
+  required final pulumi.Input<String> groupName,
+
   /// InferencePool name.
-  final pulumi.Input<String> poolName;
+  required final pulumi.Input<String> poolName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of Azure Machine Learning workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetInferenceGroupArgs].
-  /// [groupName] InferenceGroup name.
-  /// [poolName] InferencePool name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] Name of Azure Machine Learning workspace.
-  const GetInferenceGroupArgs({
-    required this.groupName,
-    required this.poolName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupName': groupName,
@@ -37,12 +28,18 @@ class GetInferenceGroupArgs {
     };
   }
 
-  factory GetInferenceGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetInferenceGroupArgs(
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
-      poolName: pulumi.Input.fromValue(map['poolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
+      poolName: pulumi.decodeInput(map['poolName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

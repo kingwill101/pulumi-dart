@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'server_dns_alias_args.dart';
 import 'server_dns_alias_state.dart';
 
@@ -243,8 +244,10 @@ import 'server_dns_alias_state.dart';
 class ServerDnsAlias extends pulumi.CustomResource {
   /// The fully qualified DNS record for alias.
   late final pulumi.Output<String> dnsRecord;
+
   /// The ID of the mssql server. Changing this forces a new MSSQL Server DNS Alias to be created.
   late final pulumi.Output<String> mssqlServerId;
+
   /// The name which should be used for this MSSQL Server DNS Alias. Changing this forces a new MSSQL Server DNS Alias to be created.
   late final pulumi.Output<String> name;
 
@@ -257,11 +260,11 @@ class ServerDnsAlias extends pulumi.CustomResource {
     ServerDnsAliasArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/serverDnsAlias:ServerDnsAlias',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:mssql/serverDnsAlias:ServerDnsAlias',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     dnsRecord = registerOutput<String>('dnsRecord');
     mssqlServerId = registerOutput<String>('mssqlServerId');
     this.name = registerOutput<String>('name');
@@ -286,11 +289,11 @@ class ServerDnsAlias extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/serverDnsAlias:ServerDnsAlias',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:mssql/serverDnsAlias:ServerDnsAlias',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dnsRecord = registerOutput<String>('dnsRecord');
     mssqlServerId = registerOutput<String>('mssqlServerId');
     this.name = registerOutput<String>('name');
@@ -307,6 +310,6 @@ class ServerDnsAlias extends pulumi.CustomResource {
       ) {
     dnsRecord = registerOutput<String>('dnsRecord');
     mssqlServerId = registerOutput<String>('mssqlServerId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

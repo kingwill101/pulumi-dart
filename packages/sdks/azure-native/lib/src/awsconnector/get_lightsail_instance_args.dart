@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLightsailInstance.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_lightsail_instance_args_doc}
-class GetLightsailInstanceArgs {
+class const GetLightsailInstanceArgs({
   /// Name of LightsailInstance
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetLightsailInstanceArgs].
-  /// [name] Name of LightsailInstance
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetLightsailInstanceArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetLightsailInstanceArgs {
     };
   }
 
-  factory GetLightsailInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return GetLightsailInstanceArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Parameters for an Action.
-class Parameter {
+class const Parameter({
   /// List of AS paths.
-  final pulumi.Input<List<String>?>? asPath;
+  final pulumi.Input<List<String>?>? asPath,
+
   /// List of BGP communities.
-  final pulumi.Input<List<String>?>? community;
+  final pulumi.Input<List<String>?>? community,
+
   /// List of route prefixes.
-  final pulumi.Input<List<String>?>? routePrefix;
-
-  /// Creates a new [Parameter].
-  /// [asPath] List of AS paths.
-  /// [community] List of BGP communities.
-  /// [routePrefix] List of route prefixes.
-  const Parameter({
-    this.asPath,
-    this.community,
-    this.routePrefix,
-  });
-
+  final pulumi.Input<List<String>?>? routePrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'asPath': ?asPath,
@@ -29,11 +21,20 @@ class Parameter {
     };
   }
 
-  factory Parameter.fromMap(Map<String, dynamic> map) {
-    return Parameter(
-      asPath: (() { final guardedValue = map['asPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      community: (() { final guardedValue = map['community']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      routePrefix: (() { final guardedValue = map['routePrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      asPath: pulumi.decodeOptionalInput(
+        map['asPath'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      community: pulumi.decodeOptionalInput(
+        map['community'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      routePrefix: pulumi.decodeOptionalInput(
+        map['routePrefix'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

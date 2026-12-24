@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_app_args.dart';
 import 'web_app_state.dart';
 
@@ -222,36 +223,51 @@ import 'web_app_state.dart';
 class WebApp extends pulumi.CustomResource {
   /// The Application Insights API Key to associate with the Web App Bot.
   late final pulumi.Output<String?> developerAppInsightsApiKey;
+
   /// The Application Insights Application ID to associate with the Web App Bot.
   late final pulumi.Output<String?> developerAppInsightsApplicationId;
+
   /// The Application Insights Key to associate with the Web App Bot.
   late final pulumi.Output<String?> developerAppInsightsKey;
+
   /// The name of the Web App Bot will be displayed as. This defaults to `name` if not specified.
   late final pulumi.Output<String> displayName;
+
   /// The Web App Bot endpoint.
   late final pulumi.Output<String?> endpoint;
+
   /// The supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// A list of LUIS App IDs to associate with the Web App Bot.
   late final pulumi.Output<List<String>?> luisAppIds;
+
   /// The LUIS key to associate with the Web App Bot.
   late final pulumi.Output<String?> luisKey;
+
   /// The Microsoft Application ID for the Web App Bot. Changing this forces a new resource to be created.
   late final pulumi.Output<String> microsoftAppId;
+
   /// The Microsoft Application Tenant ID for the Bot Channels Registration. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> microsoftAppTenantId;
+
   /// The Microsoft Application Type for the Bot Channels Registration. Possible values are `MultiTenant`, `SingleTenant` and `UserAssignedMSI`. Defaults to `MultiTenant`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Creation of `azure.bot.WebApp` resources using the `MultiTenant` type is no longer supported by Azure, existing resources can continue using this type.
   late final pulumi.Output<String> microsoftAppType;
+
   /// The ID of Microsoft Application User Assigned Identity for the Bot Channels Registration. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> microsoftAppUserAssignedIdentityId;
+
   /// Specifies the name of the Web App Bot. Changing this forces a new resource to be created. Must be globally unique.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group in which to create the Web App Bot. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The SKU of the Web App Bot. Valid values include `F0` or `S1`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> sku;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -259,33 +275,54 @@ class WebApp extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [WebApp]. {@macro pulumi_bot_web_app_web_app_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  WebApp(
-    String name, {
-    WebAppArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:bot/webApp:WebApp',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['developerAppInsightsApiKey', 'luisKey'],
-        ) {
-    developerAppInsightsApiKey = registerOutput<String?>('developerAppInsightsApiKey', isSecret: true);
-    developerAppInsightsApplicationId = registerOutput<String?>('developerAppInsightsApplicationId');
-    developerAppInsightsKey = registerOutput<String?>('developerAppInsightsKey');
+  WebApp(String name, {WebAppArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:bot/webApp:WebApp',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+        additionalSecretOutputs: const [
+          'developerAppInsightsApiKey',
+          'luisKey',
+        ],
+      ) {
+    developerAppInsightsApiKey = registerOutput<String?>(
+      'developerAppInsightsApiKey',
+      isSecret: true,
+    );
+    developerAppInsightsApplicationId = registerOutput<String?>(
+      'developerAppInsightsApplicationId',
+    );
+    developerAppInsightsKey = registerOutput<String?>(
+      'developerAppInsightsKey',
+    );
     displayName = registerOutput<String>('displayName');
     endpoint = registerOutput<String?>('endpoint');
     location = registerOutput<String>('location');
-    luisAppIds = registerOutput<List<String>?>('luisAppIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    luisAppIds = registerOutput<List<String>?>(
+      'luisAppIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     luisKey = registerOutput<String?>('luisKey', isSecret: true);
     microsoftAppId = registerOutput<String>('microsoftAppId');
     microsoftAppTenantId = registerOutput<String?>('microsoftAppTenantId');
     microsoftAppType = registerOutput<String>('microsoftAppType');
-    microsoftAppUserAssignedIdentityId = registerOutput<String?>('microsoftAppUserAssignedIdentityId');
+    microsoftAppUserAssignedIdentityId = registerOutput<String?>(
+      'microsoftAppUserAssignedIdentityId',
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sku = registerOutput<String>('sku');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [WebApp] resource's state with the given [name] and [id].
@@ -307,27 +344,48 @@ class WebApp extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/webApp:WebApp',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    developerAppInsightsApiKey = registerOutput<String?>('developerAppInsightsApiKey', isSecret: true);
-    developerAppInsightsApplicationId = registerOutput<String?>('developerAppInsightsApplicationId');
-    developerAppInsightsKey = registerOutput<String?>('developerAppInsightsKey');
+         'azure:bot/webApp:WebApp',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    developerAppInsightsApiKey = registerOutput<String?>(
+      'developerAppInsightsApiKey',
+      isSecret: true,
+    );
+    developerAppInsightsApplicationId = registerOutput<String?>(
+      'developerAppInsightsApplicationId',
+    );
+    developerAppInsightsKey = registerOutput<String?>(
+      'developerAppInsightsKey',
+    );
     displayName = registerOutput<String>('displayName');
     endpoint = registerOutput<String?>('endpoint');
     location = registerOutput<String>('location');
-    luisAppIds = registerOutput<List<String>?>('luisAppIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    luisAppIds = registerOutput<List<String>?>(
+      'luisAppIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     luisKey = registerOutput<String?>('luisKey', isSecret: true);
     microsoftAppId = registerOutput<String>('microsoftAppId');
     microsoftAppTenantId = registerOutput<String?>('microsoftAppTenantId');
     microsoftAppType = registerOutput<String>('microsoftAppType');
-    microsoftAppUserAssignedIdentityId = registerOutput<String?>('microsoftAppUserAssignedIdentityId');
+    microsoftAppUserAssignedIdentityId = registerOutput<String?>(
+      'microsoftAppUserAssignedIdentityId',
+    );
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sku = registerOutput<String>('sku');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [WebApp] resource.
@@ -337,24 +395,48 @@ class WebApp extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['developerAppInsightsApiKey', 'luisKey'],
+        additionalSecretOutputs: const [
+          'developerAppInsightsApiKey',
+          'luisKey',
+        ],
         isResourceReference: true,
       ) {
-    developerAppInsightsApiKey = registerOutput<String?>('developerAppInsightsApiKey', isSecret: true);
-    developerAppInsightsApplicationId = registerOutput<String?>('developerAppInsightsApplicationId');
-    developerAppInsightsKey = registerOutput<String?>('developerAppInsightsKey');
+    developerAppInsightsApiKey = registerOutput<String?>(
+      'developerAppInsightsApiKey',
+      isSecret: true,
+    );
+    developerAppInsightsApplicationId = registerOutput<String?>(
+      'developerAppInsightsApplicationId',
+    );
+    developerAppInsightsKey = registerOutput<String?>(
+      'developerAppInsightsKey',
+    );
     displayName = registerOutput<String>('displayName');
     endpoint = registerOutput<String?>('endpoint');
     location = registerOutput<String>('location');
-    luisAppIds = registerOutput<List<String>?>('luisAppIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    luisAppIds = registerOutput<List<String>?>(
+      'luisAppIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     luisKey = registerOutput<String?>('luisKey', isSecret: true);
     microsoftAppId = registerOutput<String>('microsoftAppId');
     microsoftAppTenantId = registerOutput<String?>('microsoftAppTenantId');
     microsoftAppType = registerOutput<String>('microsoftAppType');
-    microsoftAppUserAssignedIdentityId = registerOutput<String?>('microsoftAppUserAssignedIdentityId');
-    this.name = registerOutput<String>('name');
+    microsoftAppUserAssignedIdentityId = registerOutput<String?>(
+      'microsoftAppUserAssignedIdentityId',
+    );
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sku = registerOutput<String>('sku');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

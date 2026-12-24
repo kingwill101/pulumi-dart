@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_gateway_application_args.dart';
 import 'security_gateway_application_endpoint_matcher.dart';
 import 'security_gateway_application_state.dart';
@@ -1282,8 +1283,10 @@ class SecurityGatewayApplication extends pulumi.CustomResource {
   /// * Must contain between 4-63 characters from `/a-z-/`.
   /// * Must end with a number or letter.
   late final pulumi.Output<String> applicationId;
+
   /// Output only. Timestamp when the resource was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1291,9 +1294,11 @@ class SecurityGatewayApplication extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. An arbitrary user-provided name for the Application resource.
   /// Cannot exceed 64 characters.
   late final pulumi.Output<String?> displayName;
+
   /// Required. Endpoint matchers associated with an application.
   /// A combination of hostname and ports as endpoint matcher is used to match
   /// the application.
@@ -1306,19 +1311,26 @@ class SecurityGatewayApplication extends pulumi.CustomResource {
   /// Hostname - ("*.abc.com"), ("xyz.abc.com")
   /// Hostname and Ports - ("abc.com" and "22"), ("abc.com" and "22,33") etc
   /// Structure is documented below.
-  late final pulumi.Output<List<SecurityGatewayApplicationEndpointMatcher>?> endpointMatchers;
+  late final pulumi.Output<List<SecurityGatewayApplicationEndpointMatcher>?>
+  endpointMatchers;
+
   /// Identifier. Name of the resource.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Type of the external application.
   /// Possible values are: `PROXY_GATEWAY`, `API_GATEWAY`.
   late final pulumi.Output<String?> schema;
+
   /// ID of the Security Gateway resource this belongs to.
   late final pulumi.Output<String> securityGatewayId;
+
   /// Output only. Timestamp when the resource was last modified.
   late final pulumi.Output<String> updateTime;
+
   /// Optional. List of which upstream resource(s) to forward traffic to.
   /// Structure is documented below.
   late final pulumi.Output<List<SecurityGatewayApplicationUpstream>?> upstreams;
@@ -1332,22 +1344,41 @@ class SecurityGatewayApplication extends pulumi.CustomResource {
     SecurityGatewayApplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:beyondcorp/securityGatewayApplication:SecurityGatewayApplication',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:beyondcorp/securityGatewayApplication:SecurityGatewayApplication',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     applicationId = registerOutput<String>('applicationId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    endpointMatchers = registerOutput<List<SecurityGatewayApplicationEndpointMatcher>?>('endpointMatchers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityGatewayApplicationEndpointMatcher>(guardedValue, (value) => SecurityGatewayApplicationEndpointMatcher.fromMap((value as Map).cast<String, dynamic>())); });
+    endpointMatchers =
+        registerOutput<List<SecurityGatewayApplicationEndpointMatcher>?>(
+          'endpointMatchers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SecurityGatewayApplicationEndpointMatcher.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     schema = registerOutput<String?>('schema');
     securityGatewayId = registerOutput<String>('securityGatewayId');
     updateTime = registerOutput<String>('updateTime');
-    upstreams = registerOutput<List<SecurityGatewayApplicationUpstream>?>('upstreams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityGatewayApplicationUpstream>(guardedValue, (value) => SecurityGatewayApplicationUpstream.fromMap((value as Map).cast<String, dynamic>())); });
+    upstreams = registerOutput<List<SecurityGatewayApplicationUpstream>?>(
+      'upstreams',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SecurityGatewayApplicationUpstream.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [SecurityGatewayApplication] resource's state with the given [name] and [id].
@@ -1369,22 +1400,41 @@ class SecurityGatewayApplication extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:beyondcorp/securityGatewayApplication:SecurityGatewayApplication',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:beyondcorp/securityGatewayApplication:SecurityGatewayApplication',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationId = registerOutput<String>('applicationId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    endpointMatchers = registerOutput<List<SecurityGatewayApplicationEndpointMatcher>?>('endpointMatchers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityGatewayApplicationEndpointMatcher>(guardedValue, (value) => SecurityGatewayApplicationEndpointMatcher.fromMap((value as Map).cast<String, dynamic>())); });
+    endpointMatchers =
+        registerOutput<List<SecurityGatewayApplicationEndpointMatcher>?>(
+          'endpointMatchers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SecurityGatewayApplicationEndpointMatcher.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     schema = registerOutput<String?>('schema');
     securityGatewayId = registerOutput<String>('securityGatewayId');
     updateTime = registerOutput<String>('updateTime');
-    upstreams = registerOutput<List<SecurityGatewayApplicationUpstream>?>('upstreams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityGatewayApplicationUpstream>(guardedValue, (value) => SecurityGatewayApplicationUpstream.fromMap((value as Map).cast<String, dynamic>())); });
+    upstreams = registerOutput<List<SecurityGatewayApplicationUpstream>?>(
+      'upstreams',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SecurityGatewayApplicationUpstream.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [SecurityGatewayApplication] resource.
@@ -1400,12 +1450,31 @@ class SecurityGatewayApplication extends pulumi.CustomResource {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    endpointMatchers = registerOutput<List<SecurityGatewayApplicationEndpointMatcher>?>('endpointMatchers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityGatewayApplicationEndpointMatcher>(guardedValue, (value) => SecurityGatewayApplicationEndpointMatcher.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    endpointMatchers =
+        registerOutput<List<SecurityGatewayApplicationEndpointMatcher>?>(
+          'endpointMatchers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SecurityGatewayApplicationEndpointMatcher.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     schema = registerOutput<String?>('schema');
     securityGatewayId = registerOutput<String>('securityGatewayId');
     updateTime = registerOutput<String>('updateTime');
-    upstreams = registerOutput<List<SecurityGatewayApplicationUpstream>?>('upstreams', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityGatewayApplicationUpstream>(guardedValue, (value) => SecurityGatewayApplicationUpstream.fromMap((value as Map).cast<String, dynamic>())); });
+    upstreams = registerOutput<List<SecurityGatewayApplicationUpstream>?>(
+      'upstreams',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SecurityGatewayApplicationUpstream.fromMap,
+        ),
+      ),
+    );
   }
 }

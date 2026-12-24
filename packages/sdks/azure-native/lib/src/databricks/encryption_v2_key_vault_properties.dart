@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Key Vault input properties for encryption.
-class EncryptionV2KeyVaultProperties {
+class const EncryptionV2KeyVaultProperties({
   /// The name of KeyVault key.
-  final pulumi.Input<String> keyName;
+  required final pulumi.Input<String> keyName,
+
   /// The Uri of KeyVault.
-  final pulumi.Input<String> keyVaultUri;
+  required final pulumi.Input<String> keyVaultUri,
+
   /// The version of KeyVault key.
-  final pulumi.Input<String> keyVersion;
-
-  /// Creates a new [EncryptionV2KeyVaultProperties].
-  /// [keyName] The name of KeyVault key.
-  /// [keyVaultUri] The Uri of KeyVault.
-  /// [keyVersion] The version of KeyVault key.
-  const EncryptionV2KeyVaultProperties({
-    required this.keyName,
-    required this.keyVaultUri,
-    required this.keyVersion,
-  });
-
+  required final pulumi.Input<String> keyVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyName': keyName,
@@ -29,11 +21,11 @@ class EncryptionV2KeyVaultProperties {
     };
   }
 
-  factory EncryptionV2KeyVaultProperties.fromMap(Map<String, dynamic> map) {
-    return EncryptionV2KeyVaultProperties(
-      keyName: pulumi.Input.fromValue(map['keyName'] as String),
-      keyVaultUri: pulumi.Input.fromValue(map['keyVaultUri'] as String),
-      keyVersion: pulumi.Input.fromValue(map['keyVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyName: pulumi.decodeInput(map['keyName'], pulumi.decodeString),
+      keyVaultUri: pulumi.decodeInput(map['keyVaultUri'], pulumi.decodeString),
+      keyVersion: pulumi.decodeInput(map['keyVersion'], pulumi.decodeString),
     );
   }
 }

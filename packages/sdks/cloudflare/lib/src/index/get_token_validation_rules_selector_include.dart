@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTokenValidationRulesSelectorInclude {
+class const GetTokenValidationRulesSelectorInclude({
   /// Included hostnames.
-  final pulumi.Input<List<String>> hosts;
-
-  /// Creates a new [GetTokenValidationRulesSelectorInclude].
-  /// [hosts] Included hostnames.
-  const GetTokenValidationRulesSelectorInclude({
-    required this.hosts,
-  });
-
+  required final pulumi.Input<List<String>> hosts,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'hosts': hosts,
-    };
+    return <String, dynamic>{'hosts': hosts};
   }
 
-  factory GetTokenValidationRulesSelectorInclude.fromMap(Map<String, dynamic> map) {
-    return GetTokenValidationRulesSelectorInclude(
-      hosts: pulumi.Input.fromValue((map['hosts'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hosts: pulumi.decodeInput(
+        map['hosts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

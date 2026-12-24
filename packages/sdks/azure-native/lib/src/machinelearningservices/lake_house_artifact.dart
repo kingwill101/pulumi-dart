@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LakeHouseArtifact {
+class const LakeHouseArtifact({
   /// [Required] OneLake artifact name
-  final pulumi.Input<String> artifactName;
+  required final pulumi.Input<String> artifactName,
+
   /// Enum to determine OneLake artifact type.
   /// Expected value is 'LakeHouse'.
-  final pulumi.Input<String> artifactType;
-
-  /// Creates a new [LakeHouseArtifact].
-  /// [artifactName] [Required] OneLake artifact name
-  /// [artifactType] Enum to determine OneLake artifact type.
-  const LakeHouseArtifact({
-    required this.artifactName,
-    required this.artifactType,
-  });
-
+  required final pulumi.Input<String> artifactType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'artifactName': artifactName,
@@ -24,10 +17,16 @@ class LakeHouseArtifact {
     };
   }
 
-  factory LakeHouseArtifact.fromMap(Map<String, dynamic> map) {
-    return LakeHouseArtifact(
-      artifactName: pulumi.Input.fromValue(map['artifactName'] as String),
-      artifactType: pulumi.Input.fromValue(map['artifactType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      artifactName: pulumi.decodeInput(
+        map['artifactName'],
+        pulumi.decodeString,
+      ),
+      artifactType: pulumi.decodeInput(
+        map['artifactType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

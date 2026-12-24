@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskMirrorBackingStoreSourceVhostUserDbus {
+class const DomainDevicesDiskMirrorBackingStoreSourceVhostUserDbus({
   /// Specifies the channel used for the DBus source in the EGD backend.
-  final pulumi.Input<String?>? channel;
-
-  /// Creates a new [DomainDevicesDiskMirrorBackingStoreSourceVhostUserDbus].
-  /// [channel] Specifies the channel used for the DBus source in the EGD backend.
-  const DomainDevicesDiskMirrorBackingStoreSourceVhostUserDbus({
-    this.channel,
-  });
-
+  final pulumi.Input<String?>? channel,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'channel': ?channel,
-    };
+    return <String, dynamic>{'channel': ?channel};
   }
 
-  factory DomainDevicesDiskMirrorBackingStoreSourceVhostUserDbus.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskMirrorBackingStoreSourceVhostUserDbus(
-      channel: (() { final guardedValue = map['channel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channel: pulumi.decodeOptionalInput(map['channel'], pulumi.decodeString),
     );
   }
 }

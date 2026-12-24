@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of rule
-enum ApprovalMode implements pulumi.PulumiEnum<String> {
+enum ApprovalMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   singleStage("SingleStage"),
   serial("Serial"),
   parallel("Parallel"),
   noApproval("NoApproval");
 
-  const ApprovalMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ApprovalMode fromValue(String value) {
-    for (final item in ApprovalMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ApprovalMode value: $value');
-  }
+  static ApprovalMode fromValue(String value) => switch (value) {
+    "SingleStage" => .singleStage,
+    "Serial" => .serial,
+    "Parallel" => .parallel,
+    "NoApproval" => .noApproval,
+    _ => throw ArgumentError('Unknown ApprovalMode value: $value'),
+  };
 }

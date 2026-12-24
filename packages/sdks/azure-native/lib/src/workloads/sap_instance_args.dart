@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SapInstance.
 /// {@endtemplate}
 /// {@macro pulumi_workloads_sap_instance_args_doc}
-class SapInstanceArgs {
+class const SapInstanceArgs({
   /// The geo-location where the resource lives
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the discovery site resource for SAP Migration.
-  final pulumi.Input<String> sapDiscoverySiteName;
+  required final pulumi.Input<String> sapDiscoverySiteName,
+
   /// The name of SAP Instance resource for SAP Migration.
-  final pulumi.Input<String?>? sapInstanceName;
+  final pulumi.Input<String?>? sapInstanceName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [SapInstanceArgs].
-  /// [location] The geo-location where the resource lives
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sapDiscoverySiteName] The name of the discovery site resource for SAP Migration.
-  /// [sapInstanceName] The name of SAP Instance resource for SAP Migration.
-  /// [tags] Resource tags.
-  const SapInstanceArgs({
-    this.location,
-    required this.resourceGroupName,
-    required this.sapDiscoverySiteName,
-    this.sapInstanceName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -42,13 +32,28 @@ class SapInstanceArgs {
     };
   }
 
-  factory SapInstanceArgs.fromMap(Map<String, dynamic> map) {
-    return SapInstanceArgs(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sapDiscoverySiteName: pulumi.Input.fromValue(map['sapDiscoverySiteName'] as String),
-      sapInstanceName: (() { final guardedValue = map['sapInstanceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sapDiscoverySiteName: pulumi.decodeInput(
+        map['sapDiscoverySiteName'],
+        pulumi.decodeString,
+      ),
+      sapInstanceName: pulumi.decodeOptionalInput(
+        map['sapInstanceName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

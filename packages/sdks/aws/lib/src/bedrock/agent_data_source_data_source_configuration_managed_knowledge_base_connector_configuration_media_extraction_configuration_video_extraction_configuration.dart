@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentDataSourceDataSourceConfigurationManagedKnowledgeBaseConnectorConfigurationMediaExtractionConfigurationVideoExtractionConfiguration {
+class const AgentDataSourceDataSourceConfigurationManagedKnowledgeBaseConnectorConfigurationMediaExtractionConfigurationVideoExtractionConfiguration({
   /// Whether video extraction is enabled. Valid values: `ENABLED`, `DISABLED`.
-  final pulumi.Input<String> videoExtractionStatus;
-
-  /// Creates a new [AgentDataSourceDataSourceConfigurationManagedKnowledgeBaseConnectorConfigurationMediaExtractionConfigurationVideoExtractionConfiguration].
-  /// [videoExtractionStatus] Whether video extraction is enabled. Valid values: `ENABLED`, `DISABLED`.
-  const AgentDataSourceDataSourceConfigurationManagedKnowledgeBaseConnectorConfigurationMediaExtractionConfigurationVideoExtractionConfiguration({
-    required this.videoExtractionStatus,
-  });
-
+  required final pulumi.Input<String> videoExtractionStatus,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'videoExtractionStatus': videoExtractionStatus,
-    };
+    return <String, dynamic>{'videoExtractionStatus': videoExtractionStatus};
   }
 
-  factory AgentDataSourceDataSourceConfigurationManagedKnowledgeBaseConnectorConfigurationMediaExtractionConfigurationVideoExtractionConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentDataSourceDataSourceConfigurationManagedKnowledgeBaseConnectorConfigurationMediaExtractionConfigurationVideoExtractionConfiguration(
-      videoExtractionStatus: pulumi.Input.fromValue(map['videoExtractionStatus'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      videoExtractionStatus: pulumi.decodeInput(
+        map['videoExtractionStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Report type.
-enum ReportType implements pulumi.PulumiEnum<String> {
+enum ReportType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   typeUnspecified("TYPE_UNSPECIFIED"),
   totalCostOfOwnership("TOTAL_COST_OF_OWNERSHIP");
 
-  const ReportType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ReportType fromValue(String value) {
-    for (final item in ReportType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ReportType value: $value');
-  }
+  static ReportType fromValue(String value) => switch (value) {
+    "TYPE_UNSPECIFIED" => .typeUnspecified,
+    "TOTAL_COST_OF_OWNERSHIP" => .totalCostOfOwnership,
+    _ => throw ArgumentError('Unknown ReportType value: $value'),
+  };
 }

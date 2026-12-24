@@ -6,29 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTestMatrix.
 /// {@endtemplate}
 /// {@macro pulumi_testing_v1_get_test_matrix_args_doc}
-class GetTestMatrixArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> testMatrixId;
-
-  /// Creates a new [GetTestMatrixArgs].
-  /// [project] Optional.
-  /// [testMatrixId] Required.
-  const GetTestMatrixArgs({
-    this.project,
-    required this.testMatrixId,
-  });
-
+class const GetTestMatrixArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> testMatrixId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': ?project,
-      'testMatrixId': testMatrixId,
-    };
+    return <String, dynamic>{'project': ?project, 'testMatrixId': testMatrixId};
   }
 
-  factory GetTestMatrixArgs.fromMap(Map<String, dynamic> map) {
-    return GetTestMatrixArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      testMatrixId: pulumi.Input.fromValue(map['testMatrixId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      testMatrixId: pulumi.decodeInput(
+        map['testMatrixId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

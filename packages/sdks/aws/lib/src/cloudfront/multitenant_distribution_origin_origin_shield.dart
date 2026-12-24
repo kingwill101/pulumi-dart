@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MultitenantDistributionOriginOriginShield {
+class const MultitenantDistributionOriginOriginShield({
   /// Whether Origin Shield is enabled.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// AWS Region for Origin Shield. Required when `enabled` is `true`.
-  final pulumi.Input<String?>? originShieldRegion;
-
-  /// Creates a new [MultitenantDistributionOriginOriginShield].
-  /// [enabled] Whether Origin Shield is enabled.
-  /// [originShieldRegion] AWS Region for Origin Shield. Required when `enabled` is `true`.
-  const MultitenantDistributionOriginOriginShield({
-    required this.enabled,
-    this.originShieldRegion,
-  });
-
+  final pulumi.Input<String?>? originShieldRegion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -23,10 +16,13 @@ class MultitenantDistributionOriginOriginShield {
     };
   }
 
-  factory MultitenantDistributionOriginOriginShield.fromMap(Map<String, dynamic> map) {
-    return MultitenantDistributionOriginOriginShield(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      originShieldRegion: (() { final guardedValue = map['originShieldRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      originShieldRegion: pulumi.decodeOptionalInput(
+        map['originShieldRegion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

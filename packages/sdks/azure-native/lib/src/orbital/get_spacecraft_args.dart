@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSpacecraft.
 /// {@endtemplate}
 /// {@macro pulumi_orbital_get_spacecraft_args_doc}
-class GetSpacecraftArgs {
+class const GetSpacecraftArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Spacecraft ID.
-  final pulumi.Input<String> spacecraftName;
-
-  /// Creates a new [GetSpacecraftArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [spacecraftName] Spacecraft ID.
-  const GetSpacecraftArgs({
-    required this.resourceGroupName,
-    required this.spacecraftName,
-  });
-
+  required final pulumi.Input<String> spacecraftName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSpacecraftArgs {
     };
   }
 
-  factory GetSpacecraftArgs.fromMap(Map<String, dynamic> map) {
-    return GetSpacecraftArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      spacecraftName: pulumi.Input.fromValue(map['spacecraftName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      spacecraftName: pulumi.decodeInput(
+        map['spacecraftName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

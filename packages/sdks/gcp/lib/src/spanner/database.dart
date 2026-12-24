@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_args.dart';
 import 'database_encryption_config.dart';
 import 'database_state.dart';
@@ -256,6 +257,7 @@ class Database extends pulumi.CustomResource {
   /// If it is not provided, "GOOGLE_STANDARD_SQL" will be used.
   /// Possible values are: `GOOGLE_STANDARD_SQL`, `POSTGRESQL`.
   late final pulumi.Output<String> databaseDialect;
+
   /// An optional list of DDL statements to run inside the database. Statements can create
   /// tables, indexes, etc.
   /// During creation these statements execute atomically with the creation of the database
@@ -265,9 +267,11 @@ class Database extends pulumi.CustomResource {
   /// newly appended DDL statements can be executed in an update. However, modifications
   /// to prior statements will create a plan that marks the resource for recreation.
   late final pulumi.Output<List<String>?> ddls;
+
   /// The default time zone for the database. The default time zone must be a valid name
   /// from the tz database. Default value is "America/Los_angeles".
   late final pulumi.Output<String?> defaultTimeZone;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -275,9 +279,11 @@ class Database extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Whether or not to allow the provider to destroy the instance. Unless this field is set to false
   /// in state, a `destroy` or `update` that would delete the instance will fail.
   late final pulumi.Output<bool?> deletionProtection;
+
   /// Whether drop protection is enabled for this database. Defaults to false.
   /// Drop protection is different from
   /// the "deletionProtection" attribute in the following ways:
@@ -286,19 +292,25 @@ class Database extends pulumi.CustomResource {
   /// (2) Setting "enableDropProtection" to true also prevents the deletion of the parent instance containing the database.
   /// "deletionProtection" attribute does not provide protection against the deletion of the parent instance.
   late final pulumi.Output<bool?> enableDropProtection;
+
   /// Encryption configuration for the database
   /// Structure is documented below.
   late final pulumi.Output<DatabaseEncryptionConfig?> encryptionConfig;
+
   /// The instance to create the database on.
   late final pulumi.Output<String> instance;
+
   /// A unique identifier for the database, which cannot be changed after the
   /// instance is created. Values are of the form `[a-z][-_a-z0-9]*[a-z0-9]`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// An explanation of the status of the database.
   late final pulumi.Output<String> state;
+
   /// The retention period for the database. The retention period must be between 1 hour
   /// and 7 days, and can be specified in days, hours, minutes, or seconds. For example,
   /// the values 1d, 24h, 1440m, and 86400s are equivalent. Default value is 1h.
@@ -315,18 +327,28 @@ class Database extends pulumi.CustomResource {
     DatabaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:spanner/database:Database',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:spanner/database:Database',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     databaseDialect = registerOutput<String>('databaseDialect');
-    ddls = registerOutput<List<String>?>('ddls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ddls = registerOutput<List<String>?>(
+      'ddls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     defaultTimeZone = registerOutput<String?>('defaultTimeZone');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     enableDropProtection = registerOutput<bool?>('enableDropProtection');
-    encryptionConfig = registerOutput<DatabaseEncryptionConfig?>('encryptionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseEncryptionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfig = registerOutput<DatabaseEncryptionConfig?>(
+      'encryptionConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatabaseEncryptionConfig.fromMap),
+    );
     instance = registerOutput<String>('instance');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -353,18 +375,28 @@ class Database extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:spanner/database:Database',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:spanner/database:Database',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     databaseDialect = registerOutput<String>('databaseDialect');
-    ddls = registerOutput<List<String>?>('ddls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ddls = registerOutput<List<String>?>(
+      'ddls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     defaultTimeZone = registerOutput<String?>('defaultTimeZone');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     enableDropProtection = registerOutput<bool?>('enableDropProtection');
-    encryptionConfig = registerOutput<DatabaseEncryptionConfig?>('encryptionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseEncryptionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfig = registerOutput<DatabaseEncryptionConfig?>(
+      'encryptionConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatabaseEncryptionConfig.fromMap),
+    );
     instance = registerOutput<String>('instance');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -382,14 +414,24 @@ class Database extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     databaseDialect = registerOutput<String>('databaseDialect');
-    ddls = registerOutput<List<String>?>('ddls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ddls = registerOutput<List<String>?>(
+      'ddls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     defaultTimeZone = registerOutput<String?>('defaultTimeZone');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<bool?>('deletionProtection');
     enableDropProtection = registerOutput<bool?>('enableDropProtection');
-    encryptionConfig = registerOutput<DatabaseEncryptionConfig?>('encryptionConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseEncryptionConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryptionConfig = registerOutput<DatabaseEncryptionConfig?>(
+      'encryptionConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatabaseEncryptionConfig.fromMap),
+    );
     instance = registerOutput<String>('instance');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');
     versionRetentionPeriod = registerOutput<String>('versionRetentionPeriod');

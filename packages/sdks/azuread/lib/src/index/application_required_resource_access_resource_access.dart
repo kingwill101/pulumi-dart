@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationRequiredResourceAccessResourceAccess {
+class const ApplicationRequiredResourceAccessResourceAccess({
   /// The unique identifier for an app role or OAuth2 permission scope published by the resource application.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Specifies whether the `id` property references an app role or an OAuth2 permission scope. Possible values are `Role` or `Scope`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ApplicationRequiredResourceAccessResourceAccess].
-  /// [id] The unique identifier for an app role or OAuth2 permission scope published by the resource application.
-  /// [type] Specifies whether the `id` property references an app role or an OAuth2 permission scope. Possible values are `Role` or `Scope`.
-  const ApplicationRequiredResourceAccessResourceAccess({
-    required this.id,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-      'type': type,
-    };
+    return <String, dynamic>{'id': id, 'type': type};
   }
 
-  factory ApplicationRequiredResourceAccessResourceAccess.fromMap(Map<String, dynamic> map) {
-    return ApplicationRequiredResourceAccessResourceAccess(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

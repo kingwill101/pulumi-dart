@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_device_session_args.dart';
 import 'get_device_session_result.dart';
 import 'get_test_matrix_args.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetDeviceSessionResult> getDeviceSessionOutput(
   GetDeviceSessionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:testing/v1:getDeviceSession',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeviceSessionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:testing/v1:getDeviceSession',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeviceSessionResult.fromMap);
 }
 
 /// Checks the status of a test matrix and the executions once they are created. The test matrix will contain the list of test executions to run if and only if the resultStorage.toolResultsExecution fields have been populated. Note: Flaky test executions may be added to the matrix at a later stage. May return any of the following canonical error codes: - PERMISSION_DENIED - if the user is not authorized to read project - INVALID_ARGUMENT - if the request is malformed - NOT_FOUND - if the Test Matrix does not exist
@@ -51,9 +54,11 @@ pulumi.Output<GetTestMatrixResult> getTestMatrixOutput(
   GetTestMatrixArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:testing/v1:getTestMatrix',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTestMatrixResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:testing/v1:getTestMatrix',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTestMatrixResult.fromMap);
 }

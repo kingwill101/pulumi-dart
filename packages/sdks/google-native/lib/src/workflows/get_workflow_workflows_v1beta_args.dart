@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkflow.
 /// {@endtemplate}
 /// {@macro pulumi_workflows_v1beta_get_workflow_workflows_v1beta_args_doc}
-class GetWorkflowWorkflowsV1betaArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> workflowId;
-
-  /// Creates a new [GetWorkflowWorkflowsV1betaArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [workflowId] Required.
-  const GetWorkflowWorkflowsV1betaArgs({
-    required this.location,
-    this.project,
-    required this.workflowId,
-  });
-
+class const GetWorkflowWorkflowsV1betaArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> workflowId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetWorkflowWorkflowsV1betaArgs {
     };
   }
 
-  factory GetWorkflowWorkflowsV1betaArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkflowWorkflowsV1betaArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workflowId: pulumi.Input.fromValue(map['workflowId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      workflowId: pulumi.decodeInput(map['workflowId'], pulumi.decodeString),
     );
   }
 }

@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of an Access Control Rule RoleAssignment.
-class AccessControlRulesRoleAssignment {
+class const AccessControlRulesRoleAssignment({
   /// A list of identities that can access the privileges defined by the role.
-  final pulumi.Input<List<String>> identities;
+  required final pulumi.Input<List<String>> identities,
+
   /// The name of the role.
-  final pulumi.Input<String> role;
-
-  /// Creates a new [AccessControlRulesRoleAssignment].
-  /// [identities] A list of identities that can access the privileges defined by the role.
-  /// [role] The name of the role.
-  const AccessControlRulesRoleAssignment({
-    required this.identities,
-    required this.role,
-  });
-
+  required final pulumi.Input<String> role,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'identities': identities,
-      'role': role,
-    };
+    return <String, dynamic>{'identities': identities, 'role': role};
   }
 
-  factory AccessControlRulesRoleAssignment.fromMap(Map<String, dynamic> map) {
-    return AccessControlRulesRoleAssignment(
-      identities: pulumi.Input.fromValue((map['identities'] as List).cast<String>()),
-      role: pulumi.Input.fromValue(map['role'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identities: pulumi.decodeInput(
+        map['identities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
     );
   }
 }

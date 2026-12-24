@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDatasetBlobStorageStorageAccount {
+class const GetDatasetBlobStorageStorageAccount({
   /// The name of this Data Share Blob Storage Dataset.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The resource group name of the storage account to be shared with the receiver.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The subscription id of the storage account to be shared with the receiver.
-  final pulumi.Input<String> subscriptionId;
-
-  /// Creates a new [GetDatasetBlobStorageStorageAccount].
-  /// [name] The name of this Data Share Blob Storage Dataset.
-  /// [resourceGroupName] The resource group name of the storage account to be shared with the receiver.
-  /// [subscriptionId] The subscription id of the storage account to be shared with the receiver.
-  const GetDatasetBlobStorageStorageAccount({
-    required this.name,
-    required this.resourceGroupName,
-    required this.subscriptionId,
-  });
-
+  required final pulumi.Input<String> subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -28,11 +20,17 @@ class GetDatasetBlobStorageStorageAccount {
     };
   }
 
-  factory GetDatasetBlobStorageStorageAccount.fromMap(Map<String, dynamic> map) {
-    return GetDatasetBlobStorageStorageAccount(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      subscriptionId: pulumi.Input.fromValue(map['subscriptionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

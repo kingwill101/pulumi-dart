@@ -6,10 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class EmailReceiverResponse {
   /// The email address of this receiver.
   final pulumi.Input<String> emailAddress;
+
   /// The name of the email receiver. Names must be unique across all receivers within an action group.
   final pulumi.Input<String> name;
+
   /// The receiver status of the e-mail.
   final pulumi.Input<String> status;
+
   /// Indicates whether to use common alert schema.
   final pulumi.Input<bool?>? useCommonAlertSchema;
 
@@ -18,12 +21,13 @@ class EmailReceiverResponse {
   /// [name] The name of the email receiver. Names must be unique across all receivers within an action group.
   /// [status] The receiver status of the e-mail.
   /// [useCommonAlertSchema] Indicates whether to use common alert schema.
-  EmailReceiverResponse({
+  new({
     required this.emailAddress,
     required this.name,
     required this.status,
     pulumi.Input<bool?>? useCommonAlertSchema,
-  }) : useCommonAlertSchema = useCommonAlertSchema ?? pulumi.Input.fromValue(false);
+  }) : useCommonAlertSchema =
+           useCommonAlertSchema ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -34,12 +38,18 @@ class EmailReceiverResponse {
     };
   }
 
-  factory EmailReceiverResponse.fromMap(Map<String, dynamic> map) {
-    return EmailReceiverResponse(
-      emailAddress: pulumi.Input.fromValue(map['emailAddress'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      useCommonAlertSchema: (() { final guardedValue = map['useCommonAlertSchema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      emailAddress: pulumi.decodeInput(
+        map['emailAddress'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      useCommonAlertSchema: pulumi.decodeOptionalInput(
+        map['useCommonAlertSchema'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

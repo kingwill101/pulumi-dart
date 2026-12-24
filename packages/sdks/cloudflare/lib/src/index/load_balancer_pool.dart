@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'load_balancer_pool_args.dart';
 import 'load_balancer_pool_load_shedding.dart';
 import 'load_balancer_pool_notification_filter.dart';
@@ -496,40 +497,58 @@ import 'load_balancer_pool_state.dart';
 class LoadBalancerPool extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// A list of regions from which to run health checks. Null means every Cloudflare data center.
   late final pulumi.Output<List<String>?> checkRegions;
   late final pulumi.Output<String> createdOn;
+
   /// A human-readable description of the pool.
   late final pulumi.Output<String> description;
+
   /// This field shows up only if the pool is disabled. This field is set with the time the pool was disabled at.
   late final pulumi.Output<String> disabledAt;
+
   /// Whether to enable (the default) or disable this pool. Disabled pools will not receive traffic and are excluded from health checks. Disabling a pool will cause any load balancers using it to failover to the next pool (if any).
   late final pulumi.Output<bool> enabled;
+
   /// A list of health sources, ordered from highest to lowest priority, used to evaluate individual origin health and overall pool health. The load balancer uses the first source that has data and falls back to the next. Currently accepted values are null or the exact array ["regional", "global"]; any other combination is rejected. Null (the default) behaves like ["local", "global"]. ["regional", "global"] makes each region steer on its own health, falling back to the global decision when a region has no fresh data. Setting regional requires at least one region in check_regions.
   late final pulumi.Output<List<String>?> healthSources;
+
   /// The latitude of the data center containing the origins used in this pool in decimal degrees. If this is set, longitude must also be set.
   late final pulumi.Output<double?> latitude;
+
   /// Configures load shedding policies and percentages for the pool.
   late final pulumi.Output<LoadBalancerPoolLoadShedding> loadShedding;
+
   /// The longitude of the data center containing the origins used in this pool in decimal degrees. If this is set, latitude must also be set.
   late final pulumi.Output<double?> longitude;
+
   /// The minimum number of origins that must be healthy for this pool to serve traffic. If the number of healthy origins falls below this number, the pool will be marked unhealthy and will failover to the next available pool.
   late final pulumi.Output<int> minimumOrigins;
   late final pulumi.Output<String> modifiedOn;
+
   /// The ID of the Monitor to use for checking the health of origins within this pool.
   late final pulumi.Output<String?> monitor;
+
   /// The ID of the Monitor Group to use for checking the health of origins within this pool.
   late final pulumi.Output<String?> monitorGroup;
+
   /// A short name (tag) for the pool. Only alphanumeric characters, hyphens, and underscores are allowed.
   late final pulumi.Output<String> name;
+
   /// List of networks where Load Balancer or Pool is enabled.
   late final pulumi.Output<List<String>> networks;
+
   /// This field is now deprecated. It has been moved to Cloudflare's Centralized Notification service https://developers.cloudflare.com/fundamentals/notifications/. The email address to send health status notifications to. This can be an individual mailbox or a mailing list. Multiple emails can be supplied as a comma delimited list.
   late final pulumi.Output<String> notificationEmail;
+
   /// Filter pool and origin health notifications by resource type or health status. Use null to reset.
-  late final pulumi.Output<LoadBalancerPoolNotificationFilter> notificationFilter;
+  late final pulumi.Output<LoadBalancerPoolNotificationFilter>
+  notificationFilter;
+
   /// Configures origin steering for the pool. Controls how origins are selected for new sessions and traffic without session affinity.
   late final pulumi.Output<LoadBalancerPoolOriginSteering> originSteering;
+
   /// The list of origins within this pool. Traffic directed at this pool is balanced across all currently healthy origins, provided the pool itself is healthy.
   late final pulumi.Output<List<LoadBalancerPoolOrigin>> origins;
 
@@ -542,31 +561,74 @@ class LoadBalancerPool extends pulumi.CustomResource {
     LoadBalancerPoolArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/loadBalancerPool:LoadBalancerPool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/loadBalancerPool:LoadBalancerPool',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    checkRegions = registerOutput<List<String>?>('checkRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    checkRegions = registerOutput<List<String>?>(
+      'checkRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String>('description');
     disabledAt = registerOutput<String>('disabledAt');
     enabled = registerOutput<bool>('enabled');
-    healthSources = registerOutput<List<String>?>('healthSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    healthSources = registerOutput<List<String>?>(
+      'healthSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     latitude = registerOutput<double?>('latitude');
-    loadShedding = registerOutput<LoadBalancerPoolLoadShedding>('loadShedding', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerPoolLoadShedding.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loadShedding = registerOutput<LoadBalancerPoolLoadShedding>(
+      'loadShedding',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LoadBalancerPoolLoadShedding.fromMap,
+      ),
+    );
     longitude = registerOutput<double?>('longitude');
     minimumOrigins = registerOutput<int>('minimumOrigins');
     modifiedOn = registerOutput<String>('modifiedOn');
     monitor = registerOutput<String?>('monitor');
     monitorGroup = registerOutput<String?>('monitorGroup');
     this.name = registerOutput<String>('name');
-    networks = registerOutput<List<String>>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networks = registerOutput<List<String>>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     notificationEmail = registerOutput<String>('notificationEmail');
-    notificationFilter = registerOutput<LoadBalancerPoolNotificationFilter>('notificationFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerPoolNotificationFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    originSteering = registerOutput<LoadBalancerPoolOriginSteering>('originSteering', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerPoolOriginSteering.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    origins = registerOutput<List<LoadBalancerPoolOrigin>>('origins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerPoolOrigin>(guardedValue, (value) => LoadBalancerPoolOrigin.fromMap((value as Map).cast<String, dynamic>())); });
+    notificationFilter = registerOutput<LoadBalancerPoolNotificationFilter>(
+      'notificationFilter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LoadBalancerPoolNotificationFilter.fromMap,
+      ),
+    );
+    originSteering = registerOutput<LoadBalancerPoolOriginSteering>(
+      'originSteering',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LoadBalancerPoolOriginSteering.fromMap,
+      ),
+    );
+    origins = registerOutput<List<LoadBalancerPoolOrigin>>(
+      'origins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LoadBalancerPoolOrigin.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [LoadBalancerPool] resource's state with the given [name] and [id].
@@ -588,31 +650,74 @@ class LoadBalancerPool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/loadBalancerPool:LoadBalancerPool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/loadBalancerPool:LoadBalancerPool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    checkRegions = registerOutput<List<String>?>('checkRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    checkRegions = registerOutput<List<String>?>(
+      'checkRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String>('description');
     disabledAt = registerOutput<String>('disabledAt');
     enabled = registerOutput<bool>('enabled');
-    healthSources = registerOutput<List<String>?>('healthSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    healthSources = registerOutput<List<String>?>(
+      'healthSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     latitude = registerOutput<double?>('latitude');
-    loadShedding = registerOutput<LoadBalancerPoolLoadShedding>('loadShedding', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerPoolLoadShedding.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loadShedding = registerOutput<LoadBalancerPoolLoadShedding>(
+      'loadShedding',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LoadBalancerPoolLoadShedding.fromMap,
+      ),
+    );
     longitude = registerOutput<double?>('longitude');
     minimumOrigins = registerOutput<int>('minimumOrigins');
     modifiedOn = registerOutput<String>('modifiedOn');
     monitor = registerOutput<String?>('monitor');
     monitorGroup = registerOutput<String?>('monitorGroup');
     this.name = registerOutput<String>('name');
-    networks = registerOutput<List<String>>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networks = registerOutput<List<String>>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     notificationEmail = registerOutput<String>('notificationEmail');
-    notificationFilter = registerOutput<LoadBalancerPoolNotificationFilter>('notificationFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerPoolNotificationFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    originSteering = registerOutput<LoadBalancerPoolOriginSteering>('originSteering', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerPoolOriginSteering.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    origins = registerOutput<List<LoadBalancerPoolOrigin>>('origins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerPoolOrigin>(guardedValue, (value) => LoadBalancerPoolOrigin.fromMap((value as Map).cast<String, dynamic>())); });
+    notificationFilter = registerOutput<LoadBalancerPoolNotificationFilter>(
+      'notificationFilter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LoadBalancerPoolNotificationFilter.fromMap,
+      ),
+    );
+    originSteering = registerOutput<LoadBalancerPoolOriginSteering>(
+      'originSteering',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LoadBalancerPoolOriginSteering.fromMap,
+      ),
+    );
+    origins = registerOutput<List<LoadBalancerPoolOrigin>>(
+      'origins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LoadBalancerPoolOrigin.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LoadBalancerPool] resource.
@@ -625,24 +730,67 @@ class LoadBalancerPool extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    checkRegions = registerOutput<List<String>?>('checkRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    checkRegions = registerOutput<List<String>?>(
+      'checkRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String>('description');
     disabledAt = registerOutput<String>('disabledAt');
     enabled = registerOutput<bool>('enabled');
-    healthSources = registerOutput<List<String>?>('healthSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    healthSources = registerOutput<List<String>?>(
+      'healthSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     latitude = registerOutput<double?>('latitude');
-    loadShedding = registerOutput<LoadBalancerPoolLoadShedding>('loadShedding', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerPoolLoadShedding.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    loadShedding = registerOutput<LoadBalancerPoolLoadShedding>(
+      'loadShedding',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LoadBalancerPoolLoadShedding.fromMap,
+      ),
+    );
     longitude = registerOutput<double?>('longitude');
     minimumOrigins = registerOutput<int>('minimumOrigins');
     modifiedOn = registerOutput<String>('modifiedOn');
     monitor = registerOutput<String?>('monitor');
     monitorGroup = registerOutput<String?>('monitorGroup');
-    this.name = registerOutput<String>('name');
-    networks = registerOutput<List<String>>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    networks = registerOutput<List<String>>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     notificationEmail = registerOutput<String>('notificationEmail');
-    notificationFilter = registerOutput<LoadBalancerPoolNotificationFilter>('notificationFilter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerPoolNotificationFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    originSteering = registerOutput<LoadBalancerPoolOriginSteering>('originSteering', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerPoolOriginSteering.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    origins = registerOutput<List<LoadBalancerPoolOrigin>>('origins', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancerPoolOrigin>(guardedValue, (value) => LoadBalancerPoolOrigin.fromMap((value as Map).cast<String, dynamic>())); });
+    notificationFilter = registerOutput<LoadBalancerPoolNotificationFilter>(
+      'notificationFilter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LoadBalancerPoolNotificationFilter.fromMap,
+      ),
+    );
+    originSteering = registerOutput<LoadBalancerPoolOriginSteering>(
+      'originSteering',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LoadBalancerPoolOriginSteering.fromMap,
+      ),
+    );
+    origins = registerOutput<List<LoadBalancerPoolOrigin>>(
+      'origins',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LoadBalancerPoolOrigin.fromMap),
+      ),
+    );
   }
 }

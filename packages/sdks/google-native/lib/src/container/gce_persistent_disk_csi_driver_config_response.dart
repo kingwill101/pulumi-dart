@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for the Compute Engine PD CSI driver.
-class GcePersistentDiskCsiDriverConfigResponse {
+class const GcePersistentDiskCsiDriverConfigResponse({
   /// Whether the Compute Engine PD CSI driver is enabled for this cluster.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GcePersistentDiskCsiDriverConfigResponse].
-  /// [enabled] Whether the Compute Engine PD CSI driver is enabled for this cluster.
-  const GcePersistentDiskCsiDriverConfigResponse({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GcePersistentDiskCsiDriverConfigResponse.fromMap(Map<String, dynamic> map) {
-    return GcePersistentDiskCsiDriverConfigResponse(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

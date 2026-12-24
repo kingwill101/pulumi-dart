@@ -6,25 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RegistryTaskScheduleRunNow.
 /// {@endtemplate}
 /// {@macro pulumi_containerservice_registry_task_schedule_run_now_registry_task_schedule_run_now_args_doc}
-class RegistryTaskScheduleRunNowArgs {
+class const RegistryTaskScheduleRunNowArgs({
   /// The ID of the Container Registry Task that to be scheduled. Changing this forces a new Container Registry Task Schedule to be created.
-  final pulumi.Input<String> containerRegistryTaskId;
-
-  /// Creates a new [RegistryTaskScheduleRunNowArgs].
-  /// [containerRegistryTaskId] The ID of the Container Registry Task that to be scheduled. Changing this forces a new Container Registry Task Schedule to be created.
-  const RegistryTaskScheduleRunNowArgs({
-    required this.containerRegistryTaskId,
-  });
-
+  required final pulumi.Input<String> containerRegistryTaskId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerRegistryTaskId': containerRegistryTaskId,
     };
   }
 
-  factory RegistryTaskScheduleRunNowArgs.fromMap(Map<String, dynamic> map) {
-    return RegistryTaskScheduleRunNowArgs(
-      containerRegistryTaskId: pulumi.Input.fromValue(map['containerRegistryTaskId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerRegistryTaskId: pulumi.decodeInput(
+        map['containerRegistryTaskId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

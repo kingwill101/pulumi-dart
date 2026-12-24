@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channels_registration_args.dart';
 import 'channels_registration_state.dart';
 
@@ -228,42 +229,60 @@ class ChannelsRegistration extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** It has to turn off the CMK feature before revoking Key Vault Access Policy. For more information, please refer to [Revoke access to customer-managed keys](https://docs.microsoft.com/azure/bot-service/bot-service-encryption?view=azure-bot-service-4.0&WT.mc_id=Portal-Microsoft_Azure_BotService#revoke-access-to-customer-managed-keys).
   late final pulumi.Output<String?> cmkKeyVaultUrl;
+
   /// The description of the Bot Channels Registration.
   late final pulumi.Output<String?> description;
+
   /// The Application Insights API Key to associate with the Bot Channels Registration.
   late final pulumi.Output<String?> developerAppInsightsApiKey;
+
   /// The Application Insights Application ID to associate with the Bot Channels Registration.
   late final pulumi.Output<String?> developerAppInsightsApplicationId;
+
   /// The Application Insights Key to associate with the Bot Channels Registration.
   late final pulumi.Output<String?> developerAppInsightsKey;
+
   /// The name of the Bot Channels Registration will be displayed as. This defaults to `name` if not specified.
   late final pulumi.Output<String> displayName;
+
   /// The Bot Channels Registration endpoint.
   late final pulumi.Output<String?> endpoint;
+
   /// The icon URL to visually identify the Bot Channels Registration. Defaults to `https://docs.botframework.com/static/devportal/client/images/bot-framework-default.png`.
   late final pulumi.Output<String?> iconUrl;
+
   /// The supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The Microsoft Application ID for the Bot Channels Registration. Changing this forces a new resource to be created.
   late final pulumi.Output<String> microsoftAppId;
+
   /// The Microsoft Application Tenant ID for the Bot Channels Registration. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> microsoftAppTenantId;
+
   /// The Microsoft Application Type for the Bot Channels Registration. Possible values are `MultiTenant`, `SingleTenant` and `UserAssignedMSI`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Creation of `azure.bot.ChannelsRegistration` resources using the `MultiTenant` type is no longer supported by Azure, existing resources can continue using this type.
   late final pulumi.Output<String> microsoftAppType;
+
   /// The ID of Microsoft Application User Assigned Identity for the Bot Channels Registration. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> microsoftAppUserAssignedIdentityId;
+
   /// Specifies the name of the Bot Channels Registration. Changing this forces a new resource to be created. Must be globally unique.
   late final pulumi.Output<String> name;
+
   /// Is the Bot Channels Registration in an isolated network?
   late final pulumi.Output<bool?> publicNetworkAccessEnabled;
+
   /// The name of the resource group in which to create the Bot Channels Registration. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The SKU of the Bot Channels Registration. Valid values include `F0` or `S1`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> sku;
+
   /// Is the streaming endpoint enabled for the Bot Channels Registration. Defaults to `false`.
   late final pulumi.Output<bool?> streamingEndpointEnabled;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -276,17 +295,24 @@ class ChannelsRegistration extends pulumi.CustomResource {
     ChannelsRegistrationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelsRegistration:ChannelsRegistration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['developerAppInsightsApiKey'],
-        ) {
+         'azure:bot/channelsRegistration:ChannelsRegistration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['developerAppInsightsApiKey'],
+       ) {
     cmkKeyVaultUrl = registerOutput<String?>('cmkKeyVaultUrl');
     description = registerOutput<String?>('description');
-    developerAppInsightsApiKey = registerOutput<String?>('developerAppInsightsApiKey', isSecret: true);
-    developerAppInsightsApplicationId = registerOutput<String?>('developerAppInsightsApplicationId');
-    developerAppInsightsKey = registerOutput<String?>('developerAppInsightsKey');
+    developerAppInsightsApiKey = registerOutput<String?>(
+      'developerAppInsightsApiKey',
+      isSecret: true,
+    );
+    developerAppInsightsApplicationId = registerOutput<String?>(
+      'developerAppInsightsApplicationId',
+    );
+    developerAppInsightsKey = registerOutput<String?>(
+      'developerAppInsightsKey',
+    );
     displayName = registerOutput<String>('displayName');
     endpoint = registerOutput<String?>('endpoint');
     iconUrl = registerOutput<String?>('iconUrl');
@@ -294,13 +320,25 @@ class ChannelsRegistration extends pulumi.CustomResource {
     microsoftAppId = registerOutput<String>('microsoftAppId');
     microsoftAppTenantId = registerOutput<String?>('microsoftAppTenantId');
     microsoftAppType = registerOutput<String>('microsoftAppType');
-    microsoftAppUserAssignedIdentityId = registerOutput<String?>('microsoftAppUserAssignedIdentityId');
+    microsoftAppUserAssignedIdentityId = registerOutput<String?>(
+      'microsoftAppUserAssignedIdentityId',
+    );
     this.name = registerOutput<String>('name');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sku = registerOutput<String>('sku');
-    streamingEndpointEnabled = registerOutput<bool?>('streamingEndpointEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    streamingEndpointEnabled = registerOutput<bool?>(
+      'streamingEndpointEnabled',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ChannelsRegistration] resource's state with the given [name] and [id].
@@ -322,16 +360,23 @@ class ChannelsRegistration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelsRegistration:ChannelsRegistration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:bot/channelsRegistration:ChannelsRegistration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cmkKeyVaultUrl = registerOutput<String?>('cmkKeyVaultUrl');
     description = registerOutput<String?>('description');
-    developerAppInsightsApiKey = registerOutput<String?>('developerAppInsightsApiKey', isSecret: true);
-    developerAppInsightsApplicationId = registerOutput<String?>('developerAppInsightsApplicationId');
-    developerAppInsightsKey = registerOutput<String?>('developerAppInsightsKey');
+    developerAppInsightsApiKey = registerOutput<String?>(
+      'developerAppInsightsApiKey',
+      isSecret: true,
+    );
+    developerAppInsightsApplicationId = registerOutput<String?>(
+      'developerAppInsightsApplicationId',
+    );
+    developerAppInsightsKey = registerOutput<String?>(
+      'developerAppInsightsKey',
+    );
     displayName = registerOutput<String>('displayName');
     endpoint = registerOutput<String?>('endpoint');
     iconUrl = registerOutput<String?>('iconUrl');
@@ -339,13 +384,25 @@ class ChannelsRegistration extends pulumi.CustomResource {
     microsoftAppId = registerOutput<String>('microsoftAppId');
     microsoftAppTenantId = registerOutput<String?>('microsoftAppTenantId');
     microsoftAppType = registerOutput<String>('microsoftAppType');
-    microsoftAppUserAssignedIdentityId = registerOutput<String?>('microsoftAppUserAssignedIdentityId');
+    microsoftAppUserAssignedIdentityId = registerOutput<String?>(
+      'microsoftAppUserAssignedIdentityId',
+    );
     this.name = registerOutput<String>('name');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sku = registerOutput<String>('sku');
-    streamingEndpointEnabled = registerOutput<bool?>('streamingEndpointEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    streamingEndpointEnabled = registerOutput<bool?>(
+      'streamingEndpointEnabled',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ChannelsRegistration] resource.
@@ -355,14 +412,21 @@ class ChannelsRegistration extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['developerAppInsightsApiKey'],
+        additionalSecretOutputs: const ['developerAppInsightsApiKey'],
         isResourceReference: true,
       ) {
     cmkKeyVaultUrl = registerOutput<String?>('cmkKeyVaultUrl');
     description = registerOutput<String?>('description');
-    developerAppInsightsApiKey = registerOutput<String?>('developerAppInsightsApiKey', isSecret: true);
-    developerAppInsightsApplicationId = registerOutput<String?>('developerAppInsightsApplicationId');
-    developerAppInsightsKey = registerOutput<String?>('developerAppInsightsKey');
+    developerAppInsightsApiKey = registerOutput<String?>(
+      'developerAppInsightsApiKey',
+      isSecret: true,
+    );
+    developerAppInsightsApplicationId = registerOutput<String?>(
+      'developerAppInsightsApplicationId',
+    );
+    developerAppInsightsKey = registerOutput<String?>(
+      'developerAppInsightsKey',
+    );
     displayName = registerOutput<String>('displayName');
     endpoint = registerOutput<String?>('endpoint');
     iconUrl = registerOutput<String?>('iconUrl');
@@ -370,12 +434,24 @@ class ChannelsRegistration extends pulumi.CustomResource {
     microsoftAppId = registerOutput<String>('microsoftAppId');
     microsoftAppTenantId = registerOutput<String?>('microsoftAppTenantId');
     microsoftAppType = registerOutput<String>('microsoftAppType');
-    microsoftAppUserAssignedIdentityId = registerOutput<String?>('microsoftAppUserAssignedIdentityId');
-    this.name = registerOutput<String>('name');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    microsoftAppUserAssignedIdentityId = registerOutput<String?>(
+      'microsoftAppUserAssignedIdentityId',
+    );
+    name = registerOutput<String>('name');
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     sku = registerOutput<String>('sku');
-    streamingEndpointEnabled = registerOutput<bool?>('streamingEndpointEnabled');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    streamingEndpointEnabled = registerOutput<bool?>(
+      'streamingEndpointEnabled',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

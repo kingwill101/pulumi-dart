@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'namespace_topic_args.dart';
 import 'namespace_topic_state.dart';
 
@@ -229,8 +230,10 @@ import 'namespace_topic_state.dart';
 class NamespaceTopic extends pulumi.CustomResource {
   /// Event retention for the namespace topic expressed in days. Defaults to `7`.
   late final pulumi.Output<int?> eventRetentionInDays;
+
   /// The ID of the Event Grid Namespace. Changing this forces a new resource to be created.
   late final pulumi.Output<String> eventgridNamespaceId;
+
   /// The name which should be used for this Event Grid Namespace Topic. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
 
@@ -243,11 +246,11 @@ class NamespaceTopic extends pulumi.CustomResource {
     NamespaceTopicArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventgrid/namespaceTopic:NamespaceTopic',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:eventgrid/namespaceTopic:NamespaceTopic',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     eventRetentionInDays = registerOutput<int?>('eventRetentionInDays');
     eventgridNamespaceId = registerOutput<String>('eventgridNamespaceId');
     this.name = registerOutput<String>('name');
@@ -272,11 +275,11 @@ class NamespaceTopic extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventgrid/namespaceTopic:NamespaceTopic',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:eventgrid/namespaceTopic:NamespaceTopic',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     eventRetentionInDays = registerOutput<int?>('eventRetentionInDays');
     eventgridNamespaceId = registerOutput<String>('eventgridNamespaceId');
     this.name = registerOutput<String>('name');
@@ -293,6 +296,6 @@ class NamespaceTopic extends pulumi.CustomResource {
       ) {
     eventRetentionInDays = registerOutput<int?>('eventRetentionInDays');
     eventgridNamespaceId = registerOutput<String>('eventgridNamespaceId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

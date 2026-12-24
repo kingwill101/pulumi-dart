@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_brand_args.dart';
 import 'get_brand_result.dart';
 import 'get_dest_group_args.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetBrandResult> getBrandOutput(
   GetBrandArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iap/v1:getBrand',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBrandResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iap/v1:getBrand',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBrandResult.fromMap);
 }
 
 /// Retrieves an existing TunnelDestGroup.
@@ -57,11 +60,13 @@ pulumi.Output<GetDestGroupResult> getDestGroupOutput(
   GetDestGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iap/v1:getDestGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDestGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iap/v1:getDestGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDestGroupResult.fromMap);
 }
 
 /// Retrieves an Identity Aware Proxy (IAP) OAuth client. Requires that the client is owned by IAP.
@@ -80,15 +85,18 @@ Future<GetIdentityAwareProxyClientResult> getIdentityAwareProxyClient(
   return GetIdentityAwareProxyClientResult.fromMap(result);
 }
 
-pulumi.Output<GetIdentityAwareProxyClientResult> getIdentityAwareProxyClientOutput(
+pulumi.Output<GetIdentityAwareProxyClientResult>
+getIdentityAwareProxyClientOutput(
   GetIdentityAwareProxyClientArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iap/v1:getIdentityAwareProxyClient',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIdentityAwareProxyClientResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iap/v1:getIdentityAwareProxyClient',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIdentityAwareProxyClientResult.fromMap);
 }
 
 /// Gets the access control policy for an Identity-Aware Proxy protected resource. More information about managing access via IAP can be found at: https://cloud.google.com/iap/docs/managing-access#managing_access_via_the_api
@@ -111,11 +119,13 @@ pulumi.Output<GetV1IamPolicyResult> getV1IamPolicyOutput(
   GetV1IamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iap/v1:getV1IamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetV1IamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iap/v1:getV1IamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetV1IamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for an Identity-Aware Proxy protected resource. More information about managing access via IAP can be found at: https://cloud.google.com/iap/docs/managing-access#managing_access_via_the_api
@@ -138,9 +148,11 @@ pulumi.Output<GetV1beta1IamPolicyResult> getV1beta1IamPolicyOutput(
   GetV1beta1IamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:iap/v1beta1:getV1beta1IamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetV1beta1IamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:iap/v1beta1:getV1beta1IamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetV1beta1IamPolicyResult.fromMap);
 }

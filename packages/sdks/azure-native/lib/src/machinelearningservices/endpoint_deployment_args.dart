@@ -6,31 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EndpointDeployment.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_endpoint_deployment_args_doc}
-class EndpointDeploymentArgs {
+class const EndpointDeploymentArgs({
   /// Name of the deployment resource
-  final pulumi.Input<String?>? deploymentName;
+  final pulumi.Input<String?>? deploymentName,
+
   /// Name of the endpoint resource.
-  final pulumi.Input<String> endpointName;
-  final pulumi.Input<dynamic> properties;
+  required final pulumi.Input<String> endpointName,
+  required final pulumi.Input<dynamic> properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Azure Machine Learning Workspace Name
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [EndpointDeploymentArgs].
-  /// [deploymentName] Name of the deployment resource
-  /// [endpointName] Name of the endpoint resource.
-  /// [properties] Required.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] Azure Machine Learning Workspace Name
-  const EndpointDeploymentArgs({
-    this.deploymentName,
-    required this.endpointName,
-    required this.properties,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deploymentName': ?deploymentName,
@@ -41,13 +30,25 @@ class EndpointDeploymentArgs {
     };
   }
 
-  factory EndpointDeploymentArgs.fromMap(Map<String, dynamic> map) {
-    return EndpointDeploymentArgs(
-      deploymentName: (() { final guardedValue = map['deploymentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpointName: pulumi.Input.fromValue(map['endpointName'] as String),
-      properties: pulumi.Input.fromValue(map['properties']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentName: pulumi.decodeOptionalInput(
+        map['deploymentName'],
+        pulumi.decodeString,
+      ),
+      endpointName: pulumi.decodeInput(
+        map['endpointName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeInput(map['properties'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

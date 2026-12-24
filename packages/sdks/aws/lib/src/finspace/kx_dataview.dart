@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'kx_dataview_args.dart';
 import 'kx_dataview_segment_configuration.dart';
 import 'kx_dataview_state.dart';
@@ -233,38 +234,55 @@ import 'kx_dataview_state.dart';
 class KxDataview extends pulumi.CustomResource {
   /// ARN identifier of the KX dataview.
   late final pulumi.Output<String> arn;
+
   /// Whether to apply all the future additions and corrections automatically to the dataview when you ingest new changesets. Defaults to `false`.
   late final pulumi.Output<bool> autoUpdate;
+
   /// Identifier of the availability zones. If attaching a volume, the volume must be in the same availability zone as the dataview that you are attaching to.
   late final pulumi.Output<String?> availabilityZoneId;
+
   /// Number of availability zones you want to assign per cluster. Valid values are `SINGLE` (assigns one availability zone per cluster) and `MULTI` (assigns all the availability zones per cluster).
   late final pulumi.Output<String> azMode;
+
   /// Unique identifier of the changeset of the database that you want to use to ingest data.
   late final pulumi.Output<String?> changesetId;
+
   /// Timestamp at which the dataview was created in FinSpace. Value determined as epoch time in milliseconds. For example, the value for Monday, November 1, 2021 12:00:00 PM UTC is specified as 1635768000000.
   late final pulumi.Output<String> createdTimestamp;
+
   /// Name of the database where you want to create a dataview.
   late final pulumi.Output<String> databaseName;
+
   /// Description for the dataview.
   late final pulumi.Output<String?> description;
+
   /// Unique identifier for the KX environment.
   late final pulumi.Output<String> environmentId;
+
   /// Last time that the dataview was updated in FinSpace. The value is determined as epoch time in milliseconds. For example, the value for Monday, November 1, 2021 12:00:00 PM UTC is specified as 1635768000000.
   late final pulumi.Output<String> lastModifiedTimestamp;
+
   /// Unique identifier for the dataview.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Whether to make the dataview writable to perform database maintenance. You cannot create partial writable dataviews; you must provide the entire database path and cannot perform updates, so `autoUpdate` must be `false` when `readWrite` is `true`. You must also use a unique volume, and once a dataview is writable you cannot change it to read-only.
   late final pulumi.Output<bool?> readWrite;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration that contains the database path of the data that you want to place on each selected volume. Each segment must have a unique database path for each volume. If you do not explicitly specify any database path for a volume, they are accessible from the cluster through the default S3/object store segment. See `segmentConfigurations` below.
-  late final pulumi.Output<List<KxDataviewSegmentConfiguration>?> segmentConfigurations;
+  late final pulumi.Output<List<KxDataviewSegmentConfiguration>?>
+  segmentConfigurations;
+
   /// Status of the dataview.
   late final pulumi.Output<String> status;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -277,11 +295,11 @@ class KxDataview extends pulumi.CustomResource {
     KxDataviewArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:finspace/kxDataview:KxDataview',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:finspace/kxDataview:KxDataview',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     autoUpdate = registerOutput<bool>('autoUpdate');
     availabilityZoneId = registerOutput<String?>('availabilityZoneId');
@@ -295,10 +313,32 @@ class KxDataview extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     readWrite = registerOutput<bool?>('readWrite');
     region = registerOutput<String>('region');
-    segmentConfigurations = registerOutput<List<KxDataviewSegmentConfiguration>?>('segmentConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KxDataviewSegmentConfiguration>(guardedValue, (value) => KxDataviewSegmentConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    segmentConfigurations =
+        registerOutput<List<KxDataviewSegmentConfiguration>?>(
+          'segmentConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              KxDataviewSegmentConfiguration.fromMap,
+            ),
+          ),
+        );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [KxDataview] resource's state with the given [name] and [id].
@@ -320,11 +360,11 @@ class KxDataview extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:finspace/kxDataview:KxDataview',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:finspace/kxDataview:KxDataview',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     autoUpdate = registerOutput<bool>('autoUpdate');
     availabilityZoneId = registerOutput<String?>('availabilityZoneId');
@@ -338,10 +378,32 @@ class KxDataview extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     readWrite = registerOutput<bool?>('readWrite');
     region = registerOutput<String>('region');
-    segmentConfigurations = registerOutput<List<KxDataviewSegmentConfiguration>?>('segmentConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KxDataviewSegmentConfiguration>(guardedValue, (value) => KxDataviewSegmentConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    segmentConfigurations =
+        registerOutput<List<KxDataviewSegmentConfiguration>?>(
+          'segmentConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              KxDataviewSegmentConfiguration.fromMap,
+            ),
+          ),
+        );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [KxDataview] resource.
@@ -363,12 +425,34 @@ class KxDataview extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     environmentId = registerOutput<String>('environmentId');
     lastModifiedTimestamp = registerOutput<String>('lastModifiedTimestamp');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     readWrite = registerOutput<bool?>('readWrite');
     region = registerOutput<String>('region');
-    segmentConfigurations = registerOutput<List<KxDataviewSegmentConfiguration>?>('segmentConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KxDataviewSegmentConfiguration>(guardedValue, (value) => KxDataviewSegmentConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    segmentConfigurations =
+        registerOutput<List<KxDataviewSegmentConfiguration>?>(
+          'segmentConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              KxDataviewSegmentConfiguration.fromMap,
+            ),
+          ),
+        );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

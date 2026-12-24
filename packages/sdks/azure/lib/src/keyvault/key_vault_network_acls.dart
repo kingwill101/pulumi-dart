@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KeyVaultNetworkAcls {
+class const KeyVaultNetworkAcls({
   /// Specifies which traffic can bypass the network rules. Possible values are `AzureServices` and `None`.
-  final pulumi.Input<String> bypass;
+  required final pulumi.Input<String> bypass,
+
   /// The Default Action to use when no rules match from `ipRules` / `virtualNetworkSubnetIds`. Possible values are `Allow` and `Deny`.
-  final pulumi.Input<String> defaultAction;
+  required final pulumi.Input<String> defaultAction,
+
   /// One or more IP Addresses, or CIDR Blocks which should be able to access the Key Vault.
-  final pulumi.Input<List<String>?>? ipRules;
+  final pulumi.Input<List<String>?>? ipRules,
+
   /// One or more Subnet IDs which should be able to access this Key Vault.
-  final pulumi.Input<List<String>?>? virtualNetworkSubnetIds;
-
-  /// Creates a new [KeyVaultNetworkAcls].
-  /// [bypass] Specifies which traffic can bypass the network rules. Possible values are `AzureServices` and `None`.
-  /// [defaultAction] The Default Action to use when no rules match from `ipRules` / `virtualNetworkSubnetIds`. Possible values are `Allow` and `Deny`.
-  /// [ipRules] One or more IP Addresses, or CIDR Blocks which should be able to access the Key Vault.
-  /// [virtualNetworkSubnetIds] One or more Subnet IDs which should be able to access this Key Vault.
-  const KeyVaultNetworkAcls({
-    required this.bypass,
-    required this.defaultAction,
-    this.ipRules,
-    this.virtualNetworkSubnetIds,
-  });
-
+  final pulumi.Input<List<String>?>? virtualNetworkSubnetIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bypass': bypass,
@@ -33,12 +24,21 @@ class KeyVaultNetworkAcls {
     };
   }
 
-  factory KeyVaultNetworkAcls.fromMap(Map<String, dynamic> map) {
-    return KeyVaultNetworkAcls(
-      bypass: pulumi.Input.fromValue(map['bypass'] as String),
-      defaultAction: pulumi.Input.fromValue(map['defaultAction'] as String),
-      ipRules: (() { final guardedValue = map['ipRules']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      virtualNetworkSubnetIds: (() { final guardedValue = map['virtualNetworkSubnetIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bypass: pulumi.decodeInput(map['bypass'], pulumi.decodeString),
+      defaultAction: pulumi.decodeInput(
+        map['defaultAction'],
+        pulumi.decodeString,
+      ),
+      ipRules: pulumi.decodeOptionalInput(
+        map['ipRules'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      virtualNetworkSubnetIds: pulumi.decodeOptionalInput(
+        map['virtualNetworkSubnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

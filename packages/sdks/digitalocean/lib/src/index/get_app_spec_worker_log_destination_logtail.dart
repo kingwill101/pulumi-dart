@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAppSpecWorkerLogDestinationLogtail {
+class const GetAppSpecWorkerLogDestinationLogtail({
   /// Logtail token.
-  final pulumi.Input<String> token;
-
-  /// Creates a new [GetAppSpecWorkerLogDestinationLogtail].
-  /// [token] Logtail token.
-  const GetAppSpecWorkerLogDestinationLogtail({
-    required this.token,
-  });
-
+  required final pulumi.Input<String> token,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'token': token,
-    };
+    return <String, dynamic>{'token': token};
   }
 
-  factory GetAppSpecWorkerLogDestinationLogtail.fromMap(Map<String, dynamic> map) {
-    return GetAppSpecWorkerLogDestinationLogtail(
-      token: pulumi.Input.fromValue(map['token'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(token: pulumi.decodeInput(map['token'], pulumi.decodeString));
   }
 }

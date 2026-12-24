@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Ad break.
-class AdBreakResponse {
+class const AdBreakResponse({
   /// Start time in seconds for the ad break, relative to the output file timeline. The default is `0s`.
-  final pulumi.Input<String> startTimeOffset;
-
-  /// Creates a new [AdBreakResponse].
-  /// [startTimeOffset] Start time in seconds for the ad break, relative to the output file timeline. The default is `0s`.
-  const AdBreakResponse({
-    required this.startTimeOffset,
-  });
-
+  required final pulumi.Input<String> startTimeOffset,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'startTimeOffset': startTimeOffset,
-    };
+    return <String, dynamic>{'startTimeOffset': startTimeOffset};
   }
 
-  factory AdBreakResponse.fromMap(Map<String, dynamic> map) {
-    return AdBreakResponse(
-      startTimeOffset: pulumi.Input.fromValue(map['startTimeOffset'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      startTimeOffset: pulumi.decodeInput(
+        map['startTimeOffset'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

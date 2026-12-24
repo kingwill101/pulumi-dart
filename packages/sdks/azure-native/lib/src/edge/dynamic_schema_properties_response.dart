@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DynamicSchema Properties
-class DynamicSchemaPropertiesResponse {
+class const DynamicSchemaPropertiesResponse({
   /// Type of configuration model
-  final pulumi.Input<String> configurationModel;
+  required final pulumi.Input<String> configurationModel,
+
   /// Type of configuration
-  final pulumi.Input<String> configurationType;
+  required final pulumi.Input<String> configurationType,
+
   /// Provisioning state of resource
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [DynamicSchemaPropertiesResponse].
-  /// [configurationModel] Type of configuration model
-  /// [configurationType] Type of configuration
-  /// [provisioningState] Provisioning state of resource
-  const DynamicSchemaPropertiesResponse({
-    required this.configurationModel,
-    required this.configurationType,
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationModel': configurationModel,
@@ -29,11 +21,20 @@ class DynamicSchemaPropertiesResponse {
     };
   }
 
-  factory DynamicSchemaPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return DynamicSchemaPropertiesResponse(
-      configurationModel: pulumi.Input.fromValue(map['configurationModel'] as String),
-      configurationType: pulumi.Input.fromValue(map['configurationType'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationModel: pulumi.decodeInput(
+        map['configurationModel'],
+        pulumi.decodeString,
+      ),
+      configurationType: pulumi.decodeInput(
+        map['configurationType'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

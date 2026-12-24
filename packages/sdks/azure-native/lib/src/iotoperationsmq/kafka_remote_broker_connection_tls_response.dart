@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Kafka RemoteBrokerConnection TLS details
-class KafkaRemoteBrokerConnectionTlsResponse {
+class const KafkaRemoteBrokerConnectionTlsResponse({
   /// Tls Enabled on Remote Broker Connection.
-  final pulumi.Input<bool> tlsEnabled;
+  required final pulumi.Input<bool> tlsEnabled,
+
   /// Trusted CA certificate name for Remote Broker.
-  final pulumi.Input<String?>? trustedCaCertificateConfigMap;
-
-  /// Creates a new [KafkaRemoteBrokerConnectionTlsResponse].
-  /// [tlsEnabled] Tls Enabled on Remote Broker Connection.
-  /// [trustedCaCertificateConfigMap] Trusted CA certificate name for Remote Broker.
-  const KafkaRemoteBrokerConnectionTlsResponse({
-    required this.tlsEnabled,
-    this.trustedCaCertificateConfigMap,
-  });
-
+  final pulumi.Input<String?>? trustedCaCertificateConfigMap,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'tlsEnabled': tlsEnabled,
@@ -24,10 +17,13 @@ class KafkaRemoteBrokerConnectionTlsResponse {
     };
   }
 
-  factory KafkaRemoteBrokerConnectionTlsResponse.fromMap(Map<String, dynamic> map) {
-    return KafkaRemoteBrokerConnectionTlsResponse(
-      tlsEnabled: pulumi.Input.fromValue(map['tlsEnabled'] as bool),
-      trustedCaCertificateConfigMap: (() { final guardedValue = map['trustedCaCertificateConfigMap']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tlsEnabled: pulumi.decodeInput(map['tlsEnabled'], pulumi.decodeBool),
+      trustedCaCertificateConfigMap: pulumi.decodeOptionalInput(
+        map['trustedCaCertificateConfigMap'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

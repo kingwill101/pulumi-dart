@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetManagedDevOpsPoolVirtualMachineScaleSetFabricSecurityKeyVaultManagement {
+class const GetManagedDevOpsPoolVirtualMachineScaleSetFabricSecurityKeyVaultManagement({
   /// The location where the certificates are stored.
-  final pulumi.Input<String> certificateStoreLocation;
+  required final pulumi.Input<String> certificateStoreLocation,
+
   /// The certificate store name.
-  final pulumi.Input<String> certificateStoreName;
+  required final pulumi.Input<String> certificateStoreName,
+
   /// Whether the keys of the certificates are exportable.
-  final pulumi.Input<bool> keyExportEnabled;
+  required final pulumi.Input<bool> keyExportEnabled,
+
   /// A list of certificates installed on the machines in the Managed DevOps Pool.
-  final pulumi.Input<List<String>> keyVaultCertificateIds;
-
-  /// Creates a new [GetManagedDevOpsPoolVirtualMachineScaleSetFabricSecurityKeyVaultManagement].
-  /// [certificateStoreLocation] The location where the certificates are stored.
-  /// [certificateStoreName] The certificate store name.
-  /// [keyExportEnabled] Whether the keys of the certificates are exportable.
-  /// [keyVaultCertificateIds] A list of certificates installed on the machines in the Managed DevOps Pool.
-  const GetManagedDevOpsPoolVirtualMachineScaleSetFabricSecurityKeyVaultManagement({
-    required this.certificateStoreLocation,
-    required this.certificateStoreName,
-    required this.keyExportEnabled,
-    required this.keyVaultCertificateIds,
-  });
-
+  required final pulumi.Input<List<String>> keyVaultCertificateIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateStoreLocation': certificateStoreLocation,
@@ -33,12 +24,24 @@ class GetManagedDevOpsPoolVirtualMachineScaleSetFabricSecurityKeyVaultManagement
     };
   }
 
-  factory GetManagedDevOpsPoolVirtualMachineScaleSetFabricSecurityKeyVaultManagement.fromMap(Map<String, dynamic> map) {
-    return GetManagedDevOpsPoolVirtualMachineScaleSetFabricSecurityKeyVaultManagement(
-      certificateStoreLocation: pulumi.Input.fromValue(map['certificateStoreLocation'] as String),
-      certificateStoreName: pulumi.Input.fromValue(map['certificateStoreName'] as String),
-      keyExportEnabled: pulumi.Input.fromValue(map['keyExportEnabled'] as bool),
-      keyVaultCertificateIds: pulumi.Input.fromValue((map['keyVaultCertificateIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateStoreLocation: pulumi.decodeInput(
+        map['certificateStoreLocation'],
+        pulumi.decodeString,
+      ),
+      certificateStoreName: pulumi.decodeInput(
+        map['certificateStoreName'],
+        pulumi.decodeString,
+      ),
+      keyExportEnabled: pulumi.decodeInput(
+        map['keyExportEnabled'],
+        pulumi.decodeBool,
+      ),
+      keyVaultCertificateIds: pulumi.decodeInput(
+        map['keyVaultCertificateIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates the type of index.
-enum IndexKind implements pulumi.PulumiEnum<String> {
+enum IndexKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueHash("Hash"),
   valueRange("Range"),
   valueSpatial("Spatial");
 
-  const IndexKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IndexKind fromValue(String value) {
-    for (final item in IndexKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IndexKind value: $value');
-  }
+  static IndexKind fromValue(String value) => switch (value) {
+    "Hash" => .valueHash,
+    "Range" => .valueRange,
+    "Spatial" => .valueSpatial,
+    _ => throw ArgumentError('Unknown IndexKind value: $value'),
+  };
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkflowConcurrency {
+class const WorkflowConcurrency({
   /// Maximum number of instances of this workflow that can run concurrently. Additional instances are queued and started as running instances complete. Must not exceed the account concurrency limit.
-  final pulumi.Input<int?>? limit;
-
-  /// Creates a new [WorkflowConcurrency].
-  /// [limit] Maximum number of instances of this workflow that can run concurrently. Additional instances are queued and started as running instances complete. Must not exceed the account concurrency limit.
-  const WorkflowConcurrency({
-    this.limit,
-  });
-
+  final pulumi.Input<int?>? limit,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'limit': ?limit,
-    };
+    return <String, dynamic>{'limit': ?limit};
   }
 
-  factory WorkflowConcurrency.fromMap(Map<String, dynamic> map) {
-    return WorkflowConcurrency(
-      limit: (() { final guardedValue = map['limit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      limit: pulumi.decodeOptionalInput(map['limit'], pulumi.decodeInt),
     );
   }
 }

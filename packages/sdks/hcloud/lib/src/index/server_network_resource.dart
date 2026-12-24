@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'server_network_args.dart';
 import 'server_network_state.dart';
 
@@ -288,14 +289,19 @@ import 'server_network_state.dart';
 class ServerNetworkResource extends pulumi.CustomResource {
   /// Additional IPs to assign to the Server.
   late final pulumi.Output<List<String>> aliasIps;
+
   /// IP to assign to the Server.
   late final pulumi.Output<String> ip;
+
   /// MAC address of the Server on the Network.
   late final pulumi.Output<String> macAddress;
+
   /// ID of the Network to attach the Server to. Using `subnetId` is preferred. Required if `subnetId` is not set. If `subnetId` or `ip` are not set, the Server will be attached to the last subnet (ordered by `ipRange`).
   late final pulumi.Output<int> networkId;
+
   /// ID of the Server.
   late final pulumi.Output<int> serverId;
+
   /// ID of the Subnet to attach the Server to. Required if `networkId` is not set.
   late final pulumi.Output<String?> subnetId;
 
@@ -308,12 +314,18 @@ class ServerNetworkResource extends pulumi.CustomResource {
     ServerNetworkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/serverNetwork:ServerNetwork',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-        ) {
-    aliasIps = registerOutput<List<String>>('aliasIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'hcloud:index/serverNetwork:ServerNetwork',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+       ) {
+    aliasIps = registerOutput<List<String>>(
+      'aliasIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ip = registerOutput<String>('ip');
     macAddress = registerOutput<String>('macAddress');
     networkId = registerOutput<int>('networkId');
@@ -340,12 +352,18 @@ class ServerNetworkResource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/serverNetwork:ServerNetwork',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    aliasIps = registerOutput<List<String>>('aliasIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'hcloud:index/serverNetwork:ServerNetwork',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    aliasIps = registerOutput<List<String>>(
+      'aliasIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ip = registerOutput<String>('ip');
     macAddress = registerOutput<String>('macAddress');
     networkId = registerOutput<int>('networkId');
@@ -362,7 +380,13 @@ class ServerNetworkResource extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    aliasIps = registerOutput<List<String>>('aliasIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    aliasIps = registerOutput<List<String>>(
+      'aliasIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ip = registerOutput<String>('ip');
     macAddress = registerOutput<String>('macAddress');
     networkId = registerOutput<int>('networkId');

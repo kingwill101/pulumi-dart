@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KubernetesClusterAmdGpuDraDriver {
+class const KubernetesClusterAmdGpuDraDriver({
   /// Boolean flag whether the component should be enabled or not.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [KubernetesClusterAmdGpuDraDriver].
-  /// [enabled] Boolean flag whether the component should be enabled or not.
-  const KubernetesClusterAmdGpuDraDriver({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory KubernetesClusterAmdGpuDraDriver.fromMap(Map<String, dynamic> map) {
-    return KubernetesClusterAmdGpuDraDriver(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

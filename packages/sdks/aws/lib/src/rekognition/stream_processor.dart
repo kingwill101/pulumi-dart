@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'stream_processor_args.dart';
 import 'stream_processor_data_sharing_preference.dart';
 import 'stream_processor_input.dart';
@@ -1588,32 +1589,48 @@ import 'stream_processor_timeouts.dart';
 class StreamProcessor extends pulumi.CustomResource {
   /// ARN of the Stream Processor.
   late final pulumi.Output<String> arn;
+
   /// See `dataSharingPreference`.
-  late final pulumi.Output<StreamProcessorDataSharingPreference?> dataSharingPreference;
+  late final pulumi.Output<StreamProcessorDataSharingPreference?>
+  dataSharingPreference;
+
   /// Input video stream. See `input`.
   late final pulumi.Output<StreamProcessorInput> input;
+
   /// Optional parameter for label detection stream processors.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// Name of the Stream Processor.
   late final pulumi.Output<String> name;
+
   /// Amazon Simple Notification Service topic to which Amazon Rekognition publishes the completion status. See `notificationChannel`.
-  late final pulumi.Output<StreamProcessorNotificationChannel?> notificationChannel;
+  late final pulumi.Output<StreamProcessorNotificationChannel?>
+  notificationChannel;
+
   /// Kinesis data stream stream or Amazon S3 bucket location to which Amazon Rekognition Video puts the analysis results. See `output`.
   late final pulumi.Output<StreamProcessorOutput> output;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Locations in the frames where Amazon Rekognition checks for objects or people. See `regionsOfInterest`.
-  late final pulumi.Output<List<StreamProcessorRegionsOfInterest>?> regionsOfInterests;
+  late final pulumi.Output<List<StreamProcessorRegionsOfInterest>?>
+  regionsOfInterests;
+
   /// Amazon Resource Number (ARN) of the IAM role that allows access to the stream processor. The IAM role provides Rekognition read permissions for a Kinesis stream. It also provides write permissions to an Amazon S3 bucket and Amazon Simple Notification Service topic for a label detection stream processor. This is required for both face search and label detection stream processors.
   late final pulumi.Output<String> roleArn;
+
   /// Input parameters used in a streaming video analyzed by a stream processor. See `settings`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<StreamProcessorSettings> settings;
+
   /// (**Deprecated**) ARN of the Stream Processor. Use `arn` instead.
   late final pulumi.Output<String> streamProcessorArn;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<StreamProcessorTimeouts?> timeouts;
@@ -1627,26 +1644,77 @@ class StreamProcessor extends pulumi.CustomResource {
     StreamProcessorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rekognition/streamProcessor:StreamProcessor',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:rekognition/streamProcessor:StreamProcessor',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    dataSharingPreference = registerOutput<StreamProcessorDataSharingPreference?>('dataSharingPreference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorDataSharingPreference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    input = registerOutput<StreamProcessorInput>('input', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorInput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataSharingPreference =
+        registerOutput<StreamProcessorDataSharingPreference?>(
+          'dataSharingPreference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            StreamProcessorDataSharingPreference.fromMap,
+          ),
+        );
+    input = registerOutput<StreamProcessorInput>(
+      'input',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamProcessorInput.fromMap),
+    );
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     this.name = registerOutput<String>('name');
-    notificationChannel = registerOutput<StreamProcessorNotificationChannel?>('notificationChannel', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorNotificationChannel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    output = registerOutput<StreamProcessorOutput>('output', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorOutput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    notificationChannel = registerOutput<StreamProcessorNotificationChannel?>(
+      'notificationChannel',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StreamProcessorNotificationChannel.fromMap,
+      ),
+    );
+    output = registerOutput<StreamProcessorOutput>(
+      'output',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamProcessorOutput.fromMap),
+    );
     region = registerOutput<String>('region');
-    regionsOfInterests = registerOutput<List<StreamProcessorRegionsOfInterest>?>('regionsOfInterests', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StreamProcessorRegionsOfInterest>(guardedValue, (value) => StreamProcessorRegionsOfInterest.fromMap((value as Map).cast<String, dynamic>())); });
+    regionsOfInterests =
+        registerOutput<List<StreamProcessorRegionsOfInterest>?>(
+          'regionsOfInterests',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              StreamProcessorRegionsOfInterest.fromMap,
+            ),
+          ),
+        );
     roleArn = registerOutput<String>('roleArn');
-    settings = registerOutput<StreamProcessorSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<StreamProcessorSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamProcessorSettings.fromMap),
+    );
     streamProcessorArn = registerOutput<String>('streamProcessorArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<StreamProcessorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<StreamProcessorTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamProcessorTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [StreamProcessor] resource's state with the given [name] and [id].
@@ -1668,26 +1736,77 @@ class StreamProcessor extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rekognition/streamProcessor:StreamProcessor',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:rekognition/streamProcessor:StreamProcessor',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    dataSharingPreference = registerOutput<StreamProcessorDataSharingPreference?>('dataSharingPreference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorDataSharingPreference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    input = registerOutput<StreamProcessorInput>('input', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorInput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataSharingPreference =
+        registerOutput<StreamProcessorDataSharingPreference?>(
+          'dataSharingPreference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            StreamProcessorDataSharingPreference.fromMap,
+          ),
+        );
+    input = registerOutput<StreamProcessorInput>(
+      'input',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamProcessorInput.fromMap),
+    );
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     this.name = registerOutput<String>('name');
-    notificationChannel = registerOutput<StreamProcessorNotificationChannel?>('notificationChannel', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorNotificationChannel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    output = registerOutput<StreamProcessorOutput>('output', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorOutput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    notificationChannel = registerOutput<StreamProcessorNotificationChannel?>(
+      'notificationChannel',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StreamProcessorNotificationChannel.fromMap,
+      ),
+    );
+    output = registerOutput<StreamProcessorOutput>(
+      'output',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamProcessorOutput.fromMap),
+    );
     region = registerOutput<String>('region');
-    regionsOfInterests = registerOutput<List<StreamProcessorRegionsOfInterest>?>('regionsOfInterests', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StreamProcessorRegionsOfInterest>(guardedValue, (value) => StreamProcessorRegionsOfInterest.fromMap((value as Map).cast<String, dynamic>())); });
+    regionsOfInterests =
+        registerOutput<List<StreamProcessorRegionsOfInterest>?>(
+          'regionsOfInterests',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              StreamProcessorRegionsOfInterest.fromMap,
+            ),
+          ),
+        );
     roleArn = registerOutput<String>('roleArn');
-    settings = registerOutput<StreamProcessorSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<StreamProcessorSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamProcessorSettings.fromMap),
+    );
     streamProcessorArn = registerOutput<String>('streamProcessorArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<StreamProcessorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<StreamProcessorTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamProcessorTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [StreamProcessor] resource.
@@ -1700,19 +1819,70 @@ class StreamProcessor extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    dataSharingPreference = registerOutput<StreamProcessorDataSharingPreference?>('dataSharingPreference', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorDataSharingPreference.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    input = registerOutput<StreamProcessorInput>('input', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorInput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataSharingPreference =
+        registerOutput<StreamProcessorDataSharingPreference?>(
+          'dataSharingPreference',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            StreamProcessorDataSharingPreference.fromMap,
+          ),
+        );
+    input = registerOutput<StreamProcessorInput>(
+      'input',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamProcessorInput.fromMap),
+    );
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    this.name = registerOutput<String>('name');
-    notificationChannel = registerOutput<StreamProcessorNotificationChannel?>('notificationChannel', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorNotificationChannel.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    output = registerOutput<StreamProcessorOutput>('output', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorOutput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    notificationChannel = registerOutput<StreamProcessorNotificationChannel?>(
+      'notificationChannel',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StreamProcessorNotificationChannel.fromMap,
+      ),
+    );
+    output = registerOutput<StreamProcessorOutput>(
+      'output',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamProcessorOutput.fromMap),
+    );
     region = registerOutput<String>('region');
-    regionsOfInterests = registerOutput<List<StreamProcessorRegionsOfInterest>?>('regionsOfInterests', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StreamProcessorRegionsOfInterest>(guardedValue, (value) => StreamProcessorRegionsOfInterest.fromMap((value as Map).cast<String, dynamic>())); });
+    regionsOfInterests =
+        registerOutput<List<StreamProcessorRegionsOfInterest>?>(
+          'regionsOfInterests',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              StreamProcessorRegionsOfInterest.fromMap,
+            ),
+          ),
+        );
     roleArn = registerOutput<String>('roleArn');
-    settings = registerOutput<StreamProcessorSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<StreamProcessorSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamProcessorSettings.fromMap),
+    );
     streamProcessorArn = registerOutput<String>('streamProcessorArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<StreamProcessorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamProcessorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<StreamProcessorTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StreamProcessorTimeouts.fromMap),
+    );
   }
 }

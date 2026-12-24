@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Telemetry integration for the cluster.
-class ClusterTelemetryResponse {
+class const ClusterTelemetryResponse({
   /// Type of the integration.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ClusterTelemetryResponse].
-  /// [type] Type of the integration.
-  const ClusterTelemetryResponse({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory ClusterTelemetryResponse.fromMap(Map<String, dynamic> map) {
-    return ClusterTelemetryResponse(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

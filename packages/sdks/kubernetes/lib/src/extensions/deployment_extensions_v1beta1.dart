@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta.dart';
 import 'deployment_args.dart';
 import 'deployment_spec.dart';
@@ -30,12 +31,16 @@ import 'deployment_status.dart';
 class DeploymentExtensionsV1beta1 extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
+
   /// Standard object metadata.
   late final pulumi.Output<ObjectMeta> metadata;
+
   /// Specification of the desired behavior of the Deployment.
   late final pulumi.Output<DeploymentSpec> spec;
+
   /// Most recently observed status of the Deployment.
   late final pulumi.Output<DeploymentStatus?> status;
 
@@ -48,16 +53,27 @@ class DeploymentExtensionsV1beta1 extends pulumi.CustomResource {
     DeploymentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:extensions/v1beta1:Deployment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:extensions/v1beta1:Deployment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<DeploymentSpec>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<DeploymentStatus?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    spec = registerOutput<DeploymentSpec>(
+      'spec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentSpec.fromMap),
+    );
+    status = registerOutput<DeploymentStatus?>(
+      'status',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentStatus.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [DeploymentExtensionsV1beta1] resource.
@@ -71,8 +87,19 @@ class DeploymentExtensionsV1beta1 extends pulumi.CustomResource {
       ) {
     apiVersion = registerOutput<String>('apiVersion');
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ObjectMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<DeploymentSpec>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<DeploymentStatus?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ObjectMeta.fromMap),
+    );
+    spec = registerOutput<DeploymentSpec>(
+      'spec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentSpec.fromMap),
+    );
+    status = registerOutput<DeploymentStatus?>(
+      'status',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DeploymentStatus.fromMap),
+    );
   }
 }

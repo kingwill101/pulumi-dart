@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInvitation.
 /// {@endtemplate}
 /// {@macro pulumi_datashare_get_invitation_args_doc}
-class GetInvitationArgs {
+class const GetInvitationArgs({
   /// The name of the share account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the invitation.
-  final pulumi.Input<String> invitationName;
+  required final pulumi.Input<String> invitationName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the share.
-  final pulumi.Input<String> shareName;
-
-  /// Creates a new [GetInvitationArgs].
-  /// [accountName] The name of the share account.
-  /// [invitationName] The name of the invitation.
-  /// [resourceGroupName] The resource group name.
-  /// [shareName] The name of the share.
-  const GetInvitationArgs({
-    required this.accountName,
-    required this.invitationName,
-    required this.resourceGroupName,
-    required this.shareName,
-  });
-
+  required final pulumi.Input<String> shareName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -37,12 +28,18 @@ class GetInvitationArgs {
     };
   }
 
-  factory GetInvitationArgs.fromMap(Map<String, dynamic> map) {
-    return GetInvitationArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      invitationName: pulumi.Input.fromValue(map['invitationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      shareName: pulumi.Input.fromValue(map['shareName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      invitationName: pulumi.decodeInput(
+        map['invitationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      shareName: pulumi.decodeInput(map['shareName'], pulumi.decodeString),
     );
   }
 }

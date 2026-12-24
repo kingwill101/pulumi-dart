@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBucketIpFilterVpcNetworkSource {
+class const GetBucketIpFilterVpcNetworkSource({
   /// The list of public or private IPv4 and IPv6 CIDR ranges that can access the bucket.
-  final pulumi.Input<List<String>> allowedIpCidrRanges;
+  required final pulumi.Input<List<String>> allowedIpCidrRanges,
+
   /// Name of the network. Format: projects/{PROJECT_ID}/global/networks/{NETWORK_NAME}
-  final pulumi.Input<String> network;
-
-  /// Creates a new [GetBucketIpFilterVpcNetworkSource].
-  /// [allowedIpCidrRanges] The list of public or private IPv4 and IPv6 CIDR ranges that can access the bucket.
-  /// [network] Name of the network. Format: projects/{PROJECT_ID}/global/networks/{NETWORK_NAME}
-  const GetBucketIpFilterVpcNetworkSource({
-    required this.allowedIpCidrRanges,
-    required this.network,
-  });
-
+  required final pulumi.Input<String> network,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedIpCidrRanges': allowedIpCidrRanges,
@@ -23,10 +16,13 @@ class GetBucketIpFilterVpcNetworkSource {
     };
   }
 
-  factory GetBucketIpFilterVpcNetworkSource.fromMap(Map<String, dynamic> map) {
-    return GetBucketIpFilterVpcNetworkSource(
-      allowedIpCidrRanges: pulumi.Input.fromValue((map['allowedIpCidrRanges'] as List).cast<String>()),
-      network: pulumi.Input.fromValue(map['network'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedIpCidrRanges: pulumi.decodeInput(
+        map['allowedIpCidrRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      network: pulumi.decodeInput(map['network'], pulumi.decodeString),
     );
   }
 }

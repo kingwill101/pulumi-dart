@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Representation of a network edge location as per https://cloud.google.com/vpc/docs/edge-locations.
-class EdgeLocationResponse {
+class const EdgeLocationResponse({
   /// Name of the metropolitan area.
-  final pulumi.Input<String> metropolitanArea;
-
-  /// Creates a new [EdgeLocationResponse].
-  /// [metropolitanArea] Name of the metropolitan area.
-  const EdgeLocationResponse({
-    required this.metropolitanArea,
-  });
-
+  required final pulumi.Input<String> metropolitanArea,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'metropolitanArea': metropolitanArea,
-    };
+    return <String, dynamic>{'metropolitanArea': metropolitanArea};
   }
 
-  factory EdgeLocationResponse.fromMap(Map<String, dynamic> map) {
-    return EdgeLocationResponse(
-      metropolitanArea: pulumi.Input.fromValue(map['metropolitanArea'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metropolitanArea: pulumi.decodeInput(
+        map['metropolitanArea'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

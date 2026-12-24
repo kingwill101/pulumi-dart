@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServerDnsAlias.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_server_dns_alias_args_doc}
-class GetServerDnsAliasArgs {
+class const GetServerDnsAliasArgs({
   /// The name of the server dns alias.
-  final pulumi.Input<String> dnsAliasName;
+  required final pulumi.Input<String> dnsAliasName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server that the alias is pointing to.
-  final pulumi.Input<String> serverName;
-
-  /// Creates a new [GetServerDnsAliasArgs].
-  /// [dnsAliasName] The name of the server dns alias.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [serverName] The name of the server that the alias is pointing to.
-  const GetServerDnsAliasArgs({
-    required this.dnsAliasName,
-    required this.resourceGroupName,
-    required this.serverName,
-  });
-
+  required final pulumi.Input<String> serverName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsAliasName': dnsAliasName,
@@ -32,11 +24,17 @@ class GetServerDnsAliasArgs {
     };
   }
 
-  factory GetServerDnsAliasArgs.fromMap(Map<String, dynamic> map) {
-    return GetServerDnsAliasArgs(
-      dnsAliasName: pulumi.Input.fromValue(map['dnsAliasName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsAliasName: pulumi.decodeInput(
+        map['dnsAliasName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
     );
   }
 }

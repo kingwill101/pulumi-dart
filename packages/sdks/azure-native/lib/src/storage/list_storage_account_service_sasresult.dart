@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listStorageAccountServiceSAS.
-class ListStorageAccountServiceSASResult {
+class const ListStorageAccountServiceSASResult({
   /// List service SAS credentials of specific resource.
-  final String? serviceSasToken;
-
-  /// Creates a new [ListStorageAccountServiceSASResult].
-  /// [serviceSasToken] List service SAS credentials of specific resource.
-  const ListStorageAccountServiceSASResult({
-    this.serviceSasToken,
-  });
-
+  final String? serviceSasToken,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serviceSasToken': ?serviceSasToken,
-    };
+    return <String, dynamic>{'serviceSasToken': ?serviceSasToken};
   }
 
-  factory ListStorageAccountServiceSASResult.fromMap(Map<String, dynamic> map) {
-    return ListStorageAccountServiceSASResult(
-      serviceSasToken: (() { final guardedValue = map['serviceSasToken']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceSasToken: pulumi.decodeOptional(
+        map['serviceSasToken'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

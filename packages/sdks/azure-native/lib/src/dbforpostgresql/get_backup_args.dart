@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBackup.
 /// {@endtemplate}
 /// {@macro pulumi_dbforpostgresql_get_backup_args_doc}
-class GetBackupArgs {
+class const GetBackupArgs({
   /// Name of the backup.
-  final pulumi.Input<String> backupName;
+  required final pulumi.Input<String> backupName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
-
-  /// Creates a new [GetBackupArgs].
-  /// [backupName] Name of the backup.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serverName] The name of the server.
-  const GetBackupArgs({
-    required this.backupName,
-    required this.resourceGroupName,
-    required this.serverName,
-  });
-
+  required final pulumi.Input<String> serverName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupName': backupName,
@@ -32,11 +24,14 @@ class GetBackupArgs {
     };
   }
 
-  factory GetBackupArgs.fromMap(Map<String, dynamic> map) {
-    return GetBackupArgs(
-      backupName: pulumi.Input.fromValue(map['backupName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupName: pulumi.decodeInput(map['backupName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
     );
   }
 }

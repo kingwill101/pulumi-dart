@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// State of the Private Link Service connection.
-class RemotePrivateLinkServiceConnectionStateResponse {
+class const RemotePrivateLinkServiceConnectionStateResponse({
   /// Human-friendly description of required actions.
-  final pulumi.Input<String> actionsRequired;
+  required final pulumi.Input<String> actionsRequired,
+
   /// Human-friendly description.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// State of Private Link Connection.
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [RemotePrivateLinkServiceConnectionStateResponse].
-  /// [actionsRequired] Human-friendly description of required actions.
-  /// [description] Human-friendly description.
-  /// [status] State of Private Link Connection.
-  const RemotePrivateLinkServiceConnectionStateResponse({
-    required this.actionsRequired,
-    required this.description,
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionsRequired': actionsRequired,
@@ -29,11 +21,14 @@ class RemotePrivateLinkServiceConnectionStateResponse {
     };
   }
 
-  factory RemotePrivateLinkServiceConnectionStateResponse.fromMap(Map<String, dynamic> map) {
-    return RemotePrivateLinkServiceConnectionStateResponse(
-      actionsRequired: pulumi.Input.fromValue(map['actionsRequired'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionsRequired: pulumi.decodeInput(
+        map['actionsRequired'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

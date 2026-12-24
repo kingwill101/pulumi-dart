@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A private link resource
-class PrivateLinkResource {
+class const PrivateLinkResource({
   /// The group ID of the resource.
-  final pulumi.Input<String?>? groupId;
+  final pulumi.Input<String?>? groupId,
+
   /// The ID of the private link resource.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The name of the private link resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The RequiredMembers of the resource
-  final pulumi.Input<List<String>?>? requiredMembers;
+  final pulumi.Input<List<String>?>? requiredMembers,
+
   /// The resource type.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [PrivateLinkResource].
-  /// [groupId] The group ID of the resource.
-  /// [id] The ID of the private link resource.
-  /// [name] The name of the private link resource.
-  /// [requiredMembers] The RequiredMembers of the resource
-  /// [type] The resource type.
-  const PrivateLinkResource({
-    this.groupId,
-    this.id,
-    this.name,
-    this.requiredMembers,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupId': ?groupId,
@@ -39,13 +29,16 @@ class PrivateLinkResource {
     };
   }
 
-  factory PrivateLinkResource.fromMap(Map<String, dynamic> map) {
-    return PrivateLinkResource(
-      groupId: (() { final guardedValue = map['groupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      requiredMembers: (() { final guardedValue = map['requiredMembers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeOptionalInput(map['groupId'], pulumi.decodeString),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      requiredMembers: pulumi.decodeOptionalInput(
+        map['requiredMembers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

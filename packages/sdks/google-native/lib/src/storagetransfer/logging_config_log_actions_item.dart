@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum LoggingConfigLogActionsItem implements pulumi.PulumiEnum<String> {
+enum LoggingConfigLogActionsItem(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   loggableActionUnspecified("LOGGABLE_ACTION_UNSPECIFIED"),
   find("FIND"),
   delete("DELETE"),
   copy("COPY");
 
-  const LoggingConfigLogActionsItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static LoggingConfigLogActionsItem fromValue(String value) {
-    for (final item in LoggingConfigLogActionsItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown LoggingConfigLogActionsItem value: $value');
-  }
+  static LoggingConfigLogActionsItem fromValue(String value) => switch (value) {
+    "LOGGABLE_ACTION_UNSPECIFIED" => .loggableActionUnspecified,
+    "FIND" => .find,
+    "DELETE" => .delete,
+    "COPY" => .copy,
+    _ => throw ArgumentError(
+      'Unknown LoggingConfigLogActionsItem value: $value',
+    ),
+  };
 }

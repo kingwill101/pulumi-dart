@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualMachine.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_virtual_machine_args_doc}
-class GetVirtualMachineArgs {
+class const GetVirtualMachineArgs({
   /// The expand expression to apply on the operation. 'InstanceView' retrieves a snapshot of the runtime properties of the virtual machine that is managed by the platform and can change outside of control plane operations. 'UserData' retrieves the UserData property as part of the VM model view that was provided by the user during the VM Create/Update operation.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the virtual machine.
-  final pulumi.Input<String> vmName;
-
-  /// Creates a new [GetVirtualMachineArgs].
-  /// [expand] The expand expression to apply on the operation. 'InstanceView' retrieves a snapshot of the runtime properties of the virtual machine that is managed by the platform and can change outside of control plane operations. 'UserData' retrieves the UserData property as part of the VM model view that was provided by the user during the VM Create/Update operation.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [vmName] The name of the virtual machine.
-  const GetVirtualMachineArgs({
-    this.expand,
-    required this.resourceGroupName,
-    required this.vmName,
-  });
-
+  required final pulumi.Input<String> vmName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -32,11 +24,14 @@ class GetVirtualMachineArgs {
     };
   }
 
-  factory GetVirtualMachineArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualMachineArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vmName: pulumi.Input.fromValue(map['vmName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vmName: pulumi.decodeInput(map['vmName'], pulumi.decodeString),
     );
   }
 }

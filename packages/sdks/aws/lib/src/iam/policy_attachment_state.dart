@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering PolicyAttachment resources.
-class PolicyAttachmentState {
+class const PolicyAttachmentState({
   /// Group(s) the policy should be applied to.
-  final pulumi.Input<List<dynamic>?>? groups;
+  final pulumi.Input<List<dynamic>?>? groups,
+
   /// Name of the attachment. This cannot be an empty string.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// ARN of the policy you want to apply. Typically this should be a reference to the ARN of another resource to ensure dependency ordering, such as `aws_iam_policy.example.arn`.
-  final pulumi.Input<String?>? policyArn;
+  final pulumi.Input<String?>? policyArn,
+
   /// Role(s) the policy should be applied to.
-  final pulumi.Input<List<dynamic>?>? roles;
+  final pulumi.Input<List<dynamic>?>? roles,
+
   /// User(s) the policy should be applied to.
-  final pulumi.Input<List<dynamic>?>? users;
-
-  /// Creates a new [PolicyAttachmentState].
-  /// [groups] Group(s) the policy should be applied to.
-  /// [name] Name of the attachment. This cannot be an empty string.
-  /// [policyArn] ARN of the policy you want to apply. Typically this should be a reference to the ARN of another resource to ensure dependency ordering, such as `aws_iam_policy.example.arn`.
-  /// [roles] Role(s) the policy should be applied to.
-  /// [users] User(s) the policy should be applied to.
-  const PolicyAttachmentState({
-    this.groups,
-    this.name,
-    this.policyArn,
-    this.roles,
-    this.users,
-  });
-
+  final pulumi.Input<List<dynamic>?>? users,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groups': ?groups,
@@ -39,13 +29,25 @@ class PolicyAttachmentState {
     };
   }
 
-  factory PolicyAttachmentState.fromMap(Map<String, dynamic> map) {
-    return PolicyAttachmentState(
-      groups: (() { final guardedValue = map['groups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyArn: (() { final guardedValue = map['policyArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roles: (() { final guardedValue = map['roles']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      users: (() { final guardedValue = map['users']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groups: pulumi.decodeOptionalInput(
+        map['groups'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      policyArn: pulumi.decodeOptionalInput(
+        map['policyArn'],
+        pulumi.decodeString,
+      ),
+      roles: pulumi.decodeOptionalInput(
+        map['roles'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      users: pulumi.decodeOptionalInput(
+        map['users'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_config_args.dart';
 import 'service_config_label.dart';
 import 'service_config_state.dart';
@@ -125,10 +126,13 @@ import 'service_config_state.dart';
 class ServiceConfig extends pulumi.CustomResource {
   /// Base64-url-safe-encoded config data
   late final pulumi.Output<String?> data;
+
   /// Raw (plain text) config data
   late final pulumi.Output<String?> dataRaw;
+
   /// User-defined key/value metadata
   late final pulumi.Output<List<ServiceConfigLabel>?> labels;
+
   /// User-defined name of the config
   late final pulumi.Output<String> name;
 
@@ -141,14 +145,20 @@ class ServiceConfig extends pulumi.CustomResource {
     ServiceConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'docker:index/serviceConfig:ServiceConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '5.3.0').merge(options),
-        ) {
+         'docker:index/serviceConfig:ServiceConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '5.3.0').merge(options),
+       ) {
     data = registerOutput<String?>('data');
     dataRaw = registerOutput<String?>('dataRaw');
-    labels = registerOutput<List<ServiceConfigLabel>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceConfigLabel>(guardedValue, (value) => ServiceConfigLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<List<ServiceConfigLabel>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceConfigLabel.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -171,14 +181,20 @@ class ServiceConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'docker:index/serviceConfig:ServiceConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'docker:index/serviceConfig:ServiceConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     data = registerOutput<String?>('data');
     dataRaw = registerOutput<String?>('dataRaw');
-    labels = registerOutput<List<ServiceConfigLabel>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceConfigLabel>(guardedValue, (value) => ServiceConfigLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    labels = registerOutput<List<ServiceConfigLabel>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceConfigLabel.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -193,7 +209,13 @@ class ServiceConfig extends pulumi.CustomResource {
       ) {
     data = registerOutput<String?>('data');
     dataRaw = registerOutput<String?>('dataRaw');
-    labels = registerOutput<List<ServiceConfigLabel>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServiceConfigLabel>(guardedValue, (value) => ServiceConfigLabel.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    labels = registerOutput<List<ServiceConfigLabel>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServiceConfigLabel.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
   }
 }

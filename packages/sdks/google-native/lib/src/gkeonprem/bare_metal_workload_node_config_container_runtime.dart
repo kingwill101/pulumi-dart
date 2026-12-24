@@ -1,20 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies which container runtime will be used.
-enum BareMetalWorkloadNodeConfigContainerRuntime implements pulumi.PulumiEnum<String> {
+enum BareMetalWorkloadNodeConfigContainerRuntime(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   containerRuntimeUnspecified("CONTAINER_RUNTIME_UNSPECIFIED"),
   containerd("CONTAINERD");
 
-  const BareMetalWorkloadNodeConfigContainerRuntime(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BareMetalWorkloadNodeConfigContainerRuntime fromValue(String value) {
-    for (final item in BareMetalWorkloadNodeConfigContainerRuntime.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BareMetalWorkloadNodeConfigContainerRuntime value: $value');
-  }
+  static BareMetalWorkloadNodeConfigContainerRuntime fromValue(String value) =>
+      switch (value) {
+        "CONTAINER_RUNTIME_UNSPECIFIED" => .containerRuntimeUnspecified,
+        "CONTAINERD" => .containerd,
+        _ => throw ArgumentError(
+          'Unknown BareMetalWorkloadNodeConfigContainerRuntime value: $value',
+        ),
+      };
 }

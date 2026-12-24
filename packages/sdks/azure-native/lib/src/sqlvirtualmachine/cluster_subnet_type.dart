@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Cluster subnet type.
-enum ClusterSubnetType implements pulumi.PulumiEnum<String> {
+enum ClusterSubnetType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   singleSubnet("SingleSubnet"),
   multiSubnet("MultiSubnet");
 
-  const ClusterSubnetType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ClusterSubnetType fromValue(String value) {
-    for (final item in ClusterSubnetType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ClusterSubnetType value: $value');
-  }
+  static ClusterSubnetType fromValue(String value) => switch (value) {
+    "SingleSubnet" => .singleSubnet,
+    "MultiSubnet" => .multiSubnet,
+    _ => throw ArgumentError('Unknown ClusterSubnetType value: $value'),
+  };
 }

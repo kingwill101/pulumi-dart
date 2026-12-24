@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authorized_orgs_desc_args.dart';
 import 'authorized_orgs_desc_state.dart';
 
@@ -246,6 +247,7 @@ class AuthorizedOrgsDesc extends pulumi.CustomResource {
   /// "ASSET_TYPE_CREDENTIAL_STRENGTH".
   /// Possible values are: `ASSET_TYPE_DEVICE`, `ASSET_TYPE_CREDENTIAL_STRENGTH`.
   late final pulumi.Output<String?> assetType;
+
   /// The direction of the authorization relationship between this organization
   /// and the organizations listed in the "orgs" field. The valid values for this
   /// field include the following:
@@ -262,11 +264,14 @@ class AuthorizedOrgsDesc extends pulumi.CustomResource {
   /// "AuthorizedOrgsDesc" resource.
   /// Possible values are: `AUTHORIZATION_DIRECTION_TO`, `AUTHORIZATION_DIRECTION_FROM`.
   late final pulumi.Output<String?> authorizationDirection;
+
   /// A granular control type for authorization levels. Valid value is "AUTHORIZATION_TYPE_TRUST".
   /// Possible values are: `AUTHORIZATION_TYPE_TRUST`.
   late final pulumi.Output<String?> authorizationType;
+
   /// Time the AuthorizedOrgsDesc was created in UTC.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -274,18 +279,22 @@ class AuthorizedOrgsDesc extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Resource name for the `AuthorizedOrgsDesc`. Format:
   /// `accessPolicies/{access_policy}/authorizedOrgsDescs/{authorized_orgs_desc}`.
   /// The `authorizedOrgsDesc` component must begin with a letter, followed by
   /// alphanumeric characters or `_`.
   /// After you create an `AuthorizedOrgsDesc`, you cannot change its `name`.
   late final pulumi.Output<String> name;
+
   /// The list of organization ids in this AuthorizedOrgsDesc.
   /// Format: `organizations/&lt;org_number&gt;`
   /// Example: `organizations/123456`
   late final pulumi.Output<List<String>?> orgs;
+
   /// Required. Resource name for the access policy which owns this `AuthorizedOrgsDesc`.
   late final pulumi.Output<String> parent;
+
   /// Time the AuthorizedOrgsDesc was updated in UTC.
   late final pulumi.Output<String> updateTime;
 
@@ -298,18 +307,24 @@ class AuthorizedOrgsDesc extends pulumi.CustomResource {
     AuthorizedOrgsDescArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/authorizedOrgsDesc:AuthorizedOrgsDesc',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:accesscontextmanager/authorizedOrgsDesc:AuthorizedOrgsDesc',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     assetType = registerOutput<String?>('assetType');
     authorizationDirection = registerOutput<String?>('authorizationDirection');
     authorizationType = registerOutput<String?>('authorizationType');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
-    orgs = registerOutput<List<String>?>('orgs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    orgs = registerOutput<List<String>?>(
+      'orgs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     parent = registerOutput<String>('parent');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -333,18 +348,24 @@ class AuthorizedOrgsDesc extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:accesscontextmanager/authorizedOrgsDesc:AuthorizedOrgsDesc',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:accesscontextmanager/authorizedOrgsDesc:AuthorizedOrgsDesc',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     assetType = registerOutput<String?>('assetType');
     authorizationDirection = registerOutput<String?>('authorizationDirection');
     authorizationType = registerOutput<String?>('authorizationType');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
-    orgs = registerOutput<List<String>?>('orgs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    orgs = registerOutput<List<String>?>(
+      'orgs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     parent = registerOutput<String>('parent');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -363,8 +384,14 @@ class AuthorizedOrgsDesc extends pulumi.CustomResource {
     authorizationType = registerOutput<String?>('authorizationType');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
-    orgs = registerOutput<List<String>?>('orgs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    orgs = registerOutput<List<String>?>(
+      'orgs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     parent = registerOutput<String>('parent');
     updateTime = registerOutput<String>('updateTime');
   }

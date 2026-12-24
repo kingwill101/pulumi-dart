@@ -2,50 +2,36 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterEc2Attributes {
+class const ClusterEc2Attributes({
   /// String containing a comma separated list of additional Amazon EC2 security group IDs for the master node.
-  final pulumi.Input<String?>? additionalMasterSecurityGroups;
+  final pulumi.Input<String?>? additionalMasterSecurityGroups,
+
   /// String containing a comma separated list of additional Amazon EC2 security group IDs for the slave nodes as a comma separated string.
-  final pulumi.Input<String?>? additionalSlaveSecurityGroups;
+  final pulumi.Input<String?>? additionalSlaveSecurityGroups,
+
   /// Identifier of the Amazon EC2 EMR-Managed security group for the master node.
-  final pulumi.Input<String?>? emrManagedMasterSecurityGroup;
+  final pulumi.Input<String?>? emrManagedMasterSecurityGroup,
+
   /// Identifier of the Amazon EC2 EMR-Managed security group for the slave nodes.
-  final pulumi.Input<String?>? emrManagedSlaveSecurityGroup;
+  final pulumi.Input<String?>? emrManagedSlaveSecurityGroup,
+
   /// Instance Profile for EC2 instances of the cluster assume this role.
-  final pulumi.Input<String> instanceProfile;
+  required final pulumi.Input<String> instanceProfile,
+
   /// Amazon EC2 key pair that can be used to SSH to the master node as the user called `hadoop`.
-  final pulumi.Input<String?>? keyName;
+  final pulumi.Input<String?>? keyName,
+
   /// Identifier of the Amazon EC2 service-access security group - required when the cluster runs on a private subnet.
-  final pulumi.Input<String?>? serviceAccessSecurityGroup;
+  final pulumi.Input<String?>? serviceAccessSecurityGroup,
+
   /// VPC subnet ID where you want the job flow to launch. Cannot specify the `cc1.4xlarge` instance type for nodes of a job flow launched in an Amazon VPC.
-  final pulumi.Input<String?>? subnetId;
+  final pulumi.Input<String?>? subnetId,
+
   /// List of VPC subnet id-s where you want the job flow to launch.  Amazon EMR identifies the best Availability Zone to launch instances according to your fleet specifications.
   ///
   /// &gt; **NOTE on EMR-Managed security groups:** These security groups will have any missing inbound or outbound access rules added and maintained by AWS, to ensure proper communication between instances in a cluster. The EMR service will maintain these rules for groups provided in `emrManagedMasterSecurityGroup` and `emrManagedSlaveSecurityGroup`; attempts to remove the required rules may succeed, only for the EMR service to re-add them in a matter of minutes. This may cause this provider to fail to destroy an environment that contains an EMR cluster, because the EMR service does not revoke rules added on deletion, leaving a cyclic dependency between the security groups that prevents their deletion. To avoid this, use the `revokeRulesOnDelete` optional attribute for any Security Group used in `emrManagedMasterSecurityGroup` and `emrManagedSlaveSecurityGroup`. See [Amazon EMR-Managed Security Groups](http://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-man-sec-groups.html) for more information about the EMR-managed security group rules.
-  final pulumi.Input<List<String>?>? subnetIds;
-
-  /// Creates a new [ClusterEc2Attributes].
-  /// [additionalMasterSecurityGroups] String containing a comma separated list of additional Amazon EC2 security group IDs for the master node.
-  /// [additionalSlaveSecurityGroups] String containing a comma separated list of additional Amazon EC2 security group IDs for the slave nodes as a comma separated string.
-  /// [emrManagedMasterSecurityGroup] Identifier of the Amazon EC2 EMR-Managed security group for the master node.
-  /// [emrManagedSlaveSecurityGroup] Identifier of the Amazon EC2 EMR-Managed security group for the slave nodes.
-  /// [instanceProfile] Instance Profile for EC2 instances of the cluster assume this role.
-  /// [keyName] Amazon EC2 key pair that can be used to SSH to the master node as the user called `hadoop`.
-  /// [serviceAccessSecurityGroup] Identifier of the Amazon EC2 service-access security group - required when the cluster runs on a private subnet.
-  /// [subnetId] VPC subnet ID where you want the job flow to launch. Cannot specify the `cc1.4xlarge` instance type for nodes of a job flow launched in an Amazon VPC.
-  /// [subnetIds] List of VPC subnet id-s where you want the job flow to launch.  Amazon EMR identifies the best Availability Zone to launch instances according to your fleet specifications.
-  const ClusterEc2Attributes({
-    this.additionalMasterSecurityGroups,
-    this.additionalSlaveSecurityGroups,
-    this.emrManagedMasterSecurityGroup,
-    this.emrManagedSlaveSecurityGroup,
-    required this.instanceProfile,
-    this.keyName,
-    this.serviceAccessSecurityGroup,
-    this.subnetId,
-    this.subnetIds,
-  });
-
+  final pulumi.Input<List<String>?>? subnetIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalMasterSecurityGroups': ?additionalMasterSecurityGroups,
@@ -60,17 +46,41 @@ class ClusterEc2Attributes {
     };
   }
 
-  factory ClusterEc2Attributes.fromMap(Map<String, dynamic> map) {
-    return ClusterEc2Attributes(
-      additionalMasterSecurityGroups: (() { final guardedValue = map['additionalMasterSecurityGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      additionalSlaveSecurityGroups: (() { final guardedValue = map['additionalSlaveSecurityGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      emrManagedMasterSecurityGroup: (() { final guardedValue = map['emrManagedMasterSecurityGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      emrManagedSlaveSecurityGroup: (() { final guardedValue = map['emrManagedSlaveSecurityGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceProfile: pulumi.Input.fromValue(map['instanceProfile'] as String),
-      keyName: (() { final guardedValue = map['keyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceAccessSecurityGroup: (() { final guardedValue = map['serviceAccessSecurityGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetId: (() { final guardedValue = map['subnetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetIds: (() { final guardedValue = map['subnetIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalMasterSecurityGroups: pulumi.decodeOptionalInput(
+        map['additionalMasterSecurityGroups'],
+        pulumi.decodeString,
+      ),
+      additionalSlaveSecurityGroups: pulumi.decodeOptionalInput(
+        map['additionalSlaveSecurityGroups'],
+        pulumi.decodeString,
+      ),
+      emrManagedMasterSecurityGroup: pulumi.decodeOptionalInput(
+        map['emrManagedMasterSecurityGroup'],
+        pulumi.decodeString,
+      ),
+      emrManagedSlaveSecurityGroup: pulumi.decodeOptionalInput(
+        map['emrManagedSlaveSecurityGroup'],
+        pulumi.decodeString,
+      ),
+      instanceProfile: pulumi.decodeInput(
+        map['instanceProfile'],
+        pulumi.decodeString,
+      ),
+      keyName: pulumi.decodeOptionalInput(map['keyName'], pulumi.decodeString),
+      serviceAccessSecurityGroup: pulumi.decodeOptionalInput(
+        map['serviceAccessSecurityGroup'],
+        pulumi.decodeString,
+      ),
+      subnetId: pulumi.decodeOptionalInput(
+        map['subnetId'],
+        pulumi.decodeString,
+      ),
+      subnetIds: pulumi.decodeOptionalInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_member_entity_access_args.dart';
 
 /// Grants one organization member a permission set on one stack, environment or Insights account, as in the entity access section of the Pulumi Cloud console. See the [entity access docs](https://www.pulumi.com/docs/administration/concepts/rbac/entities/). Each resource manages the grant of one member on one entity. Other grants of the member, and grants of other members on the same entity, are not touched, and destroying the resource removes only this grant. Set either `permission`, for a built-in permission set, or `permissionSetId`, for a custom one.
@@ -15,18 +16,25 @@ import 'organization_member_entity_access_args.dart';
 class OrganizationMemberEntityAccess extends pulumi.CustomResource {
   /// The ID of the entity Pulumi Cloud stores the grant against.
   late final pulumi.Output<String> entityId;
+
   /// The name of the entity: `{project}/{stack}` for a stack, `{project}/{environment}` for an environment, or the account name for an Insights account.
   late final pulumi.Output<String> entityName;
+
   /// The kind of entity to grant access to. One of `stack`, `environment` or `insightsAccount`.
   late final pulumi.Output<String> entityType;
+
   /// The Pulumi Cloud organization name.
   late final pulumi.Output<String> organizationName;
+
   /// The built-in permission set to grant, for example `stack-read`, `stack-write`, `stack-admin`, `environment-read`, `environment-open`, `environment-write`, `environment-admin`, `insights-account-read`, `insights-account-write` or `insights-account-admin`. Exactly one of `permission` and `permissionSetId` must be set.
   late final pulumi.Output<String?> permission;
+
   /// The ID of a custom permission set to grant. Exactly one of `permission` and `permissionSetId` must be set.
   late final pulumi.Output<String?> permissionSetId;
+
   /// The display name of the granted permission set.
   late final pulumi.Output<String> permissionSetName;
+
   /// The Pulumi Cloud username of the organization member. For a service principal, use its login, the `login` output of a `ServicePrincipal` resource.
   late final pulumi.Output<String> username;
 
@@ -39,11 +47,18 @@ class OrganizationMemberEntityAccess extends pulumi.CustomResource {
     OrganizationMemberEntityAccessArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:index:OrganizationMemberEntityAccess',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(replaceOnChanges: ['entityName', 'entityType', 'organizationName', 'username']).merge(options),
-        ) {
+         'pulumiservice:index:OrganizationMemberEntityAccess',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           replaceOnChanges: [
+             'entityName',
+             'entityType',
+             'organizationName',
+             'username',
+           ],
+         ).merge(options),
+       ) {
     entityId = registerOutput<String>('entityId');
     entityName = registerOutput<String>('entityName');
     entityType = registerOutput<String>('entityType');

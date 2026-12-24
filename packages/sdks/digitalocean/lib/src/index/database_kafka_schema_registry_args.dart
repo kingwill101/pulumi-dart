@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DatabaseKafkaSchemaRegistry.
 /// {@endtemplate}
 /// {@macro pulumi_index_database_kafka_schema_registry_database_kafka_schema_registry_args_doc}
-class DatabaseKafkaSchemaRegistryArgs {
+class const DatabaseKafkaSchemaRegistryArgs({
   /// The ID of the target Kafka cluster.
-  final pulumi.Input<String> clusterId;
+  required final pulumi.Input<String> clusterId,
+
   /// The schema definition as a string.
-  final pulumi.Input<String> schema;
+  required final pulumi.Input<String> schema,
+
   /// The schema type. Available values are: avro, json, or protobuf.
-  final pulumi.Input<String> schemaType;
+  required final pulumi.Input<String> schemaType,
+
   /// The name of the schema subject.
-  final pulumi.Input<String> subjectName;
-
-  /// Creates a new [DatabaseKafkaSchemaRegistryArgs].
-  /// [clusterId] The ID of the target Kafka cluster.
-  /// [schema] The schema definition as a string.
-  /// [schemaType] The schema type. Available values are: avro, json, or protobuf.
-  /// [subjectName] The name of the schema subject.
-  const DatabaseKafkaSchemaRegistryArgs({
-    required this.clusterId,
-    required this.schema,
-    required this.schemaType,
-    required this.subjectName,
-  });
-
+  required final pulumi.Input<String> subjectName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterId': clusterId,
@@ -37,12 +28,12 @@ class DatabaseKafkaSchemaRegistryArgs {
     };
   }
 
-  factory DatabaseKafkaSchemaRegistryArgs.fromMap(Map<String, dynamic> map) {
-    return DatabaseKafkaSchemaRegistryArgs(
-      clusterId: pulumi.Input.fromValue(map['clusterId'] as String),
-      schema: pulumi.Input.fromValue(map['schema'] as String),
-      schemaType: pulumi.Input.fromValue(map['schemaType'] as String),
-      subjectName: pulumi.Input.fromValue(map['subjectName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterId: pulumi.decodeInput(map['clusterId'], pulumi.decodeString),
+      schema: pulumi.decodeInput(map['schema'], pulumi.decodeString),
+      schemaType: pulumi.decodeInput(map['schemaType'], pulumi.decodeString),
+      subjectName: pulumi.decodeInput(map['subjectName'], pulumi.decodeString),
     );
   }
 }

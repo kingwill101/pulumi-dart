@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_authentication_setting_args.dart';
 import 'get_authentication_setting_result.dart';
 import 'get_discovery_rule_args.dart';
@@ -40,11 +41,13 @@ pulumi.Output<GetAuthenticationSettingResult> getAuthenticationSettingOutput(
   GetAuthenticationSettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudhealth:getAuthenticationSetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthenticationSettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudhealth:getAuthenticationSetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthenticationSettingResult.fromMap);
 }
 
 /// Get a DiscoveryRule
@@ -71,11 +74,13 @@ pulumi.Output<GetDiscoveryRuleResult> getDiscoveryRuleOutput(
   GetDiscoveryRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudhealth:getDiscoveryRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDiscoveryRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudhealth:getDiscoveryRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDiscoveryRuleResult.fromMap);
 }
 
 /// Get a Entity
@@ -102,11 +107,13 @@ pulumi.Output<GetEntityResult> getEntityOutput(
   GetEntityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudhealth:getEntity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudhealth:getEntity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntityResult.fromMap);
 }
 
 /// Retrieve the health state transition history for an entity
@@ -133,11 +140,13 @@ pulumi.Output<GetEntityHistoryResult> getEntityHistoryOutput(
   GetEntityHistoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudhealth:getEntityHistory',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntityHistoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudhealth:getEntityHistory',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntityHistoryResult.fromMap);
 }
 
 /// Retrieve the time series history for a signal on an entity
@@ -164,11 +173,13 @@ pulumi.Output<GetEntitySignalHistoryResult> getEntitySignalHistoryOutput(
   GetEntitySignalHistoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudhealth:getEntitySignalHistory',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntitySignalHistoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudhealth:getEntitySignalHistory',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntitySignalHistoryResult.fromMap);
 }
 
 /// Get a HealthModel
@@ -195,11 +206,13 @@ pulumi.Output<GetHealthModelResult> getHealthModelOutput(
   GetHealthModelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudhealth:getHealthModel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHealthModelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudhealth:getHealthModel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHealthModelResult.fromMap);
 }
 
 /// Get a Relationship
@@ -226,11 +239,13 @@ pulumi.Output<GetRelationshipResult> getRelationshipOutput(
   GetRelationshipArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudhealth:getRelationship',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRelationshipResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudhealth:getRelationship',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRelationshipResult.fromMap);
 }
 
 /// Get a SignalDefinition
@@ -257,9 +272,11 @@ pulumi.Output<GetSignalDefinitionResult> getSignalDefinitionOutput(
   GetSignalDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:cloudhealth:getSignalDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSignalDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:cloudhealth:getSignalDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSignalDefinitionResult.fromMap);
 }

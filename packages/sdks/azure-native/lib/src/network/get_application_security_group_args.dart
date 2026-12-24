@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApplicationSecurityGroup.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_application_security_group_args_doc}
-class GetApplicationSecurityGroupArgs {
+class const GetApplicationSecurityGroupArgs({
   /// The name of the application security group.
-  final pulumi.Input<String> applicationSecurityGroupName;
+  required final pulumi.Input<String> applicationSecurityGroupName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetApplicationSecurityGroupArgs].
-  /// [applicationSecurityGroupName] The name of the application security group.
-  /// [resourceGroupName] The name of the resource group.
-  const GetApplicationSecurityGroupArgs({
-    required this.applicationSecurityGroupName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationSecurityGroupName': applicationSecurityGroupName,
@@ -27,10 +20,16 @@ class GetApplicationSecurityGroupArgs {
     };
   }
 
-  factory GetApplicationSecurityGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetApplicationSecurityGroupArgs(
-      applicationSecurityGroupName: pulumi.Input.fromValue(map['applicationSecurityGroupName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationSecurityGroupName: pulumi.decodeInput(
+        map['applicationSecurityGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

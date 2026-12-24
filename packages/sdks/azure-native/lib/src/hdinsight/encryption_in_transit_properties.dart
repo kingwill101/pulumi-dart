@@ -9,9 +9,9 @@ class EncryptionInTransitProperties {
 
   /// Creates a new [EncryptionInTransitProperties].
   /// [isEncryptionInTransitEnabled] Indicates whether or not inter cluster node communication is encrypted in transit.
-  EncryptionInTransitProperties({
-    pulumi.Input<bool?>? isEncryptionInTransitEnabled,
-  }) : isEncryptionInTransitEnabled = isEncryptionInTransitEnabled ?? pulumi.Input.fromValue(false);
+  new({pulumi.Input<bool?>? isEncryptionInTransitEnabled})
+    : isEncryptionInTransitEnabled =
+          isEncryptionInTransitEnabled ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -19,9 +19,12 @@ class EncryptionInTransitProperties {
     };
   }
 
-  factory EncryptionInTransitProperties.fromMap(Map<String, dynamic> map) {
-    return EncryptionInTransitProperties(
-      isEncryptionInTransitEnabled: (() { final guardedValue = map['isEncryptionInTransitEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isEncryptionInTransitEnabled: pulumi.decodeOptionalInput(
+        map['isEncryptionInTransitEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

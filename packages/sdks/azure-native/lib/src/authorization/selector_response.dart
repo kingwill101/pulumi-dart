@@ -3,37 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The selector expression.
-class SelectorResponse {
+class const SelectorResponse({
   /// The list of values to filter in.
-  final pulumi.Input<List<String>?>? in_;
+  final pulumi.Input<List<String>?>? in_,
+
   /// The selector kind.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// The list of values to filter out.
-  final pulumi.Input<List<String>?>? notIn;
-
-  /// Creates a new [SelectorResponse].
-  /// [in_] The list of values to filter in.
-  /// [kind] The selector kind.
-  /// [notIn] The list of values to filter out.
-  const SelectorResponse({
-    this.in_,
-    this.kind,
-    this.notIn,
-  });
-
+  final pulumi.Input<List<String>?>? notIn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'in': ?in_,
-      'kind': ?kind,
-      'notIn': ?notIn,
-    };
+    return <String, dynamic>{'in': ?in_, 'kind': ?kind, 'notIn': ?notIn};
   }
 
-  factory SelectorResponse.fromMap(Map<String, dynamic> map) {
-    return SelectorResponse(
-      in_: (() { final guardedValue = map['in']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notIn: (() { final guardedValue = map['notIn']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      in_: pulumi.decodeOptionalInput(
+        map['in'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      notIn: pulumi.decodeOptionalInput(
+        map['notIn'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

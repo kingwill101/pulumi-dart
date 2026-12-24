@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of Spark server.
-enum SparkServerType implements pulumi.PulumiEnum<String> {
+enum SparkServerType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   sharkServer("SharkServer"),
   sharkServer2("SharkServer2"),
   sparkThriftServer("SparkThriftServer");
 
-  const SparkServerType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SparkServerType fromValue(String value) {
-    for (final item in SparkServerType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SparkServerType value: $value');
-  }
+  static SparkServerType fromValue(String value) => switch (value) {
+    "SharkServer" => .sharkServer,
+    "SharkServer2" => .sharkServer2,
+    "SparkThriftServer" => .sparkThriftServer,
+    _ => throw ArgumentError('Unknown SparkServerType value: $value'),
+  };
 }

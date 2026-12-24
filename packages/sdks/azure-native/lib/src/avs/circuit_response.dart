@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An ExpressRoute Circuit
-class CircuitResponse {
+class const CircuitResponse({
   /// Identifier of the ExpressRoute Circuit (Microsoft Colo only)
-  final pulumi.Input<String> expressRouteID;
+  required final pulumi.Input<String> expressRouteID,
+
   /// ExpressRoute Circuit private peering identifier
-  final pulumi.Input<String> expressRoutePrivatePeeringID;
+  required final pulumi.Input<String> expressRoutePrivatePeeringID,
+
   /// CIDR of primary subnet
-  final pulumi.Input<String> primarySubnet;
+  required final pulumi.Input<String> primarySubnet,
+
   /// CIDR of secondary subnet
-  final pulumi.Input<String> secondarySubnet;
-
-  /// Creates a new [CircuitResponse].
-  /// [expressRouteID] Identifier of the ExpressRoute Circuit (Microsoft Colo only)
-  /// [expressRoutePrivatePeeringID] ExpressRoute Circuit private peering identifier
-  /// [primarySubnet] CIDR of primary subnet
-  /// [secondarySubnet] CIDR of secondary subnet
-  const CircuitResponse({
-    required this.expressRouteID,
-    required this.expressRoutePrivatePeeringID,
-    required this.primarySubnet,
-    required this.secondarySubnet,
-  });
-
+  required final pulumi.Input<String> secondarySubnet,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expressRouteID': expressRouteID,
@@ -34,12 +25,24 @@ class CircuitResponse {
     };
   }
 
-  factory CircuitResponse.fromMap(Map<String, dynamic> map) {
-    return CircuitResponse(
-      expressRouteID: pulumi.Input.fromValue(map['expressRouteID'] as String),
-      expressRoutePrivatePeeringID: pulumi.Input.fromValue(map['expressRoutePrivatePeeringID'] as String),
-      primarySubnet: pulumi.Input.fromValue(map['primarySubnet'] as String),
-      secondarySubnet: pulumi.Input.fromValue(map['secondarySubnet'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expressRouteID: pulumi.decodeInput(
+        map['expressRouteID'],
+        pulumi.decodeString,
+      ),
+      expressRoutePrivatePeeringID: pulumi.decodeInput(
+        map['expressRoutePrivatePeeringID'],
+        pulumi.decodeString,
+      ),
+      primarySubnet: pulumi.decodeInput(
+        map['primarySubnet'],
+        pulumi.decodeString,
+      ),
+      secondarySubnet: pulumi.decodeInput(
+        map['secondarySubnet'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

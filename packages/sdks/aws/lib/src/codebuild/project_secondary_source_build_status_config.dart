@@ -2,33 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProjectSecondarySourceBuildStatusConfig {
+class const ProjectSecondarySourceBuildStatusConfig({
   /// Specifies the context of the build status CodeBuild sends to the source provider. The usage of
   /// this parameter depends on the source provider.
-  final pulumi.Input<String?>? context;
+  final pulumi.Input<String?>? context,
+
   /// Specifies the target URL of the build status CodeBuild sends to the source provider. The
   /// usage of this parameter depends on the source provider.
-  final pulumi.Input<String?>? targetUrl;
-
-  /// Creates a new [ProjectSecondarySourceBuildStatusConfig].
-  /// [context] Specifies the context of the build status CodeBuild sends to the source provider. The usage of
-  /// [targetUrl] Specifies the target URL of the build status CodeBuild sends to the source provider. The
-  const ProjectSecondarySourceBuildStatusConfig({
-    this.context,
-    this.targetUrl,
-  });
-
+  final pulumi.Input<String?>? targetUrl,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'context': ?context,
-      'targetUrl': ?targetUrl,
-    };
+    return <String, dynamic>{'context': ?context, 'targetUrl': ?targetUrl};
   }
 
-  factory ProjectSecondarySourceBuildStatusConfig.fromMap(Map<String, dynamic> map) {
-    return ProjectSecondarySourceBuildStatusConfig(
-      context: (() { final guardedValue = map['context']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetUrl: (() { final guardedValue = map['targetUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      context: pulumi.decodeOptionalInput(map['context'], pulumi.decodeString),
+      targetUrl: pulumi.decodeOptionalInput(
+        map['targetUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

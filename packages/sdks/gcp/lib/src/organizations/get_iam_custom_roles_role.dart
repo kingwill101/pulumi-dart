@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetIamCustomRolesRole {
+class const GetIamCustomRolesRole({
   /// The current deleted state of the role.
-  final pulumi.Input<bool> deleted;
+  required final pulumi.Input<bool> deleted,
+
   /// A human-readable description for the role.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// an identifier for the resource with the format `organizations/{{org_id}}/roles/{{role_id}}`.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The name of the role in the format `organizations/{{org_id}}/roles/{{role_id}}`. Like `id`, this field can be used as a reference in other resources such as IAM role bindings.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The names of the permissions this role grants when bound in an IAM policy.
-  final pulumi.Input<List<String>> permissions;
+  required final pulumi.Input<List<String>> permissions,
+
   /// The camel case role id used for this role.
-  final pulumi.Input<String> roleId;
+  required final pulumi.Input<String> roleId,
+
   /// The current launch stage of the role. List of possible stages is [here](https://cloud.google.com/iam/reference/rest/v1/organizations.roles#Role.RoleLaunchStage).
-  final pulumi.Input<String> stage;
+  required final pulumi.Input<String> stage,
+
   /// A human-readable title for the role.
-  final pulumi.Input<String> title;
-
-  /// Creates a new [GetIamCustomRolesRole].
-  /// [deleted] The current deleted state of the role.
-  /// [description] A human-readable description for the role.
-  /// [id] an identifier for the resource with the format `organizations/{{org_id}}/roles/{{role_id}}`.
-  /// [name] The name of the role in the format `organizations/{{org_id}}/roles/{{role_id}}`. Like `id`, this field can be used as a reference in other resources such as IAM role bindings.
-  /// [permissions] The names of the permissions this role grants when bound in an IAM policy.
-  /// [roleId] The camel case role id used for this role.
-  /// [stage] The current launch stage of the role. List of possible stages is [here](https://cloud.google.com/iam/reference/rest/v1/organizations.roles#Role.RoleLaunchStage).
-  /// [title] A human-readable title for the role.
-  const GetIamCustomRolesRole({
-    required this.deleted,
-    required this.description,
-    required this.id,
-    required this.name,
-    required this.permissions,
-    required this.roleId,
-    required this.stage,
-    required this.title,
-  });
-
+  required final pulumi.Input<String> title,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deleted': deleted,
@@ -53,16 +40,19 @@ class GetIamCustomRolesRole {
     };
   }
 
-  factory GetIamCustomRolesRole.fromMap(Map<String, dynamic> map) {
-    return GetIamCustomRolesRole(
-      deleted: pulumi.Input.fromValue(map['deleted'] as bool),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      permissions: pulumi.Input.fromValue((map['permissions'] as List).cast<String>()),
-      roleId: pulumi.Input.fromValue(map['roleId'] as String),
-      stage: pulumi.Input.fromValue(map['stage'] as String),
-      title: pulumi.Input.fromValue(map['title'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleted: pulumi.decodeInput(map['deleted'], pulumi.decodeBool),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      permissions: pulumi.decodeInput(
+        map['permissions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      roleId: pulumi.decodeInput(map['roleId'], pulumi.decodeString),
+      stage: pulumi.decodeInput(map['stage'], pulumi.decodeString),
+      title: pulumi.decodeInput(map['title'], pulumi.decodeString),
     );
   }
 }

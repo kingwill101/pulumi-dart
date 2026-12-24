@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPeeringService.
 /// {@endtemplate}
 /// {@macro pulumi_peering_get_peering_service_args_doc}
-class GetPeeringServiceArgs {
+class const GetPeeringServiceArgs({
   /// The name of the peering.
-  final pulumi.Input<String> peeringServiceName;
+  required final pulumi.Input<String> peeringServiceName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPeeringServiceArgs].
-  /// [peeringServiceName] The name of the peering.
-  /// [resourceGroupName] The name of the resource group.
-  const GetPeeringServiceArgs({
-    required this.peeringServiceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'peeringServiceName': peeringServiceName,
@@ -27,10 +20,16 @@ class GetPeeringServiceArgs {
     };
   }
 
-  factory GetPeeringServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetPeeringServiceArgs(
-      peeringServiceName: pulumi.Input.fromValue(map['peeringServiceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      peeringServiceName: pulumi.decodeInput(
+        map['peeringServiceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,58 +1,62 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'keyspace_replication_specification.dart';
 
 /// Input properties used for looking up and filtering Keyspace resources.
-class KeyspaceState {
+class const KeyspaceState({
   /// ARN of the keyspace.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Name of the keyspace to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Replication specification of the keyspace. See below.
-  final pulumi.Input<KeyspaceReplicationSpecification?>? replicationSpecification;
+  final pulumi.Input<KeyspaceReplicationSpecification?>?
+  replicationSpecification,
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-
-  /// Creates a new [KeyspaceState].
-  /// [arn] ARN of the keyspace.
-  /// [name] Name of the keyspace to be created.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [replicationSpecification] Replication specification of the keyspace. See below.
-  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const KeyspaceState({
-    this.arn,
-    this.name,
-    this.region,
-    this.replicationSpecification,
-    this.tags,
-    this.tagsAll,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
       'name': ?name,
       'region': ?region,
-      'replicationSpecification': ?pulumi.Input.mapOptionalInputValue<KeyspaceReplicationSpecification, Map<String, dynamic>>(replicationSpecification, (value) => value.toMap()),
+      'replicationSpecification':
+          ?pulumi.Input.mapOptionalInputValue<
+            KeyspaceReplicationSpecification,
+            Map<String, dynamic>
+          >(replicationSpecification, (value) => value.toMap()),
       'tags': ?tags,
       'tagsAll': ?tagsAll,
     };
   }
 
-  factory KeyspaceState.fromMap(Map<String, dynamic> map) {
-    return KeyspaceState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replicationSpecification: (() { final guardedValue = map['replicationSpecification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(KeyspaceReplicationSpecification.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      replicationSpecification: pulumi.decodeOptionalObjectInput(
+        map['replicationSpecification'],
+        KeyspaceReplicationSpecification.fromMap,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

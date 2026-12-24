@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// InputMapping creates a 'virtual' property that will be injected into the properties before sending the request to the underlying API.
-class InputMappingResponse {
+class const InputMappingResponse({
   /// The name of the field that is going to be injected.
-  final pulumi.Input<String> fieldName;
+  required final pulumi.Input<String> fieldName,
+
   /// The location where this mapping applies.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Regex to evaluate on method to decide if input applies.
-  final pulumi.Input<String> methodMatch;
+  required final pulumi.Input<String> methodMatch,
+
   /// A jsonPath expression to select an element.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [InputMappingResponse].
-  /// [fieldName] The name of the field that is going to be injected.
-  /// [location] The location where this mapping applies.
-  /// [methodMatch] Regex to evaluate on method to decide if input applies.
-  /// [value] A jsonPath expression to select an element.
-  const InputMappingResponse({
-    required this.fieldName,
-    required this.location,
-    required this.methodMatch,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fieldName': fieldName,
@@ -34,12 +25,12 @@ class InputMappingResponse {
     };
   }
 
-  factory InputMappingResponse.fromMap(Map<String, dynamic> map) {
-    return InputMappingResponse(
-      fieldName: pulumi.Input.fromValue(map['fieldName'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      methodMatch: pulumi.Input.fromValue(map['methodMatch'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fieldName: pulumi.decodeInput(map['fieldName'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      methodMatch: pulumi.decodeInput(map['methodMatch'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

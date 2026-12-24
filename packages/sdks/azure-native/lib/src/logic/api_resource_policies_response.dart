@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The API resource policies.
-class ApiResourcePoliciesResponse {
+class const ApiResourcePoliciesResponse({
   /// The API level only policies XML as embedded content.
-  final pulumi.Input<String?>? content;
+  final pulumi.Input<String?>? content,
+
   /// The content link to the policies.
-  final pulumi.Input<String?>? contentLink;
-
-  /// Creates a new [ApiResourcePoliciesResponse].
-  /// [content] The API level only policies XML as embedded content.
-  /// [contentLink] The content link to the policies.
-  const ApiResourcePoliciesResponse({
-    this.content,
-    this.contentLink,
-  });
-
+  final pulumi.Input<String?>? contentLink,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'content': ?content,
-      'contentLink': ?contentLink,
-    };
+    return <String, dynamic>{'content': ?content, 'contentLink': ?contentLink};
   }
 
-  factory ApiResourcePoliciesResponse.fromMap(Map<String, dynamic> map) {
-    return ApiResourcePoliciesResponse(
-      content: (() { final guardedValue = map['content']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      contentLink: (() { final guardedValue = map['contentLink']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      content: pulumi.decodeOptionalInput(map['content'], pulumi.decodeString),
+      contentLink: pulumi.decodeOptionalInput(
+        map['contentLink'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

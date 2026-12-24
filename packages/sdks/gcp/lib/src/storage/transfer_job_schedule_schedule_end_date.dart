@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TransferJobScheduleScheduleEndDate {
+class const TransferJobScheduleScheduleEndDate({
   /// Day of month. Must be from 1 to 31 and valid for the year and month.
-  final pulumi.Input<int> day;
+  required final pulumi.Input<int> day,
+
   /// Month of year. Must be from 1 to 12.
-  final pulumi.Input<int> month;
+  required final pulumi.Input<int> month,
+
   /// Year of date. Must be from 1 to 9999.
-  final pulumi.Input<int> year;
-
-  /// Creates a new [TransferJobScheduleScheduleEndDate].
-  /// [day] Day of month. Must be from 1 to 31 and valid for the year and month.
-  /// [month] Month of year. Must be from 1 to 12.
-  /// [year] Year of date. Must be from 1 to 9999.
-  const TransferJobScheduleScheduleEndDate({
-    required this.day,
-    required this.month,
-    required this.year,
-  });
-
+  required final pulumi.Input<int> year,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'day': day,
-      'month': month,
-      'year': year,
-    };
+    return <String, dynamic>{'day': day, 'month': month, 'year': year};
   }
 
-  factory TransferJobScheduleScheduleEndDate.fromMap(Map<String, dynamic> map) {
-    return TransferJobScheduleScheduleEndDate(
-      day: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['day'])),
-      month: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['month'])),
-      year: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['year'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      day: pulumi.decodeInput(map['day'], pulumi.decodeInt),
+      month: pulumi.decodeInput(map['month'], pulumi.decodeInt),
+      year: pulumi.decodeInput(map['year'], pulumi.decodeInt),
     );
   }
 }

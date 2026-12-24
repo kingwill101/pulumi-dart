@@ -6,29 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAppEngineVersionIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_iap_get_app_engine_version_iam_policy_get_app_engine_version_iam_policy_args_doc}
-class GetAppEngineVersionIamPolicyArgs {
+class const GetAppEngineVersionIamPolicyArgs({
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> appId;
+  required final pulumi.Input<String> appId,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// Service id of the App Engine application Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> service;
+  required final pulumi.Input<String> service,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> versionId;
-
-  /// Creates a new [GetAppEngineVersionIamPolicyArgs].
-  /// [appId] Used to find the parent resource to bind the IAM policy to
-  /// [project] The ID of the project in which the resource belongs.
-  /// [service] Service id of the App Engine application Used to find the parent resource to bind the IAM policy to
-  /// [versionId] Used to find the parent resource to bind the IAM policy to
-  const GetAppEngineVersionIamPolicyArgs({
-    required this.appId,
-    this.project,
-    required this.service,
-    required this.versionId,
-  });
-
+  required final pulumi.Input<String> versionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -38,12 +29,12 @@ class GetAppEngineVersionIamPolicyArgs {
     };
   }
 
-  factory GetAppEngineVersionIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetAppEngineVersionIamPolicyArgs(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      service: pulumi.Input.fromValue(map['service'] as String),
-      versionId: pulumi.Input.fromValue(map['versionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      service: pulumi.decodeInput(map['service'], pulumi.decodeString),
+      versionId: pulumi.decodeInput(map['versionId'], pulumi.decodeString),
     );
   }
 }

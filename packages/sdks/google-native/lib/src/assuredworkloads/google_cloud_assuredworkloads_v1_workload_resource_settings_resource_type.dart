@@ -1,23 +1,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates the type of resource. This field should be specified to correspond the id to the right project type (CONSUMER_PROJECT or ENCRYPTION_KEYS_PROJECT)
-enum GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsResourceType implements pulumi.PulumiEnum<String> {
+enum GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsResourceType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   resourceTypeUnspecified("RESOURCE_TYPE_UNSPECIFIED"),
   consumerProject("CONSUMER_PROJECT"),
   consumerFolder("CONSUMER_FOLDER"),
   encryptionKeysProject("ENCRYPTION_KEYS_PROJECT"),
   keyring("KEYRING");
 
-  const GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsResourceType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsResourceType fromValue(String value) {
-    for (final item in GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsResourceType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsResourceType value: $value');
-  }
+  static GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsResourceType
+  fromValue(String value) => switch (value) {
+    "RESOURCE_TYPE_UNSPECIFIED" => .resourceTypeUnspecified,
+    "CONSUMER_PROJECT" => .consumerProject,
+    "CONSUMER_FOLDER" => .consumerFolder,
+    "ENCRYPTION_KEYS_PROJECT" => .encryptionKeysProject,
+    "KEYRING" => .keyring,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudAssuredworkloadsV1WorkloadResourceSettingsResourceType value: $value',
+    ),
+  };
 }

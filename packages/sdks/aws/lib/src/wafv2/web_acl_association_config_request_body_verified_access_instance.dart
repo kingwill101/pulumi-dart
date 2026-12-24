@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclAssociationConfigRequestBodyVerifiedAccessInstance {
+class const WebAclAssociationConfigRequestBodyVerifiedAccessInstance({
   /// Maximum size of the web request body component that an associated AWS Verified Access instances should send to AWS WAF for inspection. This applies to statements in the web ACL that inspect the body or JSON body. Valid values are `KB_16`, `KB_32`, `KB_48` and `KB_64`.
-  final pulumi.Input<String> defaultSizeInspectionLimit;
-
-  /// Creates a new [WebAclAssociationConfigRequestBodyVerifiedAccessInstance].
-  /// [defaultSizeInspectionLimit] Maximum size of the web request body component that an associated AWS Verified Access instances should send to AWS WAF for inspection. This applies to statements in the web ACL that inspect the body or JSON body. Valid values are `KB_16`, `KB_32`, `KB_48` and `KB_64`.
-  const WebAclAssociationConfigRequestBodyVerifiedAccessInstance({
-    required this.defaultSizeInspectionLimit,
-  });
-
+  required final pulumi.Input<String> defaultSizeInspectionLimit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultSizeInspectionLimit': defaultSizeInspectionLimit,
     };
   }
 
-  factory WebAclAssociationConfigRequestBodyVerifiedAccessInstance.fromMap(Map<String, dynamic> map) {
-    return WebAclAssociationConfigRequestBodyVerifiedAccessInstance(
-      defaultSizeInspectionLimit: pulumi.Input.fromValue(map['defaultSizeInspectionLimit'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultSizeInspectionLimit: pulumi.decodeInput(
+        map['defaultSizeInspectionLimit'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

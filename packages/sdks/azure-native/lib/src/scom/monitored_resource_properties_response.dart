@@ -3,51 +3,35 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of a monitored resource.
-class MonitoredResourcePropertiesResponse {
+class const MonitoredResourcePropertiesResponse({
   /// The version of the monitored resource agent version.
-  final pulumi.Input<String> agentVersion;
+  required final pulumi.Input<String> agentVersion,
+
   /// ComputerName of the monitored resource.
-  final pulumi.Input<String?>? computerName;
+  final pulumi.Input<String?>? computerName,
+
   /// The connection status of the monitored resource.
-  final pulumi.Input<String> connectionStatus;
+  required final pulumi.Input<String> connectionStatus,
+
   /// The domain name associated with the monitored resource.
-  final pulumi.Input<String?>? domainName;
+  final pulumi.Input<String?>? domainName,
+
   /// The health status of the monitored resource.
-  final pulumi.Input<String> healthStatus;
+  required final pulumi.Input<String> healthStatus,
+
   /// Install type of monitored resource.
-  final pulumi.Input<String> installType;
+  required final pulumi.Input<String> installType,
+
   /// The management server endpoint to which the monitored resource is directed.
-  final pulumi.Input<String> managementServerEndpoint;
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> managementServerEndpoint,
+  required final pulumi.Input<String> provisioningState,
+
   /// ArmId of the monitored resource.
-  final pulumi.Input<String?>? resourceId;
+  final pulumi.Input<String?>? resourceId,
+
   /// Location of the monitored resource.
-  final pulumi.Input<String?>? resourceLocation;
-
-  /// Creates a new [MonitoredResourcePropertiesResponse].
-  /// [agentVersion] The version of the monitored resource agent version.
-  /// [computerName] ComputerName of the monitored resource.
-  /// [connectionStatus] The connection status of the monitored resource.
-  /// [domainName] The domain name associated with the monitored resource.
-  /// [healthStatus] The health status of the monitored resource.
-  /// [installType] Install type of monitored resource.
-  /// [managementServerEndpoint] The management server endpoint to which the monitored resource is directed.
-  /// [provisioningState] Required.
-  /// [resourceId] ArmId of the monitored resource.
-  /// [resourceLocation] Location of the monitored resource.
-  const MonitoredResourcePropertiesResponse({
-    required this.agentVersion,
-    this.computerName,
-    required this.connectionStatus,
-    this.domainName,
-    required this.healthStatus,
-    required this.installType,
-    required this.managementServerEndpoint,
-    required this.provisioningState,
-    this.resourceId,
-    this.resourceLocation,
-  });
-
+  final pulumi.Input<String?>? resourceLocation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentVersion': agentVersion,
@@ -63,18 +47,45 @@ class MonitoredResourcePropertiesResponse {
     };
   }
 
-  factory MonitoredResourcePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return MonitoredResourcePropertiesResponse(
-      agentVersion: pulumi.Input.fromValue(map['agentVersion'] as String),
-      computerName: (() { final guardedValue = map['computerName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      connectionStatus: pulumi.Input.fromValue(map['connectionStatus'] as String),
-      domainName: (() { final guardedValue = map['domainName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      healthStatus: pulumi.Input.fromValue(map['healthStatus'] as String),
-      installType: pulumi.Input.fromValue(map['installType'] as String),
-      managementServerEndpoint: pulumi.Input.fromValue(map['managementServerEndpoint'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceLocation: (() { final guardedValue = map['resourceLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentVersion: pulumi.decodeInput(
+        map['agentVersion'],
+        pulumi.decodeString,
+      ),
+      computerName: pulumi.decodeOptionalInput(
+        map['computerName'],
+        pulumi.decodeString,
+      ),
+      connectionStatus: pulumi.decodeInput(
+        map['connectionStatus'],
+        pulumi.decodeString,
+      ),
+      domainName: pulumi.decodeOptionalInput(
+        map['domainName'],
+        pulumi.decodeString,
+      ),
+      healthStatus: pulumi.decodeInput(
+        map['healthStatus'],
+        pulumi.decodeString,
+      ),
+      installType: pulumi.decodeInput(map['installType'], pulumi.decodeString),
+      managementServerEndpoint: pulumi.decodeInput(
+        map['managementServerEndpoint'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      resourceLocation: pulumi.decodeOptionalInput(
+        map['resourceLocation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

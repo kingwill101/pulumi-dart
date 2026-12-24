@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'static_site_custom_domain_args.dart';
 import 'static_site_custom_domain_state.dart';
 
@@ -599,10 +600,13 @@ import 'static_site_custom_domain_state.dart';
 class StaticSiteCustomDomain extends pulumi.CustomResource {
   /// The Domain Name which should be associated with this Static Site. Changing this forces a new Static Site Custom Domain to be created.
   late final pulumi.Output<String> domainName;
+
   /// The ID of the Static Site. Changing this forces a new Static Site Custom Domain to be created.
   late final pulumi.Output<String> staticSiteId;
+
   /// Token to be used with `dns-txt-token` validation.
   late final pulumi.Output<String> validationToken;
+
   /// One of `cname-delegation` or `dns-txt-token`. Changing this forces a new Static Site Custom Domain to be created.
   late final pulumi.Output<String?> validationType;
 
@@ -615,12 +619,12 @@ class StaticSiteCustomDomain extends pulumi.CustomResource {
     StaticSiteCustomDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/staticSiteCustomDomain:StaticSiteCustomDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['validationToken'],
-        ) {
+         'azure:appservice/staticSiteCustomDomain:StaticSiteCustomDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['validationToken'],
+       ) {
     domainName = registerOutput<String>('domainName');
     staticSiteId = registerOutput<String>('staticSiteId');
     validationToken = registerOutput<String>('validationToken', isSecret: true);
@@ -646,11 +650,11 @@ class StaticSiteCustomDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/staticSiteCustomDomain:StaticSiteCustomDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appservice/staticSiteCustomDomain:StaticSiteCustomDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     domainName = registerOutput<String>('domainName');
     staticSiteId = registerOutput<String>('staticSiteId');
     validationToken = registerOutput<String>('validationToken', isSecret: true);
@@ -664,7 +668,7 @@ class StaticSiteCustomDomain extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['validationToken'],
+        additionalSecretOutputs: const ['validationToken'],
         isResourceReference: true,
       ) {
     domainName = registerOutput<String>('domainName');

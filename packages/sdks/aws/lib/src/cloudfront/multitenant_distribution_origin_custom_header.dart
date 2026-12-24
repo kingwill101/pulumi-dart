@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MultitenantDistributionOriginCustomHeader {
+class const MultitenantDistributionOriginCustomHeader({
   /// Name of the header.
-  final pulumi.Input<String> headerName;
+  required final pulumi.Input<String> headerName,
+
   /// Value for the header.
-  final pulumi.Input<String> headerValue;
-
-  /// Creates a new [MultitenantDistributionOriginCustomHeader].
-  /// [headerName] Name of the header.
-  /// [headerValue] Value for the header.
-  const MultitenantDistributionOriginCustomHeader({
-    required this.headerName,
-    required this.headerValue,
-  });
-
+  required final pulumi.Input<String> headerValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headerName': headerName,
@@ -23,10 +16,10 @@ class MultitenantDistributionOriginCustomHeader {
     };
   }
 
-  factory MultitenantDistributionOriginCustomHeader.fromMap(Map<String, dynamic> map) {
-    return MultitenantDistributionOriginCustomHeader(
-      headerName: pulumi.Input.fromValue(map['headerName'] as String),
-      headerValue: pulumi.Input.fromValue(map['headerValue'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerName: pulumi.decodeInput(map['headerName'], pulumi.decodeString),
+      headerValue: pulumi.decodeInput(map['headerValue'], pulumi.decodeString),
     );
   }
 }

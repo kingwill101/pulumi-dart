@@ -1,66 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_key_vault_properties_response.dart';
 
 /// Certificate resource specific properties
-class CertificateResponseProperties {
+class const CertificateResponseProperties({
   /// Properties for a certificate stored in a Key Vault.
-  final pulumi.Input<CertificateKeyVaultPropertiesResponse?>? certificateKeyVaultProperties;
+  final pulumi.Input<CertificateKeyVaultPropertiesResponse?>?
+  certificateKeyVaultProperties,
+
   /// The type of the certificate. Allowed values are `ServerSSLCertificate` and `ImagePullTrustedCA`
-  final pulumi.Input<String?>? certificateType;
+  final pulumi.Input<String?>? certificateType,
+
   /// Any errors that occurred during deployment or deployment validation
-  final pulumi.Input<String> deploymentErrors;
+  required final pulumi.Input<String> deploymentErrors,
+
   /// Certificate expiration date.
-  final pulumi.Input<String> expirationDate;
+  required final pulumi.Input<String> expirationDate,
+
   /// Certificate issue Date.
-  final pulumi.Input<String> issueDate;
+  required final pulumi.Input<String> issueDate,
+
   /// Certificate issuer.
-  final pulumi.Input<String> issuer;
+  required final pulumi.Input<String> issuer,
+
   /// Provisioning state of the certificate.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Public key hash.
-  final pulumi.Input<String> publicKeyHash;
+  required final pulumi.Input<String> publicKeyHash,
+
   /// Subject alternative names the certificate applies to.
-  final pulumi.Input<List<String>> subjectAlternativeNames;
+  required final pulumi.Input<List<String>> subjectAlternativeNames,
+
   /// Subject name of the certificate.
-  final pulumi.Input<String> subjectName;
+  required final pulumi.Input<String> subjectName,
+
   /// Certificate thumbprint.
-  final pulumi.Input<String> thumbprint;
+  required final pulumi.Input<String> thumbprint,
+
   /// Is the certificate valid?.
-  final pulumi.Input<bool> valid;
-
-  /// Creates a new [CertificateResponseProperties].
-  /// [certificateKeyVaultProperties] Properties for a certificate stored in a Key Vault.
-  /// [certificateType] The type of the certificate. Allowed values are `ServerSSLCertificate` and `ImagePullTrustedCA`
-  /// [deploymentErrors] Any errors that occurred during deployment or deployment validation
-  /// [expirationDate] Certificate expiration date.
-  /// [issueDate] Certificate issue Date.
-  /// [issuer] Certificate issuer.
-  /// [provisioningState] Provisioning state of the certificate.
-  /// [publicKeyHash] Public key hash.
-  /// [subjectAlternativeNames] Subject alternative names the certificate applies to.
-  /// [subjectName] Subject name of the certificate.
-  /// [thumbprint] Certificate thumbprint.
-  /// [valid] Is the certificate valid?.
-  const CertificateResponseProperties({
-    this.certificateKeyVaultProperties,
-    this.certificateType,
-    required this.deploymentErrors,
-    required this.expirationDate,
-    required this.issueDate,
-    required this.issuer,
-    required this.provisioningState,
-    required this.publicKeyHash,
-    required this.subjectAlternativeNames,
-    required this.subjectName,
-    required this.thumbprint,
-    required this.valid,
-  });
-
+  required final pulumi.Input<bool> valid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'certificateKeyVaultProperties': ?pulumi.Input.mapOptionalInputValue<CertificateKeyVaultPropertiesResponse, Map<String, dynamic>>(certificateKeyVaultProperties, (value) => value.toMap()),
+      'certificateKeyVaultProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            CertificateKeyVaultPropertiesResponse,
+            Map<String, dynamic>
+          >(certificateKeyVaultProperties, (value) => value.toMap()),
       'certificateType': ?certificateType,
       'deploymentErrors': deploymentErrors,
       'expirationDate': expirationDate,
@@ -75,20 +64,41 @@ class CertificateResponseProperties {
     };
   }
 
-  factory CertificateResponseProperties.fromMap(Map<String, dynamic> map) {
-    return CertificateResponseProperties(
-      certificateKeyVaultProperties: (() { final guardedValue = map['certificateKeyVaultProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CertificateKeyVaultPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      certificateType: (() { final guardedValue = map['certificateType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deploymentErrors: pulumi.Input.fromValue(map['deploymentErrors'] as String),
-      expirationDate: pulumi.Input.fromValue(map['expirationDate'] as String),
-      issueDate: pulumi.Input.fromValue(map['issueDate'] as String),
-      issuer: pulumi.Input.fromValue(map['issuer'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      publicKeyHash: pulumi.Input.fromValue(map['publicKeyHash'] as String),
-      subjectAlternativeNames: pulumi.Input.fromValue((map['subjectAlternativeNames'] as List).cast<String>()),
-      subjectName: pulumi.Input.fromValue(map['subjectName'] as String),
-      thumbprint: pulumi.Input.fromValue(map['thumbprint'] as String),
-      valid: pulumi.Input.fromValue(map['valid'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateKeyVaultProperties: pulumi.decodeOptionalObjectInput(
+        map['certificateKeyVaultProperties'],
+        CertificateKeyVaultPropertiesResponse.fromMap,
+      ),
+      certificateType: pulumi.decodeOptionalInput(
+        map['certificateType'],
+        pulumi.decodeString,
+      ),
+      deploymentErrors: pulumi.decodeInput(
+        map['deploymentErrors'],
+        pulumi.decodeString,
+      ),
+      expirationDate: pulumi.decodeInput(
+        map['expirationDate'],
+        pulumi.decodeString,
+      ),
+      issueDate: pulumi.decodeInput(map['issueDate'], pulumi.decodeString),
+      issuer: pulumi.decodeInput(map['issuer'], pulumi.decodeString),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      publicKeyHash: pulumi.decodeInput(
+        map['publicKeyHash'],
+        pulumi.decodeString,
+      ),
+      subjectAlternativeNames: pulumi.decodeInput(
+        map['subjectAlternativeNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subjectName: pulumi.decodeInput(map['subjectName'], pulumi.decodeString),
+      thumbprint: pulumi.decodeInput(map['thumbprint'], pulumi.decodeString),
+      valid: pulumi.decodeInput(map['valid'], pulumi.decodeBool),
     );
   }
 }

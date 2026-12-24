@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DataConnectorAwsS3.
 /// {@endtemplate}
 /// {@macro pulumi_sentinel_data_connector_aws_s3_data_connector_aws_s3_args_doc}
-class DataConnectorAwsS3Args {
+class const DataConnectorAwsS3Args({
   /// The ARN of the AWS role, which is connected to this AWS CloudTrail Data Connector. See the [Azure document](https://docs.microsoft.com/azure/sentinel/connect-aws?tabs=s3#create-an-aws-assumed-role-and-grant-access-to-the-aws-sentinel-account) for details.
-  final pulumi.Input<String> awsRoleArn;
+  required final pulumi.Input<String> awsRoleArn,
+
   /// The name of the Log Analytics table that will store the ingested data.
-  final pulumi.Input<String> destinationTable;
+  required final pulumi.Input<String> destinationTable,
+
   /// The ID of the Log Analytics Workspace that this AWS S3 Data Connector resides in. Changing this forces a new AWS S3 Data Connector to be created.
-  final pulumi.Input<String> logAnalyticsWorkspaceId;
+  required final pulumi.Input<String> logAnalyticsWorkspaceId,
+
   /// The name which should be used for this AWS S3 Data Connector. Changing this forces a new AWS S3 Data Connector to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies a list of AWS SQS urls for the AWS S3 Data Connector.
-  final pulumi.Input<List<String>> sqsUrls;
-
-  /// Creates a new [DataConnectorAwsS3Args].
-  /// [awsRoleArn] The ARN of the AWS role, which is connected to this AWS CloudTrail Data Connector. See the [Azure document](https://docs.microsoft.com/azure/sentinel/connect-aws?tabs=s3#create-an-aws-assumed-role-and-grant-access-to-the-aws-sentinel-account) for details.
-  /// [destinationTable] The name of the Log Analytics table that will store the ingested data.
-  /// [logAnalyticsWorkspaceId] The ID of the Log Analytics Workspace that this AWS S3 Data Connector resides in. Changing this forces a new AWS S3 Data Connector to be created.
-  /// [name] The name which should be used for this AWS S3 Data Connector. Changing this forces a new AWS S3 Data Connector to be created.
-  /// [sqsUrls] Specifies a list of AWS SQS urls for the AWS S3 Data Connector.
-  const DataConnectorAwsS3Args({
-    required this.awsRoleArn,
-    required this.destinationTable,
-    required this.logAnalyticsWorkspaceId,
-    this.name,
-    required this.sqsUrls,
-  });
-
+  required final pulumi.Input<List<String>> sqsUrls,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'awsRoleArn': awsRoleArn,
@@ -42,13 +32,22 @@ class DataConnectorAwsS3Args {
     };
   }
 
-  factory DataConnectorAwsS3Args.fromMap(Map<String, dynamic> map) {
-    return DataConnectorAwsS3Args(
-      awsRoleArn: pulumi.Input.fromValue(map['awsRoleArn'] as String),
-      destinationTable: pulumi.Input.fromValue(map['destinationTable'] as String),
-      logAnalyticsWorkspaceId: pulumi.Input.fromValue(map['logAnalyticsWorkspaceId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sqsUrls: pulumi.Input.fromValue((map['sqsUrls'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      awsRoleArn: pulumi.decodeInput(map['awsRoleArn'], pulumi.decodeString),
+      destinationTable: pulumi.decodeInput(
+        map['destinationTable'],
+        pulumi.decodeString,
+      ),
+      logAnalyticsWorkspaceId: pulumi.decodeInput(
+        map['logAnalyticsWorkspaceId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      sqsUrls: pulumi.decodeInput(
+        map['sqsUrls'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

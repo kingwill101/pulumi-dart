@@ -19,7 +19,7 @@ class Example extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           pulumi.CustomResourceOptions(version: '31.0.0').merge(options),
         ) {
-    arrayOfUnionOf = registerOutput<List<dynamic>?>('arrayOfUnionOf', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    arrayOfUnionOf = registerOutput<List<dynamic>?>('arrayOfUnionOf', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, (value) => value)));
     unionOf = registerOutput<dynamic>('unionOf');
   }
 
@@ -32,7 +32,7 @@ class Example extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    arrayOfUnionOf = registerOutput<List<dynamic>?>('arrayOfUnionOf', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    arrayOfUnionOf = registerOutput<List<dynamic>?>('arrayOfUnionOf', decoder: (raw) => pulumi.decodeOptional(raw, (value) => pulumi.decodeList(value, (value) => value)));
     unionOf = registerOutput<dynamic>('unionOf');
   }
 }

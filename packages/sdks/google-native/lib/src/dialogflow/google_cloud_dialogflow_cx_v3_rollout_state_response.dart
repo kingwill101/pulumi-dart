@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// State of the auto-rollout process.
-class GoogleCloudDialogflowCxV3RolloutStateResponse {
+class const GoogleCloudDialogflowCxV3RolloutStateResponse({
   /// Start time of the current step.
-  final pulumi.Input<String> startTime;
+  required final pulumi.Input<String> startTime,
+
   /// Display name of the current auto rollout step.
-  final pulumi.Input<String> step;
+  required final pulumi.Input<String> step,
+
   /// Index of the current step in the auto rollout steps list.
-  final pulumi.Input<int> stepIndex;
-
-  /// Creates a new [GoogleCloudDialogflowCxV3RolloutStateResponse].
-  /// [startTime] Start time of the current step.
-  /// [step] Display name of the current auto rollout step.
-  /// [stepIndex] Index of the current step in the auto rollout steps list.
-  const GoogleCloudDialogflowCxV3RolloutStateResponse({
-    required this.startTime,
-    required this.step,
-    required this.stepIndex,
-  });
-
+  required final pulumi.Input<int> stepIndex,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'startTime': startTime,
@@ -29,11 +21,11 @@ class GoogleCloudDialogflowCxV3RolloutStateResponse {
     };
   }
 
-  factory GoogleCloudDialogflowCxV3RolloutStateResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowCxV3RolloutStateResponse(
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
-      step: pulumi.Input.fromValue(map['step'] as String),
-      stepIndex: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['stepIndex'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
+      step: pulumi.decodeInput(map['step'], pulumi.decodeString),
+      stepIndex: pulumi.decodeInput(map['stepIndex'], pulumi.decodeInt),
     );
   }
 }

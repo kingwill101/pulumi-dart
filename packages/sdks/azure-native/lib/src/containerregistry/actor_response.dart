@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The agent that initiated the event. For most situations, this could be from the authorization context of the request.
-class ActorResponse {
+class const ActorResponse({
   /// The subject or username associated with the request context that generated the event.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ActorResponse].
-  /// [name] The subject or username associated with the request context that generated the event.
-  const ActorResponse({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory ActorResponse.fromMap(Map<String, dynamic> map) {
-    return ActorResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

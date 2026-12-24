@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the resource that is used for triggering auto scaling.
-class AutoScalingResourceMetric {
+class const AutoScalingResourceMetric({
   /// Enumerates the metrics that are used for triggering auto scaling.
   /// Expected value is 'Resource'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Name of the resource.
-  final pulumi.Input<dynamic> name;
-
-  /// Creates a new [AutoScalingResourceMetric].
-  /// [kind] Enumerates the metrics that are used for triggering auto scaling.
-  /// [name] Name of the resource.
-  const AutoScalingResourceMetric({
-    required this.kind,
-    required this.name,
-  });
-
+  required final pulumi.Input<dynamic> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kind': kind,
-      'name': name,
-    };
+    return <String, dynamic>{'kind': kind, 'name': name};
   }
 
-  factory AutoScalingResourceMetric.fromMap(Map<String, dynamic> map) {
-    return AutoScalingResourceMetric(
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      name: pulumi.Input.fromValue(map['name']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], (value) => value),
     );
   }
 }

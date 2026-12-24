@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesHostdevSubsysUsbSourceAddress {
+class const DomainDevicesHostdevSubsysUsbSourceAddress({
   /// Sets the bus identifier where the USB device resides.
-  final pulumi.Input<double?>? bus;
+  final pulumi.Input<double?>? bus,
+
   /// Specifies the device identifier corresponding to the USB device.
-  final pulumi.Input<double?>? device;
+  final pulumi.Input<double?>? device,
+
   /// Indicates the port number for the USB device connection.
-  final pulumi.Input<String?>? port;
-
-  /// Creates a new [DomainDevicesHostdevSubsysUsbSourceAddress].
-  /// [bus] Sets the bus identifier where the USB device resides.
-  /// [device] Specifies the device identifier corresponding to the USB device.
-  /// [port] Indicates the port number for the USB device connection.
-  const DomainDevicesHostdevSubsysUsbSourceAddress({
-    this.bus,
-    this.device,
-    this.port,
-  });
-
+  final pulumi.Input<String?>? port,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bus': ?bus,
-      'device': ?device,
-      'port': ?port,
-    };
+    return <String, dynamic>{'bus': ?bus, 'device': ?device, 'port': ?port};
   }
 
-  factory DomainDevicesHostdevSubsysUsbSourceAddress.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesHostdevSubsysUsbSourceAddress(
-      bus: (() { final guardedValue = map['bus']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      device: (() { final guardedValue = map['device']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bus: pulumi.decodeOptionalInput(map['bus'], pulumi.decodeNumber),
+      device: pulumi.decodeOptionalInput(map['device'], pulumi.decodeNumber),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeString),
     );
   }
 }

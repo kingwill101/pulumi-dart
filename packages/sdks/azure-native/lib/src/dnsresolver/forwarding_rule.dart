@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'forwarding_rule_args.dart';
 import 'system_data_response.dart';
 import 'target_dns_server_response.dart';
@@ -255,22 +256,31 @@ import 'target_dns_server_response.dart';
 class ForwardingRule extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The domain name for the forwarding rule.
   late final pulumi.Output<String> domainName;
+
   /// ETag of the forwarding rule.
   late final pulumi.Output<String> etag;
+
   /// The state of forwarding rule.
   late final pulumi.Output<String?> forwardingRuleState;
+
   /// Metadata attached to the forwarding rule.
   late final pulumi.Output<Map<String, String>?> metadata;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The current provisioning state of the forwarding rule. This is a read-only property and any attempt to set this value will be ignored.
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// DNS servers to forward the DNS query to.
   late final pulumi.Output<List<TargetDnsServerResponse>> targetDnsServers;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -283,20 +293,37 @@ class ForwardingRule extends pulumi.CustomResource {
     ForwardingRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:dnsresolver:ForwardingRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:dnsresolver:ForwardingRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     domainName = registerOutput<String>('domainName');
     etag = registerOutput<String>('etag');
     forwardingRuleState = registerOutput<String?>('forwardingRuleState');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetDnsServers = registerOutput<List<TargetDnsServerResponse>>('targetDnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetDnsServerResponse>(guardedValue, (value) => TargetDnsServerResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    targetDnsServers = registerOutput<List<TargetDnsServerResponse>>(
+      'targetDnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TargetDnsServerResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -313,11 +340,28 @@ class ForwardingRule extends pulumi.CustomResource {
     domainName = registerOutput<String>('domainName');
     etag = registerOutput<String>('etag');
     forwardingRuleState = registerOutput<String?>('forwardingRuleState');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetDnsServers = registerOutput<List<TargetDnsServerResponse>>('targetDnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetDnsServerResponse>(guardedValue, (value) => TargetDnsServerResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    targetDnsServers = registerOutput<List<TargetDnsServerResponse>>(
+      'targetDnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, TargetDnsServerResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

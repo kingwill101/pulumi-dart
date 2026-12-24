@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Barrier runnable blocks until all tasks in a taskgroup reach it.
-class Barrier {
+class const Barrier({
   /// Barriers are identified by their index in runnable list. Names are not required, but if present should be an identifier.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [Barrier].
-  /// [name] Barriers are identified by their index in runnable list. Names are not required, but if present should be an identifier.
-  const Barrier({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory Barrier.fromMap(Map<String, dynamic> map) {
-    return Barrier(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

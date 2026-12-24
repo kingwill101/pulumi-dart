@@ -7,21 +7,11 @@ import 'custom.dart';
 /// Arguments for Component.refs.
 /// {@endtemplate}
 /// {@macro pulumi_index_component_refs_args_doc}
-class ComponentRefsArgs {
-  final pulumi.Input<Custom> resource;
-  final pulumi.Input<List<Custom>> resourceList;
-  final pulumi.Input<Map<String, Custom>> resourceMap;
-
-  /// Creates a new [ComponentRefsArgs].
-  /// [resource] Required.
-  /// [resourceList] Required.
-  /// [resourceMap] Required.
-  const ComponentRefsArgs({
-    required this.resource,
-    required this.resourceList,
-    required this.resourceMap,
-  });
-
+class const ComponentRefsArgs({
+  required final pulumi.Input<Custom> resource,
+  required final pulumi.Input<List<Custom>> resourceList,
+  required final pulumi.Input<Map<String, Custom>> resourceMap,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resource': resource,
@@ -30,11 +20,11 @@ class ComponentRefsArgs {
     };
   }
 
-  factory ComponentRefsArgs.fromMap(Map<String, dynamic> map) {
-    return ComponentRefsArgs(
-      resource: pulumi.Input.fromValue(map['resource'] as Custom),
-      resourceList: pulumi.Input.fromValue((map['resourceList'] as List).cast<Custom>()),
-      resourceMap: pulumi.Input.fromValue((map['resourceMap'] as Map).cast<String, Custom>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resource: pulumi.decodeInput(map['resource'], (value) => value as Custom),
+      resourceList: pulumi.decodeInput(map['resourceList'], (value) => pulumi.decodeList(value, (value) => value as Custom)),
+      resourceMap: pulumi.decodeInput(map['resourceMap'], (value) => pulumi.decodeMap(value, (value) => value as Custom)),
     );
   }
 }

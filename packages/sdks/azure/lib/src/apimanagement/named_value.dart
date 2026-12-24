@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'named_value_args.dart';
 import 'named_value_state.dart';
 import 'named_value_value_from_key_vault.dart';
@@ -265,20 +266,27 @@ import 'named_value_value_from_key_vault.dart';
 class NamedValue extends pulumi.CustomResource {
   /// The name of the API Management Service in which the API Management Named Value should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> apiManagementName;
+
   /// The display name of this API Management Named Value.
   late final pulumi.Output<String> displayName;
+
   /// The name of the API Management Named Value. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group in which the API Management Named Value should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// Specifies whether the API Management Named Value is secret. Valid values are `true` or `false`. The default value is `false`.
   ///
   /// &gt; **NOTE:** setting the field `secret` to `true` doesn't make this field sensitive in the provider, instead it marks the value as secret and encrypts the value in Azure.
   late final pulumi.Output<bool?> secret;
+
   /// A list of tags to be applied to the API Management Named Value.
   late final pulumi.Output<List<String>?> tags;
+
   /// The value of this API Management Named Value.
   late final pulumi.Output<String?> value;
+
   /// A `valueFromKeyVault` block as defined below. If specified, `secret` must also be set to `true`.
   late final pulumi.Output<NamedValueValueFromKeyVault?> valueFromKeyVault;
 
@@ -291,20 +299,30 @@ class NamedValue extends pulumi.CustomResource {
     NamedValueArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/namedValue:NamedValue',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['value'],
-        ) {
+         'azure:apimanagement/namedValue:NamedValue',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['value'],
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     displayName = registerOutput<String>('displayName');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     secret = registerOutput<bool?>('secret');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     value = registerOutput<String?>('value', isSecret: true);
-    valueFromKeyVault = registerOutput<NamedValueValueFromKeyVault?>('valueFromKeyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NamedValueValueFromKeyVault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    valueFromKeyVault = registerOutput<NamedValueValueFromKeyVault?>(
+      'valueFromKeyVault',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NamedValueValueFromKeyVault.fromMap),
+    );
   }
 
   /// Gets an existing [NamedValue] resource's state with the given [name] and [id].
@@ -326,19 +344,29 @@ class NamedValue extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/namedValue:NamedValue',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/namedValue:NamedValue',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     displayName = registerOutput<String>('displayName');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     secret = registerOutput<bool?>('secret');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     value = registerOutput<String?>('value', isSecret: true);
-    valueFromKeyVault = registerOutput<NamedValueValueFromKeyVault?>('valueFromKeyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NamedValueValueFromKeyVault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    valueFromKeyVault = registerOutput<NamedValueValueFromKeyVault?>(
+      'valueFromKeyVault',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NamedValueValueFromKeyVault.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [NamedValue] resource.
@@ -348,16 +376,26 @@ class NamedValue extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['value'],
+        additionalSecretOutputs: const ['value'],
         isResourceReference: true,
       ) {
     apiManagementName = registerOutput<String>('apiManagementName');
     displayName = registerOutput<String>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     secret = registerOutput<bool?>('secret');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     value = registerOutput<String?>('value', isSecret: true);
-    valueFromKeyVault = registerOutput<NamedValueValueFromKeyVault?>('valueFromKeyVault', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NamedValueValueFromKeyVault.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    valueFromKeyVault = registerOutput<NamedValueValueFromKeyVault?>(
+      'valueFromKeyVault',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NamedValueValueFromKeyVault.fromMap),
+    );
   }
 }

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// NamedResourcesAllocationResult is used in AllocationResultModel.
-class NamedResourcesAllocationResultPatch {
+class const NamedResourcesAllocationResultPatch({
   /// Name is the name of the selected resource instance.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [NamedResourcesAllocationResultPatch].
-  /// [name] Name is the name of the selected resource instance.
-  const NamedResourcesAllocationResultPatch({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory NamedResourcesAllocationResultPatch.fromMap(Map<String, dynamic> map) {
-    return NamedResourcesAllocationResultPatch(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

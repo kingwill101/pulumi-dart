@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'asset_file_args.dart';
 import 'asset_file_content.dart';
 import 'asset_file_state.dart';
@@ -25,24 +26,33 @@ import 'asset_file_state.dart';
 class AssetFile extends pulumi.CustomResource {
   /// Identifier of the Agent Space containing the asset. Changing this value requires replacement.
   late final pulumi.Output<String> agentSpaceId;
+
   /// Identifier of the asset containing the file. Changing this value requires replacement.
   late final pulumi.Output<String> assetId;
+
   /// File content. Exactly one block is required. See `content` Block below.
   late final pulumi.Output<AssetFileContent> content;
+
   /// Creation timestamp in RFC 3339 format.
   late final pulumi.Output<String> createdAt;
+
   /// JSON document describing the file. Updates replace supplied top-level fields and retain omitted fields in AWS; removing a field from this document does not delete it from AWS.
   late final pulumi.Output<String?> metadata;
+
   /// Full JSON metadata returned by AWS, including retained fields and service-provided defaults.
   late final pulumi.Output<String> metadataActual;
+
   /// Path of the file within the asset. Changing this value requires replacement.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> path;
+
   /// Region where this resource will be managed. Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Last update timestamp in RFC 3339 format.
   late final pulumi.Output<String> updatedAt;
+
   /// Asset version the file belongs to.
   late final pulumi.Output<int> version;
 
@@ -55,14 +65,18 @@ class AssetFile extends pulumi.CustomResource {
     AssetFileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:devopsagent/assetFile:AssetFile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:devopsagent/assetFile:AssetFile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     agentSpaceId = registerOutput<String>('agentSpaceId');
     assetId = registerOutput<String>('assetId');
-    content = registerOutput<AssetFileContent>('content', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetFileContent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    content = registerOutput<AssetFileContent>(
+      'content',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssetFileContent.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
     metadata = registerOutput<String?>('metadata');
     metadataActual = registerOutput<String>('metadataActual');
@@ -91,14 +105,18 @@ class AssetFile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:devopsagent/assetFile:AssetFile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:devopsagent/assetFile:AssetFile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     agentSpaceId = registerOutput<String>('agentSpaceId');
     assetId = registerOutput<String>('assetId');
-    content = registerOutput<AssetFileContent>('content', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetFileContent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    content = registerOutput<AssetFileContent>(
+      'content',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssetFileContent.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
     metadata = registerOutput<String?>('metadata');
     metadataActual = registerOutput<String>('metadataActual');
@@ -119,7 +137,11 @@ class AssetFile extends pulumi.CustomResource {
       ) {
     agentSpaceId = registerOutput<String>('agentSpaceId');
     assetId = registerOutput<String>('assetId');
-    content = registerOutput<AssetFileContent>('content', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssetFileContent.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    content = registerOutput<AssetFileContent>(
+      'content',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssetFileContent.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
     metadata = registerOutput<String?>('metadata');
     metadataActual = registerOutput<String>('metadataActual');

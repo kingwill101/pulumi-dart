@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DeploymentGroupEcsService {
+class const DeploymentGroupEcsService({
   /// The name of the ECS cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the ECS service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [DeploymentGroupEcsService].
-  /// [clusterName] The name of the ECS cluster.
-  /// [serviceName] The name of the ECS service.
-  const DeploymentGroupEcsService({
-    required this.clusterName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -23,10 +16,10 @@ class DeploymentGroupEcsService {
     };
   }
 
-  factory DeploymentGroupEcsService.fromMap(Map<String, dynamic> map) {
-    return DeploymentGroupEcsService(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

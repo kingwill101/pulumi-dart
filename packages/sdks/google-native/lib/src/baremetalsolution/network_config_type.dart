@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of this network, either Client or Private.
-enum NetworkConfigType implements pulumi.PulumiEnum<String> {
+enum NetworkConfigType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   typeUnspecified("TYPE_UNSPECIFIED"),
   client("CLIENT"),
   private("PRIVATE");
 
-  const NetworkConfigType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NetworkConfigType fromValue(String value) {
-    for (final item in NetworkConfigType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NetworkConfigType value: $value');
-  }
+  static NetworkConfigType fromValue(String value) => switch (value) {
+    "TYPE_UNSPECIFIED" => .typeUnspecified,
+    "CLIENT" => .client,
+    "PRIVATE" => .private,
+    _ => throw ArgumentError('Unknown NetworkConfigType value: $value'),
+  };
 }

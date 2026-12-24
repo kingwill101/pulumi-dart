@@ -1,114 +1,87 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_zero_trust_access_ai_controls_mcp_portal_server_auth_config_summary.dart';
 import 'get_zero_trust_access_ai_controls_mcp_portal_server_error_details.dart';
 import 'get_zero_trust_access_ai_controls_mcp_portal_server_updated_prompt.dart';
 import 'get_zero_trust_access_ai_controls_mcp_portal_server_updated_tool.dart';
 
-class GetZeroTrustAccessAiControlsMcpPortalServer {
+class const GetZeroTrustAccessAiControlsMcpPortalServer({
   /// Safe subset of auth*credentials surfaced to the dashboard. Includes auth*mode (dcr|manual), has*client*secret, client*secret*version, and the OAuth endpoints + client*id for manual servers. Never includes the secret value.
-  final pulumi.Input<GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary> authConfigSummary;
+  required final pulumi.Input<
+    GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary
+  >
+  authConfigSummary,
+
   /// Authentication method used to connect to the upstream MCP server.
   /// Available values: "oauth", "bearer", "unauthenticated".
-  final pulumi.Input<String> authType;
+  required final pulumi.Input<String> authType,
+
   /// Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
   /// Available values: "notRequired", "required", "connected", "stale", "manual".
-  final pulumi.Input<String> authenticationStatus;
-  final pulumi.Input<String> createdAt;
-  final pulumi.Input<String> createdBy;
+  required final pulumi.Input<String> authenticationStatus,
+  required final pulumi.Input<String> createdAt,
+  required final pulumi.Input<String> createdBy,
+
   /// Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated*tools or updated*prompts.
-  final pulumi.Input<bool> defaultDisabled;
+  required final pulumi.Input<bool> defaultDisabled,
+
   /// Optional description of the MCP server.
-  final pulumi.Input<String> description;
-  final pulumi.Input<String> error;
-  final pulumi.Input<GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails> errorDetails;
+  required final pulumi.Input<String> description,
+  required final pulumi.Input<String> error,
+  required final pulumi.Input<
+    GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails
+  >
+  errorDetails,
+
   /// URL of the upstream MCP endpoint.
-  final pulumi.Input<String> hostname;
+  required final pulumi.Input<String> hostname,
+
   /// Unique identifier for the MCP server.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect*uri' instead of the portal callback URL. The default is false. Set 'is*shared*oauth*callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-  final pulumi.Input<bool> isSharedOauthCallbackEnabled;
-  final pulumi.Input<String> lastSuccessfulSync;
-  final pulumi.Input<String> lastSynced;
-  final pulumi.Input<String> modifiedAt;
-  final pulumi.Input<String> modifiedBy;
+  required final pulumi.Input<bool> isSharedOauthCallbackEnabled,
+  required final pulumi.Input<String> lastSuccessfulSync,
+  required final pulumi.Input<String> lastSynced,
+  required final pulumi.Input<String> modifiedAt,
+  required final pulumi.Input<String> modifiedBy,
+
   /// Display name for the MCP server.
-  final pulumi.Input<String> name;
-  final pulumi.Input<bool> onBehalf;
-  final pulumi.Input<List<Map<String, String>>> prompts;
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<bool> onBehalf,
+  required final pulumi.Input<List<Map<String, String>>> prompts,
+
   /// Timestamp of the most recent successful admin OAuth registration.
-  final pulumi.Input<String> registeredAt;
+  required final pulumi.Input<String> registeredAt,
+
   /// Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
-  final pulumi.Input<bool> secureWebGateway;
+  required final pulumi.Input<bool> secureWebGateway,
+
   /// Unique identifier for the MCP server.
-  final pulumi.Input<String> serverId;
+  required final pulumi.Input<String> serverId,
+
   /// Current sync state of the server
   /// Available values: "waiting", "ready", "stale", "error".
-  final pulumi.Input<String> status;
-  final pulumi.Input<List<Map<String, String>>> tools;
-  final pulumi.Input<List<GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt>> updatedPrompts;
-  final pulumi.Input<List<GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool>> updatedTools;
-
-  /// Creates a new [GetZeroTrustAccessAiControlsMcpPortalServer].
-  /// [authConfigSummary] Safe subset of auth*credentials surfaced to the dashboard. Includes auth*mode (dcr|manual), has*client*secret, client*secret*version, and the OAuth endpoints + client*id for manual servers. Never includes the secret value.
-  /// [authType] Authentication method used to connect to the upstream MCP server.
-  /// [authenticationStatus] Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
-  /// [createdAt] Required.
-  /// [createdBy] Required.
-  /// [defaultDisabled] Hide this server's tools and prompts by default. To expose specific capabilities, set enabled: true for them in updated*tools or updated*prompts.
-  /// [description] Optional description of the MCP server.
-  /// [error] Required.
-  /// [errorDetails] Required.
-  /// [hostname] URL of the upstream MCP endpoint.
-  /// [id] Unique identifier for the MCP server.
-  /// [isSharedOauthCallbackEnabled] When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect*uri' instead of the portal callback URL. The default is false. Set 'is*shared*oauth*callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
-  /// [lastSuccessfulSync] Required.
-  /// [lastSynced] Required.
-  /// [modifiedAt] Required.
-  /// [modifiedBy] Required.
-  /// [name] Display name for the MCP server.
-  /// [onBehalf] Required.
-  /// [prompts] Required.
-  /// [registeredAt] Timestamp of the most recent successful admin OAuth registration.
-  /// [secureWebGateway] Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
-  /// [serverId] Unique identifier for the MCP server.
-  /// [status] Current sync state of the server
-  /// [tools] Required.
-  /// [updatedPrompts] Required.
-  /// [updatedTools] Required.
-  const GetZeroTrustAccessAiControlsMcpPortalServer({
-    required this.authConfigSummary,
-    required this.authType,
-    required this.authenticationStatus,
-    required this.createdAt,
-    required this.createdBy,
-    required this.defaultDisabled,
-    required this.description,
-    required this.error,
-    required this.errorDetails,
-    required this.hostname,
-    required this.id,
-    required this.isSharedOauthCallbackEnabled,
-    required this.lastSuccessfulSync,
-    required this.lastSynced,
-    required this.modifiedAt,
-    required this.modifiedBy,
-    required this.name,
-    required this.onBehalf,
-    required this.prompts,
-    required this.registeredAt,
-    required this.secureWebGateway,
-    required this.serverId,
-    required this.status,
-    required this.tools,
-    required this.updatedPrompts,
-    required this.updatedTools,
-  });
-
+  required final pulumi.Input<String> status,
+  required final pulumi.Input<List<Map<String, String>>> tools,
+  required final pulumi.Input<
+    List<GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt>
+  >
+  updatedPrompts,
+  required final pulumi.Input<
+    List<GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool>
+  >
+  updatedTools,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'authConfigSummary': pulumi.Input.mapInputValue<GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary, Map<String, dynamic>>(authConfigSummary, (value) => value.toMap()),
+      'authConfigSummary':
+          pulumi.Input.mapInputValue<
+            GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary,
+            Map<String, dynamic>
+          >(authConfigSummary, (value) => value.toMap()),
       'authType': authType,
       'authenticationStatus': authenticationStatus,
       'createdAt': createdAt,
@@ -116,7 +89,11 @@ class GetZeroTrustAccessAiControlsMcpPortalServer {
       'defaultDisabled': defaultDisabled,
       'description': description,
       'error': error,
-      'errorDetails': pulumi.Input.mapInputValue<GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails, Map<String, dynamic>>(errorDetails, (value) => value.toMap()),
+      'errorDetails':
+          pulumi.Input.mapInputValue<
+            GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails,
+            Map<String, dynamic>
+          >(errorDetails, (value) => value.toMap()),
       'hostname': hostname,
       'id': id,
       'isSharedOauthCallbackEnabled': isSharedOauthCallbackEnabled,
@@ -132,39 +109,109 @@ class GetZeroTrustAccessAiControlsMcpPortalServer {
       'serverId': serverId,
       'status': status,
       'tools': tools,
-      'updatedPrompts': pulumi.Input.mapInputValue<List<GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt>, List<Map<String, dynamic>>>(updatedPrompts, (value) => pulumi.Input.encodeList<GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'updatedTools': pulumi.Input.mapInputValue<List<GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool>, List<Map<String, dynamic>>>(updatedTools, (value) => pulumi.Input.encodeList<GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'updatedPrompts':
+          pulumi.Input.mapInputValue<
+            List<GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt>,
+            List<Map<String, dynamic>>
+          >(
+            updatedPrompts,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'updatedTools':
+          pulumi.Input.mapInputValue<
+            List<GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool>,
+            List<Map<String, dynamic>>
+          >(
+            updatedTools,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory GetZeroTrustAccessAiControlsMcpPortalServer.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessAiControlsMcpPortalServer(
-      authConfigSummary: pulumi.Input.fromValue(GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary.fromMap((map['authConfigSummary']! as Map).cast<String, dynamic>())),
-      authType: pulumi.Input.fromValue(map['authType'] as String),
-      authenticationStatus: pulumi.Input.fromValue(map['authenticationStatus'] as String),
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      createdBy: pulumi.Input.fromValue(map['createdBy'] as String),
-      defaultDisabled: pulumi.Input.fromValue(map['defaultDisabled'] as bool),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      error: pulumi.Input.fromValue(map['error'] as String),
-      errorDetails: pulumi.Input.fromValue(GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails.fromMap((map['errorDetails']! as Map).cast<String, dynamic>())),
-      hostname: pulumi.Input.fromValue(map['hostname'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      isSharedOauthCallbackEnabled: pulumi.Input.fromValue(map['isSharedOauthCallbackEnabled'] as bool),
-      lastSuccessfulSync: pulumi.Input.fromValue(map['lastSuccessfulSync'] as String),
-      lastSynced: pulumi.Input.fromValue(map['lastSynced'] as String),
-      modifiedAt: pulumi.Input.fromValue(map['modifiedAt'] as String),
-      modifiedBy: pulumi.Input.fromValue(map['modifiedBy'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      onBehalf: pulumi.Input.fromValue(map['onBehalf'] as bool),
-      prompts: pulumi.Input.fromValue(pulumi.Input.decodeList<Map<String, String>>(map['prompts']!, (value) => (value as Map).cast<String, String>())),
-      registeredAt: pulumi.Input.fromValue(map['registeredAt'] as String),
-      secureWebGateway: pulumi.Input.fromValue(map['secureWebGateway'] as bool),
-      serverId: pulumi.Input.fromValue(map['serverId'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      tools: pulumi.Input.fromValue(pulumi.Input.decodeList<Map<String, String>>(map['tools']!, (value) => (value as Map).cast<String, String>())),
-      updatedPrompts: pulumi.Input.fromValue(pulumi.Input.decodeList<GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt>(map['updatedPrompts']!, (value) => GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt.fromMap((value as Map).cast<String, dynamic>()))),
-      updatedTools: pulumi.Input.fromValue(pulumi.Input.decodeList<GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool>(map['updatedTools']!, (value) => GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authConfigSummary: pulumi.decodeObjectInput(
+        map['authConfigSummary'],
+        GetZeroTrustAccessAiControlsMcpPortalServerAuthConfigSummary.fromMap,
+      ),
+      authType: pulumi.decodeInput(map['authType'], pulumi.decodeString),
+      authenticationStatus: pulumi.decodeInput(
+        map['authenticationStatus'],
+        pulumi.decodeString,
+      ),
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      createdBy: pulumi.decodeInput(map['createdBy'], pulumi.decodeString),
+      defaultDisabled: pulumi.decodeInput(
+        map['defaultDisabled'],
+        pulumi.decodeBool,
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      error: pulumi.decodeInput(map['error'], pulumi.decodeString),
+      errorDetails: pulumi.decodeObjectInput(
+        map['errorDetails'],
+        GetZeroTrustAccessAiControlsMcpPortalServerErrorDetails.fromMap,
+      ),
+      hostname: pulumi.decodeInput(map['hostname'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      isSharedOauthCallbackEnabled: pulumi.decodeInput(
+        map['isSharedOauthCallbackEnabled'],
+        pulumi.decodeBool,
+      ),
+      lastSuccessfulSync: pulumi.decodeInput(
+        map['lastSuccessfulSync'],
+        pulumi.decodeString,
+      ),
+      lastSynced: pulumi.decodeInput(map['lastSynced'], pulumi.decodeString),
+      modifiedAt: pulumi.decodeInput(map['modifiedAt'], pulumi.decodeString),
+      modifiedBy: pulumi.decodeInput(map['modifiedBy'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      onBehalf: pulumi.decodeInput(map['onBehalf'], pulumi.decodeBool),
+      prompts: pulumi.decodeInput(
+        map['prompts'],
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+      registeredAt: pulumi.decodeInput(
+        map['registeredAt'],
+        pulumi.decodeString,
+      ),
+      secureWebGateway: pulumi.decodeInput(
+        map['secureWebGateway'],
+        pulumi.decodeBool,
+      ),
+      serverId: pulumi.decodeInput(map['serverId'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      tools: pulumi.decodeInput(
+        map['tools'],
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+      updatedPrompts: pulumi.decodeInput(
+        map['updatedPrompts'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetZeroTrustAccessAiControlsMcpPortalServerUpdatedPrompt.fromMap,
+        ),
+      ),
+      updatedTools: pulumi.decodeInput(
+        map['updatedTools'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetZeroTrustAccessAiControlsMcpPortalServerUpdatedTool.fromMap,
+        ),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'link_args.dart';
 import 'link_bandwidth.dart';
 import 'link_state.dart';
@@ -164,22 +165,30 @@ import 'link_state.dart';
 class Link extends pulumi.CustomResource {
   /// Link ARN.
   late final pulumi.Output<String> arn;
+
   /// Upload speed and download speed in Mbps. See below.
   late final pulumi.Output<LinkBandwidth> bandwidth;
+
   /// Description of the link.
   late final pulumi.Output<String?> description;
+
   /// ID of the global network.
   late final pulumi.Output<String> globalNetworkId;
+
   /// Provider of the link.
   late final pulumi.Output<String?> providerName;
+
   /// ID of the site.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> siteId;
+
   /// Key-value tags for the link. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Type of the link.
   late final pulumi.Output<String?> type;
 
@@ -187,24 +196,36 @@ class Link extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Link]. {@macro pulumi_networkmanager_link_link_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Link(
-    String name, {
-    LinkArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:networkmanager/link:Link',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Link(String name, {LinkArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:networkmanager/link:Link',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    bandwidth = registerOutput<LinkBandwidth>('bandwidth', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkBandwidth.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bandwidth = registerOutput<LinkBandwidth>(
+      'bandwidth',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, LinkBandwidth.fromMap),
+    );
     description = registerOutput<String?>('description');
     globalNetworkId = registerOutput<String>('globalNetworkId');
     providerName = registerOutput<String?>('providerName');
     siteId = registerOutput<String>('siteId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String?>('type');
   }
 
@@ -227,19 +248,34 @@ class Link extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/link:Link',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkmanager/link:Link',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    bandwidth = registerOutput<LinkBandwidth>('bandwidth', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkBandwidth.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bandwidth = registerOutput<LinkBandwidth>(
+      'bandwidth',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, LinkBandwidth.fromMap),
+    );
     description = registerOutput<String?>('description');
     globalNetworkId = registerOutput<String>('globalNetworkId');
     providerName = registerOutput<String?>('providerName');
     siteId = registerOutput<String>('siteId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String?>('type');
   }
 
@@ -253,13 +289,28 @@ class Link extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    bandwidth = registerOutput<LinkBandwidth>('bandwidth', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LinkBandwidth.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bandwidth = registerOutput<LinkBandwidth>(
+      'bandwidth',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, LinkBandwidth.fromMap),
+    );
     description = registerOutput<String?>('description');
     globalNetworkId = registerOutput<String>('globalNetworkId');
     providerName = registerOutput<String?>('providerName');
     siteId = registerOutput<String>('siteId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String?>('type');
   }
 }

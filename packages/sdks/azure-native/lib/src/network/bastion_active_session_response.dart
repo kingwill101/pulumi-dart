@@ -3,56 +3,40 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The session detail for a target.
-class BastionActiveSessionResponse {
+class const BastionActiveSessionResponse({
   /// The protocol used to connect to the target.
-  final pulumi.Input<String> protocol;
+  required final pulumi.Input<String> protocol,
+
   /// The type of the resource.
-  final pulumi.Input<String> resourceType;
+  required final pulumi.Input<String> resourceType,
+
   /// Duration in mins the session has been active.
-  final pulumi.Input<double> sessionDurationInMins;
+  required final pulumi.Input<double> sessionDurationInMins,
+
   /// A unique id for the session.
-  final pulumi.Input<String> sessionId;
+  required final pulumi.Input<String> sessionId,
+
   /// The time when the session started.
-  final pulumi.Input<dynamic> startTime;
+  required final pulumi.Input<dynamic> startTime,
+
   /// The host name of the target.
-  final pulumi.Input<String> targetHostName;
+  required final pulumi.Input<String> targetHostName,
+
   /// The IP Address of the target.
-  final pulumi.Input<String> targetIpAddress;
+  required final pulumi.Input<String> targetIpAddress,
+
   /// The resource group of the target.
-  final pulumi.Input<String> targetResourceGroup;
+  required final pulumi.Input<String> targetResourceGroup,
+
   /// The resource id of the target.
-  final pulumi.Input<String> targetResourceId;
+  required final pulumi.Input<String> targetResourceId,
+
   /// The subscription id for the target virtual machine.
-  final pulumi.Input<String> targetSubscriptionId;
+  required final pulumi.Input<String> targetSubscriptionId,
+
   /// The user name who is active on this session.
-  final pulumi.Input<String> userName;
-
-  /// Creates a new [BastionActiveSessionResponse].
-  /// [protocol] The protocol used to connect to the target.
-  /// [resourceType] The type of the resource.
-  /// [sessionDurationInMins] Duration in mins the session has been active.
-  /// [sessionId] A unique id for the session.
-  /// [startTime] The time when the session started.
-  /// [targetHostName] The host name of the target.
-  /// [targetIpAddress] The IP Address of the target.
-  /// [targetResourceGroup] The resource group of the target.
-  /// [targetResourceId] The resource id of the target.
-  /// [targetSubscriptionId] The subscription id for the target virtual machine.
-  /// [userName] The user name who is active on this session.
-  const BastionActiveSessionResponse({
-    required this.protocol,
-    required this.resourceType,
-    required this.sessionDurationInMins,
-    required this.sessionId,
-    required this.startTime,
-    required this.targetHostName,
-    required this.targetIpAddress,
-    required this.targetResourceGroup,
-    required this.targetResourceId,
-    required this.targetSubscriptionId,
-    required this.userName,
-  });
-
+  required final pulumi.Input<String> userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'protocol': protocol,
@@ -69,19 +53,40 @@ class BastionActiveSessionResponse {
     };
   }
 
-  factory BastionActiveSessionResponse.fromMap(Map<String, dynamic> map) {
-    return BastionActiveSessionResponse(
-      protocol: pulumi.Input.fromValue(map['protocol'] as String),
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
-      sessionDurationInMins: pulumi.Input.fromValue((map['sessionDurationInMins'] as num).toDouble()),
-      sessionId: pulumi.Input.fromValue(map['sessionId'] as String),
-      startTime: pulumi.Input.fromValue(map['startTime']),
-      targetHostName: pulumi.Input.fromValue(map['targetHostName'] as String),
-      targetIpAddress: pulumi.Input.fromValue(map['targetIpAddress'] as String),
-      targetResourceGroup: pulumi.Input.fromValue(map['targetResourceGroup'] as String),
-      targetResourceId: pulumi.Input.fromValue(map['targetResourceId'] as String),
-      targetSubscriptionId: pulumi.Input.fromValue(map['targetSubscriptionId'] as String),
-      userName: pulumi.Input.fromValue(map['userName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      protocol: pulumi.decodeInput(map['protocol'], pulumi.decodeString),
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
+      sessionDurationInMins: pulumi.decodeInput(
+        map['sessionDurationInMins'],
+        pulumi.decodeNumber,
+      ),
+      sessionId: pulumi.decodeInput(map['sessionId'], pulumi.decodeString),
+      startTime: pulumi.decodeInput(map['startTime'], (value) => value),
+      targetHostName: pulumi.decodeInput(
+        map['targetHostName'],
+        pulumi.decodeString,
+      ),
+      targetIpAddress: pulumi.decodeInput(
+        map['targetIpAddress'],
+        pulumi.decodeString,
+      ),
+      targetResourceGroup: pulumi.decodeInput(
+        map['targetResourceGroup'],
+        pulumi.decodeString,
+      ),
+      targetResourceId: pulumi.decodeInput(
+        map['targetResourceId'],
+        pulumi.decodeString,
+      ),
+      targetSubscriptionId: pulumi.decodeInput(
+        map['targetSubscriptionId'],
+        pulumi.decodeString,
+      ),
+      userName: pulumi.decodeInput(map['userName'], pulumi.decodeString),
     );
   }
 }

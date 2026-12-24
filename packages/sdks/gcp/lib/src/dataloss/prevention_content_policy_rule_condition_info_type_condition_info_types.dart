@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PreventionContentPolicyRuleConditionInfoTypeConditionInfoTypes {
+class const PreventionContentPolicyRuleConditionInfoTypeConditionInfoTypes({
   /// List of info type names.
-  final pulumi.Input<List<String>> infoTypeNames;
-
-  /// Creates a new [PreventionContentPolicyRuleConditionInfoTypeConditionInfoTypes].
-  /// [infoTypeNames] List of info type names.
-  const PreventionContentPolicyRuleConditionInfoTypeConditionInfoTypes({
-    required this.infoTypeNames,
-  });
-
+  required final pulumi.Input<List<String>> infoTypeNames,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'infoTypeNames': infoTypeNames,
-    };
+    return <String, dynamic>{'infoTypeNames': infoTypeNames};
   }
 
-  factory PreventionContentPolicyRuleConditionInfoTypeConditionInfoTypes.fromMap(Map<String, dynamic> map) {
-    return PreventionContentPolicyRuleConditionInfoTypeConditionInfoTypes(
-      infoTypeNames: pulumi.Input.fromValue((map['infoTypeNames'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      infoTypeNames: pulumi.decodeInput(
+        map['infoTypeNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

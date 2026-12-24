@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_backup_schedule_args.dart';
 import 'get_backup_schedule_result.dart';
 import 'get_database_args.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetBackupScheduleResult> getBackupScheduleOutput(
   GetBackupScheduleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firestore/v1:getBackupSchedule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupScheduleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firestore/v1:getBackupSchedule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupScheduleResult.fromMap);
 }
 
 /// Gets information about a database.
@@ -57,11 +60,13 @@ pulumi.Output<GetDatabaseResult> getDatabaseOutput(
   GetDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firestore/v1:getDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firestore/v1:getDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatabaseResult.fromMap);
 }
 
 /// Gets a composite index.
@@ -84,11 +89,13 @@ pulumi.Output<GetIndexResult> getIndexOutput(
   GetIndexArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firestore/v1:getIndex',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIndexResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firestore/v1:getIndex',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIndexResult.fromMap);
 }
 
 /// Gets an index.
@@ -111,11 +118,13 @@ pulumi.Output<GetIndexFirestoreV1beta1Result> getIndexFirestoreV1beta1Output(
   GetIndexFirestoreV1beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firestore/v1beta1:getIndex',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIndexFirestoreV1beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firestore/v1beta1:getIndex',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIndexFirestoreV1beta1Result.fromMap);
 }
 
 /// Gets a composite index.
@@ -138,9 +147,11 @@ pulumi.Output<GetIndexFirestoreV1beta2Result> getIndexFirestoreV1beta2Output(
   GetIndexFirestoreV1beta2Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firestore/v1beta2:getIndex',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIndexFirestoreV1beta2Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firestore/v1beta2:getIndex',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIndexFirestoreV1beta2Result.fromMap);
 }

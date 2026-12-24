@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'single_scram_secret_association_args.dart';
 import 'single_scram_secret_association_state.dart';
 
@@ -127,8 +128,10 @@ import 'single_scram_secret_association_state.dart';
 class SingleScramSecretAssociation extends pulumi.CustomResource {
   /// ARN of the MSK cluster.
   late final pulumi.Output<String> clusterArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// AWS Secrets Manager secret ARN.
   late final pulumi.Output<String> secretArn;
 
@@ -141,11 +144,11 @@ class SingleScramSecretAssociation extends pulumi.CustomResource {
     SingleScramSecretAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:msk/singleScramSecretAssociation:SingleScramSecretAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:msk/singleScramSecretAssociation:SingleScramSecretAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     clusterArn = registerOutput<String>('clusterArn');
     region = registerOutput<String>('region');
     secretArn = registerOutput<String>('secretArn');
@@ -170,11 +173,11 @@ class SingleScramSecretAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:msk/singleScramSecretAssociation:SingleScramSecretAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:msk/singleScramSecretAssociation:SingleScramSecretAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterArn = registerOutput<String>('clusterArn');
     region = registerOutput<String>('region');
     secretArn = registerOutput<String>('secretArn');

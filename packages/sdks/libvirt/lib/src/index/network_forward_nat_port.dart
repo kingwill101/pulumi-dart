@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkForwardNatPort {
+class const NetworkForwardNatPort({
   /// Sets the ending port number for the NAT port range.
-  final pulumi.Input<double> end;
+  required final pulumi.Input<double> end,
+
   /// Specifies the starting port number for the NAT port range.
-  final pulumi.Input<double> start;
-
-  /// Creates a new [NetworkForwardNatPort].
-  /// [end] Sets the ending port number for the NAT port range.
-  /// [start] Specifies the starting port number for the NAT port range.
-  const NetworkForwardNatPort({
-    required this.end,
-    required this.start,
-  });
-
+  required final pulumi.Input<double> start,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'end': end,
-      'start': start,
-    };
+    return <String, dynamic>{'end': end, 'start': start};
   }
 
-  factory NetworkForwardNatPort.fromMap(Map<String, dynamic> map) {
-    return NetworkForwardNatPort(
-      end: pulumi.Input.fromValue((map['end'] as num).toDouble()),
-      start: pulumi.Input.fromValue((map['start'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      end: pulumi.decodeInput(map['end'], pulumi.decodeNumber),
+      start: pulumi.decodeInput(map['start'], pulumi.decodeNumber),
     );
   }
 }

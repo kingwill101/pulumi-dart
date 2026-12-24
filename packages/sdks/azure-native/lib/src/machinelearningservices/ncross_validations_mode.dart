@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] Mode for determining N-Cross validations.
-enum NCrossValidationsMode implements pulumi.PulumiEnum<String> {
+enum NCrossValidationsMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   auto("Auto"),
   custom("Custom");
 
-  const NCrossValidationsMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NCrossValidationsMode fromValue(String value) {
-    for (final item in NCrossValidationsMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NCrossValidationsMode value: $value');
-  }
+  static NCrossValidationsMode fromValue(String value) => switch (value) {
+    "Auto" => .auto,
+    "Custom" => .custom,
+    _ => throw ArgumentError('Unknown NCrossValidationsMode value: $value'),
+  };
 }

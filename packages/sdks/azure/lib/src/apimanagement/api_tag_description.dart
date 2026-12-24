@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_tag_description_args.dart';
 import 'api_tag_description_state.dart';
 
@@ -407,10 +408,13 @@ import 'api_tag_description_state.dart';
 class ApiTagDescription extends pulumi.CustomResource {
   /// The The ID of the API Management API Tag. Changing this forces a new API Management API Tag Description to be created.
   late final pulumi.Output<String> apiTagId;
+
   /// The description of the Tag.
   late final pulumi.Output<String?> description;
+
   /// The description of the external documentation resources describing the tag.
   late final pulumi.Output<String?> externalDocumentationDescription;
+
   /// The URL of external documentation resources describing the tag.
   late final pulumi.Output<String?> externalDocumentationUrl;
 
@@ -423,15 +427,19 @@ class ApiTagDescription extends pulumi.CustomResource {
     ApiTagDescriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/apiTagDescription:ApiTagDescription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:apimanagement/apiTagDescription:ApiTagDescription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     apiTagId = registerOutput<String>('apiTagId');
     description = registerOutput<String?>('description');
-    externalDocumentationDescription = registerOutput<String?>('externalDocumentationDescription');
-    externalDocumentationUrl = registerOutput<String?>('externalDocumentationUrl');
+    externalDocumentationDescription = registerOutput<String?>(
+      'externalDocumentationDescription',
+    );
+    externalDocumentationUrl = registerOutput<String?>(
+      'externalDocumentationUrl',
+    );
   }
 
   /// Gets an existing [ApiTagDescription] resource's state with the given [name] and [id].
@@ -453,15 +461,19 @@ class ApiTagDescription extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:apimanagement/apiTagDescription:ApiTagDescription',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:apimanagement/apiTagDescription:ApiTagDescription',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiTagId = registerOutput<String>('apiTagId');
     description = registerOutput<String?>('description');
-    externalDocumentationDescription = registerOutput<String?>('externalDocumentationDescription');
-    externalDocumentationUrl = registerOutput<String?>('externalDocumentationUrl');
+    externalDocumentationDescription = registerOutput<String?>(
+      'externalDocumentationDescription',
+    );
+    externalDocumentationUrl = registerOutput<String?>(
+      'externalDocumentationUrl',
+    );
   }
 
   /// Creates a typed reference to an existing [ApiTagDescription] resource.
@@ -475,7 +487,11 @@ class ApiTagDescription extends pulumi.CustomResource {
       ) {
     apiTagId = registerOutput<String>('apiTagId');
     description = registerOutput<String?>('description');
-    externalDocumentationDescription = registerOutput<String?>('externalDocumentationDescription');
-    externalDocumentationUrl = registerOutput<String?>('externalDocumentationUrl');
+    externalDocumentationDescription = registerOutput<String?>(
+      'externalDocumentationDescription',
+    );
+    externalDocumentationUrl = registerOutput<String?>(
+      'externalDocumentationUrl',
+    );
   }
 }

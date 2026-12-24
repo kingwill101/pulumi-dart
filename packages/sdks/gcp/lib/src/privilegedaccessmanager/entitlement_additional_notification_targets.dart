@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EntitlementAdditionalNotificationTargets {
+class const EntitlementAdditionalNotificationTargets({
   /// Optional. Additional email addresses to be notified when a principal(requester) is granted access.
-  final pulumi.Input<List<String>?>? adminEmailRecipients;
+  final pulumi.Input<List<String>?>? adminEmailRecipients,
+
   /// Optional. Additional email address to be notified about an eligible entitlement.
-  final pulumi.Input<List<String>?>? requesterEmailRecipients;
-
-  /// Creates a new [EntitlementAdditionalNotificationTargets].
-  /// [adminEmailRecipients] Optional. Additional email addresses to be notified when a principal(requester) is granted access.
-  /// [requesterEmailRecipients] Optional. Additional email address to be notified about an eligible entitlement.
-  const EntitlementAdditionalNotificationTargets({
-    this.adminEmailRecipients,
-    this.requesterEmailRecipients,
-  });
-
+  final pulumi.Input<List<String>?>? requesterEmailRecipients,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adminEmailRecipients': ?adminEmailRecipients,
@@ -23,10 +16,16 @@ class EntitlementAdditionalNotificationTargets {
     };
   }
 
-  factory EntitlementAdditionalNotificationTargets.fromMap(Map<String, dynamic> map) {
-    return EntitlementAdditionalNotificationTargets(
-      adminEmailRecipients: (() { final guardedValue = map['adminEmailRecipients']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      requesterEmailRecipients: (() { final guardedValue = map['requesterEmailRecipients']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminEmailRecipients: pulumi.decodeOptionalInput(
+        map['adminEmailRecipients'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      requesterEmailRecipients: pulumi.decodeOptionalInput(
+        map['requesterEmailRecipients'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

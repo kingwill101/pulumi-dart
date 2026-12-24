@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApplication.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_application_args_doc}
-class GetApplicationArgs {
+class const GetApplicationArgs({
   /// The security Application key - unique key for the standard application
-  final pulumi.Input<String> applicationId;
-
-  /// Creates a new [GetApplicationArgs].
-  /// [applicationId] The security Application key - unique key for the standard application
-  const GetApplicationArgs({
-    required this.applicationId,
-  });
-
+  required final pulumi.Input<String> applicationId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'applicationId': applicationId,
-    };
+    return <String, dynamic>{'applicationId': applicationId};
   }
 
-  factory GetApplicationArgs.fromMap(Map<String, dynamic> map) {
-    return GetApplicationArgs(
-      applicationId: pulumi.Input.fromValue(map['applicationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

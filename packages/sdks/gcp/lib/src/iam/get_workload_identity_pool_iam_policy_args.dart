@@ -6,21 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkloadIdentityPoolIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_iam_get_workload_identity_pool_iam_policy_get_workload_identity_pool_iam_policy_args_doc}
-class GetWorkloadIdentityPoolIamPolicyArgs {
+class const GetWorkloadIdentityPoolIamPolicyArgs({
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> workloadIdentityPoolId;
-
-  /// Creates a new [GetWorkloadIdentityPoolIamPolicyArgs].
-  /// [project] The ID of the project in which the resource belongs.
-  /// [workloadIdentityPoolId] Used to find the parent resource to bind the IAM policy to
-  const GetWorkloadIdentityPoolIamPolicyArgs({
-    this.project,
-    required this.workloadIdentityPoolId,
-  });
-
+  required final pulumi.Input<String> workloadIdentityPoolId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -28,10 +21,13 @@ class GetWorkloadIdentityPoolIamPolicyArgs {
     };
   }
 
-  factory GetWorkloadIdentityPoolIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkloadIdentityPoolIamPolicyArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workloadIdentityPoolId: pulumi.Input.fromValue(map['workloadIdentityPoolId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      workloadIdentityPoolId: pulumi.decodeInput(
+        map['workloadIdentityPoolId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

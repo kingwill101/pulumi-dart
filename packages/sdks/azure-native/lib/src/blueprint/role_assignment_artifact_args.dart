@@ -6,53 +6,38 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RoleAssignmentArtifact.
 /// {@endtemplate}
 /// {@macro pulumi_blueprint_role_assignment_artifact_args_doc}
-class RoleAssignmentArtifactArgs {
+class const RoleAssignmentArtifactArgs({
   /// Name of the blueprint artifact.
-  final pulumi.Input<String?>? artifactName;
+  final pulumi.Input<String?>? artifactName,
+
   /// Name of the blueprint definition.
-  final pulumi.Input<String> blueprintName;
+  required final pulumi.Input<String> blueprintName,
+
   /// Artifacts which need to be deployed before the specified artifact.
-  final pulumi.Input<List<String>?>? dependsOn;
+  final pulumi.Input<List<String>?>? dependsOn,
+
   /// Multi-line explain this resource.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// One-liner string explain this resource.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Specifies the kind of blueprint artifact.
   /// Expected value is 'roleAssignment'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Array of user or group identities in Azure Active Directory. The roleDefinition will apply to each identity.
-  final pulumi.Input<dynamic> principalIds;
+  required final pulumi.Input<dynamic> principalIds,
+
   /// RoleAssignment will be scope to this resourceGroup. If empty, it scopes to the subscription.
-  final pulumi.Input<String?>? resourceGroup;
+  final pulumi.Input<String?>? resourceGroup,
+
   /// The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}').
-  final pulumi.Input<String> resourceScope;
+  required final pulumi.Input<String> resourceScope,
+
   /// Azure resource ID of the RoleDefinition.
-  final pulumi.Input<String> roleDefinitionId;
-
-  /// Creates a new [RoleAssignmentArtifactArgs].
-  /// [artifactName] Name of the blueprint artifact.
-  /// [blueprintName] Name of the blueprint definition.
-  /// [dependsOn] Artifacts which need to be deployed before the specified artifact.
-  /// [description] Multi-line explain this resource.
-  /// [displayName] One-liner string explain this resource.
-  /// [kind] Specifies the kind of blueprint artifact.
-  /// [principalIds] Array of user or group identities in Azure Active Directory. The roleDefinition will apply to each identity.
-  /// [resourceGroup] RoleAssignment will be scope to this resourceGroup. If empty, it scopes to the subscription.
-  /// [resourceScope] The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}').
-  /// [roleDefinitionId] Azure resource ID of the RoleDefinition.
-  const RoleAssignmentArtifactArgs({
-    this.artifactName,
-    required this.blueprintName,
-    this.dependsOn,
-    this.description,
-    this.displayName,
-    required this.kind,
-    required this.principalIds,
-    this.resourceGroup,
-    required this.resourceScope,
-    required this.roleDefinitionId,
-  });
-
+  required final pulumi.Input<String> roleDefinitionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'artifactName': ?artifactName,
@@ -68,18 +53,42 @@ class RoleAssignmentArtifactArgs {
     };
   }
 
-  factory RoleAssignmentArtifactArgs.fromMap(Map<String, dynamic> map) {
-    return RoleAssignmentArtifactArgs(
-      artifactName: (() { final guardedValue = map['artifactName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      blueprintName: pulumi.Input.fromValue(map['blueprintName'] as String),
-      dependsOn: (() { final guardedValue = map['dependsOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      principalIds: pulumi.Input.fromValue(map['principalIds']),
-      resourceGroup: (() { final guardedValue = map['resourceGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceScope: pulumi.Input.fromValue(map['resourceScope'] as String),
-      roleDefinitionId: pulumi.Input.fromValue(map['roleDefinitionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      artifactName: pulumi.decodeOptionalInput(
+        map['artifactName'],
+        pulumi.decodeString,
+      ),
+      blueprintName: pulumi.decodeInput(
+        map['blueprintName'],
+        pulumi.decodeString,
+      ),
+      dependsOn: pulumi.decodeOptionalInput(
+        map['dependsOn'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      principalIds: pulumi.decodeInput(map['principalIds'], (value) => value),
+      resourceGroup: pulumi.decodeOptionalInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
+      resourceScope: pulumi.decodeInput(
+        map['resourceScope'],
+        pulumi.decodeString,
+      ),
+      roleDefinitionId: pulumi.decodeInput(
+        map['roleDefinitionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

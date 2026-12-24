@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Json read settings.
-class JsonReadSettings {
+class const JsonReadSettings({
   /// Compression settings.
-  final pulumi.Input<dynamic>? compressionProperties;
+  final pulumi.Input<dynamic>? compressionProperties,
+
   /// The read setting type.
   /// Expected value is 'JsonReadSettings'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [JsonReadSettings].
-  /// [compressionProperties] Compression settings.
-  /// [type] The read setting type.
-  const JsonReadSettings({
-    this.compressionProperties,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compressionProperties': ?compressionProperties,
@@ -25,10 +18,13 @@ class JsonReadSettings {
     };
   }
 
-  factory JsonReadSettings.fromMap(Map<String, dynamic> map) {
-    return JsonReadSettings(
-      compressionProperties: (() { final guardedValue = map['compressionProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      compressionProperties: pulumi.decodeOptionalInput(
+        map['compressionProperties'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganization.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_organization_args_doc}
-class GetOrganizationArgs {
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetOrganizationArgs].
-  /// [organizationId] Required.
-  const GetOrganizationArgs({
-    required this.organizationId,
-  });
-
+class const GetOrganizationArgs({
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'organizationId': organizationId,
-    };
+    return <String, dynamic>{'organizationId': organizationId};
   }
 
-  factory GetOrganizationArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationArgs(
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

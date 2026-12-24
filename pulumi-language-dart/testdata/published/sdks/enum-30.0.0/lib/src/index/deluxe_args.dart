@@ -11,30 +11,14 @@ import 'wordy_enum.dart';
 /// The set of arguments for Deluxe.
 /// {@endtemplate}
 /// {@macro pulumi_index_deluxe_args_doc}
-class DeluxeArgs {
-  final pulumi.Input<List<StringEnum>?>? arrayOfEnum;
-  final pulumi.Input<Holder?>? holder;
-  final pulumi.Input<Map<String, IntEnum>?>? mapOfEnum;
-  final pulumi.Input<NumberEnum?>? numberEnum;
-  final pulumi.Input<dynamic>? unionEnum;
-  final pulumi.Input<WordyEnum?>? wordyEnum;
-
-  /// Creates a new [DeluxeArgs].
-  /// [arrayOfEnum] Optional.
-  /// [holder] Optional.
-  /// [mapOfEnum] Optional.
-  /// [numberEnum] Optional.
-  /// [unionEnum] Optional.
-  /// [wordyEnum] Optional.
-  const DeluxeArgs({
-    this.arrayOfEnum,
-    this.holder,
-    this.mapOfEnum,
-    this.numberEnum,
-    this.unionEnum,
-    this.wordyEnum,
-  });
-
+class const DeluxeArgs({
+  final pulumi.Input<List<StringEnum>?>? arrayOfEnum,
+  final pulumi.Input<Holder?>? holder,
+  final pulumi.Input<Map<String, IntEnum>?>? mapOfEnum,
+  final pulumi.Input<NumberEnum?>? numberEnum,
+  final pulumi.Input<dynamic>? unionEnum,
+  final pulumi.Input<WordyEnum?>? wordyEnum,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arrayOfEnum': ?pulumi.Input.mapOptionalInputValue<List<StringEnum>, List<String>>(arrayOfEnum, (value) => pulumi.Input.encodeList<StringEnum, String>(value, (value) => value.wireValue)),
@@ -46,14 +30,14 @@ class DeluxeArgs {
     };
   }
 
-  factory DeluxeArgs.fromMap(Map<String, dynamic> map) {
-    return DeluxeArgs(
-      arrayOfEnum: (() { final guardedValue = map['arrayOfEnum']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<StringEnum>(guardedValue, (value) => StringEnum.fromValue(value as String))); })(),
-      holder: (() { final guardedValue = map['holder']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Holder.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      mapOfEnum: (() { final guardedValue = map['mapOfEnum']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<IntEnum>(guardedValue, (value) => IntEnum.fromValue(value as int))); })(),
-      numberEnum: (() { final guardedValue = map['numberEnum']; if (guardedValue == null) return null; return pulumi.Input.fromValue(NumberEnum.fromValue(guardedValue as double)); })(),
-      unionEnum: (() { final guardedValue = map['unionEnum']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      wordyEnum: (() { final guardedValue = map['wordyEnum']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WordyEnum.fromValue(guardedValue as String)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arrayOfEnum: pulumi.decodeOptionalInput(map['arrayOfEnum'], (value) => pulumi.decodeEnumList(value, StringEnum.fromValue)),
+      holder: pulumi.decodeOptionalObjectInput(map['holder'], Holder.fromMap),
+      mapOfEnum: pulumi.decodeOptionalInput(map['mapOfEnum'], (value) => pulumi.decodeEnumMap(value, IntEnum.fromValue)),
+      numberEnum: pulumi.decodeEnumOptionalInput(map['numberEnum'], NumberEnum.fromValue),
+      unionEnum: pulumi.decodeOptionalInput(map['unionEnum'], (value) => value),
+      wordyEnum: pulumi.decodeEnumOptionalInput(map['wordyEnum'], WordyEnum.fromValue),
     );
   }
 }

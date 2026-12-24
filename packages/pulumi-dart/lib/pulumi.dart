@@ -119,6 +119,7 @@ export 'src/output_helpers.dart';
 export 'src/range.dart';
 export 'src/iterable.dart';
 export 'src/input.dart';
+export 'src/decode.dart';
 export 'src/input_collections.dart';
 export 'src/input_union.dart';
 export 'src/pulumi_enum.dart';

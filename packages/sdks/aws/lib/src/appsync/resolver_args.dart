@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resolver_caching_config.dart';
 import 'resolver_pipeline_config.dart';
 import 'resolver_runtime.dart';
@@ -10,103 +11,124 @@ import 'resolver_sync_config.dart';
 /// The set of arguments for Resolver.
 /// {@endtemplate}
 /// {@macro pulumi_appsync_resolver_resolver_args_doc}
-class ResolverArgs {
+class const ResolverArgs({
   /// API ID for the GraphQL API.
-  final pulumi.Input<String> apiId;
+  required final pulumi.Input<String> apiId,
+
   /// Caching Config. See Caching Config.
-  final pulumi.Input<ResolverCachingConfig?>? cachingConfig;
+  final pulumi.Input<ResolverCachingConfig?>? cachingConfig,
+
   /// Function code that contains the request and response functions. When code is used, the runtime is required. The runtime value must be APPSYNC_JS.
-  final pulumi.Input<String?>? code;
+  final pulumi.Input<String?>? code,
+
   /// Data source name.
-  final pulumi.Input<String?>? dataSource;
+  final pulumi.Input<String?>? dataSource,
+
   /// Field name from the schema defined in the GraphQL API.
-  final pulumi.Input<String> field;
+  required final pulumi.Input<String> field,
+
   /// Resolver type. Valid values are `UNIT` and `PIPELINE`.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Maximum batching size for a resolver. Valid values are between `0` and `2000`.
-  final pulumi.Input<int?>? maxBatchSize;
+  final pulumi.Input<int?>? maxBatchSize,
+
   /// Caching configuration for the resolver. See Pipeline Config.
-  final pulumi.Input<ResolverPipelineConfig?>? pipelineConfig;
+  final pulumi.Input<ResolverPipelineConfig?>? pipelineConfig,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Request mapping template for UNIT resolver or 'before mapping template' for PIPELINE resolver. Required for non-Lambda resolvers.
-  final pulumi.Input<String?>? requestTemplate;
+  final pulumi.Input<String?>? requestTemplate,
+
   /// Response mapping template for UNIT resolver or 'after mapping template' for PIPELINE resolver. Required for non-Lambda resolvers.
-  final pulumi.Input<String?>? responseTemplate;
+  final pulumi.Input<String?>? responseTemplate,
+
   /// Runtime used by an AWS AppSync pipeline resolver or AWS AppSync function. Specifies the name and version of the runtime to use. Note that if a runtime is specified, code must also be specified. See Runtime.
-  final pulumi.Input<ResolverRuntime?>? runtime;
+  final pulumi.Input<ResolverRuntime?>? runtime,
+
   /// Sync configuration for a resolver. See Sync Config.
-  final pulumi.Input<ResolverSyncConfig?>? syncConfig;
+  final pulumi.Input<ResolverSyncConfig?>? syncConfig,
+
   /// Type name from the schema defined in the GraphQL API.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ResolverArgs].
-  /// [apiId] API ID for the GraphQL API.
-  /// [cachingConfig] Caching Config. See Caching Config.
-  /// [code] Function code that contains the request and response functions. When code is used, the runtime is required. The runtime value must be APPSYNC_JS.
-  /// [dataSource] Data source name.
-  /// [field] Field name from the schema defined in the GraphQL API.
-  /// [kind] Resolver type. Valid values are `UNIT` and `PIPELINE`.
-  /// [maxBatchSize] Maximum batching size for a resolver. Valid values are between `0` and `2000`.
-  /// [pipelineConfig] Caching configuration for the resolver. See Pipeline Config.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [requestTemplate] Request mapping template for UNIT resolver or 'before mapping template' for PIPELINE resolver. Required for non-Lambda resolvers.
-  /// [responseTemplate] Response mapping template for UNIT resolver or 'after mapping template' for PIPELINE resolver. Required for non-Lambda resolvers.
-  /// [runtime] Runtime used by an AWS AppSync pipeline resolver or AWS AppSync function. Specifies the name and version of the runtime to use. Note that if a runtime is specified, code must also be specified. See Runtime.
-  /// [syncConfig] Sync configuration for a resolver. See Sync Config.
-  /// [type] Type name from the schema defined in the GraphQL API.
-  const ResolverArgs({
-    required this.apiId,
-    this.cachingConfig,
-    this.code,
-    this.dataSource,
-    required this.field,
-    this.kind,
-    this.maxBatchSize,
-    this.pipelineConfig,
-    this.region,
-    this.requestTemplate,
-    this.responseTemplate,
-    this.runtime,
-    this.syncConfig,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiId': apiId,
-      'cachingConfig': ?pulumi.Input.mapOptionalInputValue<ResolverCachingConfig, Map<String, dynamic>>(cachingConfig, (value) => value.toMap()),
+      'cachingConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            ResolverCachingConfig,
+            Map<String, dynamic>
+          >(cachingConfig, (value) => value.toMap()),
       'code': ?code,
       'dataSource': ?dataSource,
       'field': field,
       'kind': ?kind,
       'maxBatchSize': ?maxBatchSize,
-      'pipelineConfig': ?pulumi.Input.mapOptionalInputValue<ResolverPipelineConfig, Map<String, dynamic>>(pipelineConfig, (value) => value.toMap()),
+      'pipelineConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            ResolverPipelineConfig,
+            Map<String, dynamic>
+          >(pipelineConfig, (value) => value.toMap()),
       'region': ?region,
       'requestTemplate': ?requestTemplate,
       'responseTemplate': ?responseTemplate,
-      'runtime': ?pulumi.Input.mapOptionalInputValue<ResolverRuntime, Map<String, dynamic>>(runtime, (value) => value.toMap()),
-      'syncConfig': ?pulumi.Input.mapOptionalInputValue<ResolverSyncConfig, Map<String, dynamic>>(syncConfig, (value) => value.toMap()),
+      'runtime':
+          ?pulumi.Input.mapOptionalInputValue<
+            ResolverRuntime,
+            Map<String, dynamic>
+          >(runtime, (value) => value.toMap()),
+      'syncConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            ResolverSyncConfig,
+            Map<String, dynamic>
+          >(syncConfig, (value) => value.toMap()),
       'type': type,
     };
   }
 
-  factory ResolverArgs.fromMap(Map<String, dynamic> map) {
-    return ResolverArgs(
-      apiId: pulumi.Input.fromValue(map['apiId'] as String),
-      cachingConfig: (() { final guardedValue = map['cachingConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ResolverCachingConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataSource: (() { final guardedValue = map['dataSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      field: pulumi.Input.fromValue(map['field'] as String),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxBatchSize: (() { final guardedValue = map['maxBatchSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      pipelineConfig: (() { final guardedValue = map['pipelineConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ResolverPipelineConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      requestTemplate: (() { final guardedValue = map['requestTemplate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      responseTemplate: (() { final guardedValue = map['responseTemplate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runtime: (() { final guardedValue = map['runtime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ResolverRuntime.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      syncConfig: (() { final guardedValue = map['syncConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ResolverSyncConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeInput(map['apiId'], pulumi.decodeString),
+      cachingConfig: pulumi.decodeOptionalObjectInput(
+        map['cachingConfig'],
+        ResolverCachingConfig.fromMap,
+      ),
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeString),
+      dataSource: pulumi.decodeOptionalInput(
+        map['dataSource'],
+        pulumi.decodeString,
+      ),
+      field: pulumi.decodeInput(map['field'], pulumi.decodeString),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      maxBatchSize: pulumi.decodeOptionalInput(
+        map['maxBatchSize'],
+        pulumi.decodeInt,
+      ),
+      pipelineConfig: pulumi.decodeOptionalObjectInput(
+        map['pipelineConfig'],
+        ResolverPipelineConfig.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      requestTemplate: pulumi.decodeOptionalInput(
+        map['requestTemplate'],
+        pulumi.decodeString,
+      ),
+      responseTemplate: pulumi.decodeOptionalInput(
+        map['responseTemplate'],
+        pulumi.decodeString,
+      ),
+      runtime: pulumi.decodeOptionalObjectInput(
+        map['runtime'],
+        ResolverRuntime.fromMap,
+      ),
+      syncConfig: pulumi.decodeOptionalObjectInput(
+        map['syncConfig'],
+        ResolverSyncConfig.fromMap,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

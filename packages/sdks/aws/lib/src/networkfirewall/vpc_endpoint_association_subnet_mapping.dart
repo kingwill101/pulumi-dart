@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VpcEndpointAssociationSubnetMapping {
+class const VpcEndpointAssociationSubnetMapping({
   /// Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
-  final pulumi.Input<String?>? ipAddressType;
+  final pulumi.Input<String?>? ipAddressType,
+
   /// Unique identifier for the subnet.
-  final pulumi.Input<String> subnetId;
-
-  /// Creates a new [VpcEndpointAssociationSubnetMapping].
-  /// [ipAddressType] Subnet's IP address type. Valid values: `"DUALSTACK"`, `"IPV4"`.
-  /// [subnetId] Unique identifier for the subnet.
-  const VpcEndpointAssociationSubnetMapping({
-    this.ipAddressType,
-    required this.subnetId,
-  });
-
+  required final pulumi.Input<String> subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipAddressType': ?ipAddressType,
@@ -23,10 +16,13 @@ class VpcEndpointAssociationSubnetMapping {
     };
   }
 
-  factory VpcEndpointAssociationSubnetMapping.fromMap(Map<String, dynamic> map) {
-    return VpcEndpointAssociationSubnetMapping(
-      ipAddressType: (() { final guardedValue = map['ipAddressType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddressType: pulumi.decodeOptionalInput(
+        map['ipAddressType'],
+        pulumi.decodeString,
+      ),
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
     );
   }
 }

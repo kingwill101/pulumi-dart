@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDiscount.
 /// {@endtemplate}
 /// {@macro pulumi_billingbenefits_get_discount_args_doc}
-class GetDiscountArgs {
+class const GetDiscountArgs({
   /// Name of the discount
-  final pulumi.Input<String> discountName;
+  required final pulumi.Input<String> discountName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDiscountArgs].
-  /// [discountName] Name of the discount
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDiscountArgs({
-    required this.discountName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'discountName': discountName,
@@ -27,10 +20,16 @@ class GetDiscountArgs {
     };
   }
 
-  factory GetDiscountArgs.fromMap(Map<String, dynamic> map) {
-    return GetDiscountArgs(
-      discountName: pulumi.Input.fromValue(map['discountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      discountName: pulumi.decodeInput(
+        map['discountName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

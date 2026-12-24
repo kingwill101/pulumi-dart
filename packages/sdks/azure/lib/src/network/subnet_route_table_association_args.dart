@@ -6,22 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SubnetRouteTableAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_network_subnet_route_table_association_subnet_route_table_association_args_doc}
-class SubnetRouteTableAssociationArgs {
+class const SubnetRouteTableAssociationArgs({
   /// The ID of the Route Table which should be associated with the Subnet. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** Use this resource only when the subnet is managed as a standalone `azure.network.Subnet`. If the subnet is declared inline inside `azure.network.VirtualNetwork`, set `routeTableId` in the inline `subnet` block and do not create this association for the same subnet.
-  final pulumi.Input<String> routeTableId;
+  required final pulumi.Input<String> routeTableId,
+
   /// The ID of the Subnet. Changing this forces a new resource to be created.
-  final pulumi.Input<String> subnetId;
-
-  /// Creates a new [SubnetRouteTableAssociationArgs].
-  /// [routeTableId] The ID of the Route Table which should be associated with the Subnet. Changing this forces a new resource to be created.
-  /// [subnetId] The ID of the Subnet. Changing this forces a new resource to be created.
-  const SubnetRouteTableAssociationArgs({
-    required this.routeTableId,
-    required this.subnetId,
-  });
-
+  required final pulumi.Input<String> subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'routeTableId': routeTableId,
@@ -29,10 +22,13 @@ class SubnetRouteTableAssociationArgs {
     };
   }
 
-  factory SubnetRouteTableAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return SubnetRouteTableAssociationArgs(
-      routeTableId: pulumi.Input.fromValue(map['routeTableId'] as String),
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      routeTableId: pulumi.decodeInput(
+        map['routeTableId'],
+        pulumi.decodeString,
+      ),
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
     );
   }
 }

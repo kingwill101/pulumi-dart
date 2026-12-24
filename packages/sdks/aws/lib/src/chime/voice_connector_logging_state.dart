@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering VoiceConnectorLogging resources.
-class VoiceConnectorLoggingState {
+class const VoiceConnectorLoggingState({
   /// When true, enables logging of detailed media metrics for Voice Connectors to Amazon CloudWatch logs.
-  final pulumi.Input<bool?>? enableMediaMetricLogs;
+  final pulumi.Input<bool?>? enableMediaMetricLogs,
+
   /// When true, enables SIP message logs for sending to Amazon CloudWatch Logs.
-  final pulumi.Input<bool?>? enableSipLogs;
+  final pulumi.Input<bool?>? enableSipLogs,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The Amazon Chime Voice Connector ID.
-  final pulumi.Input<String?>? voiceConnectorId;
-
-  /// Creates a new [VoiceConnectorLoggingState].
-  /// [enableMediaMetricLogs] When true, enables logging of detailed media metrics for Voice Connectors to Amazon CloudWatch logs.
-  /// [enableSipLogs] When true, enables SIP message logs for sending to Amazon CloudWatch Logs.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [voiceConnectorId] The Amazon Chime Voice Connector ID.
-  const VoiceConnectorLoggingState({
-    this.enableMediaMetricLogs,
-    this.enableSipLogs,
-    this.region,
-    this.voiceConnectorId,
-  });
-
+  final pulumi.Input<String?>? voiceConnectorId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableMediaMetricLogs': ?enableMediaMetricLogs,
@@ -34,12 +25,21 @@ class VoiceConnectorLoggingState {
     };
   }
 
-  factory VoiceConnectorLoggingState.fromMap(Map<String, dynamic> map) {
-    return VoiceConnectorLoggingState(
-      enableMediaMetricLogs: (() { final guardedValue = map['enableMediaMetricLogs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableSipLogs: (() { final guardedValue = map['enableSipLogs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      voiceConnectorId: (() { final guardedValue = map['voiceConnectorId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableMediaMetricLogs: pulumi.decodeOptionalInput(
+        map['enableMediaMetricLogs'],
+        pulumi.decodeBool,
+      ),
+      enableSipLogs: pulumi.decodeOptionalInput(
+        map['enableSipLogs'],
+        pulumi.decodeBool,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      voiceConnectorId: pulumi.decodeOptionalInput(
+        map['voiceConnectorId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

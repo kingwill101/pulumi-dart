@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VPNTunnelCipherSuitePhase1 {
+class const VPNTunnelCipherSuitePhase1({
   /// Diffie-Hellman groups.
-  final pulumi.Input<List<String>?>? dhs;
+  final pulumi.Input<List<String>?>? dhs,
+
   /// Encryption algorithms.
-  final pulumi.Input<List<String>?>? encryptions;
+  final pulumi.Input<List<String>?>? encryptions,
+
   /// Integrity algorithms.
-  final pulumi.Input<List<String>?>? integrities;
+  final pulumi.Input<List<String>?>? integrities,
+
   /// Pseudo-random functions.
-  final pulumi.Input<List<String>?>? prves;
-
-  /// Creates a new [VPNTunnelCipherSuitePhase1].
-  /// [dhs] Diffie-Hellman groups.
-  /// [encryptions] Encryption algorithms.
-  /// [integrities] Integrity algorithms.
-  /// [prves] Pseudo-random functions.
-  const VPNTunnelCipherSuitePhase1({
-    this.dhs,
-    this.encryptions,
-    this.integrities,
-    this.prves,
-  });
-
+  final pulumi.Input<List<String>?>? prves,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dhs': ?dhs,
@@ -33,12 +24,24 @@ class VPNTunnelCipherSuitePhase1 {
     };
   }
 
-  factory VPNTunnelCipherSuitePhase1.fromMap(Map<String, dynamic> map) {
-    return VPNTunnelCipherSuitePhase1(
-      dhs: (() { final guardedValue = map['dhs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      encryptions: (() { final guardedValue = map['encryptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      integrities: (() { final guardedValue = map['integrities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      prves: (() { final guardedValue = map['prves']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dhs: pulumi.decodeOptionalInput(
+        map['dhs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      encryptions: pulumi.decodeOptionalInput(
+        map['encryptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      integrities: pulumi.decodeOptionalInput(
+        map['integrities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      prves: pulumi.decodeOptionalInput(
+        map['prves'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

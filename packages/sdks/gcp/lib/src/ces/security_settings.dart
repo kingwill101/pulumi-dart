@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_settings_args.dart';
 import 'security_settings_endpoint_control_policy.dart';
 import 'security_settings_state.dart';
@@ -190,19 +191,26 @@ import 'security_settings_state.dart';
 class SecuritySettings extends pulumi.CustomResource {
   /// Output only. Timestamp when the security settings were created.
   late final pulumi.Output<String> createTime;
+
   /// Optional. Endpoint control related settings.
   /// Structure is documented below.
-  late final pulumi.Output<SecuritySettingsEndpointControlPolicy?> endpointControlPolicy;
+  late final pulumi.Output<SecuritySettingsEndpointControlPolicy?>
+  endpointControlPolicy;
+
   /// Output only. Etag of the resource.
   late final pulumi.Output<String> etag;
+
   /// The location of the security settings.
   late final pulumi.Output<String> location;
+
   /// Identifier. The unique identifier of the security settings.
   /// Format: projects/{project}/locations/{location}/securitySettings
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Output only. Timestamp when the security settings were last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -215,13 +223,20 @@ class SecuritySettings extends pulumi.CustomResource {
     SecuritySettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:ces/securitySettings:SecuritySettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:ces/securitySettings:SecuritySettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
-    endpointControlPolicy = registerOutput<SecuritySettingsEndpointControlPolicy?>('endpointControlPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecuritySettingsEndpointControlPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpointControlPolicy =
+        registerOutput<SecuritySettingsEndpointControlPolicy?>(
+          'endpointControlPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecuritySettingsEndpointControlPolicy.fromMap,
+          ),
+        );
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -248,13 +263,20 @@ class SecuritySettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:ces/securitySettings:SecuritySettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:ces/securitySettings:SecuritySettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
-    endpointControlPolicy = registerOutput<SecuritySettingsEndpointControlPolicy?>('endpointControlPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecuritySettingsEndpointControlPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpointControlPolicy =
+        registerOutput<SecuritySettingsEndpointControlPolicy?>(
+          'endpointControlPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecuritySettingsEndpointControlPolicy.fromMap,
+          ),
+        );
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -272,10 +294,17 @@ class SecuritySettings extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
-    endpointControlPolicy = registerOutput<SecuritySettingsEndpointControlPolicy?>('endpointControlPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecuritySettingsEndpointControlPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    endpointControlPolicy =
+        registerOutput<SecuritySettingsEndpointControlPolicy?>(
+          'endpointControlPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SecuritySettingsEndpointControlPolicy.fromMap,
+          ),
+        );
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
   }

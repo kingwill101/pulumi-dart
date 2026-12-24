@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExperiment.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1_get_experiment_args_doc}
-class GetExperimentArgs {
-  final pulumi.Input<String> experimentId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> tensorboardId;
-
-  /// Creates a new [GetExperimentArgs].
-  /// [experimentId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [tensorboardId] Required.
-  const GetExperimentArgs({
-    required this.experimentId,
-    required this.location,
-    this.project,
-    required this.tensorboardId,
-  });
-
+class const GetExperimentArgs({
+  required final pulumi.Input<String> experimentId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> tensorboardId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'experimentId': experimentId,
@@ -33,12 +21,18 @@ class GetExperimentArgs {
     };
   }
 
-  factory GetExperimentArgs.fromMap(Map<String, dynamic> map) {
-    return GetExperimentArgs(
-      experimentId: pulumi.Input.fromValue(map['experimentId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tensorboardId: pulumi.Input.fromValue(map['tensorboardId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      experimentId: pulumi.decodeInput(
+        map['experimentId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      tensorboardId: pulumi.decodeInput(
+        map['tensorboardId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

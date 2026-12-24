@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spring_cloud_gateway_custom_domain_args.dart';
 import 'spring_cloud_gateway_custom_domain_state.dart';
 
@@ -266,8 +267,10 @@ import 'spring_cloud_gateway_custom_domain_state.dart';
 class SpringCloudGatewayCustomDomain extends pulumi.CustomResource {
   /// The name which should be used for this Spring Cloud Gateway Custom Domain. Changing this forces a new Spring Cloud Gateway Custom Domain to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the Spring Cloud Gateway. Changing this forces a new Spring Cloud Gateway Custom Domain to be created.
   late final pulumi.Output<String> springCloudGatewayId;
+
   /// Specifies the thumbprint of the Spring Cloud Certificate that binds to the Spring Cloud Gateway Custom Domain.
   late final pulumi.Output<String?> thumbprint;
 
@@ -280,11 +283,11 @@ class SpringCloudGatewayCustomDomain extends pulumi.CustomResource {
     SpringCloudGatewayCustomDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appplatform/springCloudGatewayCustomDomain:SpringCloudGatewayCustomDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:appplatform/springCloudGatewayCustomDomain:SpringCloudGatewayCustomDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     springCloudGatewayId = registerOutput<String>('springCloudGatewayId');
     thumbprint = registerOutput<String?>('thumbprint');
@@ -309,11 +312,11 @@ class SpringCloudGatewayCustomDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appplatform/springCloudGatewayCustomDomain:SpringCloudGatewayCustomDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appplatform/springCloudGatewayCustomDomain:SpringCloudGatewayCustomDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     springCloudGatewayId = registerOutput<String>('springCloudGatewayId');
     thumbprint = registerOutput<String?>('thumbprint');
@@ -328,7 +331,7 @@ class SpringCloudGatewayCustomDomain extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     springCloudGatewayId = registerOutput<String>('springCloudGatewayId');
     thumbprint = registerOutput<String?>('thumbprint');
   }

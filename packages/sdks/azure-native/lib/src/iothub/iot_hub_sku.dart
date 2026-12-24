@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The name of the SKU.
-enum IotHubSku implements pulumi.PulumiEnum<String> {
+enum IotHubSku(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueF1("F1"),
   valueS1("S1"),
   valueS2("S2"),
@@ -10,16 +11,14 @@ enum IotHubSku implements pulumi.PulumiEnum<String> {
   valueB2("B2"),
   valueB3("B3");
 
-  const IotHubSku(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IotHubSku fromValue(String value) {
-    for (final item in IotHubSku.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IotHubSku value: $value');
-  }
+  static IotHubSku fromValue(String value) => switch (value) {
+    "F1" => .valueF1,
+    "S1" => .valueS1,
+    "S2" => .valueS2,
+    "S3" => .valueS3,
+    "B1" => .valueB1,
+    "B2" => .valueB2,
+    "B3" => .valueB3,
+    _ => throw ArgumentError('Unknown IotHubSku value: $value'),
+  };
 }

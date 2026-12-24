@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTestCase.
 /// {@endtemplate}
 /// {@macro pulumi_dialogflow_v3_get_test_case_args_doc}
-class GetTestCaseArgs {
-  final pulumi.Input<String> agentId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> testCaseId;
-
-  /// Creates a new [GetTestCaseArgs].
-  /// [agentId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [testCaseId] Required.
-  const GetTestCaseArgs({
-    required this.agentId,
-    required this.location,
-    this.project,
-    required this.testCaseId,
-  });
-
+class const GetTestCaseArgs({
+  required final pulumi.Input<String> agentId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> testCaseId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentId': agentId,
@@ -33,12 +21,12 @@ class GetTestCaseArgs {
     };
   }
 
-  factory GetTestCaseArgs.fromMap(Map<String, dynamic> map) {
-    return GetTestCaseArgs(
-      agentId: pulumi.Input.fromValue(map['agentId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      testCaseId: pulumi.Input.fromValue(map['testCaseId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentId: pulumi.decodeInput(map['agentId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      testCaseId: pulumi.decodeInput(map['testCaseId'], pulumi.decodeString),
     );
   }
 }

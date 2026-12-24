@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of application performance monitoring
-enum ApmType implements pulumi.PulumiEnum<String> {
+enum ApmType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueApplicationInsights("ApplicationInsights"),
   valueAppDynamics("AppDynamics"),
   valueDynatrace("Dynatrace"),
   valueNewRelic("NewRelic"),
   valueElasticAPM("ElasticAPM");
 
-  const ApmType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ApmType fromValue(String value) {
-    for (final item in ApmType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ApmType value: $value');
-  }
+  static ApmType fromValue(String value) => switch (value) {
+    "ApplicationInsights" => .valueApplicationInsights,
+    "AppDynamics" => .valueAppDynamics,
+    "Dynatrace" => .valueDynatrace,
+    "NewRelic" => .valueNewRelic,
+    "ElasticAPM" => .valueElasticAPM,
+    _ => throw ArgumentError('Unknown ApmType value: $value'),
+  };
 }

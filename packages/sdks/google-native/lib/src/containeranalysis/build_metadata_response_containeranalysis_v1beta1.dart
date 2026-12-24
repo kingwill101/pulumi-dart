@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BuildMetadataResponseContaineranalysisV1beta1 {
-  final pulumi.Input<String> finishedOn;
-  final pulumi.Input<String> invocationId;
-  final pulumi.Input<String> startedOn;
-
-  /// Creates a new [BuildMetadataResponseContaineranalysisV1beta1].
-  /// [finishedOn] Required.
-  /// [invocationId] Required.
-  /// [startedOn] Required.
-  const BuildMetadataResponseContaineranalysisV1beta1({
-    required this.finishedOn,
-    required this.invocationId,
-    required this.startedOn,
-  });
-
+class const BuildMetadataResponseContaineranalysisV1beta1({
+  required final pulumi.Input<String> finishedOn,
+  required final pulumi.Input<String> invocationId,
+  required final pulumi.Input<String> startedOn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'finishedOn': finishedOn,
@@ -25,11 +15,14 @@ class BuildMetadataResponseContaineranalysisV1beta1 {
     };
   }
 
-  factory BuildMetadataResponseContaineranalysisV1beta1.fromMap(Map<String, dynamic> map) {
-    return BuildMetadataResponseContaineranalysisV1beta1(
-      finishedOn: pulumi.Input.fromValue(map['finishedOn'] as String),
-      invocationId: pulumi.Input.fromValue(map['invocationId'] as String),
-      startedOn: pulumi.Input.fromValue(map['startedOn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      finishedOn: pulumi.decodeInput(map['finishedOn'], pulumi.decodeString),
+      invocationId: pulumi.decodeInput(
+        map['invocationId'],
+        pulumi.decodeString,
+      ),
+      startedOn: pulumi.decodeInput(map['startedOn'], pulumi.decodeString),
     );
   }
 }

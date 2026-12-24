@@ -2,37 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceDirectoryServiceLdap {
+class const GetInstanceDirectoryServiceLdap({
   /// The LDAP domain name in the format of 'my-domain.com'.
-  final pulumi.Input<String> domain;
+  required final pulumi.Input<String> domain,
+
   /// The groups Organizational Unit (OU) is optional. This parameter is a hint
   /// to allow faster lookup in the LDAP namespace. In case that this parameter
   /// is not provided, Filestore instance will query the whole LDAP namespace.
-  final pulumi.Input<String> groupsOu;
+  required final pulumi.Input<String> groupsOu,
+
   /// The servers names are used for specifying the LDAP servers names.
   /// The LDAP servers names can come with two formats:
   /// 1. DNS name, for example: 'ldap.example1.com', 'ldap.example2.com'.
   /// 2. IP address, for example: '10.0.0.1', '10.0.0.2', '10.0.0.3'.
   /// All servers names must be in the same format: either all DNS names or all
   /// IP addresses.
-  final pulumi.Input<List<String>> servers;
+  required final pulumi.Input<List<String>> servers,
+
   /// The users Organizational Unit (OU) is optional. This parameter is a hint
   /// to allow faster lookup in the LDAP namespace. In case that this parameter
   /// is not provided, Filestore instance will query the whole LDAP namespace.
-  final pulumi.Input<String> usersOu;
-
-  /// Creates a new [GetInstanceDirectoryServiceLdap].
-  /// [domain] The LDAP domain name in the format of 'my-domain.com'.
-  /// [groupsOu] The groups Organizational Unit (OU) is optional. This parameter is a hint
-  /// [servers] The servers names are used for specifying the LDAP servers names.
-  /// [usersOu] The users Organizational Unit (OU) is optional. This parameter is a hint
-  const GetInstanceDirectoryServiceLdap({
-    required this.domain,
-    required this.groupsOu,
-    required this.servers,
-    required this.usersOu,
-  });
-
+  required final pulumi.Input<String> usersOu,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domain': domain,
@@ -42,12 +33,15 @@ class GetInstanceDirectoryServiceLdap {
     };
   }
 
-  factory GetInstanceDirectoryServiceLdap.fromMap(Map<String, dynamic> map) {
-    return GetInstanceDirectoryServiceLdap(
-      domain: pulumi.Input.fromValue(map['domain'] as String),
-      groupsOu: pulumi.Input.fromValue(map['groupsOu'] as String),
-      servers: pulumi.Input.fromValue((map['servers'] as List).cast<String>()),
-      usersOu: pulumi.Input.fromValue(map['usersOu'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domain: pulumi.decodeInput(map['domain'], pulumi.decodeString),
+      groupsOu: pulumi.decodeInput(map['groupsOu'], pulumi.decodeString),
+      servers: pulumi.decodeInput(
+        map['servers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      usersOu: pulumi.decodeInput(map['usersOu'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bool_variable_args.dart';
 import 'bool_variable_state.dart';
 
@@ -236,14 +237,19 @@ import 'bool_variable_state.dart';
 class BoolVariable extends pulumi.CustomResource {
   /// The name of the automation account in which the Variable is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> automationAccountName;
+
   /// The description of the Automation Variable.
   late final pulumi.Output<String?> description;
+
   /// Specifies if the Automation Variable is encrypted. Defaults to `false`.
   late final pulumi.Output<bool?> encrypted;
+
   /// The name of the Automation Variable. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group in which to create the Automation Variable. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The value of the Automation Variable as a `boolean`.
   late final pulumi.Output<bool?> value;
 
@@ -256,11 +262,11 @@ class BoolVariable extends pulumi.CustomResource {
     BoolVariableArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/boolVariable:BoolVariable',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:automation/boolVariable:BoolVariable',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     automationAccountName = registerOutput<String>('automationAccountName');
     description = registerOutput<String?>('description');
     encrypted = registerOutput<bool?>('encrypted');
@@ -288,11 +294,11 @@ class BoolVariable extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:automation/boolVariable:BoolVariable',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:automation/boolVariable:BoolVariable',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     automationAccountName = registerOutput<String>('automationAccountName');
     description = registerOutput<String?>('description');
     encrypted = registerOutput<bool?>('encrypted');
@@ -313,7 +319,7 @@ class BoolVariable extends pulumi.CustomResource {
     automationAccountName = registerOutput<String>('automationAccountName');
     description = registerOutput<String?>('description');
     encrypted = registerOutput<bool?>('encrypted');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     value = registerOutput<bool?>('value');
   }

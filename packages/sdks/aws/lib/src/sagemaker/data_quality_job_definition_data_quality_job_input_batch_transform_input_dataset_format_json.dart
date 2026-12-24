@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataQualityJobDefinitionDataQualityJobInputBatchTransformInputDatasetFormatJson {
+class const DataQualityJobDefinitionDataQualityJobInputBatchTransformInputDatasetFormatJson({
   /// Indicates if the file should be read as a JSON object per line.
-  final pulumi.Input<bool?>? line;
-
-  /// Creates a new [DataQualityJobDefinitionDataQualityJobInputBatchTransformInputDatasetFormatJson].
-  /// [line] Indicates if the file should be read as a JSON object per line.
-  const DataQualityJobDefinitionDataQualityJobInputBatchTransformInputDatasetFormatJson({
-    this.line,
-  });
-
+  final pulumi.Input<bool?>? line,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'line': ?line,
-    };
+    return <String, dynamic>{'line': ?line};
   }
 
-  factory DataQualityJobDefinitionDataQualityJobInputBatchTransformInputDatasetFormatJson.fromMap(Map<String, dynamic> map) {
-    return DataQualityJobDefinitionDataQualityJobInputBatchTransformInputDatasetFormatJson(
-      line: (() { final guardedValue = map['line']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      line: pulumi.decodeOptionalInput(map['line'], pulumi.decodeBool),
     );
   }
 }

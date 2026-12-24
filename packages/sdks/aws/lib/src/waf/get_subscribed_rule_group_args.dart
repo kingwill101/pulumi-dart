@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSubscribedRuleGroup.
 /// {@endtemplate}
 /// {@macro pulumi_waf_get_subscribed_rule_group_get_subscribed_rule_group_args_doc}
-class GetSubscribedRuleGroupArgs {
+class const GetSubscribedRuleGroupArgs({
   /// Name of the WAF rule group.
-  final pulumi.Input<String?>? metricName;
+  final pulumi.Input<String?>? metricName,
+
   /// Name of the WAF rule group.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [GetSubscribedRuleGroupArgs].
-  /// [metricName] Name of the WAF rule group.
-  /// [name] Name of the WAF rule group.
-  const GetSubscribedRuleGroupArgs({
-    this.metricName,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'metricName': ?metricName,
-      'name': ?name,
-    };
+    return <String, dynamic>{'metricName': ?metricName, 'name': ?name};
   }
 
-  factory GetSubscribedRuleGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetSubscribedRuleGroupArgs(
-      metricName: (() { final guardedValue = map['metricName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metricName: pulumi.decodeOptionalInput(
+        map['metricName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_aml_filesystem_args.dart';
 import 'get_aml_filesystem_result.dart';
 import 'get_auto_export_job_args.dart';
@@ -38,11 +39,13 @@ pulumi.Output<GetAmlFilesystemResult> getAmlFilesystemOutput(
   GetAmlFilesystemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagecache:getAmlFilesystem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAmlFilesystemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagecache:getAmlFilesystem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAmlFilesystemResult.fromMap);
 }
 
 /// Returns an auto export job.
@@ -69,11 +72,13 @@ pulumi.Output<GetAutoExportJobResult> getAutoExportJobOutput(
   GetAutoExportJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagecache:getAutoExportJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutoExportJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagecache:getAutoExportJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutoExportJobResult.fromMap);
 }
 
 /// Returns an auto import job.
@@ -100,11 +105,13 @@ pulumi.Output<GetAutoImportJobResult> getAutoImportJobOutput(
   GetAutoImportJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagecache:getAutoImportJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAutoImportJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagecache:getAutoImportJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAutoImportJobResult.fromMap);
 }
 
 /// Returns a cache.
@@ -131,11 +138,13 @@ pulumi.Output<GetCacheResult> getCacheOutput(
   GetCacheArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagecache:getCache',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCacheResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagecache:getCache',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCacheResult.fromMap);
 }
 
 /// Returns an import job.
@@ -162,11 +171,13 @@ pulumi.Output<GetImportJobResult> getImportJobOutput(
   GetImportJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagecache:getImportJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetImportJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagecache:getImportJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetImportJobResult.fromMap);
 }
 
 /// Get the number of available IP addresses needed for the AML file system information provided.
@@ -189,15 +200,18 @@ Future<GetRequiredAmlFSSubnetsSizeResult> getRequiredAmlFSSubnetsSize(
   return GetRequiredAmlFSSubnetsSizeResult.fromMap(result);
 }
 
-pulumi.Output<GetRequiredAmlFSSubnetsSizeResult> getRequiredAmlFSSubnetsSizeOutput(
+pulumi.Output<GetRequiredAmlFSSubnetsSizeResult>
+getRequiredAmlFSSubnetsSizeOutput(
   GetRequiredAmlFSSubnetsSizeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagecache:getRequiredAmlFSSubnetsSize',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRequiredAmlFSSubnetsSizeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagecache:getRequiredAmlFSSubnetsSize',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRequiredAmlFSSubnetsSizeResult.fromMap);
 }
 
 /// Returns a Storage Target from a cache.
@@ -224,9 +238,11 @@ pulumi.Output<GetStorageTargetResult> getStorageTargetOutput(
   GetStorageTargetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagecache:getStorageTarget',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageTargetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagecache:getStorageTarget',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageTargetResult.fromMap);
 }

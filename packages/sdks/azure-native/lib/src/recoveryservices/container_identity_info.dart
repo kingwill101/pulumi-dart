@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Container identity information
-class ContainerIdentityInfo {
+class const ContainerIdentityInfo({
   /// Protection container identity - AAD Tenant
-  final pulumi.Input<String?>? aadTenantId;
+  final pulumi.Input<String?>? aadTenantId,
+
   /// Protection container identity - Audience
-  final pulumi.Input<String?>? audience;
+  final pulumi.Input<String?>? audience,
+
   /// Protection container identity - AAD Service Principal
-  final pulumi.Input<String?>? servicePrincipalClientId;
+  final pulumi.Input<String?>? servicePrincipalClientId,
+
   /// Unique name of the container
-  final pulumi.Input<String?>? uniqueName;
-
-  /// Creates a new [ContainerIdentityInfo].
-  /// [aadTenantId] Protection container identity - AAD Tenant
-  /// [audience] Protection container identity - Audience
-  /// [servicePrincipalClientId] Protection container identity - AAD Service Principal
-  /// [uniqueName] Unique name of the container
-  const ContainerIdentityInfo({
-    this.aadTenantId,
-    this.audience,
-    this.servicePrincipalClientId,
-    this.uniqueName,
-  });
-
+  final pulumi.Input<String?>? uniqueName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aadTenantId': ?aadTenantId,
@@ -34,12 +25,24 @@ class ContainerIdentityInfo {
     };
   }
 
-  factory ContainerIdentityInfo.fromMap(Map<String, dynamic> map) {
-    return ContainerIdentityInfo(
-      aadTenantId: (() { final guardedValue = map['aadTenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      audience: (() { final guardedValue = map['audience']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      servicePrincipalClientId: (() { final guardedValue = map['servicePrincipalClientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uniqueName: (() { final guardedValue = map['uniqueName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aadTenantId: pulumi.decodeOptionalInput(
+        map['aadTenantId'],
+        pulumi.decodeString,
+      ),
+      audience: pulumi.decodeOptionalInput(
+        map['audience'],
+        pulumi.decodeString,
+      ),
+      servicePrincipalClientId: pulumi.decodeOptionalInput(
+        map['servicePrincipalClientId'],
+        pulumi.decodeString,
+      ),
+      uniqueName: pulumi.decodeOptionalInput(
+        map['uniqueName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_token_service_preferences_args.dart';
 import 'security_token_service_preferences_state.dart';
 
@@ -118,12 +119,14 @@ class SecurityTokenServicePreferences extends pulumi.CustomResource {
     SecurityTokenServicePreferencesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/securityTokenServicePreferences:SecurityTokenServicePreferences',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    globalEndpointTokenVersion = registerOutput<String>('globalEndpointTokenVersion');
+         'aws:iam/securityTokenServicePreferences:SecurityTokenServicePreferences',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    globalEndpointTokenVersion = registerOutput<String>(
+      'globalEndpointTokenVersion',
+    );
   }
 
   /// Gets an existing [SecurityTokenServicePreferences] resource's state with the given [name] and [id].
@@ -145,12 +148,14 @@ class SecurityTokenServicePreferences extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/securityTokenServicePreferences:SecurityTokenServicePreferences',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    globalEndpointTokenVersion = registerOutput<String>('globalEndpointTokenVersion');
+         'aws:iam/securityTokenServicePreferences:SecurityTokenServicePreferences',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    globalEndpointTokenVersion = registerOutput<String>(
+      'globalEndpointTokenVersion',
+    );
   }
 
   /// Creates a typed reference to an existing [SecurityTokenServicePreferences] resource.
@@ -162,6 +167,8 @@ class SecurityTokenServicePreferences extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    globalEndpointTokenVersion = registerOutput<String>('globalEndpointTokenVersion');
+    globalEndpointTokenVersion = registerOutput<String>(
+      'globalEndpointTokenVersion',
+    );
   }
 }

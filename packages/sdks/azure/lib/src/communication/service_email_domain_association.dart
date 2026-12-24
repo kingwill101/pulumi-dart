@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_email_domain_association_args.dart';
 import 'service_email_domain_association_state.dart';
 
@@ -316,6 +317,7 @@ import 'service_email_domain_association_state.dart';
 class ServiceEmailDomainAssociation extends pulumi.CustomResource {
   /// The ID of the Communication Service. Changing this forces a new communication service email domain association to be created.
   late final pulumi.Output<String> communicationServiceId;
+
   /// The ID of the EMail Service Domain. Changing this forces a new communication service email domain association to be created.
   late final pulumi.Output<String> emailServiceDomainId;
 
@@ -328,11 +330,11 @@ class ServiceEmailDomainAssociation extends pulumi.CustomResource {
     ServiceEmailDomainAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:communication/serviceEmailDomainAssociation:ServiceEmailDomainAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:communication/serviceEmailDomainAssociation:ServiceEmailDomainAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     communicationServiceId = registerOutput<String>('communicationServiceId');
     emailServiceDomainId = registerOutput<String>('emailServiceDomainId');
   }
@@ -356,11 +358,11 @@ class ServiceEmailDomainAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:communication/serviceEmailDomainAssociation:ServiceEmailDomainAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:communication/serviceEmailDomainAssociation:ServiceEmailDomainAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     communicationServiceId = registerOutput<String>('communicationServiceId');
     emailServiceDomainId = registerOutput<String>('emailServiceDomainId');
   }

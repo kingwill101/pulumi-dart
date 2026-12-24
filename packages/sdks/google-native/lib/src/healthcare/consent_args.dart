@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'consent_state.dart';
 import 'google_cloud_healthcare_v1_consent_policy.dart';
 
@@ -8,56 +9,35 @@ import 'google_cloud_healthcare_v1_consent_policy.dart';
 /// The set of arguments for Consent.
 /// {@endtemplate}
 /// {@macro pulumi_healthcare_v1_consent_args_doc}
-class ConsentArgs {
+class const ConsentArgs({
   /// The resource name of the Consent artifact that contains proof of the end user's consent, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consentArtifacts/{consent_artifact_id}`.
-  final pulumi.Input<String> consentArtifact;
-  final pulumi.Input<String> consentStoreId;
-  final pulumi.Input<String> datasetId;
+  required final pulumi.Input<String> consentArtifact,
+  required final pulumi.Input<String> consentStoreId,
+  required final pulumi.Input<String> datasetId,
+
   /// Timestamp in UTC of when this Consent is considered expired.
-  final pulumi.Input<String?>? expireTime;
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? expireTime,
+  final pulumi.Input<String?>? location,
+
   /// Optional. User-supplied key-value pairs used to organize Consent resources. Metadata keys must: - be between 1 and 63 characters long - have a UTF-8 encoding of maximum 128 bytes - begin with a letter - consist of up to 63 characters including lowercase letters, numeric characters, underscores, and dashes Metadata values must be: - be between 1 and 63 characters long - have a UTF-8 encoding of maximum 128 bytes - consist of up to 63 characters including lowercase letters, numeric characters, underscores, and dashes No more than 64 metadata entries can be associated with a given consent.
-  final pulumi.Input<Map<String, String>?>? metadata;
+  final pulumi.Input<Map<String, String>?>? metadata,
+
   /// Resource name of the Consent, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consents/{consent_id}`. Cannot be changed after creation.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Optional. Represents a user's consent in terms of the resources that can be accessed and under what conditions.
-  final pulumi.Input<List<GoogleCloudHealthcareV1ConsentPolicy>?>? policies;
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<List<GoogleCloudHealthcareV1ConsentPolicy>?>? policies,
+  final pulumi.Input<String?>? project,
+
   /// Indicates the current state of this Consent.
-  final pulumi.Input<ConsentState> state;
+  required final pulumi.Input<ConsentState> state,
+
   /// Input only. The time to live for this Consent from when it is created.
-  final pulumi.Input<String?>? ttl;
+  final pulumi.Input<String?>? ttl,
+
   /// User's UUID provided by the client.
-  final pulumi.Input<String> userId;
-
-  /// Creates a new [ConsentArgs].
-  /// [consentArtifact] The resource name of the Consent artifact that contains proof of the end user's consent, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consentArtifacts/{consent_artifact_id}`.
-  /// [consentStoreId] Required.
-  /// [datasetId] Required.
-  /// [expireTime] Timestamp in UTC of when this Consent is considered expired.
-  /// [location] Optional.
-  /// [metadata] Optional. User-supplied key-value pairs used to organize Consent resources. Metadata keys must: - be between 1 and 63 characters long - have a UTF-8 encoding of maximum 128 bytes - begin with a letter - consist of up to 63 characters including lowercase letters, numeric characters, underscores, and dashes Metadata values must be: - be between 1 and 63 characters long - have a UTF-8 encoding of maximum 128 bytes - consist of up to 63 characters including lowercase letters, numeric characters, underscores, and dashes No more than 64 metadata entries can be associated with a given consent.
-  /// [name] Resource name of the Consent, of the form `projects/{project_id}/locations/{location_id}/datasets/{dataset_id}/consentStores/{consent_store_id}/consents/{consent_id}`. Cannot be changed after creation.
-  /// [policies] Optional. Represents a user's consent in terms of the resources that can be accessed and under what conditions.
-  /// [project] Optional.
-  /// [state] Indicates the current state of this Consent.
-  /// [ttl] Input only. The time to live for this Consent from when it is created.
-  /// [userId] User's UUID provided by the client.
-  const ConsentArgs({
-    required this.consentArtifact,
-    required this.consentStoreId,
-    required this.datasetId,
-    this.expireTime,
-    this.location,
-    this.metadata,
-    this.name,
-    this.policies,
-    this.project,
-    required this.state,
-    this.ttl,
-    required this.userId,
-  });
-
+  required final pulumi.Input<String> userId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consentArtifact': consentArtifact,
@@ -67,28 +47,63 @@ class ConsentArgs {
       'location': ?location,
       'metadata': ?metadata,
       'name': ?name,
-      'policies': ?pulumi.Input.mapOptionalInputValue<List<GoogleCloudHealthcareV1ConsentPolicy>, List<Map<String, dynamic>>>(policies, (value) => pulumi.Input.encodeList<GoogleCloudHealthcareV1ConsentPolicy, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'policies':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<GoogleCloudHealthcareV1ConsentPolicy>,
+            List<Map<String, dynamic>>
+          >(
+            policies,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GoogleCloudHealthcareV1ConsentPolicy,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'project': ?project,
-      'state': pulumi.Input.mapInputValue<ConsentState, String>(state, (value) => value.wireValue),
+      'state': pulumi.Input.mapInputValue<ConsentState, String>(
+        state,
+        (value) => value.wireValue,
+      ),
       'ttl': ?ttl,
       'userId': userId,
     };
   }
 
-  factory ConsentArgs.fromMap(Map<String, dynamic> map) {
-    return ConsentArgs(
-      consentArtifact: pulumi.Input.fromValue(map['consentArtifact'] as String),
-      consentStoreId: pulumi.Input.fromValue(map['consentStoreId'] as String),
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      expireTime: (() { final guardedValue = map['expireTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policies: (() { final guardedValue = map['policies']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<GoogleCloudHealthcareV1ConsentPolicy>(guardedValue, (value) => GoogleCloudHealthcareV1ConsentPolicy.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: pulumi.Input.fromValue(ConsentState.fromValue(map['state']! as String)),
-      ttl: (() { final guardedValue = map['ttl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userId: pulumi.Input.fromValue(map['userId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consentArtifact: pulumi.decodeInput(
+        map['consentArtifact'],
+        pulumi.decodeString,
+      ),
+      consentStoreId: pulumi.decodeInput(
+        map['consentStoreId'],
+        pulumi.decodeString,
+      ),
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      expireTime: pulumi.decodeOptionalInput(
+        map['expireTime'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      metadata: pulumi.decodeOptionalInput(
+        map['metadata'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      policies: pulumi.decodeOptionalInput(
+        map['policies'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GoogleCloudHealthcareV1ConsentPolicy.fromMap,
+        ),
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      state: pulumi.decodeEnumInput(map['state'], ConsentState.fromValue),
+      ttl: pulumi.decodeOptionalInput(map['ttl'], pulumi.decodeString),
+      userId: pulumi.decodeInput(map['userId'], pulumi.decodeString),
     );
   }
 }

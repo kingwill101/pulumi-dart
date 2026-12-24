@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum ClusterState implements pulumi.PulumiEnum<String> {
+enum ClusterState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   bOOTSTRAPPING("BOOTSTRAPPING"),
   rUNNING("RUNNING"),
   sTARTING("STARTING"),
@@ -10,16 +11,14 @@ enum ClusterState implements pulumi.PulumiEnum<String> {
   tERMINATING("TERMINATING"),
   wAITING("WAITING");
 
-  const ClusterState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ClusterState fromValue(String value) {
-    for (final item in ClusterState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ClusterState value: $value');
-  }
+  static ClusterState fromValue(String value) => switch (value) {
+    "BOOTSTRAPPING" => .bOOTSTRAPPING,
+    "RUNNING" => .rUNNING,
+    "STARTING" => .sTARTING,
+    "TERMINATED" => .tERMINATED,
+    "TERMINATED_WITH_ERRORS" => .tERMINATEDWITHERRORS,
+    "TERMINATING" => .tERMINATING,
+    "WAITING" => .wAITING,
+    _ => throw ArgumentError('Unknown ClusterState value: $value'),
+  };
 }

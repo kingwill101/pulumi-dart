@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustDeviceCustomProfileDnsSearchSuffix {
+class const ZeroTrustDeviceCustomProfileDnsSearchSuffix({
   /// A description of the DNS search suffix.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The DNS search suffix to append when resolving short hostnames.
-  final pulumi.Input<String> suffix;
-
-  /// Creates a new [ZeroTrustDeviceCustomProfileDnsSearchSuffix].
-  /// [description] A description of the DNS search suffix.
-  /// [suffix] The DNS search suffix to append when resolving short hostnames.
-  const ZeroTrustDeviceCustomProfileDnsSearchSuffix({
-    this.description,
-    required this.suffix,
-  });
-
+  required final pulumi.Input<String> suffix,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': ?description,
-      'suffix': suffix,
-    };
+    return <String, dynamic>{'description': ?description, 'suffix': suffix};
   }
 
-  factory ZeroTrustDeviceCustomProfileDnsSearchSuffix.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustDeviceCustomProfileDnsSearchSuffix(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      suffix: pulumi.Input.fromValue(map['suffix'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      suffix: pulumi.decodeInput(map['suffix'], pulumi.decodeString),
     );
   }
 }

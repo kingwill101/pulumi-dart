@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterMaintenancePolicyRecurringWindow {
-  final pulumi.Input<String> endTime;
-  final pulumi.Input<String> recurrence;
-  final pulumi.Input<String> startTime;
-
-  /// Creates a new [GetClusterMaintenancePolicyRecurringWindow].
-  /// [endTime] Required.
-  /// [recurrence] Required.
-  /// [startTime] Required.
-  const GetClusterMaintenancePolicyRecurringWindow({
-    required this.endTime,
-    required this.recurrence,
-    required this.startTime,
-  });
-
+class const GetClusterMaintenancePolicyRecurringWindow({
+  required final pulumi.Input<String> endTime,
+  required final pulumi.Input<String> recurrence,
+  required final pulumi.Input<String> startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endTime': endTime,
@@ -25,11 +15,11 @@ class GetClusterMaintenancePolicyRecurringWindow {
     };
   }
 
-  factory GetClusterMaintenancePolicyRecurringWindow.fromMap(Map<String, dynamic> map) {
-    return GetClusterMaintenancePolicyRecurringWindow(
-      endTime: pulumi.Input.fromValue(map['endTime'] as String),
-      recurrence: pulumi.Input.fromValue(map['recurrence'] as String),
-      startTime: pulumi.Input.fromValue(map['startTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTime: pulumi.decodeInput(map['endTime'], pulumi.decodeString),
+      recurrence: pulumi.decodeInput(map['recurrence'], pulumi.decodeString),
+      startTime: pulumi.decodeInput(map['startTime'], pulumi.decodeString),
     );
   }
 }

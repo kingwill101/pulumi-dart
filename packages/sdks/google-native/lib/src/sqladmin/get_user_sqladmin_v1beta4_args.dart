@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getUser.
 /// {@endtemplate}
 /// {@macro pulumi_sqladmin_v1beta4_get_user_sqladmin_v1beta4_args_doc}
-class GetUserSqladminV1beta4Args {
-  final pulumi.Input<String?>? host;
-  final pulumi.Input<String> instance;
-  final pulumi.Input<String> name;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetUserSqladminV1beta4Args].
-  /// [host] Optional.
-  /// [instance] Required.
-  /// [name] Required.
-  /// [project] Optional.
-  const GetUserSqladminV1beta4Args({
-    this.host,
-    required this.instance,
-    required this.name,
-    this.project,
-  });
-
+class const GetUserSqladminV1beta4Args({
+  final pulumi.Input<String?>? host,
+  required final pulumi.Input<String> instance,
+  required final pulumi.Input<String> name,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'host': ?host,
@@ -33,12 +21,12 @@ class GetUserSqladminV1beta4Args {
     };
   }
 
-  factory GetUserSqladminV1beta4Args.fromMap(Map<String, dynamic> map) {
-    return GetUserSqladminV1beta4Args(
-      host: (() { final guardedValue = map['host']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instance: pulumi.Input.fromValue(map['instance'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      host: pulumi.decodeOptionalInput(map['host'], pulumi.decodeString),
+      instance: pulumi.decodeInput(map['instance'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

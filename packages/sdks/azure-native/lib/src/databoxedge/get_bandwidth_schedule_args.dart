@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBandwidthSchedule.
 /// {@endtemplate}
 /// {@macro pulumi_databoxedge_get_bandwidth_schedule_args_doc}
-class GetBandwidthScheduleArgs {
+class const GetBandwidthScheduleArgs({
   /// The device name.
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// The bandwidth schedule name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetBandwidthScheduleArgs].
-  /// [deviceName] The device name.
-  /// [name] The bandwidth schedule name.
-  /// [resourceGroupName] The resource group name.
-  const GetBandwidthScheduleArgs({
-    required this.deviceName,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceName': deviceName,
@@ -32,11 +24,14 @@ class GetBandwidthScheduleArgs {
     };
   }
 
-  factory GetBandwidthScheduleArgs.fromMap(Map<String, dynamic> map) {
-    return GetBandwidthScheduleArgs(
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_agreement_args.dart';
 import 'get_agreement_result.dart';
 
@@ -169,9 +170,11 @@ pulumi.Output<GetAgreementResult> getAgreementOutput(
   GetAgreementArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:marketplace/getAgreement:getAgreement',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgreementResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:marketplace/getAgreement:getAgreement',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgreementResult.fromMap);
 }

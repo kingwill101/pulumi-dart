@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSavedSearch.
 /// {@endtemplate}
 /// {@macro pulumi_operationalinsights_get_saved_search_args_doc}
-class GetSavedSearchArgs {
+class const GetSavedSearchArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The id of the saved search.
-  final pulumi.Input<String> savedSearchId;
+  required final pulumi.Input<String> savedSearchId,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetSavedSearchArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [savedSearchId] The id of the saved search.
-  /// [workspaceName] The name of the workspace.
-  const GetSavedSearchArgs({
-    required this.resourceGroupName,
-    required this.savedSearchId,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,20 @@ class GetSavedSearchArgs {
     };
   }
 
-  factory GetSavedSearchArgs.fromMap(Map<String, dynamic> map) {
-    return GetSavedSearchArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      savedSearchId: pulumi.Input.fromValue(map['savedSearchId'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      savedSearchId: pulumi.decodeInput(
+        map['savedSearchId'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

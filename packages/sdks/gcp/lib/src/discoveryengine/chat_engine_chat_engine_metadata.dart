@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChatEngineChatEngineMetadata {
+class const ChatEngineChatEngineMetadata({
   /// (Output)
   /// The resource name of a Dialogflow agent, that this Chat Engine refers to.
-  final pulumi.Input<String?>? dialogflowAgent;
-
-  /// Creates a new [ChatEngineChatEngineMetadata].
-  /// [dialogflowAgent] (Output)
-  const ChatEngineChatEngineMetadata({
-    this.dialogflowAgent,
-  });
-
+  final pulumi.Input<String?>? dialogflowAgent,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dialogflowAgent': ?dialogflowAgent,
-    };
+    return <String, dynamic>{'dialogflowAgent': ?dialogflowAgent};
   }
 
-  factory ChatEngineChatEngineMetadata.fromMap(Map<String, dynamic> map) {
-    return ChatEngineChatEngineMetadata(
-      dialogflowAgent: (() { final guardedValue = map['dialogflowAgent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dialogflowAgent: pulumi.decodeOptionalInput(
+        map['dialogflowAgent'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

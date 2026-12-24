@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vocabulary_args.dart';
 import 'vocabulary_state.dart';
 
@@ -290,19 +291,26 @@ import 'vocabulary_state.dart';
 class Vocabulary extends pulumi.CustomResource {
   /// ARN of the Vocabulary.
   late final pulumi.Output<String> arn;
+
   /// Generated download URI.
   late final pulumi.Output<String> downloadUri;
+
   /// Language code you selected for your vocabulary.
   late final pulumi.Output<String> languageCode;
+
   /// List of terms to include in the vocabulary. Conflicts with `vocabularyFileUri`
   late final pulumi.Output<List<String>?> phrases;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the Vocabulary. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Amazon S3 location (URI) of the text file that contains your custom vocabulary. Conflicts wth `phrases`.
   late final pulumi.Output<String> vocabularyFileUri;
+
   /// Name of the Vocabulary.
   ///
   /// The following arguments are optional:
@@ -317,18 +325,36 @@ class Vocabulary extends pulumi.CustomResource {
     VocabularyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:transcribe/vocabulary:Vocabulary',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:transcribe/vocabulary:Vocabulary',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     downloadUri = registerOutput<String>('downloadUri');
     languageCode = registerOutput<String>('languageCode');
-    phrases = registerOutput<List<String>?>('phrases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    phrases = registerOutput<List<String>?>(
+      'phrases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vocabularyFileUri = registerOutput<String>('vocabularyFileUri');
     vocabularyName = registerOutput<String>('vocabularyName');
   }
@@ -352,18 +378,36 @@ class Vocabulary extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:transcribe/vocabulary:Vocabulary',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:transcribe/vocabulary:Vocabulary',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     downloadUri = registerOutput<String>('downloadUri');
     languageCode = registerOutput<String>('languageCode');
-    phrases = registerOutput<List<String>?>('phrases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    phrases = registerOutput<List<String>?>(
+      'phrases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vocabularyFileUri = registerOutput<String>('vocabularyFileUri');
     vocabularyName = registerOutput<String>('vocabularyName');
   }
@@ -380,10 +424,28 @@ class Vocabulary extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     downloadUri = registerOutput<String>('downloadUri');
     languageCode = registerOutput<String>('languageCode');
-    phrases = registerOutput<List<String>?>('phrases', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    phrases = registerOutput<List<String>?>(
+      'phrases',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vocabularyFileUri = registerOutput<String>('vocabularyFileUri');
     vocabularyName = registerOutput<String>('vocabularyName');
   }

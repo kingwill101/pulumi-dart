@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGiVersionsGiVersion {
+class const GetGiVersionsGiVersion({
   /// GI software version.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [GetGiVersionsGiVersion].
-  /// [version] GI software version.
-  const GetGiVersionsGiVersion({
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'version': version,
-    };
+    return <String, dynamic>{'version': version};
   }
 
-  factory GetGiVersionsGiVersion.fromMap(Map<String, dynamic> map) {
-    return GetGiVersionsGiVersion(
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

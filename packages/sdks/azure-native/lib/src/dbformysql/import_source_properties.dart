@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Import source related properties.
-class ImportSourceProperties {
+class const ImportSourceProperties({
   /// Relative path of data directory in storage.
-  final pulumi.Input<String?>? dataDirPath;
+  final pulumi.Input<String?>? dataDirPath,
+
   /// Sas token for accessing source storage. Read and list permissions are required for sas token.
-  final pulumi.Input<String?>? sasToken;
+  final pulumi.Input<String?>? sasToken,
+
   /// Storage type of import source.
-  final pulumi.Input<dynamic>? storageType;
+  final pulumi.Input<dynamic>? storageType,
+
   /// Uri of the import source storage.
-  final pulumi.Input<String?>? storageUrl;
-
-  /// Creates a new [ImportSourceProperties].
-  /// [dataDirPath] Relative path of data directory in storage.
-  /// [sasToken] Sas token for accessing source storage. Read and list permissions are required for sas token.
-  /// [storageType] Storage type of import source.
-  /// [storageUrl] Uri of the import source storage.
-  const ImportSourceProperties({
-    this.dataDirPath,
-    this.sasToken,
-    this.storageType,
-    this.storageUrl,
-  });
-
+  final pulumi.Input<String?>? storageUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataDirPath': ?dataDirPath,
@@ -34,12 +25,24 @@ class ImportSourceProperties {
     };
   }
 
-  factory ImportSourceProperties.fromMap(Map<String, dynamic> map) {
-    return ImportSourceProperties(
-      dataDirPath: (() { final guardedValue = map['dataDirPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sasToken: (() { final guardedValue = map['sasToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageType: (() { final guardedValue = map['storageType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      storageUrl: (() { final guardedValue = map['storageUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataDirPath: pulumi.decodeOptionalInput(
+        map['dataDirPath'],
+        pulumi.decodeString,
+      ),
+      sasToken: pulumi.decodeOptionalInput(
+        map['sasToken'],
+        pulumi.decodeString,
+      ),
+      storageType: pulumi.decodeOptionalInput(
+        map['storageType'],
+        (value) => value,
+      ),
+      storageUrl: pulumi.decodeOptionalInput(
+        map['storageUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

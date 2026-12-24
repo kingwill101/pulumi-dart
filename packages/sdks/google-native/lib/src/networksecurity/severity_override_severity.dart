@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. Severity level to match.
-enum SeverityOverrideSeverity implements pulumi.PulumiEnum<String> {
+enum SeverityOverrideSeverity(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   severityUnspecified("SEVERITY_UNSPECIFIED"),
   informational("INFORMATIONAL"),
   low("LOW"),
@@ -9,16 +10,13 @@ enum SeverityOverrideSeverity implements pulumi.PulumiEnum<String> {
   high("HIGH"),
   critical("CRITICAL");
 
-  const SeverityOverrideSeverity(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SeverityOverrideSeverity fromValue(String value) {
-    for (final item in SeverityOverrideSeverity.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SeverityOverrideSeverity value: $value');
-  }
+  static SeverityOverrideSeverity fromValue(String value) => switch (value) {
+    "SEVERITY_UNSPECIFIED" => .severityUnspecified,
+    "INFORMATIONAL" => .informational,
+    "LOW" => .low,
+    "MEDIUM" => .medium,
+    "HIGH" => .high,
+    "CRITICAL" => .critical,
+    _ => throw ArgumentError('Unknown SeverityOverrideSeverity value: $value'),
+  };
 }

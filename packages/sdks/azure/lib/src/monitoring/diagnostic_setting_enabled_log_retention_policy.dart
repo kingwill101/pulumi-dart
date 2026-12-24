@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DiagnosticSettingEnabledLogRetentionPolicy {
-  final pulumi.Input<int?>? days;
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [DiagnosticSettingEnabledLogRetentionPolicy].
-  /// [days] Optional.
-  /// [enabled] Required.
-  const DiagnosticSettingEnabledLogRetentionPolicy({
-    this.days,
-    required this.enabled,
-  });
-
+class const DiagnosticSettingEnabledLogRetentionPolicy({
+  final pulumi.Input<int?>? days,
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'days': ?days,
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'days': ?days, 'enabled': enabled};
   }
 
-  factory DiagnosticSettingEnabledLogRetentionPolicy.fromMap(Map<String, dynamic> map) {
-    return DiagnosticSettingEnabledLogRetentionPolicy(
-      days: (() { final guardedValue = map['days']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      days: pulumi.decodeOptionalInput(map['days'], pulumi.decodeInt),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

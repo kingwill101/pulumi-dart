@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAppSpecIngressRuleMatchPath {
+class const GetAppSpecIngressRuleMatchPath({
   /// The `Access-Control-Allow-Origin` header will be set to the client's origin if the beginning of the client's origin matches the value you provide.
-  final pulumi.Input<String?>? prefix;
-
-  /// Creates a new [GetAppSpecIngressRuleMatchPath].
-  /// [prefix] The `Access-Control-Allow-Origin` header will be set to the client's origin if the beginning of the client's origin matches the value you provide.
-  const GetAppSpecIngressRuleMatchPath({
-    this.prefix,
-  });
-
+  final pulumi.Input<String?>? prefix,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'prefix': ?prefix,
-    };
+    return <String, dynamic>{'prefix': ?prefix};
   }
 
-  factory GetAppSpecIngressRuleMatchPath.fromMap(Map<String, dynamic> map) {
-    return GetAppSpecIngressRuleMatchPath(
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeString),
     );
   }
 }

@@ -1,41 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'secure_string.dart';
 
 /// The custom setup of installing 3rd party components.
-class ComponentSetup {
+class const ComponentSetup({
   /// The name of the 3rd party component.
-  final pulumi.Input<String> componentName;
+  required final pulumi.Input<String> componentName,
+
   /// The license key to activate the component.
-  final pulumi.Input<SecureString?>? licenseKey;
+  final pulumi.Input<SecureString?>? licenseKey,
+
   /// The type of custom setup.
   /// Expected value is 'ComponentSetup'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ComponentSetup].
-  /// [componentName] The name of the 3rd party component.
-  /// [licenseKey] The license key to activate the component.
-  /// [type] The type of custom setup.
-  const ComponentSetup({
-    required this.componentName,
-    this.licenseKey,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentName': componentName,
-      'licenseKey': ?pulumi.Input.mapOptionalInputValue<SecureString, Map<String, dynamic>>(licenseKey, (value) => value.toMap()),
+      'licenseKey':
+          ?pulumi.Input.mapOptionalInputValue<
+            SecureString,
+            Map<String, dynamic>
+          >(licenseKey, (value) => value.toMap()),
       'type': type,
     };
   }
 
-  factory ComponentSetup.fromMap(Map<String, dynamic> map) {
-    return ComponentSetup(
-      componentName: pulumi.Input.fromValue(map['componentName'] as String),
-      licenseKey: (() { final guardedValue = map['licenseKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SecureString.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      componentName: pulumi.decodeInput(
+        map['componentName'],
+        pulumi.decodeString,
+      ),
+      licenseKey: pulumi.decodeOptionalObjectInput(
+        map['licenseKey'],
+        SecureString.fromMap,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

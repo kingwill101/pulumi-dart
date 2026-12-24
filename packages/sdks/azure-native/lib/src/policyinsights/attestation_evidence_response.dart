@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A piece of evidence supporting the compliance state set in the attestation.
-class AttestationEvidenceResponse {
+class const AttestationEvidenceResponse({
   /// The description for this piece of evidence.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The URI location of the evidence.
-  final pulumi.Input<String?>? sourceUri;
-
-  /// Creates a new [AttestationEvidenceResponse].
-  /// [description] The description for this piece of evidence.
-  /// [sourceUri] The URI location of the evidence.
-  const AttestationEvidenceResponse({
-    this.description,
-    this.sourceUri,
-  });
-
+  final pulumi.Input<String?>? sourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -24,10 +17,16 @@ class AttestationEvidenceResponse {
     };
   }
 
-  factory AttestationEvidenceResponse.fromMap(Map<String, dynamic> map) {
-    return AttestationEvidenceResponse(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceUri: (() { final guardedValue = map['sourceUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      sourceUri: pulumi.decodeOptionalInput(
+        map['sourceUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

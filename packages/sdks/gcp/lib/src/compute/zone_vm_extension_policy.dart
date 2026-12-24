@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zone_vm_extension_policy_args.dart';
 import 'zone_vm_extension_policy_extension_policy.dart';
 import 'zone_vm_extension_policy_instance_selector.dart';
@@ -181,6 +182,7 @@ import 'zone_vm_extension_policy_state.dart';
 class ZoneVmExtensionPolicy extends pulumi.CustomResource {
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -188,27 +190,39 @@ class ZoneVmExtensionPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource.
   late final pulumi.Output<String?> description;
+
   /// A map of extension names (for example, "ops-agent") to their corresponding policy configurations.
   /// Structure is documented below.
-  late final pulumi.Output<List<ZoneVmExtensionPolicyExtensionPolicy>> extensionPolicies;
+  late final pulumi.Output<List<ZoneVmExtensionPolicyExtensionPolicy>>
+  extensionPolicies;
+
   /// Selectors to target VMs for this policy.
   /// Structure is documented below.
-  late final pulumi.Output<List<ZoneVmExtensionPolicyInstanceSelector>?> instanceSelectors;
+  late final pulumi.Output<List<ZoneVmExtensionPolicyInstanceSelector>?>
+  instanceSelectors;
+
   /// Type of the resource.
   late final pulumi.Output<String> kind;
+
   /// Indicates if this policy is managed by a global policy.
   late final pulumi.Output<bool> managedByGlobal;
+
   /// Name of the resource. Provided by the client when the resource is created.
   late final pulumi.Output<String> name;
+
   /// Priority of this policy.
   late final pulumi.Output<int> priority;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Current state of the policy.
   late final pulumi.Output<String> state;
+
   /// Name of the zone for this request.
   late final pulumi.Output<String> zone;
 
@@ -221,16 +235,36 @@ class ZoneVmExtensionPolicy extends pulumi.CustomResource {
     ZoneVmExtensionPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/zoneVmExtensionPolicy:ZoneVmExtensionPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/zoneVmExtensionPolicy:ZoneVmExtensionPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    extensionPolicies = registerOutput<List<ZoneVmExtensionPolicyExtensionPolicy>>('extensionPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneVmExtensionPolicyExtensionPolicy>(guardedValue, (value) => ZoneVmExtensionPolicyExtensionPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    instanceSelectors = registerOutput<List<ZoneVmExtensionPolicyInstanceSelector>?>('instanceSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneVmExtensionPolicyInstanceSelector>(guardedValue, (value) => ZoneVmExtensionPolicyInstanceSelector.fromMap((value as Map).cast<String, dynamic>())); });
+    extensionPolicies =
+        registerOutput<List<ZoneVmExtensionPolicyExtensionPolicy>>(
+          'extensionPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZoneVmExtensionPolicyExtensionPolicy.fromMap,
+            ),
+          ),
+        );
+    instanceSelectors =
+        registerOutput<List<ZoneVmExtensionPolicyInstanceSelector>?>(
+          'instanceSelectors',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZoneVmExtensionPolicyInstanceSelector.fromMap,
+            ),
+          ),
+        );
     kind = registerOutput<String>('kind');
     managedByGlobal = registerOutput<bool>('managedByGlobal');
     this.name = registerOutput<String>('name');
@@ -259,16 +293,36 @@ class ZoneVmExtensionPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/zoneVmExtensionPolicy:ZoneVmExtensionPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/zoneVmExtensionPolicy:ZoneVmExtensionPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    extensionPolicies = registerOutput<List<ZoneVmExtensionPolicyExtensionPolicy>>('extensionPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneVmExtensionPolicyExtensionPolicy>(guardedValue, (value) => ZoneVmExtensionPolicyExtensionPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    instanceSelectors = registerOutput<List<ZoneVmExtensionPolicyInstanceSelector>?>('instanceSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneVmExtensionPolicyInstanceSelector>(guardedValue, (value) => ZoneVmExtensionPolicyInstanceSelector.fromMap((value as Map).cast<String, dynamic>())); });
+    extensionPolicies =
+        registerOutput<List<ZoneVmExtensionPolicyExtensionPolicy>>(
+          'extensionPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZoneVmExtensionPolicyExtensionPolicy.fromMap,
+            ),
+          ),
+        );
+    instanceSelectors =
+        registerOutput<List<ZoneVmExtensionPolicyInstanceSelector>?>(
+          'instanceSelectors',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZoneVmExtensionPolicyInstanceSelector.fromMap,
+            ),
+          ),
+        );
     kind = registerOutput<String>('kind');
     managedByGlobal = registerOutput<bool>('managedByGlobal');
     this.name = registerOutput<String>('name');
@@ -290,11 +344,31 @@ class ZoneVmExtensionPolicy extends pulumi.CustomResource {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    extensionPolicies = registerOutput<List<ZoneVmExtensionPolicyExtensionPolicy>>('extensionPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneVmExtensionPolicyExtensionPolicy>(guardedValue, (value) => ZoneVmExtensionPolicyExtensionPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    instanceSelectors = registerOutput<List<ZoneVmExtensionPolicyInstanceSelector>?>('instanceSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneVmExtensionPolicyInstanceSelector>(guardedValue, (value) => ZoneVmExtensionPolicyInstanceSelector.fromMap((value as Map).cast<String, dynamic>())); });
+    extensionPolicies =
+        registerOutput<List<ZoneVmExtensionPolicyExtensionPolicy>>(
+          'extensionPolicies',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZoneVmExtensionPolicyExtensionPolicy.fromMap,
+            ),
+          ),
+        );
+    instanceSelectors =
+        registerOutput<List<ZoneVmExtensionPolicyInstanceSelector>?>(
+          'instanceSelectors',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZoneVmExtensionPolicyInstanceSelector.fromMap,
+            ),
+          ),
+        );
     kind = registerOutput<String>('kind');
     managedByGlobal = registerOutput<bool>('managedByGlobal');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for KeyGroup.
 /// {@endtemplate}
 /// {@macro pulumi_cloudfront_key_group_key_group_args_doc}
-class KeyGroupArgs {
+class const KeyGroupArgs({
   /// A comment to describe the key group..
-  final pulumi.Input<String?>? comment;
+  final pulumi.Input<String?>? comment,
+
   /// A list of the identifiers of the public keys in the key group.
-  final pulumi.Input<List<String>> items;
+  required final pulumi.Input<List<String>> items,
+
   /// A name to identify the key group.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [KeyGroupArgs].
-  /// [comment] A comment to describe the key group..
-  /// [items] A list of the identifiers of the public keys in the key group.
-  /// [name] A name to identify the key group.
-  const KeyGroupArgs({
-    this.comment,
-    required this.items,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'comment': ?comment,
@@ -32,11 +24,14 @@ class KeyGroupArgs {
     };
   }
 
-  factory KeyGroupArgs.fromMap(Map<String, dynamic> map) {
-    return KeyGroupArgs(
-      comment: (() { final guardedValue = map['comment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      items: pulumi.Input.fromValue((map['items'] as List).cast<String>()),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comment: pulumi.decodeOptionalInput(map['comment'], pulumi.decodeString),
+      items: pulumi.decodeInput(
+        map['items'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

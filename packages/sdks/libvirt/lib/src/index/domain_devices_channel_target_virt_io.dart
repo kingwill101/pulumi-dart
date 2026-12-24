@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesChannelTargetVirtIo {
+class const DomainDevicesChannelTargetVirtIo({
   /// This field configures the name of the VirtIO channel target.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// This field sets the state of the VirtIO channel target, indicating if it is enabled or disabled.
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [DomainDevicesChannelTargetVirtIo].
-  /// [name] This field configures the name of the VirtIO channel target.
-  /// [state] This field sets the state of the VirtIO channel target, indicating if it is enabled or disabled.
-  const DomainDevicesChannelTargetVirtIo({
-    this.name,
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'state': ?state,
-    };
+    return <String, dynamic>{'name': ?name, 'state': ?state};
   }
 
-  factory DomainDevicesChannelTargetVirtIo.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesChannelTargetVirtIo(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

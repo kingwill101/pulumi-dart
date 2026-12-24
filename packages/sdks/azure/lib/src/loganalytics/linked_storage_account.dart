@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'linked_storage_account_args.dart';
 import 'linked_storage_account_state.dart';
 
@@ -312,10 +313,13 @@ import 'linked_storage_account_state.dart';
 class LinkedStorageAccount extends pulumi.CustomResource {
   /// The data source type which should be used for this Log Analytics Linked Storage Account. Possible values are `CustomLogs`, `AzureWatson`, `Query`, `Ingestion` and `Alerts`. Changing this forces a new Log Analytics Linked Storage Account to be created.
   late final pulumi.Output<String> dataSourceType;
+
   /// The name of the Resource Group where the Log Analytics Linked Storage Account should exist. Changing this forces a new Log Analytics Linked Storage Account to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The storage account resource ids to be linked.
   late final pulumi.Output<List<String>> storageAccountIds;
+
   /// The resource ID of the Log Analytics Workspace. Changing this forces a new Log Analytics Linked Storage Account to be created.
   late final pulumi.Output<String> workspaceId;
   late final pulumi.Output<String> workspaceResourceId;
@@ -329,14 +333,20 @@ class LinkedStorageAccount extends pulumi.CustomResource {
     LinkedStorageAccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:loganalytics/linkedStorageAccount:LinkedStorageAccount',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:loganalytics/linkedStorageAccount:LinkedStorageAccount',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     dataSourceType = registerOutput<String>('dataSourceType');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    storageAccountIds = registerOutput<List<String>>('storageAccountIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageAccountIds = registerOutput<List<String>>(
+      'storageAccountIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     workspaceId = registerOutput<String>('workspaceId');
     workspaceResourceId = registerOutput<String>('workspaceResourceId');
   }
@@ -360,14 +370,20 @@ class LinkedStorageAccount extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:loganalytics/linkedStorageAccount:LinkedStorageAccount',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:loganalytics/linkedStorageAccount:LinkedStorageAccount',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dataSourceType = registerOutput<String>('dataSourceType');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    storageAccountIds = registerOutput<List<String>>('storageAccountIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageAccountIds = registerOutput<List<String>>(
+      'storageAccountIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     workspaceId = registerOutput<String>('workspaceId');
     workspaceResourceId = registerOutput<String>('workspaceResourceId');
   }
@@ -383,7 +399,13 @@ class LinkedStorageAccount extends pulumi.CustomResource {
       ) {
     dataSourceType = registerOutput<String>('dataSourceType');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    storageAccountIds = registerOutput<List<String>>('storageAccountIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageAccountIds = registerOutput<List<String>>(
+      'storageAccountIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     workspaceId = registerOutput<String>('workspaceId');
     workspaceResourceId = registerOutput<String>('workspaceResourceId');
   }

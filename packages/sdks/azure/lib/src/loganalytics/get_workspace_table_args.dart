@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkspaceTable.
 /// {@endtemplate}
 /// {@macro pulumi_loganalytics_get_workspace_table_get_workspace_table_args_doc}
-class GetWorkspaceTableArgs {
+class const GetWorkspaceTableArgs({
   /// The name of this Log Analytics Workspace Table.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the Log Analytics Workspace the table belongs to.
-  final pulumi.Input<String> workspaceId;
-
-  /// Creates a new [GetWorkspaceTableArgs].
-  /// [name] The name of this Log Analytics Workspace Table.
-  /// [workspaceId] The ID of the Log Analytics Workspace the table belongs to.
-  const GetWorkspaceTableArgs({
-    required this.name,
-    required this.workspaceId,
-  });
-
+  required final pulumi.Input<String> workspaceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'workspaceId': workspaceId,
-    };
+    return <String, dynamic>{'name': name, 'workspaceId': workspaceId};
   }
 
-  factory GetWorkspaceTableArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkspaceTableArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      workspaceId: pulumi.Input.fromValue(map['workspaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      workspaceId: pulumi.decodeInput(map['workspaceId'], pulumi.decodeString),
     );
   }
 }

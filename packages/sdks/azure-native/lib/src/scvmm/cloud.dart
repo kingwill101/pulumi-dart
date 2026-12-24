@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cloud_args.dart';
 import 'cloud_capacity_response.dart';
 import 'extended_location_response.dart';
@@ -201,30 +202,43 @@ import 'system_data_response.dart';
 class Cloud extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Capacity of the cloud.
   late final pulumi.Output<CloudCapacityResponse> cloudCapacity;
+
   /// Name of the cloud in VMMServer.
   late final pulumi.Output<String> cloudName;
+
   /// The extended location.
   late final pulumi.Output<ExtendedLocationResponse> extendedLocation;
+
   /// Gets or sets the inventory Item ID for the resource.
   late final pulumi.Output<String?> inventoryItemId;
+
   /// Gets or sets the location.
   late final pulumi.Output<String> location;
+
   /// Resource Name
   late final pulumi.Output<String> name;
+
   /// Gets or sets the provisioning state.
   late final pulumi.Output<String> provisioningState;
+
   /// List of QoS policies available for the cloud.
   late final pulumi.Output<List<StorageQoSPolicyResponse>> storageQoSPolicies;
+
   /// The system data.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource Type
   late final pulumi.Output<String> type;
+
   /// Unique ID of the cloud.
   late final pulumi.Output<String?> uuid;
+
   /// ARM Id of the vmmServer resource in which this resource resides.
   late final pulumi.Output<String?> vmmServerId;
 
@@ -232,27 +246,49 @@ class Cloud extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Cloud]. {@macro pulumi_scvmm_cloud_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Cloud(
-    String name, {
-    CloudArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure-native:scvmm:Cloud',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+  Cloud(String name, {CloudArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure-native:scvmm:Cloud',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    cloudCapacity = registerOutput<CloudCapacityResponse>('cloudCapacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudCapacityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cloudCapacity = registerOutput<CloudCapacityResponse>(
+      'cloudCapacity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CloudCapacityResponse.fromMap),
+    );
     cloudName = registerOutput<String>('cloudName');
-    extendedLocation = registerOutput<ExtendedLocationResponse>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    extendedLocation = registerOutput<ExtendedLocationResponse>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
     inventoryItemId = registerOutput<String?>('inventoryItemId');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    storageQoSPolicies = registerOutput<List<StorageQoSPolicyResponse>>('storageQoSPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StorageQoSPolicyResponse>(guardedValue, (value) => StorageQoSPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageQoSPolicies = registerOutput<List<StorageQoSPolicyResponse>>(
+      'storageQoSPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, StorageQoSPolicyResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uuid = registerOutput<String?>('uuid');
     vmmServerId = registerOutput<String?>('vmmServerId');
@@ -268,16 +304,41 @@ class Cloud extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    cloudCapacity = registerOutput<CloudCapacityResponse>('cloudCapacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CloudCapacityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cloudCapacity = registerOutput<CloudCapacityResponse>(
+      'cloudCapacity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CloudCapacityResponse.fromMap),
+    );
     cloudName = registerOutput<String>('cloudName');
-    extendedLocation = registerOutput<ExtendedLocationResponse>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    extendedLocation = registerOutput<ExtendedLocationResponse>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
     inventoryItemId = registerOutput<String?>('inventoryItemId');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    storageQoSPolicies = registerOutput<List<StorageQoSPolicyResponse>>('storageQoSPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StorageQoSPolicyResponse>(guardedValue, (value) => StorageQoSPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageQoSPolicies = registerOutput<List<StorageQoSPolicyResponse>>(
+      'storageQoSPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, StorageQoSPolicyResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uuid = registerOutput<String?>('uuid');
     vmmServerId = registerOutput<String?>('vmmServerId');

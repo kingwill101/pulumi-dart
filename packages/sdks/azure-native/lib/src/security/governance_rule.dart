@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'governance_rule_args.dart';
 import 'governance_rule_email_notification_response.dart';
 import 'governance_rule_metadata_response.dart';
@@ -927,40 +928,59 @@ import 'system_data_response.dart';
 class GovernanceRule extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The governance rule conditionSets - see examples
   late final pulumi.Output<List<dynamic>> conditionSets;
+
   /// Description of the governance rule
   late final pulumi.Output<String?> description;
+
   /// Display name of the governance rule
   late final pulumi.Output<String> displayName;
+
   /// Excluded scopes, filter out the descendants of the scope (on management scopes)
   late final pulumi.Output<List<String>?> excludedScopes;
+
   /// The email notifications settings for the governance rule, states whether to disable notifications for mangers and owners
-  late final pulumi.Output<GovernanceRuleEmailNotificationResponse?> governanceEmailNotification;
+  late final pulumi.Output<GovernanceRuleEmailNotificationResponse?>
+  governanceEmailNotification;
+
   /// Defines whether the rule is management scope rule (master connector as a single scope or management scope)
   late final pulumi.Output<bool?> includeMemberScopes;
+
   /// Defines whether the rule is active/inactive
   late final pulumi.Output<bool?> isDisabled;
+
   /// Defines whether there is a grace period on the governance rule
   late final pulumi.Output<bool?> isGracePeriod;
+
   /// The governance rule metadata
   late final pulumi.Output<GovernanceRuleMetadataResponse?> metadata;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The owner source for the governance rule - e.g. Manually by user@contoso.com - see example
   late final pulumi.Output<GovernanceRuleOwnerSourceResponse> ownerSource;
+
   /// Governance rule remediation timeframe - this is the time that will affect on the grace-period duration e.g. 7.00:00:00 - means 7 days
   late final pulumi.Output<String?> remediationTimeframe;
+
   /// The governance rule priority, priority to the lower number. Rules with the same priority on the same scope will not be allowed
   late final pulumi.Output<int> rulePriority;
+
   /// The rule type of the governance rule, defines the source of the rule e.g. Integrated
   late final pulumi.Output<String> ruleType;
+
   /// The governance rule source, what the rule affects, e.g. Assessments
   late final pulumi.Output<String> sourceResourceType;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The tenantId (GUID)
   late final pulumi.Output<String> tenantId;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -973,28 +993,63 @@ class GovernanceRule extends pulumi.CustomResource {
     GovernanceRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:security:GovernanceRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:security:GovernanceRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    conditionSets = registerOutput<List<dynamic>>('conditionSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    conditionSets = registerOutput<List<dynamic>>(
+      'conditionSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    excludedScopes = registerOutput<List<String>?>('excludedScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    governanceEmailNotification = registerOutput<GovernanceRuleEmailNotificationResponse?>('governanceEmailNotification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GovernanceRuleEmailNotificationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    excludedScopes = registerOutput<List<String>?>(
+      'excludedScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    governanceEmailNotification =
+        registerOutput<GovernanceRuleEmailNotificationResponse?>(
+          'governanceEmailNotification',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GovernanceRuleEmailNotificationResponse.fromMap,
+          ),
+        );
     includeMemberScopes = registerOutput<bool?>('includeMemberScopes');
     isDisabled = registerOutput<bool?>('isDisabled');
     isGracePeriod = registerOutput<bool?>('isGracePeriod');
-    metadata = registerOutput<GovernanceRuleMetadataResponse?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GovernanceRuleMetadataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<GovernanceRuleMetadataResponse?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GovernanceRuleMetadataResponse.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    ownerSource = registerOutput<GovernanceRuleOwnerSourceResponse>('ownerSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GovernanceRuleOwnerSourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ownerSource = registerOutput<GovernanceRuleOwnerSourceResponse>(
+      'ownerSource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GovernanceRuleOwnerSourceResponse.fromMap,
+      ),
+    );
     remediationTimeframe = registerOutput<String?>('remediationTimeframe');
     rulePriority = registerOutput<int>('rulePriority');
     ruleType = registerOutput<String>('ruleType');
     sourceResourceType = registerOutput<String>('sourceResourceType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     tenantId = registerOutput<String>('tenantId');
     type = registerOutput<String>('type');
   }
@@ -1009,22 +1064,57 @@ class GovernanceRule extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    conditionSets = registerOutput<List<dynamic>>('conditionSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<dynamic>(); });
+    conditionSets = registerOutput<List<dynamic>>(
+      'conditionSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+    );
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    excludedScopes = registerOutput<List<String>?>('excludedScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    governanceEmailNotification = registerOutput<GovernanceRuleEmailNotificationResponse?>('governanceEmailNotification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GovernanceRuleEmailNotificationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    excludedScopes = registerOutput<List<String>?>(
+      'excludedScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    governanceEmailNotification =
+        registerOutput<GovernanceRuleEmailNotificationResponse?>(
+          'governanceEmailNotification',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GovernanceRuleEmailNotificationResponse.fromMap,
+          ),
+        );
     includeMemberScopes = registerOutput<bool?>('includeMemberScopes');
     isDisabled = registerOutput<bool?>('isDisabled');
     isGracePeriod = registerOutput<bool?>('isGracePeriod');
-    metadata = registerOutput<GovernanceRuleMetadataResponse?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GovernanceRuleMetadataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    ownerSource = registerOutput<GovernanceRuleOwnerSourceResponse>('ownerSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GovernanceRuleOwnerSourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<GovernanceRuleMetadataResponse?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GovernanceRuleMetadataResponse.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    ownerSource = registerOutput<GovernanceRuleOwnerSourceResponse>(
+      'ownerSource',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GovernanceRuleOwnerSourceResponse.fromMap,
+      ),
+    );
     remediationTimeframe = registerOutput<String?>('remediationTimeframe');
     rulePriority = registerOutput<int>('rulePriority');
     ruleType = registerOutput<String>('ruleType');
     sourceResourceType = registerOutput<String>('sourceResourceType');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     tenantId = registerOutput<String>('tenantId');
     type = registerOutput<String>('type');
   }

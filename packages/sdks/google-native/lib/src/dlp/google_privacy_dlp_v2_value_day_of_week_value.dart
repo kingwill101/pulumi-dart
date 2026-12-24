@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// day of week
-enum GooglePrivacyDlpV2ValueDayOfWeekValue implements pulumi.PulumiEnum<String> {
+enum GooglePrivacyDlpV2ValueDayOfWeekValue(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dayOfWeekUnspecified("DAY_OF_WEEK_UNSPECIFIED"),
   monday("MONDAY"),
   tuesday("TUESDAY"),
@@ -11,16 +12,18 @@ enum GooglePrivacyDlpV2ValueDayOfWeekValue implements pulumi.PulumiEnum<String> 
   saturday("SATURDAY"),
   sunday("SUNDAY");
 
-  const GooglePrivacyDlpV2ValueDayOfWeekValue(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GooglePrivacyDlpV2ValueDayOfWeekValue fromValue(String value) {
-    for (final item in GooglePrivacyDlpV2ValueDayOfWeekValue.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GooglePrivacyDlpV2ValueDayOfWeekValue value: $value');
-  }
+  static GooglePrivacyDlpV2ValueDayOfWeekValue fromValue(String value) =>
+      switch (value) {
+        "DAY_OF_WEEK_UNSPECIFIED" => .dayOfWeekUnspecified,
+        "MONDAY" => .monday,
+        "TUESDAY" => .tuesday,
+        "WEDNESDAY" => .wednesday,
+        "THURSDAY" => .thursday,
+        "FRIDAY" => .friday,
+        "SATURDAY" => .saturday,
+        "SUNDAY" => .sunday,
+        _ => throw ArgumentError(
+          'Unknown GooglePrivacyDlpV2ValueDayOfWeekValue value: $value',
+        ),
+      };
 }

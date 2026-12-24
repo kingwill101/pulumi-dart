@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_disk_resource_policy_attachment_args.dart';
 import 'region_disk_resource_policy_attachment_state.dart';
 
@@ -486,14 +487,18 @@ class RegionDiskResourcePolicyAttachment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The name of the regional disk in which the resource policies are attached to.
   late final pulumi.Output<String> disk;
+
   /// The resource policy to be attached to the disk for scheduling snapshot
   /// creation. Do not specify the self link.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// A reference to the region where the disk resides.
   late final pulumi.Output<String> region;
 
@@ -506,11 +511,11 @@ class RegionDiskResourcePolicyAttachment extends pulumi.CustomResource {
     RegionDiskResourcePolicyAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionDiskResourcePolicyAttachment:RegionDiskResourcePolicyAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/regionDiskResourcePolicyAttachment:RegionDiskResourcePolicyAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disk = registerOutput<String>('disk');
     this.name = registerOutput<String>('name');
@@ -537,11 +542,11 @@ class RegionDiskResourcePolicyAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionDiskResourcePolicyAttachment:RegionDiskResourcePolicyAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/regionDiskResourcePolicyAttachment:RegionDiskResourcePolicyAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disk = registerOutput<String>('disk');
     this.name = registerOutput<String>('name');
@@ -560,7 +565,7 @@ class RegionDiskResourcePolicyAttachment extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     disk = registerOutput<String>('disk');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
   }

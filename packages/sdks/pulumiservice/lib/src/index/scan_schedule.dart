@@ -1,20 +1,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum ScanSchedule implements pulumi.PulumiEnum<String> {
+enum ScanSchedule(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("none"),
   value12h("12h"),
   daily("daily");
 
-  const ScanSchedule(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ScanSchedule fromValue(String value) {
-    for (final item in ScanSchedule.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ScanSchedule value: $value');
-  }
+  static ScanSchedule fromValue(String value) => switch (value) {
+    "none" => .none,
+    "12h" => .value12h,
+    "daily" => .daily,
+    _ => throw ArgumentError('Unknown ScanSchedule value: $value'),
+  };
 }

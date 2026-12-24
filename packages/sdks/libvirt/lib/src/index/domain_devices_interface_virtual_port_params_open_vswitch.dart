@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesInterfaceVirtualPortParamsOpenVSwitch {
+class const DomainDevicesInterfaceVirtualPortParamsOpenVSwitch({
   /// Specifies the interface ID for the Open vSwitch virtual port parameters.
-  final pulumi.Input<String?>? interfaceId;
+  final pulumi.Input<String?>? interfaceId,
+
   /// Sets the profile ID for the Open vSwitch virtual port parameters.
-  final pulumi.Input<String?>? profileId;
-
-  /// Creates a new [DomainDevicesInterfaceVirtualPortParamsOpenVSwitch].
-  /// [interfaceId] Specifies the interface ID for the Open vSwitch virtual port parameters.
-  /// [profileId] Sets the profile ID for the Open vSwitch virtual port parameters.
-  const DomainDevicesInterfaceVirtualPortParamsOpenVSwitch({
-    this.interfaceId,
-    this.profileId,
-  });
-
+  final pulumi.Input<String?>? profileId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'interfaceId': ?interfaceId,
@@ -23,10 +16,16 @@ class DomainDevicesInterfaceVirtualPortParamsOpenVSwitch {
     };
   }
 
-  factory DomainDevicesInterfaceVirtualPortParamsOpenVSwitch.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesInterfaceVirtualPortParamsOpenVSwitch(
-      interfaceId: (() { final guardedValue = map['interfaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      profileId: (() { final guardedValue = map['profileId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      interfaceId: pulumi.decodeOptionalInput(
+        map['interfaceId'],
+        pulumi.decodeString,
+      ),
+      profileId: pulumi.decodeOptionalInput(
+        map['profileId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

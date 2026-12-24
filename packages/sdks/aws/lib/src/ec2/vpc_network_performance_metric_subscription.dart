@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_network_performance_metric_subscription_args.dart';
 import 'vpc_network_performance_metric_subscription_state.dart';
 
@@ -118,14 +119,19 @@ import 'vpc_network_performance_metric_subscription_state.dart';
 class VpcNetworkPerformanceMetricSubscription extends pulumi.CustomResource {
   /// Target Region or Availability Zone that the metric subscription is enabled for. For example, `eu-west-1`.
   late final pulumi.Output<String> destination;
+
   /// Metric used for the enabled subscription. Valid values: `aggregate-latency`. Default: `aggregate-latency`.
   late final pulumi.Output<String?> metric;
+
   /// Data aggregation time for the subscription.
   late final pulumi.Output<String> period;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Source Region or Availability Zone that the metric subscription is enabled for. For example, `us-east-1`.
   late final pulumi.Output<String> source;
+
   /// Statistic used for the enabled subscription. Valid values: `p50`. Default: `p50`.
   late final pulumi.Output<String?> statistic;
 
@@ -138,11 +144,11 @@ class VpcNetworkPerformanceMetricSubscription extends pulumi.CustomResource {
     VpcNetworkPerformanceMetricSubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcNetworkPerformanceMetricSubscription:VpcNetworkPerformanceMetricSubscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/vpcNetworkPerformanceMetricSubscription:VpcNetworkPerformanceMetricSubscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     destination = registerOutput<String>('destination');
     metric = registerOutput<String?>('metric');
     period = registerOutput<String>('period');
@@ -170,11 +176,11 @@ class VpcNetworkPerformanceMetricSubscription extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcNetworkPerformanceMetricSubscription:VpcNetworkPerformanceMetricSubscription',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/vpcNetworkPerformanceMetricSubscription:VpcNetworkPerformanceMetricSubscription',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     destination = registerOutput<String>('destination');
     metric = registerOutput<String?>('metric');
     period = registerOutput<String>('period');

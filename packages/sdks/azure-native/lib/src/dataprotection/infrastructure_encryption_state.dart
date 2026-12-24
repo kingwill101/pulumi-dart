@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enabling/Disabling the Double Encryption state
-enum InfrastructureEncryptionState implements pulumi.PulumiEnum<String> {
+enum InfrastructureEncryptionState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEnabled("Enabled"),
   valueDisabled("Disabled");
 
-  const InfrastructureEncryptionState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static InfrastructureEncryptionState fromValue(String value) {
-    for (final item in InfrastructureEncryptionState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown InfrastructureEncryptionState value: $value');
-  }
+  static InfrastructureEncryptionState fromValue(String value) =>
+      switch (value) {
+        "Enabled" => .valueEnabled,
+        "Disabled" => .valueDisabled,
+        _ => throw ArgumentError(
+          'Unknown InfrastructureEncryptionState value: $value',
+        ),
+      };
 }

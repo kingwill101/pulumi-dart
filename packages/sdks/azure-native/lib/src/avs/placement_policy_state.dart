@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Whether the placement policy is enabled or disabled
-enum PlacementPolicyState implements pulumi.PulumiEnum<String> {
+enum PlacementPolicyState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   enabled("Enabled"),
   disabled("Disabled");
 
-  const PlacementPolicyState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PlacementPolicyState fromValue(String value) {
-    for (final item in PlacementPolicyState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PlacementPolicyState value: $value');
-  }
+  static PlacementPolicyState fromValue(String value) => switch (value) {
+    "Enabled" => .enabled,
+    "Disabled" => .disabled,
+    _ => throw ArgumentError('Unknown PlacementPolicyState value: $value'),
+  };
 }

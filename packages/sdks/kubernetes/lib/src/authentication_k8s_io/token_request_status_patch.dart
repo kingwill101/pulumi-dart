@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// TokenRequestStatus is the result of a token request.
-class TokenRequestStatusPatch {
+class const TokenRequestStatusPatch({
   /// expirationTimestamp is the time of expiration of the returned token.
-  final pulumi.Input<String?>? expirationTimestamp;
+  final pulumi.Input<String?>? expirationTimestamp,
+
   /// token is the opaque bearer token.
-  final pulumi.Input<String?>? token;
-
-  /// Creates a new [TokenRequestStatusPatch].
-  /// [expirationTimestamp] expirationTimestamp is the time of expiration of the returned token.
-  /// [token] token is the opaque bearer token.
-  const TokenRequestStatusPatch({
-    this.expirationTimestamp,
-    this.token,
-  });
-
+  final pulumi.Input<String?>? token,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expirationTimestamp': ?expirationTimestamp,
@@ -24,10 +17,13 @@ class TokenRequestStatusPatch {
     };
   }
 
-  factory TokenRequestStatusPatch.fromMap(Map<String, dynamic> map) {
-    return TokenRequestStatusPatch(
-      expirationTimestamp: (() { final guardedValue = map['expirationTimestamp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      token: (() { final guardedValue = map['token']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expirationTimestamp: pulumi.decodeOptionalInput(
+        map['expirationTimestamp'],
+        pulumi.decodeString,
+      ),
+      token: pulumi.decodeOptionalInput(map['token'], pulumi.decodeString),
     );
   }
 }

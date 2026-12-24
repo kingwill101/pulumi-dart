@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'adm_channel_args.dart';
 import 'adm_channel_state.dart';
 
@@ -160,12 +161,16 @@ import 'adm_channel_state.dart';
 class AdmChannel extends pulumi.CustomResource {
   /// Application ID.
   late final pulumi.Output<String> applicationId;
+
   /// Client ID (part of OAuth Credentials) obtained via Amazon Developer Account.
   late final pulumi.Output<String> clientId;
+
   /// Client Secret (part of OAuth Credentials) obtained via Amazon Developer Account.
   late final pulumi.Output<String> clientSecret;
+
   /// Whether to enable the channel. Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -178,12 +183,12 @@ class AdmChannel extends pulumi.CustomResource {
     AdmChannelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/admChannel:AdmChannel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['clientId', 'clientSecret'],
-        ) {
+         'aws:pinpoint/admChannel:AdmChannel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['clientId', 'clientSecret'],
+       ) {
     applicationId = registerOutput<String>('applicationId');
     clientId = registerOutput<String>('clientId', isSecret: true);
     clientSecret = registerOutput<String>('clientSecret', isSecret: true);
@@ -210,11 +215,11 @@ class AdmChannel extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/admChannel:AdmChannel',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:pinpoint/admChannel:AdmChannel',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationId = registerOutput<String>('applicationId');
     clientId = registerOutput<String>('clientId', isSecret: true);
     clientSecret = registerOutput<String>('clientSecret', isSecret: true);
@@ -229,7 +234,7 @@ class AdmChannel extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['clientId', 'clientSecret'],
+        additionalSecretOutputs: const ['clientId', 'clientSecret'],
         isResourceReference: true,
       ) {
     applicationId = registerOutput<String>('applicationId');

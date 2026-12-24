@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The authentication scheme.
-enum AuthenticationScheme implements pulumi.PulumiEnum<String> {
+enum AuthenticationScheme(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   poP("PoP"),
   bearer("Bearer");
 
-  const AuthenticationScheme(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AuthenticationScheme fromValue(String value) {
-    for (final item in AuthenticationScheme.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AuthenticationScheme value: $value');
-  }
+  static AuthenticationScheme fromValue(String value) => switch (value) {
+    "PoP" => .poP,
+    "Bearer" => .bearer,
+    _ => throw ArgumentError('Unknown AuthenticationScheme value: $value'),
+  };
 }

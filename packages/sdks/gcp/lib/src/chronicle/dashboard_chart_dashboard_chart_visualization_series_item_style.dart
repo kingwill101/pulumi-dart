@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardChartDashboardChartVisualizationSeriesItemStyle {
+class const DashboardChartDashboardChartVisualizationSeriesItemStyle({
   /// (Optional)
-  final pulumi.Input<String?>? borderColor;
-  /// (Optional)
-  final pulumi.Input<int?>? borderWidth;
-  /// (Optional)
-  final pulumi.Input<String?>? color;
+  final pulumi.Input<String?>? borderColor,
 
-  /// Creates a new [DashboardChartDashboardChartVisualizationSeriesItemStyle].
-  /// [borderColor] (Optional)
-  /// [borderWidth] (Optional)
-  /// [color] (Optional)
-  const DashboardChartDashboardChartVisualizationSeriesItemStyle({
-    this.borderColor,
-    this.borderWidth,
-    this.color,
-  });
+  /// (Optional)
+  final pulumi.Input<int?>? borderWidth,
 
+  /// (Optional)
+  final pulumi.Input<String?>? color,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'borderColor': ?borderColor,
@@ -28,11 +20,17 @@ class DashboardChartDashboardChartVisualizationSeriesItemStyle {
     };
   }
 
-  factory DashboardChartDashboardChartVisualizationSeriesItemStyle.fromMap(Map<String, dynamic> map) {
-    return DashboardChartDashboardChartVisualizationSeriesItemStyle(
-      borderColor: (() { final guardedValue = map['borderColor']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      borderWidth: (() { final guardedValue = map['borderWidth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      color: (() { final guardedValue = map['color']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      borderColor: pulumi.decodeOptionalInput(
+        map['borderColor'],
+        pulumi.decodeString,
+      ),
+      borderWidth: pulumi.decodeOptionalInput(
+        map['borderWidth'],
+        pulumi.decodeInt,
+      ),
+      color: pulumi.decodeOptionalInput(map['color'], pulumi.decodeString),
     );
   }
 }

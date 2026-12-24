@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DataflowEndpoint Authentication UserAssignedManagedIdentity properties
-class DataflowEndpointAuthenticationUserAssignedManagedIdentity {
+class const DataflowEndpointAuthenticationUserAssignedManagedIdentity({
   /// Client ID for the user-assigned managed identity.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// Resource identifier (application ID URI) of the resource, affixed with the .default suffix.
-  final pulumi.Input<String?>? scope;
+  final pulumi.Input<String?>? scope,
+
   /// Tenant ID.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [DataflowEndpointAuthenticationUserAssignedManagedIdentity].
-  /// [clientId] Client ID for the user-assigned managed identity.
-  /// [scope] Resource identifier (application ID URI) of the resource, affixed with the .default suffix.
-  /// [tenantId] Tenant ID.
-  const DataflowEndpointAuthenticationUserAssignedManagedIdentity({
-    required this.clientId,
-    this.scope,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -29,11 +21,11 @@ class DataflowEndpointAuthenticationUserAssignedManagedIdentity {
     };
   }
 
-  factory DataflowEndpointAuthenticationUserAssignedManagedIdentity.fromMap(Map<String, dynamic> map) {
-    return DataflowEndpointAuthenticationUserAssignedManagedIdentity(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      scope: pulumi.decodeOptionalInput(map['scope'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

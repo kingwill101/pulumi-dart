@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ExpressRouteAuthorization.
 /// {@endtemplate}
 /// {@macro pulumi_avs_express_route_authorization_express_route_authorization_args_doc}
-class ExpressRouteAuthorizationArgs {
+class const ExpressRouteAuthorizationArgs({
   /// The name which should be used for this Azure VMware Solution ExpressRoute Circuit Authorization. Changing this forces a new Azure VMware Solution ExpressRoute Circuit Authorization to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the Azure VMware Solution Private Cloud in which to create this Azure VMware Solution ExpressRoute Circuit Authorization. Changing this forces a new Azure VMware Solution ExpressRoute Circuit Authorization to be created.
-  final pulumi.Input<String> privateCloudId;
-
-  /// Creates a new [ExpressRouteAuthorizationArgs].
-  /// [name] The name which should be used for this Azure VMware Solution ExpressRoute Circuit Authorization. Changing this forces a new Azure VMware Solution ExpressRoute Circuit Authorization to be created.
-  /// [privateCloudId] The ID of the Azure VMware Solution Private Cloud in which to create this Azure VMware Solution ExpressRoute Circuit Authorization. Changing this forces a new Azure VMware Solution ExpressRoute Circuit Authorization to be created.
-  const ExpressRouteAuthorizationArgs({
-    this.name,
-    required this.privateCloudId,
-  });
-
+  required final pulumi.Input<String> privateCloudId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'privateCloudId': privateCloudId,
-    };
+    return <String, dynamic>{'name': ?name, 'privateCloudId': privateCloudId};
   }
 
-  factory ExpressRouteAuthorizationArgs.fromMap(Map<String, dynamic> map) {
-    return ExpressRouteAuthorizationArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateCloudId: pulumi.Input.fromValue(map['privateCloudId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      privateCloudId: pulumi.decodeInput(
+        map['privateCloudId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

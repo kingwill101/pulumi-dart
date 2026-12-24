@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TenantClientPermissions {
+class const TenantClientPermissions({
   /// When true, end users cannot delete their account on the associated project through any of our API methods.
-  final pulumi.Input<bool?>? disabledUserDeletion;
+  final pulumi.Input<bool?>? disabledUserDeletion,
+
   /// When true, end users cannot sign up for a new account on the associated project through any of our API methods.
-  final pulumi.Input<bool?>? disabledUserSignup;
-
-  /// Creates a new [TenantClientPermissions].
-  /// [disabledUserDeletion] When true, end users cannot delete their account on the associated project through any of our API methods.
-  /// [disabledUserSignup] When true, end users cannot sign up for a new account on the associated project through any of our API methods.
-  const TenantClientPermissions({
-    this.disabledUserDeletion,
-    this.disabledUserSignup,
-  });
-
+  final pulumi.Input<bool?>? disabledUserSignup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'disabledUserDeletion': ?disabledUserDeletion,
@@ -23,10 +16,16 @@ class TenantClientPermissions {
     };
   }
 
-  factory TenantClientPermissions.fromMap(Map<String, dynamic> map) {
-    return TenantClientPermissions(
-      disabledUserDeletion: (() { final guardedValue = map['disabledUserDeletion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      disabledUserSignup: (() { final guardedValue = map['disabledUserSignup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disabledUserDeletion: pulumi.decodeOptionalInput(
+        map['disabledUserDeletion'],
+        pulumi.decodeBool,
+      ),
+      disabledUserSignup: pulumi.decodeOptionalInput(
+        map['disabledUserSignup'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Cell of TableCardRow.
-class GoogleCloudDialogflowV2IntentMessageTableCardCell {
+class const GoogleCloudDialogflowV2IntentMessageTableCardCell({
   /// Text in this cell.
-  final pulumi.Input<String> text;
-
-  /// Creates a new [GoogleCloudDialogflowV2IntentMessageTableCardCell].
-  /// [text] Text in this cell.
-  const GoogleCloudDialogflowV2IntentMessageTableCardCell({
-    required this.text,
-  });
-
+  required final pulumi.Input<String> text,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'text': text,
-    };
+    return <String, dynamic>{'text': text};
   }
 
-  factory GoogleCloudDialogflowV2IntentMessageTableCardCell.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2IntentMessageTableCardCell(
-      text: pulumi.Input.fromValue(map['text'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(text: pulumi.decodeInput(map['text'], pulumi.decodeString));
   }
 }

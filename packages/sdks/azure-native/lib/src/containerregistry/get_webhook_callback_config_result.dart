@@ -1,21 +1,15 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getWebhookCallbackConfig.
-class GetWebhookCallbackConfigResult {
+class const GetWebhookCallbackConfigResult({
   /// Custom headers that will be added to the webhook notifications.
-  final Map<String, String>? customHeaders;
+  final Map<String, String>? customHeaders,
+
   /// The service URI for the webhook to post notifications.
-  final String? serviceUri;
-
-  /// Creates a new [GetWebhookCallbackConfigResult].
-  /// [customHeaders] Custom headers that will be added to the webhook notifications.
-  /// [serviceUri] The service URI for the webhook to post notifications.
-  const GetWebhookCallbackConfigResult({
-    this.customHeaders,
-    this.serviceUri,
-  });
-
+  final String? serviceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customHeaders': ?customHeaders,
@@ -23,10 +17,13 @@ class GetWebhookCallbackConfigResult {
     };
   }
 
-  factory GetWebhookCallbackConfigResult.fromMap(Map<String, dynamic> map) {
-    return GetWebhookCallbackConfigResult(
-      customHeaders: (() { final guardedValue = map['customHeaders']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      serviceUri: (() { final guardedValue = map['serviceUri']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customHeaders: pulumi.decodeOptional(
+        map['customHeaders'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      serviceUri: pulumi.decodeOptional(map['serviceUri'], pulumi.decodeString),
     );
   }
 }

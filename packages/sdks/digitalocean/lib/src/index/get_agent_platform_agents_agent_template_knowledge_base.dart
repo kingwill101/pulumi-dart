@@ -1,66 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_agent_platform_agents_agent_template_knowledge_base_last_indexing_job.dart';
 
-class GetAgentPlatformAgentsAgentTemplateKnowledgeBase {
+class const GetAgentPlatformAgentsAgentTemplateKnowledgeBase({
   /// Timestamp when the Knowledge Base was added to the Agent
-  final pulumi.Input<String> addedToAgentAt;
+  required final pulumi.Input<String> addedToAgentAt,
+
   /// Created At timestamp for the Knowledge Base
-  final pulumi.Input<String> createdAt;
+  required final pulumi.Input<String> createdAt,
+
   /// Database ID of the Knowledge Base
-  final pulumi.Input<String?>? databaseId;
+  final pulumi.Input<String?>? databaseId,
+
   /// Embedding model UUID for the Knowledge Base
-  final pulumi.Input<String?>? embeddingModelUuid;
+  final pulumi.Input<String?>? embeddingModelUuid,
+
   /// Indicates if the Knowledge Base is public
-  final pulumi.Input<bool?>? isPublic;
+  final pulumi.Input<bool?>? isPublic,
+
   /// Last indexing job for the Knowledge Base
-  final pulumi.Input<GetAgentPlatformAgentsAgentTemplateKnowledgeBaseLastIndexingJob?>? lastIndexingJob;
+  final pulumi.Input<
+    GetAgentPlatformAgentsAgentTemplateKnowledgeBaseLastIndexingJob?
+  >?
+  lastIndexingJob,
+
   /// Name of the Knowledge Base
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Project ID of the Knowledge Base
-  final pulumi.Input<String?>? projectId;
+  final pulumi.Input<String?>? projectId,
+
   /// Region of the Knowledge Base
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// List of tags
-  final pulumi.Input<List<String>?>? tags;
+  final pulumi.Input<List<String>?>? tags,
+
   /// Timestamp when the Knowledge Base was updated
-  final pulumi.Input<String> updatedAt;
+  required final pulumi.Input<String> updatedAt,
+
   /// User ID of the Knowledge Base
-  final pulumi.Input<String?>? userId;
+  final pulumi.Input<String?>? userId,
+
   /// UUID of the Knowledge Base
-  final pulumi.Input<String> uuid;
-
-  /// Creates a new [GetAgentPlatformAgentsAgentTemplateKnowledgeBase].
-  /// [addedToAgentAt] Timestamp when the Knowledge Base was added to the Agent
-  /// [createdAt] Created At timestamp for the Knowledge Base
-  /// [databaseId] Database ID of the Knowledge Base
-  /// [embeddingModelUuid] Embedding model UUID for the Knowledge Base
-  /// [isPublic] Indicates if the Knowledge Base is public
-  /// [lastIndexingJob] Last indexing job for the Knowledge Base
-  /// [name] Name of the Knowledge Base
-  /// [projectId] Project ID of the Knowledge Base
-  /// [region] Region of the Knowledge Base
-  /// [tags] List of tags
-  /// [updatedAt] Timestamp when the Knowledge Base was updated
-  /// [userId] User ID of the Knowledge Base
-  /// [uuid] UUID of the Knowledge Base
-  const GetAgentPlatformAgentsAgentTemplateKnowledgeBase({
-    required this.addedToAgentAt,
-    required this.createdAt,
-    this.databaseId,
-    this.embeddingModelUuid,
-    this.isPublic,
-    this.lastIndexingJob,
-    this.name,
-    this.projectId,
-    this.region,
-    this.tags,
-    required this.updatedAt,
-    this.userId,
-    required this.uuid,
-  });
-
+  required final pulumi.Input<String> uuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addedToAgentAt': addedToAgentAt,
@@ -68,7 +54,11 @@ class GetAgentPlatformAgentsAgentTemplateKnowledgeBase {
       'databaseId': ?databaseId,
       'embeddingModelUuid': ?embeddingModelUuid,
       'isPublic': ?isPublic,
-      'lastIndexingJob': ?pulumi.Input.mapOptionalInputValue<GetAgentPlatformAgentsAgentTemplateKnowledgeBaseLastIndexingJob, Map<String, dynamic>>(lastIndexingJob, (value) => value.toMap()),
+      'lastIndexingJob':
+          ?pulumi.Input.mapOptionalInputValue<
+            GetAgentPlatformAgentsAgentTemplateKnowledgeBaseLastIndexingJob,
+            Map<String, dynamic>
+          >(lastIndexingJob, (value) => value.toMap()),
       'name': ?name,
       'projectId': ?projectId,
       'region': ?region,
@@ -79,21 +69,39 @@ class GetAgentPlatformAgentsAgentTemplateKnowledgeBase {
     };
   }
 
-  factory GetAgentPlatformAgentsAgentTemplateKnowledgeBase.fromMap(Map<String, dynamic> map) {
-    return GetAgentPlatformAgentsAgentTemplateKnowledgeBase(
-      addedToAgentAt: pulumi.Input.fromValue(map['addedToAgentAt'] as String),
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      databaseId: (() { final guardedValue = map['databaseId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      embeddingModelUuid: (() { final guardedValue = map['embeddingModelUuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isPublic: (() { final guardedValue = map['isPublic']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      lastIndexingJob: (() { final guardedValue = map['lastIndexingJob']; if (guardedValue == null) return null; return pulumi.Input.fromValue(GetAgentPlatformAgentsAgentTemplateKnowledgeBaseLastIndexingJob.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      projectId: (() { final guardedValue = map['projectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
-      userId: (() { final guardedValue = map['userId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uuid: pulumi.Input.fromValue(map['uuid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addedToAgentAt: pulumi.decodeInput(
+        map['addedToAgentAt'],
+        pulumi.decodeString,
+      ),
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      databaseId: pulumi.decodeOptionalInput(
+        map['databaseId'],
+        pulumi.decodeString,
+      ),
+      embeddingModelUuid: pulumi.decodeOptionalInput(
+        map['embeddingModelUuid'],
+        pulumi.decodeString,
+      ),
+      isPublic: pulumi.decodeOptionalInput(map['isPublic'], pulumi.decodeBool),
+      lastIndexingJob: pulumi.decodeOptionalObjectInput(
+        map['lastIndexingJob'],
+        GetAgentPlatformAgentsAgentTemplateKnowledgeBaseLastIndexingJob.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      projectId: pulumi.decodeOptionalInput(
+        map['projectId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
+      userId: pulumi.decodeOptionalInput(map['userId'], pulumi.decodeString),
+      uuid: pulumi.decodeInput(map['uuid'], pulumi.decodeString),
     );
   }
 }

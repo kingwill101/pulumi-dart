@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_extended_auditing_policy_args.dart';
 import 'workspace_extended_auditing_policy_state.dart';
 
@@ -447,14 +448,19 @@ import 'workspace_extended_auditing_policy_state.dart';
 class WorkspaceExtendedAuditingPolicy extends pulumi.CustomResource {
   /// Enable audit events to Azure Monitor? To enable server audit events to Azure Monitor, please enable its master database audit events to Azure Monitor. Defaults to `true`.
   late final pulumi.Output<bool?> logMonitoringEnabled;
+
   /// The number of days to retain logs for in the storage account. Defaults to `0`.
   late final pulumi.Output<int?> retentionInDays;
+
   /// The access key to use for the auditing storage account.
   late final pulumi.Output<String?> storageAccountAccessKey;
+
   /// Is `storageAccountAccessKey` value the storage's secondary key?
   late final pulumi.Output<bool?> storageAccountAccessKeyIsSecondary;
+
   /// The blob storage endpoint (e.g. &lt;https://example.blob.core.windows.net&gt;). This blob storage will hold all extended auditing logs.
   late final pulumi.Output<String?> storageEndpoint;
+
   /// The ID of the Synapse workspace to set the extended auditing policy. Changing this forces a new resource to be created.
   late final pulumi.Output<String> synapseWorkspaceId;
 
@@ -467,16 +473,21 @@ class WorkspaceExtendedAuditingPolicy extends pulumi.CustomResource {
     WorkspaceExtendedAuditingPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:synapse/workspaceExtendedAuditingPolicy:WorkspaceExtendedAuditingPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['storageAccountAccessKey'],
-        ) {
+         'azure:synapse/workspaceExtendedAuditingPolicy:WorkspaceExtendedAuditingPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['storageAccountAccessKey'],
+       ) {
     logMonitoringEnabled = registerOutput<bool?>('logMonitoringEnabled');
     retentionInDays = registerOutput<int?>('retentionInDays');
-    storageAccountAccessKey = registerOutput<String?>('storageAccountAccessKey', isSecret: true);
-    storageAccountAccessKeyIsSecondary = registerOutput<bool?>('storageAccountAccessKeyIsSecondary');
+    storageAccountAccessKey = registerOutput<String?>(
+      'storageAccountAccessKey',
+      isSecret: true,
+    );
+    storageAccountAccessKeyIsSecondary = registerOutput<bool?>(
+      'storageAccountAccessKeyIsSecondary',
+    );
     storageEndpoint = registerOutput<String?>('storageEndpoint');
     synapseWorkspaceId = registerOutput<String>('synapseWorkspaceId');
   }
@@ -500,15 +511,20 @@ class WorkspaceExtendedAuditingPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:synapse/workspaceExtendedAuditingPolicy:WorkspaceExtendedAuditingPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:synapse/workspaceExtendedAuditingPolicy:WorkspaceExtendedAuditingPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     logMonitoringEnabled = registerOutput<bool?>('logMonitoringEnabled');
     retentionInDays = registerOutput<int?>('retentionInDays');
-    storageAccountAccessKey = registerOutput<String?>('storageAccountAccessKey', isSecret: true);
-    storageAccountAccessKeyIsSecondary = registerOutput<bool?>('storageAccountAccessKeyIsSecondary');
+    storageAccountAccessKey = registerOutput<String?>(
+      'storageAccountAccessKey',
+      isSecret: true,
+    );
+    storageAccountAccessKeyIsSecondary = registerOutput<bool?>(
+      'storageAccountAccessKeyIsSecondary',
+    );
     storageEndpoint = registerOutput<String?>('storageEndpoint');
     synapseWorkspaceId = registerOutput<String>('synapseWorkspaceId');
   }
@@ -520,13 +536,18 @@ class WorkspaceExtendedAuditingPolicy extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['storageAccountAccessKey'],
+        additionalSecretOutputs: const ['storageAccountAccessKey'],
         isResourceReference: true,
       ) {
     logMonitoringEnabled = registerOutput<bool?>('logMonitoringEnabled');
     retentionInDays = registerOutput<int?>('retentionInDays');
-    storageAccountAccessKey = registerOutput<String?>('storageAccountAccessKey', isSecret: true);
-    storageAccountAccessKeyIsSecondary = registerOutput<bool?>('storageAccountAccessKeyIsSecondary');
+    storageAccountAccessKey = registerOutput<String?>(
+      'storageAccountAccessKey',
+      isSecret: true,
+    );
+    storageAccountAccessKeyIsSecondary = registerOutput<bool?>(
+      'storageAccountAccessKeyIsSecondary',
+    );
     storageEndpoint = registerOutput<String?>('storageEndpoint');
     synapseWorkspaceId = registerOutput<String>('synapseWorkspaceId');
   }

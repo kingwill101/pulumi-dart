@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessPolicyRequireServiceTokenTag {
+class const ZeroTrustAccessPolicyRequireServiceTokenTag({
   /// The tag key to match. Keys are case-sensitive and may contain Unicode letters and digits, underscores, periods, and hyphens.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// The tag value to match. Values are case-sensitive, preserve whitespace, and must not contain NUL characters.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [ZeroTrustAccessPolicyRequireServiceTokenTag].
-  /// [key] The tag key to match. Keys are case-sensitive and may contain Unicode letters and digits, underscores, periods, and hyphens.
-  /// [value] The tag value to match. Values are case-sensitive, preserve whitespace, and must not contain NUL characters.
-  const ZeroTrustAccessPolicyRequireServiceTokenTag({
-    required this.key,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'value': value,
-    };
+    return <String, dynamic>{'key': key, 'value': value};
   }
 
-  factory ZeroTrustAccessPolicyRequireServiceTokenTag.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessPolicyRequireServiceTokenTag(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

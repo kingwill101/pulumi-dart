@@ -2,19 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KubernetesClusterNodeProvisioningProfile {
+class const KubernetesClusterNodeProvisioningProfile({
   /// Specifies whether default node pools should be provisioned automatically. Possible values are `Auto` and `None`. Defaults to `Auto`. At least one of `mode` or `defaultNodePools` must be specified.
-  final pulumi.Input<String?>? defaultNodePools;
-  final pulumi.Input<String?>? mode;
-
-  /// Creates a new [KubernetesClusterNodeProvisioningProfile].
-  /// [defaultNodePools] Specifies whether default node pools should be provisioned automatically. Possible values are `Auto` and `None`. Defaults to `Auto`. At least one of `mode` or `defaultNodePools` must be specified.
-  /// [mode] Optional.
-  const KubernetesClusterNodeProvisioningProfile({
-    this.defaultNodePools,
-    this.mode,
-  });
-
+  final pulumi.Input<String?>? defaultNodePools,
+  final pulumi.Input<String?>? mode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultNodePools': ?defaultNodePools,
@@ -22,10 +14,13 @@ class KubernetesClusterNodeProvisioningProfile {
     };
   }
 
-  factory KubernetesClusterNodeProvisioningProfile.fromMap(Map<String, dynamic> map) {
-    return KubernetesClusterNodeProvisioningProfile(
-      defaultNodePools: (() { final guardedValue = map['defaultNodePools']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultNodePools: pulumi.decodeOptionalInput(
+        map['defaultNodePools'],
+        pulumi.decodeString,
+      ),
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeString),
     );
   }
 }

@@ -1,9 +1,10 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'listener_conditions.dart';
 
-class TestTraffic {
+class const TestTraffic({
   /// This is only applicable when using blue/green, canary, or linear deployments. When those
   /// deployment strategies are used you can provide these match conditions to route certain requests
   /// to the new version immediately.
@@ -19,23 +20,21 @@ class TestTraffic {
   ///
   /// The test rule uses the priority immediately before the production rule. That priority must be
   /// available, and the production priority must be greater than 1.
-  final pulumi.Input<ListenerConditions> match;
-
-  /// Creates a new [TestTraffic].
-  /// [match] This is only applicable when using blue/green, canary, or linear deployments. When those
-  const TestTraffic({
-    required this.match,
-  });
-
+  required final pulumi.Input<ListenerConditions> match,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'match': pulumi.Input.mapInputValue<ListenerConditions, Map<String, dynamic>>(match, (value) => value.toMap()),
+      'match':
+          pulumi.Input.mapInputValue<ListenerConditions, Map<String, dynamic>>(
+            match,
+            (value) => value.toMap(),
+          ),
     };
   }
 
-  factory TestTraffic.fromMap(Map<String, dynamic> map) {
-    return TestTraffic(
-      match: pulumi.Input.fromValue(ListenerConditions.fromMap((map['match']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      match: pulumi.decodeObjectInput(map['match'], ListenerConditions.fromMap),
     );
   }
 }

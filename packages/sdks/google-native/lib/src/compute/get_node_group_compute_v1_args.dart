@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNodeGroup.
 /// {@endtemplate}
 /// {@macro pulumi_compute_v1_get_node_group_compute_v1_args_doc}
-class GetNodeGroupComputeV1Args {
-  final pulumi.Input<String> nodeGroup;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [GetNodeGroupComputeV1Args].
-  /// [nodeGroup] Required.
-  /// [project] Optional.
-  /// [zone] Required.
-  const GetNodeGroupComputeV1Args({
-    required this.nodeGroup,
-    this.project,
-    required this.zone,
-  });
-
+class const GetNodeGroupComputeV1Args({
+  required final pulumi.Input<String> nodeGroup,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nodeGroup': nodeGroup,
@@ -29,11 +19,11 @@ class GetNodeGroupComputeV1Args {
     };
   }
 
-  factory GetNodeGroupComputeV1Args.fromMap(Map<String, dynamic> map) {
-    return GetNodeGroupComputeV1Args(
-      nodeGroup: pulumi.Input.fromValue(map['nodeGroup'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zone: pulumi.Input.fromValue(map['zone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nodeGroup: pulumi.decodeInput(map['nodeGroup'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      zone: pulumi.decodeInput(map['zone'], pulumi.decodeString),
     );
   }
 }

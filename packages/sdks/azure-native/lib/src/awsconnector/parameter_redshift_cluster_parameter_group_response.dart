@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of Parameter
-class ParameterRedshiftClusterParameterGroupResponse {
+class const ParameterRedshiftClusterParameterGroupResponse({
   /// The name of the parameter.
-  final pulumi.Input<String?>? parameterName;
+  final pulumi.Input<String?>? parameterName,
+
   /// The value of the parameter. If `ParameterName` is `wlm_json_configuration`, then the maximum size of `ParameterValue` is 8000 characters.
-  final pulumi.Input<String?>? parameterValue;
-
-  /// Creates a new [ParameterRedshiftClusterParameterGroupResponse].
-  /// [parameterName] The name of the parameter.
-  /// [parameterValue] The value of the parameter. If `ParameterName` is `wlm_json_configuration`, then the maximum size of `ParameterValue` is 8000 characters.
-  const ParameterRedshiftClusterParameterGroupResponse({
-    this.parameterName,
-    this.parameterValue,
-  });
-
+  final pulumi.Input<String?>? parameterValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'parameterName': ?parameterName,
@@ -24,10 +17,16 @@ class ParameterRedshiftClusterParameterGroupResponse {
     };
   }
 
-  factory ParameterRedshiftClusterParameterGroupResponse.fromMap(Map<String, dynamic> map) {
-    return ParameterRedshiftClusterParameterGroupResponse(
-      parameterName: (() { final guardedValue = map['parameterName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parameterValue: (() { final guardedValue = map['parameterValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parameterName: pulumi.decodeOptionalInput(
+        map['parameterName'],
+        pulumi.decodeString,
+      ),
+      parameterValue: pulumi.decodeOptionalInput(
+        map['parameterValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

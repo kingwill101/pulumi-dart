@@ -2,42 +2,42 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationIamIdentityCenterOptions {
+class const ApplicationIamIdentityCenterOptions({
   /// Whether IAM Identity Center is enabled or disabled.
-  final pulumi.Input<bool?>? enabled;
-  final pulumi.Input<String?>? iamIdentityCenterApplicationArn;
+  final pulumi.Input<bool?>? enabled,
+  final pulumi.Input<String?>? iamIdentityCenterApplicationArn,
+
   /// ARN of the IAM Identity Center instance. Must be between 20 and 2048 characters.
-  final pulumi.Input<String?>? iamIdentityCenterInstanceArn;
+  final pulumi.Input<String?>? iamIdentityCenterInstanceArn,
+
   /// ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
-  final pulumi.Input<String?>? iamRoleForIdentityCenterApplicationArn;
-
-  /// Creates a new [ApplicationIamIdentityCenterOptions].
-  /// [enabled] Whether IAM Identity Center is enabled or disabled.
-  /// [iamIdentityCenterApplicationArn] Optional.
-  /// [iamIdentityCenterInstanceArn] ARN of the IAM Identity Center instance. Must be between 20 and 2048 characters.
-  /// [iamRoleForIdentityCenterApplicationArn] ARN of the IAM role associated with the IAM Identity Center application. Must be between 20 and 2048 characters and match the pattern for IAM role ARNs.
-  const ApplicationIamIdentityCenterOptions({
-    this.enabled,
-    this.iamIdentityCenterApplicationArn,
-    this.iamIdentityCenterInstanceArn,
-    this.iamRoleForIdentityCenterApplicationArn,
-  });
-
+  final pulumi.Input<String?>? iamRoleForIdentityCenterApplicationArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
       'iamIdentityCenterApplicationArn': ?iamIdentityCenterApplicationArn,
       'iamIdentityCenterInstanceArn': ?iamIdentityCenterInstanceArn,
-      'iamRoleForIdentityCenterApplicationArn': ?iamRoleForIdentityCenterApplicationArn,
+      'iamRoleForIdentityCenterApplicationArn':
+          ?iamRoleForIdentityCenterApplicationArn,
     };
   }
 
-  factory ApplicationIamIdentityCenterOptions.fromMap(Map<String, dynamic> map) {
-    return ApplicationIamIdentityCenterOptions(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      iamIdentityCenterApplicationArn: (() { final guardedValue = map['iamIdentityCenterApplicationArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      iamIdentityCenterInstanceArn: (() { final guardedValue = map['iamIdentityCenterInstanceArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      iamRoleForIdentityCenterApplicationArn: (() { final guardedValue = map['iamRoleForIdentityCenterApplicationArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      iamIdentityCenterApplicationArn: pulumi.decodeOptionalInput(
+        map['iamIdentityCenterApplicationArn'],
+        pulumi.decodeString,
+      ),
+      iamIdentityCenterInstanceArn: pulumi.decodeOptionalInput(
+        map['iamIdentityCenterInstanceArn'],
+        pulumi.decodeString,
+      ),
+      iamRoleForIdentityCenterApplicationArn: pulumi.decodeOptionalInput(
+        map['iamRoleForIdentityCenterApplicationArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

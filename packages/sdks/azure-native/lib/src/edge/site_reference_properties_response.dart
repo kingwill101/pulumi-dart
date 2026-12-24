@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Site Reference Properties
-class SiteReferencePropertiesResponse {
+class const SiteReferencePropertiesResponse({
   /// Provisioning State
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Azure Resource ID for Site
-  final pulumi.Input<String> siteId;
-
-  /// Creates a new [SiteReferencePropertiesResponse].
-  /// [provisioningState] Provisioning State
-  /// [siteId] Azure Resource ID for Site
-  const SiteReferencePropertiesResponse({
-    required this.provisioningState,
-    required this.siteId,
-  });
-
+  required final pulumi.Input<String> siteId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'provisioningState': provisioningState,
@@ -24,10 +17,13 @@ class SiteReferencePropertiesResponse {
     };
   }
 
-  factory SiteReferencePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SiteReferencePropertiesResponse(
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      siteId: pulumi.Input.fromValue(map['siteId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      siteId: pulumi.decodeInput(map['siteId'], pulumi.decodeString),
     );
   }
 }

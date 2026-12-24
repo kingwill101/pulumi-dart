@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterRemoteNetworkConfigRemotePodNetwork {
+class const GetClusterRemoteNetworkConfigRemotePodNetwork({
   /// List of network CIDRs that can contain pods that run Kubernetes webhooks on hybrid nodes.
-  final pulumi.Input<List<String>> cidrs;
-
-  /// Creates a new [GetClusterRemoteNetworkConfigRemotePodNetwork].
-  /// [cidrs] List of network CIDRs that can contain pods that run Kubernetes webhooks on hybrid nodes.
-  const GetClusterRemoteNetworkConfigRemotePodNetwork({
-    required this.cidrs,
-  });
-
+  required final pulumi.Input<List<String>> cidrs,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cidrs': cidrs,
-    };
+    return <String, dynamic>{'cidrs': cidrs};
   }
 
-  factory GetClusterRemoteNetworkConfigRemotePodNetwork.fromMap(Map<String, dynamic> map) {
-    return GetClusterRemoteNetworkConfigRemotePodNetwork(
-      cidrs: pulumi.Input.fromValue((map['cidrs'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidrs: pulumi.decodeInput(
+        map['cidrs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

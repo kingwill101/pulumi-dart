@@ -1,41 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listTopicKeys.
-class ListTopicKeysResult {
+class const ListTopicKeysResult({
   /// Primary connection string of the alias if GEO DR is enabled
-  final String? aliasPrimaryConnectionString;
+  final String? aliasPrimaryConnectionString,
+
   /// Secondary  connection string of the alias if GEO DR is enabled
-  final String? aliasSecondaryConnectionString;
+  final String? aliasSecondaryConnectionString,
+
   /// A string that describes the authorization rule.
-  final String? keyName;
+  final String? keyName,
+
   /// Primary connection string of the created namespace authorization rule.
-  final String? primaryConnectionString;
+  final String? primaryConnectionString,
+
   /// A base64-encoded 256-bit primary key for signing and validating the SAS token.
-  final String? primaryKey;
+  final String? primaryKey,
+
   /// Secondary connection string of the created namespace authorization rule.
-  final String? secondaryConnectionString;
+  final String? secondaryConnectionString,
+
   /// A base64-encoded 256-bit primary key for signing and validating the SAS token.
-  final String? secondaryKey;
-
-  /// Creates a new [ListTopicKeysResult].
-  /// [aliasPrimaryConnectionString] Primary connection string of the alias if GEO DR is enabled
-  /// [aliasSecondaryConnectionString] Secondary  connection string of the alias if GEO DR is enabled
-  /// [keyName] A string that describes the authorization rule.
-  /// [primaryConnectionString] Primary connection string of the created namespace authorization rule.
-  /// [primaryKey] A base64-encoded 256-bit primary key for signing and validating the SAS token.
-  /// [secondaryConnectionString] Secondary connection string of the created namespace authorization rule.
-  /// [secondaryKey] A base64-encoded 256-bit primary key for signing and validating the SAS token.
-  const ListTopicKeysResult({
-    this.aliasPrimaryConnectionString,
-    this.aliasSecondaryConnectionString,
-    this.keyName,
-    this.primaryConnectionString,
-    this.primaryKey,
-    this.secondaryConnectionString,
-    this.secondaryKey,
-  });
-
+  final String? secondaryKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aliasPrimaryConnectionString': ?aliasPrimaryConnectionString,
@@ -48,15 +37,30 @@ class ListTopicKeysResult {
     };
   }
 
-  factory ListTopicKeysResult.fromMap(Map<String, dynamic> map) {
-    return ListTopicKeysResult(
-      aliasPrimaryConnectionString: (() { final guardedValue = map['aliasPrimaryConnectionString']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      aliasSecondaryConnectionString: (() { final guardedValue = map['aliasSecondaryConnectionString']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      keyName: (() { final guardedValue = map['keyName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      primaryConnectionString: (() { final guardedValue = map['primaryConnectionString']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      primaryKey: (() { final guardedValue = map['primaryKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secondaryConnectionString: (() { final guardedValue = map['secondaryConnectionString']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secondaryKey: (() { final guardedValue = map['secondaryKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aliasPrimaryConnectionString: pulumi.decodeOptional(
+        map['aliasPrimaryConnectionString'],
+        pulumi.decodeString,
+      ),
+      aliasSecondaryConnectionString: pulumi.decodeOptional(
+        map['aliasSecondaryConnectionString'],
+        pulumi.decodeString,
+      ),
+      keyName: pulumi.decodeOptional(map['keyName'], pulumi.decodeString),
+      primaryConnectionString: pulumi.decodeOptional(
+        map['primaryConnectionString'],
+        pulumi.decodeString,
+      ),
+      primaryKey: pulumi.decodeOptional(map['primaryKey'], pulumi.decodeString),
+      secondaryConnectionString: pulumi.decodeOptional(
+        map['secondaryConnectionString'],
+        pulumi.decodeString,
+      ),
+      secondaryKey: pulumi.decodeOptional(
+        map['secondaryKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

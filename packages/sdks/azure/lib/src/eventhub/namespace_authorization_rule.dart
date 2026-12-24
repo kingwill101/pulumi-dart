@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'namespace_authorization_rule_args.dart';
 import 'namespace_authorization_rule_state.dart';
 
@@ -269,26 +270,36 @@ import 'namespace_authorization_rule_state.dart';
 class NamespaceAuthorizationRule extends pulumi.CustomResource {
   /// Grants listen access to this Authorization Rule. Defaults to `false`.
   late final pulumi.Output<bool?> listen;
+
   /// Grants manage access to this Authorization Rule. When this property is `true` - both `listen` and `send` must be too. Defaults to `false`.
   late final pulumi.Output<bool?> manage;
+
   /// Specifies the name of the ServiceBus Namespace Authorization Rule resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the ID of the ServiceBus Namespace. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** At least one of the 3 permissions below needs to be set.
   late final pulumi.Output<String> namespaceId;
+
   /// The Primary Connection String for the ServiceBus Namespace authorization Rule.
   late final pulumi.Output<String> primaryConnectionString;
+
   /// The alias Primary Connection String for the ServiceBus Namespace, if the namespace is Geo DR paired.
   late final pulumi.Output<String> primaryConnectionStringAlias;
+
   /// The Primary Key for the ServiceBus Namespace authorization Rule.
   late final pulumi.Output<String> primaryKey;
+
   /// The Secondary Connection String for the ServiceBus Namespace authorization Rule.
   late final pulumi.Output<String> secondaryConnectionString;
+
   /// The alias Secondary Connection String for the ServiceBus Namespace
   late final pulumi.Output<String> secondaryConnectionStringAlias;
+
   /// The Secondary Key for the ServiceBus Namespace authorization Rule.
   late final pulumi.Output<String> secondaryKey;
+
   /// Grants send access to this Authorization Rule. Defaults to `false`.
   late final pulumi.Output<bool?> send;
 
@@ -301,21 +312,40 @@ class NamespaceAuthorizationRule extends pulumi.CustomResource {
     NamespaceAuthorizationRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventhub/namespaceAuthorizationRule:NamespaceAuthorizationRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['primaryConnectionString', 'primaryConnectionStringAlias', 'primaryKey', 'secondaryConnectionString', 'secondaryConnectionStringAlias', 'secondaryKey'],
-        ) {
+         'azure:eventhub/namespaceAuthorizationRule:NamespaceAuthorizationRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'primaryConnectionString',
+           'primaryConnectionStringAlias',
+           'primaryKey',
+           'secondaryConnectionString',
+           'secondaryConnectionStringAlias',
+           'secondaryKey',
+         ],
+       ) {
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
     this.name = registerOutput<String>('name');
     namespaceId = registerOutput<String>('namespaceId');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
-    primaryConnectionStringAlias = registerOutput<String>('primaryConnectionStringAlias', isSecret: true);
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
+    primaryConnectionStringAlias = registerOutput<String>(
+      'primaryConnectionStringAlias',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
-    secondaryConnectionStringAlias = registerOutput<String>('secondaryConnectionStringAlias', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
+    secondaryConnectionStringAlias = registerOutput<String>(
+      'secondaryConnectionStringAlias',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     send = registerOutput<bool?>('send');
   }
@@ -339,20 +369,32 @@ class NamespaceAuthorizationRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventhub/namespaceAuthorizationRule:NamespaceAuthorizationRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:eventhub/namespaceAuthorizationRule:NamespaceAuthorizationRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
     this.name = registerOutput<String>('name');
     namespaceId = registerOutput<String>('namespaceId');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
-    primaryConnectionStringAlias = registerOutput<String>('primaryConnectionStringAlias', isSecret: true);
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
+    primaryConnectionStringAlias = registerOutput<String>(
+      'primaryConnectionStringAlias',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
-    secondaryConnectionStringAlias = registerOutput<String>('secondaryConnectionStringAlias', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
+    secondaryConnectionStringAlias = registerOutput<String>(
+      'secondaryConnectionStringAlias',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     send = registerOutput<bool?>('send');
   }
@@ -364,18 +406,37 @@ class NamespaceAuthorizationRule extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['primaryConnectionString', 'primaryConnectionStringAlias', 'primaryKey', 'secondaryConnectionString', 'secondaryConnectionStringAlias', 'secondaryKey'],
+        additionalSecretOutputs: const [
+          'primaryConnectionString',
+          'primaryConnectionStringAlias',
+          'primaryKey',
+          'secondaryConnectionString',
+          'secondaryConnectionStringAlias',
+          'secondaryKey',
+        ],
         isResourceReference: true,
       ) {
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namespaceId = registerOutput<String>('namespaceId');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
-    primaryConnectionStringAlias = registerOutput<String>('primaryConnectionStringAlias', isSecret: true);
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
+    primaryConnectionStringAlias = registerOutput<String>(
+      'primaryConnectionStringAlias',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
-    secondaryConnectionStringAlias = registerOutput<String>('secondaryConnectionStringAlias', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
+    secondaryConnectionStringAlias = registerOutput<String>(
+      'secondaryConnectionStringAlias',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     send = registerOutput<bool?>('send');
   }

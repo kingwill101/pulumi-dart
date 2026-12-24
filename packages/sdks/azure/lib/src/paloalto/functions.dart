@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_local_rulestack_args.dart';
 import 'get_local_rulestack_result.dart';
 
@@ -153,9 +154,11 @@ pulumi.Output<GetLocalRulestackResult> getLocalRulestackOutput(
   GetLocalRulestackArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:paloalto/getLocalRulestack:getLocalRulestack',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocalRulestackResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:paloalto/getLocalRulestack:getLocalRulestack',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocalRulestackResult.fromMap);
 }

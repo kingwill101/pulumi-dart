@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFolderExclusion.
 /// {@endtemplate}
 /// {@macro pulumi_logging_v2_get_folder_exclusion_args_doc}
-class GetFolderExclusionArgs {
-  final pulumi.Input<String> exclusionId;
-  final pulumi.Input<String> folderId;
-
-  /// Creates a new [GetFolderExclusionArgs].
-  /// [exclusionId] Required.
-  /// [folderId] Required.
-  const GetFolderExclusionArgs({
-    required this.exclusionId,
-    required this.folderId,
-  });
-
+class const GetFolderExclusionArgs({
+  required final pulumi.Input<String> exclusionId,
+  required final pulumi.Input<String> folderId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'exclusionId': exclusionId,
-      'folderId': folderId,
-    };
+    return <String, dynamic>{'exclusionId': exclusionId, 'folderId': folderId};
   }
 
-  factory GetFolderExclusionArgs.fromMap(Map<String, dynamic> map) {
-    return GetFolderExclusionArgs(
-      exclusionId: pulumi.Input.fromValue(map['exclusionId'] as String),
-      folderId: pulumi.Input.fromValue(map['folderId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exclusionId: pulumi.decodeInput(map['exclusionId'], pulumi.decodeString),
+      folderId: pulumi.decodeInput(map['folderId'], pulumi.decodeString),
     );
   }
 }

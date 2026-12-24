@@ -1,43 +1,46 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_model_agreement_offers_offer.dart';
 
 /// Result data returned by getModelAgreementOffers.
-class GetModelAgreementOffersResult {
-  final String? modelId;
-  final String? offerType;
+class const GetModelAgreementOffersResult({
+  final String? modelId,
+  final String? offerType,
+
   /// List of the offers associated with the specified model. See `offers`.
-  final List<GetModelAgreementOffersOffer>? offers;
-  final String? region;
-
-  /// Creates a new [GetModelAgreementOffersResult].
-  /// [modelId] Optional.
-  /// [offerType] Optional.
-  /// [offers] List of the offers associated with the specified model. See `offers`.
-  /// [region] Optional.
-  const GetModelAgreementOffersResult({
-    this.modelId,
-    this.offerType,
-    this.offers,
-    this.region,
-  });
-
+  final List<GetModelAgreementOffersOffer>? offers,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'modelId': ?modelId,
       'offerType': ?offerType,
-      'offers': ?(() { final guardedValue = offers; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetModelAgreementOffersOffer, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'offers': ?switch (offers) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetModelAgreementOffersOffer,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'region': ?region,
     };
   }
 
-  factory GetModelAgreementOffersResult.fromMap(Map<String, dynamic> map) {
-    return GetModelAgreementOffersResult(
-      modelId: (() { final guardedValue = map['modelId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      offerType: (() { final guardedValue = map['offerType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      offers: (() { final guardedValue = map['offers']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetModelAgreementOffersOffer>(guardedValue, (value) => GetModelAgreementOffersOffer.fromMap((value as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      modelId: pulumi.decodeOptional(map['modelId'], pulumi.decodeString),
+      offerType: pulumi.decodeOptional(map['offerType'], pulumi.decodeString),
+      offers: pulumi.decodeOptional(
+        map['offers'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetModelAgreementOffersOffer.fromMap,
+        ),
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

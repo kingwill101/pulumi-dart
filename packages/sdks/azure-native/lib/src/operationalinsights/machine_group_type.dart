@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the machine group
-enum MachineGroupType implements pulumi.PulumiEnum<String> {
+enum MachineGroupType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueUnknown("unknown"),
   valueAzureCs("azure-cs"),
   valueAzureSf("azure-sf"),
   valueAzureVmss("azure-vmss"),
   valueUserStatic("user-static");
 
-  const MachineGroupType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MachineGroupType fromValue(String value) {
-    for (final item in MachineGroupType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MachineGroupType value: $value');
-  }
+  static MachineGroupType fromValue(String value) => switch (value) {
+    "unknown" => .valueUnknown,
+    "azure-cs" => .valueAzureCs,
+    "azure-sf" => .valueAzureSf,
+    "azure-vmss" => .valueAzureVmss,
+    "user-static" => .valueUserStatic,
+    _ => throw ArgumentError('Unknown MachineGroupType value: $value'),
+  };
 }

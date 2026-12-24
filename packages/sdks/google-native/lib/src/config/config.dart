@@ -63,7 +63,6 @@ class GoogleNativeConfig {
   }
 
   bool get zoneIsSecret => _isSecret('zone');
-
 }
 
 const config = GoogleNativeConfig();

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelDestinationMultiplexSettings {
+class const ChannelDestinationMultiplexSettings({
   /// ID of the Multiplex that the encoder is providing output to.
-  final pulumi.Input<String> multiplexId;
+  required final pulumi.Input<String> multiplexId,
+
   /// Program name of the Multiplex program that the encoder is providing output to.
-  final pulumi.Input<String> programName;
-
-  /// Creates a new [ChannelDestinationMultiplexSettings].
-  /// [multiplexId] ID of the Multiplex that the encoder is providing output to.
-  /// [programName] Program name of the Multiplex program that the encoder is providing output to.
-  const ChannelDestinationMultiplexSettings({
-    required this.multiplexId,
-    required this.programName,
-  });
-
+  required final pulumi.Input<String> programName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'multiplexId': multiplexId,
@@ -23,10 +16,10 @@ class ChannelDestinationMultiplexSettings {
     };
   }
 
-  factory ChannelDestinationMultiplexSettings.fromMap(Map<String, dynamic> map) {
-    return ChannelDestinationMultiplexSettings(
-      multiplexId: pulumi.Input.fromValue(map['multiplexId'] as String),
-      programName: pulumi.Input.fromValue(map['programName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      multiplexId: pulumi.decodeInput(map['multiplexId'], pulumi.decodeString),
+      programName: pulumi.decodeInput(map['programName'], pulumi.decodeString),
     );
   }
 }

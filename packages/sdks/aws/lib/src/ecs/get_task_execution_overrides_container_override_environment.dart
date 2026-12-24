@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTaskExecutionOverridesContainerOverrideEnvironment {
+class const GetTaskExecutionOverridesContainerOverrideEnvironment({
   /// Name of the key-value pair. For environment variables, this is the name of the environment variable.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Value of the key-value pair. For environment variables, this is the value of the environment variable.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetTaskExecutionOverridesContainerOverrideEnvironment].
-  /// [key] Name of the key-value pair. For environment variables, this is the name of the environment variable.
-  /// [value] Value of the key-value pair. For environment variables, this is the value of the environment variable.
-  const GetTaskExecutionOverridesContainerOverrideEnvironment({
-    required this.key,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'value': value,
-    };
+    return <String, dynamic>{'key': key, 'value': value};
   }
 
-  factory GetTaskExecutionOverridesContainerOverrideEnvironment.fromMap(Map<String, dynamic> map) {
-    return GetTaskExecutionOverridesContainerOverrideEnvironment(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

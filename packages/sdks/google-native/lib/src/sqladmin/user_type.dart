@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The user type. It determines the method to authenticate the user during login. The default is the database's built-in user type.
-enum UserType implements pulumi.PulumiEnum<String> {
+enum UserType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   builtIn("BUILT_IN"),
   cloudIamUser("CLOUD_IAM_USER"),
   cloudIamServiceAccount("CLOUD_IAM_SERVICE_ACCOUNT"),
@@ -9,16 +10,13 @@ enum UserType implements pulumi.PulumiEnum<String> {
   cloudIamGroupUser("CLOUD_IAM_GROUP_USER"),
   cloudIamGroupServiceAccount("CLOUD_IAM_GROUP_SERVICE_ACCOUNT");
 
-  const UserType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static UserType fromValue(String value) {
-    for (final item in UserType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown UserType value: $value');
-  }
+  static UserType fromValue(String value) => switch (value) {
+    "BUILT_IN" => .builtIn,
+    "CLOUD_IAM_USER" => .cloudIamUser,
+    "CLOUD_IAM_SERVICE_ACCOUNT" => .cloudIamServiceAccount,
+    "CLOUD_IAM_GROUP" => .cloudIamGroup,
+    "CLOUD_IAM_GROUP_USER" => .cloudIamGroupUser,
+    "CLOUD_IAM_GROUP_SERVICE_ACCOUNT" => .cloudIamGroupServiceAccount,
+    _ => throw ArgumentError('Unknown UserType value: $value'),
+  };
 }

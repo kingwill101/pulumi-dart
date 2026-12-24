@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Metrics object
-class MetricsToTrack {
+class const MetricsToTrack({
   /// Destination AMW account where the time-series data of the metric lives.
-  final pulumi.Input<String> destinationAmwAccountUrl;
+  required final pulumi.Input<String> destinationAmwAccountUrl,
+
   /// Full url of the metric.
-  final pulumi.Input<String> metricId;
+  required final pulumi.Input<String> metricId,
+
   /// Name of the metric.
-  final pulumi.Input<String> metricName;
-
-  /// Creates a new [MetricsToTrack].
-  /// [destinationAmwAccountUrl] Destination AMW account where the time-series data of the metric lives.
-  /// [metricId] Full url of the metric.
-  /// [metricName] Name of the metric.
-  const MetricsToTrack({
-    required this.destinationAmwAccountUrl,
-    required this.metricId,
-    required this.metricName,
-  });
-
+  required final pulumi.Input<String> metricName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destinationAmwAccountUrl': destinationAmwAccountUrl,
@@ -29,11 +21,14 @@ class MetricsToTrack {
     };
   }
 
-  factory MetricsToTrack.fromMap(Map<String, dynamic> map) {
-    return MetricsToTrack(
-      destinationAmwAccountUrl: pulumi.Input.fromValue(map['destinationAmwAccountUrl'] as String),
-      metricId: pulumi.Input.fromValue(map['metricId'] as String),
-      metricName: pulumi.Input.fromValue(map['metricName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationAmwAccountUrl: pulumi.decodeInput(
+        map['destinationAmwAccountUrl'],
+        pulumi.decodeString,
+      ),
+      metricId: pulumi.decodeInput(map['metricId'], pulumi.decodeString),
+      metricName: pulumi.decodeInput(map['metricName'], pulumi.decodeString),
     );
   }
 }

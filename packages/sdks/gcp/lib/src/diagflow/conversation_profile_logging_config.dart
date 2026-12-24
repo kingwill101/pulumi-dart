@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConversationProfileLoggingConfig {
+class const ConversationProfileLoggingConfig({
   /// Whether to log conversation events
-  final pulumi.Input<bool?>? enableStackdriverLogging;
-
-  /// Creates a new [ConversationProfileLoggingConfig].
-  /// [enableStackdriverLogging] Whether to log conversation events
-  const ConversationProfileLoggingConfig({
-    this.enableStackdriverLogging,
-  });
-
+  final pulumi.Input<bool?>? enableStackdriverLogging,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableStackdriverLogging': ?enableStackdriverLogging,
     };
   }
 
-  factory ConversationProfileLoggingConfig.fromMap(Map<String, dynamic> map) {
-    return ConversationProfileLoggingConfig(
-      enableStackdriverLogging: (() { final guardedValue = map['enableStackdriverLogging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableStackdriverLogging: pulumi.decodeOptionalInput(
+        map['enableStackdriverLogging'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagementGroupDiagnosticSetting.
 /// {@endtemplate}
 /// {@macro pulumi_monitor_get_management_group_diagnostic_setting_args_doc}
-class GetManagementGroupDiagnosticSettingArgs {
+class const GetManagementGroupDiagnosticSettingArgs({
   /// The management group id.
-  final pulumi.Input<String> managementGroupId;
+  required final pulumi.Input<String> managementGroupId,
+
   /// The name of the diagnostic setting.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetManagementGroupDiagnosticSettingArgs].
-  /// [managementGroupId] The management group id.
-  /// [name] The name of the diagnostic setting.
-  const GetManagementGroupDiagnosticSettingArgs({
-    required this.managementGroupId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managementGroupId': managementGroupId,
@@ -27,10 +20,13 @@ class GetManagementGroupDiagnosticSettingArgs {
     };
   }
 
-  factory GetManagementGroupDiagnosticSettingArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagementGroupDiagnosticSettingArgs(
-      managementGroupId: pulumi.Input.fromValue(map['managementGroupId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managementGroupId: pulumi.decodeInput(
+        map['managementGroupId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

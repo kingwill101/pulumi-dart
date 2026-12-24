@@ -28,8 +28,8 @@ class ResourceType extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           pulumi.CustomResourceOptions(version: '28.0.0').merge(options),
         ) {
-    data = registerOutput<ResourceData>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    externalEnum = registerOutput<pulumi_enum_index.StringEnum>('externalEnum', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi_enum_index.StringEnum.fromValue(guardedValue as String); });
+    data = registerOutput<ResourceData>('data', decoder: (raw) => pulumi.decodeNullableObject(raw, ResourceData.fromMap));
+    externalEnum = registerOutput<pulumi_enum_index.StringEnum>('externalEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, pulumi_enum_index.StringEnum.fromValue));
     in_ = registerOutput<bool?>('in');
     out = registerOutput<bool>('out');
   }
@@ -43,8 +43,8 @@ class ResourceType extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    data = registerOutput<ResourceData>('data', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    externalEnum = registerOutput<pulumi_enum_index.StringEnum>('externalEnum', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi_enum_index.StringEnum.fromValue(guardedValue as String); });
+    data = registerOutput<ResourceData>('data', decoder: (raw) => pulumi.decodeNullableObject(raw, ResourceData.fromMap));
+    externalEnum = registerOutput<pulumi_enum_index.StringEnum>('externalEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, pulumi_enum_index.StringEnum.fromValue));
     in_ = registerOutput<bool?>('in');
     out = registerOutput<bool>('out');
   }

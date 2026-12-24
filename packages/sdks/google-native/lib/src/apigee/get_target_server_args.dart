@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTargetServer.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_target_server_args_doc}
-class GetTargetServerArgs {
-  final pulumi.Input<String> environmentId;
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> targetserverId;
-
-  /// Creates a new [GetTargetServerArgs].
-  /// [environmentId] Required.
-  /// [organizationId] Required.
-  /// [targetserverId] Required.
-  const GetTargetServerArgs({
-    required this.environmentId,
-    required this.organizationId,
-    required this.targetserverId,
-  });
-
+class const GetTargetServerArgs({
+  required final pulumi.Input<String> environmentId,
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> targetserverId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentId': environmentId,
@@ -29,11 +19,20 @@ class GetTargetServerArgs {
     };
   }
 
-  factory GetTargetServerArgs.fromMap(Map<String, dynamic> map) {
-    return GetTargetServerArgs(
-      environmentId: pulumi.Input.fromValue(map['environmentId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      targetserverId: pulumi.Input.fromValue(map['targetserverId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentId: pulumi.decodeInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      targetserverId: pulumi.decodeInput(
+        map['targetserverId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkteamMemberDefinitionCognitoMemberDefinition {
+class const WorkteamMemberDefinitionCognitoMemberDefinition({
   /// An identifier for an application client. You must create the app client ID using Amazon Cognito.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// An identifier for a user group.
-  final pulumi.Input<String> userGroup;
+  required final pulumi.Input<String> userGroup,
+
   /// An identifier for a user pool. The user pool must be in the same region as the service that you are calling.
-  final pulumi.Input<String> userPool;
-
-  /// Creates a new [WorkteamMemberDefinitionCognitoMemberDefinition].
-  /// [clientId] An identifier for an application client. You must create the app client ID using Amazon Cognito.
-  /// [userGroup] An identifier for a user group.
-  /// [userPool] An identifier for a user pool. The user pool must be in the same region as the service that you are calling.
-  const WorkteamMemberDefinitionCognitoMemberDefinition({
-    required this.clientId,
-    required this.userGroup,
-    required this.userPool,
-  });
-
+  required final pulumi.Input<String> userPool,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -28,11 +20,11 @@ class WorkteamMemberDefinitionCognitoMemberDefinition {
     };
   }
 
-  factory WorkteamMemberDefinitionCognitoMemberDefinition.fromMap(Map<String, dynamic> map) {
-    return WorkteamMemberDefinitionCognitoMemberDefinition(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      userGroup: pulumi.Input.fromValue(map['userGroup'] as String),
-      userPool: pulumi.Input.fromValue(map['userPool'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      userGroup: pulumi.decodeInput(map['userGroup'], pulumi.decodeString),
+      userPool: pulumi.decodeInput(map['userPool'], pulumi.decodeString),
     );
   }
 }

@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AlternativeContact.
 /// {@endtemplate}
 /// {@macro pulumi_account_alternative_contact_alternative_contact_args_doc}
-class AlternativeContactArgs {
+class const AlternativeContactArgs({
   /// ID of the target account when managing member accounts. Will manage current user's account by default if omitted.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Type of the alternate contact. Allowed values are: `BILLING`, `OPERATIONS`, `SECURITY`.
-  final pulumi.Input<String> alternateContactType;
+  required final pulumi.Input<String> alternateContactType,
+
   /// An email address for the alternate contact.
-  final pulumi.Input<String> emailAddress;
+  required final pulumi.Input<String> emailAddress,
+
   /// Name of the alternate contact.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Phone number for the alternate contact.
-  final pulumi.Input<String> phoneNumber;
+  required final pulumi.Input<String> phoneNumber,
+
   /// Title for the alternate contact.
-  final pulumi.Input<String> title;
-
-  /// Creates a new [AlternativeContactArgs].
-  /// [accountId] ID of the target account when managing member accounts. Will manage current user's account by default if omitted.
-  /// [alternateContactType] Type of the alternate contact. Allowed values are: `BILLING`, `OPERATIONS`, `SECURITY`.
-  /// [emailAddress] An email address for the alternate contact.
-  /// [name] Name of the alternate contact.
-  /// [phoneNumber] Phone number for the alternate contact.
-  /// [title] Title for the alternate contact.
-  const AlternativeContactArgs({
-    this.accountId,
-    required this.alternateContactType,
-    required this.emailAddress,
-    this.name,
-    required this.phoneNumber,
-    required this.title,
-  });
-
+  required final pulumi.Input<String> title,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -47,14 +36,23 @@ class AlternativeContactArgs {
     };
   }
 
-  factory AlternativeContactArgs.fromMap(Map<String, dynamic> map) {
-    return AlternativeContactArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      alternateContactType: pulumi.Input.fromValue(map['alternateContactType'] as String),
-      emailAddress: pulumi.Input.fromValue(map['emailAddress'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      phoneNumber: pulumi.Input.fromValue(map['phoneNumber'] as String),
-      title: pulumi.Input.fromValue(map['title'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      alternateContactType: pulumi.decodeInput(
+        map['alternateContactType'],
+        pulumi.decodeString,
+      ),
+      emailAddress: pulumi.decodeInput(
+        map['emailAddress'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      phoneNumber: pulumi.decodeInput(map['phoneNumber'], pulumi.decodeString),
+      title: pulumi.decodeInput(map['title'], pulumi.decodeString),
     );
   }
 }

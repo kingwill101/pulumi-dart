@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ReplicationSubnetGroup.
 /// {@endtemplate}
 /// {@macro pulumi_dms_replication_subnet_group_replication_subnet_group_args_doc}
-class ReplicationSubnetGroupArgs {
+class const ReplicationSubnetGroupArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Description for the subnet group.
-  final pulumi.Input<String> replicationSubnetGroupDescription;
+  required final pulumi.Input<String> replicationSubnetGroupDescription,
+
   /// Name for the replication subnet group. This value is stored as a lowercase string. It must contain no more than 255 alphanumeric characters, periods, spaces, underscores, or hyphens and cannot be `default`.
-  final pulumi.Input<String> replicationSubnetGroupId;
+  required final pulumi.Input<String> replicationSubnetGroupId,
+
   /// List of at least 2 EC2 subnet IDs for the subnet group. The subnets must cover at least 2 availability zones.
-  final pulumi.Input<List<String>> subnetIds;
+  required final pulumi.Input<List<String>> subnetIds,
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ReplicationSubnetGroupArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [replicationSubnetGroupDescription] Description for the subnet group.
-  /// [replicationSubnetGroupId] Name for the replication subnet group. This value is stored as a lowercase string. It must contain no more than 255 alphanumeric characters, periods, spaces, underscores, or hyphens and cannot be `default`.
-  /// [subnetIds] List of at least 2 EC2 subnet IDs for the subnet group. The subnets must cover at least 2 availability zones.
-  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const ReplicationSubnetGroupArgs({
-    this.region,
-    required this.replicationSubnetGroupDescription,
-    required this.replicationSubnetGroupId,
-    required this.subnetIds,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -42,13 +32,25 @@ class ReplicationSubnetGroupArgs {
     };
   }
 
-  factory ReplicationSubnetGroupArgs.fromMap(Map<String, dynamic> map) {
-    return ReplicationSubnetGroupArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replicationSubnetGroupDescription: pulumi.Input.fromValue(map['replicationSubnetGroupDescription'] as String),
-      replicationSubnetGroupId: pulumi.Input.fromValue(map['replicationSubnetGroupId'] as String),
-      subnetIds: pulumi.Input.fromValue((map['subnetIds'] as List).cast<String>()),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      replicationSubnetGroupDescription: pulumi.decodeInput(
+        map['replicationSubnetGroupDescription'],
+        pulumi.decodeString,
+      ),
+      replicationSubnetGroupId: pulumi.decodeInput(
+        map['replicationSubnetGroupId'],
+        pulumi.decodeString,
+      ),
+      subnetIds: pulumi.decodeInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

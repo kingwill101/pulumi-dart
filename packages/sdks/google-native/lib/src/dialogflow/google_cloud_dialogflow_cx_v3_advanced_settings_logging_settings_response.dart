@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Define behaviors on logging.
-class GoogleCloudDialogflowCxV3AdvancedSettingsLoggingSettingsResponse {
+class const GoogleCloudDialogflowCxV3AdvancedSettingsLoggingSettingsResponse({
   /// If true, DF Interaction logging is currently enabled.
-  final pulumi.Input<bool> enableInteractionLogging;
+  required final pulumi.Input<bool> enableInteractionLogging,
+
   /// If true, StackDriver logging is currently enabled.
-  final pulumi.Input<bool> enableStackdriverLogging;
-
-  /// Creates a new [GoogleCloudDialogflowCxV3AdvancedSettingsLoggingSettingsResponse].
-  /// [enableInteractionLogging] If true, DF Interaction logging is currently enabled.
-  /// [enableStackdriverLogging] If true, StackDriver logging is currently enabled.
-  const GoogleCloudDialogflowCxV3AdvancedSettingsLoggingSettingsResponse({
-    required this.enableInteractionLogging,
-    required this.enableStackdriverLogging,
-  });
-
+  required final pulumi.Input<bool> enableStackdriverLogging,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableInteractionLogging': enableInteractionLogging,
@@ -24,10 +17,16 @@ class GoogleCloudDialogflowCxV3AdvancedSettingsLoggingSettingsResponse {
     };
   }
 
-  factory GoogleCloudDialogflowCxV3AdvancedSettingsLoggingSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowCxV3AdvancedSettingsLoggingSettingsResponse(
-      enableInteractionLogging: pulumi.Input.fromValue(map['enableInteractionLogging'] as bool),
-      enableStackdriverLogging: pulumi.Input.fromValue(map['enableStackdriverLogging'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableInteractionLogging: pulumi.decodeInput(
+        map['enableInteractionLogging'],
+        pulumi.decodeBool,
+      ),
+      enableStackdriverLogging: pulumi.decodeInput(
+        map['enableStackdriverLogging'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

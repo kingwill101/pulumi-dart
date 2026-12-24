@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backend_address_pool_address_args.dart';
 import 'backend_address_pool_address_inbound_nat_rule_port_mapping.dart';
 import 'backend_address_pool_address_state.dart';
@@ -386,14 +387,22 @@ class BackendAddressPoolAddress extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** For cross-region load balancer, please append the name of the load balancers, virtual machines, and other resources in each region with a -R1 and -R2.
   late final pulumi.Output<String?> backendAddressIpConfigurationId;
+
   /// The ID of the Backend Address Pool. Changing this forces a new Backend Address Pool Address to be created.
   late final pulumi.Output<String> backendAddressPoolId;
+
   /// A list of `inboundNatRulePortMapping` block as defined below.
-  late final pulumi.Output<List<BackendAddressPoolAddressInboundNatRulePortMapping>> inboundNatRulePortMappings;
+  late final pulumi.Output<
+    List<BackendAddressPoolAddressInboundNatRulePortMapping>
+  >
+  inboundNatRulePortMappings;
+
   /// The Static IP Address which should be allocated to this Backend Address Pool.
   late final pulumi.Output<String?> ipAddress;
+
   /// The name which should be used for this Backend Address Pool Address. Changing this forces a new Backend Address Pool Address to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the Virtual Network within which the Backend Address Pool should exist.
   late final pulumi.Output<String?> virtualNetworkId;
 
@@ -406,14 +415,28 @@ class BackendAddressPoolAddress extends pulumi.CustomResource {
     BackendAddressPoolAddressArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:lb/backendAddressPoolAddress:BackendAddressPoolAddress',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    backendAddressIpConfigurationId = registerOutput<String?>('backendAddressIpConfigurationId');
+         'azure:lb/backendAddressPoolAddress:BackendAddressPoolAddress',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    backendAddressIpConfigurationId = registerOutput<String?>(
+      'backendAddressIpConfigurationId',
+    );
     backendAddressPoolId = registerOutput<String>('backendAddressPoolId');
-    inboundNatRulePortMappings = registerOutput<List<BackendAddressPoolAddressInboundNatRulePortMapping>>('inboundNatRulePortMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackendAddressPoolAddressInboundNatRulePortMapping>(guardedValue, (value) => BackendAddressPoolAddressInboundNatRulePortMapping.fromMap((value as Map).cast<String, dynamic>())); });
+    inboundNatRulePortMappings =
+        registerOutput<
+          List<BackendAddressPoolAddressInboundNatRulePortMapping>
+        >(
+          'inboundNatRulePortMappings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BackendAddressPoolAddressInboundNatRulePortMapping.fromMap,
+            ),
+          ),
+        );
     ipAddress = registerOutput<String?>('ipAddress');
     this.name = registerOutput<String>('name');
     virtualNetworkId = registerOutput<String?>('virtualNetworkId');
@@ -438,14 +461,28 @@ class BackendAddressPoolAddress extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:lb/backendAddressPoolAddress:BackendAddressPoolAddress',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    backendAddressIpConfigurationId = registerOutput<String?>('backendAddressIpConfigurationId');
+         'azure:lb/backendAddressPoolAddress:BackendAddressPoolAddress',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    backendAddressIpConfigurationId = registerOutput<String?>(
+      'backendAddressIpConfigurationId',
+    );
     backendAddressPoolId = registerOutput<String>('backendAddressPoolId');
-    inboundNatRulePortMappings = registerOutput<List<BackendAddressPoolAddressInboundNatRulePortMapping>>('inboundNatRulePortMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackendAddressPoolAddressInboundNatRulePortMapping>(guardedValue, (value) => BackendAddressPoolAddressInboundNatRulePortMapping.fromMap((value as Map).cast<String, dynamic>())); });
+    inboundNatRulePortMappings =
+        registerOutput<
+          List<BackendAddressPoolAddressInboundNatRulePortMapping>
+        >(
+          'inboundNatRulePortMappings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BackendAddressPoolAddressInboundNatRulePortMapping.fromMap,
+            ),
+          ),
+        );
     ipAddress = registerOutput<String?>('ipAddress');
     this.name = registerOutput<String>('name');
     virtualNetworkId = registerOutput<String?>('virtualNetworkId');
@@ -460,11 +497,25 @@ class BackendAddressPoolAddress extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    backendAddressIpConfigurationId = registerOutput<String?>('backendAddressIpConfigurationId');
+    backendAddressIpConfigurationId = registerOutput<String?>(
+      'backendAddressIpConfigurationId',
+    );
     backendAddressPoolId = registerOutput<String>('backendAddressPoolId');
-    inboundNatRulePortMappings = registerOutput<List<BackendAddressPoolAddressInboundNatRulePortMapping>>('inboundNatRulePortMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackendAddressPoolAddressInboundNatRulePortMapping>(guardedValue, (value) => BackendAddressPoolAddressInboundNatRulePortMapping.fromMap((value as Map).cast<String, dynamic>())); });
+    inboundNatRulePortMappings =
+        registerOutput<
+          List<BackendAddressPoolAddressInboundNatRulePortMapping>
+        >(
+          'inboundNatRulePortMappings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              BackendAddressPoolAddressInboundNatRulePortMapping.fromMap,
+            ),
+          ),
+        );
     ipAddress = registerOutput<String?>('ipAddress');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     virtualNetworkId = registerOutput<String?>('virtualNetworkId');
   }
 }

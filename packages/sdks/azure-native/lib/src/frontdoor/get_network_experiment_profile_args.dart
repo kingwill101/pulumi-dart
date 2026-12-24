@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkExperimentProfile.
 /// {@endtemplate}
 /// {@macro pulumi_frontdoor_get_network_experiment_profile_args_doc}
-class GetNetworkExperimentProfileArgs {
+class const GetNetworkExperimentProfileArgs({
   /// The Profile identifier associated with the Tenant and Partner
-  final pulumi.Input<String> profileName;
+  required final pulumi.Input<String> profileName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkExperimentProfileArgs].
-  /// [profileName] The Profile identifier associated with the Tenant and Partner
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNetworkExperimentProfileArgs({
-    required this.profileName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'profileName': profileName,
@@ -27,10 +20,13 @@ class GetNetworkExperimentProfileArgs {
     };
   }
 
-  factory GetNetworkExperimentProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkExperimentProfileArgs(
-      profileName: pulumi.Input.fromValue(map['profileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      profileName: pulumi.decodeInput(map['profileName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

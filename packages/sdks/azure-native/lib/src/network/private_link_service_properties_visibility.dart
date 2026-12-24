@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The visibility list of the private link service.
-class PrivateLinkServicePropertiesVisibility {
+class const PrivateLinkServicePropertiesVisibility({
   /// The list of subscriptions.
-  final pulumi.Input<List<String>?>? subscriptions;
-
-  /// Creates a new [PrivateLinkServicePropertiesVisibility].
-  /// [subscriptions] The list of subscriptions.
-  const PrivateLinkServicePropertiesVisibility({
-    this.subscriptions,
-  });
-
+  final pulumi.Input<List<String>?>? subscriptions,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'subscriptions': ?subscriptions,
-    };
+    return <String, dynamic>{'subscriptions': ?subscriptions};
   }
 
-  factory PrivateLinkServicePropertiesVisibility.fromMap(Map<String, dynamic> map) {
-    return PrivateLinkServicePropertiesVisibility(
-      subscriptions: (() { final guardedValue = map['subscriptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      subscriptions: pulumi.decodeOptionalInput(
+        map['subscriptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

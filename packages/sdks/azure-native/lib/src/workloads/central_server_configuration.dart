@@ -1,40 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_machine_configuration.dart';
 
 /// Gets or sets the central server configuration.
-class CentralServerConfiguration {
+class const CentralServerConfiguration({
   /// The number of central server VMs.
-  final pulumi.Input<double> instanceCount;
+  required final pulumi.Input<double> instanceCount,
+
   /// The subnet id.
-  final pulumi.Input<String> subnetId;
+  required final pulumi.Input<String> subnetId,
+
   /// Gets or sets the virtual machine configuration.
-  final pulumi.Input<VirtualMachineConfiguration> virtualMachineConfiguration;
-
-  /// Creates a new [CentralServerConfiguration].
-  /// [instanceCount] The number of central server VMs.
-  /// [subnetId] The subnet id.
-  /// [virtualMachineConfiguration] Gets or sets the virtual machine configuration.
-  const CentralServerConfiguration({
-    required this.instanceCount,
-    required this.subnetId,
-    required this.virtualMachineConfiguration,
-  });
-
+  required final pulumi.Input<VirtualMachineConfiguration>
+  virtualMachineConfiguration,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceCount': instanceCount,
       'subnetId': subnetId,
-      'virtualMachineConfiguration': pulumi.Input.mapInputValue<VirtualMachineConfiguration, Map<String, dynamic>>(virtualMachineConfiguration, (value) => value.toMap()),
+      'virtualMachineConfiguration':
+          pulumi.Input.mapInputValue<
+            VirtualMachineConfiguration,
+            Map<String, dynamic>
+          >(virtualMachineConfiguration, (value) => value.toMap()),
     };
   }
 
-  factory CentralServerConfiguration.fromMap(Map<String, dynamic> map) {
-    return CentralServerConfiguration(
-      instanceCount: pulumi.Input.fromValue((map['instanceCount'] as num).toDouble()),
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
-      virtualMachineConfiguration: pulumi.Input.fromValue(VirtualMachineConfiguration.fromMap((map['virtualMachineConfiguration']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceCount: pulumi.decodeInput(
+        map['instanceCount'],
+        pulumi.decodeNumber,
+      ),
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
+      virtualMachineConfiguration: pulumi.decodeObjectInput(
+        map['virtualMachineConfiguration'],
+        VirtualMachineConfiguration.fromMap,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pipeline_definition_args.dart';
 import 'pipeline_definition_parameter_object.dart';
 import 'pipeline_definition_parameter_value.dart';
@@ -516,15 +517,22 @@ import 'pipeline_definition_state.dart';
 /// ```
 class PipelineDefinition extends pulumi.CustomResource {
   /// Configuration block for the parameter objects used in the pipeline definition. See below
-  late final pulumi.Output<List<PipelineDefinitionParameterObject>?> parameterObjects;
+  late final pulumi.Output<List<PipelineDefinitionParameterObject>?>
+  parameterObjects;
+
   /// Configuration block for the parameter values used in the pipeline definition. See below
-  late final pulumi.Output<List<PipelineDefinitionParameterValue>?> parameterValues;
+  late final pulumi.Output<List<PipelineDefinitionParameterValue>?>
+  parameterValues;
+
   /// ID of the pipeline.
   late final pulumi.Output<String> pipelineId;
+
   /// Configuration block for the objects that define the pipeline. See below
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<List<PipelineDefinitionPipelineObject>> pipelineObjects;
+  late final pulumi.Output<List<PipelineDefinitionPipelineObject>>
+  pipelineObjects;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -537,15 +545,42 @@ class PipelineDefinition extends pulumi.CustomResource {
     PipelineDefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datapipeline/pipelineDefinition:PipelineDefinition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    parameterObjects = registerOutput<List<PipelineDefinitionParameterObject>?>('parameterObjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineDefinitionParameterObject>(guardedValue, (value) => PipelineDefinitionParameterObject.fromMap((value as Map).cast<String, dynamic>())); });
-    parameterValues = registerOutput<List<PipelineDefinitionParameterValue>?>('parameterValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineDefinitionParameterValue>(guardedValue, (value) => PipelineDefinitionParameterValue.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:datapipeline/pipelineDefinition:PipelineDefinition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    parameterObjects = registerOutput<List<PipelineDefinitionParameterObject>?>(
+      'parameterObjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PipelineDefinitionParameterObject.fromMap,
+        ),
+      ),
+    );
+    parameterValues = registerOutput<List<PipelineDefinitionParameterValue>?>(
+      'parameterValues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PipelineDefinitionParameterValue.fromMap,
+        ),
+      ),
+    );
     pipelineId = registerOutput<String>('pipelineId');
-    pipelineObjects = registerOutput<List<PipelineDefinitionPipelineObject>>('pipelineObjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineDefinitionPipelineObject>(guardedValue, (value) => PipelineDefinitionPipelineObject.fromMap((value as Map).cast<String, dynamic>())); });
+    pipelineObjects = registerOutput<List<PipelineDefinitionPipelineObject>>(
+      'pipelineObjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PipelineDefinitionPipelineObject.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
   }
 
@@ -568,15 +603,42 @@ class PipelineDefinition extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datapipeline/pipelineDefinition:PipelineDefinition',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    parameterObjects = registerOutput<List<PipelineDefinitionParameterObject>?>('parameterObjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineDefinitionParameterObject>(guardedValue, (value) => PipelineDefinitionParameterObject.fromMap((value as Map).cast<String, dynamic>())); });
-    parameterValues = registerOutput<List<PipelineDefinitionParameterValue>?>('parameterValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineDefinitionParameterValue>(guardedValue, (value) => PipelineDefinitionParameterValue.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:datapipeline/pipelineDefinition:PipelineDefinition',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    parameterObjects = registerOutput<List<PipelineDefinitionParameterObject>?>(
+      'parameterObjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PipelineDefinitionParameterObject.fromMap,
+        ),
+      ),
+    );
+    parameterValues = registerOutput<List<PipelineDefinitionParameterValue>?>(
+      'parameterValues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PipelineDefinitionParameterValue.fromMap,
+        ),
+      ),
+    );
     pipelineId = registerOutput<String>('pipelineId');
-    pipelineObjects = registerOutput<List<PipelineDefinitionPipelineObject>>('pipelineObjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineDefinitionPipelineObject>(guardedValue, (value) => PipelineDefinitionPipelineObject.fromMap((value as Map).cast<String, dynamic>())); });
+    pipelineObjects = registerOutput<List<PipelineDefinitionPipelineObject>>(
+      'pipelineObjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PipelineDefinitionPipelineObject.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
   }
 
@@ -589,10 +651,37 @@ class PipelineDefinition extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    parameterObjects = registerOutput<List<PipelineDefinitionParameterObject>?>('parameterObjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineDefinitionParameterObject>(guardedValue, (value) => PipelineDefinitionParameterObject.fromMap((value as Map).cast<String, dynamic>())); });
-    parameterValues = registerOutput<List<PipelineDefinitionParameterValue>?>('parameterValues', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineDefinitionParameterValue>(guardedValue, (value) => PipelineDefinitionParameterValue.fromMap((value as Map).cast<String, dynamic>())); });
+    parameterObjects = registerOutput<List<PipelineDefinitionParameterObject>?>(
+      'parameterObjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PipelineDefinitionParameterObject.fromMap,
+        ),
+      ),
+    );
+    parameterValues = registerOutput<List<PipelineDefinitionParameterValue>?>(
+      'parameterValues',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PipelineDefinitionParameterValue.fromMap,
+        ),
+      ),
+    );
     pipelineId = registerOutput<String>('pipelineId');
-    pipelineObjects = registerOutput<List<PipelineDefinitionPipelineObject>>('pipelineObjects', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineDefinitionPipelineObject>(guardedValue, (value) => PipelineDefinitionPipelineObject.fromMap((value as Map).cast<String, dynamic>())); });
+    pipelineObjects = registerOutput<List<PipelineDefinitionPipelineObject>>(
+      'pipelineObjects',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PipelineDefinitionPipelineObject.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
   }
 }

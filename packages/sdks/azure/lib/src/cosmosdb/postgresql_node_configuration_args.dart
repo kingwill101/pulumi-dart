@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for PostgresqlNodeConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_postgresql_node_configuration_postgresql_node_configuration_args_doc}
-class PostgresqlNodeConfigurationArgs {
+class const PostgresqlNodeConfigurationArgs({
   /// The resource ID of the Azure Cosmos DB for PostgreSQL Cluster where we want to change configuration. Changing this forces a new resource to be created.
-  final pulumi.Input<String> clusterId;
+  required final pulumi.Input<String> clusterId,
+
   /// The name of the Node Configuration on Azure Cosmos DB for PostgreSQL Cluster. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The value of the Node Configuration on Azure Cosmos DB for PostgreSQL Cluster.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [PostgresqlNodeConfigurationArgs].
-  /// [clusterId] The resource ID of the Azure Cosmos DB for PostgreSQL Cluster where we want to change configuration. Changing this forces a new resource to be created.
-  /// [name] The name of the Node Configuration on Azure Cosmos DB for PostgreSQL Cluster. Changing this forces a new resource to be created.
-  /// [value] The value of the Node Configuration on Azure Cosmos DB for PostgreSQL Cluster.
-  const PostgresqlNodeConfigurationArgs({
-    required this.clusterId,
-    this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterId': clusterId,
@@ -32,11 +24,11 @@ class PostgresqlNodeConfigurationArgs {
     };
   }
 
-  factory PostgresqlNodeConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return PostgresqlNodeConfigurationArgs(
-      clusterId: pulumi.Input.fromValue(map['clusterId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterId: pulumi.decodeInput(map['clusterId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

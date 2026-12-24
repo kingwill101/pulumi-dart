@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTableGlobalSecondaryIndexKeySchema {
-  final pulumi.Input<String> attributeName;
-  final pulumi.Input<String> keyType;
-
-  /// Creates a new [GetTableGlobalSecondaryIndexKeySchema].
-  /// [attributeName] Required.
-  /// [keyType] Required.
-  const GetTableGlobalSecondaryIndexKeySchema({
-    required this.attributeName,
-    required this.keyType,
-  });
-
+class const GetTableGlobalSecondaryIndexKeySchema({
+  required final pulumi.Input<String> attributeName,
+  required final pulumi.Input<String> keyType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attributeName': attributeName,
@@ -21,10 +13,13 @@ class GetTableGlobalSecondaryIndexKeySchema {
     };
   }
 
-  factory GetTableGlobalSecondaryIndexKeySchema.fromMap(Map<String, dynamic> map) {
-    return GetTableGlobalSecondaryIndexKeySchema(
-      attributeName: pulumi.Input.fromValue(map['attributeName'] as String),
-      keyType: pulumi.Input.fromValue(map['keyType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributeName: pulumi.decodeInput(
+        map['attributeName'],
+        pulumi.decodeString,
+      ),
+      keyType: pulumi.decodeInput(map['keyType'], pulumi.decodeString),
     );
   }
 }

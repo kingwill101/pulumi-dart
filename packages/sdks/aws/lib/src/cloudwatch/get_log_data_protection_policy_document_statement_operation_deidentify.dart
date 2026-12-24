@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLogDataProtectionPolicyDocumentStatementOperationDeidentify {
+class const GetLogDataProtectionPolicyDocumentStatementOperationDeidentify({
   /// An empty object that configures masking.
-  final pulumi.Input<Map<String, dynamic>> maskConfig;
-
-  /// Creates a new [GetLogDataProtectionPolicyDocumentStatementOperationDeidentify].
-  /// [maskConfig] An empty object that configures masking.
-  const GetLogDataProtectionPolicyDocumentStatementOperationDeidentify({
-    required this.maskConfig,
-  });
-
+  required final pulumi.Input<Map<String, dynamic>> maskConfig,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maskConfig': maskConfig,
-    };
+    return <String, dynamic>{'maskConfig': maskConfig};
   }
 
-  factory GetLogDataProtectionPolicyDocumentStatementOperationDeidentify.fromMap(Map<String, dynamic> map) {
-    return GetLogDataProtectionPolicyDocumentStatementOperationDeidentify(
-      maskConfig: pulumi.Input.fromValue((map['maskConfig']! as Map).cast<String, dynamic>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maskConfig: pulumi.decodeInput(
+        map['maskConfig'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
     );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Load balancing specific fields for network endpoint group.
-class NetworkEndpointGroupLbNetworkEndpointGroupResponse {
+class const NetworkEndpointGroupLbNetworkEndpointGroupResponse({
   /// The default port used if the port number is not specified in the network endpoint. [Deprecated] This field is deprecated.
-  final pulumi.Input<int> defaultPort;
+  required final pulumi.Input<int> defaultPort,
+
   /// The URL of the network to which all network endpoints in the NEG belong. Uses "default" project network if unspecified. [Deprecated] This field is deprecated.
-  final pulumi.Input<String> network;
+  required final pulumi.Input<String> network,
+
   /// Optional URL of the subnetwork to which all network endpoints in the NEG belong. [Deprecated] This field is deprecated.
-  final pulumi.Input<String> subnetwork;
+  required final pulumi.Input<String> subnetwork,
+
   /// The URL of the zone where the network endpoint group is located. [Deprecated] This field is deprecated.
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [NetworkEndpointGroupLbNetworkEndpointGroupResponse].
-  /// [defaultPort] The default port used if the port number is not specified in the network endpoint. [Deprecated] This field is deprecated.
-  /// [network] The URL of the network to which all network endpoints in the NEG belong. Uses "default" project network if unspecified. [Deprecated] This field is deprecated.
-  /// [subnetwork] Optional URL of the subnetwork to which all network endpoints in the NEG belong. [Deprecated] This field is deprecated.
-  /// [zone] The URL of the zone where the network endpoint group is located. [Deprecated] This field is deprecated.
-  const NetworkEndpointGroupLbNetworkEndpointGroupResponse({
-    required this.defaultPort,
-    required this.network,
-    required this.subnetwork,
-    required this.zone,
-  });
-
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultPort': defaultPort,
@@ -34,12 +25,12 @@ class NetworkEndpointGroupLbNetworkEndpointGroupResponse {
     };
   }
 
-  factory NetworkEndpointGroupLbNetworkEndpointGroupResponse.fromMap(Map<String, dynamic> map) {
-    return NetworkEndpointGroupLbNetworkEndpointGroupResponse(
-      defaultPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['defaultPort'])),
-      network: pulumi.Input.fromValue(map['network'] as String),
-      subnetwork: pulumi.Input.fromValue(map['subnetwork'] as String),
-      zone: pulumi.Input.fromValue(map['zone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultPort: pulumi.decodeInput(map['defaultPort'], pulumi.decodeInt),
+      network: pulumi.decodeInput(map['network'], pulumi.decodeString),
+      subnetwork: pulumi.decodeInput(map['subnetwork'], pulumi.decodeString),
+      zone: pulumi.decodeInput(map['zone'], pulumi.decodeString),
     );
   }
 }

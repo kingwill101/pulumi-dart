@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MetricBucketOptionsExplicitBuckets {
+class const MetricBucketOptionsExplicitBuckets({
   /// The values must be monotonically increasing.
-  final pulumi.Input<List<double>> bounds;
-
-  /// Creates a new [MetricBucketOptionsExplicitBuckets].
-  /// [bounds] The values must be monotonically increasing.
-  const MetricBucketOptionsExplicitBuckets({
-    required this.bounds,
-  });
-
+  required final pulumi.Input<List<double>> bounds,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'bounds': bounds,
-    };
+    return <String, dynamic>{'bounds': bounds};
   }
 
-  factory MetricBucketOptionsExplicitBuckets.fromMap(Map<String, dynamic> map) {
-    return MetricBucketOptionsExplicitBuckets(
-      bounds: pulumi.Input.fromValue((map['bounds'] as List).cast<double>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bounds: pulumi.decodeInput(
+        map['bounds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeNumber),
+      ),
     );
   }
 }

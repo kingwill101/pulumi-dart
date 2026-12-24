@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getUpdateRun.
 /// {@endtemplate}
 /// {@macro pulumi_azurestackhci_get_update_run_args_doc}
-class GetUpdateRunArgs {
+class const GetUpdateRunArgs({
   /// The name of the cluster.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Update
-  final pulumi.Input<String> updateName;
+  required final pulumi.Input<String> updateName,
+
   /// The name of the Update Run
-  final pulumi.Input<String> updateRunName;
-
-  /// Creates a new [GetUpdateRunArgs].
-  /// [clusterName] The name of the cluster.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [updateName] The name of the Update
-  /// [updateRunName] The name of the Update Run
-  const GetUpdateRunArgs({
-    required this.clusterName,
-    required this.resourceGroupName,
-    required this.updateName,
-    required this.updateRunName,
-  });
-
+  required final pulumi.Input<String> updateRunName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -37,12 +28,18 @@ class GetUpdateRunArgs {
     };
   }
 
-  factory GetUpdateRunArgs.fromMap(Map<String, dynamic> map) {
-    return GetUpdateRunArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      updateName: pulumi.Input.fromValue(map['updateName'] as String),
-      updateRunName: pulumi.Input.fromValue(map['updateRunName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      updateName: pulumi.decodeInput(map['updateName'], pulumi.decodeString),
+      updateRunName: pulumi.decodeInput(
+        map['updateRunName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

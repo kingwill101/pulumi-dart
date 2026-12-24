@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WebAppSlotConfigurationNames.
 /// {@endtemplate}
 /// {@macro pulumi_web_web_app_slot_configuration_names_args_doc}
-class WebAppSlotConfigurationNamesArgs {
+class const WebAppSlotConfigurationNamesArgs({
   /// List of application settings names.
-  final pulumi.Input<List<String>?>? appSettingNames;
+  final pulumi.Input<List<String>?>? appSettingNames,
+
   /// List of external Azure storage account identifiers.
-  final pulumi.Input<List<String>?>? azureStorageConfigNames;
+  final pulumi.Input<List<String>?>? azureStorageConfigNames,
+
   /// List of connection string names.
-  final pulumi.Input<List<String>?>? connectionStringNames;
+  final pulumi.Input<List<String>?>? connectionStringNames,
+
   /// Kind of resource.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Name of the app.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [WebAppSlotConfigurationNamesArgs].
-  /// [appSettingNames] List of application settings names.
-  /// [azureStorageConfigNames] List of external Azure storage account identifiers.
-  /// [connectionStringNames] List of connection string names.
-  /// [kind] Kind of resource.
-  /// [name] Name of the app.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const WebAppSlotConfigurationNamesArgs({
-    this.appSettingNames,
-    this.azureStorageConfigNames,
-    this.connectionStringNames,
-    this.kind,
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appSettingNames': ?appSettingNames,
@@ -47,14 +36,26 @@ class WebAppSlotConfigurationNamesArgs {
     };
   }
 
-  factory WebAppSlotConfigurationNamesArgs.fromMap(Map<String, dynamic> map) {
-    return WebAppSlotConfigurationNamesArgs(
-      appSettingNames: (() { final guardedValue = map['appSettingNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      azureStorageConfigNames: (() { final guardedValue = map['azureStorageConfigNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      connectionStringNames: (() { final guardedValue = map['connectionStringNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appSettingNames: pulumi.decodeOptionalInput(
+        map['appSettingNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      azureStorageConfigNames: pulumi.decodeOptionalInput(
+        map['azureStorageConfigNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      connectionStringNames: pulumi.decodeOptionalInput(
+        map['connectionStringNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

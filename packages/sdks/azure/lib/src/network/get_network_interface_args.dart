@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkInterface.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_network_interface_get_network_interface_args_doc}
-class GetNetworkInterfaceArgs {
+class const GetNetworkInterfaceArgs({
   /// Specifies the name of the Network Interface.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the resource group the Network Interface is located in.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkInterfaceArgs].
-  /// [name] Specifies the name of the Network Interface.
-  /// [resourceGroupName] Specifies the name of the resource group the Network Interface is located in.
-  const GetNetworkInterfaceArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetNetworkInterfaceArgs {
     };
   }
 
-  factory GetNetworkInterfaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkInterfaceArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

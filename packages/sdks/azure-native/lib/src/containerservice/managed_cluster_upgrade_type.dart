@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ManagedClusterUpgradeType is the type of upgrade to be applied.
-enum ManagedClusterUpgradeType implements pulumi.PulumiEnum<String> {
+enum ManagedClusterUpgradeType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   full("Full"),
   nodeImageOnly("NodeImageOnly"),
   controlPlaneOnly("ControlPlaneOnly");
 
-  const ManagedClusterUpgradeType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ManagedClusterUpgradeType fromValue(String value) {
-    for (final item in ManagedClusterUpgradeType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ManagedClusterUpgradeType value: $value');
-  }
+  static ManagedClusterUpgradeType fromValue(String value) => switch (value) {
+    "Full" => .full,
+    "NodeImageOnly" => .nodeImageOnly,
+    "ControlPlaneOnly" => .controlPlaneOnly,
+    _ => throw ArgumentError('Unknown ManagedClusterUpgradeType value: $value'),
+  };
 }

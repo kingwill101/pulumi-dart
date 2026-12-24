@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityProfileThreatPreventionProfileThreatOverride {
+class const SecurityProfileThreatPreventionProfileThreatOverride({
   /// Threat action.
   /// Possible values are: `ALERT`, `ALLOW`, `DEFAULT_ACTION`, `DENY`.
-  final pulumi.Input<String> action;
+  required final pulumi.Input<String> action,
+
   /// Vendor-specific ID of a threat to override.
-  final pulumi.Input<String> threatId;
+  required final pulumi.Input<String> threatId,
+
   /// (Output)
   /// Type of threat.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [SecurityProfileThreatPreventionProfileThreatOverride].
-  /// [action] Threat action.
-  /// [threatId] Vendor-specific ID of a threat to override.
-  /// [type] (Output)
-  const SecurityProfileThreatPreventionProfileThreatOverride({
-    required this.action,
-    required this.threatId,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': action,
@@ -30,11 +22,11 @@ class SecurityProfileThreatPreventionProfileThreatOverride {
     };
   }
 
-  factory SecurityProfileThreatPreventionProfileThreatOverride.fromMap(Map<String, dynamic> map) {
-    return SecurityProfileThreatPreventionProfileThreatOverride(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      threatId: pulumi.Input.fromValue(map['threatId'] as String),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      threatId: pulumi.decodeInput(map['threatId'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

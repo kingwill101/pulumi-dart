@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDomainCognitoOption {
+class const GetDomainCognitoOption({
   /// Whether node to node encryption is enabled.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// The Cognito Identity pool used by the domain.
-  final pulumi.Input<String> identityPoolId;
+  required final pulumi.Input<String> identityPoolId,
+
   /// The IAM Role with the AmazonESCognitoAccess policy attached.
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// The Cognito User pool used by the domain.
-  final pulumi.Input<String> userPoolId;
-
-  /// Creates a new [GetDomainCognitoOption].
-  /// [enabled] Whether node to node encryption is enabled.
-  /// [identityPoolId] The Cognito Identity pool used by the domain.
-  /// [roleArn] The IAM Role with the AmazonESCognitoAccess policy attached.
-  /// [userPoolId] The Cognito User pool used by the domain.
-  const GetDomainCognitoOption({
-    required this.enabled,
-    required this.identityPoolId,
-    required this.roleArn,
-    required this.userPoolId,
-  });
-
+  required final pulumi.Input<String> userPoolId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': enabled,
@@ -33,12 +24,15 @@ class GetDomainCognitoOption {
     };
   }
 
-  factory GetDomainCognitoOption.fromMap(Map<String, dynamic> map) {
-    return GetDomainCognitoOption(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      identityPoolId: pulumi.Input.fromValue(map['identityPoolId'] as String),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      userPoolId: pulumi.Input.fromValue(map['userPoolId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      identityPoolId: pulumi.decodeInput(
+        map['identityPoolId'],
+        pulumi.decodeString,
+      ),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      userPoolId: pulumi.decodeInput(map['userPoolId'], pulumi.decodeString),
     );
   }
 }

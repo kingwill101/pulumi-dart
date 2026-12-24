@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// PriorityLevelConfigurationCondition defines the condition of priority level.
-class PriorityLevelConfigurationConditionPatchFlowcontrolApiserverK8sIoV1beta3 {
+class const PriorityLevelConfigurationConditionPatchFlowcontrolApiserverK8sIoV1beta3({
   /// `lastTransitionTime` is the last time the condition transitioned from one status to another.
-  final pulumi.Input<String?>? lastTransitionTime;
+  final pulumi.Input<String?>? lastTransitionTime,
+
   /// `message` is a human-readable message indicating details about last transition.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
-  final pulumi.Input<String?>? reason;
+  final pulumi.Input<String?>? reason,
+
   /// `status` is the status of the condition. Can be True, False, Unknown. Required.
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// `type` is the type of the condition. Required.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [PriorityLevelConfigurationConditionPatchFlowcontrolApiserverK8sIoV1beta3].
-  /// [lastTransitionTime] `lastTransitionTime` is the last time the condition transitioned from one status to another.
-  /// [message] `message` is a human-readable message indicating details about last transition.
-  /// [reason] `reason` is a unique, one-word, CamelCase reason for the condition's last transition.
-  /// [status] `status` is the status of the condition. Can be True, False, Unknown. Required.
-  /// [type] `type` is the type of the condition. Required.
-  const PriorityLevelConfigurationConditionPatchFlowcontrolApiserverK8sIoV1beta3({
-    this.lastTransitionTime,
-    this.message,
-    this.reason,
-    this.status,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lastTransitionTime': ?lastTransitionTime,
@@ -39,13 +29,16 @@ class PriorityLevelConfigurationConditionPatchFlowcontrolApiserverK8sIoV1beta3 {
     };
   }
 
-  factory PriorityLevelConfigurationConditionPatchFlowcontrolApiserverK8sIoV1beta3.fromMap(Map<String, dynamic> map) {
-    return PriorityLevelConfigurationConditionPatchFlowcontrolApiserverK8sIoV1beta3(
-      lastTransitionTime: (() { final guardedValue = map['lastTransitionTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      reason: (() { final guardedValue = map['reason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lastTransitionTime: pulumi.decodeOptionalInput(
+        map['lastTransitionTime'],
+        pulumi.decodeString,
+      ),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      reason: pulumi.decodeOptionalInput(map['reason'], pulumi.decodeString),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

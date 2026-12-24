@@ -1,16 +1,20 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'urlmap_default_route_action_retry_policy_per_try_timeout.dart';
 
-class URLMapDefaultRouteActionRetryPolicy {
+class const URLMapDefaultRouteActionRetryPolicy({
   /// Specifies the allowed number retries. This number must be &gt; 0. If not specified, defaults to 1.
-  final pulumi.Input<int?>? numRetries;
+  final pulumi.Input<int?>? numRetries,
+
   /// Specifies a non-zero timeout per retry attempt.
   /// If not specified, will use the timeout set in HttpRouteAction. If timeout in HttpRouteAction is not set,
   /// will use the largest timeout among all backend services associated with the route.
   /// Structure is documented below.
-  final pulumi.Input<URLMapDefaultRouteActionRetryPolicyPerTryTimeout?>? perTryTimeout;
+  final pulumi.Input<URLMapDefaultRouteActionRetryPolicyPerTryTimeout?>?
+  perTryTimeout,
+
   /// Specfies one or more conditions when this retry rule applies. Valid values are:
   /// * 5xx: Loadbalancer will attempt a retry if the backend service responds with any 5xx response code,
   /// or if the backend service does not respond at all, example: disconnects, reset, read timeout,
@@ -26,31 +30,34 @@ class URLMapDefaultRouteActionRetryPolicy {
   /// * deadline-exceeded: Loadbalancer will retry if the gRPC status code in the response header is set to deadline-exceeded
   /// * resource-exhausted: Loadbalancer will retry if the gRPC status code in the response header is set to resource-exhausted
   /// * unavailable: Loadbalancer will retry if the gRPC status code in the response header is set to unavailable
-  final pulumi.Input<List<String>?>? retryConditions;
-
-  /// Creates a new [URLMapDefaultRouteActionRetryPolicy].
-  /// [numRetries] Specifies the allowed number retries. This number must be &gt; 0. If not specified, defaults to 1.
-  /// [perTryTimeout] Specifies a non-zero timeout per retry attempt.
-  /// [retryConditions] Specfies one or more conditions when this retry rule applies. Valid values are:
-  const URLMapDefaultRouteActionRetryPolicy({
-    this.numRetries,
-    this.perTryTimeout,
-    this.retryConditions,
-  });
-
+  final pulumi.Input<List<String>?>? retryConditions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'numRetries': ?numRetries,
-      'perTryTimeout': ?pulumi.Input.mapOptionalInputValue<URLMapDefaultRouteActionRetryPolicyPerTryTimeout, Map<String, dynamic>>(perTryTimeout, (value) => value.toMap()),
+      'perTryTimeout':
+          ?pulumi.Input.mapOptionalInputValue<
+            URLMapDefaultRouteActionRetryPolicyPerTryTimeout,
+            Map<String, dynamic>
+          >(perTryTimeout, (value) => value.toMap()),
       'retryConditions': ?retryConditions,
     };
   }
 
-  factory URLMapDefaultRouteActionRetryPolicy.fromMap(Map<String, dynamic> map) {
-    return URLMapDefaultRouteActionRetryPolicy(
-      numRetries: (() { final guardedValue = map['numRetries']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      perTryTimeout: (() { final guardedValue = map['perTryTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(URLMapDefaultRouteActionRetryPolicyPerTryTimeout.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      retryConditions: (() { final guardedValue = map['retryConditions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      numRetries: pulumi.decodeOptionalInput(
+        map['numRetries'],
+        pulumi.decodeInt,
+      ),
+      perTryTimeout: pulumi.decodeOptionalObjectInput(
+        map['perTryTimeout'],
+        URLMapDefaultRouteActionRetryPolicyPerTryTimeout.fromMap,
+      ),
+      retryConditions: pulumi.decodeOptionalInput(
+        map['retryConditions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

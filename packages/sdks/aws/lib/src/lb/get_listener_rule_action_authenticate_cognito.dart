@@ -2,45 +2,33 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetListenerRuleActionAuthenticateCognito {
+class const GetListenerRuleActionAuthenticateCognito({
   /// Set of additional parameters for the request.
   /// Detailed below.
-  final pulumi.Input<Map<String, String>> authenticationRequestExtraParams;
+  required final pulumi.Input<Map<String, String>>
+  authenticationRequestExtraParams,
+
   /// Behavior when the client is not authenticated.
-  final pulumi.Input<String> onUnauthenticatedRequest;
+  required final pulumi.Input<String> onUnauthenticatedRequest,
+
   /// Set of user claims requested.
-  final pulumi.Input<String> scope;
+  required final pulumi.Input<String> scope,
+
   /// Name of the cookie used to maintain session information.
-  final pulumi.Input<String> sessionCookieName;
+  required final pulumi.Input<String> sessionCookieName,
+
   /// Maximum duration of the authentication session in seconds.
-  final pulumi.Input<int> sessionTimeout;
+  required final pulumi.Input<int> sessionTimeout,
+
   /// ARN of the Cognito user pool.
-  final pulumi.Input<String> userPoolArn;
+  required final pulumi.Input<String> userPoolArn,
+
   /// ID of the Cognito user pool client.
-  final pulumi.Input<String> userPoolClientId;
+  required final pulumi.Input<String> userPoolClientId,
+
   /// Domain prefix or fully-qualified domain name of the Cognito user pool.
-  final pulumi.Input<String> userPoolDomain;
-
-  /// Creates a new [GetListenerRuleActionAuthenticateCognito].
-  /// [authenticationRequestExtraParams] Set of additional parameters for the request.
-  /// [onUnauthenticatedRequest] Behavior when the client is not authenticated.
-  /// [scope] Set of user claims requested.
-  /// [sessionCookieName] Name of the cookie used to maintain session information.
-  /// [sessionTimeout] Maximum duration of the authentication session in seconds.
-  /// [userPoolArn] ARN of the Cognito user pool.
-  /// [userPoolClientId] ID of the Cognito user pool client.
-  /// [userPoolDomain] Domain prefix or fully-qualified domain name of the Cognito user pool.
-  const GetListenerRuleActionAuthenticateCognito({
-    required this.authenticationRequestExtraParams,
-    required this.onUnauthenticatedRequest,
-    required this.scope,
-    required this.sessionCookieName,
-    required this.sessionTimeout,
-    required this.userPoolArn,
-    required this.userPoolClientId,
-    required this.userPoolDomain,
-  });
-
+  required final pulumi.Input<String> userPoolDomain,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationRequestExtraParams': authenticationRequestExtraParams,
@@ -54,16 +42,34 @@ class GetListenerRuleActionAuthenticateCognito {
     };
   }
 
-  factory GetListenerRuleActionAuthenticateCognito.fromMap(Map<String, dynamic> map) {
-    return GetListenerRuleActionAuthenticateCognito(
-      authenticationRequestExtraParams: pulumi.Input.fromValue((map['authenticationRequestExtraParams'] as Map).cast<String, String>()),
-      onUnauthenticatedRequest: pulumi.Input.fromValue(map['onUnauthenticatedRequest'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
-      sessionCookieName: pulumi.Input.fromValue(map['sessionCookieName'] as String),
-      sessionTimeout: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['sessionTimeout'])),
-      userPoolArn: pulumi.Input.fromValue(map['userPoolArn'] as String),
-      userPoolClientId: pulumi.Input.fromValue(map['userPoolClientId'] as String),
-      userPoolDomain: pulumi.Input.fromValue(map['userPoolDomain'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationRequestExtraParams: pulumi.decodeInput(
+        map['authenticationRequestExtraParams'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      onUnauthenticatedRequest: pulumi.decodeInput(
+        map['onUnauthenticatedRequest'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
+      sessionCookieName: pulumi.decodeInput(
+        map['sessionCookieName'],
+        pulumi.decodeString,
+      ),
+      sessionTimeout: pulumi.decodeInput(
+        map['sessionTimeout'],
+        pulumi.decodeInt,
+      ),
+      userPoolArn: pulumi.decodeInput(map['userPoolArn'], pulumi.decodeString),
+      userPoolClientId: pulumi.decodeInput(
+        map['userPoolClientId'],
+        pulumi.decodeString,
+      ),
+      userPoolDomain: pulumi.decodeInput(
+        map['userPoolDomain'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

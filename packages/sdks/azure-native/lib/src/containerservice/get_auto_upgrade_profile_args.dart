@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAutoUpgradeProfile.
 /// {@endtemplate}
 /// {@macro pulumi_containerservice_get_auto_upgrade_profile_args_doc}
-class GetAutoUpgradeProfileArgs {
+class const GetAutoUpgradeProfileArgs({
   /// The name of the AutoUpgradeProfile resource.
-  final pulumi.Input<String> autoUpgradeProfileName;
+  required final pulumi.Input<String> autoUpgradeProfileName,
+
   /// The name of the Fleet resource.
-  final pulumi.Input<String> fleetName;
+  required final pulumi.Input<String> fleetName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAutoUpgradeProfileArgs].
-  /// [autoUpgradeProfileName] The name of the AutoUpgradeProfile resource.
-  /// [fleetName] The name of the Fleet resource.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAutoUpgradeProfileArgs({
-    required this.autoUpgradeProfileName,
-    required this.fleetName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoUpgradeProfileName': autoUpgradeProfileName,
@@ -32,11 +24,17 @@ class GetAutoUpgradeProfileArgs {
     };
   }
 
-  factory GetAutoUpgradeProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetAutoUpgradeProfileArgs(
-      autoUpgradeProfileName: pulumi.Input.fromValue(map['autoUpgradeProfileName'] as String),
-      fleetName: pulumi.Input.fromValue(map['fleetName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoUpgradeProfileName: pulumi.decodeInput(
+        map['autoUpgradeProfileName'],
+        pulumi.decodeString,
+      ),
+      fleetName: pulumi.decodeInput(map['fleetName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

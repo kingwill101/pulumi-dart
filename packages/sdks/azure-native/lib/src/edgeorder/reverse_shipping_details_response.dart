@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Reverse shipment details.
-class ReverseShippingDetailsResponse {
+class const ReverseShippingDetailsResponse({
   /// Carrier Name for display purpose. Not to be used for any processing.
-  final pulumi.Input<String> carrierDisplayName;
+  required final pulumi.Input<String> carrierDisplayName,
+
   /// Name of the carrier.
-  final pulumi.Input<String> carrierName;
+  required final pulumi.Input<String> carrierName,
+
   /// SAS key to download the reverse shipment label of the package.
-  final pulumi.Input<String> sasKeyForLabel;
+  required final pulumi.Input<String> sasKeyForLabel,
+
   /// TrackingId of the package.
-  final pulumi.Input<String> trackingId;
+  required final pulumi.Input<String> trackingId,
+
   /// TrackingUrl of the package.
-  final pulumi.Input<String> trackingUrl;
-
-  /// Creates a new [ReverseShippingDetailsResponse].
-  /// [carrierDisplayName] Carrier Name for display purpose. Not to be used for any processing.
-  /// [carrierName] Name of the carrier.
-  /// [sasKeyForLabel] SAS key to download the reverse shipment label of the package.
-  /// [trackingId] TrackingId of the package.
-  /// [trackingUrl] TrackingUrl of the package.
-  const ReverseShippingDetailsResponse({
-    required this.carrierDisplayName,
-    required this.carrierName,
-    required this.sasKeyForLabel,
-    required this.trackingId,
-    required this.trackingUrl,
-  });
-
+  required final pulumi.Input<String> trackingUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'carrierDisplayName': carrierDisplayName,
@@ -39,13 +29,19 @@ class ReverseShippingDetailsResponse {
     };
   }
 
-  factory ReverseShippingDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return ReverseShippingDetailsResponse(
-      carrierDisplayName: pulumi.Input.fromValue(map['carrierDisplayName'] as String),
-      carrierName: pulumi.Input.fromValue(map['carrierName'] as String),
-      sasKeyForLabel: pulumi.Input.fromValue(map['sasKeyForLabel'] as String),
-      trackingId: pulumi.Input.fromValue(map['trackingId'] as String),
-      trackingUrl: pulumi.Input.fromValue(map['trackingUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      carrierDisplayName: pulumi.decodeInput(
+        map['carrierDisplayName'],
+        pulumi.decodeString,
+      ),
+      carrierName: pulumi.decodeInput(map['carrierName'], pulumi.decodeString),
+      sasKeyForLabel: pulumi.decodeInput(
+        map['sasKeyForLabel'],
+        pulumi.decodeString,
+      ),
+      trackingId: pulumi.decodeInput(map['trackingId'], pulumi.decodeString),
+      trackingUrl: pulumi.decodeInput(map['trackingUrl'], pulumi.decodeString),
     );
   }
 }

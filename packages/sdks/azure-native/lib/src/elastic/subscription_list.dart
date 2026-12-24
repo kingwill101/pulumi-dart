@@ -1,34 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'monitored_subscription.dart';
 
 /// The request to update subscriptions needed to be monitored by the Elastic monitor resource.
-class SubscriptionList {
+class const SubscriptionList({
   /// List of subscriptions and the state of the monitoring.
-  final pulumi.Input<List<MonitoredSubscription>?>? monitoredSubscriptionList;
+  final pulumi.Input<List<MonitoredSubscription>?>? monitoredSubscriptionList,
+
   /// The operation for the patch on the resource.
-  final pulumi.Input<dynamic>? operation;
-
-  /// Creates a new [SubscriptionList].
-  /// [monitoredSubscriptionList] List of subscriptions and the state of the monitoring.
-  /// [operation] The operation for the patch on the resource.
-  const SubscriptionList({
-    this.monitoredSubscriptionList,
-    this.operation,
-  });
-
+  final pulumi.Input<dynamic>? operation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'monitoredSubscriptionList': ?pulumi.Input.mapOptionalInputValue<List<MonitoredSubscription>, List<Map<String, dynamic>>>(monitoredSubscriptionList, (value) => pulumi.Input.encodeList<MonitoredSubscription, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'monitoredSubscriptionList':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<MonitoredSubscription>,
+            List<Map<String, dynamic>>
+          >(
+            monitoredSubscriptionList,
+            (value) =>
+                pulumi.Input.encodeList<
+                  MonitoredSubscription,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'operation': ?operation,
     };
   }
 
-  factory SubscriptionList.fromMap(Map<String, dynamic> map) {
-    return SubscriptionList(
-      monitoredSubscriptionList: (() { final guardedValue = map['monitoredSubscriptionList']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<MonitoredSubscription>(guardedValue, (value) => MonitoredSubscription.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      operation: (() { final guardedValue = map['operation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      monitoredSubscriptionList: pulumi.decodeOptionalInput(
+        map['monitoredSubscriptionList'],
+        (value) =>
+            pulumi.decodeObjectList(value, MonitoredSubscription.fromMap),
+      ),
+      operation: pulumi.decodeOptionalInput(map['operation'], (value) => value),
     );
   }
 }

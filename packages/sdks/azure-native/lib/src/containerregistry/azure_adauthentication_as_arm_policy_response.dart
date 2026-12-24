@@ -9,19 +9,16 @@ class AzureADAuthenticationAsArmPolicyResponse {
 
   /// Creates a new [AzureADAuthenticationAsArmPolicyResponse].
   /// [status] The value that indicates whether the policy is enabled or not.
-  AzureADAuthenticationAsArmPolicyResponse({
-    pulumi.Input<String?>? status,
-  }) : status = status ?? pulumi.Input.fromValue('enabled');
+  new({pulumi.Input<String?>? status})
+    : status = status ?? pulumi.Input.fromValue('enabled');
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'status': ?status,
-    };
+    return <String, dynamic>{'status': ?status};
   }
 
-  factory AzureADAuthenticationAsArmPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return AzureADAuthenticationAsArmPolicyResponse(
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

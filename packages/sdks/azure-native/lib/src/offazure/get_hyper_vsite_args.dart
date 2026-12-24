@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHyperVSite.
 /// {@endtemplate}
 /// {@macro pulumi_offazure_get_hyper_vsite_args_doc}
-class GetHyperVSiteArgs {
+class const GetHyperVSiteArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Site name.
-  final pulumi.Input<String> siteName;
-
-  /// Creates a new [GetHyperVSiteArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [siteName] Site name.
-  const GetHyperVSiteArgs({
-    required this.resourceGroupName,
-    required this.siteName,
-  });
-
+  required final pulumi.Input<String> siteName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetHyperVSiteArgs {
     };
   }
 
-  factory GetHyperVSiteArgs.fromMap(Map<String, dynamic> map) {
-    return GetHyperVSiteArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      siteName: pulumi.Input.fromValue(map['siteName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      siteName: pulumi.decodeInput(map['siteName'], pulumi.decodeString),
     );
   }
 }

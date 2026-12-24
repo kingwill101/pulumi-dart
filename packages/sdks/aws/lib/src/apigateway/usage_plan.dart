@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'usage_plan_api_stage.dart';
 import 'usage_plan_args.dart';
 import 'usage_plan_quota_settings.dart';
@@ -17,22 +18,31 @@ import 'usage_plan_throttle_settings.dart';
 class UsagePlan extends pulumi.CustomResource {
   /// Associated API stages of the usage plan. See `apiStages` Block below.
   late final pulumi.Output<List<UsagePlanApiStage>?> apiStages;
+
   /// ARN of the usage plan.
   late final pulumi.Output<String> arn;
+
   /// Description of a usage plan.
   late final pulumi.Output<String?> description;
+
   /// Name of the usage plan.
   late final pulumi.Output<String> name;
+
   /// AWS Marketplace product identifier to associate with the usage plan as a SaaS product on AWS Marketplace.
   late final pulumi.Output<String?> productCode;
+
   /// Quota settings of the usage plan. See `quotaSettings` Block below.
   late final pulumi.Output<UsagePlanQuotaSettings?> quotaSettings;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Throttling limits of the usage plan. See `throttleSettings` Block below.
   late final pulumi.Output<UsagePlanThrottleSettings?> throttleSettings;
 
@@ -45,21 +55,47 @@ class UsagePlan extends pulumi.CustomResource {
     UsagePlanArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigateway/usagePlan:UsagePlan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    apiStages = registerOutput<List<UsagePlanApiStage>?>('apiStages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UsagePlanApiStage>(guardedValue, (value) => UsagePlanApiStage.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:apigateway/usagePlan:UsagePlan',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    apiStages = registerOutput<List<UsagePlanApiStage>?>(
+      'apiStages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UsagePlanApiStage.fromMap),
+      ),
+    );
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     productCode = registerOutput<String?>('productCode');
-    quotaSettings = registerOutput<UsagePlanQuotaSettings?>('quotaSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UsagePlanQuotaSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    quotaSettings = registerOutput<UsagePlanQuotaSettings?>(
+      'quotaSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UsagePlanQuotaSettings.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    throttleSettings = registerOutput<UsagePlanThrottleSettings?>('throttleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UsagePlanThrottleSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    throttleSettings = registerOutput<UsagePlanThrottleSettings?>(
+      'throttleSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UsagePlanThrottleSettings.fromMap),
+    );
   }
 
   /// Gets an existing [UsagePlan] resource's state with the given [name] and [id].
@@ -81,21 +117,47 @@ class UsagePlan extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigateway/usagePlan:UsagePlan',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    apiStages = registerOutput<List<UsagePlanApiStage>?>('apiStages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UsagePlanApiStage>(guardedValue, (value) => UsagePlanApiStage.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:apigateway/usagePlan:UsagePlan',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    apiStages = registerOutput<List<UsagePlanApiStage>?>(
+      'apiStages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UsagePlanApiStage.fromMap),
+      ),
+    );
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
     productCode = registerOutput<String?>('productCode');
-    quotaSettings = registerOutput<UsagePlanQuotaSettings?>('quotaSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UsagePlanQuotaSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    quotaSettings = registerOutput<UsagePlanQuotaSettings?>(
+      'quotaSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UsagePlanQuotaSettings.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    throttleSettings = registerOutput<UsagePlanThrottleSettings?>('throttleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UsagePlanThrottleSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    throttleSettings = registerOutput<UsagePlanThrottleSettings?>(
+      'throttleSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UsagePlanThrottleSettings.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [UsagePlan] resource.
@@ -107,15 +169,41 @@ class UsagePlan extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    apiStages = registerOutput<List<UsagePlanApiStage>?>('apiStages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UsagePlanApiStage>(guardedValue, (value) => UsagePlanApiStage.fromMap((value as Map).cast<String, dynamic>())); });
+    apiStages = registerOutput<List<UsagePlanApiStage>?>(
+      'apiStages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UsagePlanApiStage.fromMap),
+      ),
+    );
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     productCode = registerOutput<String?>('productCode');
-    quotaSettings = registerOutput<UsagePlanQuotaSettings?>('quotaSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UsagePlanQuotaSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    quotaSettings = registerOutput<UsagePlanQuotaSettings?>(
+      'quotaSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UsagePlanQuotaSettings.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    throttleSettings = registerOutput<UsagePlanThrottleSettings?>('throttleSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UsagePlanThrottleSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    throttleSettings = registerOutput<UsagePlanThrottleSettings?>(
+      'throttleSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UsagePlanThrottleSettings.fromMap),
+    );
   }
 }

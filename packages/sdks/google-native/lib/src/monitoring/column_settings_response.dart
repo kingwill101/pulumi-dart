@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The persistent settings for a table's columns.
-class ColumnSettingsResponse {
+class const ColumnSettingsResponse({
   /// The id of the column.
-  final pulumi.Input<String> column;
+  required final pulumi.Input<String> column,
+
   /// Whether the column should be visible on page load.
-  final pulumi.Input<bool> visible;
-
-  /// Creates a new [ColumnSettingsResponse].
-  /// [column] The id of the column.
-  /// [visible] Whether the column should be visible on page load.
-  const ColumnSettingsResponse({
-    required this.column,
-    required this.visible,
-  });
-
+  required final pulumi.Input<bool> visible,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'column': column,
-      'visible': visible,
-    };
+    return <String, dynamic>{'column': column, 'visible': visible};
   }
 
-  factory ColumnSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return ColumnSettingsResponse(
-      column: pulumi.Input.fromValue(map['column'] as String),
-      visible: pulumi.Input.fromValue(map['visible'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      column: pulumi.decodeInput(map['column'], pulumi.decodeString),
+      visible: pulumi.decodeInput(map['visible'], pulumi.decodeBool),
     );
   }
 }

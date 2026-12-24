@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_federated_identity_credential_args.dart';
 import 'get_federated_identity_credential_result.dart';
 import 'get_user_assigned_identity_args.dart';
@@ -24,15 +25,18 @@ Future<GetFederatedIdentityCredentialResult> getFederatedIdentityCredential(
   return GetFederatedIdentityCredentialResult.fromMap(result);
 }
 
-pulumi.Output<GetFederatedIdentityCredentialResult> getFederatedIdentityCredentialOutput(
+pulumi.Output<GetFederatedIdentityCredentialResult>
+getFederatedIdentityCredentialOutput(
   GetFederatedIdentityCredentialArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managedidentity:getFederatedIdentityCredential',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFederatedIdentityCredentialResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managedidentity:getFederatedIdentityCredential',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFederatedIdentityCredentialResult.fromMap);
 }
 
 /// Gets the identity.
@@ -59,9 +63,11 @@ pulumi.Output<GetUserAssignedIdentityResult> getUserAssignedIdentityOutput(
   GetUserAssignedIdentityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managedidentity:getUserAssignedIdentity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserAssignedIdentityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managedidentity:getUserAssignedIdentity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserAssignedIdentityResult.fromMap);
 }

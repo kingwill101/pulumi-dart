@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering VpnGatewayRoutePropagation resources.
-class VpnGatewayRoutePropagationState {
+class const VpnGatewayRoutePropagationState({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the `aws.ec2.RouteTable` to propagate routes into.
-  final pulumi.Input<String?>? routeTableId;
+  final pulumi.Input<String?>? routeTableId,
+
   /// ID of the `aws.ec2.VpnGateway` to propagate routes from.
-  final pulumi.Input<String?>? vpnGatewayId;
-
-  /// Creates a new [VpnGatewayRoutePropagationState].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [routeTableId] ID of the `aws.ec2.RouteTable` to propagate routes into.
-  /// [vpnGatewayId] ID of the `aws.ec2.VpnGateway` to propagate routes from.
-  const VpnGatewayRoutePropagationState({
-    this.region,
-    this.routeTableId,
-    this.vpnGatewayId,
-  });
-
+  final pulumi.Input<String?>? vpnGatewayId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -29,11 +21,17 @@ class VpnGatewayRoutePropagationState {
     };
   }
 
-  factory VpnGatewayRoutePropagationState.fromMap(Map<String, dynamic> map) {
-    return VpnGatewayRoutePropagationState(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routeTableId: (() { final guardedValue = map['routeTableId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpnGatewayId: (() { final guardedValue = map['vpnGatewayId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      routeTableId: pulumi.decodeOptionalInput(
+        map['routeTableId'],
+        pulumi.decodeString,
+      ),
+      vpnGatewayId: pulumi.decodeOptionalInput(
+        map['vpnGatewayId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

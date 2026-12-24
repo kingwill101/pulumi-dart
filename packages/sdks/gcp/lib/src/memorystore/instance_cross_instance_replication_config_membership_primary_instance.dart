@@ -2,32 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceCrossInstanceReplicationConfigMembershipPrimaryInstance {
+class const InstanceCrossInstanceReplicationConfigMembershipPrimaryInstance({
   /// The full resource path of the primary instance in the format: projects/{project}/locations/{region}/instances/{instance-id}
-  final pulumi.Input<String?>? instance;
+  final pulumi.Input<String?>? instance,
+
   /// (Output)
   /// The unique id of the primary instance.
-  final pulumi.Input<String?>? uid;
-
-  /// Creates a new [InstanceCrossInstanceReplicationConfigMembershipPrimaryInstance].
-  /// [instance] The full resource path of the primary instance in the format: projects/{project}/locations/{region}/instances/{instance-id}
-  /// [uid] (Output)
-  const InstanceCrossInstanceReplicationConfigMembershipPrimaryInstance({
-    this.instance,
-    this.uid,
-  });
-
+  final pulumi.Input<String?>? uid,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'instance': ?instance,
-      'uid': ?uid,
-    };
+    return <String, dynamic>{'instance': ?instance, 'uid': ?uid};
   }
 
-  factory InstanceCrossInstanceReplicationConfigMembershipPrimaryInstance.fromMap(Map<String, dynamic> map) {
-    return InstanceCrossInstanceReplicationConfigMembershipPrimaryInstance(
-      instance: (() { final guardedValue = map['instance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uid: (() { final guardedValue = map['uid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instance: pulumi.decodeOptionalInput(
+        map['instance'],
+        pulumi.decodeString,
+      ),
+      uid: pulumi.decodeOptionalInput(map['uid'], pulumi.decodeString),
     );
   }
 }

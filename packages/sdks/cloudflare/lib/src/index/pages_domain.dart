@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pages_domain_args.dart';
 import 'pages_domain_state.dart';
 import 'pages_domain_validation_data.dart';
@@ -142,14 +143,18 @@ import 'pages_domain_verification_data.dart';
 class PagesDomain extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Available values: "google", "letsEncrypt".
   late final pulumi.Output<String> certificateAuthority;
   late final pulumi.Output<String> createdOn;
   late final pulumi.Output<String> domainId;
+
   /// Fully qualified domain name for the Pages project, such as `example.com`.
   late final pulumi.Output<String> name;
+
   /// Name of the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
   late final pulumi.Output<String> projectName;
+
   /// Available values: "initializing", "pending", "active", "deactivated", "blocked", "error".
   late final pulumi.Output<String> status;
   late final pulumi.Output<PagesDomainValidationData> validationData;
@@ -165,11 +170,11 @@ class PagesDomain extends pulumi.CustomResource {
     PagesDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/pagesDomain:PagesDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/pagesDomain:PagesDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     certificateAuthority = registerOutput<String>('certificateAuthority');
     createdOn = registerOutput<String>('createdOn');
@@ -177,8 +182,16 @@ class PagesDomain extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     projectName = registerOutput<String>('projectName');
     status = registerOutput<String>('status');
-    validationData = registerOutput<PagesDomainValidationData>('validationData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesDomainValidationData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    verificationData = registerOutput<PagesDomainVerificationData>('verificationData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesDomainVerificationData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    validationData = registerOutput<PagesDomainValidationData>(
+      'validationData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PagesDomainValidationData.fromMap),
+    );
+    verificationData = registerOutput<PagesDomainVerificationData>(
+      'verificationData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PagesDomainVerificationData.fromMap),
+    );
     zoneTag = registerOutput<String>('zoneTag');
   }
 
@@ -201,11 +214,11 @@ class PagesDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/pagesDomain:PagesDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/pagesDomain:PagesDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     certificateAuthority = registerOutput<String>('certificateAuthority');
     createdOn = registerOutput<String>('createdOn');
@@ -213,8 +226,16 @@ class PagesDomain extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     projectName = registerOutput<String>('projectName');
     status = registerOutput<String>('status');
-    validationData = registerOutput<PagesDomainValidationData>('validationData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesDomainValidationData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    verificationData = registerOutput<PagesDomainVerificationData>('verificationData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesDomainVerificationData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    validationData = registerOutput<PagesDomainValidationData>(
+      'validationData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PagesDomainValidationData.fromMap),
+    );
+    verificationData = registerOutput<PagesDomainVerificationData>(
+      'verificationData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PagesDomainVerificationData.fromMap),
+    );
     zoneTag = registerOutput<String>('zoneTag');
   }
 
@@ -231,11 +252,19 @@ class PagesDomain extends pulumi.CustomResource {
     certificateAuthority = registerOutput<String>('certificateAuthority');
     createdOn = registerOutput<String>('createdOn');
     domainId = registerOutput<String>('domainId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     projectName = registerOutput<String>('projectName');
     status = registerOutput<String>('status');
-    validationData = registerOutput<PagesDomainValidationData>('validationData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesDomainValidationData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    verificationData = registerOutput<PagesDomainVerificationData>('verificationData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesDomainVerificationData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    validationData = registerOutput<PagesDomainValidationData>(
+      'validationData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PagesDomainValidationData.fromMap),
+    );
+    verificationData = registerOutput<PagesDomainVerificationData>(
+      'verificationData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PagesDomainVerificationData.fromMap),
+    );
     zoneTag = registerOutput<String>('zoneTag');
   }
 }

@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Teradata import command settings.
-class TeradataImportCommandResponse {
+class const TeradataImportCommandResponse({
   /// Additional format options for Teradata Copy Command. The format options only applies to direct copy from CSV source. Type: key value pairs (value should be string type) (or Expression with resultType object). Example: "additionalFormatOptions": { "timeFormat": "HHhMImSSs" }
-  final pulumi.Input<dynamic>? additionalFormatOptions;
+  final pulumi.Input<dynamic>? additionalFormatOptions,
+
   /// The import setting type.
   /// Expected value is 'TeradataImportCommand'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [TeradataImportCommandResponse].
-  /// [additionalFormatOptions] Additional format options for Teradata Copy Command. The format options only applies to direct copy from CSV source. Type: key value pairs (value should be string type) (or Expression with resultType object). Example: "additionalFormatOptions": { "timeFormat": "HHhMImSSs" }
-  /// [type] The import setting type.
-  const TeradataImportCommandResponse({
-    this.additionalFormatOptions,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalFormatOptions': ?additionalFormatOptions,
@@ -25,10 +18,13 @@ class TeradataImportCommandResponse {
     };
   }
 
-  factory TeradataImportCommandResponse.fromMap(Map<String, dynamic> map) {
-    return TeradataImportCommandResponse(
-      additionalFormatOptions: (() { final guardedValue = map['additionalFormatOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalFormatOptions: pulumi.decodeOptionalInput(
+        map['additionalFormatOptions'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

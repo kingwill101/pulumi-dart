@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The details of the managed identity used for CMK
-class CmkKekIdentity {
+class const CmkKekIdentity({
   /// The managed identity to be used which has access permissions to the Key Vault. Provide a value here in case identity types: 'UserAssigned' only.
-  final pulumi.Input<String?>? identityId;
+  final pulumi.Input<String?>? identityId,
+
   /// The identity type. 'SystemAssigned' and 'UserAssigned' are mutually exclusive. 'SystemAssigned' will use implicitly created managed identity.
-  final pulumi.Input<dynamic>? identityType;
-
-  /// Creates a new [CmkKekIdentity].
-  /// [identityId] The managed identity to be used which has access permissions to the Key Vault. Provide a value here in case identity types: 'UserAssigned' only.
-  /// [identityType] The identity type. 'SystemAssigned' and 'UserAssigned' are mutually exclusive. 'SystemAssigned' will use implicitly created managed identity.
-  const CmkKekIdentity({
-    this.identityId,
-    this.identityType,
-  });
-
+  final pulumi.Input<dynamic>? identityType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityId': ?identityId,
@@ -24,10 +17,16 @@ class CmkKekIdentity {
     };
   }
 
-  factory CmkKekIdentity.fromMap(Map<String, dynamic> map) {
-    return CmkKekIdentity(
-      identityId: (() { final guardedValue = map['identityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identityType: (() { final guardedValue = map['identityType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityId: pulumi.decodeOptionalInput(
+        map['identityId'],
+        pulumi.decodeString,
+      ),
+      identityType: pulumi.decodeOptionalInput(
+        map['identityType'],
+        (value) => value,
+      ),
     );
   }
 }

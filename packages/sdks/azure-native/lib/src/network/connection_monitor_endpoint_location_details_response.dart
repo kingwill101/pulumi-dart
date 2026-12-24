@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Connection monitor endpoint location details only being used for 'AzureArcNetwork' type endpoints, which contains the region details.
-class ConnectionMonitorEndpointLocationDetailsResponse {
+class const ConnectionMonitorEndpointLocationDetailsResponse({
   /// Region for connection monitor endpoint.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [ConnectionMonitorEndpointLocationDetailsResponse].
-  /// [region] Region for connection monitor endpoint.
-  const ConnectionMonitorEndpointLocationDetailsResponse({
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'region': ?region,
-    };
+    return <String, dynamic>{'region': ?region};
   }
 
-  factory ConnectionMonitorEndpointLocationDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return ConnectionMonitorEndpointLocationDetailsResponse(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

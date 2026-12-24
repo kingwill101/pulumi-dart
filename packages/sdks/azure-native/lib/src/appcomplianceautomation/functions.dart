@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_evidence_args.dart';
 import 'get_evidence_result.dart';
 import 'get_provider_action_collection_count_args.dart';
@@ -38,11 +39,13 @@ pulumi.Output<GetEvidenceResult> getEvidenceOutput(
   GetEvidenceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appcomplianceautomation:getEvidence',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEvidenceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appcomplianceautomation:getEvidence',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEvidenceResult.fromMap);
 }
 
 /// Get the count of reports.
@@ -63,15 +66,18 @@ Future<GetProviderActionCollectionCountResult> getProviderActionCollectionCount(
   return GetProviderActionCollectionCountResult.fromMap(result);
 }
 
-pulumi.Output<GetProviderActionCollectionCountResult> getProviderActionCollectionCountOutput(
+pulumi.Output<GetProviderActionCollectionCountResult>
+getProviderActionCollectionCountOutput(
   GetProviderActionCollectionCountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appcomplianceautomation:getProviderActionCollectionCount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProviderActionCollectionCountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appcomplianceautomation:getProviderActionCollectionCount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProviderActionCollectionCountResult.fromMap);
 }
 
 /// Get the resource overview status.
@@ -92,15 +98,18 @@ Future<GetProviderActionOverviewStatusResult> getProviderActionOverviewStatus(
   return GetProviderActionOverviewStatusResult.fromMap(result);
 }
 
-pulumi.Output<GetProviderActionOverviewStatusResult> getProviderActionOverviewStatusOutput(
+pulumi.Output<GetProviderActionOverviewStatusResult>
+getProviderActionOverviewStatusOutput(
   GetProviderActionOverviewStatusArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appcomplianceautomation:getProviderActionOverviewStatus',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProviderActionOverviewStatusResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appcomplianceautomation:getProviderActionOverviewStatus',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProviderActionOverviewStatusResult.fromMap);
 }
 
 /// Get the AppComplianceAutomation report and its properties.
@@ -127,11 +136,13 @@ pulumi.Output<GetReportResult> getReportOutput(
   GetReportArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appcomplianceautomation:getReport',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReportResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appcomplianceautomation:getReport',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReportResult.fromMap);
 }
 
 /// Fix the AppComplianceAutomation report error. e.g: App Compliance Automation Tool service unregistered, automation removed.
@@ -156,11 +167,13 @@ pulumi.Output<GetReportScopingQuestionsResult> getReportScopingQuestionsOutput(
   GetReportScopingQuestionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appcomplianceautomation:getReportScopingQuestions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReportScopingQuestionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appcomplianceautomation:getReportScopingQuestions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReportScopingQuestionsResult.fromMap);
 }
 
 /// Get the AppComplianceAutomation scoping configuration of the specific report.
@@ -185,11 +198,13 @@ pulumi.Output<GetScopingConfigurationResult> getScopingConfigurationOutput(
   GetScopingConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appcomplianceautomation:getScopingConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetScopingConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appcomplianceautomation:getScopingConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetScopingConfigurationResult.fromMap);
 }
 
 /// Get the AppComplianceAutomation webhook and its properties.
@@ -214,11 +229,13 @@ pulumi.Output<GetWebhookResult> getWebhookOutput(
   GetWebhookArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appcomplianceautomation:getWebhook',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebhookResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appcomplianceautomation:getWebhook',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebhookResult.fromMap);
 }
 
 /// List the storage accounts which are in use by related reports
@@ -226,7 +243,8 @@ pulumi.Output<GetWebhookResult> getWebhookOutput(
 /// Uses Azure REST API version 2024-06-27.
 /// [args] Arguments passed to this invoke. {@macro pulumi_appcomplianceautomation_list_provider_action_in_use_storage_accounts_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListProviderActionInUseStorageAccountsResult> listProviderActionInUseStorageAccounts(
+Future<ListProviderActionInUseStorageAccountsResult>
+listProviderActionInUseStorageAccounts(
   ListProviderActionInUseStorageAccountsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -239,13 +257,16 @@ Future<ListProviderActionInUseStorageAccountsResult> listProviderActionInUseStor
   return ListProviderActionInUseStorageAccountsResult.fromMap(result);
 }
 
-pulumi.Output<ListProviderActionInUseStorageAccountsResult> listProviderActionInUseStorageAccountsOutput(
+pulumi.Output<ListProviderActionInUseStorageAccountsResult>
+listProviderActionInUseStorageAccountsOutput(
   ListProviderActionInUseStorageAccountsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:appcomplianceautomation:listProviderActionInUseStorageAccounts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListProviderActionInUseStorageAccountsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:appcomplianceautomation:listProviderActionInUseStorageAccounts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListProviderActionInUseStorageAccountsResult.fromMap);
 }

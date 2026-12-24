@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes authentication configuration that uses a Google account.
-class GoogleAccount {
+class const GoogleAccount({
   /// Input only. The password of the Google account. The credential is stored encrypted and not returned in any response nor included in audit logs.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// The user name of the Google account.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [GoogleAccount].
-  /// [password] Input only. The password of the Google account. The credential is stored encrypted and not returned in any response nor included in audit logs.
-  /// [username] The user name of the Google account.
-  const GoogleAccount({
-    required this.password,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'password': password,
-      'username': username,
-    };
+    return <String, dynamic>{'password': password, 'username': username};
   }
 
-  factory GoogleAccount.fromMap(Map<String, dynamic> map) {
-    return GoogleAccount(
-      password: pulumi.Input.fromValue(map['password'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

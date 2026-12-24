@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHostedZone.
 /// {@endtemplate}
 /// {@macro pulumi_elasticbeanstalk_get_hosted_zone_get_hosted_zone_args_doc}
-class GetHostedZoneArgs {
+class const GetHostedZoneArgs({
   /// Name of the Region whose hosted zone is desired. Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetHostedZoneArgs].
-  /// [region] Name of the Region whose hosted zone is desired. Defaults to the Region set in the provider configuration.
-  const GetHostedZoneArgs({
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'region': ?region,
-    };
+    return <String, dynamic>{'region': ?region};
   }
 
-  factory GetHostedZoneArgs.fromMap(Map<String, dynamic> map) {
-    return GetHostedZoneArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRemediationAtResource.
 /// {@endtemplate}
 /// {@macro pulumi_policyinsights_get_remediation_at_resource_args_doc}
-class GetRemediationAtResourceArgs {
+class const GetRemediationAtResourceArgs({
   /// The name of the remediation.
-  final pulumi.Input<String> remediationName;
+  required final pulumi.Input<String> remediationName,
+
   /// Resource ID.
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [GetRemediationAtResourceArgs].
-  /// [remediationName] The name of the remediation.
-  /// [resourceId] Resource ID.
-  const GetRemediationAtResourceArgs({
-    required this.remediationName,
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'remediationName': remediationName,
@@ -27,10 +20,13 @@ class GetRemediationAtResourceArgs {
     };
   }
 
-  factory GetRemediationAtResourceArgs.fromMap(Map<String, dynamic> map) {
-    return GetRemediationAtResourceArgs(
-      remediationName: pulumi.Input.fromValue(map['remediationName'] as String),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      remediationName: pulumi.decodeInput(
+        map['remediationName'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

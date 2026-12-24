@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The status of an Azure resource at the time the operation was called.
-class StatusResponse {
+class const StatusResponse({
   /// The short label for the status.
-  final pulumi.Input<String> displayStatus;
+  required final pulumi.Input<String> displayStatus,
+
   /// The detailed message for the status, including alerts and error messages.
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// The timestamp when the status was changed to the current value.
-  final pulumi.Input<String> timestamp;
-
-  /// Creates a new [StatusResponse].
-  /// [displayStatus] The short label for the status.
-  /// [message] The detailed message for the status, including alerts and error messages.
-  /// [timestamp] The timestamp when the status was changed to the current value.
-  const StatusResponse({
-    required this.displayStatus,
-    required this.message,
-    required this.timestamp,
-  });
-
+  required final pulumi.Input<String> timestamp,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayStatus': displayStatus,
@@ -29,11 +21,14 @@ class StatusResponse {
     };
   }
 
-  factory StatusResponse.fromMap(Map<String, dynamic> map) {
-    return StatusResponse(
-      displayStatus: pulumi.Input.fromValue(map['displayStatus'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      timestamp: pulumi.Input.fromValue(map['timestamp'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayStatus: pulumi.decodeInput(
+        map['displayStatus'],
+        pulumi.decodeString,
+      ),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      timestamp: pulumi.decodeInput(map['timestamp'], pulumi.decodeString),
     );
   }
 }

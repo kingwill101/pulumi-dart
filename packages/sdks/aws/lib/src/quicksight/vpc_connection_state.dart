@@ -1,68 +1,50 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_connection_timeouts.dart';
 
 /// Input properties used for looking up and filtering VpcConnection resources.
-class VpcConnectionState {
+class const VpcConnectionState({
   /// ARN of the VPC connection.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Availability status of the VPC connection. Valid values are `AVAILABLE`, `UNAVAILABLE` or `PARTIALLY_AVAILABLE`.
-  final pulumi.Input<String?>? availabilityStatus;
+  final pulumi.Input<String?>? availabilityStatus,
+
   /// AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
-  final pulumi.Input<String?>? awsAccountId;
+  final pulumi.Input<String?>? awsAccountId,
+
   /// List of IP addresses of DNS resolver endpoints for the VPC connection.
-  final pulumi.Input<List<String>?>? dnsResolvers;
+  final pulumi.Input<List<String>?>? dnsResolvers,
+
   /// Display name for the VPC connection.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// IAM role to associate with the VPC connection.
-  final pulumi.Input<String?>? roleArn;
+  final pulumi.Input<String?>? roleArn,
+
   /// List of security group IDs for the VPC connection.
-  final pulumi.Input<List<String>?>? securityGroupIds;
+  final pulumi.Input<List<String>?>? securityGroupIds,
+
   /// List of subnet IDs for the VPC connection.
-  final pulumi.Input<List<String>?>? subnetIds;
+  final pulumi.Input<List<String>?>? subnetIds,
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-  final pulumi.Input<VpcConnectionTimeouts?>? timeouts;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+  final pulumi.Input<VpcConnectionTimeouts?>? timeouts,
+
   /// ID of the VPC connection.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? vpcConnectionId;
-
-  /// Creates a new [VpcConnectionState].
-  /// [arn] ARN of the VPC connection.
-  /// [availabilityStatus] Availability status of the VPC connection. Valid values are `AVAILABLE`, `UNAVAILABLE` or `PARTIALLY_AVAILABLE`.
-  /// [awsAccountId] AWS account ID. Defaults to automatically determined account ID of the Terraform AWS provider.
-  /// [dnsResolvers] List of IP addresses of DNS resolver endpoints for the VPC connection.
-  /// [name] Display name for the VPC connection.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [roleArn] IAM role to associate with the VPC connection.
-  /// [securityGroupIds] List of security group IDs for the VPC connection.
-  /// [subnetIds] List of subnet IDs for the VPC connection.
-  /// [tags] Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [timeouts] Optional.
-  /// [vpcConnectionId] ID of the VPC connection.
-  const VpcConnectionState({
-    this.arn,
-    this.availabilityStatus,
-    this.awsAccountId,
-    this.dnsResolvers,
-    this.name,
-    this.region,
-    this.roleArn,
-    this.securityGroupIds,
-    this.subnetIds,
-    this.tags,
-    this.tagsAll,
-    this.timeouts,
-    this.vpcConnectionId,
-  });
-
+  final pulumi.Input<String?>? vpcConnectionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -76,26 +58,57 @@ class VpcConnectionState {
       'subnetIds': ?subnetIds,
       'tags': ?tags,
       'tagsAll': ?tagsAll,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<VpcConnectionTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            VpcConnectionTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
       'vpcConnectionId': ?vpcConnectionId,
     };
   }
 
-  factory VpcConnectionState.fromMap(Map<String, dynamic> map) {
-    return VpcConnectionState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      availabilityStatus: (() { final guardedValue = map['availabilityStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      awsAccountId: (() { final guardedValue = map['awsAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dnsResolvers: (() { final guardedValue = map['dnsResolvers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityGroupIds: (() { final guardedValue = map['securityGroupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subnetIds: (() { final guardedValue = map['subnetIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(VpcConnectionTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      vpcConnectionId: (() { final guardedValue = map['vpcConnectionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      availabilityStatus: pulumi.decodeOptionalInput(
+        map['availabilityStatus'],
+        pulumi.decodeString,
+      ),
+      awsAccountId: pulumi.decodeOptionalInput(
+        map['awsAccountId'],
+        pulumi.decodeString,
+      ),
+      dnsResolvers: pulumi.decodeOptionalInput(
+        map['dnsResolvers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeOptionalInput(map['roleArn'], pulumi.decodeString),
+      securityGroupIds: pulumi.decodeOptionalInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeOptionalInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        VpcConnectionTimeouts.fromMap,
+      ),
+      vpcConnectionId: pulumi.decodeOptionalInput(
+        map['vpcConnectionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

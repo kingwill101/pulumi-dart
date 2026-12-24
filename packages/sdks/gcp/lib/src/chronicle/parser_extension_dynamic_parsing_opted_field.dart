@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ParserExtensionDynamicParsingOptedField {
+class const ParserExtensionDynamicParsingOptedField({
   /// Path of the log field.
-  final pulumi.Input<String?>? path;
+  final pulumi.Input<String?>? path,
+
   /// Sample value of the log field.
-  final pulumi.Input<String?>? sampleValue;
-
-  /// Creates a new [ParserExtensionDynamicParsingOptedField].
-  /// [path] Path of the log field.
-  /// [sampleValue] Sample value of the log field.
-  const ParserExtensionDynamicParsingOptedField({
-    this.path,
-    this.sampleValue,
-  });
-
+  final pulumi.Input<String?>? sampleValue,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': ?path,
-      'sampleValue': ?sampleValue,
-    };
+    return <String, dynamic>{'path': ?path, 'sampleValue': ?sampleValue};
   }
 
-  factory ParserExtensionDynamicParsingOptedField.fromMap(Map<String, dynamic> map) {
-    return ParserExtensionDynamicParsingOptedField(
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sampleValue: (() { final guardedValue = map['sampleValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      sampleValue: pulumi.decodeOptionalInput(
+        map['sampleValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

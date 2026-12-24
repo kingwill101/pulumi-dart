@@ -1,41 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_versions_version.dart';
 
 /// Result data returned by getVersions.
-class GetVersionsResult {
-  final String? filter;
+class const GetVersionsResult({
+  final String? filter,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? location;
-  final String? packageName;
-  final String? project;
-  final String? repositoryId;
+  final String? id,
+  final String? location,
+  final String? packageName,
+  final String? project,
+  final String? repositoryId,
+
   /// A list of all retrieved Artifact Registry versions. Structure is defined below.
-  final List<GetVersionsVersion>? versions;
-  final String? view;
-
-  /// Creates a new [GetVersionsResult].
-  /// [filter] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [location] Optional.
-  /// [packageName] Optional.
-  /// [project] Optional.
-  /// [repositoryId] Optional.
-  /// [versions] A list of all retrieved Artifact Registry versions. Structure is defined below.
-  /// [view] Optional.
-  const GetVersionsResult({
-    this.filter,
-    this.id,
-    this.location,
-    this.packageName,
-    this.project,
-    this.repositoryId,
-    this.versions,
-    this.view,
-  });
-
+  final List<GetVersionsVersion>? versions,
+  final String? view,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filter': ?filter,
@@ -44,21 +27,37 @@ class GetVersionsResult {
       'packageName': ?packageName,
       'project': ?project,
       'repositoryId': ?repositoryId,
-      'versions': ?(() { final guardedValue = versions; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetVersionsVersion, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'versions': ?switch (versions) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetVersionsVersion, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'view': ?view,
     };
   }
 
-  factory GetVersionsResult.fromMap(Map<String, dynamic> map) {
-    return GetVersionsResult(
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      packageName: (() { final guardedValue = map['packageName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      repositoryId: (() { final guardedValue = map['repositoryId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      versions: (() { final guardedValue = map['versions']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetVersionsVersion>(guardedValue, (value) => GetVersionsVersion.fromMap((value as Map).cast<String, dynamic>())); })(),
-      view: (() { final guardedValue = map['view']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filter: pulumi.decodeOptional(map['filter'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      packageName: pulumi.decodeOptional(
+        map['packageName'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
+      repositoryId: pulumi.decodeOptional(
+        map['repositoryId'],
+        pulumi.decodeString,
+      ),
+      versions: pulumi.decodeOptional(
+        map['versions'],
+        (value) => pulumi.decodeObjectList(value, GetVersionsVersion.fromMap),
+      ),
+      view: pulumi.decodeOptional(map['view'], pulumi.decodeString),
     );
   }
 }

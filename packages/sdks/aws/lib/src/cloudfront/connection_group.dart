@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection_group_args.dart';
 import 'connection_group_state.dart';
 import 'connection_group_timeouts.dart';
@@ -137,26 +138,37 @@ import 'connection_group_timeouts.dart';
 class ConnectionGroup extends pulumi.CustomResource {
   /// ID of the associated Anycast IP List. `ipv6Enabled` must not be set to `true` in order to set this argument
   late final pulumi.Output<String?> anycastIpListId;
+
   /// ARN of the connection group.
   late final pulumi.Output<String> arn;
+
   /// Whether the connection group is enabled. Default is `true`.
   late final pulumi.Output<bool> enabled;
+
   /// Current version of the connection group.
   late final pulumi.Output<String> etag;
+
   /// Whether IPv6 is enabled for the connection group. Default is `false`.
   late final pulumi.Output<bool> ipv6Enabled;
+
   /// Whether the connection group is the default connection group for the distribution tenants.
   late final pulumi.Output<bool> isDefault;
+
   /// Date and time when the connection group was last modified.
   late final pulumi.Output<String> lastModifiedTime;
+
   /// Name of the connection group.
   late final pulumi.Output<String> name;
+
   /// The routing endpoint (also known as the DNS name) that is assigned to the connection group, such as d111111abcdef8.cloudfront.net.
   late final pulumi.Output<String> routingEndpoint;
+
   /// Current status of the connection group.
   late final pulumi.Output<String> status;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<ConnectionGroupTimeouts?> timeouts;
@@ -171,11 +183,11 @@ class ConnectionGroup extends pulumi.CustomResource {
     ConnectionGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/connectionGroup:ConnectionGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudfront/connectionGroup:ConnectionGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     anycastIpListId = registerOutput<String?>('anycastIpListId');
     arn = registerOutput<String>('arn');
     enabled = registerOutput<bool>('enabled');
@@ -186,9 +198,25 @@ class ConnectionGroup extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     routingEndpoint = registerOutput<String>('routingEndpoint');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ConnectionGroupTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionGroupTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ConnectionGroupTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionGroupTimeouts.fromMap),
+    );
     waitForDeployment = registerOutput<bool>('waitForDeployment');
   }
 
@@ -211,11 +239,11 @@ class ConnectionGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/connectionGroup:ConnectionGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudfront/connectionGroup:ConnectionGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     anycastIpListId = registerOutput<String?>('anycastIpListId');
     arn = registerOutput<String>('arn');
     enabled = registerOutput<bool>('enabled');
@@ -226,9 +254,25 @@ class ConnectionGroup extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     routingEndpoint = registerOutput<String>('routingEndpoint');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ConnectionGroupTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionGroupTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ConnectionGroupTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionGroupTimeouts.fromMap),
+    );
     waitForDeployment = registerOutput<bool>('waitForDeployment');
   }
 
@@ -248,12 +292,28 @@ class ConnectionGroup extends pulumi.CustomResource {
     ipv6Enabled = registerOutput<bool>('ipv6Enabled');
     isDefault = registerOutput<bool>('isDefault');
     lastModifiedTime = registerOutput<String>('lastModifiedTime');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     routingEndpoint = registerOutput<String>('routingEndpoint');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ConnectionGroupTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionGroupTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ConnectionGroupTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionGroupTimeouts.fromMap),
+    );
     waitForDeployment = registerOutput<bool>('waitForDeployment');
   }
 }

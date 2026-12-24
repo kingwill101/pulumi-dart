@@ -1,91 +1,123 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'activity_dependency.dart';
 import 'secure_input_output_policy.dart';
 import 'user_property.dart';
 
 /// Set value for a Variable.
-class SetVariableActivity {
+class const SetVariableActivity({
   /// Activity depends on condition.
-  final pulumi.Input<List<ActivityDependency>?>? dependsOn;
+  final pulumi.Input<List<ActivityDependency>?>? dependsOn,
+
   /// Activity description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Activity name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Status result of the activity when the state is set to Inactive. This is an optional property and if not provided when the activity is inactive, the status will be Succeeded by default.
-  final pulumi.Input<dynamic>? onInactiveMarkAs;
+  final pulumi.Input<dynamic>? onInactiveMarkAs,
+
   /// Activity policy.
-  final pulumi.Input<SecureInputOutputPolicy?>? policy;
+  final pulumi.Input<SecureInputOutputPolicy?>? policy,
+
   /// If set to true, it sets the pipeline run return value.
-  final pulumi.Input<bool?>? setSystemVariable;
+  final pulumi.Input<bool?>? setSystemVariable,
+
   /// Activity state. This is an optional property and if not provided, the state will be Active by default.
-  final pulumi.Input<dynamic>? state;
+  final pulumi.Input<dynamic>? state,
+
   /// Type of activity.
   /// Expected value is 'SetVariable'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Activity user properties.
-  final pulumi.Input<List<UserProperty>?>? userProperties;
+  final pulumi.Input<List<UserProperty>?>? userProperties,
+
   /// Value to be set. Could be a static value or Expression.
-  final pulumi.Input<dynamic>? value;
+  final pulumi.Input<dynamic>? value,
+
   /// Name of the variable whose value needs to be set.
-  final pulumi.Input<String?>? variableName;
-
-  /// Creates a new [SetVariableActivity].
-  /// [dependsOn] Activity depends on condition.
-  /// [description] Activity description.
-  /// [name] Activity name.
-  /// [onInactiveMarkAs] Status result of the activity when the state is set to Inactive. This is an optional property and if not provided when the activity is inactive, the status will be Succeeded by default.
-  /// [policy] Activity policy.
-  /// [setSystemVariable] If set to true, it sets the pipeline run return value.
-  /// [state] Activity state. This is an optional property and if not provided, the state will be Active by default.
-  /// [type] Type of activity.
-  /// [userProperties] Activity user properties.
-  /// [value] Value to be set. Could be a static value or Expression.
-  /// [variableName] Name of the variable whose value needs to be set.
-  const SetVariableActivity({
-    this.dependsOn,
-    this.description,
-    required this.name,
-    this.onInactiveMarkAs,
-    this.policy,
-    this.setSystemVariable,
-    this.state,
-    required this.type,
-    this.userProperties,
-    this.value,
-    this.variableName,
-  });
-
+  final pulumi.Input<String?>? variableName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dependsOn': ?pulumi.Input.mapOptionalInputValue<List<ActivityDependency>, List<Map<String, dynamic>>>(dependsOn, (value) => pulumi.Input.encodeList<ActivityDependency, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'dependsOn':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ActivityDependency>,
+            List<Map<String, dynamic>>
+          >(
+            dependsOn,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ActivityDependency,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'description': ?description,
       'name': name,
       'onInactiveMarkAs': ?onInactiveMarkAs,
-      'policy': ?pulumi.Input.mapOptionalInputValue<SecureInputOutputPolicy, Map<String, dynamic>>(policy, (value) => value.toMap()),
+      'policy':
+          ?pulumi.Input.mapOptionalInputValue<
+            SecureInputOutputPolicy,
+            Map<String, dynamic>
+          >(policy, (value) => value.toMap()),
       'setSystemVariable': ?setSystemVariable,
       'state': ?state,
       'type': type,
-      'userProperties': ?pulumi.Input.mapOptionalInputValue<List<UserProperty>, List<Map<String, dynamic>>>(userProperties, (value) => pulumi.Input.encodeList<UserProperty, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'userProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<UserProperty>,
+            List<Map<String, dynamic>>
+          >(
+            userProperties,
+            (value) =>
+                pulumi.Input.encodeList<UserProperty, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'value': ?value,
       'variableName': ?variableName,
     };
   }
 
-  factory SetVariableActivity.fromMap(Map<String, dynamic> map) {
-    return SetVariableActivity(
-      dependsOn: (() { final guardedValue = map['dependsOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ActivityDependency>(guardedValue, (value) => ActivityDependency.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      onInactiveMarkAs: (() { final guardedValue = map['onInactiveMarkAs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      policy: (() { final guardedValue = map['policy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SecureInputOutputPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      setSystemVariable: (() { final guardedValue = map['setSystemVariable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      userProperties: (() { final guardedValue = map['userProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<UserProperty>(guardedValue, (value) => UserProperty.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      variableName: (() { final guardedValue = map['variableName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dependsOn: pulumi.decodeOptionalInput(
+        map['dependsOn'],
+        (value) => pulumi.decodeObjectList(value, ActivityDependency.fromMap),
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      onInactiveMarkAs: pulumi.decodeOptionalInput(
+        map['onInactiveMarkAs'],
+        (value) => value,
+      ),
+      policy: pulumi.decodeOptionalObjectInput(
+        map['policy'],
+        SecureInputOutputPolicy.fromMap,
+      ),
+      setSystemVariable: pulumi.decodeOptionalInput(
+        map['setSystemVariable'],
+        pulumi.decodeBool,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], (value) => value),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      userProperties: pulumi.decodeOptionalInput(
+        map['userProperties'],
+        (value) => pulumi.decodeObjectList(value, UserProperty.fromMap),
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], (value) => value),
+      variableName: pulumi.decodeOptionalInput(
+        map['variableName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

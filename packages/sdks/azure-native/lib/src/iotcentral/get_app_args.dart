@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApp.
 /// {@endtemplate}
 /// {@macro pulumi_iotcentral_get_app_args_doc}
-class GetAppArgs {
+class const GetAppArgs({
   /// The name of the resource group that contains the IoT Central application.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The ARM resource name of the IoT Central application.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetAppArgs].
-  /// [resourceGroupName] The name of the resource group that contains the IoT Central application.
-  /// [resourceName] The ARM resource name of the IoT Central application.
-  const GetAppArgs({
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetAppArgs {
     };
   }
 
-  factory GetAppArgs.fromMap(Map<String, dynamic> map) {
-    return GetAppArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

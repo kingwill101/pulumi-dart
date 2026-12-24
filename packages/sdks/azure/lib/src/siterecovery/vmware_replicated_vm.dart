@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vmware_replicated_vm_args.dart';
 import 'vmware_replicated_vm_managed_disk.dart';
 import 'vmware_replicated_vm_network_interface.dart';
@@ -642,6 +643,7 @@ import 'vmware_replicated_vm_state.dart';
 class VmwareReplicatedVm extends pulumi.CustomResource {
   /// The name of VMWare appliance which handles the replication. Changing this forces a new resource to be created.
   late final pulumi.Output<String> applianceName;
+
   /// The ID of the stroage account that should be used for logging during replication.
   ///
   /// &gt; **Note:** Only standard types of storage accounts are allowed.
@@ -652,6 +654,7 @@ class VmwareReplicatedVm extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** When `defaultLogStorageAccountId` co-exist with `managedDisk`, the value of `defaultLogStorageAccountId` must be as same as `logStorageAccountId` of every `managedDisk` or it forces a new resource to be created.
   late final pulumi.Output<String?> defaultLogStorageAccountId;
+
   /// The type of storage account that should be used for recovery disks when a failover is done. Possible values are `Premium_LRS`, `PremiumV2_LRS`, `Premium_ZRS`, `Standard_LRS`, `StandardSSD_LRS`, `StandardSSD_ZRS` and `UltraSSD_LRS`.
   ///
   /// &gt; **Note:** Only one of `defaultRecoveryDiskType` or `managedDisk` must be specified.
@@ -660,52 +663,72 @@ class VmwareReplicatedVm extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** When `defaultRecoveryDiskType` co-exist with `managedDisk`, the value of `defaultRecoveryDiskType` must be as same as `targetDiskType` of every `managedDisk` or it forces a new resource to be created.
   late final pulumi.Output<String?> defaultRecoveryDiskType;
+
   /// The ID of the default Disk Encryption Set that should be used for the disks when a failover is done.
   ///
   /// &gt; **Note:** Changing `defaultTargetDiskEncryptionSetId` forces a new resource to be created. But removing it does not.
   ///
   /// &gt; **Note:** When `defaultTargetDiskEncryptionSetId` co-exist with `managedDisk`, the value of `defaultTargetDiskEncryptionSetId` must be as same as `targetDiskEncryptionSetId` of every `managedDisk` or it forces a new resource to be created.
   late final pulumi.Output<String?> defaultTargetDiskEncryptionSetId;
+
   /// The license type of the VM. Possible values are `NoLicenseType`, `NotSpecified` and `WindowsServer`. Defaults to `NotSpecified`.
   late final pulumi.Output<String?> licenseType;
+
   /// One or more `managedDisk` block as defined below. It's available only if mobility service is already installed on the source VM.
   ///
   /// &gt; **Note:** A replicated VM could be created without `managedDisk` block, once the block has been specified, changing it expect removing it forces a new resource to be created.
   late final pulumi.Output<List<VmwareReplicatedVmManagedDisk>?> managedDisks;
+
   /// Name of group in which all machines will replicate together and have shared crash consistent and app-consistent recovery points when failed over.
   late final pulumi.Output<String?> multiVmGroupName;
+
   /// The name of the replicated VM. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `networkInterface` block as defined below.
-  late final pulumi.Output<List<VmwareReplicatedVmNetworkInterface>?> networkInterfaces;
+  late final pulumi.Output<List<VmwareReplicatedVmNetworkInterface>?>
+  networkInterfaces;
+
   /// The name of the credential to access the source VM. Changing this forces a new resource to be created. More information about the credentials could be found [here](https://learn.microsoft.com/en-us/azure/site-recovery/deploy-vmware-azure-replication-appliance-modernized).
   late final pulumi.Output<String> physicalServerCredentialName;
+
   /// The ID of the policy to use for this replicated VM.
   late final pulumi.Output<String> recoveryReplicationPolicyId;
+
   /// The ID of the Recovery Services Vault where the replicated VM is created.
   late final pulumi.Output<String> recoveryVaultId;
+
   /// The name of the source VM in VMWare. Changing this forces a new resource to be created.
   late final pulumi.Output<String> sourceVmName;
+
   /// The ID of availability set that the new VM should belong to when a failover is done.
   late final pulumi.Output<String?> targetAvailabilitySetId;
+
   /// The ID of the storage account that should be used for boot diagnostics when a failover is done.
   late final pulumi.Output<String?> targetBootDiagnosticsStorageAccountId;
+
   /// The ID of network to use when a failover is done.
   ///
   /// &gt; **Note:** `targetNetworkId` is required when `networkInterface` is specified.
   late final pulumi.Output<String?> targetNetworkId;
+
   /// The ID of Proximity Placement Group the new VM should belong to when a failover is done.
   ///
   /// &gt; **Note:** Only one of `targetAvailabilitySetId` or `targetZone` can be specified.
   late final pulumi.Output<String?> targetProximityPlacementGroupId;
+
   /// The ID of resource group where the VM should be created when a failover is done.
   late final pulumi.Output<String> targetResourceGroupId;
+
   /// Name of the VM that should be created when a failover is done. Changing this forces a new resource to be created.
   late final pulumi.Output<String> targetVmName;
+
   /// Size of the VM that should be created when a failover is done, such as `Standard_F2`. If it's not specified, it will automatically be set by detecting the source VM size.
   late final pulumi.Output<String?> targetVmSize;
+
   /// Specifies the Availability Zone where the Failover VM should exist.
   late final pulumi.Output<String?> targetZone;
+
   /// The ID of network to use when a test failover is done.
   late final pulumi.Output<String?> testNetworkId;
 
@@ -718,28 +741,63 @@ class VmwareReplicatedVm extends pulumi.CustomResource {
     VmwareReplicatedVmArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:siterecovery/vmwareReplicatedVm:VmwareReplicatedVm',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:siterecovery/vmwareReplicatedVm:VmwareReplicatedVm',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     applianceName = registerOutput<String>('applianceName');
-    defaultLogStorageAccountId = registerOutput<String?>('defaultLogStorageAccountId');
-    defaultRecoveryDiskType = registerOutput<String?>('defaultRecoveryDiskType');
-    defaultTargetDiskEncryptionSetId = registerOutput<String?>('defaultTargetDiskEncryptionSetId');
+    defaultLogStorageAccountId = registerOutput<String?>(
+      'defaultLogStorageAccountId',
+    );
+    defaultRecoveryDiskType = registerOutput<String?>(
+      'defaultRecoveryDiskType',
+    );
+    defaultTargetDiskEncryptionSetId = registerOutput<String?>(
+      'defaultTargetDiskEncryptionSetId',
+    );
     licenseType = registerOutput<String?>('licenseType');
-    managedDisks = registerOutput<List<VmwareReplicatedVmManagedDisk>?>('managedDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VmwareReplicatedVmManagedDisk>(guardedValue, (value) => VmwareReplicatedVmManagedDisk.fromMap((value as Map).cast<String, dynamic>())); });
+    managedDisks = registerOutput<List<VmwareReplicatedVmManagedDisk>?>(
+      'managedDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VmwareReplicatedVmManagedDisk.fromMap,
+        ),
+      ),
+    );
     multiVmGroupName = registerOutput<String?>('multiVmGroupName');
     this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<VmwareReplicatedVmNetworkInterface>?>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VmwareReplicatedVmNetworkInterface>(guardedValue, (value) => VmwareReplicatedVmNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    physicalServerCredentialName = registerOutput<String>('physicalServerCredentialName');
-    recoveryReplicationPolicyId = registerOutput<String>('recoveryReplicationPolicyId');
+    networkInterfaces =
+        registerOutput<List<VmwareReplicatedVmNetworkInterface>?>(
+          'networkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VmwareReplicatedVmNetworkInterface.fromMap,
+            ),
+          ),
+        );
+    physicalServerCredentialName = registerOutput<String>(
+      'physicalServerCredentialName',
+    );
+    recoveryReplicationPolicyId = registerOutput<String>(
+      'recoveryReplicationPolicyId',
+    );
     recoveryVaultId = registerOutput<String>('recoveryVaultId');
     sourceVmName = registerOutput<String>('sourceVmName');
-    targetAvailabilitySetId = registerOutput<String?>('targetAvailabilitySetId');
-    targetBootDiagnosticsStorageAccountId = registerOutput<String?>('targetBootDiagnosticsStorageAccountId');
+    targetAvailabilitySetId = registerOutput<String?>(
+      'targetAvailabilitySetId',
+    );
+    targetBootDiagnosticsStorageAccountId = registerOutput<String?>(
+      'targetBootDiagnosticsStorageAccountId',
+    );
     targetNetworkId = registerOutput<String?>('targetNetworkId');
-    targetProximityPlacementGroupId = registerOutput<String?>('targetProximityPlacementGroupId');
+    targetProximityPlacementGroupId = registerOutput<String?>(
+      'targetProximityPlacementGroupId',
+    );
     targetResourceGroupId = registerOutput<String>('targetResourceGroupId');
     targetVmName = registerOutput<String>('targetVmName');
     targetVmSize = registerOutput<String?>('targetVmSize');
@@ -766,28 +824,63 @@ class VmwareReplicatedVm extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:siterecovery/vmwareReplicatedVm:VmwareReplicatedVm',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:siterecovery/vmwareReplicatedVm:VmwareReplicatedVm',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applianceName = registerOutput<String>('applianceName');
-    defaultLogStorageAccountId = registerOutput<String?>('defaultLogStorageAccountId');
-    defaultRecoveryDiskType = registerOutput<String?>('defaultRecoveryDiskType');
-    defaultTargetDiskEncryptionSetId = registerOutput<String?>('defaultTargetDiskEncryptionSetId');
+    defaultLogStorageAccountId = registerOutput<String?>(
+      'defaultLogStorageAccountId',
+    );
+    defaultRecoveryDiskType = registerOutput<String?>(
+      'defaultRecoveryDiskType',
+    );
+    defaultTargetDiskEncryptionSetId = registerOutput<String?>(
+      'defaultTargetDiskEncryptionSetId',
+    );
     licenseType = registerOutput<String?>('licenseType');
-    managedDisks = registerOutput<List<VmwareReplicatedVmManagedDisk>?>('managedDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VmwareReplicatedVmManagedDisk>(guardedValue, (value) => VmwareReplicatedVmManagedDisk.fromMap((value as Map).cast<String, dynamic>())); });
+    managedDisks = registerOutput<List<VmwareReplicatedVmManagedDisk>?>(
+      'managedDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VmwareReplicatedVmManagedDisk.fromMap,
+        ),
+      ),
+    );
     multiVmGroupName = registerOutput<String?>('multiVmGroupName');
     this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<VmwareReplicatedVmNetworkInterface>?>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VmwareReplicatedVmNetworkInterface>(guardedValue, (value) => VmwareReplicatedVmNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    physicalServerCredentialName = registerOutput<String>('physicalServerCredentialName');
-    recoveryReplicationPolicyId = registerOutput<String>('recoveryReplicationPolicyId');
+    networkInterfaces =
+        registerOutput<List<VmwareReplicatedVmNetworkInterface>?>(
+          'networkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VmwareReplicatedVmNetworkInterface.fromMap,
+            ),
+          ),
+        );
+    physicalServerCredentialName = registerOutput<String>(
+      'physicalServerCredentialName',
+    );
+    recoveryReplicationPolicyId = registerOutput<String>(
+      'recoveryReplicationPolicyId',
+    );
     recoveryVaultId = registerOutput<String>('recoveryVaultId');
     sourceVmName = registerOutput<String>('sourceVmName');
-    targetAvailabilitySetId = registerOutput<String?>('targetAvailabilitySetId');
-    targetBootDiagnosticsStorageAccountId = registerOutput<String?>('targetBootDiagnosticsStorageAccountId');
+    targetAvailabilitySetId = registerOutput<String?>(
+      'targetAvailabilitySetId',
+    );
+    targetBootDiagnosticsStorageAccountId = registerOutput<String?>(
+      'targetBootDiagnosticsStorageAccountId',
+    );
     targetNetworkId = registerOutput<String?>('targetNetworkId');
-    targetProximityPlacementGroupId = registerOutput<String?>('targetProximityPlacementGroupId');
+    targetProximityPlacementGroupId = registerOutput<String?>(
+      'targetProximityPlacementGroupId',
+    );
     targetResourceGroupId = registerOutput<String>('targetResourceGroupId');
     targetVmName = registerOutput<String>('targetVmName');
     targetVmSize = registerOutput<String?>('targetVmSize');
@@ -805,22 +898,57 @@ class VmwareReplicatedVm extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     applianceName = registerOutput<String>('applianceName');
-    defaultLogStorageAccountId = registerOutput<String?>('defaultLogStorageAccountId');
-    defaultRecoveryDiskType = registerOutput<String?>('defaultRecoveryDiskType');
-    defaultTargetDiskEncryptionSetId = registerOutput<String?>('defaultTargetDiskEncryptionSetId');
+    defaultLogStorageAccountId = registerOutput<String?>(
+      'defaultLogStorageAccountId',
+    );
+    defaultRecoveryDiskType = registerOutput<String?>(
+      'defaultRecoveryDiskType',
+    );
+    defaultTargetDiskEncryptionSetId = registerOutput<String?>(
+      'defaultTargetDiskEncryptionSetId',
+    );
     licenseType = registerOutput<String?>('licenseType');
-    managedDisks = registerOutput<List<VmwareReplicatedVmManagedDisk>?>('managedDisks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VmwareReplicatedVmManagedDisk>(guardedValue, (value) => VmwareReplicatedVmManagedDisk.fromMap((value as Map).cast<String, dynamic>())); });
+    managedDisks = registerOutput<List<VmwareReplicatedVmManagedDisk>?>(
+      'managedDisks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VmwareReplicatedVmManagedDisk.fromMap,
+        ),
+      ),
+    );
     multiVmGroupName = registerOutput<String?>('multiVmGroupName');
-    this.name = registerOutput<String>('name');
-    networkInterfaces = registerOutput<List<VmwareReplicatedVmNetworkInterface>?>('networkInterfaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VmwareReplicatedVmNetworkInterface>(guardedValue, (value) => VmwareReplicatedVmNetworkInterface.fromMap((value as Map).cast<String, dynamic>())); });
-    physicalServerCredentialName = registerOutput<String>('physicalServerCredentialName');
-    recoveryReplicationPolicyId = registerOutput<String>('recoveryReplicationPolicyId');
+    name = registerOutput<String>('name');
+    networkInterfaces =
+        registerOutput<List<VmwareReplicatedVmNetworkInterface>?>(
+          'networkInterfaces',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VmwareReplicatedVmNetworkInterface.fromMap,
+            ),
+          ),
+        );
+    physicalServerCredentialName = registerOutput<String>(
+      'physicalServerCredentialName',
+    );
+    recoveryReplicationPolicyId = registerOutput<String>(
+      'recoveryReplicationPolicyId',
+    );
     recoveryVaultId = registerOutput<String>('recoveryVaultId');
     sourceVmName = registerOutput<String>('sourceVmName');
-    targetAvailabilitySetId = registerOutput<String?>('targetAvailabilitySetId');
-    targetBootDiagnosticsStorageAccountId = registerOutput<String?>('targetBootDiagnosticsStorageAccountId');
+    targetAvailabilitySetId = registerOutput<String?>(
+      'targetAvailabilitySetId',
+    );
+    targetBootDiagnosticsStorageAccountId = registerOutput<String?>(
+      'targetBootDiagnosticsStorageAccountId',
+    );
     targetNetworkId = registerOutput<String?>('targetNetworkId');
-    targetProximityPlacementGroupId = registerOutput<String?>('targetProximityPlacementGroupId');
+    targetProximityPlacementGroupId = registerOutput<String?>(
+      'targetProximityPlacementGroupId',
+    );
     targetResourceGroupId = registerOutput<String>('targetResourceGroupId');
     targetVmName = registerOutput<String>('targetVmName');
     targetVmSize = registerOutput<String?>('targetVmSize');

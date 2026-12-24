@@ -3,29 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ExternalDocumentation allows referencing an external resource for extended documentation.
-class ExternalDocumentation {
-  final pulumi.Input<String?>? description;
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [ExternalDocumentation].
-  /// [description] Optional.
-  /// [url] Optional.
-  const ExternalDocumentation({
-    this.description,
-    this.url,
-  });
-
+class const ExternalDocumentation({
+  final pulumi.Input<String?>? description,
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': ?description,
-      'url': ?url,
-    };
+    return <String, dynamic>{'description': ?description, 'url': ?url};
   }
 
-  factory ExternalDocumentation.fromMap(Map<String, dynamic> map) {
-    return ExternalDocumentation(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

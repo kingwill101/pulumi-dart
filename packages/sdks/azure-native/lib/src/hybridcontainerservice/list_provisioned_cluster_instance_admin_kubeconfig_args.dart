@@ -6,25 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listProvisionedClusterInstanceAdminKubeconfig.
 /// {@endtemplate}
 /// {@macro pulumi_hybridcontainerservice_list_provisioned_cluster_instance_admin_kubeconfig_args_doc}
-class ListProvisionedClusterInstanceAdminKubeconfigArgs {
+class const ListProvisionedClusterInstanceAdminKubeconfigArgs({
   /// The fully qualified Azure Resource Manager identifier of the connected cluster resource.
-  final pulumi.Input<String> connectedClusterResourceUri;
-
-  /// Creates a new [ListProvisionedClusterInstanceAdminKubeconfigArgs].
-  /// [connectedClusterResourceUri] The fully qualified Azure Resource Manager identifier of the connected cluster resource.
-  const ListProvisionedClusterInstanceAdminKubeconfigArgs({
-    required this.connectedClusterResourceUri,
-  });
-
+  required final pulumi.Input<String> connectedClusterResourceUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectedClusterResourceUri': connectedClusterResourceUri,
     };
   }
 
-  factory ListProvisionedClusterInstanceAdminKubeconfigArgs.fromMap(Map<String, dynamic> map) {
-    return ListProvisionedClusterInstanceAdminKubeconfigArgs(
-      connectedClusterResourceUri: pulumi.Input.fromValue(map['connectedClusterResourceUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectedClusterResourceUri: pulumi.decodeInput(
+        map['connectedClusterResourceUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

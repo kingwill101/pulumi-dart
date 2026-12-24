@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'relay_args.dart';
 import 'relay_authentication.dart';
 import 'relay_state.dart';
@@ -420,24 +421,33 @@ import 'relay_state.dart';
 class Relay extends pulumi.CustomResource {
   /// ARN of the relay.
   late final pulumi.Output<String> arn;
+
   /// Authentication configuration for the relay. See `authentication` Block.
   late final pulumi.Output<RelayAuthentication?> authentication;
+
   /// Timestamp when the relay was created.
   late final pulumi.Output<String> createdTimestamp;
+
   /// Timestamp when the relay was last modified.
   late final pulumi.Output<String> lastModifiedTimestamp;
+
   /// Name of the relay.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Hostname of the SMTP server.
   late final pulumi.Output<String> serverName;
+
   /// Port of the SMTP server.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<int> serverPort;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -445,26 +455,39 @@ class Relay extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Relay]. {@macro pulumi_mailmanager_relay_relay_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Relay(
-    String name, {
-    RelayArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:mailmanager/relay:Relay',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Relay(String name, {RelayArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:mailmanager/relay:Relay',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    authentication = registerOutput<RelayAuthentication?>('authentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RelayAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authentication = registerOutput<RelayAuthentication?>(
+      'authentication',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RelayAuthentication.fromMap),
+    );
     createdTimestamp = registerOutput<String>('createdTimestamp');
     lastModifiedTimestamp = registerOutput<String>('lastModifiedTimestamp');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     serverName = registerOutput<String>('serverName');
     serverPort = registerOutput<int>('serverPort');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Relay] resource's state with the given [name] and [id].
@@ -486,21 +509,37 @@ class Relay extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:mailmanager/relay:Relay',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:mailmanager/relay:Relay',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    authentication = registerOutput<RelayAuthentication?>('authentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RelayAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authentication = registerOutput<RelayAuthentication?>(
+      'authentication',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RelayAuthentication.fromMap),
+    );
     createdTimestamp = registerOutput<String>('createdTimestamp');
     lastModifiedTimestamp = registerOutput<String>('lastModifiedTimestamp');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     serverName = registerOutput<String>('serverName');
     serverPort = registerOutput<int>('serverPort');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Relay] resource.
@@ -513,14 +552,30 @@ class Relay extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    authentication = registerOutput<RelayAuthentication?>('authentication', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RelayAuthentication.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authentication = registerOutput<RelayAuthentication?>(
+      'authentication',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RelayAuthentication.fromMap),
+    );
     createdTimestamp = registerOutput<String>('createdTimestamp');
     lastModifiedTimestamp = registerOutput<String>('lastModifiedTimestamp');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     serverName = registerOutput<String>('serverName');
     serverPort = registerOutput<int>('serverPort');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

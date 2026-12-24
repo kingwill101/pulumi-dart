@@ -3,37 +3,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the properties of a secret resource.
-class SecretResourcePropertiesResponse {
+class const SecretResourcePropertiesResponse({
   /// The type of the content stored in the secret value. The value of this property is opaque to Service Fabric. Once set, the value of this property cannot be changed.
-  final pulumi.Input<String?>? contentType;
+  final pulumi.Input<String?>? contentType,
+
   /// User readable description of the secret.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Describes the kind of secret.
   /// Expected value is 'SecretResourceProperties'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// State of the resource.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Status of the resource.
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Gives additional information about the current status of the secret.
-  final pulumi.Input<String> statusDetails;
-
-  /// Creates a new [SecretResourcePropertiesResponse].
-  /// [contentType] The type of the content stored in the secret value. The value of this property is opaque to Service Fabric. Once set, the value of this property cannot be changed.
-  /// [description] User readable description of the secret.
-  /// [kind] Describes the kind of secret.
-  /// [provisioningState] State of the resource.
-  /// [status] Status of the resource.
-  /// [statusDetails] Gives additional information about the current status of the secret.
-  const SecretResourcePropertiesResponse({
-    this.contentType,
-    this.description,
-    required this.kind,
-    required this.provisioningState,
-    required this.status,
-    required this.statusDetails,
-  });
-
+  required final pulumi.Input<String> statusDetails,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contentType': ?contentType,
@@ -45,14 +34,26 @@ class SecretResourcePropertiesResponse {
     };
   }
 
-  factory SecretResourcePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SecretResourcePropertiesResponse(
-      contentType: (() { final guardedValue = map['contentType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      statusDetails: pulumi.Input.fromValue(map['statusDetails'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contentType: pulumi.decodeOptionalInput(
+        map['contentType'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      statusDetails: pulumi.decodeInput(
+        map['statusDetails'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

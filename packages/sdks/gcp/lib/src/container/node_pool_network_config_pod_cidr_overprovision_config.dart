@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NodePoolNetworkConfigPodCidrOverprovisionConfig {
+class const NodePoolNetworkConfigPodCidrOverprovisionConfig({
   /// Whether pod cidr overprovision is disabled.
-  final pulumi.Input<bool> disabled;
-
-  /// Creates a new [NodePoolNetworkConfigPodCidrOverprovisionConfig].
-  /// [disabled] Whether pod cidr overprovision is disabled.
-  const NodePoolNetworkConfigPodCidrOverprovisionConfig({
-    required this.disabled,
-  });
-
+  required final pulumi.Input<bool> disabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'disabled': disabled,
-    };
+    return <String, dynamic>{'disabled': disabled};
   }
 
-  factory NodePoolNetworkConfigPodCidrOverprovisionConfig.fromMap(Map<String, dynamic> map) {
-    return NodePoolNetworkConfigPodCidrOverprovisionConfig(
-      disabled: pulumi.Input.fromValue(map['disabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      disabled: pulumi.decodeInput(map['disabled'], pulumi.decodeBool),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Scope of the assessment.
-class Scope {
+class const Scope({
   /// The ARG query.
-  final pulumi.Input<String?>? azureResourceGraphQuery;
+  final pulumi.Input<String?>? azureResourceGraphQuery,
+
   /// The scope type
-  final pulumi.Input<dynamic>? scopeType;
+  final pulumi.Input<dynamic>? scopeType,
+
   /// The server group arm id.
-  final pulumi.Input<String?>? serverGroupId;
-
-  /// Creates a new [Scope].
-  /// [azureResourceGraphQuery] The ARG query.
-  /// [scopeType] The scope type
-  /// [serverGroupId] The server group arm id.
-  const Scope({
-    this.azureResourceGraphQuery,
-    this.scopeType,
-    this.serverGroupId,
-  });
-
+  final pulumi.Input<String?>? serverGroupId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureResourceGraphQuery': ?azureResourceGraphQuery,
@@ -29,11 +21,17 @@ class Scope {
     };
   }
 
-  factory Scope.fromMap(Map<String, dynamic> map) {
-    return Scope(
-      azureResourceGraphQuery: (() { final guardedValue = map['azureResourceGraphQuery']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scopeType: (() { final guardedValue = map['scopeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      serverGroupId: (() { final guardedValue = map['serverGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureResourceGraphQuery: pulumi.decodeOptionalInput(
+        map['azureResourceGraphQuery'],
+        pulumi.decodeString,
+      ),
+      scopeType: pulumi.decodeOptionalInput(map['scopeType'], (value) => value),
+      serverGroupId: pulumi.decodeOptionalInput(
+        map['serverGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

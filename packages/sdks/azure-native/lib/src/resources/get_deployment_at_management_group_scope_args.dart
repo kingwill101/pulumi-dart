@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeploymentAtManagementGroupScope.
 /// {@endtemplate}
 /// {@macro pulumi_resources_get_deployment_at_management_group_scope_args_doc}
-class GetDeploymentAtManagementGroupScopeArgs {
+class const GetDeploymentAtManagementGroupScopeArgs({
   /// The name of the deployment.
-  final pulumi.Input<String> deploymentName;
+  required final pulumi.Input<String> deploymentName,
+
   /// The management group ID.
-  final pulumi.Input<String> groupId;
-
-  /// Creates a new [GetDeploymentAtManagementGroupScopeArgs].
-  /// [deploymentName] The name of the deployment.
-  /// [groupId] The management group ID.
-  const GetDeploymentAtManagementGroupScopeArgs({
-    required this.deploymentName,
-    required this.groupId,
-  });
-
+  required final pulumi.Input<String> groupId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deploymentName': deploymentName,
@@ -27,10 +20,13 @@ class GetDeploymentAtManagementGroupScopeArgs {
     };
   }
 
-  factory GetDeploymentAtManagementGroupScopeArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentAtManagementGroupScopeArgs(
-      deploymentName: pulumi.Input.fromValue(map['deploymentName'] as String),
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentName: pulumi.decodeInput(
+        map['deploymentName'],
+        pulumi.decodeString,
+      ),
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
     );
   }
 }

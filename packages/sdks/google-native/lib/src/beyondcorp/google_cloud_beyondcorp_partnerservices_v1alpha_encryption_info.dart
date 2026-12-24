@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Message contains the JWT encryption information for the proxy server.
-class GoogleCloudBeyondcorpPartnerservicesV1alphaEncryptionInfo {
+class const GoogleCloudBeyondcorpPartnerservicesV1alphaEncryptionInfo({
   /// Optional. Service Account for encryption key.
-  final pulumi.Input<String?>? encryptionSaEmail;
+  final pulumi.Input<String?>? encryptionSaEmail,
+
   /// Optional. JWK in string.
-  final pulumi.Input<String?>? jwk;
-
-  /// Creates a new [GoogleCloudBeyondcorpPartnerservicesV1alphaEncryptionInfo].
-  /// [encryptionSaEmail] Optional. Service Account for encryption key.
-  /// [jwk] Optional. JWK in string.
-  const GoogleCloudBeyondcorpPartnerservicesV1alphaEncryptionInfo({
-    this.encryptionSaEmail,
-    this.jwk,
-  });
-
+  final pulumi.Input<String?>? jwk,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encryptionSaEmail': ?encryptionSaEmail,
@@ -24,10 +17,13 @@ class GoogleCloudBeyondcorpPartnerservicesV1alphaEncryptionInfo {
     };
   }
 
-  factory GoogleCloudBeyondcorpPartnerservicesV1alphaEncryptionInfo.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudBeyondcorpPartnerservicesV1alphaEncryptionInfo(
-      encryptionSaEmail: (() { final guardedValue = map['encryptionSaEmail']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      jwk: (() { final guardedValue = map['jwk']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encryptionSaEmail: pulumi.decodeOptionalInput(
+        map['encryptionSaEmail'],
+        pulumi.decodeString,
+      ),
+      jwk: pulumi.decodeOptionalInput(map['jwk'], pulumi.decodeString),
     );
   }
 }

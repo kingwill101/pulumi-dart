@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_args.dart';
 import 'environment_last_updated.dart';
 import 'environment_logging_configuration.dart';
@@ -805,74 +806,111 @@ import 'environment_state.dart';
 class Environment extends pulumi.CustomResource {
   /// Airflow override options. Check the [Official documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-env-variables.html#configuring-env-variables-reference) for all possible configuration options.
   late final pulumi.Output<Map<String, String>?> airflowConfigurationOptions;
+
   /// Airflow version of your environment, will be set by default to the latest version that MWAA supports. Changing to a new major version forces a new resource unless the current version is `2.11.0` or later, in which case the environment is upgraded in place. See [Changing the Apache Airflow version](https://docs.aws.amazon.com/mwaa/latest/userguide/upgrading-environment.html).
   late final pulumi.Output<String> airflowVersion;
+
   /// ARN of the MWAA Environment.
   late final pulumi.Output<String> arn;
+
   /// Date and time the environment was last updated.
   late final pulumi.Output<String> createdAt;
+
   /// Relative path to the DAG folder on your Amazon S3 storage bucket. For example, dags. For more information, see [Importing DAGs on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import.html).
   late final pulumi.Output<String> dagS3Path;
+
   /// VPC endpoint for the environment's Amazon RDS database.
   late final pulumi.Output<String> databaseVpcEndpointService;
+
   /// Whether the VPC endpoints configured for the environment are created and managed by the customer or by AWS. If set to `SERVICE`, Amazon MWAA will create and manage the required VPC endpoints in your VPC. If set to `CUSTOMER`, you must create, and manage, the VPC endpoints for your VPC. Defaults to `SERVICE` if not set.
   late final pulumi.Output<String> endpointManagement;
+
   /// Environment class for the cluster. Possible options are `mw1.micro`, `mw1.small`, `mw1.medium`, `mw1.large`. Will be set by default to `mw1.small`. Please check the [AWS Pricing](https://aws.amazon.com/de/managed-workflows-for-apache-airflow/pricing/) for more information about the environment classes.
   late final pulumi.Output<String> environmentClass;
+
   /// ARN of the task execution role that the Amazon MWAA and its environment can assume. Check the [official AWS documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-create-role.html) for the detailed role specification.
   late final pulumi.Output<String> executionRoleArn;
+
   /// ARN of your KMS key that you want to use for encryption. Will be set to the ARN of the managed KMS key `aws/airflow` by default. Please check the [Official Documentation](https://docs.aws.amazon.com/mwaa/latest/userguide/custom-keys-certs.html) for more information.
   late final pulumi.Output<String?> kmsKey;
+
   /// Information about the last update of the environment. See `lastUpdated` Block for details.
   late final pulumi.Output<List<EnvironmentLastUpdated>> lastUpdateds;
+
   /// Apache Airflow logs you want to send to Amazon CloudWatch Logs. See `loggingConfiguration` Block for details.
-  late final pulumi.Output<EnvironmentLoggingConfiguration> loggingConfiguration;
+  late final pulumi.Output<EnvironmentLoggingConfiguration>
+  loggingConfiguration;
+
   /// Maximum number of web servers that you want to run in your environment. Value need to be between `2` and `5` if `environmentClass` is not `mw1.micro`, `1` otherwise.
   late final pulumi.Output<int> maxWebservers;
+
   /// Maximum number of workers that can be automatically scaled up. Value need to be between `1` and `25`. Will be `10` by default.
   late final pulumi.Output<int> maxWorkers;
+
   /// Minimum number of web servers that you want to run in your environment. Value need to be between `2` and `5` if `environmentClass` is not `mw1.micro`, `1` otherwise.
   late final pulumi.Output<int> minWebservers;
+
   /// Minimum number of workers that you want to run in your environment. Will be `1` by default.
   late final pulumi.Output<int> minWorkers;
+
   /// Name of the Apache Airflow Environment.
   late final pulumi.Output<String> name;
+
   /// Network configuration for your Apache Airflow Environment. This includes two private subnets as well as security groups for the Airflow environment. Each subnet requires internet connection, otherwise the deployment will fail. See `networkConfiguration` Block for details.
-  late final pulumi.Output<EnvironmentNetworkConfiguration> networkConfiguration;
+  late final pulumi.Output<EnvironmentNetworkConfiguration>
+  networkConfiguration;
+
   /// Version of the plugins.zip file you want to use.
   late final pulumi.Output<String> pluginsS3ObjectVersion;
+
   /// Relative path to the plugins.zip file on your Amazon S3 storage bucket. For example, plugins.zip. If a relative path is provided in the request, then pluginsS3ObjectVersion is required. For more information, see [Importing DAGs on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import.html).
   late final pulumi.Output<String?> pluginsS3Path;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Version of the requirements.txt file you want to use.
   late final pulumi.Output<String> requirementsS3ObjectVersion;
+
   /// Relative path to the requirements.txt file on your Amazon S3 storage bucket. For example, requirements.txt. If a relative path is provided in the request, then requirementsS3ObjectVersion is required. For more information, see [Importing DAGs on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-import.html).
   late final pulumi.Output<String?> requirementsS3Path;
+
   /// Number of schedulers that you want to run in your environment. v2.0.2 and above accepts `2` - `5`, default `2`. v1.10.12 accepts `1`.
   late final pulumi.Output<int> schedulers;
+
   /// Service Role ARN of the Amazon MWAA Environment.
   late final pulumi.Output<String> serviceRoleArn;
+
   /// ARN of your Amazon S3 storage bucket. For example, arn:aws:s3:::airflow-mybucketname.
   late final pulumi.Output<String> sourceBucketArn;
+
   /// Version of the startup shell script you want to use. You must specify the version ID that Amazon S3 assigns to the file every time you update the script.
   late final pulumi.Output<String> startupScriptS3ObjectVersion;
+
   /// Relative path to the script hosted in your bucket. The script runs as your environment starts before starting the Apache Airflow process. Use this script to install dependencies, modify configuration options, and set environment variables. See [Using a startup script](https://docs.aws.amazon.com/mwaa/latest/userguide/using-startup-script.html). Supported for environment versions 2.x and later.
   late final pulumi.Output<String?> startupScriptS3Path;
+
   /// Status of the last update.
   late final pulumi.Output<String> status;
+
   /// Map of resource tags to associate with the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Whether the webserver should be accessible over the internet or via your specified VPC. Possible options: `PRIVATE_ONLY` (default), `PUBLIC_ONLY` and `PUBLIC_AND_PRIVATE`.
   late final pulumi.Output<String> webserverAccessMode;
+
   /// Webserver URL of the MWAA Environment.
   late final pulumi.Output<String> webserverUrl;
+
   /// VPC endpoint for the environment's web server.
   late final pulumi.Output<String> webserverVpcEndpointService;
+
   /// Start date for the weekly maintenance window.
   late final pulumi.Output<String> weeklyMaintenanceWindowStart;
+
   /// Worker replacement strategy. Valid values: `FORCED`, `GRACEFUL`.
   late final pulumi.Output<String> workerReplacementStrategy;
 
@@ -885,48 +923,98 @@ class Environment extends pulumi.CustomResource {
     EnvironmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:mwaa/environment:Environment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['airflowConfigurationOptions'],
-        ) {
-    airflowConfigurationOptions = registerOutput<Map<String, String>?>('airflowConfigurationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+         'aws:mwaa/environment:Environment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['airflowConfigurationOptions'],
+       ) {
+    airflowConfigurationOptions = registerOutput<Map<String, String>?>(
+      'airflowConfigurationOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     airflowVersion = registerOutput<String>('airflowVersion');
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
     dagS3Path = registerOutput<String>('dagS3Path');
-    databaseVpcEndpointService = registerOutput<String>('databaseVpcEndpointService');
+    databaseVpcEndpointService = registerOutput<String>(
+      'databaseVpcEndpointService',
+    );
     endpointManagement = registerOutput<String>('endpointManagement');
     environmentClass = registerOutput<String>('environmentClass');
     executionRoleArn = registerOutput<String>('executionRoleArn');
     kmsKey = registerOutput<String?>('kmsKey');
-    lastUpdateds = registerOutput<List<EnvironmentLastUpdated>>('lastUpdateds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentLastUpdated>(guardedValue, (value) => EnvironmentLastUpdated.fromMap((value as Map).cast<String, dynamic>())); });
-    loggingConfiguration = registerOutput<EnvironmentLoggingConfiguration>('loggingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentLoggingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lastUpdateds = registerOutput<List<EnvironmentLastUpdated>>(
+      'lastUpdateds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentLastUpdated.fromMap),
+      ),
+    );
+    loggingConfiguration = registerOutput<EnvironmentLoggingConfiguration>(
+      'loggingConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentLoggingConfiguration.fromMap,
+      ),
+    );
     maxWebservers = registerOutput<int>('maxWebservers');
     maxWorkers = registerOutput<int>('maxWorkers');
     minWebservers = registerOutput<int>('minWebservers');
     minWorkers = registerOutput<int>('minWorkers');
     this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<EnvironmentNetworkConfiguration>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfiguration = registerOutput<EnvironmentNetworkConfiguration>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentNetworkConfiguration.fromMap,
+      ),
+    );
     pluginsS3ObjectVersion = registerOutput<String>('pluginsS3ObjectVersion');
     pluginsS3Path = registerOutput<String?>('pluginsS3Path');
     region = registerOutput<String>('region');
-    requirementsS3ObjectVersion = registerOutput<String>('requirementsS3ObjectVersion');
+    requirementsS3ObjectVersion = registerOutput<String>(
+      'requirementsS3ObjectVersion',
+    );
     requirementsS3Path = registerOutput<String?>('requirementsS3Path');
     schedulers = registerOutput<int>('schedulers');
     serviceRoleArn = registerOutput<String>('serviceRoleArn');
     sourceBucketArn = registerOutput<String>('sourceBucketArn');
-    startupScriptS3ObjectVersion = registerOutput<String>('startupScriptS3ObjectVersion');
+    startupScriptS3ObjectVersion = registerOutput<String>(
+      'startupScriptS3ObjectVersion',
+    );
     startupScriptS3Path = registerOutput<String?>('startupScriptS3Path');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     webserverAccessMode = registerOutput<String>('webserverAccessMode');
     webserverUrl = registerOutput<String>('webserverUrl');
-    webserverVpcEndpointService = registerOutput<String>('webserverVpcEndpointService');
-    weeklyMaintenanceWindowStart = registerOutput<String>('weeklyMaintenanceWindowStart');
-    workerReplacementStrategy = registerOutput<String>('workerReplacementStrategy');
+    webserverVpcEndpointService = registerOutput<String>(
+      'webserverVpcEndpointService',
+    );
+    weeklyMaintenanceWindowStart = registerOutput<String>(
+      'weeklyMaintenanceWindowStart',
+    );
+    workerReplacementStrategy = registerOutput<String>(
+      'workerReplacementStrategy',
+    );
   }
 
   /// Gets an existing [Environment] resource's state with the given [name] and [id].
@@ -948,47 +1036,97 @@ class Environment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:mwaa/environment:Environment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    airflowConfigurationOptions = registerOutput<Map<String, String>?>('airflowConfigurationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+         'aws:mwaa/environment:Environment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    airflowConfigurationOptions = registerOutput<Map<String, String>?>(
+      'airflowConfigurationOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     airflowVersion = registerOutput<String>('airflowVersion');
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
     dagS3Path = registerOutput<String>('dagS3Path');
-    databaseVpcEndpointService = registerOutput<String>('databaseVpcEndpointService');
+    databaseVpcEndpointService = registerOutput<String>(
+      'databaseVpcEndpointService',
+    );
     endpointManagement = registerOutput<String>('endpointManagement');
     environmentClass = registerOutput<String>('environmentClass');
     executionRoleArn = registerOutput<String>('executionRoleArn');
     kmsKey = registerOutput<String?>('kmsKey');
-    lastUpdateds = registerOutput<List<EnvironmentLastUpdated>>('lastUpdateds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentLastUpdated>(guardedValue, (value) => EnvironmentLastUpdated.fromMap((value as Map).cast<String, dynamic>())); });
-    loggingConfiguration = registerOutput<EnvironmentLoggingConfiguration>('loggingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentLoggingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lastUpdateds = registerOutput<List<EnvironmentLastUpdated>>(
+      'lastUpdateds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentLastUpdated.fromMap),
+      ),
+    );
+    loggingConfiguration = registerOutput<EnvironmentLoggingConfiguration>(
+      'loggingConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentLoggingConfiguration.fromMap,
+      ),
+    );
     maxWebservers = registerOutput<int>('maxWebservers');
     maxWorkers = registerOutput<int>('maxWorkers');
     minWebservers = registerOutput<int>('minWebservers');
     minWorkers = registerOutput<int>('minWorkers');
     this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<EnvironmentNetworkConfiguration>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkConfiguration = registerOutput<EnvironmentNetworkConfiguration>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentNetworkConfiguration.fromMap,
+      ),
+    );
     pluginsS3ObjectVersion = registerOutput<String>('pluginsS3ObjectVersion');
     pluginsS3Path = registerOutput<String?>('pluginsS3Path');
     region = registerOutput<String>('region');
-    requirementsS3ObjectVersion = registerOutput<String>('requirementsS3ObjectVersion');
+    requirementsS3ObjectVersion = registerOutput<String>(
+      'requirementsS3ObjectVersion',
+    );
     requirementsS3Path = registerOutput<String?>('requirementsS3Path');
     schedulers = registerOutput<int>('schedulers');
     serviceRoleArn = registerOutput<String>('serviceRoleArn');
     sourceBucketArn = registerOutput<String>('sourceBucketArn');
-    startupScriptS3ObjectVersion = registerOutput<String>('startupScriptS3ObjectVersion');
+    startupScriptS3ObjectVersion = registerOutput<String>(
+      'startupScriptS3ObjectVersion',
+    );
     startupScriptS3Path = registerOutput<String?>('startupScriptS3Path');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     webserverAccessMode = registerOutput<String>('webserverAccessMode');
     webserverUrl = registerOutput<String>('webserverUrl');
-    webserverVpcEndpointService = registerOutput<String>('webserverVpcEndpointService');
-    weeklyMaintenanceWindowStart = registerOutput<String>('weeklyMaintenanceWindowStart');
-    workerReplacementStrategy = registerOutput<String>('workerReplacementStrategy');
+    webserverVpcEndpointService = registerOutput<String>(
+      'webserverVpcEndpointService',
+    );
+    weeklyMaintenanceWindowStart = registerOutput<String>(
+      'weeklyMaintenanceWindowStart',
+    );
+    workerReplacementStrategy = registerOutput<String>(
+      'workerReplacementStrategy',
+    );
   }
 
   /// Creates a typed reference to an existing [Environment] resource.
@@ -998,44 +1136,94 @@ class Environment extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['airflowConfigurationOptions'],
+        additionalSecretOutputs: const ['airflowConfigurationOptions'],
         isResourceReference: true,
       ) {
-    airflowConfigurationOptions = registerOutput<Map<String, String>?>('airflowConfigurationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    airflowConfigurationOptions = registerOutput<Map<String, String>?>(
+      'airflowConfigurationOptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     airflowVersion = registerOutput<String>('airflowVersion');
     arn = registerOutput<String>('arn');
     createdAt = registerOutput<String>('createdAt');
     dagS3Path = registerOutput<String>('dagS3Path');
-    databaseVpcEndpointService = registerOutput<String>('databaseVpcEndpointService');
+    databaseVpcEndpointService = registerOutput<String>(
+      'databaseVpcEndpointService',
+    );
     endpointManagement = registerOutput<String>('endpointManagement');
     environmentClass = registerOutput<String>('environmentClass');
     executionRoleArn = registerOutput<String>('executionRoleArn');
     kmsKey = registerOutput<String?>('kmsKey');
-    lastUpdateds = registerOutput<List<EnvironmentLastUpdated>>('lastUpdateds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EnvironmentLastUpdated>(guardedValue, (value) => EnvironmentLastUpdated.fromMap((value as Map).cast<String, dynamic>())); });
-    loggingConfiguration = registerOutput<EnvironmentLoggingConfiguration>('loggingConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentLoggingConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lastUpdateds = registerOutput<List<EnvironmentLastUpdated>>(
+      'lastUpdateds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EnvironmentLastUpdated.fromMap),
+      ),
+    );
+    loggingConfiguration = registerOutput<EnvironmentLoggingConfiguration>(
+      'loggingConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentLoggingConfiguration.fromMap,
+      ),
+    );
     maxWebservers = registerOutput<int>('maxWebservers');
     maxWorkers = registerOutput<int>('maxWorkers');
     minWebservers = registerOutput<int>('minWebservers');
     minWorkers = registerOutput<int>('minWorkers');
-    this.name = registerOutput<String>('name');
-    networkConfiguration = registerOutput<EnvironmentNetworkConfiguration>('networkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentNetworkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkConfiguration = registerOutput<EnvironmentNetworkConfiguration>(
+      'networkConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentNetworkConfiguration.fromMap,
+      ),
+    );
     pluginsS3ObjectVersion = registerOutput<String>('pluginsS3ObjectVersion');
     pluginsS3Path = registerOutput<String?>('pluginsS3Path');
     region = registerOutput<String>('region');
-    requirementsS3ObjectVersion = registerOutput<String>('requirementsS3ObjectVersion');
+    requirementsS3ObjectVersion = registerOutput<String>(
+      'requirementsS3ObjectVersion',
+    );
     requirementsS3Path = registerOutput<String?>('requirementsS3Path');
     schedulers = registerOutput<int>('schedulers');
     serviceRoleArn = registerOutput<String>('serviceRoleArn');
     sourceBucketArn = registerOutput<String>('sourceBucketArn');
-    startupScriptS3ObjectVersion = registerOutput<String>('startupScriptS3ObjectVersion');
+    startupScriptS3ObjectVersion = registerOutput<String>(
+      'startupScriptS3ObjectVersion',
+    );
     startupScriptS3Path = registerOutput<String?>('startupScriptS3Path');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     webserverAccessMode = registerOutput<String>('webserverAccessMode');
     webserverUrl = registerOutput<String>('webserverUrl');
-    webserverVpcEndpointService = registerOutput<String>('webserverVpcEndpointService');
-    weeklyMaintenanceWindowStart = registerOutput<String>('weeklyMaintenanceWindowStart');
-    workerReplacementStrategy = registerOutput<String>('workerReplacementStrategy');
+    webserverVpcEndpointService = registerOutput<String>(
+      'webserverVpcEndpointService',
+    );
+    weeklyMaintenanceWindowStart = registerOutput<String>(
+      'weeklyMaintenanceWindowStart',
+    );
+    workerReplacementStrategy = registerOutput<String>(
+      'workerReplacementStrategy',
+    );
   }
 }

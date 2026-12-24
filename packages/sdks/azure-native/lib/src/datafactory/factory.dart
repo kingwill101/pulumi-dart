@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'encryption_configuration_response.dart';
 import 'factory_args.dart';
 import 'factory_identity_response.dart';
@@ -157,34 +158,50 @@ import 'system_data_response.dart';
 class Factory extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Time the factory was created in ISO8601 format.
   late final pulumi.Output<String> createTime;
+
   /// If eTag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields.
   late final pulumi.Output<String> eTag;
+
   /// Properties to enable Customer Managed Key for the factory.
   late final pulumi.Output<EncryptionConfigurationResponse?> encryption;
+
   /// List of parameters for factory.
-  late final pulumi.Output<Map<String, GlobalParameterSpecificationResponse>?> globalParameters;
+  late final pulumi.Output<Map<String, GlobalParameterSpecificationResponse>?>
+  globalParameters;
+
   /// Managed service identity of the factory.
   late final pulumi.Output<FactoryIdentityResponse?> identity;
+
   /// The resource location.
   late final pulumi.Output<String?> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Factory provisioning state, example Succeeded.
   late final pulumi.Output<String> provisioningState;
+
   /// Whether or not public network access is allowed for the data factory.
   late final pulumi.Output<String?> publicNetworkAccess;
+
   /// Purview information of the factory.
   late final pulumi.Output<PurviewConfigurationResponse?> purviewConfiguration;
+
   /// Git repo information of the factory.
   late final pulumi.Output<dynamic> repoConfiguration;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Version of the factory.
   late final pulumi.Output<String> version;
 
@@ -197,25 +214,61 @@ class Factory extends pulumi.CustomResource {
     FactoryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:datafactory:Factory',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:datafactory:Factory',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     createTime = registerOutput<String>('createTime');
     eTag = registerOutput<String>('eTag');
-    encryption = registerOutput<EncryptionConfigurationResponse?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EncryptionConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    globalParameters = registerOutput<Map<String, GlobalParameterSpecificationResponse>?>('globalParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<GlobalParameterSpecificationResponse>(guardedValue, (value) => GlobalParameterSpecificationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<FactoryIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FactoryIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<EncryptionConfigurationResponse?>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EncryptionConfigurationResponse.fromMap,
+      ),
+    );
+    globalParameters =
+        registerOutput<Map<String, GlobalParameterSpecificationResponse>?>(
+          'globalParameters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectMap(
+              value,
+              GlobalParameterSpecificationResponse.fromMap,
+            ),
+          ),
+        );
+    identity = registerOutput<FactoryIdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FactoryIdentityResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
-    purviewConfiguration = registerOutput<PurviewConfigurationResponse?>('purviewConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PurviewConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    purviewConfiguration = registerOutput<PurviewConfigurationResponse?>(
+      'purviewConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PurviewConfigurationResponse.fromMap,
+      ),
+    );
     repoConfiguration = registerOutput<dynamic>('repoConfiguration');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     version = registerOutput<String>('version');
   }
@@ -232,17 +285,53 @@ class Factory extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     createTime = registerOutput<String>('createTime');
     eTag = registerOutput<String>('eTag');
-    encryption = registerOutput<EncryptionConfigurationResponse?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EncryptionConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    globalParameters = registerOutput<Map<String, GlobalParameterSpecificationResponse>?>('globalParameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<GlobalParameterSpecificationResponse>(guardedValue, (value) => GlobalParameterSpecificationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<FactoryIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FactoryIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<EncryptionConfigurationResponse?>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EncryptionConfigurationResponse.fromMap,
+      ),
+    );
+    globalParameters =
+        registerOutput<Map<String, GlobalParameterSpecificationResponse>?>(
+          'globalParameters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectMap(
+              value,
+              GlobalParameterSpecificationResponse.fromMap,
+            ),
+          ),
+        );
+    identity = registerOutput<FactoryIdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FactoryIdentityResponse.fromMap),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
-    purviewConfiguration = registerOutput<PurviewConfigurationResponse?>('purviewConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PurviewConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    purviewConfiguration = registerOutput<PurviewConfigurationResponse?>(
+      'purviewConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PurviewConfigurationResponse.fromMap,
+      ),
+    );
     repoConfiguration = registerOutput<dynamic>('repoConfiguration');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     version = registerOutput<String>('version');
   }

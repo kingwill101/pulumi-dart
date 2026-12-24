@@ -1,63 +1,75 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connect_attachment_options.dart';
 
 /// {@template pulumi_networkmanager_connect_attachment_connect_attachment_args_doc}
 /// The set of arguments for ConnectAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_networkmanager_connect_attachment_connect_attachment_args_doc}
-class ConnectAttachmentArgs {
+class const ConnectAttachmentArgs({
   /// ID of a core network where you want to create the attachment.
-  final pulumi.Input<String> coreNetworkId;
+  required final pulumi.Input<String> coreNetworkId,
+
   /// Region where the edge is located.
-  final pulumi.Input<String> edgeLocation;
+  required final pulumi.Input<String> edgeLocation,
+
   /// Options block. See options for more information.
-  final pulumi.Input<ConnectAttachmentOptions> options;
+  required final pulumi.Input<ConnectAttachmentOptions> options,
+
   /// Routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
-  final pulumi.Input<String?>? routingPolicyLabel;
+  final pulumi.Input<String?>? routingPolicyLabel,
+
   /// Key-value tags for the attachment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// ID of the attachment between the two connections.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> transportAttachmentId;
-
-  /// Creates a new [ConnectAttachmentArgs].
-  /// [coreNetworkId] ID of a core network where you want to create the attachment.
-  /// [edgeLocation] Region where the edge is located.
-  /// [options] Options block. See options for more information.
-  /// [routingPolicyLabel] Routing policy label to apply to the Connect attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
-  /// [tags] Key-value tags for the attachment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [transportAttachmentId] ID of the attachment between the two connections.
-  const ConnectAttachmentArgs({
-    required this.coreNetworkId,
-    required this.edgeLocation,
-    required this.options,
-    this.routingPolicyLabel,
-    this.tags,
-    required this.transportAttachmentId,
-  });
-
+  required final pulumi.Input<String> transportAttachmentId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'coreNetworkId': coreNetworkId,
       'edgeLocation': edgeLocation,
-      'options': pulumi.Input.mapInputValue<ConnectAttachmentOptions, Map<String, dynamic>>(options, (value) => value.toMap()),
+      'options':
+          pulumi.Input.mapInputValue<
+            ConnectAttachmentOptions,
+            Map<String, dynamic>
+          >(options, (value) => value.toMap()),
       'routingPolicyLabel': ?routingPolicyLabel,
       'tags': ?tags,
       'transportAttachmentId': transportAttachmentId,
     };
   }
 
-  factory ConnectAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return ConnectAttachmentArgs(
-      coreNetworkId: pulumi.Input.fromValue(map['coreNetworkId'] as String),
-      edgeLocation: pulumi.Input.fromValue(map['edgeLocation'] as String),
-      options: pulumi.Input.fromValue(ConnectAttachmentOptions.fromMap((map['options']! as Map).cast<String, dynamic>())),
-      routingPolicyLabel: (() { final guardedValue = map['routingPolicyLabel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      transportAttachmentId: pulumi.Input.fromValue(map['transportAttachmentId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      coreNetworkId: pulumi.decodeInput(
+        map['coreNetworkId'],
+        pulumi.decodeString,
+      ),
+      edgeLocation: pulumi.decodeInput(
+        map['edgeLocation'],
+        pulumi.decodeString,
+      ),
+      options: pulumi.decodeObjectInput(
+        map['options'],
+        ConnectAttachmentOptions.fromMap,
+      ),
+      routingPolicyLabel: pulumi.decodeOptionalInput(
+        map['routingPolicyLabel'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      transportAttachmentId: pulumi.decodeInput(
+        map['transportAttachmentId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

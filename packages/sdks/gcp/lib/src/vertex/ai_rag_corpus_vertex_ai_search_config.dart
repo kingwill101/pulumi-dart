@@ -2,28 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiRagCorpusVertexAiSearchConfig {
+class const AiRagCorpusVertexAiSearchConfig({
   /// Vertex AI Search Serving Config resource full name. For example,
   /// projects/{project}/locations/{location}/collections/{collection}/engines/{engine}/servingConfigs/{serving_config}
   /// or
   /// projects/{project}/locations/{location}/collections/{collection}/dataStores/{data_store}/servingConfigs/{serving_config}.
-  final pulumi.Input<String> servingConfig;
-
-  /// Creates a new [AiRagCorpusVertexAiSearchConfig].
-  /// [servingConfig] Vertex AI Search Serving Config resource full name. For example,
-  const AiRagCorpusVertexAiSearchConfig({
-    required this.servingConfig,
-  });
-
+  required final pulumi.Input<String> servingConfig,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'servingConfig': servingConfig,
-    };
+    return <String, dynamic>{'servingConfig': servingConfig};
   }
 
-  factory AiRagCorpusVertexAiSearchConfig.fromMap(Map<String, dynamic> map) {
-    return AiRagCorpusVertexAiSearchConfig(
-      servingConfig: pulumi.Input.fromValue(map['servingConfig'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      servingConfig: pulumi.decodeInput(
+        map['servingConfig'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

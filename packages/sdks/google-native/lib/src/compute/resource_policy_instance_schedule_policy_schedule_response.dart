@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Schedule for an instance operation.
-class ResourcePolicyInstanceSchedulePolicyScheduleResponse {
+class const ResourcePolicyInstanceSchedulePolicyScheduleResponse({
   /// Specifies the frequency for the operation, using the unix-cron format.
-  final pulumi.Input<String> schedule;
-
-  /// Creates a new [ResourcePolicyInstanceSchedulePolicyScheduleResponse].
-  /// [schedule] Specifies the frequency for the operation, using the unix-cron format.
-  const ResourcePolicyInstanceSchedulePolicyScheduleResponse({
-    required this.schedule,
-  });
-
+  required final pulumi.Input<String> schedule,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'schedule': schedule,
-    };
+    return <String, dynamic>{'schedule': schedule};
   }
 
-  factory ResourcePolicyInstanceSchedulePolicyScheduleResponse.fromMap(Map<String, dynamic> map) {
-    return ResourcePolicyInstanceSchedulePolicyScheduleResponse(
-      schedule: pulumi.Input.fromValue(map['schedule'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      schedule: pulumi.decodeInput(map['schedule'], pulumi.decodeString),
     );
   }
 }

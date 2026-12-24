@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authentication_profile_args.dart';
 import 'authentication_profile_state.dart';
 
@@ -167,8 +168,10 @@ import 'authentication_profile_state.dart';
 class AuthenticationProfile extends pulumi.CustomResource {
   /// The content of the authentication profile in JSON format. The maximum length of the JSON string is determined by a quota for your account.
   late final pulumi.Output<String> authenticationProfileContent;
+
   /// The name of the authentication profile.
   late final pulumi.Output<String> authenticationProfileName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -181,13 +184,17 @@ class AuthenticationProfile extends pulumi.CustomResource {
     AuthenticationProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/authenticationProfile:AuthenticationProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    authenticationProfileContent = registerOutput<String>('authenticationProfileContent');
-    authenticationProfileName = registerOutput<String>('authenticationProfileName');
+         'aws:redshift/authenticationProfile:AuthenticationProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    authenticationProfileContent = registerOutput<String>(
+      'authenticationProfileContent',
+    );
+    authenticationProfileName = registerOutput<String>(
+      'authenticationProfileName',
+    );
     region = registerOutput<String>('region');
   }
 
@@ -210,13 +217,17 @@ class AuthenticationProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/authenticationProfile:AuthenticationProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    authenticationProfileContent = registerOutput<String>('authenticationProfileContent');
-    authenticationProfileName = registerOutput<String>('authenticationProfileName');
+         'aws:redshift/authenticationProfile:AuthenticationProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    authenticationProfileContent = registerOutput<String>(
+      'authenticationProfileContent',
+    );
+    authenticationProfileName = registerOutput<String>(
+      'authenticationProfileName',
+    );
     region = registerOutput<String>('region');
   }
 
@@ -229,8 +240,12 @@ class AuthenticationProfile extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    authenticationProfileContent = registerOutput<String>('authenticationProfileContent');
-    authenticationProfileName = registerOutput<String>('authenticationProfileName');
+    authenticationProfileContent = registerOutput<String>(
+      'authenticationProfileContent',
+    );
+    authenticationProfileName = registerOutput<String>(
+      'authenticationProfileName',
+    );
     region = registerOutput<String>('region');
   }
 }

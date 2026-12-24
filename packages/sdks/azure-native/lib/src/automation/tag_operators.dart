@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Filter VMs by Any or All specified tags.
-enum TagOperators implements pulumi.PulumiEnum<String> {
+enum TagOperators(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   all("All"),
   any("Any");
 
-  const TagOperators(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TagOperators fromValue(String value) {
-    for (final item in TagOperators.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TagOperators value: $value');
-  }
+  static TagOperators fromValue(String value) => switch (value) {
+    "All" => .all,
+    "Any" => .any,
+    _ => throw ArgumentError('Unknown TagOperators value: $value'),
+  };
 }

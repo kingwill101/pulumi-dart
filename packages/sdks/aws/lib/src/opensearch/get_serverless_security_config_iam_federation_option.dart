@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServerlessSecurityConfigIamFederationOption {
+class const GetServerlessSecurityConfigIamFederationOption({
   /// Group attribute for this SAML integration.
-  final pulumi.Input<String> groupAttribute;
+  required final pulumi.Input<String> groupAttribute,
+
   /// User attribute for this SAML integration.
-  final pulumi.Input<String> userAttribute;
-
-  /// Creates a new [GetServerlessSecurityConfigIamFederationOption].
-  /// [groupAttribute] Group attribute for this SAML integration.
-  /// [userAttribute] User attribute for this SAML integration.
-  const GetServerlessSecurityConfigIamFederationOption({
-    required this.groupAttribute,
-    required this.userAttribute,
-  });
-
+  required final pulumi.Input<String> userAttribute,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupAttribute': groupAttribute,
@@ -23,10 +16,16 @@ class GetServerlessSecurityConfigIamFederationOption {
     };
   }
 
-  factory GetServerlessSecurityConfigIamFederationOption.fromMap(Map<String, dynamic> map) {
-    return GetServerlessSecurityConfigIamFederationOption(
-      groupAttribute: pulumi.Input.fromValue(map['groupAttribute'] as String),
-      userAttribute: pulumi.Input.fromValue(map['userAttribute'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupAttribute: pulumi.decodeInput(
+        map['groupAttribute'],
+        pulumi.decodeString,
+      ),
+      userAttribute: pulumi.decodeInput(
+        map['userAttribute'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

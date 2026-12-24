@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetJobDefinitionNodePropertyNodeRangePropertyContainerFargatePlatformConfiguration {
+class const GetJobDefinitionNodePropertyNodeRangePropertyContainerFargatePlatformConfiguration({
   /// AWS Fargate platform version where the jobs are running. A platform version is specified only for jobs that are running on Fargate resources.
-  final pulumi.Input<String> platformVersion;
-
-  /// Creates a new [GetJobDefinitionNodePropertyNodeRangePropertyContainerFargatePlatformConfiguration].
-  /// [platformVersion] AWS Fargate platform version where the jobs are running. A platform version is specified only for jobs that are running on Fargate resources.
-  const GetJobDefinitionNodePropertyNodeRangePropertyContainerFargatePlatformConfiguration({
-    required this.platformVersion,
-  });
-
+  required final pulumi.Input<String> platformVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'platformVersion': platformVersion,
-    };
+    return <String, dynamic>{'platformVersion': platformVersion};
   }
 
-  factory GetJobDefinitionNodePropertyNodeRangePropertyContainerFargatePlatformConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetJobDefinitionNodePropertyNodeRangePropertyContainerFargatePlatformConfiguration(
-      platformVersion: pulumi.Input.fromValue(map['platformVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      platformVersion: pulumi.decodeInput(
+        map['platformVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

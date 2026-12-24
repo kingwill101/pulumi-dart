@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enum for all forecasting models supported by AutoML.
-enum ForecastingModels implements pulumi.PulumiEnum<String> {
+enum ForecastingModels(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   autoArima("AutoArima"),
   prophet("Prophet"),
   naive("Naive"),
@@ -22,16 +23,26 @@ enum ForecastingModels implements pulumi.PulumiEnum<String> {
   lightGBM("LightGBM"),
   xGBoostRegressor("XGBoostRegressor");
 
-  const ForecastingModels(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ForecastingModels fromValue(String value) {
-    for (final item in ForecastingModels.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ForecastingModels value: $value');
-  }
+  static ForecastingModels fromValue(String value) => switch (value) {
+    "AutoArima" => .autoArima,
+    "Prophet" => .prophet,
+    "Naive" => .naive,
+    "SeasonalNaive" => .seasonalNaive,
+    "Average" => .average,
+    "SeasonalAverage" => .seasonalAverage,
+    "ExponentialSmoothing" => .exponentialSmoothing,
+    "Arimax" => .arimax,
+    "TCNForecaster" => .tCNForecaster,
+    "ElasticNet" => .elasticNet,
+    "GradientBoosting" => .gradientBoosting,
+    "DecisionTree" => .decisionTree,
+    "KNN" => .kNN,
+    "LassoLars" => .lassoLars,
+    "SGD" => .sGD,
+    "RandomForest" => .randomForest,
+    "ExtremeRandomTrees" => .extremeRandomTrees,
+    "LightGBM" => .lightGBM,
+    "XGBoostRegressor" => .xGBoostRegressor,
+    _ => throw ArgumentError('Unknown ForecastingModels value: $value'),
+  };
 }

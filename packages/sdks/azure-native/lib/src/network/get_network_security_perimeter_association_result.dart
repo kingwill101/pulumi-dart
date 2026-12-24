@@ -1,58 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sub_resource_response.dart';
 
 /// Result data returned by getNetworkSecurityPerimeterAssociation.
-class GetNetworkSecurityPerimeterAssociationResult {
+class const GetNetworkSecurityPerimeterAssociationResult({
   /// Access mode on the association.
-  final String? accessMode;
+  final String? accessMode,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Specifies if there are provisioning issues
-  final String? hasProvisioningIssues;
+  final String? hasProvisioningIssues,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// The PaaS resource to be associated.
-  final SubResourceResponse? privateLinkResource;
+  final SubResourceResponse? privateLinkResource,
+
   /// Profile id to which the PaaS resource is associated.
-  final SubResourceResponse? profile;
+  final SubResourceResponse? profile,
+
   /// The provisioning state of the resource  association resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetNetworkSecurityPerimeterAssociationResult].
-  /// [accessMode] Access mode on the association.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [hasProvisioningIssues] Specifies if there are provisioning issues
-  /// [id] Resource ID.
-  /// [location] Resource location.
-  /// [name] Resource name.
-  /// [privateLinkResource] The PaaS resource to be associated.
-  /// [profile] Profile id to which the PaaS resource is associated.
-  /// [provisioningState] The provisioning state of the resource  association resource.
-  /// [tags] Resource tags.
-  /// [type] Resource type.
-  const GetNetworkSecurityPerimeterAssociationResult({
-    this.accessMode,
-    this.azureApiVersion,
-    this.hasProvisioningIssues,
-    this.id,
-    this.location,
-    this.name,
-    this.privateLinkResource,
-    this.profile,
-    this.provisioningState,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessMode': ?accessMode,
@@ -69,19 +55,37 @@ class GetNetworkSecurityPerimeterAssociationResult {
     };
   }
 
-  factory GetNetworkSecurityPerimeterAssociationResult.fromMap(Map<String, dynamic> map) {
-    return GetNetworkSecurityPerimeterAssociationResult(
-      accessMode: (() { final guardedValue = map['accessMode']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      hasProvisioningIssues: (() { final guardedValue = map['hasProvisioningIssues']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      privateLinkResource: (() { final guardedValue = map['privateLinkResource']; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      profile: (() { final guardedValue = map['profile']; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessMode: pulumi.decodeOptional(map['accessMode'], pulumi.decodeString),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      hasProvisioningIssues: pulumi.decodeOptional(
+        map['hasProvisioningIssues'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      privateLinkResource: pulumi.decodeNullableObject(
+        map['privateLinkResource'],
+        SubResourceResponse.fromMap,
+      ),
+      profile: pulumi.decodeNullableObject(
+        map['profile'],
+        SubResourceResponse.fromMap,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

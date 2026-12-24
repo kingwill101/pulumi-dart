@@ -6,13 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class SasPolicy {
   /// The SAS Expiration Action defines the action to be performed when sasPolicy.sasExpirationPeriod is violated. The 'Log' action can be used for audit purposes and the 'Block' action can be used to block and deny the usage of SAS tokens that do not adhere to the sas policy expiration period.
   final pulumi.Input<dynamic> expirationAction;
+
   /// The SAS expiration period, DD.HH:MM:SS.
   final pulumi.Input<String> sasExpirationPeriod;
 
   /// Creates a new [SasPolicy].
   /// [expirationAction] The SAS Expiration Action defines the action to be performed when sasPolicy.sasExpirationPeriod is violated. The 'Log' action can be used for audit purposes and the 'Block' action can be used to block and deny the usage of SAS tokens that do not adhere to the sas policy expiration period.
   /// [sasExpirationPeriod] The SAS expiration period, DD.HH:MM:SS.
-  SasPolicy({
+  new({
     pulumi.Input<dynamic>? expirationAction,
     required this.sasExpirationPeriod,
   }) : expirationAction = expirationAction ?? pulumi.Input.fromValue('Log');
@@ -24,10 +25,16 @@ class SasPolicy {
     };
   }
 
-  factory SasPolicy.fromMap(Map<String, dynamic> map) {
-    return SasPolicy(
-      expirationAction: pulumi.Input.fromValue(map['expirationAction']),
-      sasExpirationPeriod: pulumi.Input.fromValue(map['sasExpirationPeriod'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expirationAction: pulumi.decodeInput(
+        map['expirationAction'],
+        (value) => value,
+      ),
+      sasExpirationPeriod: pulumi.decodeInput(
+        map['sasExpirationPeriod'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

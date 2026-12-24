@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'serverless_collection_group_args.dart';
 import 'serverless_collection_group_capacity_limit.dart';
 import 'serverless_collection_group_state.dart';
@@ -199,24 +200,34 @@ import 'serverless_collection_group_state.dart';
 class ServerlessCollectionGroup extends pulumi.CustomResource {
   /// ARN of the collection group.
   late final pulumi.Output<String> arn;
+
   /// Configuration block for the collection group's indexing and search capacity limits. See `capacityLimits` below for details.
-  late final pulumi.Output<List<ServerlessCollectionGroupCapacityLimit>> capacityLimits;
+  late final pulumi.Output<List<ServerlessCollectionGroupCapacityLimit>>
+  capacityLimits;
+
   /// Date the collection group was created.
   late final pulumi.Output<String> createdDate;
+
   /// Description of the collection group.
   late final pulumi.Output<String?> description;
+
   /// Generation of Amazon OpenSearch Serverless for the collection group. Valid values are `CLASSIC` and `NEXTGEN`. Default value is `CLASSIC`.
   late final pulumi.Output<String> generation;
+
   /// Name of the collection group.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Whether standby replicas should be used for collections in this group. Valid values are `ENABLED` and `DISABLED`. If `generation` is set to `NEXTGEN`, this argument must be set to `ENABLED`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> standbyReplicas;
+
   /// Map of tags to assign to the collection group. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -229,21 +240,43 @@ class ServerlessCollectionGroup extends pulumi.CustomResource {
     ServerlessCollectionGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearch/serverlessCollectionGroup:ServerlessCollectionGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:opensearch/serverlessCollectionGroup:ServerlessCollectionGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    capacityLimits = registerOutput<List<ServerlessCollectionGroupCapacityLimit>>('capacityLimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerlessCollectionGroupCapacityLimit>(guardedValue, (value) => ServerlessCollectionGroupCapacityLimit.fromMap((value as Map).cast<String, dynamic>())); });
+    capacityLimits =
+        registerOutput<List<ServerlessCollectionGroupCapacityLimit>>(
+          'capacityLimits',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServerlessCollectionGroupCapacityLimit.fromMap,
+            ),
+          ),
+        );
     createdDate = registerOutput<String>('createdDate');
     description = registerOutput<String?>('description');
     generation = registerOutput<String>('generation');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     standbyReplicas = registerOutput<String>('standbyReplicas');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ServerlessCollectionGroup] resource's state with the given [name] and [id].
@@ -265,21 +298,43 @@ class ServerlessCollectionGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearch/serverlessCollectionGroup:ServerlessCollectionGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:opensearch/serverlessCollectionGroup:ServerlessCollectionGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    capacityLimits = registerOutput<List<ServerlessCollectionGroupCapacityLimit>>('capacityLimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerlessCollectionGroupCapacityLimit>(guardedValue, (value) => ServerlessCollectionGroupCapacityLimit.fromMap((value as Map).cast<String, dynamic>())); });
+    capacityLimits =
+        registerOutput<List<ServerlessCollectionGroupCapacityLimit>>(
+          'capacityLimits',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServerlessCollectionGroupCapacityLimit.fromMap,
+            ),
+          ),
+        );
     createdDate = registerOutput<String>('createdDate');
     description = registerOutput<String?>('description');
     generation = registerOutput<String>('generation');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     standbyReplicas = registerOutput<String>('standbyReplicas');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ServerlessCollectionGroup] resource.
@@ -292,14 +347,36 @@ class ServerlessCollectionGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    capacityLimits = registerOutput<List<ServerlessCollectionGroupCapacityLimit>>('capacityLimits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerlessCollectionGroupCapacityLimit>(guardedValue, (value) => ServerlessCollectionGroupCapacityLimit.fromMap((value as Map).cast<String, dynamic>())); });
+    capacityLimits =
+        registerOutput<List<ServerlessCollectionGroupCapacityLimit>>(
+          'capacityLimits',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ServerlessCollectionGroupCapacityLimit.fromMap,
+            ),
+          ),
+        );
     createdDate = registerOutput<String>('createdDate');
     description = registerOutput<String?>('description');
     generation = registerOutput<String>('generation');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     standbyReplicas = registerOutput<String>('standbyReplicas');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

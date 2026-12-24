@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getUserAgentBlockingRules.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_user_agent_blocking_rules_get_user_agent_blocking_rules_args_doc}
-class GetUserAgentBlockingRulesArgs {
+class const GetUserAgentBlockingRulesArgs({
   /// A string to search for in the description of existing rules.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Max items to fetch, default: 1000
-  final pulumi.Input<int?>? maxItems;
+  final pulumi.Input<int?>? maxItems,
+
   /// When true, indicates that the rule is currently paused.
-  final pulumi.Input<bool?>? paused;
+  final pulumi.Input<bool?>? paused,
+
   /// A string to search for in the user agent values of existing rules.
-  final pulumi.Input<String?>? userAgent;
+  final pulumi.Input<String?>? userAgent,
+
   /// Defines an identifier.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetUserAgentBlockingRulesArgs].
-  /// [description] A string to search for in the description of existing rules.
-  /// [maxItems] Max items to fetch, default: 1000
-  /// [paused] When true, indicates that the rule is currently paused.
-  /// [userAgent] A string to search for in the user agent values of existing rules.
-  /// [zoneId] Defines an identifier.
-  const GetUserAgentBlockingRulesArgs({
-    this.description,
-    this.maxItems,
-    this.paused,
-    this.userAgent,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -42,13 +32,19 @@ class GetUserAgentBlockingRulesArgs {
     };
   }
 
-  factory GetUserAgentBlockingRulesArgs.fromMap(Map<String, dynamic> map) {
-    return GetUserAgentBlockingRulesArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxItems: (() { final guardedValue = map['maxItems']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      paused: (() { final guardedValue = map['paused']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      userAgent: (() { final guardedValue = map['userAgent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      maxItems: pulumi.decodeOptionalInput(map['maxItems'], pulumi.decodeInt),
+      paused: pulumi.decodeOptionalInput(map['paused'], pulumi.decodeBool),
+      userAgent: pulumi.decodeOptionalInput(
+        map['userAgent'],
+        pulumi.decodeString,
+      ),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

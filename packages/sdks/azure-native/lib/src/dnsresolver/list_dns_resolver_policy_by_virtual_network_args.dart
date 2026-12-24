@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listDnsResolverPolicyByVirtualNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_dnsresolver_list_dns_resolver_policy_by_virtual_network_args_doc}
-class ListDnsResolverPolicyByVirtualNetworkArgs {
+class const ListDnsResolverPolicyByVirtualNetworkArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the virtual network.
-  final pulumi.Input<String> virtualNetworkName;
-
-  /// Creates a new [ListDnsResolverPolicyByVirtualNetworkArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [virtualNetworkName] The name of the virtual network.
-  const ListDnsResolverPolicyByVirtualNetworkArgs({
-    required this.resourceGroupName,
-    required this.virtualNetworkName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class ListDnsResolverPolicyByVirtualNetworkArgs {
     };
   }
 
-  factory ListDnsResolverPolicyByVirtualNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return ListDnsResolverPolicyByVirtualNetworkArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualNetworkName: pulumi.Input.fromValue(map['virtualNetworkName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkName: pulumi.decodeInput(
+        map['virtualNetworkName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

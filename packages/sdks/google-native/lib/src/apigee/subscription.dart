@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subscription_args.dart';
 
 /// Creates a subscription to an API product.
@@ -8,16 +9,21 @@ import 'subscription_args.dart';
 class Subscription extends pulumi.CustomResource {
   /// Name of the API product for which the developer is purchasing a subscription.
   late final pulumi.Output<String> apiproduct;
+
   /// Time when the API product subscription was created in milliseconds since epoch.
   late final pulumi.Output<String> createdAt;
   late final pulumi.Output<String> developerId;
+
   /// Time when the API product subscription ends in milliseconds since epoch.
   late final pulumi.Output<String> endTime;
+
   /// Time when the API product subscription was last modified in milliseconds since epoch.
   late final pulumi.Output<String> lastModifiedAt;
+
   /// Name of the API product subscription.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> organizationId;
+
   /// Time when the API product subscription starts in milliseconds since epoch.
   late final pulumi.Output<String> startTime;
 
@@ -30,11 +36,14 @@ class Subscription extends pulumi.CustomResource {
     SubscriptionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:apigee/v1:Subscription',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['developerId', 'organizationId']).merge(options),
-        ) {
+         'google-native:apigee/v1:Subscription',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['developerId', 'organizationId'],
+         ).merge(options),
+       ) {
     apiproduct = registerOutput<String>('apiproduct');
     createdAt = registerOutput<String>('createdAt');
     developerId = registerOutput<String>('developerId');
@@ -59,7 +68,7 @@ class Subscription extends pulumi.CustomResource {
     developerId = registerOutput<String>('developerId');
     endTime = registerOutput<String>('endTime');
     lastModifiedAt = registerOutput<String>('lastModifiedAt');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
     startTime = registerOutput<String>('startTime');
   }

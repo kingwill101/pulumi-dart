@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getScheduledAction.
 /// {@endtemplate}
 /// {@macro pulumi_costmanagement_get_scheduled_action_args_doc}
-class GetScheduledActionArgs {
+class const GetScheduledActionArgs({
   /// Scheduled action name.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetScheduledActionArgs].
-  /// [name] Scheduled action name.
-  const GetScheduledActionArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetScheduledActionArgs.fromMap(Map<String, dynamic> map) {
-    return GetScheduledActionArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

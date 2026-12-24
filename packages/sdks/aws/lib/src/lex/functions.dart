@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_bot_alias_args.dart';
 import 'get_bot_alias_result.dart';
 import 'get_bot_args.dart';
@@ -137,11 +138,13 @@ pulumi.Output<GetBotResult> getBotOutput(
   GetBotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lex/getBot:getBot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lex/getBot:getBot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBotResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Lex Bot Alias.
@@ -273,11 +276,13 @@ pulumi.Output<GetBotAliasResult> getBotAliasOutput(
   GetBotAliasArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lex/getBotAlias:getBotAlias',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBotAliasResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lex/getBotAlias:getBotAlias',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBotAliasResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Lex Intent.
@@ -409,11 +414,13 @@ pulumi.Output<GetIntentResult> getIntentOutput(
   GetIntentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lex/getIntent:getIntent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIntentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lex/getIntent:getIntent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIntentResult.fromMap);
 }
 
 /// Provides details about a specific Amazon Lex Slot Type.
@@ -545,9 +552,11 @@ pulumi.Output<GetSlotTypeResult> getSlotTypeOutput(
   GetSlotTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:lex/getSlotType:getSlotType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSlotTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:lex/getSlotType:getSlotType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSlotTypeResult.fromMap);
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterResourceUsageExportConfigBigqueryDestination {
+class const GetClusterResourceUsageExportConfigBigqueryDestination({
   /// The ID of a BigQuery Dataset.
-  final pulumi.Input<String> datasetId;
-
-  /// Creates a new [GetClusterResourceUsageExportConfigBigqueryDestination].
-  /// [datasetId] The ID of a BigQuery Dataset.
-  const GetClusterResourceUsageExportConfigBigqueryDestination({
-    required this.datasetId,
-  });
-
+  required final pulumi.Input<String> datasetId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'datasetId': datasetId,
-    };
+    return <String, dynamic>{'datasetId': datasetId};
   }
 
-  factory GetClusterResourceUsageExportConfigBigqueryDestination.fromMap(Map<String, dynamic> map) {
-    return GetClusterResourceUsageExportConfigBigqueryDestination(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
     );
   }
 }

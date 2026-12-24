@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutomaticClusterHostedSystem {
+class const AutomaticClusterHostedSystem({
   /// The ID of the Subnet where the user nodes are hosted. Is required for bring your own networking
-  final pulumi.Input<String> nodeSubnetId;
+  required final pulumi.Input<String> nodeSubnetId,
+
   /// The ID of the Subnet where the system nodes are hosted. Changing this forces a new resource to be created. Is required for bring your own networking
-  final pulumi.Input<String> systemNodeSubnetId;
-
-  /// Creates a new [AutomaticClusterHostedSystem].
-  /// [nodeSubnetId] The ID of the Subnet where the user nodes are hosted. Is required for bring your own networking
-  /// [systemNodeSubnetId] The ID of the Subnet where the system nodes are hosted. Changing this forces a new resource to be created. Is required for bring your own networking
-  const AutomaticClusterHostedSystem({
-    required this.nodeSubnetId,
-    required this.systemNodeSubnetId,
-  });
-
+  required final pulumi.Input<String> systemNodeSubnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nodeSubnetId': nodeSubnetId,
@@ -23,10 +16,16 @@ class AutomaticClusterHostedSystem {
     };
   }
 
-  factory AutomaticClusterHostedSystem.fromMap(Map<String, dynamic> map) {
-    return AutomaticClusterHostedSystem(
-      nodeSubnetId: pulumi.Input.fromValue(map['nodeSubnetId'] as String),
-      systemNodeSubnetId: pulumi.Input.fromValue(map['systemNodeSubnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nodeSubnetId: pulumi.decodeInput(
+        map['nodeSubnetId'],
+        pulumi.decodeString,
+      ),
+      systemNodeSubnetId: pulumi.decodeInput(
+        map['systemNodeSubnetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

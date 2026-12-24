@@ -1,20 +1,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum WebFunctionEndpointType implements pulumi.PulumiEnum<String> {
+enum WebFunctionEndpointType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   hOMEREGION("HomeRegion"),
   mULTIREGION("MultiRegion"),
   pERREGION("PerRegion");
 
-  const WebFunctionEndpointType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WebFunctionEndpointType fromValue(String value) {
-    for (final item in WebFunctionEndpointType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WebFunctionEndpointType value: $value');
-  }
+  static WebFunctionEndpointType fromValue(String value) => switch (value) {
+    "HomeRegion" => .hOMEREGION,
+    "MultiRegion" => .mULTIREGION,
+    "PerRegion" => .pERREGION,
+    _ => throw ArgumentError('Unknown WebFunctionEndpointType value: $value'),
+  };
 }

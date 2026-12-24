@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_model_args.dart';
 import 'custom_model_output_data_config.dart';
 import 'custom_model_state.dart';
@@ -287,41 +288,60 @@ import 'custom_model_vpc_config.dart';
 class CustomModel extends pulumi.CustomResource {
   /// ARN of the base model.
   late final pulumi.Output<String> baseModelIdentifier;
+
   /// ARN of the output model.
   late final pulumi.Output<String> customModelArn;
+
   /// Key ARN used to encrypt the custom model at rest.
   late final pulumi.Output<String?> customModelKmsKeyId;
+
   /// Name for the custom model.
   late final pulumi.Output<String> customModelName;
+
   /// Customization type. Valid values: `FINE_TUNING`, `CONTINUED_PRE_TRAINING`.
   late final pulumi.Output<String> customizationType;
+
   /// [Parameters](https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models-hp.html) related to tuning the model.
   late final pulumi.Output<Map<String, String>> hyperparameters;
+
   /// ARN of the customization job.
   late final pulumi.Output<String> jobArn;
+
   /// Name for the customization job.
   late final pulumi.Output<String> jobName;
+
   /// Status of the customization job. A successful job transitions from `InProgress` to `Completed` when the output model is ready to use.
   late final pulumi.Output<String> jobStatus;
+
   /// S3 location for the output data. See `outputDataConfig` below.
   late final pulumi.Output<CustomModelOutputDataConfig> outputDataConfig;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of an IAM role that Bedrock can assume to perform tasks on your behalf.
   late final pulumi.Output<String> roleArn;
+
   /// Map of tags to assign to the customization job and custom model. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<CustomModelTimeouts?> timeouts;
+
   /// Information about the training dataset. See `trainingDataConfig` below.
   late final pulumi.Output<CustomModelTrainingDataConfig> trainingDataConfig;
+
   /// Metrics associated with the customization job.
   late final pulumi.Output<List<CustomModelTrainingMetric>> trainingMetrics;
+
   /// Information about the validation dataset. See `validationDataConfig` below.
-  late final pulumi.Output<CustomModelValidationDataConfig?> validationDataConfig;
+  late final pulumi.Output<CustomModelValidationDataConfig?>
+  validationDataConfig;
+
   /// Loss metric for each validator that you provided.
   late final pulumi.Output<List<CustomModelValidationMetric>> validationMetrics;
+
   /// Configuration parameters for the private VPC that contains the resources you are using for this job. See `vpcConfig` below.
   late final pulumi.Output<CustomModelVpcConfig?> vpcConfig;
 
@@ -334,31 +354,87 @@ class CustomModel extends pulumi.CustomResource {
     CustomModelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/customModel:CustomModel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrock/customModel:CustomModel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     baseModelIdentifier = registerOutput<String>('baseModelIdentifier');
     customModelArn = registerOutput<String>('customModelArn');
     customModelKmsKeyId = registerOutput<String?>('customModelKmsKeyId');
     customModelName = registerOutput<String>('customModelName');
     customizationType = registerOutput<String>('customizationType');
-    hyperparameters = registerOutput<Map<String, String>>('hyperparameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    hyperparameters = registerOutput<Map<String, String>>(
+      'hyperparameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     jobArn = registerOutput<String>('jobArn');
     jobName = registerOutput<String>('jobName');
     jobStatus = registerOutput<String>('jobStatus');
-    outputDataConfig = registerOutput<CustomModelOutputDataConfig>('outputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomModelOutputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputDataConfig = registerOutput<CustomModelOutputDataConfig>(
+      'outputDataConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomModelOutputDataConfig.fromMap),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<CustomModelTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomModelTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trainingDataConfig = registerOutput<CustomModelTrainingDataConfig>('trainingDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomModelTrainingDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trainingMetrics = registerOutput<List<CustomModelTrainingMetric>>('trainingMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomModelTrainingMetric>(guardedValue, (value) => CustomModelTrainingMetric.fromMap((value as Map).cast<String, dynamic>())); });
-    validationDataConfig = registerOutput<CustomModelValidationDataConfig?>('validationDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomModelValidationDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    validationMetrics = registerOutput<List<CustomModelValidationMetric>>('validationMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomModelValidationMetric>(guardedValue, (value) => CustomModelValidationMetric.fromMap((value as Map).cast<String, dynamic>())); });
-    vpcConfig = registerOutput<CustomModelVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomModelVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<CustomModelTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomModelTimeouts.fromMap),
+    );
+    trainingDataConfig = registerOutput<CustomModelTrainingDataConfig>(
+      'trainingDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomModelTrainingDataConfig.fromMap,
+      ),
+    );
+    trainingMetrics = registerOutput<List<CustomModelTrainingMetric>>(
+      'trainingMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomModelTrainingMetric.fromMap),
+      ),
+    );
+    validationDataConfig = registerOutput<CustomModelValidationDataConfig?>(
+      'validationDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomModelValidationDataConfig.fromMap,
+      ),
+    );
+    validationMetrics = registerOutput<List<CustomModelValidationMetric>>(
+      'validationMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomModelValidationMetric.fromMap),
+      ),
+    );
+    vpcConfig = registerOutput<CustomModelVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomModelVpcConfig.fromMap),
+    );
   }
 
   /// Gets an existing [CustomModel] resource's state with the given [name] and [id].
@@ -380,31 +456,87 @@ class CustomModel extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/customModel:CustomModel',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrock/customModel:CustomModel',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     baseModelIdentifier = registerOutput<String>('baseModelIdentifier');
     customModelArn = registerOutput<String>('customModelArn');
     customModelKmsKeyId = registerOutput<String?>('customModelKmsKeyId');
     customModelName = registerOutput<String>('customModelName');
     customizationType = registerOutput<String>('customizationType');
-    hyperparameters = registerOutput<Map<String, String>>('hyperparameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    hyperparameters = registerOutput<Map<String, String>>(
+      'hyperparameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     jobArn = registerOutput<String>('jobArn');
     jobName = registerOutput<String>('jobName');
     jobStatus = registerOutput<String>('jobStatus');
-    outputDataConfig = registerOutput<CustomModelOutputDataConfig>('outputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomModelOutputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputDataConfig = registerOutput<CustomModelOutputDataConfig>(
+      'outputDataConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomModelOutputDataConfig.fromMap),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<CustomModelTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomModelTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trainingDataConfig = registerOutput<CustomModelTrainingDataConfig>('trainingDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomModelTrainingDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trainingMetrics = registerOutput<List<CustomModelTrainingMetric>>('trainingMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomModelTrainingMetric>(guardedValue, (value) => CustomModelTrainingMetric.fromMap((value as Map).cast<String, dynamic>())); });
-    validationDataConfig = registerOutput<CustomModelValidationDataConfig?>('validationDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomModelValidationDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    validationMetrics = registerOutput<List<CustomModelValidationMetric>>('validationMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomModelValidationMetric>(guardedValue, (value) => CustomModelValidationMetric.fromMap((value as Map).cast<String, dynamic>())); });
-    vpcConfig = registerOutput<CustomModelVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomModelVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<CustomModelTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomModelTimeouts.fromMap),
+    );
+    trainingDataConfig = registerOutput<CustomModelTrainingDataConfig>(
+      'trainingDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomModelTrainingDataConfig.fromMap,
+      ),
+    );
+    trainingMetrics = registerOutput<List<CustomModelTrainingMetric>>(
+      'trainingMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomModelTrainingMetric.fromMap),
+      ),
+    );
+    validationDataConfig = registerOutput<CustomModelValidationDataConfig?>(
+      'validationDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomModelValidationDataConfig.fromMap,
+      ),
+    );
+    validationMetrics = registerOutput<List<CustomModelValidationMetric>>(
+      'validationMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomModelValidationMetric.fromMap),
+      ),
+    );
+    vpcConfig = registerOutput<CustomModelVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomModelVpcConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [CustomModel] resource.
@@ -421,20 +553,76 @@ class CustomModel extends pulumi.CustomResource {
     customModelKmsKeyId = registerOutput<String?>('customModelKmsKeyId');
     customModelName = registerOutput<String>('customModelName');
     customizationType = registerOutput<String>('customizationType');
-    hyperparameters = registerOutput<Map<String, String>>('hyperparameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    hyperparameters = registerOutput<Map<String, String>>(
+      'hyperparameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     jobArn = registerOutput<String>('jobArn');
     jobName = registerOutput<String>('jobName');
     jobStatus = registerOutput<String>('jobStatus');
-    outputDataConfig = registerOutput<CustomModelOutputDataConfig>('outputDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomModelOutputDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    outputDataConfig = registerOutput<CustomModelOutputDataConfig>(
+      'outputDataConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomModelOutputDataConfig.fromMap),
+    );
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<CustomModelTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomModelTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trainingDataConfig = registerOutput<CustomModelTrainingDataConfig>('trainingDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomModelTrainingDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trainingMetrics = registerOutput<List<CustomModelTrainingMetric>>('trainingMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomModelTrainingMetric>(guardedValue, (value) => CustomModelTrainingMetric.fromMap((value as Map).cast<String, dynamic>())); });
-    validationDataConfig = registerOutput<CustomModelValidationDataConfig?>('validationDataConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomModelValidationDataConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    validationMetrics = registerOutput<List<CustomModelValidationMetric>>('validationMetrics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomModelValidationMetric>(guardedValue, (value) => CustomModelValidationMetric.fromMap((value as Map).cast<String, dynamic>())); });
-    vpcConfig = registerOutput<CustomModelVpcConfig?>('vpcConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomModelVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<CustomModelTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomModelTimeouts.fromMap),
+    );
+    trainingDataConfig = registerOutput<CustomModelTrainingDataConfig>(
+      'trainingDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomModelTrainingDataConfig.fromMap,
+      ),
+    );
+    trainingMetrics = registerOutput<List<CustomModelTrainingMetric>>(
+      'trainingMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomModelTrainingMetric.fromMap),
+      ),
+    );
+    validationDataConfig = registerOutput<CustomModelValidationDataConfig?>(
+      'validationDataConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomModelValidationDataConfig.fromMap,
+      ),
+    );
+    validationMetrics = registerOutput<List<CustomModelValidationMetric>>(
+      'validationMetrics',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CustomModelValidationMetric.fromMap),
+      ),
+    );
+    vpcConfig = registerOutput<CustomModelVpcConfig?>(
+      'vpcConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CustomModelVpcConfig.fromMap),
+    );
   }
 }

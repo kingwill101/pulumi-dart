@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAppgroup.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_appgroup_args_doc}
-class GetAppgroupArgs {
-  final pulumi.Input<String> appgroupId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetAppgroupArgs].
-  /// [appgroupId] Required.
-  /// [organizationId] Required.
-  const GetAppgroupArgs({
-    required this.appgroupId,
-    required this.organizationId,
-  });
-
+class const GetAppgroupArgs({
+  required final pulumi.Input<String> appgroupId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appgroupId': appgroupId,
@@ -25,10 +17,13 @@ class GetAppgroupArgs {
     };
   }
 
-  factory GetAppgroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetAppgroupArgs(
-      appgroupId: pulumi.Input.fromValue(map['appgroupId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appgroupId: pulumi.decodeInput(map['appgroupId'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

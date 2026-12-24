@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAutonomousDatabasesAutonomousDatabasePropertyApexDetail {
+class const GetAutonomousDatabasesAutonomousDatabasePropertyApexDetail({
   /// The Oracle APEX Application Development version.
-  final pulumi.Input<String> apexVersion;
+  required final pulumi.Input<String> apexVersion,
+
   /// The Oracle REST Data Services (ORDS) version.
-  final pulumi.Input<String> ordsVersion;
-
-  /// Creates a new [GetAutonomousDatabasesAutonomousDatabasePropertyApexDetail].
-  /// [apexVersion] The Oracle APEX Application Development version.
-  /// [ordsVersion] The Oracle REST Data Services (ORDS) version.
-  const GetAutonomousDatabasesAutonomousDatabasePropertyApexDetail({
-    required this.apexVersion,
-    required this.ordsVersion,
-  });
-
+  required final pulumi.Input<String> ordsVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apexVersion': apexVersion,
@@ -23,10 +16,10 @@ class GetAutonomousDatabasesAutonomousDatabasePropertyApexDetail {
     };
   }
 
-  factory GetAutonomousDatabasesAutonomousDatabasePropertyApexDetail.fromMap(Map<String, dynamic> map) {
-    return GetAutonomousDatabasesAutonomousDatabasePropertyApexDetail(
-      apexVersion: pulumi.Input.fromValue(map['apexVersion'] as String),
-      ordsVersion: pulumi.Input.fromValue(map['ordsVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apexVersion: pulumi.decodeInput(map['apexVersion'], pulumi.decodeString),
+      ordsVersion: pulumi.decodeInput(map['ordsVersion'], pulumi.decodeString),
     );
   }
 }

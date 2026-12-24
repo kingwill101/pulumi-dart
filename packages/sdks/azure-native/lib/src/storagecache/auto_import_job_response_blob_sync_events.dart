@@ -3,64 +3,46 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The storage account blob change feed status of the auto import job.
-class AutoImportJobResponseBlobSyncEvents {
+class const AutoImportJobResponseBlobSyncEvents({
   /// Number of deletions during auto import.
-  final pulumi.Input<double> deletions;
+  required final pulumi.Input<double> deletions,
+
   /// Number of directories imported during auto import.
-  final pulumi.Input<double> importedDirectories;
+  required final pulumi.Input<double> importedDirectories,
+
   /// Number of files imported during auto import.
-  final pulumi.Input<double> importedFiles;
+  required final pulumi.Input<double> importedFiles,
+
   /// Number of symlinks imported during auto import.
-  final pulumi.Input<double> importedSymlinks;
+  required final pulumi.Input<double> importedSymlinks,
+
   /// Date and time of the last Change Feed event consumed.
-  final pulumi.Input<String> lastChangeFeedEventConsumedTime;
+  required final pulumi.Input<String> lastChangeFeedEventConsumedTime,
+
   /// Date and time when last fully synchronized.
-  final pulumi.Input<String> lastTimeFullySynchronized;
+  required final pulumi.Input<String> lastTimeFullySynchronized,
+
   /// Number of preexisting directories during auto import.
-  final pulumi.Input<double> preexistingDirectories;
+  required final pulumi.Input<double> preexistingDirectories,
+
   /// Number of preexisting files during auto import.
-  final pulumi.Input<double> preexistingFiles;
+  required final pulumi.Input<double> preexistingFiles,
+
   /// Number of preexisting symlinks during auto import.
-  final pulumi.Input<double> preexistingSymlinks;
+  required final pulumi.Input<double> preexistingSymlinks,
+
   /// Rate of blob import per second during auto import.
-  final pulumi.Input<double> rateOfBlobImport;
+  required final pulumi.Input<double> rateOfBlobImport,
+
   /// Total number of blobs imported during auto import.
-  final pulumi.Input<double> totalBlobsImported;
+  required final pulumi.Input<double> totalBlobsImported,
+
   /// Total conflicts encountered during auto import.
-  final pulumi.Input<double> totalConflicts;
+  required final pulumi.Input<double> totalConflicts,
+
   /// Total errors encountered during auto import.
-  final pulumi.Input<double> totalErrors;
-
-  /// Creates a new [AutoImportJobResponseBlobSyncEvents].
-  /// [deletions] Number of deletions during auto import.
-  /// [importedDirectories] Number of directories imported during auto import.
-  /// [importedFiles] Number of files imported during auto import.
-  /// [importedSymlinks] Number of symlinks imported during auto import.
-  /// [lastChangeFeedEventConsumedTime] Date and time of the last Change Feed event consumed.
-  /// [lastTimeFullySynchronized] Date and time when last fully synchronized.
-  /// [preexistingDirectories] Number of preexisting directories during auto import.
-  /// [preexistingFiles] Number of preexisting files during auto import.
-  /// [preexistingSymlinks] Number of preexisting symlinks during auto import.
-  /// [rateOfBlobImport] Rate of blob import per second during auto import.
-  /// [totalBlobsImported] Total number of blobs imported during auto import.
-  /// [totalConflicts] Total conflicts encountered during auto import.
-  /// [totalErrors] Total errors encountered during auto import.
-  const AutoImportJobResponseBlobSyncEvents({
-    required this.deletions,
-    required this.importedDirectories,
-    required this.importedFiles,
-    required this.importedSymlinks,
-    required this.lastChangeFeedEventConsumedTime,
-    required this.lastTimeFullySynchronized,
-    required this.preexistingDirectories,
-    required this.preexistingFiles,
-    required this.preexistingSymlinks,
-    required this.rateOfBlobImport,
-    required this.totalBlobsImported,
-    required this.totalConflicts,
-    required this.totalErrors,
-  });
-
+  required final pulumi.Input<double> totalErrors,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deletions': deletions,
@@ -79,21 +61,54 @@ class AutoImportJobResponseBlobSyncEvents {
     };
   }
 
-  factory AutoImportJobResponseBlobSyncEvents.fromMap(Map<String, dynamic> map) {
-    return AutoImportJobResponseBlobSyncEvents(
-      deletions: pulumi.Input.fromValue((map['deletions'] as num).toDouble()),
-      importedDirectories: pulumi.Input.fromValue((map['importedDirectories'] as num).toDouble()),
-      importedFiles: pulumi.Input.fromValue((map['importedFiles'] as num).toDouble()),
-      importedSymlinks: pulumi.Input.fromValue((map['importedSymlinks'] as num).toDouble()),
-      lastChangeFeedEventConsumedTime: pulumi.Input.fromValue(map['lastChangeFeedEventConsumedTime'] as String),
-      lastTimeFullySynchronized: pulumi.Input.fromValue(map['lastTimeFullySynchronized'] as String),
-      preexistingDirectories: pulumi.Input.fromValue((map['preexistingDirectories'] as num).toDouble()),
-      preexistingFiles: pulumi.Input.fromValue((map['preexistingFiles'] as num).toDouble()),
-      preexistingSymlinks: pulumi.Input.fromValue((map['preexistingSymlinks'] as num).toDouble()),
-      rateOfBlobImport: pulumi.Input.fromValue((map['rateOfBlobImport'] as num).toDouble()),
-      totalBlobsImported: pulumi.Input.fromValue((map['totalBlobsImported'] as num).toDouble()),
-      totalConflicts: pulumi.Input.fromValue((map['totalConflicts'] as num).toDouble()),
-      totalErrors: pulumi.Input.fromValue((map['totalErrors'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deletions: pulumi.decodeInput(map['deletions'], pulumi.decodeNumber),
+      importedDirectories: pulumi.decodeInput(
+        map['importedDirectories'],
+        pulumi.decodeNumber,
+      ),
+      importedFiles: pulumi.decodeInput(
+        map['importedFiles'],
+        pulumi.decodeNumber,
+      ),
+      importedSymlinks: pulumi.decodeInput(
+        map['importedSymlinks'],
+        pulumi.decodeNumber,
+      ),
+      lastChangeFeedEventConsumedTime: pulumi.decodeInput(
+        map['lastChangeFeedEventConsumedTime'],
+        pulumi.decodeString,
+      ),
+      lastTimeFullySynchronized: pulumi.decodeInput(
+        map['lastTimeFullySynchronized'],
+        pulumi.decodeString,
+      ),
+      preexistingDirectories: pulumi.decodeInput(
+        map['preexistingDirectories'],
+        pulumi.decodeNumber,
+      ),
+      preexistingFiles: pulumi.decodeInput(
+        map['preexistingFiles'],
+        pulumi.decodeNumber,
+      ),
+      preexistingSymlinks: pulumi.decodeInput(
+        map['preexistingSymlinks'],
+        pulumi.decodeNumber,
+      ),
+      rateOfBlobImport: pulumi.decodeInput(
+        map['rateOfBlobImport'],
+        pulumi.decodeNumber,
+      ),
+      totalBlobsImported: pulumi.decodeInput(
+        map['totalBlobsImported'],
+        pulumi.decodeNumber,
+      ),
+      totalConflicts: pulumi.decodeInput(
+        map['totalConflicts'],
+        pulumi.decodeNumber,
+      ),
+      totalErrors: pulumi.decodeInput(map['totalErrors'], pulumi.decodeNumber),
     );
   }
 }

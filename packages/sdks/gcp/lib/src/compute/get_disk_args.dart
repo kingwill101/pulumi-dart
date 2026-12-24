@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDisk.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_disk_get_disk_args_doc}
-class GetDiskArgs {
+class const GetDiskArgs({
   /// The name of a specific disk.
   ///
   /// - - -
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// A reference to the zone where the disk resides.
-  final pulumi.Input<String?>? zone;
-
-  /// Creates a new [GetDiskArgs].
-  /// [name] The name of a specific disk.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [zone] A reference to the zone where the disk resides.
-  const GetDiskArgs({
-    required this.name,
-    this.project,
-    this.zone,
-  });
-
+  final pulumi.Input<String?>? zone,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'project': ?project,
-      'zone': ?zone,
-    };
+    return <String, dynamic>{'name': name, 'project': ?project, 'zone': ?zone};
   }
 
-  factory GetDiskArgs.fromMap(Map<String, dynamic> map) {
-    return GetDiskArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zone: (() { final guardedValue = map['zone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      zone: pulumi.decodeOptionalInput(map['zone'], pulumi.decodeString),
     );
   }
 }

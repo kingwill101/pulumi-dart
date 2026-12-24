@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Details of the Connector.
-class ConnectorProperties {
+class const ConnectorProperties({
   /// connector type
-  final pulumi.Input<dynamic> connectorType;
-
-  /// Creates a new [ConnectorProperties].
-  /// [connectorType] connector type
-  const ConnectorProperties({
-    required this.connectorType,
-  });
-
+  required final pulumi.Input<dynamic> connectorType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'connectorType': connectorType,
-    };
+    return <String, dynamic>{'connectorType': connectorType};
   }
 
-  factory ConnectorProperties.fromMap(Map<String, dynamic> map) {
-    return ConnectorProperties(
-      connectorType: pulumi.Input.fromValue(map['connectorType']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectorType: pulumi.decodeInput(map['connectorType'], (value) => value),
     );
   }
 }

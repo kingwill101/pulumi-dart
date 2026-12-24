@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_migration_properties_sql_db_response.dart';
 import 'database_migrations_sql_db_args.dart';
 import 'system_data_response.dart';
@@ -624,8 +625,10 @@ class DatabaseMigrationsSqlDb extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
   late final pulumi.Output<String> name;
+
   /// Database Migration Resource properties for SQL database.
   late final pulumi.Output<DatabaseMigrationPropertiesSqlDbResponse> properties;
+
   /// Metadata pertaining to creation and last modification of the resource.
   late final pulumi.Output<SystemDataResponse> systemData;
   late final pulumi.Output<String> type;
@@ -639,15 +642,25 @@ class DatabaseMigrationsSqlDb extends pulumi.CustomResource {
     DatabaseMigrationsSqlDbArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:datamigration:DatabaseMigrationsSqlDb',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:datamigration:DatabaseMigrationsSqlDb',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<DatabaseMigrationPropertiesSqlDbResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseMigrationPropertiesSqlDbResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    properties = registerOutput<DatabaseMigrationPropertiesSqlDbResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatabaseMigrationPropertiesSqlDbResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -661,9 +674,19 @@ class DatabaseMigrationsSqlDb extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<DatabaseMigrationPropertiesSqlDbResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatabaseMigrationPropertiesSqlDbResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    properties = registerOutput<DatabaseMigrationPropertiesSqlDbResponse>(
+      'properties',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DatabaseMigrationPropertiesSqlDbResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

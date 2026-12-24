@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tracker_args.dart';
 import 'tracker_state.dart';
 
@@ -117,24 +118,33 @@ import 'tracker_state.dart';
 class Tracker extends pulumi.CustomResource {
   /// The timestamp for when the tracker resource was created in ISO 8601 format.
   late final pulumi.Output<String> createTime;
+
   /// The optional description for the tracker resource.
   late final pulumi.Output<String?> description;
+
   /// A key identifier for an AWS KMS customer managed key assigned to the Amazon Location resource.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// The position filtering method of the tracker resource. Valid values: `TimeBased`, `DistanceBased`, `AccuracyBased`. Default: `TimeBased`.
   late final pulumi.Output<String?> positionFiltering;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value tags for the tracker. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// ARN for the tracker resource. Used when you need to specify a resource across all AWS.
   late final pulumi.Output<String> trackerArn;
+
   /// The name of the tracker resource.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> trackerName;
+
   /// The timestamp for when the tracker resource was last updated in ISO 8601 format.
   late final pulumi.Output<String> updateTime;
 
@@ -147,18 +157,30 @@ class Tracker extends pulumi.CustomResource {
     TrackerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:location/tracker:Tracker',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:location/tracker:Tracker',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     description = registerOutput<String?>('description');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     positionFiltering = registerOutput<String?>('positionFiltering');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trackerArn = registerOutput<String>('trackerArn');
     trackerName = registerOutput<String>('trackerName');
     updateTime = registerOutput<String>('updateTime');
@@ -183,18 +205,30 @@ class Tracker extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:location/tracker:Tracker',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:location/tracker:Tracker',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     description = registerOutput<String?>('description');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     positionFiltering = registerOutput<String?>('positionFiltering');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trackerArn = registerOutput<String>('trackerArn');
     trackerName = registerOutput<String>('trackerName');
     updateTime = registerOutput<String>('updateTime');
@@ -214,8 +248,20 @@ class Tracker extends pulumi.CustomResource {
     kmsKeyId = registerOutput<String?>('kmsKeyId');
     positionFiltering = registerOutput<String?>('positionFiltering');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trackerArn = registerOutput<String>('trackerArn');
     trackerName = registerOutput<String>('trackerName');
     updateTime = registerOutput<String>('updateTime');

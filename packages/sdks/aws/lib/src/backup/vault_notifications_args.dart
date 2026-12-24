@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VaultNotifications.
 /// {@endtemplate}
 /// {@macro pulumi_backup_vault_notifications_vault_notifications_args_doc}
-class VaultNotificationsArgs {
+class const VaultNotificationsArgs({
   /// Array of events that indicate the status of jobs to back up resources to the backup vault.
-  final pulumi.Input<List<String>> backupVaultEvents;
+  required final pulumi.Input<List<String>> backupVaultEvents,
+
   /// Name of the backup vault to add notifications for.
-  final pulumi.Input<String> backupVaultName;
+  required final pulumi.Input<String> backupVaultName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN that specifies the topic for a backup vault’s events
-  final pulumi.Input<String> snsTopicArn;
-
-  /// Creates a new [VaultNotificationsArgs].
-  /// [backupVaultEvents] Array of events that indicate the status of jobs to back up resources to the backup vault.
-  /// [backupVaultName] Name of the backup vault to add notifications for.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [snsTopicArn] ARN that specifies the topic for a backup vault’s events
-  const VaultNotificationsArgs({
-    required this.backupVaultEvents,
-    required this.backupVaultName,
-    this.region,
-    required this.snsTopicArn,
-  });
-
+  required final pulumi.Input<String> snsTopicArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupVaultEvents': backupVaultEvents,
@@ -37,12 +28,18 @@ class VaultNotificationsArgs {
     };
   }
 
-  factory VaultNotificationsArgs.fromMap(Map<String, dynamic> map) {
-    return VaultNotificationsArgs(
-      backupVaultEvents: pulumi.Input.fromValue((map['backupVaultEvents'] as List).cast<String>()),
-      backupVaultName: pulumi.Input.fromValue(map['backupVaultName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      snsTopicArn: pulumi.Input.fromValue(map['snsTopicArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupVaultEvents: pulumi.decodeInput(
+        map['backupVaultEvents'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      backupVaultName: pulumi.decodeInput(
+        map['backupVaultName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      snsTopicArn: pulumi.decodeInput(map['snsTopicArn'], pulumi.decodeString),
     );
   }
 }

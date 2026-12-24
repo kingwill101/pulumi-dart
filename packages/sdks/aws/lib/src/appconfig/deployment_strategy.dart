@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'deployment_strategy_args.dart';
 import 'deployment_strategy_state.dart';
 
@@ -181,24 +182,34 @@ import 'deployment_strategy_state.dart';
 class DeploymentStrategy extends pulumi.CustomResource {
   /// ARN of the AppConfig Deployment Strategy.
   late final pulumi.Output<String> arn;
+
   /// Total amount of time for a deployment to last. Minimum value of 0, maximum value of 1440.
   late final pulumi.Output<int> deploymentDurationInMinutes;
+
   /// Description of the deployment strategy. Can be at most 1024 characters.
   late final pulumi.Output<String?> description;
+
   /// Amount of time AWS AppConfig monitors for alarms before considering the deployment to be complete and no longer eligible for automatic roll back. Minimum value of 0, maximum value of 1440.
   late final pulumi.Output<int?> finalBakeTimeInMinutes;
+
   /// Percentage of targets to receive a deployed configuration during each interval. Minimum value of 1.0, maximum value of 100.0.
   late final pulumi.Output<double> growthFactor;
+
   /// Algorithm used to define how percentage grows over time. Valid value: `LINEAR` and `EXPONENTIAL`. Defaults to `LINEAR`.
   late final pulumi.Output<String?> growthType;
+
   /// Name for the deployment strategy. Must be between 1 and 64 characters in length.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Where to save the deployment strategy. Valid values: `NONE` and `SSM_DOCUMENT`.
   late final pulumi.Output<String> replicateTo;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -211,13 +222,15 @@ class DeploymentStrategy extends pulumi.CustomResource {
     DeploymentStrategyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appconfig/deploymentStrategy:DeploymentStrategy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:appconfig/deploymentStrategy:DeploymentStrategy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    deploymentDurationInMinutes = registerOutput<int>('deploymentDurationInMinutes');
+    deploymentDurationInMinutes = registerOutput<int>(
+      'deploymentDurationInMinutes',
+    );
     description = registerOutput<String?>('description');
     finalBakeTimeInMinutes = registerOutput<int?>('finalBakeTimeInMinutes');
     growthFactor = registerOutput<double>('growthFactor');
@@ -225,8 +238,20 @@ class DeploymentStrategy extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     replicateTo = registerOutput<String>('replicateTo');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [DeploymentStrategy] resource's state with the given [name] and [id].
@@ -248,13 +273,15 @@ class DeploymentStrategy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appconfig/deploymentStrategy:DeploymentStrategy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:appconfig/deploymentStrategy:DeploymentStrategy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    deploymentDurationInMinutes = registerOutput<int>('deploymentDurationInMinutes');
+    deploymentDurationInMinutes = registerOutput<int>(
+      'deploymentDurationInMinutes',
+    );
     description = registerOutput<String?>('description');
     finalBakeTimeInMinutes = registerOutput<int?>('finalBakeTimeInMinutes');
     growthFactor = registerOutput<double>('growthFactor');
@@ -262,8 +289,20 @@ class DeploymentStrategy extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     replicateTo = registerOutput<String>('replicateTo');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DeploymentStrategy] resource.
@@ -276,15 +315,29 @@ class DeploymentStrategy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    deploymentDurationInMinutes = registerOutput<int>('deploymentDurationInMinutes');
+    deploymentDurationInMinutes = registerOutput<int>(
+      'deploymentDurationInMinutes',
+    );
     description = registerOutput<String?>('description');
     finalBakeTimeInMinutes = registerOutput<int?>('finalBakeTimeInMinutes');
     growthFactor = registerOutput<double>('growthFactor');
     growthType = registerOutput<String?>('growthType');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     replicateTo = registerOutput<String>('replicateTo');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

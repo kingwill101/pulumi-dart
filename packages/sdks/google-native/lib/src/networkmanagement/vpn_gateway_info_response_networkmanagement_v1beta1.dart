@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// For display only. Metadata associated with a Compute Engine VPN gateway.
-class VpnGatewayInfoResponseNetworkmanagementV1beta1 {
+class const VpnGatewayInfoResponseNetworkmanagementV1beta1({
   /// Name of a VPN gateway.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// IP address of the VPN gateway.
-  final pulumi.Input<String> ipAddress;
+  required final pulumi.Input<String> ipAddress,
+
   /// URI of a Compute Engine network where the VPN gateway is configured.
-  final pulumi.Input<String> networkUri;
+  required final pulumi.Input<String> networkUri,
+
   /// Name of a Google Cloud region where this VPN gateway is configured.
-  final pulumi.Input<String> region;
+  required final pulumi.Input<String> region,
+
   /// URI of a VPN gateway.
-  final pulumi.Input<String> uri;
+  required final pulumi.Input<String> uri,
+
   /// A VPN tunnel that is associated with this VPN gateway. There may be multiple VPN tunnels configured on a VPN gateway, and only the one relevant to the test is displayed.
-  final pulumi.Input<String> vpnTunnelUri;
-
-  /// Creates a new [VpnGatewayInfoResponseNetworkmanagementV1beta1].
-  /// [displayName] Name of a VPN gateway.
-  /// [ipAddress] IP address of the VPN gateway.
-  /// [networkUri] URI of a Compute Engine network where the VPN gateway is configured.
-  /// [region] Name of a Google Cloud region where this VPN gateway is configured.
-  /// [uri] URI of a VPN gateway.
-  /// [vpnTunnelUri] A VPN tunnel that is associated with this VPN gateway. There may be multiple VPN tunnels configured on a VPN gateway, and only the one relevant to the test is displayed.
-  const VpnGatewayInfoResponseNetworkmanagementV1beta1({
-    required this.displayName,
-    required this.ipAddress,
-    required this.networkUri,
-    required this.region,
-    required this.uri,
-    required this.vpnTunnelUri,
-  });
-
+  required final pulumi.Input<String> vpnTunnelUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': displayName,
@@ -44,14 +33,17 @@ class VpnGatewayInfoResponseNetworkmanagementV1beta1 {
     };
   }
 
-  factory VpnGatewayInfoResponseNetworkmanagementV1beta1.fromMap(Map<String, dynamic> map) {
-    return VpnGatewayInfoResponseNetworkmanagementV1beta1(
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      ipAddress: pulumi.Input.fromValue(map['ipAddress'] as String),
-      networkUri: pulumi.Input.fromValue(map['networkUri'] as String),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
-      vpnTunnelUri: pulumi.Input.fromValue(map['vpnTunnelUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      ipAddress: pulumi.decodeInput(map['ipAddress'], pulumi.decodeString),
+      networkUri: pulumi.decodeInput(map['networkUri'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
+      vpnTunnelUri: pulumi.decodeInput(
+        map['vpnTunnelUri'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

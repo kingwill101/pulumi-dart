@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KubernetesClusterKubeConfig {
+class const KubernetesClusterKubeConfig({
   /// The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
-  final pulumi.Input<String?>? clientCertificate;
+  final pulumi.Input<String?>? clientCertificate,
+
   /// The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
-  final pulumi.Input<String?>? clientKey;
+  final pulumi.Input<String?>? clientKey,
+
   /// The base64 encoded public certificate for the cluster's certificate authority.
-  final pulumi.Input<String?>? clusterCaCertificate;
+  final pulumi.Input<String?>? clusterCaCertificate,
+
   /// The date and time when the credentials will expire and need to be regenerated.
-  final pulumi.Input<String?>? expiresAt;
+  final pulumi.Input<String?>? expiresAt,
+
   /// The URL of the API server on the Kubernetes master node.
-  final pulumi.Input<String?>? host;
+  final pulumi.Input<String?>? host,
+
   /// The full contents of the Kubernetes cluster's kubeconfig file.
-  final pulumi.Input<String?>? rawConfig;
+  final pulumi.Input<String?>? rawConfig,
+
   /// The DigitalOcean API access token used by clients to access the cluster.
-  final pulumi.Input<String?>? token;
-
-  /// Creates a new [KubernetesClusterKubeConfig].
-  /// [clientCertificate] The PEM-encoded public certificate used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
-  /// [clientKey] The PEM-encoded private key used by clients to access the cluster. Only available if token authentication is not supported on your cluster.
-  /// [clusterCaCertificate] The base64 encoded public certificate for the cluster's certificate authority.
-  /// [expiresAt] The date and time when the credentials will expire and need to be regenerated.
-  /// [host] The URL of the API server on the Kubernetes master node.
-  /// [rawConfig] The full contents of the Kubernetes cluster's kubeconfig file.
-  /// [token] The DigitalOcean API access token used by clients to access the cluster.
-  const KubernetesClusterKubeConfig({
-    this.clientCertificate,
-    this.clientKey,
-    this.clusterCaCertificate,
-    this.expiresAt,
-    this.host,
-    this.rawConfig,
-    this.token,
-  });
-
+  final pulumi.Input<String?>? token,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientCertificate': ?clientCertificate,
@@ -48,15 +36,30 @@ class KubernetesClusterKubeConfig {
     };
   }
 
-  factory KubernetesClusterKubeConfig.fromMap(Map<String, dynamic> map) {
-    return KubernetesClusterKubeConfig(
-      clientCertificate: (() { final guardedValue = map['clientCertificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientKey: (() { final guardedValue = map['clientKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clusterCaCertificate: (() { final guardedValue = map['clusterCaCertificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expiresAt: (() { final guardedValue = map['expiresAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      host: (() { final guardedValue = map['host']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rawConfig: (() { final guardedValue = map['rawConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      token: (() { final guardedValue = map['token']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientCertificate: pulumi.decodeOptionalInput(
+        map['clientCertificate'],
+        pulumi.decodeString,
+      ),
+      clientKey: pulumi.decodeOptionalInput(
+        map['clientKey'],
+        pulumi.decodeString,
+      ),
+      clusterCaCertificate: pulumi.decodeOptionalInput(
+        map['clusterCaCertificate'],
+        pulumi.decodeString,
+      ),
+      expiresAt: pulumi.decodeOptionalInput(
+        map['expiresAt'],
+        pulumi.decodeString,
+      ),
+      host: pulumi.decodeOptionalInput(map['host'], pulumi.decodeString),
+      rawConfig: pulumi.decodeOptionalInput(
+        map['rawConfig'],
+        pulumi.decodeString,
+      ),
+      token: pulumi.decodeOptionalInput(map['token'], pulumi.decodeString),
     );
   }
 }

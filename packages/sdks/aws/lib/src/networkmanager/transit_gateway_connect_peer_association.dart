@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'transit_gateway_connect_peer_association_args.dart';
 import 'transit_gateway_connect_peer_association_state.dart';
 
@@ -134,10 +135,13 @@ import 'transit_gateway_connect_peer_association_state.dart';
 class TransitGatewayConnectPeerAssociation extends pulumi.CustomResource {
   /// ID of the device.
   late final pulumi.Output<String> deviceId;
+
   /// ID of the global network.
   late final pulumi.Output<String> globalNetworkId;
+
   /// ID of the link.
   late final pulumi.Output<String?> linkId;
+
   /// ARN of the Connect peer.
   ///
   /// The following arguments are optional:
@@ -152,15 +156,17 @@ class TransitGatewayConnectPeerAssociation extends pulumi.CustomResource {
     TransitGatewayConnectPeerAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/transitGatewayConnectPeerAssociation:TransitGatewayConnectPeerAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:networkmanager/transitGatewayConnectPeerAssociation:TransitGatewayConnectPeerAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     deviceId = registerOutput<String>('deviceId');
     globalNetworkId = registerOutput<String>('globalNetworkId');
     linkId = registerOutput<String?>('linkId');
-    transitGatewayConnectPeerArn = registerOutput<String>('transitGatewayConnectPeerArn');
+    transitGatewayConnectPeerArn = registerOutput<String>(
+      'transitGatewayConnectPeerArn',
+    );
   }
 
   /// Gets an existing [TransitGatewayConnectPeerAssociation] resource's state with the given [name] and [id].
@@ -182,15 +188,17 @@ class TransitGatewayConnectPeerAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/transitGatewayConnectPeerAssociation:TransitGatewayConnectPeerAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkmanager/transitGatewayConnectPeerAssociation:TransitGatewayConnectPeerAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deviceId = registerOutput<String>('deviceId');
     globalNetworkId = registerOutput<String>('globalNetworkId');
     linkId = registerOutput<String?>('linkId');
-    transitGatewayConnectPeerArn = registerOutput<String>('transitGatewayConnectPeerArn');
+    transitGatewayConnectPeerArn = registerOutput<String>(
+      'transitGatewayConnectPeerArn',
+    );
   }
 
   /// Creates a typed reference to an existing [TransitGatewayConnectPeerAssociation] resource.
@@ -205,6 +213,8 @@ class TransitGatewayConnectPeerAssociation extends pulumi.CustomResource {
     deviceId = registerOutput<String>('deviceId');
     globalNetworkId = registerOutput<String>('globalNetworkId');
     linkId = registerOutput<String?>('linkId');
-    transitGatewayConnectPeerArn = registerOutput<String>('transitGatewayConnectPeerArn');
+    transitGatewayConnectPeerArn = registerOutput<String>(
+      'transitGatewayConnectPeerArn',
+    );
   }
 }

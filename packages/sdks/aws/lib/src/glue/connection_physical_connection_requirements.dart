@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionPhysicalConnectionRequirements {
+class const ConnectionPhysicalConnectionRequirements({
   /// Availability zone of the connection. This field is redundant and implied by `subnetId`, but is currently an API requirement.
-  final pulumi.Input<String?>? availabilityZone;
+  final pulumi.Input<String?>? availabilityZone,
+
   /// Security group ID list used by the connection.
-  final pulumi.Input<List<String>?>? securityGroupIdLists;
+  final pulumi.Input<List<String>?>? securityGroupIdLists,
+
   /// Subnet ID used by the connection.
-  final pulumi.Input<String?>? subnetId;
-
-  /// Creates a new [ConnectionPhysicalConnectionRequirements].
-  /// [availabilityZone] Availability zone of the connection. This field is redundant and implied by `subnetId`, but is currently an API requirement.
-  /// [securityGroupIdLists] Security group ID list used by the connection.
-  /// [subnetId] Subnet ID used by the connection.
-  const ConnectionPhysicalConnectionRequirements({
-    this.availabilityZone,
-    this.securityGroupIdLists,
-    this.subnetId,
-  });
-
+  final pulumi.Input<String?>? subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityZone': ?availabilityZone,
@@ -28,11 +20,20 @@ class ConnectionPhysicalConnectionRequirements {
     };
   }
 
-  factory ConnectionPhysicalConnectionRequirements.fromMap(Map<String, dynamic> map) {
-    return ConnectionPhysicalConnectionRequirements(
-      availabilityZone: (() { final guardedValue = map['availabilityZone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      securityGroupIdLists: (() { final guardedValue = map['securityGroupIdLists']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subnetId: (() { final guardedValue = map['subnetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZone: pulumi.decodeOptionalInput(
+        map['availabilityZone'],
+        pulumi.decodeString,
+      ),
+      securityGroupIdLists: pulumi.decodeOptionalInput(
+        map['securityGroupIdLists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetId: pulumi.decodeOptionalInput(
+        map['subnetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

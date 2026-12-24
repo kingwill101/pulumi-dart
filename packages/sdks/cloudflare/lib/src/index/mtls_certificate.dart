@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'mtls_certificate_args.dart';
 import 'mtls_certificate_state.dart';
 
@@ -187,24 +188,34 @@ import 'mtls_certificate_state.dart';
 class MtlsCertificate extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Indicates whether the certificate is a CA or leaf certificate.
   late final pulumi.Output<bool> ca;
+
   /// The uploaded root CA certificate or certificate chain. Certificates must be provided in PEM format with the certificate matching the privateKey first in the chain.
   late final pulumi.Output<String> certificates;
+
   /// When the certificate expires.
   late final pulumi.Output<String> expiresOn;
+
   /// The certificate authority that issued the certificate.
   late final pulumi.Output<String> issuer;
+
   /// Optional unique name for the certificate. Only used for human readability.
   late final pulumi.Output<String?> name;
+
   /// The private key for the certificate. This field is only needed for specific use cases such as using a custom certificate with Zero Trust's block page.
   late final pulumi.Output<String?> privateKey;
+
   /// The certificate serial number.
   late final pulumi.Output<String> serialNumber;
+
   /// The type of hash used for the certificate.
   late final pulumi.Output<String> signature;
+
   /// This is the time the certificate was updated.
   late final pulumi.Output<String> updatedAt;
+
   /// This is the time the certificate was uploaded.
   late final pulumi.Output<String> uploadedOn;
 
@@ -217,12 +228,12 @@ class MtlsCertificate extends pulumi.CustomResource {
     MtlsCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/mtlsCertificate:MtlsCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['privateKey'],
-        ) {
+         'cloudflare:index/mtlsCertificate:MtlsCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['privateKey'],
+       ) {
     accountId = registerOutput<String>('accountId');
     ca = registerOutput<bool>('ca');
     certificates = registerOutput<String>('certificates');
@@ -255,11 +266,11 @@ class MtlsCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/mtlsCertificate:MtlsCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/mtlsCertificate:MtlsCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     ca = registerOutput<bool>('ca');
     certificates = registerOutput<String>('certificates');
@@ -280,7 +291,7 @@ class MtlsCertificate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['privateKey'],
+        additionalSecretOutputs: const ['privateKey'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
@@ -288,7 +299,7 @@ class MtlsCertificate extends pulumi.CustomResource {
     certificates = registerOutput<String>('certificates');
     expiresOn = registerOutput<String>('expiresOn');
     issuer = registerOutput<String>('issuer');
-    this.name = registerOutput<String?>('name');
+    name = registerOutput<String?>('name');
     privateKey = registerOutput<String?>('privateKey', isSecret: true);
     serialNumber = registerOutput<String>('serialNumber');
     signature = registerOutput<String>('signature');

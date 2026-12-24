@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The background job details.
-class BackgroundJobResponse {
+class const BackgroundJobResponse({
   /// The end time of the background job.
-  final pulumi.Input<String?>? endTime;
+  final pulumi.Input<String?>? endTime,
+
   /// The execution state of the background job.
-  final pulumi.Input<String?>? executionState;
+  final pulumi.Input<String?>? executionState,
+
   /// The last execution status of the background job.
-  final pulumi.Input<String?>? lastExecutionStatus;
+  final pulumi.Input<String?>? lastExecutionStatus,
+
   /// The last execution time of the background job.
-  final pulumi.Input<String?>? lastExecutionTime;
+  final pulumi.Input<String?>? lastExecutionTime,
+
   /// The start time of the background job.
-  final pulumi.Input<String?>? startTime;
+  final pulumi.Input<String?>? startTime,
+
   /// The state of the background job.
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [BackgroundJobResponse].
-  /// [endTime] The end time of the background job.
-  /// [executionState] The execution state of the background job.
-  /// [lastExecutionStatus] The last execution status of the background job.
-  /// [lastExecutionTime] The last execution time of the background job.
-  /// [startTime] The start time of the background job.
-  /// [state] The state of the background job.
-  const BackgroundJobResponse({
-    this.endTime,
-    this.executionState,
-    this.lastExecutionStatus,
-    this.lastExecutionTime,
-    this.startTime,
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endTime': ?endTime,
@@ -44,14 +33,26 @@ class BackgroundJobResponse {
     };
   }
 
-  factory BackgroundJobResponse.fromMap(Map<String, dynamic> map) {
-    return BackgroundJobResponse(
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      executionState: (() { final guardedValue = map['executionState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastExecutionStatus: (() { final guardedValue = map['lastExecutionStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastExecutionTime: (() { final guardedValue = map['lastExecutionTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      executionState: pulumi.decodeOptionalInput(
+        map['executionState'],
+        pulumi.decodeString,
+      ),
+      lastExecutionStatus: pulumi.decodeOptionalInput(
+        map['lastExecutionStatus'],
+        pulumi.decodeString,
+      ),
+      lastExecutionTime: pulumi.decodeOptionalInput(
+        map['lastExecutionTime'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

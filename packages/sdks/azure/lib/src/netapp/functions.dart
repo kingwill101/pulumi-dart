@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_args.dart';
 import 'get_account_encryption_args.dart';
 import 'get_account_encryption_result.dart';
@@ -177,11 +178,13 @@ pulumi.Output<GetAccountResult> getAccountOutput(
   GetAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:netapp/getAccount:getAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:netapp/getAccount:getAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// Use this data source to access information about an existing NetApp Account Encryption Resource.
@@ -328,11 +331,13 @@ pulumi.Output<GetAccountEncryptionResult> getAccountEncryptionOutput(
   GetAccountEncryptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:netapp/getAccountEncryption:getAccountEncryption',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountEncryptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:netapp/getAccountEncryption:getAccountEncryption',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountEncryptionResult.fromMap);
 }
 
 /// Use this data source to access information about an existing NetApp Backup Vault.
@@ -493,11 +498,13 @@ pulumi.Output<GetBackupPolicyResult> getBackupPolicyOutput(
   GetBackupPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:netapp/getBackupPolicy:getBackupPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:netapp/getBackupPolicy:getBackupPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupPolicyResult.fromMap);
 }
 
 /// Use this data source to access information about an existing NetApp Backup Vault.
@@ -658,11 +665,13 @@ pulumi.Output<GetBackupVaultResult> getBackupVaultOutput(
   GetBackupVaultArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:netapp/getBackupVault:getBackupVault',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupVaultResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:netapp/getBackupVault:getBackupVault',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupVaultResult.fromMap);
 }
 
 /// Uses this data source to access information about an existing NetApp Pool.
@@ -823,11 +832,13 @@ pulumi.Output<GetPoolResult> getPoolOutput(
   GetPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:netapp/getPool:getPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:netapp/getPool:getPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPoolResult.fromMap);
 }
 
 /// Uses this data source to access information about an existing NetApp Snapshot.
@@ -1002,11 +1013,13 @@ pulumi.Output<GetSnapshotResult> getSnapshotOutput(
   GetSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:netapp/getSnapshot:getSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:netapp/getSnapshot:getSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotResult.fromMap);
 }
 
 /// Uses this data source to access information about an existing NetApp Snapshot Policy.
@@ -1221,11 +1234,13 @@ pulumi.Output<GetSnapshotPolicyResult> getSnapshotPolicyOutput(
   GetSnapshotPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:netapp/getSnapshotPolicy:getSnapshotPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:netapp/getSnapshotPolicy:getSnapshotPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotPolicyResult.fromMap);
 }
 
 /// Uses this data source to access information about an existing NetApp Volume.
@@ -1393,11 +1408,13 @@ pulumi.Output<GetVolumeResult> getVolumeOutput(
   GetVolumeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:netapp/getVolume:getVolume',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:netapp/getVolume:getVolume',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeResult.fromMap);
 }
 
 /// Use this data source to access information about an existing NetApp Files Volume Bucket.
@@ -1560,11 +1577,13 @@ pulumi.Output<GetVolumeBucketResult> getVolumeBucketOutput(
   GetVolumeBucketArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:netapp/getVolumeBucket:getVolumeBucket',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeBucketResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:netapp/getVolumeBucket:getVolumeBucket',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeBucketResult.fromMap);
 }
 
 /// Use this data source to access information about an existing NetApp Files Volume Bucket, including its bucket server configuration.
@@ -1727,11 +1746,13 @@ pulumi.Output<GetVolumeBucketWithServerResult> getVolumeBucketWithServerOutput(
   GetVolumeBucketWithServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:netapp/getVolumeBucketWithServer:getVolumeBucketWithServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeBucketWithServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:netapp/getVolumeBucketWithServer:getVolumeBucketWithServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeBucketWithServerResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Application Volume Group for Oracle application.
@@ -1892,11 +1913,13 @@ pulumi.Output<GetVolumeGroupOracleResult> getVolumeGroupOracleOutput(
   GetVolumeGroupOracleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:netapp/getVolumeGroupOracle:getVolumeGroupOracle',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeGroupOracleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:netapp/getVolumeGroupOracle:getVolumeGroupOracle',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeGroupOracleResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Application Volume Group for SAP HANA application.
@@ -2057,11 +2080,13 @@ pulumi.Output<GetVolumeGroupSapHanaResult> getVolumeGroupSapHanaOutput(
   GetVolumeGroupSapHanaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:netapp/getVolumeGroupSapHana:getVolumeGroupSapHana',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeGroupSapHanaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:netapp/getVolumeGroupSapHana:getVolumeGroupSapHana',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeGroupSapHanaResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Volume Quota Rule.
@@ -2215,9 +2240,11 @@ pulumi.Output<GetVolumeQuotaRuleResult> getVolumeQuotaRuleOutput(
   GetVolumeQuotaRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:netapp/getVolumeQuotaRule:getVolumeQuotaRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeQuotaRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:netapp/getVolumeQuotaRule:getVolumeQuotaRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeQuotaRuleResult.fromMap);
 }

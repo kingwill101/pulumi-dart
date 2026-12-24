@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_client_args.dart';
 import 'azure_client_state.dart';
 
@@ -160,10 +161,13 @@ import 'azure_client_state.dart';
 class AzureClient extends pulumi.CustomResource {
   /// The Azure Active Directory Application ID.
   late final pulumi.Output<String> applicationId;
+
   /// Output only. The PEM encoded x509 certificate.
   late final pulumi.Output<String> certificate;
+
   /// Output only. The time at which this resource was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -171,18 +175,23 @@ class AzureClient extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The location for the resource
   late final pulumi.Output<String> location;
+
   /// The name of this resource.
   late final pulumi.Output<String> name;
+
   /// The project for the resource
   late final pulumi.Output<String> project;
+
   /// The Azure Active Directory Tenant ID.
   ///
   ///
   ///
   /// - - -
   late final pulumi.Output<String> tenantId;
+
   /// Output only. A globally unique identifier for the client.
   late final pulumi.Output<String> uid;
 
@@ -195,11 +204,11 @@ class AzureClient extends pulumi.CustomResource {
     AzureClientArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:container/azureClient:AzureClient',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:container/azureClient:AzureClient',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     applicationId = registerOutput<String>('applicationId');
     certificate = registerOutput<String>('certificate');
     createTime = registerOutput<String>('createTime');
@@ -230,11 +239,11 @@ class AzureClient extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:container/azureClient:AzureClient',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:container/azureClient:AzureClient',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationId = registerOutput<String>('applicationId');
     certificate = registerOutput<String>('certificate');
     createTime = registerOutput<String>('createTime');
@@ -260,7 +269,7 @@ class AzureClient extends pulumi.CustomResource {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     tenantId = registerOutput<String>('tenantId');
     uid = registerOutput<String>('uid');

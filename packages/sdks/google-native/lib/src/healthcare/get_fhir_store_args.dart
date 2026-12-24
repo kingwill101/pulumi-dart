@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFhirStore.
 /// {@endtemplate}
 /// {@macro pulumi_healthcare_v1_get_fhir_store_args_doc}
-class GetFhirStoreArgs {
-  final pulumi.Input<String> datasetId;
-  final pulumi.Input<String> fhirStoreId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetFhirStoreArgs].
-  /// [datasetId] Required.
-  /// [fhirStoreId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetFhirStoreArgs({
-    required this.datasetId,
-    required this.fhirStoreId,
-    required this.location,
-    this.project,
-  });
-
+class const GetFhirStoreArgs({
+  required final pulumi.Input<String> datasetId,
+  required final pulumi.Input<String> fhirStoreId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': datasetId,
@@ -33,12 +21,12 @@ class GetFhirStoreArgs {
     };
   }
 
-  factory GetFhirStoreArgs.fromMap(Map<String, dynamic> map) {
-    return GetFhirStoreArgs(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      fhirStoreId: pulumi.Input.fromValue(map['fhirStoreId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      fhirStoreId: pulumi.decodeInput(map['fhirStoreId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

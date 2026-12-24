@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'prevention_content_policy_args.dart';
 import 'prevention_content_policy_default_action.dart';
 import 'prevention_content_policy_error.dart';
@@ -3555,9 +3556,11 @@ import 'prevention_content_policy_unsupported_file_type.dart';
 class PreventionContentPolicy extends pulumi.CustomResource {
   /// Output only. The creation timestamp of a ContentPolicy.
   late final pulumi.Output<String> createTime;
+
   /// Action to take if the content is scanned and no rules match. Defaults to returning an ALLOW verdict if not set.
   /// Structure is documented below.
   late final pulumi.Output<PreventionContentPolicyDefaultAction?> defaultAction;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -3565,34 +3568,50 @@ class PreventionContentPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Display name (max 63 chars).
   late final pulumi.Output<String?> displayName;
+
   /// Output only. A stream of errors encountered when the policy was applied. Output only field. Will return the last 100 errors.
   /// Structure is documented below.
   late final pulumi.Output<List<PreventionContentPolicyError>> errors;
+
   /// Action to take if the content is a supported file type and size but fails to be scanned, for example because the file is encrypted or corrupted.
   /// Structure is documented below.
-  late final pulumi.Output<PreventionContentPolicyFailedToScanSupportedFileType?> failedToScanSupportedFileType;
+  late final pulumi.Output<
+    PreventionContentPolicyFailedToScanSupportedFileType?
+  >
+  failedToScanSupportedFileType;
+
   /// Action to take if the content is a supported file type but is too large to be scanned.
   /// Structure is documented below.
   late final pulumi.Output<PreventionContentPolicyInputTooLarge?> inputTooLarge;
+
   /// InspectConfig to use to produce findings.
   /// Structure is documented below.
   late final pulumi.Output<PreventionContentPolicyInspectConfig?> inspectConfig;
+
   /// Log the actions taken by the content policy to external systems.
   /// Structure is documented below.
-  late final pulumi.Output<List<PreventionContentPolicyLoggingConfig>?> loggingConfigs;
+  late final pulumi.Output<List<PreventionContentPolicyLoggingConfig>?>
+  loggingConfigs;
+
   /// The resource name of the content policy. Set by the server.
   late final pulumi.Output<String> name;
+
   /// The parent of the content policy in any of the following formats:
   /// * `projects/{{project}}/locations/{{location}}`
   late final pulumi.Output<String> parent;
+
   /// Policies to apply, based on the findings returned by inspection. The first rule to match applies.
   /// Structure is documented below.
   late final pulumi.Output<List<PreventionContentPolicyRule>> rules;
+
   /// Action to take if the content is an unsupported file type.
   /// Structure is documented below.
-  late final pulumi.Output<PreventionContentPolicyUnsupportedFileType?> unsupportedFileType;
+  late final pulumi.Output<PreventionContentPolicyUnsupportedFileType?>
+  unsupportedFileType;
+
   /// Output only. The last update timestamp of a ContentPolicy.
   late final pulumi.Output<String> updateTime;
 
@@ -3605,24 +3624,82 @@ class PreventionContentPolicy extends pulumi.CustomResource {
     PreventionContentPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataloss/preventionContentPolicy:PreventionContentPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:dataloss/preventionContentPolicy:PreventionContentPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
-    defaultAction = registerOutput<PreventionContentPolicyDefaultAction?>('defaultAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionContentPolicyDefaultAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultAction = registerOutput<PreventionContentPolicyDefaultAction?>(
+      'defaultAction',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PreventionContentPolicyDefaultAction.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    errors = registerOutput<List<PreventionContentPolicyError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionContentPolicyError>(guardedValue, (value) => PreventionContentPolicyError.fromMap((value as Map).cast<String, dynamic>())); });
-    failedToScanSupportedFileType = registerOutput<PreventionContentPolicyFailedToScanSupportedFileType?>('failedToScanSupportedFileType', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionContentPolicyFailedToScanSupportedFileType.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inputTooLarge = registerOutput<PreventionContentPolicyInputTooLarge?>('inputTooLarge', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionContentPolicyInputTooLarge.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inspectConfig = registerOutput<PreventionContentPolicyInspectConfig?>('inspectConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionContentPolicyInspectConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    loggingConfigs = registerOutput<List<PreventionContentPolicyLoggingConfig>?>('loggingConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionContentPolicyLoggingConfig>(guardedValue, (value) => PreventionContentPolicyLoggingConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    errors = registerOutput<List<PreventionContentPolicyError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PreventionContentPolicyError.fromMap,
+        ),
+      ),
+    );
+    failedToScanSupportedFileType =
+        registerOutput<PreventionContentPolicyFailedToScanSupportedFileType?>(
+          'failedToScanSupportedFileType',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PreventionContentPolicyFailedToScanSupportedFileType.fromMap,
+          ),
+        );
+    inputTooLarge = registerOutput<PreventionContentPolicyInputTooLarge?>(
+      'inputTooLarge',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PreventionContentPolicyInputTooLarge.fromMap,
+      ),
+    );
+    inspectConfig = registerOutput<PreventionContentPolicyInspectConfig?>(
+      'inspectConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PreventionContentPolicyInspectConfig.fromMap,
+      ),
+    );
+    loggingConfigs =
+        registerOutput<List<PreventionContentPolicyLoggingConfig>?>(
+          'loggingConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PreventionContentPolicyLoggingConfig.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    rules = registerOutput<List<PreventionContentPolicyRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionContentPolicyRule>(guardedValue, (value) => PreventionContentPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
-    unsupportedFileType = registerOutput<PreventionContentPolicyUnsupportedFileType?>('unsupportedFileType', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionContentPolicyUnsupportedFileType.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rules = registerOutput<List<PreventionContentPolicyRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PreventionContentPolicyRule.fromMap),
+      ),
+    );
+    unsupportedFileType =
+        registerOutput<PreventionContentPolicyUnsupportedFileType?>(
+          'unsupportedFileType',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PreventionContentPolicyUnsupportedFileType.fromMap,
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -3645,24 +3722,82 @@ class PreventionContentPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataloss/preventionContentPolicy:PreventionContentPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:dataloss/preventionContentPolicy:PreventionContentPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
-    defaultAction = registerOutput<PreventionContentPolicyDefaultAction?>('defaultAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionContentPolicyDefaultAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultAction = registerOutput<PreventionContentPolicyDefaultAction?>(
+      'defaultAction',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PreventionContentPolicyDefaultAction.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    errors = registerOutput<List<PreventionContentPolicyError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionContentPolicyError>(guardedValue, (value) => PreventionContentPolicyError.fromMap((value as Map).cast<String, dynamic>())); });
-    failedToScanSupportedFileType = registerOutput<PreventionContentPolicyFailedToScanSupportedFileType?>('failedToScanSupportedFileType', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionContentPolicyFailedToScanSupportedFileType.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inputTooLarge = registerOutput<PreventionContentPolicyInputTooLarge?>('inputTooLarge', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionContentPolicyInputTooLarge.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inspectConfig = registerOutput<PreventionContentPolicyInspectConfig?>('inspectConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionContentPolicyInspectConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    loggingConfigs = registerOutput<List<PreventionContentPolicyLoggingConfig>?>('loggingConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionContentPolicyLoggingConfig>(guardedValue, (value) => PreventionContentPolicyLoggingConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    errors = registerOutput<List<PreventionContentPolicyError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PreventionContentPolicyError.fromMap,
+        ),
+      ),
+    );
+    failedToScanSupportedFileType =
+        registerOutput<PreventionContentPolicyFailedToScanSupportedFileType?>(
+          'failedToScanSupportedFileType',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PreventionContentPolicyFailedToScanSupportedFileType.fromMap,
+          ),
+        );
+    inputTooLarge = registerOutput<PreventionContentPolicyInputTooLarge?>(
+      'inputTooLarge',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PreventionContentPolicyInputTooLarge.fromMap,
+      ),
+    );
+    inspectConfig = registerOutput<PreventionContentPolicyInspectConfig?>(
+      'inspectConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PreventionContentPolicyInspectConfig.fromMap,
+      ),
+    );
+    loggingConfigs =
+        registerOutput<List<PreventionContentPolicyLoggingConfig>?>(
+          'loggingConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PreventionContentPolicyLoggingConfig.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    rules = registerOutput<List<PreventionContentPolicyRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionContentPolicyRule>(guardedValue, (value) => PreventionContentPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
-    unsupportedFileType = registerOutput<PreventionContentPolicyUnsupportedFileType?>('unsupportedFileType', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionContentPolicyUnsupportedFileType.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rules = registerOutput<List<PreventionContentPolicyRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PreventionContentPolicyRule.fromMap),
+      ),
+    );
+    unsupportedFileType =
+        registerOutput<PreventionContentPolicyUnsupportedFileType?>(
+          'unsupportedFileType',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PreventionContentPolicyUnsupportedFileType.fromMap,
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -3676,18 +3811,76 @@ class PreventionContentPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
-    defaultAction = registerOutput<PreventionContentPolicyDefaultAction?>('defaultAction', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionContentPolicyDefaultAction.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultAction = registerOutput<PreventionContentPolicyDefaultAction?>(
+      'defaultAction',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PreventionContentPolicyDefaultAction.fromMap,
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    errors = registerOutput<List<PreventionContentPolicyError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionContentPolicyError>(guardedValue, (value) => PreventionContentPolicyError.fromMap((value as Map).cast<String, dynamic>())); });
-    failedToScanSupportedFileType = registerOutput<PreventionContentPolicyFailedToScanSupportedFileType?>('failedToScanSupportedFileType', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionContentPolicyFailedToScanSupportedFileType.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inputTooLarge = registerOutput<PreventionContentPolicyInputTooLarge?>('inputTooLarge', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionContentPolicyInputTooLarge.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inspectConfig = registerOutput<PreventionContentPolicyInspectConfig?>('inspectConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionContentPolicyInspectConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    loggingConfigs = registerOutput<List<PreventionContentPolicyLoggingConfig>?>('loggingConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionContentPolicyLoggingConfig>(guardedValue, (value) => PreventionContentPolicyLoggingConfig.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    errors = registerOutput<List<PreventionContentPolicyError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PreventionContentPolicyError.fromMap,
+        ),
+      ),
+    );
+    failedToScanSupportedFileType =
+        registerOutput<PreventionContentPolicyFailedToScanSupportedFileType?>(
+          'failedToScanSupportedFileType',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PreventionContentPolicyFailedToScanSupportedFileType.fromMap,
+          ),
+        );
+    inputTooLarge = registerOutput<PreventionContentPolicyInputTooLarge?>(
+      'inputTooLarge',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PreventionContentPolicyInputTooLarge.fromMap,
+      ),
+    );
+    inspectConfig = registerOutput<PreventionContentPolicyInspectConfig?>(
+      'inspectConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PreventionContentPolicyInspectConfig.fromMap,
+      ),
+    );
+    loggingConfigs =
+        registerOutput<List<PreventionContentPolicyLoggingConfig>?>(
+          'loggingConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PreventionContentPolicyLoggingConfig.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
-    rules = registerOutput<List<PreventionContentPolicyRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PreventionContentPolicyRule>(guardedValue, (value) => PreventionContentPolicyRule.fromMap((value as Map).cast<String, dynamic>())); });
-    unsupportedFileType = registerOutput<PreventionContentPolicyUnsupportedFileType?>('unsupportedFileType', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreventionContentPolicyUnsupportedFileType.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    rules = registerOutput<List<PreventionContentPolicyRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PreventionContentPolicyRule.fromMap),
+      ),
+    );
+    unsupportedFileType =
+        registerOutput<PreventionContentPolicyUnsupportedFileType?>(
+          'unsupportedFileType',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PreventionContentPolicyUnsupportedFileType.fromMap,
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
   }
 }

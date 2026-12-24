@@ -3,56 +3,40 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering VpcIpamResourceDiscoveryAssociation resources.
-class VpcIpamResourceDiscoveryAssociationState {
+class const VpcIpamResourceDiscoveryAssociationState({
   /// ARN of IPAM Resource Discovery Association.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// ARN of the IPAM.
-  final pulumi.Input<String?>? ipamArn;
+  final pulumi.Input<String?>? ipamArn,
+
   /// ID of the IPAM to associate.
-  final pulumi.Input<String?>? ipamId;
+  final pulumi.Input<String?>? ipamId,
+
   /// Home region of the IPAM.
-  final pulumi.Input<String?>? ipamRegion;
+  final pulumi.Input<String?>? ipamRegion,
+
   /// ID of the Resource Discovery to associate.
-  final pulumi.Input<String?>? ipamResourceDiscoveryId;
+  final pulumi.Input<String?>? ipamResourceDiscoveryId,
+
   /// Boolean to identify if the Resource Discovery is the accounts default resource discovery.
-  final pulumi.Input<bool?>? isDefault;
+  final pulumi.Input<bool?>? isDefault,
+
   /// Account ID for the account that manages the Resource Discovery
-  final pulumi.Input<String?>? ownerId;
+  final pulumi.Input<String?>? ownerId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Lifecycle state of the association when you associate or disassociate a resource discovery.
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// Map of tags to add to the IPAM resource discovery association resource.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
-
-  /// Creates a new [VpcIpamResourceDiscoveryAssociationState].
-  /// [arn] ARN of IPAM Resource Discovery Association.
-  /// [ipamArn] ARN of the IPAM.
-  /// [ipamId] ID of the IPAM to associate.
-  /// [ipamRegion] Home region of the IPAM.
-  /// [ipamResourceDiscoveryId] ID of the Resource Discovery to associate.
-  /// [isDefault] Boolean to identify if the Resource Discovery is the accounts default resource discovery.
-  /// [ownerId] Account ID for the account that manages the Resource Discovery
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [state] Lifecycle state of the association when you associate or disassociate a resource discovery.
-  /// [tags] Map of tags to add to the IPAM resource discovery association resource.
-  /// [tagsAll] Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  const VpcIpamResourceDiscoveryAssociationState({
-    this.arn,
-    this.ipamArn,
-    this.ipamId,
-    this.ipamRegion,
-    this.ipamResourceDiscoveryId,
-    this.isDefault,
-    this.ownerId,
-    this.region,
-    this.state,
-    this.tags,
-    this.tagsAll,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -69,19 +53,34 @@ class VpcIpamResourceDiscoveryAssociationState {
     };
   }
 
-  factory VpcIpamResourceDiscoveryAssociationState.fromMap(Map<String, dynamic> map) {
-    return VpcIpamResourceDiscoveryAssociationState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipamArn: (() { final guardedValue = map['ipamArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipamId: (() { final guardedValue = map['ipamId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipamRegion: (() { final guardedValue = map['ipamRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipamResourceDiscoveryId: (() { final guardedValue = map['ipamResourceDiscoveryId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isDefault: (() { final guardedValue = map['isDefault']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      ownerId: (() { final guardedValue = map['ownerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      ipamArn: pulumi.decodeOptionalInput(map['ipamArn'], pulumi.decodeString),
+      ipamId: pulumi.decodeOptionalInput(map['ipamId'], pulumi.decodeString),
+      ipamRegion: pulumi.decodeOptionalInput(
+        map['ipamRegion'],
+        pulumi.decodeString,
+      ),
+      ipamResourceDiscoveryId: pulumi.decodeOptionalInput(
+        map['ipamResourceDiscoveryId'],
+        pulumi.decodeString,
+      ),
+      isDefault: pulumi.decodeOptionalInput(
+        map['isDefault'],
+        pulumi.decodeBool,
+      ),
+      ownerId: pulumi.decodeOptionalInput(map['ownerId'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

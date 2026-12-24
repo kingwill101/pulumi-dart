@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dev_environment_args.dart';
 import 'get_dev_environment_result.dart';
 
@@ -140,9 +141,11 @@ pulumi.Output<GetDevEnvironmentResult> getDevEnvironmentOutput(
   GetDevEnvironmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:codecatalyst/getDevEnvironment:getDevEnvironment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDevEnvironmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:codecatalyst/getDevEnvironment:getDevEnvironment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDevEnvironmentResult.fromMap);
 }

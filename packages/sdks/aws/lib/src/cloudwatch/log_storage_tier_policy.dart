@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'log_storage_tier_policy_args.dart';
 import 'log_storage_tier_policy_state.dart';
 
@@ -132,6 +133,7 @@ import 'log_storage_tier_policy_state.dart';
 class LogStorageTierPolicy extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Storage tier to set for the account. Valid values are `STANDARD` or `INTELLIGENT_TIERING`.
   late final pulumi.Output<String> storageTier;
 
@@ -144,11 +146,11 @@ class LogStorageTierPolicy extends pulumi.CustomResource {
     LogStorageTierPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/logStorageTierPolicy:LogStorageTierPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudwatch/logStorageTierPolicy:LogStorageTierPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
     storageTier = registerOutput<String>('storageTier');
   }
@@ -172,11 +174,11 @@ class LogStorageTierPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/logStorageTierPolicy:LogStorageTierPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatch/logStorageTierPolicy:LogStorageTierPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
     storageTier = registerOutput<String>('storageTier');
   }

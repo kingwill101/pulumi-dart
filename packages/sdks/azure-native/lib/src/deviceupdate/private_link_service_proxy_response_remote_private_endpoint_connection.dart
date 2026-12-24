@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Remote private endpoint connection details.
-class PrivateLinkServiceProxyResponseRemotePrivateEndpointConnection {
+class const PrivateLinkServiceProxyResponseRemotePrivateEndpointConnection({
   /// Remote private endpoint connection ID.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [PrivateLinkServiceProxyResponseRemotePrivateEndpointConnection].
-  /// [id] Remote private endpoint connection ID.
-  const PrivateLinkServiceProxyResponseRemotePrivateEndpointConnection({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory PrivateLinkServiceProxyResponseRemotePrivateEndpointConnection.fromMap(Map<String, dynamic> map) {
-    return PrivateLinkServiceProxyResponseRemotePrivateEndpointConnection(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

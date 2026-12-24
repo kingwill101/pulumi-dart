@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceWorkforceIdentityFederationConfig {
+class const InstanceWorkforceIdentityFederationConfig({
   /// 'Whether Workforce Identity Federation is enabled.'
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [InstanceWorkforceIdentityFederationConfig].
-  /// [enabled] 'Whether Workforce Identity Federation is enabled.'
-  const InstanceWorkforceIdentityFederationConfig({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory InstanceWorkforceIdentityFederationConfig.fromMap(Map<String, dynamic> map) {
-    return InstanceWorkforceIdentityFederationConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

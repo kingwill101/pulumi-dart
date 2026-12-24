@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Determines whether or no a connection is locked. If locked, a reason must be specified.
-class LockConfigResponse {
+class const LockConfigResponse({
   /// Indicates whether or not the connection is locked.
-  final pulumi.Input<bool> locked;
+  required final pulumi.Input<bool> locked,
+
   /// Describes why a connection is locked.
-  final pulumi.Input<String> reason;
-
-  /// Creates a new [LockConfigResponse].
-  /// [locked] Indicates whether or not the connection is locked.
-  /// [reason] Describes why a connection is locked.
-  const LockConfigResponse({
-    required this.locked,
-    required this.reason,
-  });
-
+  required final pulumi.Input<String> reason,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'locked': locked,
-      'reason': reason,
-    };
+    return <String, dynamic>{'locked': locked, 'reason': reason};
   }
 
-  factory LockConfigResponse.fromMap(Map<String, dynamic> map) {
-    return LockConfigResponse(
-      locked: pulumi.Input.fromValue(map['locked'] as bool),
-      reason: pulumi.Input.fromValue(map['reason'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      locked: pulumi.decodeInput(map['locked'], pulumi.decodeBool),
+      reason: pulumi.decodeInput(map['reason'], pulumi.decodeString),
     );
   }
 }

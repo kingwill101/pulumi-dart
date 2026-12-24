@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ContainerRegistry.
 /// {@endtemplate}
 /// {@macro pulumi_index_container_registry_container_registry_args_doc}
-class ContainerRegistryArgs {
+class const ContainerRegistryArgs({
   /// The name of the container_registry
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The slug identifier of for region where registry data will be stored. When not provided, a region will be selected automatically.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The slug identifier for the subscription tier to use (`starter`, `basic`, or `professional`)
-  final pulumi.Input<String> subscriptionTierSlug;
-
-  /// Creates a new [ContainerRegistryArgs].
-  /// [name] The name of the container_registry
-  /// [region] The slug identifier of for region where registry data will be stored. When not provided, a region will be selected automatically.
-  /// [subscriptionTierSlug] The slug identifier for the subscription tier to use (`starter`, `basic`, or `professional`)
-  const ContainerRegistryArgs({
-    this.name,
-    this.region,
-    required this.subscriptionTierSlug,
-  });
-
+  required final pulumi.Input<String> subscriptionTierSlug,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -32,11 +24,14 @@ class ContainerRegistryArgs {
     };
   }
 
-  factory ContainerRegistryArgs.fromMap(Map<String, dynamic> map) {
-    return ContainerRegistryArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionTierSlug: pulumi.Input.fromValue(map['subscriptionTierSlug'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      subscriptionTierSlug: pulumi.decodeInput(
+        map['subscriptionTierSlug'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

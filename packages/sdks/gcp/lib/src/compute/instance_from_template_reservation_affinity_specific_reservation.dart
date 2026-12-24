@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceFromTemplateReservationAffinitySpecificReservation {
+class const InstanceFromTemplateReservationAffinitySpecificReservation({
   /// Corresponds to the label key of a reservation resource. To target a SPECIFIC_RESERVATION by name, specify compute.googleapis.com/reservation-name as the key and specify the name of your reservation as the only value.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Corresponds to the label values of a reservation resource.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [InstanceFromTemplateReservationAffinitySpecificReservation].
-  /// [key] Corresponds to the label key of a reservation resource. To target a SPECIFIC_RESERVATION by name, specify compute.googleapis.com/reservation-name as the key and specify the name of your reservation as the only value.
-  /// [values] Corresponds to the label values of a reservation resource.
-  const InstanceFromTemplateReservationAffinitySpecificReservation({
-    required this.key,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'values': values,
-    };
+    return <String, dynamic>{'key': key, 'values': values};
   }
 
-  factory InstanceFromTemplateReservationAffinitySpecificReservation.fromMap(Map<String, dynamic> map) {
-    return InstanceFromTemplateReservationAffinitySpecificReservation(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of actions that can be performed.
-enum TapRuleActionType implements pulumi.PulumiEnum<String> {
+enum TapRuleActionType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDrop("Drop"),
   valueCount("Count"),
   valueLog("Log"),
@@ -10,16 +11,14 @@ enum TapRuleActionType implements pulumi.PulumiEnum<String> {
   valueRedirect("Redirect"),
   valueMirror("Mirror");
 
-  const TapRuleActionType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TapRuleActionType fromValue(String value) {
-    for (final item in TapRuleActionType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TapRuleActionType value: $value');
-  }
+  static TapRuleActionType fromValue(String value) => switch (value) {
+    "Drop" => .valueDrop,
+    "Count" => .valueCount,
+    "Log" => .valueLog,
+    "Replicate" => .valueReplicate,
+    "Goto" => .valueGoto,
+    "Redirect" => .valueRedirect,
+    "Mirror" => .valueMirror,
+    _ => throw ArgumentError('Unknown TapRuleActionType value: $value'),
+  };
 }

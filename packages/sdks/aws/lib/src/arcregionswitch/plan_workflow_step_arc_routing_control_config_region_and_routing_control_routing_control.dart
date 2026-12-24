@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanWorkflowStepArcRoutingControlConfigRegionAndRoutingControlRoutingControl {
+class const PlanWorkflowStepArcRoutingControlConfigRegionAndRoutingControlRoutingControl({
   /// ARN of the routing control.
-  final pulumi.Input<String> routingControlArn;
+  required final pulumi.Input<String> routingControlArn,
+
   /// State of the routing control. Valid values: `On`, `Off`.
-  final pulumi.Input<String> state;
-
-  /// Creates a new [PlanWorkflowStepArcRoutingControlConfigRegionAndRoutingControlRoutingControl].
-  /// [routingControlArn] ARN of the routing control.
-  /// [state] State of the routing control. Valid values: `On`, `Off`.
-  const PlanWorkflowStepArcRoutingControlConfigRegionAndRoutingControlRoutingControl({
-    required this.routingControlArn,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'routingControlArn': routingControlArn,
@@ -23,10 +16,13 @@ class PlanWorkflowStepArcRoutingControlConfigRegionAndRoutingControlRoutingContr
     };
   }
 
-  factory PlanWorkflowStepArcRoutingControlConfigRegionAndRoutingControlRoutingControl.fromMap(Map<String, dynamic> map) {
-    return PlanWorkflowStepArcRoutingControlConfigRegionAndRoutingControlRoutingControl(
-      routingControlArn: pulumi.Input.fromValue(map['routingControlArn'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      routingControlArn: pulumi.decodeInput(
+        map['routingControlArn'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

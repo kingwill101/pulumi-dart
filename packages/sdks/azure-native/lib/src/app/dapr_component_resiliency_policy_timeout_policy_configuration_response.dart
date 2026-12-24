@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Dapr Component Resiliency Policy Timeout Policy Configuration.
-class DaprComponentResiliencyPolicyTimeoutPolicyConfigurationResponse {
+class const DaprComponentResiliencyPolicyTimeoutPolicyConfigurationResponse({
   /// The optional response timeout in seconds
-  final pulumi.Input<int?>? responseTimeoutInSeconds;
-
-  /// Creates a new [DaprComponentResiliencyPolicyTimeoutPolicyConfigurationResponse].
-  /// [responseTimeoutInSeconds] The optional response timeout in seconds
-  const DaprComponentResiliencyPolicyTimeoutPolicyConfigurationResponse({
-    this.responseTimeoutInSeconds,
-  });
-
+  final pulumi.Input<int?>? responseTimeoutInSeconds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'responseTimeoutInSeconds': ?responseTimeoutInSeconds,
     };
   }
 
-  factory DaprComponentResiliencyPolicyTimeoutPolicyConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return DaprComponentResiliencyPolicyTimeoutPolicyConfigurationResponse(
-      responseTimeoutInSeconds: (() { final guardedValue = map['responseTimeoutInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      responseTimeoutInSeconds: pulumi.decodeOptionalInput(
+        map['responseTimeoutInSeconds'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

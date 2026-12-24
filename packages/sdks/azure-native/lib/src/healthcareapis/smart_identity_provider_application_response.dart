@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An Application configured in the Identity Provider used to access FHIR resources.
-class SmartIdentityProviderApplicationResponse {
+class const SmartIdentityProviderApplicationResponse({
   /// The actions that are permitted to be performed on FHIR resources for the application.
-  final pulumi.Input<List<String>?>? allowedDataActions;
+  final pulumi.Input<List<String>?>? allowedDataActions,
+
   /// The audience that will be used to validate bearer tokens against the given authority.
-  final pulumi.Input<String?>? audience;
+  final pulumi.Input<String?>? audience,
+
   /// The application client id defined in the identity provider. This value will be used to validate bearer tokens against the given authority.
-  final pulumi.Input<String?>? clientId;
-
-  /// Creates a new [SmartIdentityProviderApplicationResponse].
-  /// [allowedDataActions] The actions that are permitted to be performed on FHIR resources for the application.
-  /// [audience] The audience that will be used to validate bearer tokens against the given authority.
-  /// [clientId] The application client id defined in the identity provider. This value will be used to validate bearer tokens against the given authority.
-  const SmartIdentityProviderApplicationResponse({
-    this.allowedDataActions,
-    this.audience,
-    this.clientId,
-  });
-
+  final pulumi.Input<String?>? clientId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedDataActions': ?allowedDataActions,
@@ -29,11 +21,20 @@ class SmartIdentityProviderApplicationResponse {
     };
   }
 
-  factory SmartIdentityProviderApplicationResponse.fromMap(Map<String, dynamic> map) {
-    return SmartIdentityProviderApplicationResponse(
-      allowedDataActions: (() { final guardedValue = map['allowedDataActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      audience: (() { final guardedValue = map['audience']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedDataActions: pulumi.decodeOptionalInput(
+        map['allowedDataActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      audience: pulumi.decodeOptionalInput(
+        map['audience'],
+        pulumi.decodeString,
+      ),
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

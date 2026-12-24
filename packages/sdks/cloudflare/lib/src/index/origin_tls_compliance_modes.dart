@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'origin_tls_compliance_modes_args.dart';
 import 'origin_tls_compliance_modes_state.dart';
 
@@ -141,10 +142,13 @@ import 'origin_tls_compliance_modes_state.dart';
 class OriginTlsComplianceModes extends pulumi.CustomResource {
   /// Whether the setting is editable.
   late final pulumi.Output<bool> editable;
+
   /// Last time this setting was modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// List of TLS compliance modes that constrain the key-exchange algorithms Cloudflare may use when establishing the TLS connection to the zone's origin. Currently supported values are `fips` (FIPS-approved curves) and `pqh` (post-quantum hybrid). Future modes (e.g. `cnsa2`) may be added; clients should treat unknown values as opaque strings. Multiple modes are combined as the intersection of their permitted algorithm lists; selections whose intersection is empty are rejected. An empty list clears the constraint.
   late final pulumi.Output<List<String>> values;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -157,14 +161,20 @@ class OriginTlsComplianceModes extends pulumi.CustomResource {
     OriginTlsComplianceModesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/originTlsComplianceModes:OriginTlsComplianceModes',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/originTlsComplianceModes:OriginTlsComplianceModes',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     editable = registerOutput<bool>('editable');
     modifiedOn = registerOutput<String>('modifiedOn');
-    values = registerOutput<List<String>>('values', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    values = registerOutput<List<String>>(
+      'values',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -187,14 +197,20 @@ class OriginTlsComplianceModes extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/originTlsComplianceModes:OriginTlsComplianceModes',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/originTlsComplianceModes:OriginTlsComplianceModes',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     editable = registerOutput<bool>('editable');
     modifiedOn = registerOutput<String>('modifiedOn');
-    values = registerOutput<List<String>>('values', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    values = registerOutput<List<String>>(
+      'values',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -209,7 +225,13 @@ class OriginTlsComplianceModes extends pulumi.CustomResource {
       ) {
     editable = registerOutput<bool>('editable');
     modifiedOn = registerOutput<String>('modifiedOn');
-    values = registerOutput<List<String>>('values', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    values = registerOutput<List<String>>(
+      'values',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

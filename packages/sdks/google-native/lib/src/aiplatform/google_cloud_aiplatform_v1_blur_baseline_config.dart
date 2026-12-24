@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Config for blur baseline. When enabled, a linear path from the maximally blurred image to the input image is created. Using a blurred baseline instead of zero (black image) is motivated by the BlurIG approach explained here: https://arxiv.org/abs/2004.03383
-class GoogleCloudAiplatformV1BlurBaselineConfig {
+class const GoogleCloudAiplatformV1BlurBaselineConfig({
   /// The standard deviation of the blur kernel for the blurred baseline. The same blurring parameter is used for both the height and the width dimension. If not set, the method defaults to the zero (i.e. black for images) baseline.
-  final pulumi.Input<double?>? maxBlurSigma;
-
-  /// Creates a new [GoogleCloudAiplatformV1BlurBaselineConfig].
-  /// [maxBlurSigma] The standard deviation of the blur kernel for the blurred baseline. The same blurring parameter is used for both the height and the width dimension. If not set, the method defaults to the zero (i.e. black for images) baseline.
-  const GoogleCloudAiplatformV1BlurBaselineConfig({
-    this.maxBlurSigma,
-  });
-
+  final pulumi.Input<double?>? maxBlurSigma,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxBlurSigma': ?maxBlurSigma,
-    };
+    return <String, dynamic>{'maxBlurSigma': ?maxBlurSigma};
   }
 
-  factory GoogleCloudAiplatformV1BlurBaselineConfig.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1BlurBaselineConfig(
-      maxBlurSigma: (() { final guardedValue = map['maxBlurSigma']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxBlurSigma: pulumi.decodeOptionalInput(
+        map['maxBlurSigma'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

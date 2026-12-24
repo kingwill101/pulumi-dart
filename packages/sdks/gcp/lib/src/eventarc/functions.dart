@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_pipeline_iam_policy_args.dart';
 import 'get_pipeline_iam_policy_result.dart';
 
@@ -139,9 +140,11 @@ pulumi.Output<GetPipelineIamPolicyResult> getPipelineIamPolicyOutput(
   GetPipelineIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:eventarc/getPipelineIamPolicy:getPipelineIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPipelineIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:eventarc/getPipelineIamPolicy:getPipelineIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPipelineIamPolicyResult.fromMap);
 }

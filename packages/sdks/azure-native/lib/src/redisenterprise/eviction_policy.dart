@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Redis eviction policy - default is VolatileLRU
-enum EvictionPolicy implements pulumi.PulumiEnum<String> {
+enum EvictionPolicy(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAllKeysLFU("AllKeysLFU"),
   valueAllKeysLRU("AllKeysLRU"),
   valueAllKeysRandom("AllKeysRandom"),
@@ -11,16 +12,15 @@ enum EvictionPolicy implements pulumi.PulumiEnum<String> {
   valueVolatileRandom("VolatileRandom"),
   valueNoEviction("NoEviction");
 
-  const EvictionPolicy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EvictionPolicy fromValue(String value) {
-    for (final item in EvictionPolicy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EvictionPolicy value: $value');
-  }
+  static EvictionPolicy fromValue(String value) => switch (value) {
+    "AllKeysLFU" => .valueAllKeysLFU,
+    "AllKeysLRU" => .valueAllKeysLRU,
+    "AllKeysRandom" => .valueAllKeysRandom,
+    "VolatileLRU" => .valueVolatileLRU,
+    "VolatileLFU" => .valueVolatileLFU,
+    "VolatileTTL" => .valueVolatileTTL,
+    "VolatileRandom" => .valueVolatileRandom,
+    "NoEviction" => .valueNoEviction,
+    _ => throw ArgumentError('Unknown EvictionPolicy value: $value'),
+  };
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'object_aclargs.dart';
 import 'object_aclstate.dart';
 
@@ -246,6 +247,7 @@ import 'object_aclstate.dart';
 class ObjectACL extends pulumi.CustomResource {
   /// The name of the bucket the object is stored in.
   late final pulumi.Output<String> bucket;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -253,12 +255,15 @@ class ObjectACL extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The name of the object to apply the acl to.
   ///
   /// - - -
   late final pulumi.Output<String> object_;
+
   /// The "canned" [predefined ACL](https://cloud.google.com/storage/docs/access-control#predefined-acl) to apply. Must be set if `roleEntity` is not.
   late final pulumi.Output<String?> predefinedAcl;
+
   /// List of role/entity pairs in the form `ROLE:entity`. See [GCS Object ACL documentation](https://cloud.google.com/storage/docs/json_api/v1/objectAccessControls) for more details.
   /// Must be set if `predefinedAcl` is not.
   ///
@@ -276,16 +281,22 @@ class ObjectACL extends pulumi.CustomResource {
     ObjectACLArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/objectACL:ObjectACL',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:storage/objectACL:ObjectACL',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     bucket = registerOutput<String>('bucket');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     object_ = registerOutput<String>('object');
     predefinedAcl = registerOutput<String?>('predefinedAcl');
-    roleEntities = registerOutput<List<String>>('roleEntities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    roleEntities = registerOutput<List<String>>(
+      'roleEntities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ObjectACL] resource's state with the given [name] and [id].
@@ -307,16 +318,22 @@ class ObjectACL extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/objectACL:ObjectACL',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:storage/objectACL:ObjectACL',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     object_ = registerOutput<String>('object');
     predefinedAcl = registerOutput<String?>('predefinedAcl');
-    roleEntities = registerOutput<List<String>>('roleEntities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    roleEntities = registerOutput<List<String>>(
+      'roleEntities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ObjectACL] resource.
@@ -332,6 +349,12 @@ class ObjectACL extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     object_ = registerOutput<String>('object');
     predefinedAcl = registerOutput<String?>('predefinedAcl');
-    roleEntities = registerOutput<List<String>>('roleEntities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    roleEntities = registerOutput<List<String>>(
+      'roleEntities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityPolicyDdosProtectionConfigResponseComputeV1 {
-  final pulumi.Input<String> ddosProtection;
-
-  /// Creates a new [SecurityPolicyDdosProtectionConfigResponseComputeV1].
-  /// [ddosProtection] Required.
-  const SecurityPolicyDdosProtectionConfigResponseComputeV1({
-    required this.ddosProtection,
-  });
-
+class const SecurityPolicyDdosProtectionConfigResponseComputeV1({
+  required final pulumi.Input<String> ddosProtection,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ddosProtection': ddosProtection,
-    };
+    return <String, dynamic>{'ddosProtection': ddosProtection};
   }
 
-  factory SecurityPolicyDdosProtectionConfigResponseComputeV1.fromMap(Map<String, dynamic> map) {
-    return SecurityPolicyDdosProtectionConfigResponseComputeV1(
-      ddosProtection: pulumi.Input.fromValue(map['ddosProtection'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ddosProtection: pulumi.decodeInput(
+        map['ddosProtection'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

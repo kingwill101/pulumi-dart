@@ -6,33 +6,23 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGlobalCluster.
 /// {@endtemplate}
 /// {@macro pulumi_rds_get_global_cluster_get_global_cluster_args_doc}
-class GetGlobalClusterArgs {
+class const GetGlobalClusterArgs({
   /// Global cluster identifier of the RDS global cluster.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> identifier;
+  required final pulumi.Input<String> identifier,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetGlobalClusterArgs].
-  /// [identifier] Global cluster identifier of the RDS global cluster.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetGlobalClusterArgs({
-    required this.identifier,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'identifier': identifier,
-      'region': ?region,
-    };
+    return <String, dynamic>{'identifier': identifier, 'region': ?region};
   }
 
-  factory GetGlobalClusterArgs.fromMap(Map<String, dynamic> map) {
-    return GetGlobalClusterArgs(
-      identifier: pulumi.Input.fromValue(map['identifier'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identifier: pulumi.decodeInput(map['identifier'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

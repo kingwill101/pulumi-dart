@@ -6,25 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSubscriptionNetworkManagerConnection.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_subscription_network_manager_connection_args_doc}
-class GetSubscriptionNetworkManagerConnectionArgs {
+class const GetSubscriptionNetworkManagerConnectionArgs({
   /// Name for the network manager connection.
-  final pulumi.Input<String> networkManagerConnectionName;
-
-  /// Creates a new [GetSubscriptionNetworkManagerConnectionArgs].
-  /// [networkManagerConnectionName] Name for the network manager connection.
-  const GetSubscriptionNetworkManagerConnectionArgs({
-    required this.networkManagerConnectionName,
-  });
-
+  required final pulumi.Input<String> networkManagerConnectionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkManagerConnectionName': networkManagerConnectionName,
     };
   }
 
-  factory GetSubscriptionNetworkManagerConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionNetworkManagerConnectionArgs(
-      networkManagerConnectionName: pulumi.Input.fromValue(map['networkManagerConnectionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkManagerConnectionName: pulumi.decodeInput(
+        map['networkManagerConnectionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

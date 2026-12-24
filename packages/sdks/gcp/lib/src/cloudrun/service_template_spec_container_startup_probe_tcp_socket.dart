@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ServiceTemplateSpecContainerStartupProbeTcpSocket {
+class const ServiceTemplateSpecContainerStartupProbeTcpSocket({
   /// Port number to access on the container. Number must be in the range 1 to 65535.
   /// If not specified, defaults to the same value as container.ports[0].containerPort.
-  final pulumi.Input<int?>? port;
-
-  /// Creates a new [ServiceTemplateSpecContainerStartupProbeTcpSocket].
-  /// [port] Port number to access on the container. Number must be in the range 1 to 65535.
-  const ServiceTemplateSpecContainerStartupProbeTcpSocket({
-    this.port,
-  });
-
+  final pulumi.Input<int?>? port,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'port': ?port,
-    };
+    return <String, dynamic>{'port': ?port};
   }
 
-  factory ServiceTemplateSpecContainerStartupProbeTcpSocket.fromMap(Map<String, dynamic> map) {
-    return ServiceTemplateSpecContainerStartupProbeTcpSocket(
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
     );
   }
 }

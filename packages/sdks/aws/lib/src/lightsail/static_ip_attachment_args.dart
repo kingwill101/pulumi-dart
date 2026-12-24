@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for StaticIpAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_lightsail_static_ip_attachment_static_ip_attachment_args_doc}
-class StaticIpAttachmentArgs {
+class const StaticIpAttachmentArgs({
   /// Name of the Lightsail instance to attach the IP to.
-  final pulumi.Input<String> instanceName;
+  required final pulumi.Input<String> instanceName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Name of the allocated static IP.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> staticIpName;
-
-  /// Creates a new [StaticIpAttachmentArgs].
-  /// [instanceName] Name of the Lightsail instance to attach the IP to.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [staticIpName] Name of the allocated static IP.
-  const StaticIpAttachmentArgs({
-    required this.instanceName,
-    this.region,
-    required this.staticIpName,
-  });
-
+  required final pulumi.Input<String> staticIpName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceName': instanceName,
@@ -34,11 +26,17 @@ class StaticIpAttachmentArgs {
     };
   }
 
-  factory StaticIpAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return StaticIpAttachmentArgs(
-      instanceName: pulumi.Input.fromValue(map['instanceName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      staticIpName: pulumi.Input.fromValue(map['staticIpName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceName: pulumi.decodeInput(
+        map['instanceName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      staticIpName: pulumi.decodeInput(
+        map['staticIpName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

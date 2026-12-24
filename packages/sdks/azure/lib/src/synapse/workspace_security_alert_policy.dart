@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workspace_security_alert_policy_args.dart';
 import 'workspace_security_alert_policy_state.dart';
 
@@ -537,18 +538,25 @@ import 'workspace_security_alert_policy_state.dart';
 class WorkspaceSecurityAlertPolicy extends pulumi.CustomResource {
   /// Specifies an array of alerts that are disabled. Allowed values are: `Sql_Injection`, `Sql_Injection_Vulnerability`, `Access_Anomaly`, `Data_Exfiltration`, `Unsafe_Action`.
   late final pulumi.Output<List<String>?> disabledAlerts;
+
   /// Boolean flag which specifies if the alert is sent to the account administrators or not. Defaults to `false`.
   late final pulumi.Output<bool?> emailAccountAdminsEnabled;
+
   /// Specifies an array of email addresses to which the alert is sent.
   late final pulumi.Output<List<String>?> emailAddresses;
+
   /// Specifies the state of the policy, whether it is enabled or disabled or a policy has not been applied yet on the specific workspace. Possible values are `Disabled`, `Enabled` and `New`.
   late final pulumi.Output<String> policyState;
+
   /// Specifies the number of days to keep in the Threat Detection audit logs. Defaults to `0`.
   late final pulumi.Output<int?> retentionDays;
+
   /// Specifies the identifier key of the Threat Detection audit storage account.
   late final pulumi.Output<String?> storageAccountAccessKey;
+
   /// Specifies the blob storage endpoint (e.g. &lt;https://example.blob.core.windows.net&gt;). This blob storage will hold all Threat Detection audit logs.
   late final pulumi.Output<String?> storageEndpoint;
+
   /// Specifies the ID of the Synapse Workspace. Changing this forces a new resource to be created.
   late final pulumi.Output<String> synapseWorkspaceId;
 
@@ -561,18 +569,35 @@ class WorkspaceSecurityAlertPolicy extends pulumi.CustomResource {
     WorkspaceSecurityAlertPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:synapse/workspaceSecurityAlertPolicy:WorkspaceSecurityAlertPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['storageAccountAccessKey'],
-        ) {
-    disabledAlerts = registerOutput<List<String>?>('disabledAlerts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    emailAccountAdminsEnabled = registerOutput<bool?>('emailAccountAdminsEnabled');
-    emailAddresses = registerOutput<List<String>?>('emailAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:synapse/workspaceSecurityAlertPolicy:WorkspaceSecurityAlertPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['storageAccountAccessKey'],
+       ) {
+    disabledAlerts = registerOutput<List<String>?>(
+      'disabledAlerts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    emailAccountAdminsEnabled = registerOutput<bool?>(
+      'emailAccountAdminsEnabled',
+    );
+    emailAddresses = registerOutput<List<String>?>(
+      'emailAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     policyState = registerOutput<String>('policyState');
     retentionDays = registerOutput<int?>('retentionDays');
-    storageAccountAccessKey = registerOutput<String?>('storageAccountAccessKey', isSecret: true);
+    storageAccountAccessKey = registerOutput<String?>(
+      'storageAccountAccessKey',
+      isSecret: true,
+    );
     storageEndpoint = registerOutput<String?>('storageEndpoint');
     synapseWorkspaceId = registerOutput<String>('synapseWorkspaceId');
   }
@@ -596,17 +621,34 @@ class WorkspaceSecurityAlertPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:synapse/workspaceSecurityAlertPolicy:WorkspaceSecurityAlertPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    disabledAlerts = registerOutput<List<String>?>('disabledAlerts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    emailAccountAdminsEnabled = registerOutput<bool?>('emailAccountAdminsEnabled');
-    emailAddresses = registerOutput<List<String>?>('emailAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:synapse/workspaceSecurityAlertPolicy:WorkspaceSecurityAlertPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    disabledAlerts = registerOutput<List<String>?>(
+      'disabledAlerts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    emailAccountAdminsEnabled = registerOutput<bool?>(
+      'emailAccountAdminsEnabled',
+    );
+    emailAddresses = registerOutput<List<String>?>(
+      'emailAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     policyState = registerOutput<String>('policyState');
     retentionDays = registerOutput<int?>('retentionDays');
-    storageAccountAccessKey = registerOutput<String?>('storageAccountAccessKey', isSecret: true);
+    storageAccountAccessKey = registerOutput<String?>(
+      'storageAccountAccessKey',
+      isSecret: true,
+    );
     storageEndpoint = registerOutput<String?>('storageEndpoint');
     synapseWorkspaceId = registerOutput<String>('synapseWorkspaceId');
   }
@@ -618,15 +660,32 @@ class WorkspaceSecurityAlertPolicy extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['storageAccountAccessKey'],
+        additionalSecretOutputs: const ['storageAccountAccessKey'],
         isResourceReference: true,
       ) {
-    disabledAlerts = registerOutput<List<String>?>('disabledAlerts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    emailAccountAdminsEnabled = registerOutput<bool?>('emailAccountAdminsEnabled');
-    emailAddresses = registerOutput<List<String>?>('emailAddresses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    disabledAlerts = registerOutput<List<String>?>(
+      'disabledAlerts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    emailAccountAdminsEnabled = registerOutput<bool?>(
+      'emailAccountAdminsEnabled',
+    );
+    emailAddresses = registerOutput<List<String>?>(
+      'emailAddresses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     policyState = registerOutput<String>('policyState');
     retentionDays = registerOutput<int?>('retentionDays');
-    storageAccountAccessKey = registerOutput<String?>('storageAccountAccessKey', isSecret: true);
+    storageAccountAccessKey = registerOutput<String?>(
+      'storageAccountAccessKey',
+      isSecret: true,
+    );
     storageEndpoint = registerOutput<String?>('storageEndpoint');
     synapseWorkspaceId = registerOutput<String>('synapseWorkspaceId');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'site_to_site_vpn_attachment_args.dart';
 import 'site_to_site_vpn_attachment_state.dart';
 
@@ -826,30 +827,43 @@ import 'site_to_site_vpn_attachment_state.dart';
 class SiteToSiteVpnAttachment extends pulumi.CustomResource {
   /// ARN of the attachment.
   late final pulumi.Output<String> arn;
+
   /// Policy rule number associated with the attachment.
   late final pulumi.Output<int> attachmentPolicyRuleNumber;
+
   /// Type of attachment.
   late final pulumi.Output<String> attachmentType;
+
   /// ARN of a core network.
   late final pulumi.Output<String> coreNetworkArn;
+
   /// ID of a core network for the VPN attachment.
   late final pulumi.Output<String> coreNetworkId;
+
   /// Region where the edge is located.
   late final pulumi.Output<String> edgeLocation;
+
   /// ID of the attachment account owner.
   late final pulumi.Output<String> ownerAccountId;
+
   /// Attachment resource ARN.
   late final pulumi.Output<String> resourceArn;
+
   /// Routing policy label to apply to the Site-to-Site VPN attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
   late final pulumi.Output<String?> routingPolicyLabel;
+
   /// Name of the segment attachment.
   late final pulumi.Output<String> segmentName;
+
   /// State of the attachment.
   late final pulumi.Output<String> state;
+
   /// Key-value tags for the attachment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// ARN of the site-to-site VPN connection.
   ///
   /// The following arguments are optional:
@@ -864,13 +878,15 @@ class SiteToSiteVpnAttachment extends pulumi.CustomResource {
     SiteToSiteVpnAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/siteToSiteVpnAttachment:SiteToSiteVpnAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:networkmanager/siteToSiteVpnAttachment:SiteToSiteVpnAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    attachmentPolicyRuleNumber = registerOutput<int>('attachmentPolicyRuleNumber');
+    attachmentPolicyRuleNumber = registerOutput<int>(
+      'attachmentPolicyRuleNumber',
+    );
     attachmentType = registerOutput<String>('attachmentType');
     coreNetworkArn = registerOutput<String>('coreNetworkArn');
     coreNetworkId = registerOutput<String>('coreNetworkId');
@@ -880,8 +896,20 @@ class SiteToSiteVpnAttachment extends pulumi.CustomResource {
     routingPolicyLabel = registerOutput<String?>('routingPolicyLabel');
     segmentName = registerOutput<String>('segmentName');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpnConnectionArn = registerOutput<String>('vpnConnectionArn');
   }
 
@@ -904,13 +932,15 @@ class SiteToSiteVpnAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/siteToSiteVpnAttachment:SiteToSiteVpnAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkmanager/siteToSiteVpnAttachment:SiteToSiteVpnAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    attachmentPolicyRuleNumber = registerOutput<int>('attachmentPolicyRuleNumber');
+    attachmentPolicyRuleNumber = registerOutput<int>(
+      'attachmentPolicyRuleNumber',
+    );
     attachmentType = registerOutput<String>('attachmentType');
     coreNetworkArn = registerOutput<String>('coreNetworkArn');
     coreNetworkId = registerOutput<String>('coreNetworkId');
@@ -920,8 +950,20 @@ class SiteToSiteVpnAttachment extends pulumi.CustomResource {
     routingPolicyLabel = registerOutput<String?>('routingPolicyLabel');
     segmentName = registerOutput<String>('segmentName');
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpnConnectionArn = registerOutput<String>('vpnConnectionArn');
   }
 
@@ -935,7 +977,9 @@ class SiteToSiteVpnAttachment extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    attachmentPolicyRuleNumber = registerOutput<int>('attachmentPolicyRuleNumber');
+    attachmentPolicyRuleNumber = registerOutput<int>(
+      'attachmentPolicyRuleNumber',
+    );
     attachmentType = registerOutput<String>('attachmentType');
     coreNetworkArn = registerOutput<String>('coreNetworkArn');
     coreNetworkId = registerOutput<String>('coreNetworkId');
@@ -945,8 +989,20 @@ class SiteToSiteVpnAttachment extends pulumi.CustomResource {
     routingPolicyLabel = registerOutput<String?>('routingPolicyLabel');
     segmentName = registerOutput<String>('segmentName');
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     vpnConnectionArn = registerOutput<String>('vpnConnectionArn');
   }
 }

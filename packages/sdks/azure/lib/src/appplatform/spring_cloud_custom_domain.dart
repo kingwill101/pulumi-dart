@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spring_cloud_custom_domain_args.dart';
 import 'spring_cloud_custom_domain_state.dart';
 
@@ -408,10 +409,13 @@ import 'spring_cloud_custom_domain_state.dart';
 class SpringCloudCustomDomain extends pulumi.CustomResource {
   /// Specifies the name of the Spring Cloud Certificate that binds to the Spring Cloud Custom Domain. Required when `thumbprint` is specified
   late final pulumi.Output<String?> certificateName;
+
   /// Specifies the name of the Spring Cloud Custom Domain. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the resource ID of the Spring Cloud Application. Changing this forces a new resource to be created.
   late final pulumi.Output<String> springCloudAppId;
+
   /// Specifies the thumbprint of the Spring Cloud Certificate that binds to the Spring Cloud Custom Domain. Required when `certificateName` is specified. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> thumbprint;
 
@@ -424,11 +428,11 @@ class SpringCloudCustomDomain extends pulumi.CustomResource {
     SpringCloudCustomDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appplatform/springCloudCustomDomain:SpringCloudCustomDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:appplatform/springCloudCustomDomain:SpringCloudCustomDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     certificateName = registerOutput<String?>('certificateName');
     this.name = registerOutput<String>('name');
     springCloudAppId = registerOutput<String>('springCloudAppId');
@@ -454,11 +458,11 @@ class SpringCloudCustomDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appplatform/springCloudCustomDomain:SpringCloudCustomDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appplatform/springCloudCustomDomain:SpringCloudCustomDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificateName = registerOutput<String?>('certificateName');
     this.name = registerOutput<String>('name');
     springCloudAppId = registerOutput<String>('springCloudAppId');
@@ -475,7 +479,7 @@ class SpringCloudCustomDomain extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     certificateName = registerOutput<String?>('certificateName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     springCloudAppId = registerOutput<String>('springCloudAppId');
     thumbprint = registerOutput<String?>('thumbprint');
   }

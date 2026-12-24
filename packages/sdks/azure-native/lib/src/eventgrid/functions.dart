@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ca_certificate_args.dart';
 import 'get_ca_certificate_result.dart';
 import 'get_channel_args.dart';
@@ -114,11 +115,13 @@ pulumi.Output<GetCaCertificateResult> getCaCertificateOutput(
   GetCaCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getCaCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCaCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getCaCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCaCertificateResult.fromMap);
 }
 
 /// Get properties of a channel.
@@ -145,11 +148,13 @@ pulumi.Output<GetChannelResult> getChannelOutput(
   GetChannelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getChannel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetChannelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getChannel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetChannelResult.fromMap);
 }
 
 /// Get the full endpoint URL of a partner destination channel.
@@ -176,11 +181,13 @@ pulumi.Output<GetChannelFullUrlResult> getChannelFullUrlOutput(
   GetChannelFullUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getChannelFullUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetChannelFullUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getChannelFullUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetChannelFullUrlResult.fromMap);
 }
 
 /// Get properties of a client.
@@ -207,11 +214,13 @@ pulumi.Output<GetClientResult> getClientOutput(
   GetClientArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getClient',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClientResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getClient',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClientResult.fromMap);
 }
 
 /// Get properties of a client group.
@@ -238,11 +247,13 @@ pulumi.Output<GetClientGroupResult> getClientGroupOutput(
   GetClientGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getClientGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClientGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getClientGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClientGroupResult.fromMap);
 }
 
 /// Get properties of a domain.
@@ -269,11 +280,13 @@ pulumi.Output<GetDomainResult> getDomainOutput(
   GetDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainResult.fromMap);
 }
 
 /// Get properties of an event subscription of a domain.
@@ -296,15 +309,18 @@ Future<GetDomainEventSubscriptionResult> getDomainEventSubscription(
   return GetDomainEventSubscriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetDomainEventSubscriptionResult> getDomainEventSubscriptionOutput(
+pulumi.Output<GetDomainEventSubscriptionResult>
+getDomainEventSubscriptionOutput(
   GetDomainEventSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getDomainEventSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainEventSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getDomainEventSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainEventSubscriptionResult.fromMap);
 }
 
 /// Get all delivery attributes for an event subscription for domain.
@@ -314,7 +330,8 @@ pulumi.Output<GetDomainEventSubscriptionResult> getDomainEventSubscriptionOutput
 /// Other available API versions: 2022-06-15, 2023-06-01-preview, 2023-12-15-preview, 2024-06-01-preview, 2024-12-15-preview, 2025-04-01-preview, 2025-07-15-preview, 2025-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native eventgrid [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventgrid_get_domain_event_subscription_delivery_attributes_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDomainEventSubscriptionDeliveryAttributesResult> getDomainEventSubscriptionDeliveryAttributes(
+Future<GetDomainEventSubscriptionDeliveryAttributesResult>
+getDomainEventSubscriptionDeliveryAttributes(
   GetDomainEventSubscriptionDeliveryAttributesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -327,15 +344,18 @@ Future<GetDomainEventSubscriptionDeliveryAttributesResult> getDomainEventSubscri
   return GetDomainEventSubscriptionDeliveryAttributesResult.fromMap(result);
 }
 
-pulumi.Output<GetDomainEventSubscriptionDeliveryAttributesResult> getDomainEventSubscriptionDeliveryAttributesOutput(
+pulumi.Output<GetDomainEventSubscriptionDeliveryAttributesResult>
+getDomainEventSubscriptionDeliveryAttributesOutput(
   GetDomainEventSubscriptionDeliveryAttributesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getDomainEventSubscriptionDeliveryAttributes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainEventSubscriptionDeliveryAttributesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getDomainEventSubscriptionDeliveryAttributes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainEventSubscriptionDeliveryAttributesResult.fromMap);
 }
 
 /// Get the full endpoint URL for an event subscription for domain.
@@ -345,7 +365,8 @@ pulumi.Output<GetDomainEventSubscriptionDeliveryAttributesResult> getDomainEvent
 /// Other available API versions: 2022-06-15, 2023-06-01-preview, 2023-12-15-preview, 2024-06-01-preview, 2024-12-15-preview, 2025-04-01-preview, 2025-07-15-preview, 2025-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native eventgrid [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventgrid_get_domain_event_subscription_full_url_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDomainEventSubscriptionFullUrlResult> getDomainEventSubscriptionFullUrl(
+Future<GetDomainEventSubscriptionFullUrlResult>
+getDomainEventSubscriptionFullUrl(
   GetDomainEventSubscriptionFullUrlArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -358,15 +379,18 @@ Future<GetDomainEventSubscriptionFullUrlResult> getDomainEventSubscriptionFullUr
   return GetDomainEventSubscriptionFullUrlResult.fromMap(result);
 }
 
-pulumi.Output<GetDomainEventSubscriptionFullUrlResult> getDomainEventSubscriptionFullUrlOutput(
+pulumi.Output<GetDomainEventSubscriptionFullUrlResult>
+getDomainEventSubscriptionFullUrlOutput(
   GetDomainEventSubscriptionFullUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getDomainEventSubscriptionFullUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainEventSubscriptionFullUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getDomainEventSubscriptionFullUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainEventSubscriptionFullUrlResult.fromMap);
 }
 
 /// Get properties of a domain topic.
@@ -393,11 +417,13 @@ pulumi.Output<GetDomainTopicResult> getDomainTopicOutput(
   GetDomainTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getDomainTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getDomainTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainTopicResult.fromMap);
 }
 
 /// Get properties of a nested event subscription for a domain topic.
@@ -420,15 +446,18 @@ Future<GetDomainTopicEventSubscriptionResult> getDomainTopicEventSubscription(
   return GetDomainTopicEventSubscriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetDomainTopicEventSubscriptionResult> getDomainTopicEventSubscriptionOutput(
+pulumi.Output<GetDomainTopicEventSubscriptionResult>
+getDomainTopicEventSubscriptionOutput(
   GetDomainTopicEventSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getDomainTopicEventSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainTopicEventSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getDomainTopicEventSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainTopicEventSubscriptionResult.fromMap);
 }
 
 /// Get all delivery attributes for an event subscription for domain topic.
@@ -438,7 +467,8 @@ pulumi.Output<GetDomainTopicEventSubscriptionResult> getDomainTopicEventSubscrip
 /// Other available API versions: 2022-06-15, 2023-06-01-preview, 2023-12-15-preview, 2024-06-01-preview, 2024-12-15-preview, 2025-04-01-preview, 2025-07-15-preview, 2025-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native eventgrid [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventgrid_get_domain_topic_event_subscription_delivery_attributes_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDomainTopicEventSubscriptionDeliveryAttributesResult> getDomainTopicEventSubscriptionDeliveryAttributes(
+Future<GetDomainTopicEventSubscriptionDeliveryAttributesResult>
+getDomainTopicEventSubscriptionDeliveryAttributes(
   GetDomainTopicEventSubscriptionDeliveryAttributesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -448,18 +478,23 @@ Future<GetDomainTopicEventSubscriptionDeliveryAttributesResult> getDomainTopicEv
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetDomainTopicEventSubscriptionDeliveryAttributesResult.fromMap(result);
+  return GetDomainTopicEventSubscriptionDeliveryAttributesResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetDomainTopicEventSubscriptionDeliveryAttributesResult> getDomainTopicEventSubscriptionDeliveryAttributesOutput(
+pulumi.Output<GetDomainTopicEventSubscriptionDeliveryAttributesResult>
+getDomainTopicEventSubscriptionDeliveryAttributesOutput(
   GetDomainTopicEventSubscriptionDeliveryAttributesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getDomainTopicEventSubscriptionDeliveryAttributes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainTopicEventSubscriptionDeliveryAttributesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getDomainTopicEventSubscriptionDeliveryAttributes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainTopicEventSubscriptionDeliveryAttributesResult.fromMap);
 }
 
 /// Get the full endpoint URL for a nested event subscription for domain topic.
@@ -469,7 +504,8 @@ pulumi.Output<GetDomainTopicEventSubscriptionDeliveryAttributesResult> getDomain
 /// Other available API versions: 2022-06-15, 2023-06-01-preview, 2023-12-15-preview, 2024-06-01-preview, 2024-12-15-preview, 2025-04-01-preview, 2025-07-15-preview, 2025-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native eventgrid [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventgrid_get_domain_topic_event_subscription_full_url_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDomainTopicEventSubscriptionFullUrlResult> getDomainTopicEventSubscriptionFullUrl(
+Future<GetDomainTopicEventSubscriptionFullUrlResult>
+getDomainTopicEventSubscriptionFullUrl(
   GetDomainTopicEventSubscriptionFullUrlArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -482,15 +518,18 @@ Future<GetDomainTopicEventSubscriptionFullUrlResult> getDomainTopicEventSubscrip
   return GetDomainTopicEventSubscriptionFullUrlResult.fromMap(result);
 }
 
-pulumi.Output<GetDomainTopicEventSubscriptionFullUrlResult> getDomainTopicEventSubscriptionFullUrlOutput(
+pulumi.Output<GetDomainTopicEventSubscriptionFullUrlResult>
+getDomainTopicEventSubscriptionFullUrlOutput(
   GetDomainTopicEventSubscriptionFullUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getDomainTopicEventSubscriptionFullUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDomainTopicEventSubscriptionFullUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getDomainTopicEventSubscriptionFullUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDomainTopicEventSubscriptionFullUrlResult.fromMap);
 }
 
 /// Get properties of an event subscription.
@@ -517,11 +556,13 @@ pulumi.Output<GetEventSubscriptionResult> getEventSubscriptionOutput(
   GetEventSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getEventSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getEventSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventSubscriptionResult.fromMap);
 }
 
 /// Get all delivery attributes for an event subscription.
@@ -531,7 +572,8 @@ pulumi.Output<GetEventSubscriptionResult> getEventSubscriptionOutput(
 /// Other available API versions: 2022-06-15, 2023-06-01-preview, 2023-12-15-preview, 2024-06-01-preview, 2024-12-15-preview, 2025-04-01-preview, 2025-07-15-preview, 2025-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native eventgrid [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventgrid_get_event_subscription_delivery_attributes_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetEventSubscriptionDeliveryAttributesResult> getEventSubscriptionDeliveryAttributes(
+Future<GetEventSubscriptionDeliveryAttributesResult>
+getEventSubscriptionDeliveryAttributes(
   GetEventSubscriptionDeliveryAttributesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -544,15 +586,18 @@ Future<GetEventSubscriptionDeliveryAttributesResult> getEventSubscriptionDeliver
   return GetEventSubscriptionDeliveryAttributesResult.fromMap(result);
 }
 
-pulumi.Output<GetEventSubscriptionDeliveryAttributesResult> getEventSubscriptionDeliveryAttributesOutput(
+pulumi.Output<GetEventSubscriptionDeliveryAttributesResult>
+getEventSubscriptionDeliveryAttributesOutput(
   GetEventSubscriptionDeliveryAttributesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getEventSubscriptionDeliveryAttributes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventSubscriptionDeliveryAttributesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getEventSubscriptionDeliveryAttributes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventSubscriptionDeliveryAttributesResult.fromMap);
 }
 
 /// Get the full endpoint URL for an event subscription.
@@ -575,15 +620,18 @@ Future<GetEventSubscriptionFullUrlResult> getEventSubscriptionFullUrl(
   return GetEventSubscriptionFullUrlResult.fromMap(result);
 }
 
-pulumi.Output<GetEventSubscriptionFullUrlResult> getEventSubscriptionFullUrlOutput(
+pulumi.Output<GetEventSubscriptionFullUrlResult>
+getEventSubscriptionFullUrlOutput(
   GetEventSubscriptionFullUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getEventSubscriptionFullUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventSubscriptionFullUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getEventSubscriptionFullUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventSubscriptionFullUrlResult.fromMap);
 }
 
 /// Get properties of a namespace.
@@ -610,11 +658,13 @@ pulumi.Output<GetNamespaceResult> getNamespaceOutput(
   GetNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceResult.fromMap);
 }
 
 /// Get properties of a namespace topic.
@@ -641,11 +691,13 @@ pulumi.Output<GetNamespaceTopicResult> getNamespaceTopicOutput(
   GetNamespaceTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getNamespaceTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getNamespaceTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceTopicResult.fromMap);
 }
 
 /// Get properties of an event subscription of a namespace topic.
@@ -655,7 +707,8 @@ pulumi.Output<GetNamespaceTopicResult> getNamespaceTopicOutput(
 /// Other available API versions: 2023-06-01-preview, 2023-12-15-preview, 2024-06-01-preview, 2024-12-15-preview, 2025-04-01-preview, 2025-07-15-preview, 2025-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native eventgrid [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventgrid_get_namespace_topic_event_subscription_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNamespaceTopicEventSubscriptionResult> getNamespaceTopicEventSubscription(
+Future<GetNamespaceTopicEventSubscriptionResult>
+getNamespaceTopicEventSubscription(
   GetNamespaceTopicEventSubscriptionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -668,15 +721,18 @@ Future<GetNamespaceTopicEventSubscriptionResult> getNamespaceTopicEventSubscript
   return GetNamespaceTopicEventSubscriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespaceTopicEventSubscriptionResult> getNamespaceTopicEventSubscriptionOutput(
+pulumi.Output<GetNamespaceTopicEventSubscriptionResult>
+getNamespaceTopicEventSubscriptionOutput(
   GetNamespaceTopicEventSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getNamespaceTopicEventSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceTopicEventSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getNamespaceTopicEventSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceTopicEventSubscriptionResult.fromMap);
 }
 
 /// Get all delivery attributes for an event subscription of a namespace topic.
@@ -686,7 +742,8 @@ pulumi.Output<GetNamespaceTopicEventSubscriptionResult> getNamespaceTopicEventSu
 /// Other available API versions: 2023-12-15-preview, 2024-06-01-preview, 2024-12-15-preview, 2025-04-01-preview, 2025-07-15-preview, 2025-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native eventgrid [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventgrid_get_namespace_topic_event_subscription_delivery_attributes_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNamespaceTopicEventSubscriptionDeliveryAttributesResult> getNamespaceTopicEventSubscriptionDeliveryAttributes(
+Future<GetNamespaceTopicEventSubscriptionDeliveryAttributesResult>
+getNamespaceTopicEventSubscriptionDeliveryAttributes(
   GetNamespaceTopicEventSubscriptionDeliveryAttributesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -696,18 +753,25 @@ Future<GetNamespaceTopicEventSubscriptionDeliveryAttributesResult> getNamespaceT
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetNamespaceTopicEventSubscriptionDeliveryAttributesResult.fromMap(result);
+  return GetNamespaceTopicEventSubscriptionDeliveryAttributesResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetNamespaceTopicEventSubscriptionDeliveryAttributesResult> getNamespaceTopicEventSubscriptionDeliveryAttributesOutput(
+pulumi.Output<GetNamespaceTopicEventSubscriptionDeliveryAttributesResult>
+getNamespaceTopicEventSubscriptionDeliveryAttributesOutput(
   GetNamespaceTopicEventSubscriptionDeliveryAttributesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getNamespaceTopicEventSubscriptionDeliveryAttributes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceTopicEventSubscriptionDeliveryAttributesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getNamespaceTopicEventSubscriptionDeliveryAttributes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetNamespaceTopicEventSubscriptionDeliveryAttributesResult.fromMap,
+      );
 }
 
 /// Get the full endpoint URL for an event subscription of a namespace topic.
@@ -717,7 +781,8 @@ pulumi.Output<GetNamespaceTopicEventSubscriptionDeliveryAttributesResult> getNam
 /// Other available API versions: 2024-06-01-preview, 2024-12-15-preview, 2025-04-01-preview, 2025-07-15-preview, 2025-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native eventgrid [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventgrid_get_namespace_topic_event_subscription_full_url_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetNamespaceTopicEventSubscriptionFullUrlResult> getNamespaceTopicEventSubscriptionFullUrl(
+Future<GetNamespaceTopicEventSubscriptionFullUrlResult>
+getNamespaceTopicEventSubscriptionFullUrl(
   GetNamespaceTopicEventSubscriptionFullUrlArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -730,15 +795,18 @@ Future<GetNamespaceTopicEventSubscriptionFullUrlResult> getNamespaceTopicEventSu
   return GetNamespaceTopicEventSubscriptionFullUrlResult.fromMap(result);
 }
 
-pulumi.Output<GetNamespaceTopicEventSubscriptionFullUrlResult> getNamespaceTopicEventSubscriptionFullUrlOutput(
+pulumi.Output<GetNamespaceTopicEventSubscriptionFullUrlResult>
+getNamespaceTopicEventSubscriptionFullUrlOutput(
   GetNamespaceTopicEventSubscriptionFullUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getNamespaceTopicEventSubscriptionFullUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceTopicEventSubscriptionFullUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getNamespaceTopicEventSubscriptionFullUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceTopicEventSubscriptionFullUrlResult.fromMap);
 }
 
 /// Get properties of a partner configuration.
@@ -765,11 +833,13 @@ pulumi.Output<GetPartnerConfigurationResult> getPartnerConfigurationOutput(
   GetPartnerConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getPartnerConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPartnerConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getPartnerConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPartnerConfigurationResult.fromMap);
 }
 
 /// Get properties of a partner destination.
@@ -796,11 +866,13 @@ pulumi.Output<GetPartnerDestinationResult> getPartnerDestinationOutput(
   GetPartnerDestinationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getPartnerDestination',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPartnerDestinationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getPartnerDestination',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPartnerDestinationResult.fromMap);
 }
 
 /// Get properties of a partner namespace.
@@ -827,11 +899,13 @@ pulumi.Output<GetPartnerNamespaceResult> getPartnerNamespaceOutput(
   GetPartnerNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getPartnerNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPartnerNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getPartnerNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPartnerNamespaceResult.fromMap);
 }
 
 /// Gets a partner registration with the specified parameters.
@@ -858,11 +932,13 @@ pulumi.Output<GetPartnerRegistrationResult> getPartnerRegistrationOutput(
   GetPartnerRegistrationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getPartnerRegistration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPartnerRegistrationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getPartnerRegistration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPartnerRegistrationResult.fromMap);
 }
 
 /// Get properties of a partner topic.
@@ -889,11 +965,13 @@ pulumi.Output<GetPartnerTopicResult> getPartnerTopicOutput(
   GetPartnerTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getPartnerTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPartnerTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getPartnerTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPartnerTopicResult.fromMap);
 }
 
 /// Get properties of an event subscription of a partner topic.
@@ -916,15 +994,18 @@ Future<GetPartnerTopicEventSubscriptionResult> getPartnerTopicEventSubscription(
   return GetPartnerTopicEventSubscriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetPartnerTopicEventSubscriptionResult> getPartnerTopicEventSubscriptionOutput(
+pulumi.Output<GetPartnerTopicEventSubscriptionResult>
+getPartnerTopicEventSubscriptionOutput(
   GetPartnerTopicEventSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getPartnerTopicEventSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPartnerTopicEventSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getPartnerTopicEventSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPartnerTopicEventSubscriptionResult.fromMap);
 }
 
 /// Get all delivery attributes for an event subscription of a partner topic.
@@ -934,7 +1015,8 @@ pulumi.Output<GetPartnerTopicEventSubscriptionResult> getPartnerTopicEventSubscr
 /// Other available API versions: 2022-06-15, 2023-06-01-preview, 2023-12-15-preview, 2024-06-01-preview, 2024-12-15-preview, 2025-04-01-preview, 2025-07-15-preview, 2025-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native eventgrid [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventgrid_get_partner_topic_event_subscription_delivery_attributes_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPartnerTopicEventSubscriptionDeliveryAttributesResult> getPartnerTopicEventSubscriptionDeliveryAttributes(
+Future<GetPartnerTopicEventSubscriptionDeliveryAttributesResult>
+getPartnerTopicEventSubscriptionDeliveryAttributes(
   GetPartnerTopicEventSubscriptionDeliveryAttributesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -944,18 +1026,23 @@ Future<GetPartnerTopicEventSubscriptionDeliveryAttributesResult> getPartnerTopic
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetPartnerTopicEventSubscriptionDeliveryAttributesResult.fromMap(result);
+  return GetPartnerTopicEventSubscriptionDeliveryAttributesResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetPartnerTopicEventSubscriptionDeliveryAttributesResult> getPartnerTopicEventSubscriptionDeliveryAttributesOutput(
+pulumi.Output<GetPartnerTopicEventSubscriptionDeliveryAttributesResult>
+getPartnerTopicEventSubscriptionDeliveryAttributesOutput(
   GetPartnerTopicEventSubscriptionDeliveryAttributesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getPartnerTopicEventSubscriptionDeliveryAttributes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPartnerTopicEventSubscriptionDeliveryAttributesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getPartnerTopicEventSubscriptionDeliveryAttributes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPartnerTopicEventSubscriptionDeliveryAttributesResult.fromMap);
 }
 
 /// Get the full endpoint URL for an event subscription of a partner topic.
@@ -965,7 +1052,8 @@ pulumi.Output<GetPartnerTopicEventSubscriptionDeliveryAttributesResult> getPartn
 /// Other available API versions: 2022-06-15, 2023-06-01-preview, 2023-12-15-preview, 2024-06-01-preview, 2024-12-15-preview, 2025-04-01-preview, 2025-07-15-preview, 2025-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native eventgrid [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventgrid_get_partner_topic_event_subscription_full_url_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPartnerTopicEventSubscriptionFullUrlResult> getPartnerTopicEventSubscriptionFullUrl(
+Future<GetPartnerTopicEventSubscriptionFullUrlResult>
+getPartnerTopicEventSubscriptionFullUrl(
   GetPartnerTopicEventSubscriptionFullUrlArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -978,15 +1066,18 @@ Future<GetPartnerTopicEventSubscriptionFullUrlResult> getPartnerTopicEventSubscr
   return GetPartnerTopicEventSubscriptionFullUrlResult.fromMap(result);
 }
 
-pulumi.Output<GetPartnerTopicEventSubscriptionFullUrlResult> getPartnerTopicEventSubscriptionFullUrlOutput(
+pulumi.Output<GetPartnerTopicEventSubscriptionFullUrlResult>
+getPartnerTopicEventSubscriptionFullUrlOutput(
   GetPartnerTopicEventSubscriptionFullUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getPartnerTopicEventSubscriptionFullUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPartnerTopicEventSubscriptionFullUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getPartnerTopicEventSubscriptionFullUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPartnerTopicEventSubscriptionFullUrlResult.fromMap);
 }
 
 /// Get properties of a permission binding.
@@ -1013,11 +1104,13 @@ pulumi.Output<GetPermissionBindingResult> getPermissionBindingOutput(
   GetPermissionBindingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getPermissionBinding',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPermissionBindingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getPermissionBinding',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPermissionBindingResult.fromMap);
 }
 
 /// Get a specific private endpoint connection under a topic, domain, or partner namespace or namespace.
@@ -1040,15 +1133,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Get properties of a system topic.
@@ -1075,11 +1171,13 @@ pulumi.Output<GetSystemTopicResult> getSystemTopicOutput(
   GetSystemTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getSystemTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSystemTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getSystemTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSystemTopicResult.fromMap);
 }
 
 /// Get an event subscription.
@@ -1102,15 +1200,18 @@ Future<GetSystemTopicEventSubscriptionResult> getSystemTopicEventSubscription(
   return GetSystemTopicEventSubscriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetSystemTopicEventSubscriptionResult> getSystemTopicEventSubscriptionOutput(
+pulumi.Output<GetSystemTopicEventSubscriptionResult>
+getSystemTopicEventSubscriptionOutput(
   GetSystemTopicEventSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getSystemTopicEventSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSystemTopicEventSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getSystemTopicEventSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSystemTopicEventSubscriptionResult.fromMap);
 }
 
 /// Get all delivery attributes for an event subscription.
@@ -1120,7 +1221,8 @@ pulumi.Output<GetSystemTopicEventSubscriptionResult> getSystemTopicEventSubscrip
 /// Other available API versions: 2022-06-15, 2023-06-01-preview, 2023-12-15-preview, 2024-06-01-preview, 2024-12-15-preview, 2025-04-01-preview, 2025-07-15-preview, 2025-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native eventgrid [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventgrid_get_system_topic_event_subscription_delivery_attributes_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSystemTopicEventSubscriptionDeliveryAttributesResult> getSystemTopicEventSubscriptionDeliveryAttributes(
+Future<GetSystemTopicEventSubscriptionDeliveryAttributesResult>
+getSystemTopicEventSubscriptionDeliveryAttributes(
   GetSystemTopicEventSubscriptionDeliveryAttributesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1130,18 +1232,23 @@ Future<GetSystemTopicEventSubscriptionDeliveryAttributesResult> getSystemTopicEv
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetSystemTopicEventSubscriptionDeliveryAttributesResult.fromMap(result);
+  return GetSystemTopicEventSubscriptionDeliveryAttributesResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetSystemTopicEventSubscriptionDeliveryAttributesResult> getSystemTopicEventSubscriptionDeliveryAttributesOutput(
+pulumi.Output<GetSystemTopicEventSubscriptionDeliveryAttributesResult>
+getSystemTopicEventSubscriptionDeliveryAttributesOutput(
   GetSystemTopicEventSubscriptionDeliveryAttributesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getSystemTopicEventSubscriptionDeliveryAttributes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSystemTopicEventSubscriptionDeliveryAttributesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getSystemTopicEventSubscriptionDeliveryAttributes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSystemTopicEventSubscriptionDeliveryAttributesResult.fromMap);
 }
 
 /// Get the full endpoint URL for an event subscription of a system topic.
@@ -1151,7 +1258,8 @@ pulumi.Output<GetSystemTopicEventSubscriptionDeliveryAttributesResult> getSystem
 /// Other available API versions: 2022-06-15, 2023-06-01-preview, 2023-12-15-preview, 2024-06-01-preview, 2024-12-15-preview, 2025-04-01-preview, 2025-07-15-preview, 2025-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native eventgrid [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventgrid_get_system_topic_event_subscription_full_url_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSystemTopicEventSubscriptionFullUrlResult> getSystemTopicEventSubscriptionFullUrl(
+Future<GetSystemTopicEventSubscriptionFullUrlResult>
+getSystemTopicEventSubscriptionFullUrl(
   GetSystemTopicEventSubscriptionFullUrlArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1164,15 +1272,18 @@ Future<GetSystemTopicEventSubscriptionFullUrlResult> getSystemTopicEventSubscrip
   return GetSystemTopicEventSubscriptionFullUrlResult.fromMap(result);
 }
 
-pulumi.Output<GetSystemTopicEventSubscriptionFullUrlResult> getSystemTopicEventSubscriptionFullUrlOutput(
+pulumi.Output<GetSystemTopicEventSubscriptionFullUrlResult>
+getSystemTopicEventSubscriptionFullUrlOutput(
   GetSystemTopicEventSubscriptionFullUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getSystemTopicEventSubscriptionFullUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSystemTopicEventSubscriptionFullUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getSystemTopicEventSubscriptionFullUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSystemTopicEventSubscriptionFullUrlResult.fromMap);
 }
 
 /// Get properties of a topic.
@@ -1199,11 +1310,13 @@ pulumi.Output<GetTopicResult> getTopicOutput(
   GetTopicArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getTopic',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTopicResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getTopic',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTopicResult.fromMap);
 }
 
 /// Get properties of an event subscription of a topic.
@@ -1230,11 +1343,13 @@ pulumi.Output<GetTopicEventSubscriptionResult> getTopicEventSubscriptionOutput(
   GetTopicEventSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getTopicEventSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTopicEventSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getTopicEventSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTopicEventSubscriptionResult.fromMap);
 }
 
 /// Get all delivery attributes for an event subscription for topic.
@@ -1244,7 +1359,8 @@ pulumi.Output<GetTopicEventSubscriptionResult> getTopicEventSubscriptionOutput(
 /// Other available API versions: 2022-06-15, 2023-06-01-preview, 2023-12-15-preview, 2024-06-01-preview, 2024-12-15-preview, 2025-04-01-preview, 2025-07-15-preview, 2025-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native eventgrid [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventgrid_get_topic_event_subscription_delivery_attributes_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetTopicEventSubscriptionDeliveryAttributesResult> getTopicEventSubscriptionDeliveryAttributes(
+Future<GetTopicEventSubscriptionDeliveryAttributesResult>
+getTopicEventSubscriptionDeliveryAttributes(
   GetTopicEventSubscriptionDeliveryAttributesArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1257,15 +1373,18 @@ Future<GetTopicEventSubscriptionDeliveryAttributesResult> getTopicEventSubscript
   return GetTopicEventSubscriptionDeliveryAttributesResult.fromMap(result);
 }
 
-pulumi.Output<GetTopicEventSubscriptionDeliveryAttributesResult> getTopicEventSubscriptionDeliveryAttributesOutput(
+pulumi.Output<GetTopicEventSubscriptionDeliveryAttributesResult>
+getTopicEventSubscriptionDeliveryAttributesOutput(
   GetTopicEventSubscriptionDeliveryAttributesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getTopicEventSubscriptionDeliveryAttributes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTopicEventSubscriptionDeliveryAttributesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getTopicEventSubscriptionDeliveryAttributes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTopicEventSubscriptionDeliveryAttributesResult.fromMap);
 }
 
 /// Get the full endpoint URL for an event subscription for topic.
@@ -1288,15 +1407,18 @@ Future<GetTopicEventSubscriptionFullUrlResult> getTopicEventSubscriptionFullUrl(
   return GetTopicEventSubscriptionFullUrlResult.fromMap(result);
 }
 
-pulumi.Output<GetTopicEventSubscriptionFullUrlResult> getTopicEventSubscriptionFullUrlOutput(
+pulumi.Output<GetTopicEventSubscriptionFullUrlResult>
+getTopicEventSubscriptionFullUrlOutput(
   GetTopicEventSubscriptionFullUrlArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getTopicEventSubscriptionFullUrl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTopicEventSubscriptionFullUrlResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getTopicEventSubscriptionFullUrl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTopicEventSubscriptionFullUrlResult.fromMap);
 }
 
 /// Get properties of a topic space.
@@ -1323,11 +1445,13 @@ pulumi.Output<GetTopicSpaceResult> getTopicSpaceOutput(
   GetTopicSpaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:getTopicSpace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTopicSpaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:getTopicSpace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTopicSpaceResult.fromMap);
 }
 
 /// List the two keys used to publish to a domain.
@@ -1350,15 +1474,18 @@ Future<ListDomainSharedAccessKeysResult> listDomainSharedAccessKeys(
   return ListDomainSharedAccessKeysResult.fromMap(result);
 }
 
-pulumi.Output<ListDomainSharedAccessKeysResult> listDomainSharedAccessKeysOutput(
+pulumi.Output<ListDomainSharedAccessKeysResult>
+listDomainSharedAccessKeysOutput(
   ListDomainSharedAccessKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:listDomainSharedAccessKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListDomainSharedAccessKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:listDomainSharedAccessKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListDomainSharedAccessKeysResult.fromMap);
 }
 
 /// List the two keys used to publish to a namespace.
@@ -1381,15 +1508,18 @@ Future<ListNamespaceSharedAccessKeysResult> listNamespaceSharedAccessKeys(
   return ListNamespaceSharedAccessKeysResult.fromMap(result);
 }
 
-pulumi.Output<ListNamespaceSharedAccessKeysResult> listNamespaceSharedAccessKeysOutput(
+pulumi.Output<ListNamespaceSharedAccessKeysResult>
+listNamespaceSharedAccessKeysOutput(
   ListNamespaceSharedAccessKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:listNamespaceSharedAccessKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListNamespaceSharedAccessKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:listNamespaceSharedAccessKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListNamespaceSharedAccessKeysResult.fromMap);
 }
 
 /// List the two keys used to publish to a namespace topic.
@@ -1399,7 +1529,8 @@ pulumi.Output<ListNamespaceSharedAccessKeysResult> listNamespaceSharedAccessKeys
 /// Other available API versions: 2023-06-01-preview, 2023-12-15-preview, 2024-06-01-preview, 2024-12-15-preview, 2025-04-01-preview, 2025-07-15-preview, 2025-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native eventgrid [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventgrid_list_namespace_topic_shared_access_keys_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListNamespaceTopicSharedAccessKeysResult> listNamespaceTopicSharedAccessKeys(
+Future<ListNamespaceTopicSharedAccessKeysResult>
+listNamespaceTopicSharedAccessKeys(
   ListNamespaceTopicSharedAccessKeysArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1412,15 +1543,18 @@ Future<ListNamespaceTopicSharedAccessKeysResult> listNamespaceTopicSharedAccessK
   return ListNamespaceTopicSharedAccessKeysResult.fromMap(result);
 }
 
-pulumi.Output<ListNamespaceTopicSharedAccessKeysResult> listNamespaceTopicSharedAccessKeysOutput(
+pulumi.Output<ListNamespaceTopicSharedAccessKeysResult>
+listNamespaceTopicSharedAccessKeysOutput(
   ListNamespaceTopicSharedAccessKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:listNamespaceTopicSharedAccessKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListNamespaceTopicSharedAccessKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:listNamespaceTopicSharedAccessKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListNamespaceTopicSharedAccessKeysResult.fromMap);
 }
 
 /// List the two keys used to publish to a partner namespace.
@@ -1430,7 +1564,8 @@ pulumi.Output<ListNamespaceTopicSharedAccessKeysResult> listNamespaceTopicShared
 /// Other available API versions: 2022-06-15, 2023-06-01-preview, 2023-12-15-preview, 2024-06-01-preview, 2024-12-15-preview, 2025-04-01-preview, 2025-07-15-preview, 2025-11-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native eventgrid [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_eventgrid_list_partner_namespace_shared_access_keys_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListPartnerNamespaceSharedAccessKeysResult> listPartnerNamespaceSharedAccessKeys(
+Future<ListPartnerNamespaceSharedAccessKeysResult>
+listPartnerNamespaceSharedAccessKeys(
   ListPartnerNamespaceSharedAccessKeysArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1443,15 +1578,18 @@ Future<ListPartnerNamespaceSharedAccessKeysResult> listPartnerNamespaceSharedAcc
   return ListPartnerNamespaceSharedAccessKeysResult.fromMap(result);
 }
 
-pulumi.Output<ListPartnerNamespaceSharedAccessKeysResult> listPartnerNamespaceSharedAccessKeysOutput(
+pulumi.Output<ListPartnerNamespaceSharedAccessKeysResult>
+listPartnerNamespaceSharedAccessKeysOutput(
   ListPartnerNamespaceSharedAccessKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:listPartnerNamespaceSharedAccessKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListPartnerNamespaceSharedAccessKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:listPartnerNamespaceSharedAccessKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListPartnerNamespaceSharedAccessKeysResult.fromMap);
 }
 
 /// List the two keys used to publish to a topic.
@@ -1478,9 +1616,11 @@ pulumi.Output<ListTopicSharedAccessKeysResult> listTopicSharedAccessKeysOutput(
   ListTopicSharedAccessKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:eventgrid:listTopicSharedAccessKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListTopicSharedAccessKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:eventgrid:listTopicSharedAccessKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListTopicSharedAccessKeysResult.fromMap);
 }

@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRule.
 /// {@endtemplate}
 /// {@macro pulumi_networksecurity_v1beta1_get_rule_networksecurity_v1beta1_args_doc}
-class GetRuleNetworksecurityV1beta1Args {
-  final pulumi.Input<String> gatewaySecurityPolicyId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> ruleId;
-
-  /// Creates a new [GetRuleNetworksecurityV1beta1Args].
-  /// [gatewaySecurityPolicyId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [ruleId] Required.
-  const GetRuleNetworksecurityV1beta1Args({
-    required this.gatewaySecurityPolicyId,
-    required this.location,
-    this.project,
-    required this.ruleId,
-  });
-
+class const GetRuleNetworksecurityV1beta1Args({
+  required final pulumi.Input<String> gatewaySecurityPolicyId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> ruleId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gatewaySecurityPolicyId': gatewaySecurityPolicyId,
@@ -33,12 +21,15 @@ class GetRuleNetworksecurityV1beta1Args {
     };
   }
 
-  factory GetRuleNetworksecurityV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetRuleNetworksecurityV1beta1Args(
-      gatewaySecurityPolicyId: pulumi.Input.fromValue(map['gatewaySecurityPolicyId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ruleId: pulumi.Input.fromValue(map['ruleId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gatewaySecurityPolicyId: pulumi.decodeInput(
+        map['gatewaySecurityPolicyId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      ruleId: pulumi.decodeInput(map['ruleId'], pulumi.decodeString),
     );
   }
 }

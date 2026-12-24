@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CatalogTableStorageDescriptorSchemaReferenceSchemaId {
+class const CatalogTableStorageDescriptorSchemaReferenceSchemaId({
   /// Name of the schema registry that contains the schema. Must be provided when `schemaName` is specified and conflicts with `schemaArn`.
-  final pulumi.Input<String?>? registryName;
+  final pulumi.Input<String?>? registryName,
+
   /// ARN of the schema. One of `schemaArn` or `schemaName` has to be provided.
-  final pulumi.Input<String?>? schemaArn;
+  final pulumi.Input<String?>? schemaArn,
+
   /// Name of the schema. One of `schemaArn` or `schemaName` has to be provided.
-  final pulumi.Input<String?>? schemaName;
-
-  /// Creates a new [CatalogTableStorageDescriptorSchemaReferenceSchemaId].
-  /// [registryName] Name of the schema registry that contains the schema. Must be provided when `schemaName` is specified and conflicts with `schemaArn`.
-  /// [schemaArn] ARN of the schema. One of `schemaArn` or `schemaName` has to be provided.
-  /// [schemaName] Name of the schema. One of `schemaArn` or `schemaName` has to be provided.
-  const CatalogTableStorageDescriptorSchemaReferenceSchemaId({
-    this.registryName,
-    this.schemaArn,
-    this.schemaName,
-  });
-
+  final pulumi.Input<String?>? schemaName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'registryName': ?registryName,
@@ -28,11 +20,20 @@ class CatalogTableStorageDescriptorSchemaReferenceSchemaId {
     };
   }
 
-  factory CatalogTableStorageDescriptorSchemaReferenceSchemaId.fromMap(Map<String, dynamic> map) {
-    return CatalogTableStorageDescriptorSchemaReferenceSchemaId(
-      registryName: (() { final guardedValue = map['registryName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaArn: (() { final guardedValue = map['schemaArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaName: (() { final guardedValue = map['schemaName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      registryName: pulumi.decodeOptionalInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
+      schemaArn: pulumi.decodeOptionalInput(
+        map['schemaArn'],
+        pulumi.decodeString,
+      ),
+      schemaName: pulumi.decodeOptionalInput(
+        map['schemaName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

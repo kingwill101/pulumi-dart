@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_notification_channel_args.dart';
 import 'get_notification_channel_result.dart';
 import 'get_resource_collection_args.dart';
@@ -128,11 +129,13 @@ pulumi.Output<GetNotificationChannelResult> getNotificationChannelOutput(
   GetNotificationChannelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:devopsguru/getNotificationChannel:getNotificationChannel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNotificationChannelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:devopsguru/getNotificationChannel:getNotificationChannel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNotificationChannelResult.fromMap);
 }
 
 /// Data source for managing an AWS DevOps Guru Resource Collection.
@@ -259,9 +262,11 @@ pulumi.Output<GetResourceCollectionResult> getResourceCollectionOutput(
   GetResourceCollectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:devopsguru/getResourceCollection:getResourceCollection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceCollectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:devopsguru/getResourceCollection:getResourceCollection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceCollectionResult.fromMap);
 }

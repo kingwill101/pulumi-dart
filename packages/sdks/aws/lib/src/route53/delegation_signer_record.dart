@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'delegation_signer_record_args.dart';
 import 'delegation_signer_record_signing_attributes.dart';
 import 'delegation_signer_record_state.dart';
@@ -701,10 +702,13 @@ import 'delegation_signer_record_timeouts.dart';
 class DelegationSignerRecord extends pulumi.CustomResource {
   /// An ID assigned to the created DS record.
   late final pulumi.Output<String> dnssecKeyId;
+
   /// The name of the domain that will have its parent DNS zone updated with the Delegation Signer record.
   late final pulumi.Output<String> domainName;
+
   /// The information about a key, including the algorithm, public key-value, and flags.
-  late final pulumi.Output<DelegationSignerRecordSigningAttributes> signingAttributes;
+  late final pulumi.Output<DelegationSignerRecordSigningAttributes>
+  signingAttributes;
   late final pulumi.Output<DelegationSignerRecordTimeouts?> timeouts;
 
   /// Creates a new [DelegationSignerRecord].
@@ -716,15 +720,27 @@ class DelegationSignerRecord extends pulumi.CustomResource {
     DelegationSignerRecordArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53domains/delegationSignerRecord:DelegationSignerRecord',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:route53domains/delegationSignerRecord:DelegationSignerRecord',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     dnssecKeyId = registerOutput<String>('dnssecKeyId');
     domainName = registerOutput<String>('domainName');
-    signingAttributes = registerOutput<DelegationSignerRecordSigningAttributes>('signingAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DelegationSignerRecordSigningAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<DelegationSignerRecordTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DelegationSignerRecordTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    signingAttributes = registerOutput<DelegationSignerRecordSigningAttributes>(
+      'signingAttributes',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DelegationSignerRecordSigningAttributes.fromMap,
+      ),
+    );
+    timeouts = registerOutput<DelegationSignerRecordTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DelegationSignerRecordTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [DelegationSignerRecord] resource's state with the given [name] and [id].
@@ -746,15 +762,27 @@ class DelegationSignerRecord extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53domains/delegationSignerRecord:DelegationSignerRecord',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:route53domains/delegationSignerRecord:DelegationSignerRecord',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dnssecKeyId = registerOutput<String>('dnssecKeyId');
     domainName = registerOutput<String>('domainName');
-    signingAttributes = registerOutput<DelegationSignerRecordSigningAttributes>('signingAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DelegationSignerRecordSigningAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<DelegationSignerRecordTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DelegationSignerRecordTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    signingAttributes = registerOutput<DelegationSignerRecordSigningAttributes>(
+      'signingAttributes',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DelegationSignerRecordSigningAttributes.fromMap,
+      ),
+    );
+    timeouts = registerOutput<DelegationSignerRecordTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DelegationSignerRecordTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DelegationSignerRecord] resource.
@@ -768,7 +796,19 @@ class DelegationSignerRecord extends pulumi.CustomResource {
       ) {
     dnssecKeyId = registerOutput<String>('dnssecKeyId');
     domainName = registerOutput<String>('domainName');
-    signingAttributes = registerOutput<DelegationSignerRecordSigningAttributes>('signingAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DelegationSignerRecordSigningAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<DelegationSignerRecordTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DelegationSignerRecordTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    signingAttributes = registerOutput<DelegationSignerRecordSigningAttributes>(
+      'signingAttributes',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DelegationSignerRecordSigningAttributes.fromMap,
+      ),
+    );
+    timeouts = registerOutput<DelegationSignerRecordTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DelegationSignerRecordTimeouts.fromMap,
+      ),
+    );
   }
 }

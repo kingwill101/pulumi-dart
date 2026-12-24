@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Managed resource group configuration
-class ManagedResourceGroupConfiguration {
+class const ManagedResourceGroupConfiguration({
   /// Managed resource group name
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ManagedResourceGroupConfiguration].
-  /// [name] Managed resource group name
-  const ManagedResourceGroupConfiguration({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory ManagedResourceGroupConfiguration.fromMap(Map<String, dynamic> map) {
-    return ManagedResourceGroupConfiguration(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

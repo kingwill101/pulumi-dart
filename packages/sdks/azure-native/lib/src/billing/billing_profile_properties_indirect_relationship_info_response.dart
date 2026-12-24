@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Identifies the billing profile that is linked to another billing profile in indirect purchase motion.
-class BillingProfilePropertiesIndirectRelationshipInfoResponse {
+class const BillingProfilePropertiesIndirectRelationshipInfoResponse({
   /// The billing account name of the partner or the customer for an indirect motion.
-  final pulumi.Input<String?>? billingAccountName;
+  final pulumi.Input<String?>? billingAccountName,
+
   /// The billing profile name of the partner or the customer for an indirect motion.
-  final pulumi.Input<String?>? billingProfileName;
+  final pulumi.Input<String?>? billingProfileName,
+
   /// The display name of the partner or customer for an indirect motion.
-  final pulumi.Input<String?>? displayName;
-
-  /// Creates a new [BillingProfilePropertiesIndirectRelationshipInfoResponse].
-  /// [billingAccountName] The billing account name of the partner or the customer for an indirect motion.
-  /// [billingProfileName] The billing profile name of the partner or the customer for an indirect motion.
-  /// [displayName] The display name of the partner or customer for an indirect motion.
-  const BillingProfilePropertiesIndirectRelationshipInfoResponse({
-    this.billingAccountName,
-    this.billingProfileName,
-    this.displayName,
-  });
-
+  final pulumi.Input<String?>? displayName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountName': ?billingAccountName,
@@ -29,11 +21,20 @@ class BillingProfilePropertiesIndirectRelationshipInfoResponse {
     };
   }
 
-  factory BillingProfilePropertiesIndirectRelationshipInfoResponse.fromMap(Map<String, dynamic> map) {
-    return BillingProfilePropertiesIndirectRelationshipInfoResponse(
-      billingAccountName: (() { final guardedValue = map['billingAccountName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      billingProfileName: (() { final guardedValue = map['billingProfileName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountName: pulumi.decodeOptionalInput(
+        map['billingAccountName'],
+        pulumi.decodeString,
+      ),
+      billingProfileName: pulumi.decodeOptionalInput(
+        map['billingProfileName'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

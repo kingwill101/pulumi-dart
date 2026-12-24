@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_args.dart';
 import 'get_account_result.dart';
 import 'get_compute_policy_args.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetAccountResult> getAccountOutput(
   GetAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datalakeanalytics:getAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datalakeanalytics:getAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// Gets the specified Data Lake Analytics compute policy.
@@ -59,11 +62,13 @@ pulumi.Output<GetComputePolicyResult> getComputePolicyOutput(
   GetComputePolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datalakeanalytics:getComputePolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetComputePolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datalakeanalytics:getComputePolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetComputePolicyResult.fromMap);
 }
 
 /// Gets the specified Data Lake Analytics firewall rule.
@@ -88,11 +93,13 @@ pulumi.Output<GetFirewallRuleResult> getFirewallRuleOutput(
   GetFirewallRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datalakeanalytics:getFirewallRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datalakeanalytics:getFirewallRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallRuleResult.fromMap);
 }
 
 /// Gets the SAS token associated with the specified Data Lake Analytics and Azure Storage account and container combination.
@@ -113,13 +120,16 @@ Future<ListStorageAccountSasTokensResult> listStorageAccountSasTokens(
   return ListStorageAccountSasTokensResult.fromMap(result);
 }
 
-pulumi.Output<ListStorageAccountSasTokensResult> listStorageAccountSasTokensOutput(
+pulumi.Output<ListStorageAccountSasTokensResult>
+listStorageAccountSasTokensOutput(
   ListStorageAccountSasTokensArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:datalakeanalytics:listStorageAccountSasTokens',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListStorageAccountSasTokensResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:datalakeanalytics:listStorageAccountSasTokens',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListStorageAccountSasTokensResult.fromMap);
 }

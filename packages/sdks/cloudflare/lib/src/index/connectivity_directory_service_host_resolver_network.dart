@@ -2,29 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectivityDirectoryServiceHostResolverNetwork {
-  final pulumi.Input<List<String>?>? resolverIps;
-  final pulumi.Input<String> tunnelId;
-
-  /// Creates a new [ConnectivityDirectoryServiceHostResolverNetwork].
-  /// [resolverIps] Optional.
-  /// [tunnelId] Required.
-  const ConnectivityDirectoryServiceHostResolverNetwork({
-    this.resolverIps,
-    required this.tunnelId,
-  });
-
+class const ConnectivityDirectoryServiceHostResolverNetwork({
+  final pulumi.Input<List<String>?>? resolverIps,
+  required final pulumi.Input<String> tunnelId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resolverIps': ?resolverIps,
-      'tunnelId': tunnelId,
-    };
+    return <String, dynamic>{'resolverIps': ?resolverIps, 'tunnelId': tunnelId};
   }
 
-  factory ConnectivityDirectoryServiceHostResolverNetwork.fromMap(Map<String, dynamic> map) {
-    return ConnectivityDirectoryServiceHostResolverNetwork(
-      resolverIps: (() { final guardedValue = map['resolverIps']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      tunnelId: pulumi.Input.fromValue(map['tunnelId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resolverIps: pulumi.decodeOptionalInput(
+        map['resolverIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tunnelId: pulumi.decodeInput(map['tunnelId'], pulumi.decodeString),
     );
   }
 }

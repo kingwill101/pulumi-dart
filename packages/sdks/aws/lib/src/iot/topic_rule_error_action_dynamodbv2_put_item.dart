@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TopicRuleErrorActionDynamodbv2PutItem {
+class const TopicRuleErrorActionDynamodbv2PutItem({
   /// The name of the DynamoDB table.
-  final pulumi.Input<String> tableName;
-
-  /// Creates a new [TopicRuleErrorActionDynamodbv2PutItem].
-  /// [tableName] The name of the DynamoDB table.
-  const TopicRuleErrorActionDynamodbv2PutItem({
-    required this.tableName,
-  });
-
+  required final pulumi.Input<String> tableName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tableName': tableName,
-    };
+    return <String, dynamic>{'tableName': tableName};
   }
 
-  factory TopicRuleErrorActionDynamodbv2PutItem.fromMap(Map<String, dynamic> map) {
-    return TopicRuleErrorActionDynamodbv2PutItem(
-      tableName: pulumi.Input.fromValue(map['tableName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tableName: pulumi.decodeInput(map['tableName'], pulumi.decodeString),
     );
   }
 }

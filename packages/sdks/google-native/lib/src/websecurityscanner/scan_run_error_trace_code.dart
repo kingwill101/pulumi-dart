@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates the error reason code.
-enum ScanRunErrorTraceCode implements pulumi.PulumiEnum<String> {
+enum ScanRunErrorTraceCode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   codeUnspecified("CODE_UNSPECIFIED"),
   internalError("INTERNAL_ERROR"),
   scanConfigIssue("SCAN_CONFIG_ISSUE"),
@@ -11,16 +12,15 @@ enum ScanRunErrorTraceCode implements pulumi.PulumiEnum<String> {
   tooManyHttpErrors("TOO_MANY_HTTP_ERRORS"),
   startingUrlsCrawlHttpErrors("STARTING_URLS_CRAWL_HTTP_ERRORS");
 
-  const ScanRunErrorTraceCode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ScanRunErrorTraceCode fromValue(String value) {
-    for (final item in ScanRunErrorTraceCode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ScanRunErrorTraceCode value: $value');
-  }
+  static ScanRunErrorTraceCode fromValue(String value) => switch (value) {
+    "CODE_UNSPECIFIED" => .codeUnspecified,
+    "INTERNAL_ERROR" => .internalError,
+    "SCAN_CONFIG_ISSUE" => .scanConfigIssue,
+    "AUTHENTICATION_CONFIG_ISSUE" => .authenticationConfigIssue,
+    "TIMED_OUT_WHILE_SCANNING" => .timedOutWhileScanning,
+    "TOO_MANY_REDIRECTS" => .tooManyRedirects,
+    "TOO_MANY_HTTP_ERRORS" => .tooManyHttpErrors,
+    "STARTING_URLS_CRAWL_HTTP_ERRORS" => .startingUrlsCrawlHttpErrors,
+    _ => throw ArgumentError('Unknown ScanRunErrorTraceCode value: $value'),
+  };
 }

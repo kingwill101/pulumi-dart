@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Expiration of the role eligibility schedule
-class RoleEligibilityScheduleRequestPropertiesExpiration {
+class const RoleEligibilityScheduleRequestPropertiesExpiration({
   /// Duration of the role eligibility schedule in TimeSpan.
-  final pulumi.Input<String?>? duration;
+  final pulumi.Input<String?>? duration,
+
   /// End DateTime of the role eligibility schedule.
-  final pulumi.Input<String?>? endDateTime;
+  final pulumi.Input<String?>? endDateTime,
+
   /// Type of the role eligibility schedule expiration
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [RoleEligibilityScheduleRequestPropertiesExpiration].
-  /// [duration] Duration of the role eligibility schedule in TimeSpan.
-  /// [endDateTime] End DateTime of the role eligibility schedule.
-  /// [type] Type of the role eligibility schedule expiration
-  const RoleEligibilityScheduleRequestPropertiesExpiration({
-    this.duration,
-    this.endDateTime,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'duration': ?duration,
@@ -29,11 +21,17 @@ class RoleEligibilityScheduleRequestPropertiesExpiration {
     };
   }
 
-  factory RoleEligibilityScheduleRequestPropertiesExpiration.fromMap(Map<String, dynamic> map) {
-    return RoleEligibilityScheduleRequestPropertiesExpiration(
-      duration: (() { final guardedValue = map['duration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endDateTime: (() { final guardedValue = map['endDateTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      duration: pulumi.decodeOptionalInput(
+        map['duration'],
+        pulumi.decodeString,
+      ),
+      endDateTime: pulumi.decodeOptionalInput(
+        map['endDateTime'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

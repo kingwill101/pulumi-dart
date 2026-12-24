@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDiscoveredWorkloadWorkloadProperty {
+class const GetDiscoveredWorkloadWorkloadProperty({
   /// The service project identifier that the underlying cloud resource resides in.
-  final pulumi.Input<String> gcpProject;
+  required final pulumi.Input<String> gcpProject,
+
   /// The location of the discovered workload.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The location that the underlying resource resides in if it is zonal.
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [GetDiscoveredWorkloadWorkloadProperty].
-  /// [gcpProject] The service project identifier that the underlying cloud resource resides in.
-  /// [location] The location of the discovered workload.
-  /// [zone] The location that the underlying resource resides in if it is zonal.
-  const GetDiscoveredWorkloadWorkloadProperty({
-    required this.gcpProject,
-    required this.location,
-    required this.zone,
-  });
-
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gcpProject': gcpProject,
@@ -28,11 +20,11 @@ class GetDiscoveredWorkloadWorkloadProperty {
     };
   }
 
-  factory GetDiscoveredWorkloadWorkloadProperty.fromMap(Map<String, dynamic> map) {
-    return GetDiscoveredWorkloadWorkloadProperty(
-      gcpProject: pulumi.Input.fromValue(map['gcpProject'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      zone: pulumi.Input.fromValue(map['zone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gcpProject: pulumi.decodeInput(map['gcpProject'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      zone: pulumi.decodeInput(map['zone'], pulumi.decodeString),
     );
   }
 }

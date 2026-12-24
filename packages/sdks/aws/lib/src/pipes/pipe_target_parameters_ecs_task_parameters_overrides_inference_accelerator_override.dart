@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipeTargetParametersEcsTaskParametersOverridesInferenceAcceleratorOverride {
+class const PipeTargetParametersEcsTaskParametersOverridesInferenceAcceleratorOverride({
   /// Elastic Inference accelerator device name to override for the task. This parameter must match a deviceName specified in the task definition.
-  final pulumi.Input<String?>? deviceName;
+  final pulumi.Input<String?>? deviceName,
+
   /// Elastic Inference accelerator type to use.
-  final pulumi.Input<String?>? deviceType;
-
-  /// Creates a new [PipeTargetParametersEcsTaskParametersOverridesInferenceAcceleratorOverride].
-  /// [deviceName] Elastic Inference accelerator device name to override for the task. This parameter must match a deviceName specified in the task definition.
-  /// [deviceType] Elastic Inference accelerator type to use.
-  const PipeTargetParametersEcsTaskParametersOverridesInferenceAcceleratorOverride({
-    this.deviceName,
-    this.deviceType,
-  });
-
+  final pulumi.Input<String?>? deviceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceName': ?deviceName,
@@ -23,10 +16,16 @@ class PipeTargetParametersEcsTaskParametersOverridesInferenceAcceleratorOverride
     };
   }
 
-  factory PipeTargetParametersEcsTaskParametersOverridesInferenceAcceleratorOverride.fromMap(Map<String, dynamic> map) {
-    return PipeTargetParametersEcsTaskParametersOverridesInferenceAcceleratorOverride(
-      deviceName: (() { final guardedValue = map['deviceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deviceType: (() { final guardedValue = map['deviceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceName: pulumi.decodeOptionalInput(
+        map['deviceName'],
+        pulumi.decodeString,
+      ),
+      deviceType: pulumi.decodeOptionalInput(
+        map['deviceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

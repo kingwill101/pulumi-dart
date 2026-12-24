@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MemcacheParametersResponse {
+class const MemcacheParametersResponse({
   /// User defined set of parameters to use in the memcached process.
-  final pulumi.Input<Map<String, String>> params;
-
-  /// Creates a new [MemcacheParametersResponse].
-  /// [params] User defined set of parameters to use in the memcached process.
-  const MemcacheParametersResponse({
-    required this.params,
-  });
-
+  required final pulumi.Input<Map<String, String>> params,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'params': params,
-    };
+    return <String, dynamic>{'params': params};
   }
 
-  factory MemcacheParametersResponse.fromMap(Map<String, dynamic> map) {
-    return MemcacheParametersResponse(
-      params: pulumi.Input.fromValue((map['params'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      params: pulumi.decodeInput(
+        map['params'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

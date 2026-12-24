@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SourceControlSecurity {
+class const SourceControlSecurity({
   /// The refresh token of specified rpeo.
-  final pulumi.Input<String?>? refreshToken;
+  final pulumi.Input<String?>? refreshToken,
+
   /// The access token of specified repo.
-  final pulumi.Input<String> token;
+  required final pulumi.Input<String> token,
+
   /// Specify the token type, possible values are `PersonalAccessToken` and `Oauth`.
-  final pulumi.Input<String> tokenType;
-
-  /// Creates a new [SourceControlSecurity].
-  /// [refreshToken] The refresh token of specified rpeo.
-  /// [token] The access token of specified repo.
-  /// [tokenType] Specify the token type, possible values are `PersonalAccessToken` and `Oauth`.
-  const SourceControlSecurity({
-    this.refreshToken,
-    required this.token,
-    required this.tokenType,
-  });
-
+  required final pulumi.Input<String> tokenType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'refreshToken': ?refreshToken,
@@ -28,11 +20,14 @@ class SourceControlSecurity {
     };
   }
 
-  factory SourceControlSecurity.fromMap(Map<String, dynamic> map) {
-    return SourceControlSecurity(
-      refreshToken: (() { final guardedValue = map['refreshToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      token: pulumi.Input.fromValue(map['token'] as String),
-      tokenType: pulumi.Input.fromValue(map['tokenType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      refreshToken: pulumi.decodeOptionalInput(
+        map['refreshToken'],
+        pulumi.decodeString,
+      ),
+      token: pulumi.decodeInput(map['token'], pulumi.decodeString),
+      tokenType: pulumi.decodeInput(map['tokenType'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getKafkaConnector.
 /// {@endtemplate}
 /// {@macro pulumi_iotoperationsmq_get_kafka_connector_args_doc}
-class GetKafkaConnectorArgs {
+class const GetKafkaConnectorArgs({
   /// Name of MQ kafkaConnector resource
-  final pulumi.Input<String> kafkaConnectorName;
+  required final pulumi.Input<String> kafkaConnectorName,
+
   /// Name of MQ resource
-  final pulumi.Input<String> mqName;
+  required final pulumi.Input<String> mqName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetKafkaConnectorArgs].
-  /// [kafkaConnectorName] Name of MQ kafkaConnector resource
-  /// [mqName] Name of MQ resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetKafkaConnectorArgs({
-    required this.kafkaConnectorName,
-    required this.mqName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kafkaConnectorName': kafkaConnectorName,
@@ -32,11 +24,17 @@ class GetKafkaConnectorArgs {
     };
   }
 
-  factory GetKafkaConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetKafkaConnectorArgs(
-      kafkaConnectorName: pulumi.Input.fromValue(map['kafkaConnectorName'] as String),
-      mqName: pulumi.Input.fromValue(map['mqName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kafkaConnectorName: pulumi.decodeInput(
+        map['kafkaConnectorName'],
+        pulumi.decodeString,
+      ),
+      mqName: pulumi.decodeInput(map['mqName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

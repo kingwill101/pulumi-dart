@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectorLogDeliveryWorkerLogDeliveryS3 {
+class const ConnectorLogDeliveryWorkerLogDeliveryS3({
   /// Name of the S3 bucket that is the destination for log delivery.
-  final pulumi.Input<String?>? bucket;
+  final pulumi.Input<String?>? bucket,
+
   /// Whether connector logs get sent to the specified Amazon S3 destination.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// S3 prefix that is the destination for log delivery.
-  final pulumi.Input<String?>? prefix;
-
-  /// Creates a new [ConnectorLogDeliveryWorkerLogDeliveryS3].
-  /// [bucket] Name of the S3 bucket that is the destination for log delivery.
-  /// [enabled] Whether connector logs get sent to the specified Amazon S3 destination.
-  /// [prefix] S3 prefix that is the destination for log delivery.
-  const ConnectorLogDeliveryWorkerLogDeliveryS3({
-    this.bucket,
-    required this.enabled,
-    this.prefix,
-  });
-
+  final pulumi.Input<String?>? prefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': ?bucket,
@@ -28,11 +20,11 @@ class ConnectorLogDeliveryWorkerLogDeliveryS3 {
     };
   }
 
-  factory ConnectorLogDeliveryWorkerLogDeliveryS3.fromMap(Map<String, dynamic> map) {
-    return ConnectorLogDeliveryWorkerLogDeliveryS3(
-      bucket: (() { final guardedValue = map['bucket']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeOptionalInput(map['bucket'], pulumi.decodeString),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeString),
     );
   }
 }

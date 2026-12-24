@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreMemoryStrategyMemoryRecordSchemaMetadataSchemaExtractionConfigLlmExtractionConfigValidationNumberValidation {
+class const AgentcoreMemoryStrategyMemoryRecordSchemaMetadataSchemaExtractionConfigLlmExtractionConfigValidationNumberValidation({
   /// Maximum allowed value.
-  final pulumi.Input<double?>? maxValue;
+  final pulumi.Input<double?>? maxValue,
+
   /// Minimum allowed value.
-  final pulumi.Input<double?>? minValue;
-
-  /// Creates a new [AgentcoreMemoryStrategyMemoryRecordSchemaMetadataSchemaExtractionConfigLlmExtractionConfigValidationNumberValidation].
-  /// [maxValue] Maximum allowed value.
-  /// [minValue] Minimum allowed value.
-  const AgentcoreMemoryStrategyMemoryRecordSchemaMetadataSchemaExtractionConfigLlmExtractionConfigValidationNumberValidation({
-    this.maxValue,
-    this.minValue,
-  });
-
+  final pulumi.Input<double?>? minValue,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxValue': ?maxValue,
-      'minValue': ?minValue,
-    };
+    return <String, dynamic>{'maxValue': ?maxValue, 'minValue': ?minValue};
   }
 
-  factory AgentcoreMemoryStrategyMemoryRecordSchemaMetadataSchemaExtractionConfigLlmExtractionConfigValidationNumberValidation.fromMap(Map<String, dynamic> map) {
-    return AgentcoreMemoryStrategyMemoryRecordSchemaMetadataSchemaExtractionConfigLlmExtractionConfigValidationNumberValidation(
-      maxValue: (() { final guardedValue = map['maxValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      minValue: (() { final guardedValue = map['minValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxValue: pulumi.decodeOptionalInput(
+        map['maxValue'],
+        pulumi.decodeNumber,
+      ),
+      minValue: pulumi.decodeOptionalInput(
+        map['minValue'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

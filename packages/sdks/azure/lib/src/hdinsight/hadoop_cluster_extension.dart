@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HadoopClusterExtension {
+class const HadoopClusterExtension({
   /// The workspace ID of the log analytics extension.
-  final pulumi.Input<String> logAnalyticsWorkspaceId;
+  required final pulumi.Input<String> logAnalyticsWorkspaceId,
+
   /// The workspace key of the log analytics extension.
-  final pulumi.Input<String> primaryKey;
-
-  /// Creates a new [HadoopClusterExtension].
-  /// [logAnalyticsWorkspaceId] The workspace ID of the log analytics extension.
-  /// [primaryKey] The workspace key of the log analytics extension.
-  const HadoopClusterExtension({
-    required this.logAnalyticsWorkspaceId,
-    required this.primaryKey,
-  });
-
+  required final pulumi.Input<String> primaryKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logAnalyticsWorkspaceId': logAnalyticsWorkspaceId,
@@ -23,10 +16,13 @@ class HadoopClusterExtension {
     };
   }
 
-  factory HadoopClusterExtension.fromMap(Map<String, dynamic> map) {
-    return HadoopClusterExtension(
-      logAnalyticsWorkspaceId: pulumi.Input.fromValue(map['logAnalyticsWorkspaceId'] as String),
-      primaryKey: pulumi.Input.fromValue(map['primaryKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logAnalyticsWorkspaceId: pulumi.decodeInput(
+        map['logAnalyticsWorkspaceId'],
+        pulumi.decodeString,
+      ),
+      primaryKey: pulumi.decodeInput(map['primaryKey'], pulumi.decodeString),
     );
   }
 }

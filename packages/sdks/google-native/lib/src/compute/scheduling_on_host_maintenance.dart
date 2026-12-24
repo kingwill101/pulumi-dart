@@ -1,20 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the maintenance behavior for this instance. For standard instances, the default behavior is MIGRATE. For preemptible instances, the default and only possible behavior is TERMINATE. For more information, see Set VM host maintenance policy.
-enum SchedulingOnHostMaintenance implements pulumi.PulumiEnum<String> {
+enum SchedulingOnHostMaintenance(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   migrate("MIGRATE"),
   terminate("TERMINATE");
 
-  const SchedulingOnHostMaintenance(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SchedulingOnHostMaintenance fromValue(String value) {
-    for (final item in SchedulingOnHostMaintenance.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SchedulingOnHostMaintenance value: $value');
-  }
+  static SchedulingOnHostMaintenance fromValue(String value) => switch (value) {
+    "MIGRATE" => .migrate,
+    "TERMINATE" => .terminate,
+    _ => throw ArgumentError(
+      'Unknown SchedulingOnHostMaintenance value: $value',
+    ),
+  };
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_service_consumers_iam_policy_args.dart';
 import 'get_service_consumers_iam_policy_result.dart';
 import 'get_service_iam_policy_args.dart';
@@ -20,15 +21,18 @@ Future<GetServiceConsumersIamPolicyResult> getServiceConsumersIamPolicy(
   return GetServiceConsumersIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetServiceConsumersIamPolicyResult> getServiceConsumersIamPolicyOutput(
+pulumi.Output<GetServiceConsumersIamPolicyResult>
+getServiceConsumersIamPolicyOutput(
   GetServiceConsumersIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:endpoints/getServiceConsumersIamPolicy:getServiceConsumersIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceConsumersIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:endpoints/getServiceConsumersIamPolicy:getServiceConsumersIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceConsumersIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for service
@@ -154,9 +158,11 @@ pulumi.Output<GetServiceIamPolicyResult> getServiceIamPolicyOutput(
   GetServiceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:endpoints/getServiceIamPolicy:getServiceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:endpoints/getServiceIamPolicy:getServiceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceIamPolicyResult.fromMap);
 }

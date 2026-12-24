@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineVpcOptions {
+class const PipelineVpcOptions({
   /// List of security groups associated with the VPC endpoint.
-  final pulumi.Input<List<String>?>? securityGroupIds;
+  final pulumi.Input<List<String>?>? securityGroupIds,
+
   /// List of subnet IDs associated with the VPC endpoint.
-  final pulumi.Input<List<String>> subnetIds;
+  required final pulumi.Input<List<String>> subnetIds,
+
   /// Whether you or Amazon OpenSearch Ingestion service create and manage the VPC endpoint configured for the pipeline. Valid values are `CUSTOMER` or `SERVICE`
-  final pulumi.Input<String?>? vpcEndpointManagement;
-
-  /// Creates a new [PipelineVpcOptions].
-  /// [securityGroupIds] List of security groups associated with the VPC endpoint.
-  /// [subnetIds] List of subnet IDs associated with the VPC endpoint.
-  /// [vpcEndpointManagement] Whether you or Amazon OpenSearch Ingestion service create and manage the VPC endpoint configured for the pipeline. Valid values are `CUSTOMER` or `SERVICE`
-  const PipelineVpcOptions({
-    this.securityGroupIds,
-    required this.subnetIds,
-    this.vpcEndpointManagement,
-  });
-
+  final pulumi.Input<String?>? vpcEndpointManagement,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroupIds': ?securityGroupIds,
@@ -28,11 +20,20 @@ class PipelineVpcOptions {
     };
   }
 
-  factory PipelineVpcOptions.fromMap(Map<String, dynamic> map) {
-    return PipelineVpcOptions(
-      securityGroupIds: (() { final guardedValue = map['securityGroupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      subnetIds: pulumi.Input.fromValue((map['subnetIds'] as List).cast<String>()),
-      vpcEndpointManagement: (() { final guardedValue = map['vpcEndpointManagement']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroupIds: pulumi.decodeOptionalInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vpcEndpointManagement: pulumi.decodeOptionalInput(
+        map['vpcEndpointManagement'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

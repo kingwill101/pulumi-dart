@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Cognitive Services Rai Monitor Config.
-class RaiMonitorConfig {
+class const RaiMonitorConfig({
   /// The storage resource Id.
-  final pulumi.Input<String?>? adxStorageResourceId;
+  final pulumi.Input<String?>? adxStorageResourceId,
+
   /// The identity client Id to access the storage.
-  final pulumi.Input<String?>? identityClientId;
-
-  /// Creates a new [RaiMonitorConfig].
-  /// [adxStorageResourceId] The storage resource Id.
-  /// [identityClientId] The identity client Id to access the storage.
-  const RaiMonitorConfig({
-    this.adxStorageResourceId,
-    this.identityClientId,
-  });
-
+  final pulumi.Input<String?>? identityClientId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adxStorageResourceId': ?adxStorageResourceId,
@@ -24,10 +17,16 @@ class RaiMonitorConfig {
     };
   }
 
-  factory RaiMonitorConfig.fromMap(Map<String, dynamic> map) {
-    return RaiMonitorConfig(
-      adxStorageResourceId: (() { final guardedValue = map['adxStorageResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identityClientId: (() { final guardedValue = map['identityClientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adxStorageResourceId: pulumi.decodeOptionalInput(
+        map['adxStorageResourceId'],
+        pulumi.decodeString,
+      ),
+      identityClientId: pulumi.decodeOptionalInput(
+        map['identityClientId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

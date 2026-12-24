@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering SubnetNetworkSecurityGroupAssociation resources.
-class SubnetNetworkSecurityGroupAssociationState {
+class const SubnetNetworkSecurityGroupAssociationState({
   /// The ID of the Network Security Group which should be associated with the Subnet. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? networkSecurityGroupId;
+  final pulumi.Input<String?>? networkSecurityGroupId,
+
   /// The ID of the Subnet. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? subnetId;
-
-  /// Creates a new [SubnetNetworkSecurityGroupAssociationState].
-  /// [networkSecurityGroupId] The ID of the Network Security Group which should be associated with the Subnet. Changing this forces a new resource to be created.
-  /// [subnetId] The ID of the Subnet. Changing this forces a new resource to be created.
-  const SubnetNetworkSecurityGroupAssociationState({
-    this.networkSecurityGroupId,
-    this.subnetId,
-  });
-
+  final pulumi.Input<String?>? subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkSecurityGroupId': ?networkSecurityGroupId,
@@ -24,10 +17,16 @@ class SubnetNetworkSecurityGroupAssociationState {
     };
   }
 
-  factory SubnetNetworkSecurityGroupAssociationState.fromMap(Map<String, dynamic> map) {
-    return SubnetNetworkSecurityGroupAssociationState(
-      networkSecurityGroupId: (() { final guardedValue = map['networkSecurityGroupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetId: (() { final guardedValue = map['subnetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkSecurityGroupId: pulumi.decodeOptionalInput(
+        map['networkSecurityGroupId'],
+        pulumi.decodeString,
+      ),
+      subnetId: pulumi.decodeOptionalInput(
+        map['subnetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

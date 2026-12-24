@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Target service's firewall rules. to allow connections from source service.
-class FirewallRules {
+class const FirewallRules({
   /// Allow Azure services to access the target service if true.
-  final pulumi.Input<dynamic>? azureServices;
+  final pulumi.Input<dynamic>? azureServices,
+
   /// Allow caller client IP to access the target service if true. the property is used when connecting local application to target service.
-  final pulumi.Input<dynamic>? callerClientIP;
+  final pulumi.Input<dynamic>? callerClientIP,
+
   /// This value specifies the set of IP addresses or IP address ranges in CIDR form to be included as the allowed list of client IPs for a given database account.
-  final pulumi.Input<List<String>?>? ipRanges;
-
-  /// Creates a new [FirewallRules].
-  /// [azureServices] Allow Azure services to access the target service if true.
-  /// [callerClientIP] Allow caller client IP to access the target service if true. the property is used when connecting local application to target service.
-  /// [ipRanges] This value specifies the set of IP addresses or IP address ranges in CIDR form to be included as the allowed list of client IPs for a given database account.
-  const FirewallRules({
-    this.azureServices,
-    this.callerClientIP,
-    this.ipRanges,
-  });
-
+  final pulumi.Input<List<String>?>? ipRanges,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureServices': ?azureServices,
@@ -29,11 +21,20 @@ class FirewallRules {
     };
   }
 
-  factory FirewallRules.fromMap(Map<String, dynamic> map) {
-    return FirewallRules(
-      azureServices: (() { final guardedValue = map['azureServices']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      callerClientIP: (() { final guardedValue = map['callerClientIP']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      ipRanges: (() { final guardedValue = map['ipRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureServices: pulumi.decodeOptionalInput(
+        map['azureServices'],
+        (value) => value,
+      ),
+      callerClientIP: pulumi.decodeOptionalInput(
+        map['callerClientIP'],
+        (value) => value,
+      ),
+      ipRanges: pulumi.decodeOptionalInput(
+        map['ipRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

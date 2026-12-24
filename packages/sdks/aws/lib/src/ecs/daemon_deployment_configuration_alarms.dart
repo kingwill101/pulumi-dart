@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DaemonDeploymentConfigurationAlarms {
+class const DaemonDeploymentConfigurationAlarms({
   /// List of CloudWatch alarm names to monitor during deployment.
-  final pulumi.Input<List<String>?>? alarmNames;
+  final pulumi.Input<List<String>?>? alarmNames,
+
   /// Whether to enable alarm monitoring for deployments. Defaults to `false`.
-  final pulumi.Input<bool?>? enable;
-
-  /// Creates a new [DaemonDeploymentConfigurationAlarms].
-  /// [alarmNames] List of CloudWatch alarm names to monitor during deployment.
-  /// [enable] Whether to enable alarm monitoring for deployments. Defaults to `false`.
-  const DaemonDeploymentConfigurationAlarms({
-    this.alarmNames,
-    this.enable,
-  });
-
+  final pulumi.Input<bool?>? enable,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'alarmNames': ?alarmNames,
-      'enable': ?enable,
-    };
+    return <String, dynamic>{'alarmNames': ?alarmNames, 'enable': ?enable};
   }
 
-  factory DaemonDeploymentConfigurationAlarms.fromMap(Map<String, dynamic> map) {
-    return DaemonDeploymentConfigurationAlarms(
-      alarmNames: (() { final guardedValue = map['alarmNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      enable: (() { final guardedValue = map['enable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alarmNames: pulumi.decodeOptionalInput(
+        map['alarmNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      enable: pulumi.decodeOptionalInput(map['enable'], pulumi.decodeBool),
     );
   }
 }

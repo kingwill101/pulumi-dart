@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of ImageScanningConfiguration
-class ImageScanningConfiguration {
+class const ImageScanningConfiguration({
   /// The setting that determines whether images are scanned after being pushed to a repository. If set to ``true``, images will be scanned after being pushed. If this parameter is not specified, it will default to ``false`` and images will not be scanned unless a scan is manually started. The setting that determines whether images are scanned after being pushed to a repository.
-  final pulumi.Input<bool?>? scanOnPush;
-
-  /// Creates a new [ImageScanningConfiguration].
-  /// [scanOnPush] The setting that determines whether images are scanned after being pushed to a repository. If set to ``true``, images will be scanned after being pushed. If this parameter is not specified, it will default to ``false`` and images will not be scanned unless a scan is manually started. The setting that determines whether images are scanned after being pushed to a repository.
-  const ImageScanningConfiguration({
-    this.scanOnPush,
-  });
-
+  final pulumi.Input<bool?>? scanOnPush,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'scanOnPush': ?scanOnPush,
-    };
+    return <String, dynamic>{'scanOnPush': ?scanOnPush};
   }
 
-  factory ImageScanningConfiguration.fromMap(Map<String, dynamic> map) {
-    return ImageScanningConfiguration(
-      scanOnPush: (() { final guardedValue = map['scanOnPush']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scanOnPush: pulumi.decodeOptionalInput(
+        map['scanOnPush'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

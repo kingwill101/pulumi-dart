@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_source_configuration.dart';
 import 'data_source_custom_document_enrichment_configuration.dart';
 
@@ -8,62 +9,55 @@ import 'data_source_custom_document_enrichment_configuration.dart';
 /// The set of arguments for DataSource.
 /// {@endtemplate}
 /// {@macro pulumi_kendra_data_source_data_source_args_doc}
-class DataSourceArgs {
+class const DataSourceArgs({
   /// Configuration information to connect to your Data Source repository. You can't specify the `configuration` block when the `type` parameter is set to `CUSTOM`. Detailed below.
-  final pulumi.Input<DataSourceConfiguration?>? configuration;
+  final pulumi.Input<DataSourceConfiguration?>? configuration,
+
   /// Configuration information for altering document metadata and content during the document ingestion process. For more information on how to create, modify and delete document metadata, or make other content alterations when you ingest documents into Amazon Kendra, see [Customizing document metadata during the ingestion process](https://docs.aws.amazon.com/kendra/latest/dg/custom-document-enrichment.html). Detailed below.
-  final pulumi.Input<DataSourceCustomDocumentEnrichmentConfiguration?>? customDocumentEnrichmentConfiguration;
+  final pulumi.Input<DataSourceCustomDocumentEnrichmentConfiguration?>?
+  customDocumentEnrichmentConfiguration,
+
   /// Description for the Data Source connector.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Identifier of the index for your Amazon Kendra data source.
-  final pulumi.Input<String> indexId;
+  required final pulumi.Input<String> indexId,
+
   /// Code for a language. This allows you to support a language for all documents when creating the Data Source connector. English is supported by default. For more information on supported languages, including their codes, see [Adding documents in languages other than English](https://docs.aws.amazon.com/kendra/latest/dg/in-adding-languages.html).
-  final pulumi.Input<String?>? languageCode;
+  final pulumi.Input<String?>? languageCode,
+
   /// Name for your data source connector.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of a role with permission to access the data source connector. For more information, see [IAM roles for Amazon Kendra](https://docs.aws.amazon.com/kendra/latest/dg/iam-roles.html). You can't specify the `roleArn` parameter when the `type` parameter is set to `CUSTOM`. The `roleArn` parameter is required for all other data sources.
-  final pulumi.Input<String?>? roleArn;
+  final pulumi.Input<String?>? roleArn,
+
   /// Sets the frequency for Amazon Kendra to check the documents in your Data Source repository and update the index. If you don't set a schedule Amazon Kendra will not periodically update the index. You can call the `StartDataSourceSyncJob` API to update the index.
-  final pulumi.Input<String?>? schedule;
+  final pulumi.Input<String?>? schedule,
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Type of data source repository. For an updated list of values, refer to [Valid Values for Type](https://docs.aws.amazon.com/kendra/latest/dg/API_CreateDataSource.html#Kendra-CreateDataSource-request-Type).
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> type;
-
-  /// Creates a new [DataSourceArgs].
-  /// [configuration] Configuration information to connect to your Data Source repository. You can't specify the `configuration` block when the `type` parameter is set to `CUSTOM`. Detailed below.
-  /// [customDocumentEnrichmentConfiguration] Configuration information for altering document metadata and content during the document ingestion process. For more information on how to create, modify and delete document metadata, or make other content alterations when you ingest documents into Amazon Kendra, see [Customizing document metadata during the ingestion process](https://docs.aws.amazon.com/kendra/latest/dg/custom-document-enrichment.html). Detailed below.
-  /// [description] Description for the Data Source connector.
-  /// [indexId] Identifier of the index for your Amazon Kendra data source.
-  /// [languageCode] Code for a language. This allows you to support a language for all documents when creating the Data Source connector. English is supported by default. For more information on supported languages, including their codes, see [Adding documents in languages other than English](https://docs.aws.amazon.com/kendra/latest/dg/in-adding-languages.html).
-  /// [name] Name for your data source connector.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [roleArn] ARN of a role with permission to access the data source connector. For more information, see [IAM roles for Amazon Kendra](https://docs.aws.amazon.com/kendra/latest/dg/iam-roles.html). You can't specify the `roleArn` parameter when the `type` parameter is set to `CUSTOM`. The `roleArn` parameter is required for all other data sources.
-  /// [schedule] Sets the frequency for Amazon Kendra to check the documents in your Data Source repository and update the index. If you don't set a schedule Amazon Kendra will not periodically update the index. You can call the `StartDataSourceSyncJob` API to update the index.
-  /// [tags] Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [type] Type of data source repository. For an updated list of values, refer to [Valid Values for Type](https://docs.aws.amazon.com/kendra/latest/dg/API_CreateDataSource.html#Kendra-CreateDataSource-request-Type).
-  const DataSourceArgs({
-    this.configuration,
-    this.customDocumentEnrichmentConfiguration,
-    this.description,
-    required this.indexId,
-    this.languageCode,
-    this.name,
-    this.region,
-    this.roleArn,
-    this.schedule,
-    this.tags,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'configuration': ?pulumi.Input.mapOptionalInputValue<DataSourceConfiguration, Map<String, dynamic>>(configuration, (value) => value.toMap()),
-      'customDocumentEnrichmentConfiguration': ?pulumi.Input.mapOptionalInputValue<DataSourceCustomDocumentEnrichmentConfiguration, Map<String, dynamic>>(customDocumentEnrichmentConfiguration, (value) => value.toMap()),
+      'configuration':
+          ?pulumi.Input.mapOptionalInputValue<
+            DataSourceConfiguration,
+            Map<String, dynamic>
+          >(configuration, (value) => value.toMap()),
+      'customDocumentEnrichmentConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            DataSourceCustomDocumentEnrichmentConfiguration,
+            Map<String, dynamic>
+          >(customDocumentEnrichmentConfiguration, (value) => value.toMap()),
       'description': ?description,
       'indexId': indexId,
       'languageCode': ?languageCode,
@@ -76,19 +70,37 @@ class DataSourceArgs {
     };
   }
 
-  factory DataSourceArgs.fromMap(Map<String, dynamic> map) {
-    return DataSourceArgs(
-      configuration: (() { final guardedValue = map['configuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DataSourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      customDocumentEnrichmentConfiguration: (() { final guardedValue = map['customDocumentEnrichmentConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DataSourceCustomDocumentEnrichmentConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      indexId: pulumi.Input.fromValue(map['indexId'] as String),
-      languageCode: (() { final guardedValue = map['languageCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schedule: (() { final guardedValue = map['schedule']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configuration: pulumi.decodeOptionalObjectInput(
+        map['configuration'],
+        DataSourceConfiguration.fromMap,
+      ),
+      customDocumentEnrichmentConfiguration: pulumi.decodeOptionalObjectInput(
+        map['customDocumentEnrichmentConfiguration'],
+        DataSourceCustomDocumentEnrichmentConfiguration.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      indexId: pulumi.decodeInput(map['indexId'], pulumi.decodeString),
+      languageCode: pulumi.decodeOptionalInput(
+        map['languageCode'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeOptionalInput(map['roleArn'], pulumi.decodeString),
+      schedule: pulumi.decodeOptionalInput(
+        map['schedule'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

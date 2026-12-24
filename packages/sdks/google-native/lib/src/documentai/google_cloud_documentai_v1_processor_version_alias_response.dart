@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains the alias and the aliased resource name of processor version.
-class GoogleCloudDocumentaiV1ProcessorVersionAliasResponse {
+class const GoogleCloudDocumentaiV1ProcessorVersionAliasResponse({
   /// The alias in the form of `processor_version` resource name.
-  final pulumi.Input<String> alias;
+  required final pulumi.Input<String> alias,
+
   /// The resource name of aliased processor version.
-  final pulumi.Input<String> processorVersion;
-
-  /// Creates a new [GoogleCloudDocumentaiV1ProcessorVersionAliasResponse].
-  /// [alias] The alias in the form of `processor_version` resource name.
-  /// [processorVersion] The resource name of aliased processor version.
-  const GoogleCloudDocumentaiV1ProcessorVersionAliasResponse({
-    required this.alias,
-    required this.processorVersion,
-  });
-
+  required final pulumi.Input<String> processorVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alias': alias,
@@ -24,10 +17,13 @@ class GoogleCloudDocumentaiV1ProcessorVersionAliasResponse {
     };
   }
 
-  factory GoogleCloudDocumentaiV1ProcessorVersionAliasResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDocumentaiV1ProcessorVersionAliasResponse(
-      alias: pulumi.Input.fromValue(map['alias'] as String),
-      processorVersion: pulumi.Input.fromValue(map['processorVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alias: pulumi.decodeInput(map['alias'], pulumi.decodeString),
+      processorVersion: pulumi.decodeInput(
+        map['processorVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

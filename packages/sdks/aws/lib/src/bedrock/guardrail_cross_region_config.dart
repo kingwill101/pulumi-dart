@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GuardrailCrossRegionConfig {
+class const GuardrailCrossRegionConfig({
   /// Guardrail profile ARN.
-  final pulumi.Input<String> guardrailProfileIdentifier;
-
-  /// Creates a new [GuardrailCrossRegionConfig].
-  /// [guardrailProfileIdentifier] Guardrail profile ARN.
-  const GuardrailCrossRegionConfig({
-    required this.guardrailProfileIdentifier,
-  });
-
+  required final pulumi.Input<String> guardrailProfileIdentifier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'guardrailProfileIdentifier': guardrailProfileIdentifier,
     };
   }
 
-  factory GuardrailCrossRegionConfig.fromMap(Map<String, dynamic> map) {
-    return GuardrailCrossRegionConfig(
-      guardrailProfileIdentifier: pulumi.Input.fromValue(map['guardrailProfileIdentifier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      guardrailProfileIdentifier: pulumi.decodeInput(
+        map['guardrailProfileIdentifier'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

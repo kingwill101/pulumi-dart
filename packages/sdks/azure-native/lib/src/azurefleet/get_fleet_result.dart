@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'additional_locations_profile_response.dart';
 import 'compute_profile_response.dart';
 import 'managed_service_identity_response.dart';
@@ -12,88 +13,64 @@ import 'vm_size_profile_response.dart';
 import 'vmattributes_response.dart';
 
 /// Result data returned by getFleet.
-class GetFleetResult {
+class const GetFleetResult({
   /// Represents the configuration for additional locations where Fleet resources may be deployed.
-  final AdditionalLocationsProfileResponse? additionalLocationsProfile;
+  final AdditionalLocationsProfileResponse? additionalLocationsProfile,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Compute Profile to use for running user's workloads.
-  final ComputeProfileResponse? computeProfile;
+  final ComputeProfileResponse? computeProfile,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// The managed service identities assigned to this resource.
-  final ManagedServiceIdentityResponse? identity;
+  final ManagedServiceIdentityResponse? identity,
+
   /// The geo-location where the resource lives
-  final String? location;
+  final String? location,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Details of the resource plan.
-  final PlanResponse? plan;
+  final PlanResponse? plan,
+
   /// The status of the last operation.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Configuration Options for Regular instances in Compute Fleet.
-  final RegularPriorityProfileResponse? regularPriorityProfile;
+  final RegularPriorityProfileResponse? regularPriorityProfile,
+
   /// Configuration Options for Spot instances in Compute Fleet.
-  final SpotPriorityProfileResponse? spotPriorityProfile;
+  final SpotPriorityProfileResponse? spotPriorityProfile,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Specifies the time at which the Compute Fleet is created.
-  final String? timeCreated;
+  final String? timeCreated,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// Specifies the ID which uniquely identifies a Compute Fleet.
-  final String? uniqueId;
+  final String? uniqueId,
+
   /// Attribute based Fleet.
-  final VMAttributesResponse? vmAttributes;
+  final VMAttributesResponse? vmAttributes,
+
   /// List of VM sizes supported for Compute Fleet
-  final List<VmSizeProfileResponse>? vmSizesProfile;
+  final List<VmSizeProfileResponse>? vmSizesProfile,
+
   /// Zones in which the Compute Fleet is available
-  final List<String>? zones;
-
-  /// Creates a new [GetFleetResult].
-  /// [additionalLocationsProfile] Represents the configuration for additional locations where Fleet resources may be deployed.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [computeProfile] Compute Profile to use for running user's workloads.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [identity] The managed service identities assigned to this resource.
-  /// [location] The geo-location where the resource lives
-  /// [name] The name of the resource
-  /// [plan] Details of the resource plan.
-  /// [provisioningState] The status of the last operation.
-  /// [regularPriorityProfile] Configuration Options for Regular instances in Compute Fleet.
-  /// [spotPriorityProfile] Configuration Options for Spot instances in Compute Fleet.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [tags] Resource tags.
-  /// [timeCreated] Specifies the time at which the Compute Fleet is created.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [uniqueId] Specifies the ID which uniquely identifies a Compute Fleet.
-  /// [vmAttributes] Attribute based Fleet.
-  /// [vmSizesProfile] List of VM sizes supported for Compute Fleet
-  /// [zones] Zones in which the Compute Fleet is available
-  const GetFleetResult({
-    this.additionalLocationsProfile,
-    this.azureApiVersion,
-    this.computeProfile,
-    this.id,
-    this.identity,
-    this.location,
-    this.name,
-    this.plan,
-    this.provisioningState,
-    this.regularPriorityProfile,
-    this.spotPriorityProfile,
-    this.systemData,
-    this.tags,
-    this.timeCreated,
-    this.type,
-    this.uniqueId,
-    this.vmAttributes,
-    this.vmSizesProfile,
-    this.zones,
-  });
-
+  final List<String>? zones,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'additionalLocationsProfile': ?additionalLocationsProfile?.toMap(),
@@ -113,32 +90,79 @@ class GetFleetResult {
       'type': ?type,
       'uniqueId': ?uniqueId,
       'vmAttributes': ?vmAttributes?.toMap(),
-      'vmSizesProfile': ?(() { final guardedValue = vmSizesProfile; if (guardedValue == null) return null; return pulumi.Input.encodeList<VmSizeProfileResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'vmSizesProfile': ?switch (vmSizesProfile) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<VmSizeProfileResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'zones': ?zones,
     };
   }
 
-  factory GetFleetResult.fromMap(Map<String, dynamic> map) {
-    return GetFleetResult(
-      additionalLocationsProfile: (() { final guardedValue = map['additionalLocationsProfile']; if (guardedValue == null) return null; return AdditionalLocationsProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      computeProfile: (() { final guardedValue = map['computeProfile']; if (guardedValue == null) return null; return ComputeProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      plan: (() { final guardedValue = map['plan']; if (guardedValue == null) return null; return PlanResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      regularPriorityProfile: (() { final guardedValue = map['regularPriorityProfile']; if (guardedValue == null) return null; return RegularPriorityProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      spotPriorityProfile: (() { final guardedValue = map['spotPriorityProfile']; if (guardedValue == null) return null; return SpotPriorityProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      timeCreated: (() { final guardedValue = map['timeCreated']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      uniqueId: (() { final guardedValue = map['uniqueId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vmAttributes: (() { final guardedValue = map['vmAttributes']; if (guardedValue == null) return null; return VMAttributesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      vmSizesProfile: (() { final guardedValue = map['vmSizesProfile']; if (guardedValue == null) return null; return pulumi.Input.decodeList<VmSizeProfileResponse>(guardedValue, (value) => VmSizeProfileResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      zones: (() { final guardedValue = map['zones']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      additionalLocationsProfile: pulumi.decodeNullableObject(
+        map['additionalLocationsProfile'],
+        AdditionalLocationsProfileResponse.fromMap,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      computeProfile: pulumi.decodeNullableObject(
+        map['computeProfile'],
+        ComputeProfileResponse.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      plan: pulumi.decodeNullableObject(map['plan'], PlanResponse.fromMap),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      regularPriorityProfile: pulumi.decodeNullableObject(
+        map['regularPriorityProfile'],
+        RegularPriorityProfileResponse.fromMap,
+      ),
+      spotPriorityProfile: pulumi.decodeNullableObject(
+        map['spotPriorityProfile'],
+        SpotPriorityProfileResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeCreated: pulumi.decodeOptional(
+        map['timeCreated'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      uniqueId: pulumi.decodeOptional(map['uniqueId'], pulumi.decodeString),
+      vmAttributes: pulumi.decodeNullableObject(
+        map['vmAttributes'],
+        VMAttributesResponse.fromMap,
+      ),
+      vmSizesProfile: pulumi.decodeOptional(
+        map['vmSizesProfile'],
+        (value) =>
+            pulumi.decodeObjectList(value, VmSizeProfileResponse.fromMap),
+      ),
+      zones: pulumi.decodeOptional(
+        map['zones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

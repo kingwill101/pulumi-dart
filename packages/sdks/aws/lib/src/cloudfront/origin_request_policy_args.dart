@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'origin_request_policy_cookies_config.dart';
 import 'origin_request_policy_headers_config.dart';
 import 'origin_request_policy_query_strings_config.dart';
@@ -9,49 +10,61 @@ import 'origin_request_policy_query_strings_config.dart';
 /// The set of arguments for OriginRequestPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_cloudfront_origin_request_policy_origin_request_policy_args_doc}
-class OriginRequestPolicyArgs {
+class const OriginRequestPolicyArgs({
   /// Comment to describe the origin request policy.
-  final pulumi.Input<String?>? comment;
+  final pulumi.Input<String?>? comment,
+
   /// Object that determines whether any cookies in viewer requests (and if so, which cookies) are included in the origin request key and automatically included in requests that CloudFront sends to the origin. See Cookies Config for more information.
-  final pulumi.Input<OriginRequestPolicyCookiesConfig> cookiesConfig;
+  required final pulumi.Input<OriginRequestPolicyCookiesConfig> cookiesConfig,
+
   /// Object that determines whether any HTTP headers (and if so, which headers) are included in the origin request key and automatically included in requests that CloudFront sends to the origin. See Headers Config for more information.
-  final pulumi.Input<OriginRequestPolicyHeadersConfig> headersConfig;
+  required final pulumi.Input<OriginRequestPolicyHeadersConfig> headersConfig,
+
   /// Unique name to identify the origin request policy.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Object that determines whether any URL query strings in viewer requests (and if so, which query strings) are included in the origin request key and automatically included in requests that CloudFront sends to the origin. See Query String Config for more information.
-  final pulumi.Input<OriginRequestPolicyQueryStringsConfig> queryStringsConfig;
-
-  /// Creates a new [OriginRequestPolicyArgs].
-  /// [comment] Comment to describe the origin request policy.
-  /// [cookiesConfig] Object that determines whether any cookies in viewer requests (and if so, which cookies) are included in the origin request key and automatically included in requests that CloudFront sends to the origin. See Cookies Config for more information.
-  /// [headersConfig] Object that determines whether any HTTP headers (and if so, which headers) are included in the origin request key and automatically included in requests that CloudFront sends to the origin. See Headers Config for more information.
-  /// [name] Unique name to identify the origin request policy.
-  /// [queryStringsConfig] Object that determines whether any URL query strings in viewer requests (and if so, which query strings) are included in the origin request key and automatically included in requests that CloudFront sends to the origin. See Query String Config for more information.
-  const OriginRequestPolicyArgs({
-    this.comment,
-    required this.cookiesConfig,
-    required this.headersConfig,
-    this.name,
-    required this.queryStringsConfig,
-  });
-
+  required final pulumi.Input<OriginRequestPolicyQueryStringsConfig>
+  queryStringsConfig,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'comment': ?comment,
-      'cookiesConfig': pulumi.Input.mapInputValue<OriginRequestPolicyCookiesConfig, Map<String, dynamic>>(cookiesConfig, (value) => value.toMap()),
-      'headersConfig': pulumi.Input.mapInputValue<OriginRequestPolicyHeadersConfig, Map<String, dynamic>>(headersConfig, (value) => value.toMap()),
+      'cookiesConfig':
+          pulumi.Input.mapInputValue<
+            OriginRequestPolicyCookiesConfig,
+            Map<String, dynamic>
+          >(cookiesConfig, (value) => value.toMap()),
+      'headersConfig':
+          pulumi.Input.mapInputValue<
+            OriginRequestPolicyHeadersConfig,
+            Map<String, dynamic>
+          >(headersConfig, (value) => value.toMap()),
       'name': ?name,
-      'queryStringsConfig': pulumi.Input.mapInputValue<OriginRequestPolicyQueryStringsConfig, Map<String, dynamic>>(queryStringsConfig, (value) => value.toMap()),
+      'queryStringsConfig':
+          pulumi.Input.mapInputValue<
+            OriginRequestPolicyQueryStringsConfig,
+            Map<String, dynamic>
+          >(queryStringsConfig, (value) => value.toMap()),
     };
   }
 
-  factory OriginRequestPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return OriginRequestPolicyArgs(
-      comment: (() { final guardedValue = map['comment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cookiesConfig: pulumi.Input.fromValue(OriginRequestPolicyCookiesConfig.fromMap((map['cookiesConfig']! as Map).cast<String, dynamic>())),
-      headersConfig: pulumi.Input.fromValue(OriginRequestPolicyHeadersConfig.fromMap((map['headersConfig']! as Map).cast<String, dynamic>())),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queryStringsConfig: pulumi.Input.fromValue(OriginRequestPolicyQueryStringsConfig.fromMap((map['queryStringsConfig']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comment: pulumi.decodeOptionalInput(map['comment'], pulumi.decodeString),
+      cookiesConfig: pulumi.decodeObjectInput(
+        map['cookiesConfig'],
+        OriginRequestPolicyCookiesConfig.fromMap,
+      ),
+      headersConfig: pulumi.decodeObjectInput(
+        map['headersConfig'],
+        OriginRequestPolicyHeadersConfig.fromMap,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      queryStringsConfig: pulumi.decodeObjectInput(
+        map['queryStringsConfig'],
+        OriginRequestPolicyQueryStringsConfig.fromMap,
+      ),
     );
   }
 }

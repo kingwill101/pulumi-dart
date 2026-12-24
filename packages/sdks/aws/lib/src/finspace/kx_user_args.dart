@@ -6,34 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for KxUser.
 /// {@endtemplate}
 /// {@macro pulumi_finspace_kx_user_kx_user_args_doc}
-class KxUserArgs {
+class const KxUserArgs({
   /// Unique identifier for the KX environment.
-  final pulumi.Input<String> environmentId;
+  required final pulumi.Input<String> environmentId,
+
   /// IAM role ARN to be associated with the user.
-  final pulumi.Input<String> iamRole;
+  required final pulumi.Input<String> iamRole,
+
   /// Unique identifier for the user.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [KxUserArgs].
-  /// [environmentId] Unique identifier for the KX environment.
-  /// [iamRole] IAM role ARN to be associated with the user.
-  /// [name] Unique identifier for the user.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const KxUserArgs({
-    required this.environmentId,
-    required this.iamRole,
-    this.name,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentId': environmentId,
@@ -44,13 +34,19 @@ class KxUserArgs {
     };
   }
 
-  factory KxUserArgs.fromMap(Map<String, dynamic> map) {
-    return KxUserArgs(
-      environmentId: pulumi.Input.fromValue(map['environmentId'] as String),
-      iamRole: pulumi.Input.fromValue(map['iamRole'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentId: pulumi.decodeInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      iamRole: pulumi.decodeInput(map['iamRole'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

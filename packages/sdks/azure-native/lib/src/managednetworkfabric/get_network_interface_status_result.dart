@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getNetworkInterfaceStatus.
-class GetNetworkInterfaceStatusResult {
+class const GetNetworkInterfaceStatusResult({
   /// The interface administrative state.
-  final String? administrativeState;
+  final String? administrativeState,
+
   /// Connected to ARM resource or external interface
-  final String? connectedTo;
+  final String? connectedTo,
+
   /// The interface operational status.
-  final String? operationalStatus;
+  final String? operationalStatus,
+
   /// The physical status.
-  final String? phyStatus;
+  final String? phyStatus,
+
   /// The interface transceiver type. Example: up or down
-  final String? transceiverStatus;
-
-  /// Creates a new [GetNetworkInterfaceStatusResult].
-  /// [administrativeState] The interface administrative state.
-  /// [connectedTo] Connected to ARM resource or external interface
-  /// [operationalStatus] The interface operational status.
-  /// [phyStatus] The physical status.
-  /// [transceiverStatus] The interface transceiver type. Example: up or down
-  const GetNetworkInterfaceStatusResult({
-    this.administrativeState,
-    this.connectedTo,
-    this.operationalStatus,
-    this.phyStatus,
-    this.transceiverStatus,
-  });
-
+  final String? transceiverStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'administrativeState': ?administrativeState,
@@ -38,13 +29,25 @@ class GetNetworkInterfaceStatusResult {
     };
   }
 
-  factory GetNetworkInterfaceStatusResult.fromMap(Map<String, dynamic> map) {
-    return GetNetworkInterfaceStatusResult(
-      administrativeState: (() { final guardedValue = map['administrativeState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectedTo: (() { final guardedValue = map['connectedTo']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      operationalStatus: (() { final guardedValue = map['operationalStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      phyStatus: (() { final guardedValue = map['phyStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      transceiverStatus: (() { final guardedValue = map['transceiverStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      administrativeState: pulumi.decodeOptional(
+        map['administrativeState'],
+        pulumi.decodeString,
+      ),
+      connectedTo: pulumi.decodeOptional(
+        map['connectedTo'],
+        pulumi.decodeString,
+      ),
+      operationalStatus: pulumi.decodeOptional(
+        map['operationalStatus'],
+        pulumi.decodeString,
+      ),
+      phyStatus: pulumi.decodeOptional(map['phyStatus'], pulumi.decodeString),
+      transceiverStatus: pulumi.decodeOptional(
+        map['transceiverStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

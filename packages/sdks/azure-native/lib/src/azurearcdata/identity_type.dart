@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The method used for Entra authentication
-enum IdentityType implements pulumi.PulumiEnum<String> {
+enum IdentityType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSystemAssignedManagedIdentity("SystemAssignedManagedIdentity"),
   valueUserAssignedManagedIdentity("UserAssignedManagedIdentity");
 
-  const IdentityType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IdentityType fromValue(String value) {
-    for (final item in IdentityType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IdentityType value: $value');
-  }
+  static IdentityType fromValue(String value) => switch (value) {
+    "SystemAssignedManagedIdentity" => .valueSystemAssignedManagedIdentity,
+    "UserAssignedManagedIdentity" => .valueUserAssignedManagedIdentity,
+    _ => throw ArgumentError('Unknown IdentityType value: $value'),
+  };
 }

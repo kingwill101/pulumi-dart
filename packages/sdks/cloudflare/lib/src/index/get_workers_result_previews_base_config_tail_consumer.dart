@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkersResultPreviewsBaseConfigTailConsumer {
+class const GetWorkersResultPreviewsBaseConfigTailConsumer({
   /// Name of the consumer Worker.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetWorkersResultPreviewsBaseConfigTailConsumer].
-  /// [name] Name of the consumer Worker.
-  const GetWorkersResultPreviewsBaseConfigTailConsumer({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetWorkersResultPreviewsBaseConfigTailConsumer.fromMap(Map<String, dynamic> map) {
-    return GetWorkersResultPreviewsBaseConfigTailConsumer(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

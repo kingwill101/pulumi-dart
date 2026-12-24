@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listServerGatewayStatus.
 /// {@endtemplate}
 /// {@macro pulumi_analysisservices_list_server_gateway_status_args_doc}
-class ListServerGatewayStatusArgs {
+class const ListServerGatewayStatusArgs({
   /// The name of the Azure Resource group of which a given Analysis Services server is part. This name must be at least 1 character in length, and no more than 90.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Analysis Services server.
-  final pulumi.Input<String> serverName;
-
-  /// Creates a new [ListServerGatewayStatusArgs].
-  /// [resourceGroupName] The name of the Azure Resource group of which a given Analysis Services server is part. This name must be at least 1 character in length, and no more than 90.
-  /// [serverName] The name of the Analysis Services server.
-  const ListServerGatewayStatusArgs({
-    required this.resourceGroupName,
-    required this.serverName,
-  });
-
+  required final pulumi.Input<String> serverName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class ListServerGatewayStatusArgs {
     };
   }
 
-  factory ListServerGatewayStatusArgs.fromMap(Map<String, dynamic> map) {
-    return ListServerGatewayStatusArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
     );
   }
 }

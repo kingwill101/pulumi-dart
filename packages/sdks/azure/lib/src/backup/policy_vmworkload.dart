@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_vmworkload_args.dart';
 import 'policy_vmworkload_protection_policy.dart';
 import 'policy_vmworkload_settings.dart';
@@ -421,14 +422,20 @@ import 'policy_vmworkload_state.dart';
 class PolicyVMWorkload extends pulumi.CustomResource {
   /// The name of the VM Workload Backup Policy. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// One or more `protectionPolicy` blocks as defined below.
-  late final pulumi.Output<List<PolicyVMWorkloadProtectionPolicy>> protectionPolicies;
+  late final pulumi.Output<List<PolicyVMWorkloadProtectionPolicy>>
+  protectionPolicies;
+
   /// The name of the Recovery Services Vault to use. Changing this forces a new resource to be created.
   late final pulumi.Output<String> recoveryVaultName;
+
   /// The name of the resource group in which to create the VM Workload Backup Policy. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `settings` block as defined below.
   late final pulumi.Output<PolicyVMWorkloadSettings> settings;
+
   /// The VM Workload type for the Backup Policy. Possible values are `SQLDataBase` and `SAPHanaDatabase`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> workloadType;
 
@@ -441,16 +448,29 @@ class PolicyVMWorkload extends pulumi.CustomResource {
     PolicyVMWorkloadArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:backup/policyVMWorkload:PolicyVMWorkload',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:backup/policyVMWorkload:PolicyVMWorkload',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
-    protectionPolicies = registerOutput<List<PolicyVMWorkloadProtectionPolicy>>('protectionPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyVMWorkloadProtectionPolicy>(guardedValue, (value) => PolicyVMWorkloadProtectionPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    protectionPolicies = registerOutput<List<PolicyVMWorkloadProtectionPolicy>>(
+      'protectionPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PolicyVMWorkloadProtectionPolicy.fromMap,
+        ),
+      ),
+    );
     recoveryVaultName = registerOutput<String>('recoveryVaultName');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    settings = registerOutput<PolicyVMWorkloadSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMWorkloadSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<PolicyVMWorkloadSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMWorkloadSettings.fromMap),
+    );
     workloadType = registerOutput<String>('workloadType');
   }
 
@@ -473,16 +493,29 @@ class PolicyVMWorkload extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:backup/policyVMWorkload:PolicyVMWorkload',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:backup/policyVMWorkload:PolicyVMWorkload',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
-    protectionPolicies = registerOutput<List<PolicyVMWorkloadProtectionPolicy>>('protectionPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyVMWorkloadProtectionPolicy>(guardedValue, (value) => PolicyVMWorkloadProtectionPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    protectionPolicies = registerOutput<List<PolicyVMWorkloadProtectionPolicy>>(
+      'protectionPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PolicyVMWorkloadProtectionPolicy.fromMap,
+        ),
+      ),
+    );
     recoveryVaultName = registerOutput<String>('recoveryVaultName');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    settings = registerOutput<PolicyVMWorkloadSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMWorkloadSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<PolicyVMWorkloadSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMWorkloadSettings.fromMap),
+    );
     workloadType = registerOutput<String>('workloadType');
   }
 
@@ -495,11 +528,24 @@ class PolicyVMWorkload extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
-    protectionPolicies = registerOutput<List<PolicyVMWorkloadProtectionPolicy>>('protectionPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PolicyVMWorkloadProtectionPolicy>(guardedValue, (value) => PolicyVMWorkloadProtectionPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    protectionPolicies = registerOutput<List<PolicyVMWorkloadProtectionPolicy>>(
+      'protectionPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PolicyVMWorkloadProtectionPolicy.fromMap,
+        ),
+      ),
+    );
     recoveryVaultName = registerOutput<String>('recoveryVaultName');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    settings = registerOutput<PolicyVMWorkloadSettings>('settings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyVMWorkloadSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    settings = registerOutput<PolicyVMWorkloadSettings>(
+      'settings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PolicyVMWorkloadSettings.fromMap),
+    );
     workloadType = registerOutput<String>('workloadType');
   }
 }

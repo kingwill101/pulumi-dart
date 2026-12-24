@@ -2,30 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkgroupConfigurationMonitoringConfigurationManagedLoggingConfiguration {
+class const WorkgroupConfigurationMonitoringConfigurationManagedLoggingConfiguration({
   /// Boolean whether managed log persistence is enabled for the workgroup.
-  final pulumi.Input<bool> enabled;
-  final pulumi.Input<String?>? kmsKey;
-
-  /// Creates a new [WorkgroupConfigurationMonitoringConfigurationManagedLoggingConfiguration].
-  /// [enabled] Boolean whether managed log persistence is enabled for the workgroup.
-  /// [kmsKey] Optional.
-  const WorkgroupConfigurationMonitoringConfigurationManagedLoggingConfiguration({
-    required this.enabled,
-    this.kmsKey,
-  });
-
+  required final pulumi.Input<bool> enabled,
+  final pulumi.Input<String?>? kmsKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-      'kmsKey': ?kmsKey,
-    };
+    return <String, dynamic>{'enabled': enabled, 'kmsKey': ?kmsKey};
   }
 
-  factory WorkgroupConfigurationMonitoringConfigurationManagedLoggingConfiguration.fromMap(Map<String, dynamic> map) {
-    return WorkgroupConfigurationMonitoringConfigurationManagedLoggingConfiguration(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      kmsKey: (() { final guardedValue = map['kmsKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      kmsKey: pulumi.decodeOptionalInput(map['kmsKey'], pulumi.decodeString),
     );
   }
 }

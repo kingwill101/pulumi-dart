@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of InsightSelector
-class InsightSelector {
+class const InsightSelector({
   /// The type of insight to log on a trail.
-  final pulumi.Input<String?>? insightType;
-
-  /// Creates a new [InsightSelector].
-  /// [insightType] The type of insight to log on a trail.
-  const InsightSelector({
-    this.insightType,
-  });
-
+  final pulumi.Input<String?>? insightType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'insightType': ?insightType,
-    };
+    return <String, dynamic>{'insightType': ?insightType};
   }
 
-  factory InsightSelector.fromMap(Map<String, dynamic> map) {
-    return InsightSelector(
-      insightType: (() { final guardedValue = map['insightType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      insightType: pulumi.decodeOptionalInput(
+        map['insightType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

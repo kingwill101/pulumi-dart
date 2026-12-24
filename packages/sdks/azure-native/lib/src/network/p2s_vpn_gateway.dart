@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'p2_sconnection_configuration_response.dart';
 import 'p2s_vpn_gateway_args.dart';
 import 'sub_resource_response.dart';
@@ -485,30 +486,45 @@ import 'vpn_client_connection_health_response.dart';
 class P2sVpnGateway extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// List of all customer specified DNS servers IP addresses.
   late final pulumi.Output<List<String>?> customDnsServers;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// Enable Routing Preference property for the Public IP Interface of the P2SVpnGateway.
   late final pulumi.Output<bool?> isRoutingPreferenceInternet;
+
   /// Resource location.
   late final pulumi.Output<String> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// List of all p2s connection configurations of the gateway.
-  late final pulumi.Output<List<P2SConnectionConfigurationResponse>?> p2SConnectionConfigurations;
+  late final pulumi.Output<List<P2SConnectionConfigurationResponse>?>
+  p2SConnectionConfigurations;
+
   /// The provisioning state of the P2S VPN gateway resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
+
   /// The VirtualHub to which the gateway belongs.
   late final pulumi.Output<SubResourceResponse?> virtualHub;
+
   /// All P2S VPN clients' connection health status.
-  late final pulumi.Output<VpnClientConnectionHealthResponse> vpnClientConnectionHealth;
+  late final pulumi.Output<VpnClientConnectionHealthResponse>
+  vpnClientConnectionHealth;
+
   /// The scale unit for this p2s vpn gateway.
   late final pulumi.Output<int?> vpnGatewayScaleUnit;
+
   /// The VpnServerConfiguration to which the p2sVpnGateway is attached to.
   late final pulumi.Output<SubResourceResponse?> vpnServerConfiguration;
 
@@ -521,25 +537,64 @@ class P2sVpnGateway extends pulumi.CustomResource {
     P2sVpnGatewayArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:P2sVpnGateway',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:P2sVpnGateway',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    customDnsServers = registerOutput<List<String>?>('customDnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    customDnsServers = registerOutput<List<String>?>(
+      'customDnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     etag = registerOutput<String>('etag');
-    isRoutingPreferenceInternet = registerOutput<bool?>('isRoutingPreferenceInternet');
+    isRoutingPreferenceInternet = registerOutput<bool?>(
+      'isRoutingPreferenceInternet',
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    p2SConnectionConfigurations = registerOutput<List<P2SConnectionConfigurationResponse>?>('p2SConnectionConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<P2SConnectionConfigurationResponse>(guardedValue, (value) => P2SConnectionConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    p2SConnectionConfigurations =
+        registerOutput<List<P2SConnectionConfigurationResponse>?>(
+          'p2SConnectionConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              P2SConnectionConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    virtualHub = registerOutput<SubResourceResponse?>('virtualHub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpnClientConnectionHealth = registerOutput<VpnClientConnectionHealthResponse>('vpnClientConnectionHealth', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpnClientConnectionHealthResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualHub = registerOutput<SubResourceResponse?>(
+      'virtualHub',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    vpnClientConnectionHealth =
+        registerOutput<VpnClientConnectionHealthResponse>(
+          'vpnClientConnectionHealth',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VpnClientConnectionHealthResponse.fromMap,
+          ),
+        );
     vpnGatewayScaleUnit = registerOutput<int?>('vpnGatewayScaleUnit');
-    vpnServerConfiguration = registerOutput<SubResourceResponse?>('vpnServerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpnServerConfiguration = registerOutput<SubResourceResponse?>(
+      'vpnServerConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [P2sVpnGateway] resource.
@@ -552,18 +607,57 @@ class P2sVpnGateway extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    customDnsServers = registerOutput<List<String>?>('customDnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    customDnsServers = registerOutput<List<String>?>(
+      'customDnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     etag = registerOutput<String>('etag');
-    isRoutingPreferenceInternet = registerOutput<bool?>('isRoutingPreferenceInternet');
+    isRoutingPreferenceInternet = registerOutput<bool?>(
+      'isRoutingPreferenceInternet',
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    p2SConnectionConfigurations = registerOutput<List<P2SConnectionConfigurationResponse>?>('p2SConnectionConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<P2SConnectionConfigurationResponse>(guardedValue, (value) => P2SConnectionConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    p2SConnectionConfigurations =
+        registerOutput<List<P2SConnectionConfigurationResponse>?>(
+          'p2SConnectionConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              P2SConnectionConfigurationResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
-    virtualHub = registerOutput<SubResourceResponse?>('virtualHub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vpnClientConnectionHealth = registerOutput<VpnClientConnectionHealthResponse>('vpnClientConnectionHealth', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpnClientConnectionHealthResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualHub = registerOutput<SubResourceResponse?>(
+      'virtualHub',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
+    vpnClientConnectionHealth =
+        registerOutput<VpnClientConnectionHealthResponse>(
+          'vpnClientConnectionHealth',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VpnClientConnectionHealthResponse.fromMap,
+          ),
+        );
     vpnGatewayScaleUnit = registerOutput<int?>('vpnGatewayScaleUnit');
-    vpnServerConfiguration = registerOutput<SubResourceResponse?>('vpnServerConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpnServerConfiguration = registerOutput<SubResourceResponse?>(
+      'vpnServerConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
   }
 }

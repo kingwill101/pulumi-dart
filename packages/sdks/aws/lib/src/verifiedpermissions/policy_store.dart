@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_store_args.dart';
 import 'policy_store_state.dart';
 import 'policy_store_validation_settings.dart';
@@ -135,18 +136,25 @@ import 'policy_store_validation_settings.dart';
 class PolicyStore extends pulumi.CustomResource {
   /// ARN of the Policy Store.
   late final pulumi.Output<String> arn;
+
   /// Whether the policy store can be deleted. If enabled, the policy store can't be deleted. Valid Values: `ENABLED`, `DISABLED`. Default value: `DISABLED`.
   late final pulumi.Output<String> deletionProtection;
+
   /// Description of the Policy Store.
   late final pulumi.Output<String?> description;
+
   /// ID of the Policy Store.
   late final pulumi.Output<String> policyStoreId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Validation settings for the policy store. See Validation Settings below.
   ///
   /// The following arguments are optional:
@@ -161,19 +169,37 @@ class PolicyStore extends pulumi.CustomResource {
     PolicyStoreArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:verifiedpermissions/policyStore:PolicyStore',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:verifiedpermissions/policyStore:PolicyStore',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     deletionProtection = registerOutput<String>('deletionProtection');
     description = registerOutput<String?>('description');
     policyStoreId = registerOutput<String>('policyStoreId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    validationSettings = registerOutput<PolicyStoreValidationSettings>('validationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyStoreValidationSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    validationSettings = registerOutput<PolicyStoreValidationSettings>(
+      'validationSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PolicyStoreValidationSettings.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [PolicyStore] resource's state with the given [name] and [id].
@@ -195,19 +221,37 @@ class PolicyStore extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:verifiedpermissions/policyStore:PolicyStore',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:verifiedpermissions/policyStore:PolicyStore',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     deletionProtection = registerOutput<String>('deletionProtection');
     description = registerOutput<String?>('description');
     policyStoreId = registerOutput<String>('policyStoreId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    validationSettings = registerOutput<PolicyStoreValidationSettings>('validationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyStoreValidationSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    validationSettings = registerOutput<PolicyStoreValidationSettings>(
+      'validationSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PolicyStoreValidationSettings.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [PolicyStore] resource.
@@ -224,8 +268,26 @@ class PolicyStore extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     policyStoreId = registerOutput<String>('policyStoreId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    validationSettings = registerOutput<PolicyStoreValidationSettings>('validationSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PolicyStoreValidationSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    validationSettings = registerOutput<PolicyStoreValidationSettings>(
+      'validationSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PolicyStoreValidationSettings.fromMap,
+      ),
+    );
   }
 }

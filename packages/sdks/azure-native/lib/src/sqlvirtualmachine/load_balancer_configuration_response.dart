@@ -1,52 +1,59 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'private_ipaddress_response.dart';
 
 /// A load balancer configuration for an availability group listener.
-class LoadBalancerConfigurationResponse {
+class const LoadBalancerConfigurationResponse({
   /// Resource id of the load balancer.
-  final pulumi.Input<String?>? loadBalancerResourceId;
+  final pulumi.Input<String?>? loadBalancerResourceId,
+
   /// Private IP address.
-  final pulumi.Input<PrivateIPAddressResponse?>? privateIpAddress;
+  final pulumi.Input<PrivateIPAddressResponse?>? privateIpAddress,
+
   /// Probe port.
-  final pulumi.Input<int?>? probePort;
+  final pulumi.Input<int?>? probePort,
+
   /// Resource id of the public IP.
-  final pulumi.Input<String?>? publicIpAddressResourceId;
+  final pulumi.Input<String?>? publicIpAddressResourceId,
+
   /// List of the SQL virtual machine instance resource id's that are enrolled into the availability group listener.
-  final pulumi.Input<List<String>?>? sqlVirtualMachineInstances;
-
-  /// Creates a new [LoadBalancerConfigurationResponse].
-  /// [loadBalancerResourceId] Resource id of the load balancer.
-  /// [privateIpAddress] Private IP address.
-  /// [probePort] Probe port.
-  /// [publicIpAddressResourceId] Resource id of the public IP.
-  /// [sqlVirtualMachineInstances] List of the SQL virtual machine instance resource id's that are enrolled into the availability group listener.
-  const LoadBalancerConfigurationResponse({
-    this.loadBalancerResourceId,
-    this.privateIpAddress,
-    this.probePort,
-    this.publicIpAddressResourceId,
-    this.sqlVirtualMachineInstances,
-  });
-
+  final pulumi.Input<List<String>?>? sqlVirtualMachineInstances,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'loadBalancerResourceId': ?loadBalancerResourceId,
-      'privateIpAddress': ?pulumi.Input.mapOptionalInputValue<PrivateIPAddressResponse, Map<String, dynamic>>(privateIpAddress, (value) => value.toMap()),
+      'privateIpAddress':
+          ?pulumi.Input.mapOptionalInputValue<
+            PrivateIPAddressResponse,
+            Map<String, dynamic>
+          >(privateIpAddress, (value) => value.toMap()),
       'probePort': ?probePort,
       'publicIpAddressResourceId': ?publicIpAddressResourceId,
       'sqlVirtualMachineInstances': ?sqlVirtualMachineInstances,
     };
   }
 
-  factory LoadBalancerConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return LoadBalancerConfigurationResponse(
-      loadBalancerResourceId: (() { final guardedValue = map['loadBalancerResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateIpAddress: (() { final guardedValue = map['privateIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PrivateIPAddressResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      probePort: (() { final guardedValue = map['probePort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      publicIpAddressResourceId: (() { final guardedValue = map['publicIpAddressResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sqlVirtualMachineInstances: (() { final guardedValue = map['sqlVirtualMachineInstances']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      loadBalancerResourceId: pulumi.decodeOptionalInput(
+        map['loadBalancerResourceId'],
+        pulumi.decodeString,
+      ),
+      privateIpAddress: pulumi.decodeOptionalObjectInput(
+        map['privateIpAddress'],
+        PrivateIPAddressResponse.fromMap,
+      ),
+      probePort: pulumi.decodeOptionalInput(map['probePort'], pulumi.decodeInt),
+      publicIpAddressResourceId: pulumi.decodeOptionalInput(
+        map['publicIpAddressResourceId'],
+        pulumi.decodeString,
+      ),
+      sqlVirtualMachineInstances: pulumi.decodeOptionalInput(
+        map['sqlVirtualMachineInstances'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

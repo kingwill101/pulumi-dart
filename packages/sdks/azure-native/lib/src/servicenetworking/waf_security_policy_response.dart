@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Web Application Firewall Security Policy
-class WafSecurityPolicyResponse {
+class const WafSecurityPolicyResponse({
   /// Resource ID of the Waf Security Policy
-  final pulumi.Input<String> id;
-
-  /// Creates a new [WafSecurityPolicyResponse].
-  /// [id] Resource ID of the Waf Security Policy
-  const WafSecurityPolicyResponse({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory WafSecurityPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return WafSecurityPolicyResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

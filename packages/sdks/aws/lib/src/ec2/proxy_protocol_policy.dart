@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'proxy_protocol_policy_args.dart';
 import 'proxy_protocol_policy_state.dart';
 
@@ -275,8 +276,10 @@ import 'proxy_protocol_policy_state.dart';
 class ProxyProtocolPolicy extends pulumi.CustomResource {
   /// List of instance ports to which the policy should be applied. This can be specified if the protocol is SSL or TCP.
   late final pulumi.Output<List<String>> instancePorts;
+
   /// Load balancer to which the policy should be attached.
   late final pulumi.Output<String> loadBalancer;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -289,12 +292,18 @@ class ProxyProtocolPolicy extends pulumi.CustomResource {
     ProxyProtocolPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/proxyProtocolPolicy:ProxyProtocolPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    instancePorts = registerOutput<List<String>>('instancePorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:ec2/proxyProtocolPolicy:ProxyProtocolPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    instancePorts = registerOutput<List<String>>(
+      'instancePorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     loadBalancer = registerOutput<String>('loadBalancer');
     region = registerOutput<String>('region');
   }
@@ -318,12 +327,18 @@ class ProxyProtocolPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/proxyProtocolPolicy:ProxyProtocolPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    instancePorts = registerOutput<List<String>>('instancePorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:ec2/proxyProtocolPolicy:ProxyProtocolPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    instancePorts = registerOutput<List<String>>(
+      'instancePorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     loadBalancer = registerOutput<String>('loadBalancer');
     region = registerOutput<String>('region');
   }
@@ -337,7 +352,13 @@ class ProxyProtocolPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    instancePorts = registerOutput<List<String>>('instancePorts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    instancePorts = registerOutput<List<String>>(
+      'instancePorts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     loadBalancer = registerOutput<String>('loadBalancer');
     region = registerOutput<String>('region');
   }

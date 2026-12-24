@@ -1,34 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'insights_table_result_response_columns.dart';
 
 /// Query results for table insights query.
-class InsightsTableResultResponse {
+class const InsightsTableResultResponse({
   /// Columns Metadata of the table
-  final pulumi.Input<List<InsightsTableResultResponseColumns>?>? columns;
+  final pulumi.Input<List<InsightsTableResultResponseColumns>?>? columns,
+
   /// Rows data of the table
-  final pulumi.Input<List<List<String>>?>? rows;
-
-  /// Creates a new [InsightsTableResultResponse].
-  /// [columns] Columns Metadata of the table
-  /// [rows] Rows data of the table
-  const InsightsTableResultResponse({
-    this.columns,
-    this.rows,
-  });
-
+  final pulumi.Input<List<List<String>>?>? rows,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'columns': ?pulumi.Input.mapOptionalInputValue<List<InsightsTableResultResponseColumns>, List<Map<String, dynamic>>>(columns, (value) => pulumi.Input.encodeList<InsightsTableResultResponseColumns, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'columns':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<InsightsTableResultResponseColumns>,
+            List<Map<String, dynamic>>
+          >(
+            columns,
+            (value) =>
+                pulumi.Input.encodeList<
+                  InsightsTableResultResponseColumns,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'rows': ?rows,
     };
   }
 
-  factory InsightsTableResultResponse.fromMap(Map<String, dynamic> map) {
-    return InsightsTableResultResponse(
-      columns: (() { final guardedValue = map['columns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<InsightsTableResultResponseColumns>(guardedValue, (value) => InsightsTableResultResponseColumns.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      rows: (() { final guardedValue = map['rows']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<List<String>>(guardedValue, (value) => (value as List).cast<String>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columns: pulumi.decodeOptionalInput(
+        map['columns'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          InsightsTableResultResponseColumns.fromMap,
+        ),
+      ),
+      rows: pulumi.decodeOptionalInput(
+        map['rows'],
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
     );
   }
 }

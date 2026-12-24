@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_controller_args.dart';
 import 'get_controller_result.dart';
 import 'list_controller_connection_details_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetControllerResult> getControllerOutput(
   GetControllerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devspaces:getController',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetControllerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devspaces:getController',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetControllerResult.fromMap);
 }
 
 /// Lists connection details for the underlying container resources of an Azure Dev Spaces Controller.
@@ -51,13 +54,16 @@ Future<ListControllerConnectionDetailsResult> listControllerConnectionDetails(
   return ListControllerConnectionDetailsResult.fromMap(result);
 }
 
-pulumi.Output<ListControllerConnectionDetailsResult> listControllerConnectionDetailsOutput(
+pulumi.Output<ListControllerConnectionDetailsResult>
+listControllerConnectionDetailsOutput(
   ListControllerConnectionDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:devspaces:listControllerConnectionDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListControllerConnectionDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:devspaces:listControllerConnectionDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListControllerConnectionDetailsResult.fromMap);
 }

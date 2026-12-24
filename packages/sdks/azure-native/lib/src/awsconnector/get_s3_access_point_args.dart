@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getS3AccessPoint.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_s3_access_point_args_doc}
-class GetS3AccessPointArgs {
+class const GetS3AccessPointArgs({
   /// Name of S3AccessPoint
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetS3AccessPointArgs].
-  /// [name] Name of S3AccessPoint
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetS3AccessPointArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetS3AccessPointArgs {
     };
   }
 
-  factory GetS3AccessPointArgs.fromMap(Map<String, dynamic> map) {
-    return GetS3AccessPointArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

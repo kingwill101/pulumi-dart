@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of ConnectionTrackingSpecification
-class ConnectionTrackingSpecification {
+class const ConnectionTrackingSpecification({
   /// Property tcpEstablishedTimeout
-  final pulumi.Input<int?>? tcpEstablishedTimeout;
+  final pulumi.Input<int?>? tcpEstablishedTimeout,
+
   /// Property udpStreamTimeout
-  final pulumi.Input<int?>? udpStreamTimeout;
+  final pulumi.Input<int?>? udpStreamTimeout,
+
   /// Property udpTimeout
-  final pulumi.Input<int?>? udpTimeout;
-
-  /// Creates a new [ConnectionTrackingSpecification].
-  /// [tcpEstablishedTimeout] Property tcpEstablishedTimeout
-  /// [udpStreamTimeout] Property udpStreamTimeout
-  /// [udpTimeout] Property udpTimeout
-  const ConnectionTrackingSpecification({
-    this.tcpEstablishedTimeout,
-    this.udpStreamTimeout,
-    this.udpTimeout,
-  });
-
+  final pulumi.Input<int?>? udpTimeout,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'tcpEstablishedTimeout': ?tcpEstablishedTimeout,
@@ -29,11 +21,20 @@ class ConnectionTrackingSpecification {
     };
   }
 
-  factory ConnectionTrackingSpecification.fromMap(Map<String, dynamic> map) {
-    return ConnectionTrackingSpecification(
-      tcpEstablishedTimeout: (() { final guardedValue = map['tcpEstablishedTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      udpStreamTimeout: (() { final guardedValue = map['udpStreamTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      udpTimeout: (() { final guardedValue = map['udpTimeout']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tcpEstablishedTimeout: pulumi.decodeOptionalInput(
+        map['tcpEstablishedTimeout'],
+        pulumi.decodeInt,
+      ),
+      udpStreamTimeout: pulumi.decodeOptionalInput(
+        map['udpStreamTimeout'],
+        pulumi.decodeInt,
+      ),
+      udpTimeout: pulumi.decodeOptionalInput(
+        map['udpTimeout'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// describe the properties of a security assessment object reference (by key)
-class AssignedComponentItemResponse {
+class const AssignedComponentItemResponse({
   /// unique key to a security assessment object
-  final pulumi.Input<String?>? key;
-
-  /// Creates a new [AssignedComponentItemResponse].
-  /// [key] unique key to a security assessment object
-  const AssignedComponentItemResponse({
-    this.key,
-  });
-
+  final pulumi.Input<String?>? key,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-    };
+    return <String, dynamic>{'key': ?key};
   }
 
-  factory AssignedComponentItemResponse.fromMap(Map<String, dynamic> map) {
-    return AssignedComponentItemResponse(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
     );
   }
 }

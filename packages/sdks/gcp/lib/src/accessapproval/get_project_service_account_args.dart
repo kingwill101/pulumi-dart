@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProjectServiceAccount.
 /// {@endtemplate}
 /// {@macro pulumi_accessapproval_get_project_service_account_get_project_service_account_args_doc}
-class GetProjectServiceAccountArgs {
+class const GetProjectServiceAccountArgs({
   /// The project ID the service account was created for.
-  final pulumi.Input<String> projectId;
-
-  /// Creates a new [GetProjectServiceAccountArgs].
-  /// [projectId] The project ID the service account was created for.
-  const GetProjectServiceAccountArgs({
-    required this.projectId,
-  });
-
+  required final pulumi.Input<String> projectId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'projectId': projectId,
-    };
+    return <String, dynamic>{'projectId': projectId};
   }
 
-  factory GetProjectServiceAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetProjectServiceAccountArgs(
-      projectId: pulumi.Input.fromValue(map['projectId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      projectId: pulumi.decodeInput(map['projectId'], pulumi.decodeString),
     );
   }
 }

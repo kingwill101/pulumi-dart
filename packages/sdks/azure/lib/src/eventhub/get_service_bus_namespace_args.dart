@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServiceBusNamespace.
 /// {@endtemplate}
 /// {@macro pulumi_eventhub_get_service_bus_namespace_get_service_bus_namespace_args_doc}
-class GetServiceBusNamespaceArgs {
+class const GetServiceBusNamespaceArgs({
   /// Specifies the name of the ServiceBus Namespace.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the name of the Resource Group where the ServiceBus Namespace exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetServiceBusNamespaceArgs].
-  /// [name] Specifies the name of the ServiceBus Namespace.
-  /// [resourceGroupName] Specifies the name of the Resource Group where the ServiceBus Namespace exists.
-  const GetServiceBusNamespaceArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetServiceBusNamespaceArgs {
     };
   }
 
-  factory GetServiceBusNamespaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceBusNamespaceArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

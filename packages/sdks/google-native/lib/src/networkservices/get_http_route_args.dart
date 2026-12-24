@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHttpRoute.
 /// {@endtemplate}
 /// {@macro pulumi_networkservices_v1_get_http_route_args_doc}
-class GetHttpRouteArgs {
-  final pulumi.Input<String> httpRouteId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetHttpRouteArgs].
-  /// [httpRouteId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetHttpRouteArgs({
-    required this.httpRouteId,
-    required this.location,
-    this.project,
-  });
-
+class const GetHttpRouteArgs({
+  required final pulumi.Input<String> httpRouteId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'httpRouteId': httpRouteId,
@@ -29,11 +19,11 @@ class GetHttpRouteArgs {
     };
   }
 
-  factory GetHttpRouteArgs.fromMap(Map<String, dynamic> map) {
-    return GetHttpRouteArgs(
-      httpRouteId: pulumi.Input.fromValue(map['httpRouteId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      httpRouteId: pulumi.decodeInput(map['httpRouteId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

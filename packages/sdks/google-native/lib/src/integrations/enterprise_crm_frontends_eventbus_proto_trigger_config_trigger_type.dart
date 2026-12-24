@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum EnterpriseCrmFrontendsEventbusProtoTriggerConfigTriggerType implements pulumi.PulumiEnum<String> {
+enum EnterpriseCrmFrontendsEventbusProtoTriggerConfigTriggerType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   unknown("UNKNOWN"),
   cloudPubsub("CLOUD_PUBSUB"),
   goops("GOOPS"),
@@ -17,16 +19,26 @@ enum EnterpriseCrmFrontendsEventbusProtoTriggerConfigTriggerType implements pulu
   integrationConnectorTrigger("INTEGRATION_CONNECTOR_TRIGGER"),
   privateTrigger("PRIVATE_TRIGGER");
 
-  const EnterpriseCrmFrontendsEventbusProtoTriggerConfigTriggerType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnterpriseCrmFrontendsEventbusProtoTriggerConfigTriggerType fromValue(String value) {
-    for (final item in EnterpriseCrmFrontendsEventbusProtoTriggerConfigTriggerType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnterpriseCrmFrontendsEventbusProtoTriggerConfigTriggerType value: $value');
-  }
+  static EnterpriseCrmFrontendsEventbusProtoTriggerConfigTriggerType fromValue(
+    String value,
+  ) => switch (value) {
+    "UNKNOWN" => .unknown,
+    "CLOUD_PUBSUB" => .cloudPubsub,
+    "GOOPS" => .goops,
+    "SFDC_SYNC" => .sfdcSync,
+    "CRON" => .cron,
+    "API" => .api,
+    "MANIFOLD_TRIGGER" => .manifoldTrigger,
+    "DATALAYER_DATA_CHANGE" => .datalayerDataChange,
+    "SFDC_CHANNEL" => .sfdcChannel,
+    "CLOUD_PUBSUB_EXTERNAL" => .cloudPubsubExternal,
+    "SFDC_CDC_CHANNEL" => .sfdcCdcChannel,
+    "SFDC_PLATFORM_EVENTS_CHANNEL" => .sfdcPlatformEventsChannel,
+    "CLOUD_SCHEDULER" => .cloudScheduler,
+    "INTEGRATION_CONNECTOR_TRIGGER" => .integrationConnectorTrigger,
+    "PRIVATE_TRIGGER" => .privateTrigger,
+    _ => throw ArgumentError(
+      'Unknown EnterpriseCrmFrontendsEventbusProtoTriggerConfigTriggerType value: $value',
+    ),
+  };
 }

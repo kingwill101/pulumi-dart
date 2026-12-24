@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// KubernetesMetadata provides informational metadata for Memberships representing Kubernetes clusters.
-class KubernetesMetadataResponse {
+class const KubernetesMetadataResponse({
   /// Kubernetes API server version string as reported by `/version`.
-  final pulumi.Input<String> kubernetesApiServerVersion;
+  required final pulumi.Input<String> kubernetesApiServerVersion,
+
   /// The total memory capacity as reported by the sum of all Kubernetes nodes resources, defined in MB.
-  final pulumi.Input<int> memoryMb;
+  required final pulumi.Input<int> memoryMb,
+
   /// Node count as reported by Kubernetes nodes resources.
-  final pulumi.Input<int> nodeCount;
+  required final pulumi.Input<int> nodeCount,
+
   /// Node providerID as reported by the first node in the list of nodes on the Kubernetes endpoint. On Kubernetes platforms that support zero-node clusters (like GKE-on-GCP), the node_count will be zero and the node_provider_id will be empty.
-  final pulumi.Input<String> nodeProviderId;
+  required final pulumi.Input<String> nodeProviderId,
+
   /// The time at which these details were last updated. This update_time is different from the Membership-level update_time since EndpointDetails are updated internally for API consumers.
-  final pulumi.Input<String> updateTime;
+  required final pulumi.Input<String> updateTime,
+
   /// vCPU count as reported by Kubernetes nodes resources.
-  final pulumi.Input<int> vcpuCount;
-
-  /// Creates a new [KubernetesMetadataResponse].
-  /// [kubernetesApiServerVersion] Kubernetes API server version string as reported by `/version`.
-  /// [memoryMb] The total memory capacity as reported by the sum of all Kubernetes nodes resources, defined in MB.
-  /// [nodeCount] Node count as reported by Kubernetes nodes resources.
-  /// [nodeProviderId] Node providerID as reported by the first node in the list of nodes on the Kubernetes endpoint. On Kubernetes platforms that support zero-node clusters (like GKE-on-GCP), the node_count will be zero and the node_provider_id will be empty.
-  /// [updateTime] The time at which these details were last updated. This update_time is different from the Membership-level update_time since EndpointDetails are updated internally for API consumers.
-  /// [vcpuCount] vCPU count as reported by Kubernetes nodes resources.
-  const KubernetesMetadataResponse({
-    required this.kubernetesApiServerVersion,
-    required this.memoryMb,
-    required this.nodeCount,
-    required this.nodeProviderId,
-    required this.updateTime,
-    required this.vcpuCount,
-  });
-
+  required final pulumi.Input<int> vcpuCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kubernetesApiServerVersion': kubernetesApiServerVersion,
@@ -44,14 +33,20 @@ class KubernetesMetadataResponse {
     };
   }
 
-  factory KubernetesMetadataResponse.fromMap(Map<String, dynamic> map) {
-    return KubernetesMetadataResponse(
-      kubernetesApiServerVersion: pulumi.Input.fromValue(map['kubernetesApiServerVersion'] as String),
-      memoryMb: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['memoryMb'])),
-      nodeCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['nodeCount'])),
-      nodeProviderId: pulumi.Input.fromValue(map['nodeProviderId'] as String),
-      updateTime: pulumi.Input.fromValue(map['updateTime'] as String),
-      vcpuCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['vcpuCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kubernetesApiServerVersion: pulumi.decodeInput(
+        map['kubernetesApiServerVersion'],
+        pulumi.decodeString,
+      ),
+      memoryMb: pulumi.decodeInput(map['memoryMb'], pulumi.decodeInt),
+      nodeCount: pulumi.decodeInput(map['nodeCount'], pulumi.decodeInt),
+      nodeProviderId: pulumi.decodeInput(
+        map['nodeProviderId'],
+        pulumi.decodeString,
+      ),
+      updateTime: pulumi.decodeInput(map['updateTime'], pulumi.decodeString),
+      vcpuCount: pulumi.decodeInput(map['vcpuCount'], pulumi.decodeInt),
     );
   }
 }

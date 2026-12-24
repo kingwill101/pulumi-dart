@@ -2,10 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ToolConnectorToolActionEntityOperation {
+class const ToolConnectorToolActionEntityOperation({
   /// (Output)
   /// ID of the entity.
-  final pulumi.Input<String?>? entityId;
+  final pulumi.Input<String?>? entityId,
+
   /// (Output)
   /// Operation to perform on the entity.
   /// Possible values:
@@ -15,27 +16,22 @@ class ToolConnectorToolActionEntityOperation {
   /// CREATE
   /// UPDATE
   /// DELETE
-  final pulumi.Input<String?>? operation;
-
-  /// Creates a new [ToolConnectorToolActionEntityOperation].
-  /// [entityId] (Output)
-  /// [operation] (Output)
-  const ToolConnectorToolActionEntityOperation({
-    this.entityId,
-    this.operation,
-  });
-
+  final pulumi.Input<String?>? operation,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'entityId': ?entityId,
-      'operation': ?operation,
-    };
+    return <String, dynamic>{'entityId': ?entityId, 'operation': ?operation};
   }
 
-  factory ToolConnectorToolActionEntityOperation.fromMap(Map<String, dynamic> map) {
-    return ToolConnectorToolActionEntityOperation(
-      entityId: (() { final guardedValue = map['entityId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operation: (() { final guardedValue = map['operation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entityId: pulumi.decodeOptionalInput(
+        map['entityId'],
+        pulumi.decodeString,
+      ),
+      operation: pulumi.decodeOptionalInput(
+        map['operation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

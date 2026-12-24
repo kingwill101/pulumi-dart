@@ -1,42 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getOrderableDbInstance.
-class GetOrderableDbInstanceResult {
+class const GetOrderableDbInstanceResult({
   /// Availability zones where the instance is available.
-  final List<String>? availabilityZones;
-  final String? engine;
-  final String? engineVersion;
+  final List<String>? availabilityZones,
+  final String? engine,
+  final String? engineVersion,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? instanceClass;
-  final String? licenseModel;
-  final List<String>? preferredInstanceClasses;
-  final String? region;
-  final bool? vpc;
-
-  /// Creates a new [GetOrderableDbInstanceResult].
-  /// [availabilityZones] Availability zones where the instance is available.
-  /// [engine] Optional.
-  /// [engineVersion] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [instanceClass] Optional.
-  /// [licenseModel] Optional.
-  /// [preferredInstanceClasses] Optional.
-  /// [region] Optional.
-  /// [vpc] Optional.
-  const GetOrderableDbInstanceResult({
-    this.availabilityZones,
-    this.engine,
-    this.engineVersion,
-    this.id,
-    this.instanceClass,
-    this.licenseModel,
-    this.preferredInstanceClasses,
-    this.region,
-    this.vpc,
-  });
-
+  final String? id,
+  final String? instanceClass,
+  final String? licenseModel,
+  final List<String>? preferredInstanceClasses,
+  final String? region,
+  final bool? vpc,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityZones': ?availabilityZones,
@@ -51,17 +31,32 @@ class GetOrderableDbInstanceResult {
     };
   }
 
-  factory GetOrderableDbInstanceResult.fromMap(Map<String, dynamic> map) {
-    return GetOrderableDbInstanceResult(
-      availabilityZones: (() { final guardedValue = map['availabilityZones']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      engine: (() { final guardedValue = map['engine']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      engineVersion: (() { final guardedValue = map['engineVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      instanceClass: (() { final guardedValue = map['instanceClass']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      licenseModel: (() { final guardedValue = map['licenseModel']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      preferredInstanceClasses: (() { final guardedValue = map['preferredInstanceClasses']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vpc: (() { final guardedValue = map['vpc']; if (guardedValue == null) return null; return guardedValue as bool; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZones: pulumi.decodeOptional(
+        map['availabilityZones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      engine: pulumi.decodeOptional(map['engine'], pulumi.decodeString),
+      engineVersion: pulumi.decodeOptional(
+        map['engineVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      instanceClass: pulumi.decodeOptional(
+        map['instanceClass'],
+        pulumi.decodeString,
+      ),
+      licenseModel: pulumi.decodeOptional(
+        map['licenseModel'],
+        pulumi.decodeString,
+      ),
+      preferredInstanceClasses: pulumi.decodeOptional(
+        map['preferredInstanceClasses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      vpc: pulumi.decodeOptional(map['vpc'], pulumi.decodeBool),
     );
   }
 }

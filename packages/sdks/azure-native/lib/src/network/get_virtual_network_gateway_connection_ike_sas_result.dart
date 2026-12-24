@@ -1,25 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getVirtualNetworkGatewayConnectionIkeSas.
-class GetVirtualNetworkGatewayConnectionIkeSasResult {
-  final String? value;
-
-  /// Creates a new [GetVirtualNetworkGatewayConnectionIkeSasResult].
-  /// [value] Optional.
-  const GetVirtualNetworkGatewayConnectionIkeSasResult({
-    this.value,
-  });
-
+class const GetVirtualNetworkGatewayConnectionIkeSasResult({
+  final String? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory GetVirtualNetworkGatewayConnectionIkeSasResult.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkGatewayConnectionIkeSasResult(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptional(map['value'], pulumi.decodeString),
     );
   }
 }

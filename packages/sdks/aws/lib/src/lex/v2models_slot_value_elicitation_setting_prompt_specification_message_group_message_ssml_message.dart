@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsSlotValueElicitationSettingPromptSpecificationMessageGroupMessageSsmlMessage {
-  final pulumi.Input<String> value;
-
-  /// Creates a new [V2modelsSlotValueElicitationSettingPromptSpecificationMessageGroupMessageSsmlMessage].
-  /// [value] Required.
-  const V2modelsSlotValueElicitationSettingPromptSpecificationMessageGroupMessageSsmlMessage({
-    required this.value,
-  });
-
+class const V2modelsSlotValueElicitationSettingPromptSpecificationMessageGroupMessageSsmlMessage({
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': value,
-    };
+    return <String, dynamic>{'value': value};
   }
 
-  factory V2modelsSlotValueElicitationSettingPromptSpecificationMessageGroupMessageSsmlMessage.fromMap(Map<String, dynamic> map) {
-    return V2modelsSlotValueElicitationSettingPromptSpecificationMessageGroupMessageSsmlMessage(
-      value: pulumi.Input.fromValue(map['value'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(value: pulumi.decodeInput(map['value'], pulumi.decodeString));
   }
 }

@@ -3,18 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// GitHub Owner properties.
-class GitHubOwnerPropertiesResponse {
+class const GitHubOwnerPropertiesResponse({
   /// Gets or sets internal GitHub id.
-  final pulumi.Input<String> gitHubInternalId;
+  required final pulumi.Input<String> gitHubInternalId,
+
   /// Details about resource onboarding status across all connectors.
   ///
   /// OnboardedByOtherConnector - this resource has already been onboarded to another connector. This is only applicable to top-level resources.
   /// Onboarded - this resource has already been onboarded by the specified connector.
   /// NotOnboarded - this resource has not been onboarded to any connector.
   /// NotApplicable - the onboarding state is not applicable to the current endpoint.
-  final pulumi.Input<String?>? onboardingState;
+  final pulumi.Input<String?>? onboardingState,
+
   /// Gets or sets GitHub Owner url.
-  final pulumi.Input<String> ownerUrl;
+  required final pulumi.Input<String> ownerUrl,
+
   /// The provisioning state of the resource.
   ///
   /// Pending - Provisioning pending.
@@ -24,28 +27,14 @@ class GitHubOwnerPropertiesResponse {
   /// PendingDeletion - Deletion pending.
   /// DeletionSuccess - Deletion successful.
   /// DeletionFailure - Deletion failure.
-  final pulumi.Input<String?>? provisioningState;
+  final pulumi.Input<String?>? provisioningState,
+
   /// Gets or sets resource status message.
-  final pulumi.Input<String> provisioningStatusMessage;
+  required final pulumi.Input<String> provisioningStatusMessage,
+
   /// Gets or sets time when resource was last checked.
-  final pulumi.Input<String> provisioningStatusUpdateTimeUtc;
-
-  /// Creates a new [GitHubOwnerPropertiesResponse].
-  /// [gitHubInternalId] Gets or sets internal GitHub id.
-  /// [onboardingState] Details about resource onboarding status across all connectors.
-  /// [ownerUrl] Gets or sets GitHub Owner url.
-  /// [provisioningState] The provisioning state of the resource.
-  /// [provisioningStatusMessage] Gets or sets resource status message.
-  /// [provisioningStatusUpdateTimeUtc] Gets or sets time when resource was last checked.
-  const GitHubOwnerPropertiesResponse({
-    required this.gitHubInternalId,
-    this.onboardingState,
-    required this.ownerUrl,
-    this.provisioningState,
-    required this.provisioningStatusMessage,
-    required this.provisioningStatusUpdateTimeUtc,
-  });
-
+  required final pulumi.Input<String> provisioningStatusUpdateTimeUtc,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gitHubInternalId': gitHubInternalId,
@@ -57,14 +46,29 @@ class GitHubOwnerPropertiesResponse {
     };
   }
 
-  factory GitHubOwnerPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return GitHubOwnerPropertiesResponse(
-      gitHubInternalId: pulumi.Input.fromValue(map['gitHubInternalId'] as String),
-      onboardingState: (() { final guardedValue = map['onboardingState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ownerUrl: pulumi.Input.fromValue(map['ownerUrl'] as String),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningStatusMessage: pulumi.Input.fromValue(map['provisioningStatusMessage'] as String),
-      provisioningStatusUpdateTimeUtc: pulumi.Input.fromValue(map['provisioningStatusUpdateTimeUtc'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gitHubInternalId: pulumi.decodeInput(
+        map['gitHubInternalId'],
+        pulumi.decodeString,
+      ),
+      onboardingState: pulumi.decodeOptionalInput(
+        map['onboardingState'],
+        pulumi.decodeString,
+      ),
+      ownerUrl: pulumi.decodeInput(map['ownerUrl'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptionalInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      provisioningStatusMessage: pulumi.decodeInput(
+        map['provisioningStatusMessage'],
+        pulumi.decodeString,
+      ),
+      provisioningStatusUpdateTimeUtc: pulumi.decodeInput(
+        map['provisioningStatusUpdateTimeUtc'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'machine_image_args.dart';
 import 'machine_image_machine_image_encryption_key.dart';
 import 'machine_image_params.dart';
@@ -813,29 +814,39 @@ class MachineImage extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A text description of the resource.
   late final pulumi.Output<String?> description;
+
   /// Specify this to create an application consistent machine image by informing the OS to prepare for the snapshot process.
   /// Currently only supported on Windows instances using the Volume Shadow Copy Service (VSS).
   late final pulumi.Output<bool?> guestFlush;
+
   /// Encrypts the machine image using a customer-supplied encryption key.
   /// After you encrypt a machine image with a customer-supplied key, you must
   /// provide the same key if you use the machine image later (e.g. to create a
   /// instance from the image)
   /// Structure is documented below.
-  late final pulumi.Output<MachineImageMachineImageEncryptionKey?> machineImageEncryptionKey;
+  late final pulumi.Output<MachineImageMachineImageEncryptionKey?>
+  machineImageEncryptionKey;
+
   /// Name of the resource.
   late final pulumi.Output<String> name;
+
   /// Additional params passed with the request, but not persisted as part of resource payload.
   /// Structure is documented below.
   late final pulumi.Output<MachineImageParams?> params;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// The source instance used to create the machine image. You can provide this as a partial or full URL to the resource.
   late final pulumi.Output<String> sourceInstance;
+
   /// The regional or multi-regional Cloud Storage bucket location where the machine image is stored.
   late final pulumi.Output<List<String>> storageLocations;
 
@@ -848,21 +859,38 @@ class MachineImage extends pulumi.CustomResource {
     MachineImageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/machineImage:MachineImage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/machineImage:MachineImage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     guestFlush = registerOutput<bool?>('guestFlush');
-    machineImageEncryptionKey = registerOutput<MachineImageMachineImageEncryptionKey?>('machineImageEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MachineImageMachineImageEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    machineImageEncryptionKey =
+        registerOutput<MachineImageMachineImageEncryptionKey?>(
+          'machineImageEncryptionKey',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MachineImageMachineImageEncryptionKey.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    params = registerOutput<MachineImageParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MachineImageParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<MachineImageParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MachineImageParams.fromMap),
+    );
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
     sourceInstance = registerOutput<String>('sourceInstance');
-    storageLocations = registerOutput<List<String>>('storageLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageLocations = registerOutput<List<String>>(
+      'storageLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [MachineImage] resource's state with the given [name] and [id].
@@ -884,21 +912,38 @@ class MachineImage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/machineImage:MachineImage',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/machineImage:MachineImage',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     guestFlush = registerOutput<bool?>('guestFlush');
-    machineImageEncryptionKey = registerOutput<MachineImageMachineImageEncryptionKey?>('machineImageEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MachineImageMachineImageEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    machineImageEncryptionKey =
+        registerOutput<MachineImageMachineImageEncryptionKey?>(
+          'machineImageEncryptionKey',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MachineImageMachineImageEncryptionKey.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
-    params = registerOutput<MachineImageParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MachineImageParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<MachineImageParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MachineImageParams.fromMap),
+    );
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
     sourceInstance = registerOutput<String>('sourceInstance');
-    storageLocations = registerOutput<List<String>>('storageLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageLocations = registerOutput<List<String>>(
+      'storageLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [MachineImage] resource.
@@ -913,12 +958,29 @@ class MachineImage extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     guestFlush = registerOutput<bool?>('guestFlush');
-    machineImageEncryptionKey = registerOutput<MachineImageMachineImageEncryptionKey?>('machineImageEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MachineImageMachineImageEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    params = registerOutput<MachineImageParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MachineImageParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    machineImageEncryptionKey =
+        registerOutput<MachineImageMachineImageEncryptionKey?>(
+          'machineImageEncryptionKey',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MachineImageMachineImageEncryptionKey.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
+    params = registerOutput<MachineImageParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MachineImageParams.fromMap),
+    );
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
     sourceInstance = registerOutput<String>('sourceInstance');
-    storageLocations = registerOutput<List<String>>('storageLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    storageLocations = registerOutput<List<String>>(
+      'storageLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

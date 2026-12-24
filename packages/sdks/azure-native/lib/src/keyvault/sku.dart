@@ -1,34 +1,31 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sku_name.dart';
 
 /// SKU details
-class Sku {
+class const Sku({
   /// SKU family name
-  final pulumi.Input<dynamic> family;
+  required final pulumi.Input<dynamic> family,
+
   /// SKU name to specify whether the key vault is a standard vault or a premium vault.
-  final pulumi.Input<SkuName> name;
-
-  /// Creates a new [Sku].
-  /// [family] SKU family name
-  /// [name] SKU name to specify whether the key vault is a standard vault or a premium vault.
-  const Sku({
-    required this.family,
-    required this.name,
-  });
-
+  required final pulumi.Input<SkuName> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'family': family,
-      'name': pulumi.Input.mapInputValue<SkuName, String>(name, (value) => value.wireValue),
+      'name': pulumi.Input.mapInputValue<SkuName, String>(
+        name,
+        (value) => value.wireValue,
+      ),
     };
   }
 
-  factory Sku.fromMap(Map<String, dynamic> map) {
-    return Sku(
-      family: pulumi.Input.fromValue(map['family']),
-      name: pulumi.Input.fromValue(SkuName.fromValue(map['name']! as String)),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      family: pulumi.decodeInput(map['family'], (value) => value),
+      name: pulumi.decodeEnumInput(map['name'], SkuName.fromValue),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustDnsLocationEndpointsDohNetwork {
+class const GetZeroTrustDnsLocationEndpointsDohNetwork({
   /// Specify the IP address or IP CIDR.
-  final pulumi.Input<String> network;
-
-  /// Creates a new [GetZeroTrustDnsLocationEndpointsDohNetwork].
-  /// [network] Specify the IP address or IP CIDR.
-  const GetZeroTrustDnsLocationEndpointsDohNetwork({
-    required this.network,
-  });
-
+  required final pulumi.Input<String> network,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'network': network,
-    };
+    return <String, dynamic>{'network': network};
   }
 
-  factory GetZeroTrustDnsLocationEndpointsDohNetwork.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDnsLocationEndpointsDohNetwork(
-      network: pulumi.Input.fromValue(map['network'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      network: pulumi.decodeInput(map['network'], pulumi.decodeString),
     );
   }
 }

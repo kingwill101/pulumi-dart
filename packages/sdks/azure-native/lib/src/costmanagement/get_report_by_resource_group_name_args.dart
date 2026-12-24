@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReportByResourceGroupName.
 /// {@endtemplate}
 /// {@macro pulumi_costmanagement_get_report_by_resource_group_name_args_doc}
-class GetReportByResourceGroupNameArgs {
+class const GetReportByResourceGroupNameArgs({
   /// Report Name.
-  final pulumi.Input<String> reportName;
+  required final pulumi.Input<String> reportName,
+
   /// Azure Resource Group Name.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetReportByResourceGroupNameArgs].
-  /// [reportName] Report Name.
-  /// [resourceGroupName] Azure Resource Group Name.
-  const GetReportByResourceGroupNameArgs({
-    required this.reportName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'reportName': reportName,
@@ -27,10 +20,13 @@ class GetReportByResourceGroupNameArgs {
     };
   }
 
-  factory GetReportByResourceGroupNameArgs.fromMap(Map<String, dynamic> map) {
-    return GetReportByResourceGroupNameArgs(
-      reportName: pulumi.Input.fromValue(map['reportName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      reportName: pulumi.decodeInput(map['reportName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

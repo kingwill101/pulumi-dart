@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLoadBalancerDomain {
+class const GetLoadBalancerDomain({
   /// certificate ID for TLS handshaking
-  final pulumi.Input<String> certificateId;
+  required final pulumi.Input<String> certificateId,
+
   /// name of certificate required for TLS handshaking
-  final pulumi.Input<String> certificateName;
+  required final pulumi.Input<String> certificateName,
+
   /// flag indicating if domain is managed by DigitalOcean
-  final pulumi.Input<bool> isManaged;
+  required final pulumi.Input<bool> isManaged,
+
   /// The name of load balancer.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// list of domain SSL validation errors
-  final pulumi.Input<List<String>> sslValidationErrorReasons;
+  required final pulumi.Input<List<String>> sslValidationErrorReasons,
+
   /// list of domain verification errors
-  final pulumi.Input<List<String>> verificationErrorReasons;
-
-  /// Creates a new [GetLoadBalancerDomain].
-  /// [certificateId] certificate ID for TLS handshaking
-  /// [certificateName] name of certificate required for TLS handshaking
-  /// [isManaged] flag indicating if domain is managed by DigitalOcean
-  /// [name] The name of load balancer.
-  /// [sslValidationErrorReasons] list of domain SSL validation errors
-  /// [verificationErrorReasons] list of domain verification errors
-  const GetLoadBalancerDomain({
-    required this.certificateId,
-    required this.certificateName,
-    required this.isManaged,
-    required this.name,
-    required this.sslValidationErrorReasons,
-    required this.verificationErrorReasons,
-  });
-
+  required final pulumi.Input<List<String>> verificationErrorReasons,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateId': certificateId,
@@ -43,14 +32,26 @@ class GetLoadBalancerDomain {
     };
   }
 
-  factory GetLoadBalancerDomain.fromMap(Map<String, dynamic> map) {
-    return GetLoadBalancerDomain(
-      certificateId: pulumi.Input.fromValue(map['certificateId'] as String),
-      certificateName: pulumi.Input.fromValue(map['certificateName'] as String),
-      isManaged: pulumi.Input.fromValue(map['isManaged'] as bool),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      sslValidationErrorReasons: pulumi.Input.fromValue((map['sslValidationErrorReasons'] as List).cast<String>()),
-      verificationErrorReasons: pulumi.Input.fromValue((map['verificationErrorReasons'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateId: pulumi.decodeInput(
+        map['certificateId'],
+        pulumi.decodeString,
+      ),
+      certificateName: pulumi.decodeInput(
+        map['certificateName'],
+        pulumi.decodeString,
+      ),
+      isManaged: pulumi.decodeInput(map['isManaged'], pulumi.decodeBool),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      sslValidationErrorReasons: pulumi.decodeInput(
+        map['sslValidationErrorReasons'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      verificationErrorReasons: pulumi.decodeInput(
+        map['verificationErrorReasons'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

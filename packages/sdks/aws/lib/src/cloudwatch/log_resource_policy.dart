@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'log_resource_policy_args.dart';
 import 'log_resource_policy_state.dart';
 
@@ -511,14 +512,19 @@ import 'log_resource_policy_state.dart';
 class LogResourcePolicy extends pulumi.CustomResource {
   /// Details of the resource policy, including the identity of the principal that is enabled to put logs to this account. This is formatted as a JSON string. Maximum length of 5120 characters.
   late final pulumi.Output<String> policyDocument;
+
   /// Name of the resource policy. Exactly one of `policyName` or `resourceArn` must be specified and this argument is required for account-scoped policies. Note that the number of resource policies without `resourceArn` is limited to 10 per region.
   late final pulumi.Output<String?> policyName;
+
   /// Scope of the resource policy (`ACCOUNT` or `RESOURCE`).
   late final pulumi.Output<String> policyScope;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the CloudWatch Logs resource to which the resource policy is attached. Exactly one of `policyName` or `resourceArn` must be specified and this argument is required for resource-scoped policies. Only one policy can be attached per log group resource ARN.
   late final pulumi.Output<String?> resourceArn;
+
   /// Revision ID of the resource policy. Only populated for resource-scoped policies.
   late final pulumi.Output<String> revisionId;
 
@@ -531,11 +537,11 @@ class LogResourcePolicy extends pulumi.CustomResource {
     LogResourcePolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/logResourcePolicy:LogResourcePolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudwatch/logResourcePolicy:LogResourcePolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     policyDocument = registerOutput<String>('policyDocument');
     policyName = registerOutput<String?>('policyName');
     policyScope = registerOutput<String>('policyScope');
@@ -563,11 +569,11 @@ class LogResourcePolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/logResourcePolicy:LogResourcePolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatch/logResourcePolicy:LogResourcePolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     policyDocument = registerOutput<String>('policyDocument');
     policyName = registerOutput<String?>('policyName');
     policyScope = registerOutput<String>('policyScope');

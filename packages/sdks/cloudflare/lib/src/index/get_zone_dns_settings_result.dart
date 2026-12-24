@@ -1,53 +1,41 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_zone_dns_settings_internal_dns.dart';
 import 'get_zone_dns_settings_nameservers.dart';
 import 'get_zone_dns_settings_soa.dart';
 
 /// Result data returned by getZoneDnsSettings.
-class GetZoneDnsSettingsResult {
+class const GetZoneDnsSettingsResult({
   /// Whether to flatten all CNAME records in the zone. Note that, due to DNS limitations, a CNAME record at the zone apex will always be flattened.
-  final bool? flattenAllCnames;
+  final bool? flattenAllCnames,
+
   /// Settings for this internal zone.
-  final GetZoneDnsSettingsInternalDns? internalDns;
+  final GetZoneDnsSettingsInternalDns? internalDns,
+
   /// Whether to enable multi-provider DNS, which causes Cloudflare to activate the zone even when non-Cloudflare NS records exist, and to respect NS records at the zone apex during outbound zone transfers.
-  final bool? multiProvider;
+  final bool? multiProvider,
+
   /// Controls the nameservers through which the zone is available.
-  final GetZoneDnsSettingsNameservers? nameservers;
+  final GetZoneDnsSettingsNameservers? nameservers,
+
   /// The time to live (TTL) of the zone's nameserver (NS) records.
-  final double? nsTtl;
+  final double? nsTtl,
+
   /// Allows a Secondary DNS zone to use (proxied) override records and CNAME flattening at the zone apex.
-  final bool? secondaryOverrides;
+  final bool? secondaryOverrides,
+
   /// Components of the zone's SOA record.
-  final GetZoneDnsSettingsSoa? soa;
+  final GetZoneDnsSettingsSoa? soa,
+
   /// Identifier.
-  final String? zoneId;
+  final String? zoneId,
+
   /// Whether the zone mode is a regular or CDN/DNS only zone.
   /// Available values: "standard", "cdn*only", "dns*only".
-  final String? zoneMode;
-
-  /// Creates a new [GetZoneDnsSettingsResult].
-  /// [flattenAllCnames] Whether to flatten all CNAME records in the zone. Note that, due to DNS limitations, a CNAME record at the zone apex will always be flattened.
-  /// [internalDns] Settings for this internal zone.
-  /// [multiProvider] Whether to enable multi-provider DNS, which causes Cloudflare to activate the zone even when non-Cloudflare NS records exist, and to respect NS records at the zone apex during outbound zone transfers.
-  /// [nameservers] Controls the nameservers through which the zone is available.
-  /// [nsTtl] The time to live (TTL) of the zone's nameserver (NS) records.
-  /// [secondaryOverrides] Allows a Secondary DNS zone to use (proxied) override records and CNAME flattening at the zone apex.
-  /// [soa] Components of the zone's SOA record.
-  /// [zoneId] Identifier.
-  /// [zoneMode] Whether the zone mode is a regular or CDN/DNS only zone.
-  const GetZoneDnsSettingsResult({
-    this.flattenAllCnames,
-    this.internalDns,
-    this.multiProvider,
-    this.nameservers,
-    this.nsTtl,
-    this.secondaryOverrides,
-    this.soa,
-    this.zoneId,
-    this.zoneMode,
-  });
-
+  final String? zoneMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'flattenAllCnames': ?flattenAllCnames,
@@ -62,17 +50,35 @@ class GetZoneDnsSettingsResult {
     };
   }
 
-  factory GetZoneDnsSettingsResult.fromMap(Map<String, dynamic> map) {
-    return GetZoneDnsSettingsResult(
-      flattenAllCnames: (() { final guardedValue = map['flattenAllCnames']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      internalDns: (() { final guardedValue = map['internalDns']; if (guardedValue == null) return null; return GetZoneDnsSettingsInternalDns.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      multiProvider: (() { final guardedValue = map['multiProvider']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      nameservers: (() { final guardedValue = map['nameservers']; if (guardedValue == null) return null; return GetZoneDnsSettingsNameservers.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      nsTtl: (() { final guardedValue = map['nsTtl']; if (guardedValue == null) return null; return (guardedValue as num).toDouble(); })(),
-      secondaryOverrides: (() { final guardedValue = map['secondaryOverrides']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      soa: (() { final guardedValue = map['soa']; if (guardedValue == null) return null; return GetZoneDnsSettingsSoa.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneMode: (() { final guardedValue = map['zoneMode']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      flattenAllCnames: pulumi.decodeOptional(
+        map['flattenAllCnames'],
+        pulumi.decodeBool,
+      ),
+      internalDns: pulumi.decodeNullableObject(
+        map['internalDns'],
+        GetZoneDnsSettingsInternalDns.fromMap,
+      ),
+      multiProvider: pulumi.decodeOptional(
+        map['multiProvider'],
+        pulumi.decodeBool,
+      ),
+      nameservers: pulumi.decodeNullableObject(
+        map['nameservers'],
+        GetZoneDnsSettingsNameservers.fromMap,
+      ),
+      nsTtl: pulumi.decodeOptional(map['nsTtl'], pulumi.decodeNumber),
+      secondaryOverrides: pulumi.decodeOptional(
+        map['secondaryOverrides'],
+        pulumi.decodeBool,
+      ),
+      soa: pulumi.decodeNullableObject(
+        map['soa'],
+        GetZoneDnsSettingsSoa.fromMap,
+      ),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
+      zoneMode: pulumi.decodeOptional(map['zoneMode'], pulumi.decodeString),
     );
   }
 }

@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPrivateCloudManagementClusterStretchedClusterConfig {
+class const GetPrivateCloudManagementClusterStretchedClusterConfig({
   /// Zone that will remain operational when connection between the two zones is lost.
   /// Specify the zone in the following format: projects/{project}/locations/{location}.
-  final pulumi.Input<String> preferredLocation;
+  required final pulumi.Input<String> preferredLocation,
+
   /// Additional zone for a higher level of availability and load balancing.
   /// Specify the zone in the following format: projects/{project}/locations/{location}.
-  final pulumi.Input<String> secondaryLocation;
-
-  /// Creates a new [GetPrivateCloudManagementClusterStretchedClusterConfig].
-  /// [preferredLocation] Zone that will remain operational when connection between the two zones is lost.
-  /// [secondaryLocation] Additional zone for a higher level of availability and load balancing.
-  const GetPrivateCloudManagementClusterStretchedClusterConfig({
-    required this.preferredLocation,
-    required this.secondaryLocation,
-  });
-
+  required final pulumi.Input<String> secondaryLocation,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'preferredLocation': preferredLocation,
@@ -25,10 +18,16 @@ class GetPrivateCloudManagementClusterStretchedClusterConfig {
     };
   }
 
-  factory GetPrivateCloudManagementClusterStretchedClusterConfig.fromMap(Map<String, dynamic> map) {
-    return GetPrivateCloudManagementClusterStretchedClusterConfig(
-      preferredLocation: pulumi.Input.fromValue(map['preferredLocation'] as String),
-      secondaryLocation: pulumi.Input.fromValue(map['secondaryLocation'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      preferredLocation: pulumi.decodeInput(
+        map['preferredLocation'],
+        pulumi.decodeString,
+      ),
+      secondaryLocation: pulumi.decodeInput(
+        map['secondaryLocation'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'windows_function_app_slot_args.dart';
 import 'windows_function_app_slot_auth_settings.dart';
 import 'windows_function_app_slot_auth_settings_v2.dart';
@@ -392,98 +393,142 @@ import 'windows_function_app_slot_storage_account.dart';
 class WindowsFunctionAppSlot extends pulumi.CustomResource {
   /// A map of key-value pairs for [App Settings](https://docs.microsoft.com/azure/azure-functions/functions-app-settings) and custom values.
   late final pulumi.Output<Map<String, String>?> appSettings;
+
   /// an `authSettings` block as detailed below.
   late final pulumi.Output<WindowsFunctionAppSlotAuthSettings?> authSettings;
+
   /// an `authSettingsV2` block as detailed below.
-  late final pulumi.Output<WindowsFunctionAppSlotAuthSettingsV2?> authSettingsV2;
+  late final pulumi.Output<WindowsFunctionAppSlotAuthSettingsV2?>
+  authSettingsV2;
+
   /// a `backup` block as detailed below.
   late final pulumi.Output<WindowsFunctionAppSlotBackup?> backup;
+
   /// Should built-in logging be enabled. Configures `AzureWebJobsDashboard` app setting based on the configured storage setting. Defaults to `true`.
   late final pulumi.Output<bool?> builtinLoggingEnabled;
+
   /// Should the Function App Slot use Client Certificates.
   late final pulumi.Output<bool?> clientCertificateEnabled;
+
   /// Paths to exclude when using client certificates, separated by ;
   ///
   /// &gt; **Note:** TLS 1.3 and HTTP 2.0 don't support TLS renegotiation. These protocols will not work if your app is configured with client certificate settings that use TLS renegotiation. Either set `clientCertificateEnabled` to `false`, or set `clientCertificateMode` to `Optional` or `Required` and remove all `clientCertificateExclusionPaths`.
   late final pulumi.Output<String?> clientCertificateExclusionPaths;
+
   /// The mode of the Function App Slot's client certificates requirement for incoming requests. Possible values are `Required`, `Optional`, and `OptionalInteractiveUser`. Defaults to `Optional`.
   late final pulumi.Output<String?> clientCertificateMode;
+
   /// a `connectionString` block as detailed below.
-  late final pulumi.Output<List<WindowsFunctionAppSlotConnectionString>?> connectionStrings;
+  late final pulumi.Output<List<WindowsFunctionAppSlotConnectionString>?>
+  connectionStrings;
+
   /// Force disable the content share settings.
   late final pulumi.Output<bool?> contentShareForceDisabled;
+
   /// The identifier used by App Service to perform domain ownership verification via DNS TXT record.
   late final pulumi.Output<String> customDomainVerificationId;
+
   /// The amount of memory in gigabyte-seconds that your application is allowed to consume per day. Setting this value only affects function apps in Consumption Plans. Defaults to `0`.
   late final pulumi.Output<int?> dailyMemoryTimeQuota;
+
   /// The default hostname of the Windows Function App Slot.
   late final pulumi.Output<String> defaultHostname;
+
   /// Is the Windows Function App Slot enabled. Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// Should the default FTP Basic Authentication publishing profile be enabled. Defaults to `true`.
   late final pulumi.Output<bool?> ftpPublishBasicAuthenticationEnabled;
+
   /// The name of the Windows Function App this Slot is a member of. Changing this forces a new resource to be created.
   late final pulumi.Output<String> functionAppId;
+
   /// The runtime version associated with the Function App Slot. Defaults to `~4`.
   late final pulumi.Output<String?> functionsExtensionVersion;
+
   /// The ID of the App Service Environment used by Function App Slot.
   late final pulumi.Output<String> hostingEnvironmentId;
+
   /// Can the Function App Slot only be accessed via HTTPS?. Defaults to `false`.
   late final pulumi.Output<bool?> httpsOnly;
+
   /// an `identity` block as detailed below.
   late final pulumi.Output<WindowsFunctionAppSlotIdentity?> identity;
+
   /// The User Assigned Identity ID used for accessing KeyVault secrets. The identity must be assigned to the application in the `identity` block. [For more information see - Access vaults with a user-assigned identity](https://docs.microsoft.com/azure/app-service/app-service-key-vault-references#access-vaults-with-a-user-assigned-identity)
   late final pulumi.Output<String> keyVaultReferenceIdentityId;
+
   /// The Kind value for this Windows Function App Slot.
   late final pulumi.Output<String> kind;
+
   /// Specifies the name of the Windows Function App Slot. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A list of outbound IP addresses. For example `["52.23.25.3", "52.143.43.12"]`.
   late final pulumi.Output<List<String>> outboundIpAddressLists;
+
   /// A comma separated list of outbound IP addresses as a string. For example `52.23.25.3,52.143.43.12`.
   late final pulumi.Output<String> outboundIpAddresses;
+
   /// A list of possible outbound IP addresses, not all of which are necessarily in use. This is a superset of `outboundIpAddressList`. For example `["52.23.25.3", "52.143.43.12"]`.
   late final pulumi.Output<List<String>> possibleOutboundIpAddressLists;
+
   /// A comma separated list of possible outbound IP addresses as a string. For example `52.23.25.3,52.143.43.12,52.143.43.17`. This is a superset of `outboundIpAddresses`. For example `["52.23.25.3", "52.143.43.12","52.143.43.17"]`.
   late final pulumi.Output<String> possibleOutboundIpAddresses;
+
   /// Should public network access be enabled for the Function App. Defaults to `true`.
   late final pulumi.Output<bool?> publicNetworkAccessEnabled;
+
   /// The ID of the Service Plan in which to run this slot. If not specified the same Service Plan as the Windows Function App will be used.
   late final pulumi.Output<String?> servicePlanId;
+
   /// a `siteConfig` block as detailed below.
   late final pulumi.Output<WindowsFunctionAppSlotSiteConfig> siteConfig;
+
   /// A `siteCredential` block as defined below.
-  late final pulumi.Output<List<WindowsFunctionAppSlotSiteCredential>> siteCredentials;
+  late final pulumi.Output<List<WindowsFunctionAppSlotSiteCredential>>
+  siteCredentials;
+
   /// The access key which will be used to access the storage account for the Function App Slot.
   late final pulumi.Output<String?> storageAccountAccessKey;
+
   /// The backend storage account name which will be used by this Function App Slot.
   late final pulumi.Output<String?> storageAccountName;
+
   /// One or more `storageAccount` blocks as defined below.
-  late final pulumi.Output<List<WindowsFunctionAppSlotStorageAccount>?> storageAccounts;
+  late final pulumi.Output<List<WindowsFunctionAppSlotStorageAccount>?>
+  storageAccounts;
+
   /// The Key Vault Secret ID, optionally including version, that contains the Connection String to connect to the storage account for this Function App Slot.
   ///
   /// &gt; **Note:** `storageKeyVaultSecretId` cannot be used with `storageAccountName`.
   ///
   /// &gt; **Note:** `storageKeyVaultSecretId` used without a version will use the latest version of the secret, however, the service can take up to 24h to pick up a rotation of the latest version. See the [official docs](https://docs.microsoft.com/azure/app-service/app-service-key-vault-references#rotation) for more information.
   late final pulumi.Output<String?> storageKeyVaultSecretId;
+
   /// Should the Function App Slot use its Managed Identity to access storage.
   ///
   /// &gt; **Note:** One of `storageAccountAccessKey` or `storageUsesManagedIdentity` must be specified when using `storageAccountName`.
   late final pulumi.Output<bool?> storageUsesManagedIdentity;
+
   /// A mapping of tags which should be assigned to the Windows Function App Slot.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Whether backup and restore operations over the linked virtual network are enabled. Defaults to `false`.
   late final pulumi.Output<bool?> virtualNetworkBackupRestoreEnabled;
+
   /// The subnet id which will be used by this Function App Slot for [regional virtual network integration](https://docs.microsoft.com/en-us/azure/app-service/overview-vnet-integration#regional-virtual-network-integration).
   ///
   /// &gt; **Note:** The AzureRM Terraform provider provides regional virtual network integration via the standalone resource appServiceVirtualNetworkSwiftConnection and in-line within this resource using the `virtualNetworkSubnetId` property. You cannot use both methods simultaneously. If the virtual network is set via the resource `appServiceVirtualNetworkSwiftConnection` then `ignoreChanges` should be used in the function app slot configuration.
   ///
   /// &gt; **Note:** Assigning the `virtualNetworkSubnetId` property requires [RBAC permissions on the subnet](https://docs.microsoft.com/en-us/azure/app-service/overview-vnet-integration#permissions)
   late final pulumi.Output<String?> virtualNetworkSubnetId;
+
   /// Specifies whether traffic for the image pull should be routed over virtual network. Defaults to `false`.
   ///
   /// &gt; **Note:** The feature can also be enabled via the app setting `WEBSITE_PULL_IMAGE_OVER_VNET`. The Setting is enabled by default for app running in the App Service Environment.
   late final pulumi.Output<bool?> vnetImagePullEnabled;
+
   /// Should the default WebDeploy Basic Authentication publishing credentials enabled. Defaults to `true`.
   late final pulumi.Output<bool?> webdeployPublishBasicAuthenticationEnabled;
 
@@ -496,53 +541,172 @@ class WindowsFunctionAppSlot extends pulumi.CustomResource {
     WindowsFunctionAppSlotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/windowsFunctionAppSlot:WindowsFunctionAppSlot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['customDomainVerificationId', 'siteCredentials', 'storageAccountAccessKey'],
-        ) {
-    appSettings = registerOutput<Map<String, String>?>('appSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    authSettings = registerOutput<WindowsFunctionAppSlotAuthSettings?>('authSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFunctionAppSlotAuthSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authSettingsV2 = registerOutput<WindowsFunctionAppSlotAuthSettingsV2?>('authSettingsV2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFunctionAppSlotAuthSettingsV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backup = registerOutput<WindowsFunctionAppSlotBackup?>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFunctionAppSlotBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:appservice/windowsFunctionAppSlot:WindowsFunctionAppSlot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'customDomainVerificationId',
+           'siteCredentials',
+           'storageAccountAccessKey',
+         ],
+       ) {
+    appSettings = registerOutput<Map<String, String>?>(
+      'appSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    authSettings = registerOutput<WindowsFunctionAppSlotAuthSettings?>(
+      'authSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsFunctionAppSlotAuthSettings.fromMap,
+      ),
+    );
+    authSettingsV2 = registerOutput<WindowsFunctionAppSlotAuthSettingsV2?>(
+      'authSettingsV2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsFunctionAppSlotAuthSettingsV2.fromMap,
+      ),
+    );
+    backup = registerOutput<WindowsFunctionAppSlotBackup?>(
+      'backup',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsFunctionAppSlotBackup.fromMap,
+      ),
+    );
     builtinLoggingEnabled = registerOutput<bool?>('builtinLoggingEnabled');
-    clientCertificateEnabled = registerOutput<bool?>('clientCertificateEnabled');
-    clientCertificateExclusionPaths = registerOutput<String?>('clientCertificateExclusionPaths');
+    clientCertificateEnabled = registerOutput<bool?>(
+      'clientCertificateEnabled',
+    );
+    clientCertificateExclusionPaths = registerOutput<String?>(
+      'clientCertificateExclusionPaths',
+    );
     clientCertificateMode = registerOutput<String?>('clientCertificateMode');
-    connectionStrings = registerOutput<List<WindowsFunctionAppSlotConnectionString>?>('connectionStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsFunctionAppSlotConnectionString>(guardedValue, (value) => WindowsFunctionAppSlotConnectionString.fromMap((value as Map).cast<String, dynamic>())); });
-    contentShareForceDisabled = registerOutput<bool?>('contentShareForceDisabled');
-    customDomainVerificationId = registerOutput<String>('customDomainVerificationId', isSecret: true);
+    connectionStrings =
+        registerOutput<List<WindowsFunctionAppSlotConnectionString>?>(
+          'connectionStrings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsFunctionAppSlotConnectionString.fromMap,
+            ),
+          ),
+        );
+    contentShareForceDisabled = registerOutput<bool?>(
+      'contentShareForceDisabled',
+    );
+    customDomainVerificationId = registerOutput<String>(
+      'customDomainVerificationId',
+      isSecret: true,
+    );
     dailyMemoryTimeQuota = registerOutput<int?>('dailyMemoryTimeQuota');
     defaultHostname = registerOutput<String>('defaultHostname');
     enabled = registerOutput<bool?>('enabled');
-    ftpPublishBasicAuthenticationEnabled = registerOutput<bool?>('ftpPublishBasicAuthenticationEnabled');
+    ftpPublishBasicAuthenticationEnabled = registerOutput<bool?>(
+      'ftpPublishBasicAuthenticationEnabled',
+    );
     functionAppId = registerOutput<String>('functionAppId');
-    functionsExtensionVersion = registerOutput<String?>('functionsExtensionVersion');
+    functionsExtensionVersion = registerOutput<String?>(
+      'functionsExtensionVersion',
+    );
     hostingEnvironmentId = registerOutput<String>('hostingEnvironmentId');
     httpsOnly = registerOutput<bool?>('httpsOnly');
-    identity = registerOutput<WindowsFunctionAppSlotIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFunctionAppSlotIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReferenceIdentityId = registerOutput<String>('keyVaultReferenceIdentityId');
+    identity = registerOutput<WindowsFunctionAppSlotIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsFunctionAppSlotIdentity.fromMap,
+      ),
+    );
+    keyVaultReferenceIdentityId = registerOutput<String>(
+      'keyVaultReferenceIdentityId',
+    );
     kind = registerOutput<String>('kind');
     this.name = registerOutput<String>('name');
-    outboundIpAddressLists = registerOutput<List<String>>('outboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    outboundIpAddressLists = registerOutput<List<String>>(
+      'outboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     outboundIpAddresses = registerOutput<String>('outboundIpAddresses');
-    possibleOutboundIpAddressLists = registerOutput<List<String>>('possibleOutboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    possibleOutboundIpAddresses = registerOutput<String>('possibleOutboundIpAddresses');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    possibleOutboundIpAddressLists = registerOutput<List<String>>(
+      'possibleOutboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    possibleOutboundIpAddresses = registerOutput<String>(
+      'possibleOutboundIpAddresses',
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     servicePlanId = registerOutput<String?>('servicePlanId');
-    siteConfig = registerOutput<WindowsFunctionAppSlotSiteConfig>('siteConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFunctionAppSlotSiteConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    siteCredentials = registerOutput<List<WindowsFunctionAppSlotSiteCredential>>('siteCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsFunctionAppSlotSiteCredential>(guardedValue, (value) => WindowsFunctionAppSlotSiteCredential.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
-    storageAccountAccessKey = registerOutput<String?>('storageAccountAccessKey', isSecret: true);
+    siteConfig = registerOutput<WindowsFunctionAppSlotSiteConfig>(
+      'siteConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsFunctionAppSlotSiteConfig.fromMap,
+      ),
+    );
+    siteCredentials =
+        registerOutput<List<WindowsFunctionAppSlotSiteCredential>>(
+          'siteCredentials',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsFunctionAppSlotSiteCredential.fromMap,
+            ),
+          ),
+          isSecret: true,
+        );
+    storageAccountAccessKey = registerOutput<String?>(
+      'storageAccountAccessKey',
+      isSecret: true,
+    );
     storageAccountName = registerOutput<String?>('storageAccountName');
-    storageAccounts = registerOutput<List<WindowsFunctionAppSlotStorageAccount>?>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsFunctionAppSlotStorageAccount>(guardedValue, (value) => WindowsFunctionAppSlotStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    storageKeyVaultSecretId = registerOutput<String?>('storageKeyVaultSecretId');
-    storageUsesManagedIdentity = registerOutput<bool?>('storageUsesManagedIdentity');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    virtualNetworkBackupRestoreEnabled = registerOutput<bool?>('virtualNetworkBackupRestoreEnabled');
+    storageAccounts =
+        registerOutput<List<WindowsFunctionAppSlotStorageAccount>?>(
+          'storageAccounts',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsFunctionAppSlotStorageAccount.fromMap,
+            ),
+          ),
+        );
+    storageKeyVaultSecretId = registerOutput<String?>(
+      'storageKeyVaultSecretId',
+    );
+    storageUsesManagedIdentity = registerOutput<bool?>(
+      'storageUsesManagedIdentity',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    virtualNetworkBackupRestoreEnabled = registerOutput<bool?>(
+      'virtualNetworkBackupRestoreEnabled',
+    );
     virtualNetworkSubnetId = registerOutput<String?>('virtualNetworkSubnetId');
     vnetImagePullEnabled = registerOutput<bool?>('vnetImagePullEnabled');
-    webdeployPublishBasicAuthenticationEnabled = registerOutput<bool?>('webdeployPublishBasicAuthenticationEnabled');
+    webdeployPublishBasicAuthenticationEnabled = registerOutput<bool?>(
+      'webdeployPublishBasicAuthenticationEnabled',
+    );
   }
 
   /// Gets an existing [WindowsFunctionAppSlot] resource's state with the given [name] and [id].
@@ -564,52 +728,167 @@ class WindowsFunctionAppSlot extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/windowsFunctionAppSlot:WindowsFunctionAppSlot',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    appSettings = registerOutput<Map<String, String>?>('appSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    authSettings = registerOutput<WindowsFunctionAppSlotAuthSettings?>('authSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFunctionAppSlotAuthSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authSettingsV2 = registerOutput<WindowsFunctionAppSlotAuthSettingsV2?>('authSettingsV2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFunctionAppSlotAuthSettingsV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backup = registerOutput<WindowsFunctionAppSlotBackup?>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFunctionAppSlotBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:appservice/windowsFunctionAppSlot:WindowsFunctionAppSlot',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    appSettings = registerOutput<Map<String, String>?>(
+      'appSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    authSettings = registerOutput<WindowsFunctionAppSlotAuthSettings?>(
+      'authSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsFunctionAppSlotAuthSettings.fromMap,
+      ),
+    );
+    authSettingsV2 = registerOutput<WindowsFunctionAppSlotAuthSettingsV2?>(
+      'authSettingsV2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsFunctionAppSlotAuthSettingsV2.fromMap,
+      ),
+    );
+    backup = registerOutput<WindowsFunctionAppSlotBackup?>(
+      'backup',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsFunctionAppSlotBackup.fromMap,
+      ),
+    );
     builtinLoggingEnabled = registerOutput<bool?>('builtinLoggingEnabled');
-    clientCertificateEnabled = registerOutput<bool?>('clientCertificateEnabled');
-    clientCertificateExclusionPaths = registerOutput<String?>('clientCertificateExclusionPaths');
+    clientCertificateEnabled = registerOutput<bool?>(
+      'clientCertificateEnabled',
+    );
+    clientCertificateExclusionPaths = registerOutput<String?>(
+      'clientCertificateExclusionPaths',
+    );
     clientCertificateMode = registerOutput<String?>('clientCertificateMode');
-    connectionStrings = registerOutput<List<WindowsFunctionAppSlotConnectionString>?>('connectionStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsFunctionAppSlotConnectionString>(guardedValue, (value) => WindowsFunctionAppSlotConnectionString.fromMap((value as Map).cast<String, dynamic>())); });
-    contentShareForceDisabled = registerOutput<bool?>('contentShareForceDisabled');
-    customDomainVerificationId = registerOutput<String>('customDomainVerificationId', isSecret: true);
+    connectionStrings =
+        registerOutput<List<WindowsFunctionAppSlotConnectionString>?>(
+          'connectionStrings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsFunctionAppSlotConnectionString.fromMap,
+            ),
+          ),
+        );
+    contentShareForceDisabled = registerOutput<bool?>(
+      'contentShareForceDisabled',
+    );
+    customDomainVerificationId = registerOutput<String>(
+      'customDomainVerificationId',
+      isSecret: true,
+    );
     dailyMemoryTimeQuota = registerOutput<int?>('dailyMemoryTimeQuota');
     defaultHostname = registerOutput<String>('defaultHostname');
     enabled = registerOutput<bool?>('enabled');
-    ftpPublishBasicAuthenticationEnabled = registerOutput<bool?>('ftpPublishBasicAuthenticationEnabled');
+    ftpPublishBasicAuthenticationEnabled = registerOutput<bool?>(
+      'ftpPublishBasicAuthenticationEnabled',
+    );
     functionAppId = registerOutput<String>('functionAppId');
-    functionsExtensionVersion = registerOutput<String?>('functionsExtensionVersion');
+    functionsExtensionVersion = registerOutput<String?>(
+      'functionsExtensionVersion',
+    );
     hostingEnvironmentId = registerOutput<String>('hostingEnvironmentId');
     httpsOnly = registerOutput<bool?>('httpsOnly');
-    identity = registerOutput<WindowsFunctionAppSlotIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFunctionAppSlotIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReferenceIdentityId = registerOutput<String>('keyVaultReferenceIdentityId');
+    identity = registerOutput<WindowsFunctionAppSlotIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsFunctionAppSlotIdentity.fromMap,
+      ),
+    );
+    keyVaultReferenceIdentityId = registerOutput<String>(
+      'keyVaultReferenceIdentityId',
+    );
     kind = registerOutput<String>('kind');
     this.name = registerOutput<String>('name');
-    outboundIpAddressLists = registerOutput<List<String>>('outboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    outboundIpAddressLists = registerOutput<List<String>>(
+      'outboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     outboundIpAddresses = registerOutput<String>('outboundIpAddresses');
-    possibleOutboundIpAddressLists = registerOutput<List<String>>('possibleOutboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    possibleOutboundIpAddresses = registerOutput<String>('possibleOutboundIpAddresses');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    possibleOutboundIpAddressLists = registerOutput<List<String>>(
+      'possibleOutboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    possibleOutboundIpAddresses = registerOutput<String>(
+      'possibleOutboundIpAddresses',
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     servicePlanId = registerOutput<String?>('servicePlanId');
-    siteConfig = registerOutput<WindowsFunctionAppSlotSiteConfig>('siteConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFunctionAppSlotSiteConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    siteCredentials = registerOutput<List<WindowsFunctionAppSlotSiteCredential>>('siteCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsFunctionAppSlotSiteCredential>(guardedValue, (value) => WindowsFunctionAppSlotSiteCredential.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
-    storageAccountAccessKey = registerOutput<String?>('storageAccountAccessKey', isSecret: true);
+    siteConfig = registerOutput<WindowsFunctionAppSlotSiteConfig>(
+      'siteConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsFunctionAppSlotSiteConfig.fromMap,
+      ),
+    );
+    siteCredentials =
+        registerOutput<List<WindowsFunctionAppSlotSiteCredential>>(
+          'siteCredentials',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsFunctionAppSlotSiteCredential.fromMap,
+            ),
+          ),
+          isSecret: true,
+        );
+    storageAccountAccessKey = registerOutput<String?>(
+      'storageAccountAccessKey',
+      isSecret: true,
+    );
     storageAccountName = registerOutput<String?>('storageAccountName');
-    storageAccounts = registerOutput<List<WindowsFunctionAppSlotStorageAccount>?>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsFunctionAppSlotStorageAccount>(guardedValue, (value) => WindowsFunctionAppSlotStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    storageKeyVaultSecretId = registerOutput<String?>('storageKeyVaultSecretId');
-    storageUsesManagedIdentity = registerOutput<bool?>('storageUsesManagedIdentity');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    virtualNetworkBackupRestoreEnabled = registerOutput<bool?>('virtualNetworkBackupRestoreEnabled');
+    storageAccounts =
+        registerOutput<List<WindowsFunctionAppSlotStorageAccount>?>(
+          'storageAccounts',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsFunctionAppSlotStorageAccount.fromMap,
+            ),
+          ),
+        );
+    storageKeyVaultSecretId = registerOutput<String?>(
+      'storageKeyVaultSecretId',
+    );
+    storageUsesManagedIdentity = registerOutput<bool?>(
+      'storageUsesManagedIdentity',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    virtualNetworkBackupRestoreEnabled = registerOutput<bool?>(
+      'virtualNetworkBackupRestoreEnabled',
+    );
     virtualNetworkSubnetId = registerOutput<String?>('virtualNetworkSubnetId');
     vnetImagePullEnabled = registerOutput<bool?>('vnetImagePullEnabled');
-    webdeployPublishBasicAuthenticationEnabled = registerOutput<bool?>('webdeployPublishBasicAuthenticationEnabled');
+    webdeployPublishBasicAuthenticationEnabled = registerOutput<bool?>(
+      'webdeployPublishBasicAuthenticationEnabled',
+    );
   }
 
   /// Creates a typed reference to an existing [WindowsFunctionAppSlot] resource.
@@ -619,49 +898,168 @@ class WindowsFunctionAppSlot extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['customDomainVerificationId', 'siteCredentials', 'storageAccountAccessKey'],
+        additionalSecretOutputs: const [
+          'customDomainVerificationId',
+          'siteCredentials',
+          'storageAccountAccessKey',
+        ],
         isResourceReference: true,
       ) {
-    appSettings = registerOutput<Map<String, String>?>('appSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    authSettings = registerOutput<WindowsFunctionAppSlotAuthSettings?>('authSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFunctionAppSlotAuthSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authSettingsV2 = registerOutput<WindowsFunctionAppSlotAuthSettingsV2?>('authSettingsV2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFunctionAppSlotAuthSettingsV2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    backup = registerOutput<WindowsFunctionAppSlotBackup?>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFunctionAppSlotBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    appSettings = registerOutput<Map<String, String>?>(
+      'appSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    authSettings = registerOutput<WindowsFunctionAppSlotAuthSettings?>(
+      'authSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsFunctionAppSlotAuthSettings.fromMap,
+      ),
+    );
+    authSettingsV2 = registerOutput<WindowsFunctionAppSlotAuthSettingsV2?>(
+      'authSettingsV2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsFunctionAppSlotAuthSettingsV2.fromMap,
+      ),
+    );
+    backup = registerOutput<WindowsFunctionAppSlotBackup?>(
+      'backup',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsFunctionAppSlotBackup.fromMap,
+      ),
+    );
     builtinLoggingEnabled = registerOutput<bool?>('builtinLoggingEnabled');
-    clientCertificateEnabled = registerOutput<bool?>('clientCertificateEnabled');
-    clientCertificateExclusionPaths = registerOutput<String?>('clientCertificateExclusionPaths');
+    clientCertificateEnabled = registerOutput<bool?>(
+      'clientCertificateEnabled',
+    );
+    clientCertificateExclusionPaths = registerOutput<String?>(
+      'clientCertificateExclusionPaths',
+    );
     clientCertificateMode = registerOutput<String?>('clientCertificateMode');
-    connectionStrings = registerOutput<List<WindowsFunctionAppSlotConnectionString>?>('connectionStrings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsFunctionAppSlotConnectionString>(guardedValue, (value) => WindowsFunctionAppSlotConnectionString.fromMap((value as Map).cast<String, dynamic>())); });
-    contentShareForceDisabled = registerOutput<bool?>('contentShareForceDisabled');
-    customDomainVerificationId = registerOutput<String>('customDomainVerificationId', isSecret: true);
+    connectionStrings =
+        registerOutput<List<WindowsFunctionAppSlotConnectionString>?>(
+          'connectionStrings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsFunctionAppSlotConnectionString.fromMap,
+            ),
+          ),
+        );
+    contentShareForceDisabled = registerOutput<bool?>(
+      'contentShareForceDisabled',
+    );
+    customDomainVerificationId = registerOutput<String>(
+      'customDomainVerificationId',
+      isSecret: true,
+    );
     dailyMemoryTimeQuota = registerOutput<int?>('dailyMemoryTimeQuota');
     defaultHostname = registerOutput<String>('defaultHostname');
     enabled = registerOutput<bool?>('enabled');
-    ftpPublishBasicAuthenticationEnabled = registerOutput<bool?>('ftpPublishBasicAuthenticationEnabled');
+    ftpPublishBasicAuthenticationEnabled = registerOutput<bool?>(
+      'ftpPublishBasicAuthenticationEnabled',
+    );
     functionAppId = registerOutput<String>('functionAppId');
-    functionsExtensionVersion = registerOutput<String?>('functionsExtensionVersion');
+    functionsExtensionVersion = registerOutput<String?>(
+      'functionsExtensionVersion',
+    );
     hostingEnvironmentId = registerOutput<String>('hostingEnvironmentId');
     httpsOnly = registerOutput<bool?>('httpsOnly');
-    identity = registerOutput<WindowsFunctionAppSlotIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFunctionAppSlotIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultReferenceIdentityId = registerOutput<String>('keyVaultReferenceIdentityId');
+    identity = registerOutput<WindowsFunctionAppSlotIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsFunctionAppSlotIdentity.fromMap,
+      ),
+    );
+    keyVaultReferenceIdentityId = registerOutput<String>(
+      'keyVaultReferenceIdentityId',
+    );
     kind = registerOutput<String>('kind');
-    this.name = registerOutput<String>('name');
-    outboundIpAddressLists = registerOutput<List<String>>('outboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    outboundIpAddressLists = registerOutput<List<String>>(
+      'outboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     outboundIpAddresses = registerOutput<String>('outboundIpAddresses');
-    possibleOutboundIpAddressLists = registerOutput<List<String>>('possibleOutboundIpAddressLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    possibleOutboundIpAddresses = registerOutput<String>('possibleOutboundIpAddresses');
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    possibleOutboundIpAddressLists = registerOutput<List<String>>(
+      'possibleOutboundIpAddressLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    possibleOutboundIpAddresses = registerOutput<String>(
+      'possibleOutboundIpAddresses',
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     servicePlanId = registerOutput<String?>('servicePlanId');
-    siteConfig = registerOutput<WindowsFunctionAppSlotSiteConfig>('siteConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WindowsFunctionAppSlotSiteConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    siteCredentials = registerOutput<List<WindowsFunctionAppSlotSiteCredential>>('siteCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsFunctionAppSlotSiteCredential>(guardedValue, (value) => WindowsFunctionAppSlotSiteCredential.fromMap((value as Map).cast<String, dynamic>())); }, isSecret: true);
-    storageAccountAccessKey = registerOutput<String?>('storageAccountAccessKey', isSecret: true);
+    siteConfig = registerOutput<WindowsFunctionAppSlotSiteConfig>(
+      'siteConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WindowsFunctionAppSlotSiteConfig.fromMap,
+      ),
+    );
+    siteCredentials =
+        registerOutput<List<WindowsFunctionAppSlotSiteCredential>>(
+          'siteCredentials',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsFunctionAppSlotSiteCredential.fromMap,
+            ),
+          ),
+          isSecret: true,
+        );
+    storageAccountAccessKey = registerOutput<String?>(
+      'storageAccountAccessKey',
+      isSecret: true,
+    );
     storageAccountName = registerOutput<String?>('storageAccountName');
-    storageAccounts = registerOutput<List<WindowsFunctionAppSlotStorageAccount>?>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WindowsFunctionAppSlotStorageAccount>(guardedValue, (value) => WindowsFunctionAppSlotStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    storageKeyVaultSecretId = registerOutput<String?>('storageKeyVaultSecretId');
-    storageUsesManagedIdentity = registerOutput<bool?>('storageUsesManagedIdentity');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    virtualNetworkBackupRestoreEnabled = registerOutput<bool?>('virtualNetworkBackupRestoreEnabled');
+    storageAccounts =
+        registerOutput<List<WindowsFunctionAppSlotStorageAccount>?>(
+          'storageAccounts',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WindowsFunctionAppSlotStorageAccount.fromMap,
+            ),
+          ),
+        );
+    storageKeyVaultSecretId = registerOutput<String?>(
+      'storageKeyVaultSecretId',
+    );
+    storageUsesManagedIdentity = registerOutput<bool?>(
+      'storageUsesManagedIdentity',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    virtualNetworkBackupRestoreEnabled = registerOutput<bool?>(
+      'virtualNetworkBackupRestoreEnabled',
+    );
     virtualNetworkSubnetId = registerOutput<String?>('virtualNetworkSubnetId');
     vnetImagePullEnabled = registerOutput<bool?>('vnetImagePullEnabled');
-    webdeployPublishBasicAuthenticationEnabled = registerOutput<bool?>('webdeployPublishBasicAuthenticationEnabled');
+    webdeployPublishBasicAuthenticationEnabled = registerOutput<bool?>(
+      'webdeployPublishBasicAuthenticationEnabled',
+    );
   }
 }

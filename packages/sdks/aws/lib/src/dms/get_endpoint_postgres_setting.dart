@@ -2,66 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEndpointPostgresSetting {
-  final pulumi.Input<String> afterConnectScript;
-  final pulumi.Input<String> authenticationMethod;
-  final pulumi.Input<String> babelfishDatabaseName;
-  final pulumi.Input<bool> captureDdls;
-  final pulumi.Input<String> databaseMode;
-  final pulumi.Input<String> ddlArtifactsSchema;
-  final pulumi.Input<int> executeTimeout;
-  final pulumi.Input<bool> failTasksOnLobTruncation;
-  final pulumi.Input<bool> heartbeatEnable;
-  final pulumi.Input<int> heartbeatFrequency;
-  final pulumi.Input<String> heartbeatSchema;
-  final pulumi.Input<bool> mapBooleanAsBoolean;
-  final pulumi.Input<bool> mapJsonbAsClob;
-  final pulumi.Input<String> mapLongVarcharAs;
-  final pulumi.Input<int> maxFileSize;
-  final pulumi.Input<String> pluginName;
-  final pulumi.Input<String> serviceAccessRoleArn;
-  final pulumi.Input<String> slotName;
-
-  /// Creates a new [GetEndpointPostgresSetting].
-  /// [afterConnectScript] Required.
-  /// [authenticationMethod] Required.
-  /// [babelfishDatabaseName] Required.
-  /// [captureDdls] Required.
-  /// [databaseMode] Required.
-  /// [ddlArtifactsSchema] Required.
-  /// [executeTimeout] Required.
-  /// [failTasksOnLobTruncation] Required.
-  /// [heartbeatEnable] Required.
-  /// [heartbeatFrequency] Required.
-  /// [heartbeatSchema] Required.
-  /// [mapBooleanAsBoolean] Required.
-  /// [mapJsonbAsClob] Required.
-  /// [mapLongVarcharAs] Required.
-  /// [maxFileSize] Required.
-  /// [pluginName] Required.
-  /// [serviceAccessRoleArn] Required.
-  /// [slotName] Required.
-  const GetEndpointPostgresSetting({
-    required this.afterConnectScript,
-    required this.authenticationMethod,
-    required this.babelfishDatabaseName,
-    required this.captureDdls,
-    required this.databaseMode,
-    required this.ddlArtifactsSchema,
-    required this.executeTimeout,
-    required this.failTasksOnLobTruncation,
-    required this.heartbeatEnable,
-    required this.heartbeatFrequency,
-    required this.heartbeatSchema,
-    required this.mapBooleanAsBoolean,
-    required this.mapJsonbAsClob,
-    required this.mapLongVarcharAs,
-    required this.maxFileSize,
-    required this.pluginName,
-    required this.serviceAccessRoleArn,
-    required this.slotName,
-  });
-
+class const GetEndpointPostgresSetting({
+  required final pulumi.Input<String> afterConnectScript,
+  required final pulumi.Input<String> authenticationMethod,
+  required final pulumi.Input<String> babelfishDatabaseName,
+  required final pulumi.Input<bool> captureDdls,
+  required final pulumi.Input<String> databaseMode,
+  required final pulumi.Input<String> ddlArtifactsSchema,
+  required final pulumi.Input<int> executeTimeout,
+  required final pulumi.Input<bool> failTasksOnLobTruncation,
+  required final pulumi.Input<bool> heartbeatEnable,
+  required final pulumi.Input<int> heartbeatFrequency,
+  required final pulumi.Input<String> heartbeatSchema,
+  required final pulumi.Input<bool> mapBooleanAsBoolean,
+  required final pulumi.Input<bool> mapJsonbAsClob,
+  required final pulumi.Input<String> mapLongVarcharAs,
+  required final pulumi.Input<int> maxFileSize,
+  required final pulumi.Input<String> pluginName,
+  required final pulumi.Input<String> serviceAccessRoleArn,
+  required final pulumi.Input<String> slotName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'afterConnectScript': afterConnectScript,
@@ -85,26 +45,68 @@ class GetEndpointPostgresSetting {
     };
   }
 
-  factory GetEndpointPostgresSetting.fromMap(Map<String, dynamic> map) {
-    return GetEndpointPostgresSetting(
-      afterConnectScript: pulumi.Input.fromValue(map['afterConnectScript'] as String),
-      authenticationMethod: pulumi.Input.fromValue(map['authenticationMethod'] as String),
-      babelfishDatabaseName: pulumi.Input.fromValue(map['babelfishDatabaseName'] as String),
-      captureDdls: pulumi.Input.fromValue(map['captureDdls'] as bool),
-      databaseMode: pulumi.Input.fromValue(map['databaseMode'] as String),
-      ddlArtifactsSchema: pulumi.Input.fromValue(map['ddlArtifactsSchema'] as String),
-      executeTimeout: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['executeTimeout'])),
-      failTasksOnLobTruncation: pulumi.Input.fromValue(map['failTasksOnLobTruncation'] as bool),
-      heartbeatEnable: pulumi.Input.fromValue(map['heartbeatEnable'] as bool),
-      heartbeatFrequency: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['heartbeatFrequency'])),
-      heartbeatSchema: pulumi.Input.fromValue(map['heartbeatSchema'] as String),
-      mapBooleanAsBoolean: pulumi.Input.fromValue(map['mapBooleanAsBoolean'] as bool),
-      mapJsonbAsClob: pulumi.Input.fromValue(map['mapJsonbAsClob'] as bool),
-      mapLongVarcharAs: pulumi.Input.fromValue(map['mapLongVarcharAs'] as String),
-      maxFileSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxFileSize'])),
-      pluginName: pulumi.Input.fromValue(map['pluginName'] as String),
-      serviceAccessRoleArn: pulumi.Input.fromValue(map['serviceAccessRoleArn'] as String),
-      slotName: pulumi.Input.fromValue(map['slotName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      afterConnectScript: pulumi.decodeInput(
+        map['afterConnectScript'],
+        pulumi.decodeString,
+      ),
+      authenticationMethod: pulumi.decodeInput(
+        map['authenticationMethod'],
+        pulumi.decodeString,
+      ),
+      babelfishDatabaseName: pulumi.decodeInput(
+        map['babelfishDatabaseName'],
+        pulumi.decodeString,
+      ),
+      captureDdls: pulumi.decodeInput(map['captureDdls'], pulumi.decodeBool),
+      databaseMode: pulumi.decodeInput(
+        map['databaseMode'],
+        pulumi.decodeString,
+      ),
+      ddlArtifactsSchema: pulumi.decodeInput(
+        map['ddlArtifactsSchema'],
+        pulumi.decodeString,
+      ),
+      executeTimeout: pulumi.decodeInput(
+        map['executeTimeout'],
+        pulumi.decodeInt,
+      ),
+      failTasksOnLobTruncation: pulumi.decodeInput(
+        map['failTasksOnLobTruncation'],
+        pulumi.decodeBool,
+      ),
+      heartbeatEnable: pulumi.decodeInput(
+        map['heartbeatEnable'],
+        pulumi.decodeBool,
+      ),
+      heartbeatFrequency: pulumi.decodeInput(
+        map['heartbeatFrequency'],
+        pulumi.decodeInt,
+      ),
+      heartbeatSchema: pulumi.decodeInput(
+        map['heartbeatSchema'],
+        pulumi.decodeString,
+      ),
+      mapBooleanAsBoolean: pulumi.decodeInput(
+        map['mapBooleanAsBoolean'],
+        pulumi.decodeBool,
+      ),
+      mapJsonbAsClob: pulumi.decodeInput(
+        map['mapJsonbAsClob'],
+        pulumi.decodeBool,
+      ),
+      mapLongVarcharAs: pulumi.decodeInput(
+        map['mapLongVarcharAs'],
+        pulumi.decodeString,
+      ),
+      maxFileSize: pulumi.decodeInput(map['maxFileSize'], pulumi.decodeInt),
+      pluginName: pulumi.decodeInput(map['pluginName'], pulumi.decodeString),
+      serviceAccessRoleArn: pulumi.decodeInput(
+        map['serviceAccessRoleArn'],
+        pulumi.decodeString,
+      ),
+      slotName: pulumi.decodeInput(map['slotName'], pulumi.decodeString),
     );
   }
 }

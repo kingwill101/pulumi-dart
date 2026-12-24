@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApiSubscriptionKeyParameterNames {
+class const ApiSubscriptionKeyParameterNames({
   /// The name of the HTTP Header which should be used for the Subscription Key.
-  final pulumi.Input<String> header;
+  required final pulumi.Input<String> header,
+
   /// The name of the QueryString parameter which should be used for the Subscription Key.
-  final pulumi.Input<String> query;
-
-  /// Creates a new [ApiSubscriptionKeyParameterNames].
-  /// [header] The name of the HTTP Header which should be used for the Subscription Key.
-  /// [query] The name of the QueryString parameter which should be used for the Subscription Key.
-  const ApiSubscriptionKeyParameterNames({
-    required this.header,
-    required this.query,
-  });
-
+  required final pulumi.Input<String> query,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'header': header,
-      'query': query,
-    };
+    return <String, dynamic>{'header': header, 'query': query};
   }
 
-  factory ApiSubscriptionKeyParameterNames.fromMap(Map<String, dynamic> map) {
-    return ApiSubscriptionKeyParameterNames(
-      header: pulumi.Input.fromValue(map['header'] as String),
-      query: pulumi.Input.fromValue(map['query'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      header: pulumi.decodeInput(map['header'], pulumi.decodeString),
+      query: pulumi.decodeInput(map['query'], pulumi.decodeString),
     );
   }
 }

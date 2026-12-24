@@ -1,20 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_connection_type.dart';
 import 'integration_passthrough_behavior.dart';
 import 'integration_type.dart';
 
-class Target {
+class const Target({
   /// The (id) of the VpcLink used for the integration when connectionType=VPC_LINK and undefined,
   /// otherwise.
-  final pulumi.Input<String>? connectionId;
+  final pulumi.Input<String?>? connectionId,
+
   /// The type of the network connection to the integration endpoint. The valid value is `INTERNET`
   /// for connections through the public routable internet or `VPC_LINK` for private connections
   /// between API Gateway and a network load balancer in a VPC. The default value is `INTERNET`.
-  final pulumi.Input<IntegrationConnectionType>? connectionType;
+  final pulumi.Input<IntegrationConnectionType?>? connectionType,
+
   /// Specifies the integration's HTTP method type.  Currently, the only supported type is 'ANY'.
-  final pulumi.Input<String>? httpMethod;
+  final pulumi.Input<String?>? httpMethod,
+
   /// Specifies how the method request body of an unmapped content type will be passed through the
   /// integration request to the back end without transformation.
   ///
@@ -35,7 +39,8 @@ class Target {
   /// integration request.
   ///
   /// Defaults to `WHEN_NO_MATCH` if unspecified.
-  final pulumi.Input<IntegrationPassthroughBehavior>? passthroughBehaviour;
+  final pulumi.Input<IntegrationPassthroughBehavior?>? passthroughBehaviour,
+
   /// Specifies an API method integration type. The valid value is one of the following:
   ///
   /// * `aws`: for integrating the API method request with an AWS service action, including the Lambda
@@ -56,7 +61,8 @@ class Target {
   ///
   /// * `mock`: for integrating the API method request with API Gateway as a "loop-back" endpoint
   /// without invoking any backend.
-  final pulumi.Input<IntegrationType> type;
+  required final pulumi.Input<IntegrationType> type,
+
   /// Specifies Uniform Resource Identifier (URI) of the integration endpoint.
   ///
   /// For HTTP or HTTP_PROXY integrations, the URI must be a fully formed, encoded HTTP(S) URL
@@ -76,43 +82,50 @@ class Target {
   /// example, for integration with the S3 API of GetObject, the uri can be either
   /// arn:aws:apigateway:us-west-2:s3:action/GetObject&Bucket={bucket}&Key={key} or
   /// arn:aws:apigateway:us-west-2:s3:path/{bucket}/{key}.
-  final pulumi.Input<String>? uri;
-
-  /// Creates a new [Target].
-  /// [connectionId] The (id) of the VpcLink used for the integration when connectionType=VPC_LINK and undefined,
-  /// [connectionType] The type of the network connection to the integration endpoint. The valid value is `INTERNET`
-  /// [httpMethod] Specifies the integration's HTTP method type.  Currently, the only supported type is 'ANY'.
-  /// [passthroughBehaviour] Specifies how the method request body of an unmapped content type will be passed through the
-  /// [type] Specifies an API method integration type. The valid value is one of the following:
-  /// [uri] Specifies Uniform Resource Identifier (URI) of the integration endpoint.
-  const Target({
-    this.connectionId,
-    this.connectionType,
-    this.httpMethod,
-    this.passthroughBehaviour,
-    required this.type,
-    this.uri,
-  });
-
+  final pulumi.Input<String?>? uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionId': ?connectionId,
-      'connectionType': ?pulumi.Input.mapOptionalInputValue<IntegrationConnectionType, String>(connectionType, (value) => value.wireValue),
+      'connectionType':
+          ?pulumi.Input.mapOptionalInputValue<
+            IntegrationConnectionType,
+            String
+          >(connectionType, (value) => value.wireValue),
       'httpMethod': ?httpMethod,
-      'passthroughBehaviour': ?pulumi.Input.mapOptionalInputValue<IntegrationPassthroughBehavior, String>(passthroughBehaviour, (value) => value.wireValue),
-      'type': pulumi.Input.mapInputValue<IntegrationType, String>(type, (value) => value.wireValue),
+      'passthroughBehaviour':
+          ?pulumi.Input.mapOptionalInputValue<
+            IntegrationPassthroughBehavior,
+            String
+          >(passthroughBehaviour, (value) => value.wireValue),
+      'type': pulumi.Input.mapInputValue<IntegrationType, String>(
+        type,
+        (value) => value.wireValue,
+      ),
       'uri': ?uri,
     };
   }
 
-  factory Target.fromMap(Map<String, dynamic> map) {
-    return Target(
-      connectionId: (() { final guardedValue = map['connectionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      connectionType: (() { final guardedValue = map['connectionType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IntegrationConnectionType.fromValue(guardedValue as String)); })(),
-      httpMethod: (() { final guardedValue = map['httpMethod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      passthroughBehaviour: (() { final guardedValue = map['passthroughBehaviour']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IntegrationPassthroughBehavior.fromValue(guardedValue as String)); })(),
-      type: pulumi.Input.fromValue(IntegrationType.fromValue(map['type']! as String)),
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionId: pulumi.decodeOptionalInput(
+        map['connectionId'],
+        pulumi.decodeString,
+      ),
+      connectionType: pulumi.decodeEnumOptionalInput(
+        map['connectionType'],
+        IntegrationConnectionType.fromValue,
+      ),
+      httpMethod: pulumi.decodeOptionalInput(
+        map['httpMethod'],
+        pulumi.decodeString,
+      ),
+      passthroughBehaviour: pulumi.decodeEnumOptionalInput(
+        map['passthroughBehaviour'],
+        IntegrationPassthroughBehavior.fromValue,
+      ),
+      type: pulumi.decodeEnumInput(map['type'], IntegrationType.fromValue),
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
     );
   }
 }

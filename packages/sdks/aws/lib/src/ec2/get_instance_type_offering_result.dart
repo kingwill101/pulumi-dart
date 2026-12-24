@@ -1,42 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_instance_type_offering_filter.dart';
 
 /// Result data returned by getInstanceTypeOffering.
-class GetInstanceTypeOfferingResult {
-  final List<GetInstanceTypeOfferingFilter>? filters;
+class const GetInstanceTypeOfferingResult({
+  final List<GetInstanceTypeOfferingFilter>? filters,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// EC2 Instance Type.
-  final String? instanceType;
+  final String? instanceType,
+
   /// Identifier for the location.
-  final String? location;
-  final String? locationType;
-  final List<String>? preferredInstanceTypes;
-  final String? region;
-
-  /// Creates a new [GetInstanceTypeOfferingResult].
-  /// [filters] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [instanceType] EC2 Instance Type.
-  /// [location] Identifier for the location.
-  /// [locationType] Optional.
-  /// [preferredInstanceTypes] Optional.
-  /// [region] Optional.
-  const GetInstanceTypeOfferingResult({
-    this.filters,
-    this.id,
-    this.instanceType,
-    this.location,
-    this.locationType,
-    this.preferredInstanceTypes,
-    this.region,
-  });
-
+  final String? location,
+  final String? locationType,
+  final List<String>? preferredInstanceTypes,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'filters': ?(() { final guardedValue = filters; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetInstanceTypeOfferingFilter, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'filters': ?switch (filters) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetInstanceTypeOfferingFilter,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'instanceType': ?instanceType,
       'location': ?location,
@@ -46,15 +39,30 @@ class GetInstanceTypeOfferingResult {
     };
   }
 
-  factory GetInstanceTypeOfferingResult.fromMap(Map<String, dynamic> map) {
-    return GetInstanceTypeOfferingResult(
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetInstanceTypeOfferingFilter>(guardedValue, (value) => GetInstanceTypeOfferingFilter.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      instanceType: (() { final guardedValue = map['instanceType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      locationType: (() { final guardedValue = map['locationType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      preferredInstanceTypes: (() { final guardedValue = map['preferredInstanceTypes']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filters: pulumi.decodeOptional(
+        map['filters'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetInstanceTypeOfferingFilter.fromMap,
+        ),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      instanceType: pulumi.decodeOptional(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      locationType: pulumi.decodeOptional(
+        map['locationType'],
+        pulumi.decodeString,
+      ),
+      preferredInstanceTypes: pulumi.decodeOptional(
+        map['preferredInstanceTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

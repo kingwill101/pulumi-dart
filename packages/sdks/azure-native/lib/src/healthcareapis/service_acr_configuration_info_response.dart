@@ -1,34 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_oci_artifact_entry_response.dart';
 
 /// Azure container registry configuration information
-class ServiceAcrConfigurationInfoResponse {
+class const ServiceAcrConfigurationInfoResponse({
   /// The list of the ACR login servers.
-  final pulumi.Input<List<String>?>? loginServers;
+  final pulumi.Input<List<String>?>? loginServers,
+
   /// The list of Open Container Initiative (OCI) artifacts.
-  final pulumi.Input<List<ServiceOciArtifactEntryResponse>?>? ociArtifacts;
-
-  /// Creates a new [ServiceAcrConfigurationInfoResponse].
-  /// [loginServers] The list of the ACR login servers.
-  /// [ociArtifacts] The list of Open Container Initiative (OCI) artifacts.
-  const ServiceAcrConfigurationInfoResponse({
-    this.loginServers,
-    this.ociArtifacts,
-  });
-
+  final pulumi.Input<List<ServiceOciArtifactEntryResponse>?>? ociArtifacts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'loginServers': ?loginServers,
-      'ociArtifacts': ?pulumi.Input.mapOptionalInputValue<List<ServiceOciArtifactEntryResponse>, List<Map<String, dynamic>>>(ociArtifacts, (value) => pulumi.Input.encodeList<ServiceOciArtifactEntryResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'ociArtifacts':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ServiceOciArtifactEntryResponse>,
+            List<Map<String, dynamic>>
+          >(
+            ociArtifacts,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ServiceOciArtifactEntryResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory ServiceAcrConfigurationInfoResponse.fromMap(Map<String, dynamic> map) {
-    return ServiceAcrConfigurationInfoResponse(
-      loginServers: (() { final guardedValue = map['loginServers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ociArtifacts: (() { final guardedValue = map['ociArtifacts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ServiceOciArtifactEntryResponse>(guardedValue, (value) => ServiceOciArtifactEntryResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      loginServers: pulumi.decodeOptionalInput(
+        map['loginServers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ociArtifacts: pulumi.decodeOptionalInput(
+        map['ociArtifacts'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ServiceOciArtifactEntryResponse.fromMap,
+        ),
+      ),
     );
   }
 }

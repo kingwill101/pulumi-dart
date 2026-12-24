@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The name of the signature template that contains default UEFI keys.
-enum UefiSignatureTemplateName implements pulumi.PulumiEnum<String> {
+enum UefiSignatureTemplateName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   noSignatureTemplate("NoSignatureTemplate"),
-  microsoftUefiCertificateAuthorityTemplate("MicrosoftUefiCertificateAuthorityTemplate"),
+  microsoftUefiCertificateAuthorityTemplate(
+    "MicrosoftUefiCertificateAuthorityTemplate",
+  ),
   microsoftWindowsTemplate("MicrosoftWindowsTemplate");
 
-  const UefiSignatureTemplateName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static UefiSignatureTemplateName fromValue(String value) {
-    for (final item in UefiSignatureTemplateName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown UefiSignatureTemplateName value: $value');
-  }
+  static UefiSignatureTemplateName fromValue(String value) => switch (value) {
+    "NoSignatureTemplate" => .noSignatureTemplate,
+    "MicrosoftUefiCertificateAuthorityTemplate" =>
+      .microsoftUefiCertificateAuthorityTemplate,
+    "MicrosoftWindowsTemplate" => .microsoftWindowsTemplate,
+    _ => throw ArgumentError('Unknown UefiSignatureTemplateName value: $value'),
+  };
 }

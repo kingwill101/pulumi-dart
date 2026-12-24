@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Network Interface model
-class NetworkInterfaces {
+class const NetworkInterfaces({
   /// Gets or sets the ipv4 address type.
-  final pulumi.Input<dynamic>? ipv4AddressType;
+  final pulumi.Input<dynamic>? ipv4AddressType,
+
   /// Gets or sets the ipv6 address type.
-  final pulumi.Input<dynamic>? ipv6AddressType;
+  final pulumi.Input<dynamic>? ipv6AddressType,
+
   /// Gets or sets the nic MAC address.
-  final pulumi.Input<String?>? macAddress;
+  final pulumi.Input<String?>? macAddress,
+
   /// Gets or sets the mac address type.
-  final pulumi.Input<dynamic>? macAddressType;
+  final pulumi.Input<dynamic>? macAddressType,
+
   /// Gets or sets the name of the network interface.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Gets or sets the nic id.
-  final pulumi.Input<String?>? nicId;
+  final pulumi.Input<String?>? nicId,
+
   /// Gets or sets the ARM Id of the Microsoft.ScVmm/virtualNetwork resource to connect the nic.
-  final pulumi.Input<String?>? virtualNetworkId;
-
-  /// Creates a new [NetworkInterfaces].
-  /// [ipv4AddressType] Gets or sets the ipv4 address type.
-  /// [ipv6AddressType] Gets or sets the ipv6 address type.
-  /// [macAddress] Gets or sets the nic MAC address.
-  /// [macAddressType] Gets or sets the mac address type.
-  /// [name] Gets or sets the name of the network interface.
-  /// [nicId] Gets or sets the nic id.
-  /// [virtualNetworkId] Gets or sets the ARM Id of the Microsoft.ScVmm/virtualNetwork resource to connect the nic.
-  const NetworkInterfaces({
-    this.ipv4AddressType,
-    this.ipv6AddressType,
-    this.macAddress,
-    this.macAddressType,
-    this.name,
-    this.nicId,
-    this.virtualNetworkId,
-  });
-
+  final pulumi.Input<String?>? virtualNetworkId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipv4AddressType': ?ipv4AddressType,
@@ -49,15 +37,30 @@ class NetworkInterfaces {
     };
   }
 
-  factory NetworkInterfaces.fromMap(Map<String, dynamic> map) {
-    return NetworkInterfaces(
-      ipv4AddressType: (() { final guardedValue = map['ipv4AddressType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      ipv6AddressType: (() { final guardedValue = map['ipv6AddressType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      macAddress: (() { final guardedValue = map['macAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      macAddressType: (() { final guardedValue = map['macAddressType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nicId: (() { final guardedValue = map['nicId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      virtualNetworkId: (() { final guardedValue = map['virtualNetworkId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipv4AddressType: pulumi.decodeOptionalInput(
+        map['ipv4AddressType'],
+        (value) => value,
+      ),
+      ipv6AddressType: pulumi.decodeOptionalInput(
+        map['ipv6AddressType'],
+        (value) => value,
+      ),
+      macAddress: pulumi.decodeOptionalInput(
+        map['macAddress'],
+        pulumi.decodeString,
+      ),
+      macAddressType: pulumi.decodeOptionalInput(
+        map['macAddressType'],
+        (value) => value,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      nicId: pulumi.decodeOptionalInput(map['nicId'], pulumi.decodeString),
+      virtualNetworkId: pulumi.decodeOptionalInput(
+        map['virtualNetworkId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

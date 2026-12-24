@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The state of the event streaming service
-enum EventStreamingState implements pulumi.PulumiEnum<String> {
+enum EventStreamingState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   disabled("Disabled"),
   enabled("Enabled");
 
-  const EventStreamingState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EventStreamingState fromValue(String value) {
-    for (final item in EventStreamingState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EventStreamingState value: $value');
-  }
+  static EventStreamingState fromValue(String value) => switch (value) {
+    "Disabled" => .disabled,
+    "Enabled" => .enabled,
+    _ => throw ArgumentError('Unknown EventStreamingState value: $value'),
+  };
 }

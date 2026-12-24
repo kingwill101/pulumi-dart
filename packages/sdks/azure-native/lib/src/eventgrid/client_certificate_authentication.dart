@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The certificate authentication properties for the client.
-class ClientCertificateAuthentication {
+class const ClientCertificateAuthentication({
   /// The list of thumbprints that are allowed during client authentication. This property is required only if the validationScheme is 'ThumbprintMatch'.
-  final pulumi.Input<List<String>?>? allowedThumbprints;
+  final pulumi.Input<List<String>?>? allowedThumbprints,
+
   /// The validation scheme used to authenticate the client. Default value is SubjectMatchesAuthenticationName.
-  final pulumi.Input<dynamic>? validationScheme;
-
-  /// Creates a new [ClientCertificateAuthentication].
-  /// [allowedThumbprints] The list of thumbprints that are allowed during client authentication. This property is required only if the validationScheme is 'ThumbprintMatch'.
-  /// [validationScheme] The validation scheme used to authenticate the client. Default value is SubjectMatchesAuthenticationName.
-  const ClientCertificateAuthentication({
-    this.allowedThumbprints,
-    this.validationScheme,
-  });
-
+  final pulumi.Input<dynamic>? validationScheme,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedThumbprints': ?allowedThumbprints,
@@ -24,10 +17,16 @@ class ClientCertificateAuthentication {
     };
   }
 
-  factory ClientCertificateAuthentication.fromMap(Map<String, dynamic> map) {
-    return ClientCertificateAuthentication(
-      allowedThumbprints: (() { final guardedValue = map['allowedThumbprints']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      validationScheme: (() { final guardedValue = map['validationScheme']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedThumbprints: pulumi.decodeOptionalInput(
+        map['allowedThumbprints'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      validationScheme: pulumi.decodeOptionalInput(
+        map['validationScheme'],
+        (value) => value,
+      ),
     );
   }
 }

@@ -1,35 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'akri_connector_template_helm_configuration_settings_response.dart';
 
 /// AkriConnectorTemplateHelmConfiguration properties.
-class AkriConnectorTemplateHelmConfigurationResponse {
+class const AkriConnectorTemplateHelmConfigurationResponse({
   /// The Helm configuration settings.
-  final pulumi.Input<AkriConnectorTemplateHelmConfigurationSettingsResponse> helmConfigurationSettings;
+  required final pulumi.Input<
+    AkriConnectorTemplateHelmConfigurationSettingsResponse
+  >
+  helmConfigurationSettings,
+
   /// Runtime configuration types.
   /// Expected value is 'HelmConfiguration'.
-  final pulumi.Input<String> runtimeConfigurationType;
-
-  /// Creates a new [AkriConnectorTemplateHelmConfigurationResponse].
-  /// [helmConfigurationSettings] The Helm configuration settings.
-  /// [runtimeConfigurationType] Runtime configuration types.
-  const AkriConnectorTemplateHelmConfigurationResponse({
-    required this.helmConfigurationSettings,
-    required this.runtimeConfigurationType,
-  });
-
+  required final pulumi.Input<String> runtimeConfigurationType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'helmConfigurationSettings': pulumi.Input.mapInputValue<AkriConnectorTemplateHelmConfigurationSettingsResponse, Map<String, dynamic>>(helmConfigurationSettings, (value) => value.toMap()),
+      'helmConfigurationSettings':
+          pulumi.Input.mapInputValue<
+            AkriConnectorTemplateHelmConfigurationSettingsResponse,
+            Map<String, dynamic>
+          >(helmConfigurationSettings, (value) => value.toMap()),
       'runtimeConfigurationType': runtimeConfigurationType,
     };
   }
 
-  factory AkriConnectorTemplateHelmConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return AkriConnectorTemplateHelmConfigurationResponse(
-      helmConfigurationSettings: pulumi.Input.fromValue(AkriConnectorTemplateHelmConfigurationSettingsResponse.fromMap((map['helmConfigurationSettings']! as Map).cast<String, dynamic>())),
-      runtimeConfigurationType: pulumi.Input.fromValue(map['runtimeConfigurationType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      helmConfigurationSettings: pulumi.decodeObjectInput(
+        map['helmConfigurationSettings'],
+        AkriConnectorTemplateHelmConfigurationSettingsResponse.fromMap,
+      ),
+      runtimeConfigurationType: pulumi.decodeInput(
+        map['runtimeConfigurationType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

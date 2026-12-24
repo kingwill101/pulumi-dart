@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scheduled_query_args.dart';
 import 'scheduled_query_error_report_configuration.dart';
 import 'scheduled_query_last_run_summary.dart';
@@ -2125,42 +2126,65 @@ import 'scheduled_query_timeouts.dart';
 class ScheduledQuery extends pulumi.CustomResource {
   /// ARN of the Scheduled Query.
   late final pulumi.Output<String> arn;
+
   /// Creation time for the scheduled query.
   late final pulumi.Output<String> creationTime;
+
   /// Configuration block for error reporting configuration. See below.
-  late final pulumi.Output<ScheduledQueryErrorReportConfiguration> errorReportConfiguration;
+  late final pulumi.Output<ScheduledQueryErrorReportConfiguration>
+  errorReportConfiguration;
+
   /// ARN for the IAM role that Timestream will assume when running the scheduled query.
   late final pulumi.Output<String> executionRoleArn;
+
   /// Amazon KMS key used to encrypt the scheduled query resource, at-rest. If not specified, the scheduled query resource will be encrypted with a Timestream owned Amazon KMS key. To specify a KMS key, use the key ID, key ARN, alias name, or alias ARN. When using an alias name, prefix the name with "alias/". If `errorReportConfiguration` uses `SSE_KMS` as the encryption type, the same `kmsKeyId` is used to encrypt the error report at rest.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// Runtime summary for the last scheduled query run. See `lastRunSummary` Block for details.
-  late final pulumi.Output<List<ScheduledQueryLastRunSummary>?> lastRunSummaries;
+  late final pulumi.Output<List<ScheduledQueryLastRunSummary>?>
+  lastRunSummaries;
+
   /// Name of the scheduled query.
   late final pulumi.Output<String> name;
+
   /// Next time the scheduled query is scheduled to run.
   late final pulumi.Output<String> nextInvocationTime;
+
   /// Configuration block for notification configuration for a scheduled query. A notification is sent by Timestream when a scheduled query is created, its state is updated, or when it is deleted. See below.
-  late final pulumi.Output<ScheduledQueryNotificationConfiguration> notificationConfiguration;
+  late final pulumi.Output<ScheduledQueryNotificationConfiguration>
+  notificationConfiguration;
+
   /// Last time the scheduled query was run.
   late final pulumi.Output<String> previousInvocationTime;
+
   /// Query string to run. Parameter names can be specified in the query string using the `@` character followed by an identifier. The named parameter `@scheduled_runtime` is reserved and can be used in the query to get the time at which the query is scheduled to run. The timestamp calculated according to the `scheduleConfiguration` parameter, will be the value of `@scheduled_runtime` parameter for each query run. For example, consider an instance of a scheduled query executing on 2021-12-01 00:00:00. For this instance, the `@scheduled_runtime` parameter is initialized to the timestamp 2021-12-01 00:00:00 when invoking the query.
   late final pulumi.Output<String> queryString;
+
   /// Runtime summary for the last five failed scheduled query runs. See `recentlyFailedRuns` Block for details.
-  late final pulumi.Output<List<ScheduledQueryRecentlyFailedRun>?> recentlyFailedRuns;
+  late final pulumi.Output<List<ScheduledQueryRecentlyFailedRun>?>
+  recentlyFailedRuns;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration block for schedule configuration for the query. See below.
-  late final pulumi.Output<ScheduledQueryScheduleConfiguration> scheduleConfiguration;
+  late final pulumi.Output<ScheduledQueryScheduleConfiguration>
+  scheduleConfiguration;
+
   /// State of the scheduled query, either `ENABLED` or `DISABLED`.
   late final pulumi.Output<String> state;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration block for writing the result of a query. See below.
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<ScheduledQueryTargetConfiguration> targetConfiguration;
+  late final pulumi.Output<ScheduledQueryTargetConfiguration>
+  targetConfiguration;
   late final pulumi.Output<ScheduledQueryTimeouts?> timeouts;
 
   /// Creates a new [ScheduledQuery].
@@ -2172,30 +2196,90 @@ class ScheduledQuery extends pulumi.CustomResource {
     ScheduledQueryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:timestreamquery/scheduledQuery:ScheduledQuery',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:timestreamquery/scheduledQuery:ScheduledQuery',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
-    errorReportConfiguration = registerOutput<ScheduledQueryErrorReportConfiguration>('errorReportConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledQueryErrorReportConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    errorReportConfiguration =
+        registerOutput<ScheduledQueryErrorReportConfiguration>(
+          'errorReportConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ScheduledQueryErrorReportConfiguration.fromMap,
+          ),
+        );
     executionRoleArn = registerOutput<String>('executionRoleArn');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    lastRunSummaries = registerOutput<List<ScheduledQueryLastRunSummary>?>('lastRunSummaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScheduledQueryLastRunSummary>(guardedValue, (value) => ScheduledQueryLastRunSummary.fromMap((value as Map).cast<String, dynamic>())); });
+    lastRunSummaries = registerOutput<List<ScheduledQueryLastRunSummary>?>(
+      'lastRunSummaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ScheduledQueryLastRunSummary.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     nextInvocationTime = registerOutput<String>('nextInvocationTime');
-    notificationConfiguration = registerOutput<ScheduledQueryNotificationConfiguration>('notificationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledQueryNotificationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    notificationConfiguration =
+        registerOutput<ScheduledQueryNotificationConfiguration>(
+          'notificationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ScheduledQueryNotificationConfiguration.fromMap,
+          ),
+        );
     previousInvocationTime = registerOutput<String>('previousInvocationTime');
     queryString = registerOutput<String>('queryString');
-    recentlyFailedRuns = registerOutput<List<ScheduledQueryRecentlyFailedRun>?>('recentlyFailedRuns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScheduledQueryRecentlyFailedRun>(guardedValue, (value) => ScheduledQueryRecentlyFailedRun.fromMap((value as Map).cast<String, dynamic>())); });
+    recentlyFailedRuns = registerOutput<List<ScheduledQueryRecentlyFailedRun>?>(
+      'recentlyFailedRuns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ScheduledQueryRecentlyFailedRun.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    scheduleConfiguration = registerOutput<ScheduledQueryScheduleConfiguration>('scheduleConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledQueryScheduleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleConfiguration = registerOutput<ScheduledQueryScheduleConfiguration>(
+      'scheduleConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScheduledQueryScheduleConfiguration.fromMap,
+      ),
+    );
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetConfiguration = registerOutput<ScheduledQueryTargetConfiguration>('targetConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledQueryTargetConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<ScheduledQueryTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledQueryTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetConfiguration = registerOutput<ScheduledQueryTargetConfiguration>(
+      'targetConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScheduledQueryTargetConfiguration.fromMap,
+      ),
+    );
+    timeouts = registerOutput<ScheduledQueryTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScheduledQueryTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [ScheduledQuery] resource's state with the given [name] and [id].
@@ -2217,30 +2301,90 @@ class ScheduledQuery extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:timestreamquery/scheduledQuery:ScheduledQuery',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:timestreamquery/scheduledQuery:ScheduledQuery',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
-    errorReportConfiguration = registerOutput<ScheduledQueryErrorReportConfiguration>('errorReportConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledQueryErrorReportConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    errorReportConfiguration =
+        registerOutput<ScheduledQueryErrorReportConfiguration>(
+          'errorReportConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ScheduledQueryErrorReportConfiguration.fromMap,
+          ),
+        );
     executionRoleArn = registerOutput<String>('executionRoleArn');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    lastRunSummaries = registerOutput<List<ScheduledQueryLastRunSummary>?>('lastRunSummaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScheduledQueryLastRunSummary>(guardedValue, (value) => ScheduledQueryLastRunSummary.fromMap((value as Map).cast<String, dynamic>())); });
+    lastRunSummaries = registerOutput<List<ScheduledQueryLastRunSummary>?>(
+      'lastRunSummaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ScheduledQueryLastRunSummary.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     nextInvocationTime = registerOutput<String>('nextInvocationTime');
-    notificationConfiguration = registerOutput<ScheduledQueryNotificationConfiguration>('notificationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledQueryNotificationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    notificationConfiguration =
+        registerOutput<ScheduledQueryNotificationConfiguration>(
+          'notificationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ScheduledQueryNotificationConfiguration.fromMap,
+          ),
+        );
     previousInvocationTime = registerOutput<String>('previousInvocationTime');
     queryString = registerOutput<String>('queryString');
-    recentlyFailedRuns = registerOutput<List<ScheduledQueryRecentlyFailedRun>?>('recentlyFailedRuns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScheduledQueryRecentlyFailedRun>(guardedValue, (value) => ScheduledQueryRecentlyFailedRun.fromMap((value as Map).cast<String, dynamic>())); });
+    recentlyFailedRuns = registerOutput<List<ScheduledQueryRecentlyFailedRun>?>(
+      'recentlyFailedRuns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ScheduledQueryRecentlyFailedRun.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    scheduleConfiguration = registerOutput<ScheduledQueryScheduleConfiguration>('scheduleConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledQueryScheduleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleConfiguration = registerOutput<ScheduledQueryScheduleConfiguration>(
+      'scheduleConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScheduledQueryScheduleConfiguration.fromMap,
+      ),
+    );
     this.state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetConfiguration = registerOutput<ScheduledQueryTargetConfiguration>('targetConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledQueryTargetConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<ScheduledQueryTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledQueryTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetConfiguration = registerOutput<ScheduledQueryTargetConfiguration>(
+      'targetConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScheduledQueryTargetConfiguration.fromMap,
+      ),
+    );
+    timeouts = registerOutput<ScheduledQueryTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScheduledQueryTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ScheduledQuery] resource.
@@ -2254,22 +2398,82 @@ class ScheduledQuery extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
-    errorReportConfiguration = registerOutput<ScheduledQueryErrorReportConfiguration>('errorReportConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledQueryErrorReportConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    errorReportConfiguration =
+        registerOutput<ScheduledQueryErrorReportConfiguration>(
+          'errorReportConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ScheduledQueryErrorReportConfiguration.fromMap,
+          ),
+        );
     executionRoleArn = registerOutput<String>('executionRoleArn');
     kmsKeyId = registerOutput<String?>('kmsKeyId');
-    lastRunSummaries = registerOutput<List<ScheduledQueryLastRunSummary>?>('lastRunSummaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScheduledQueryLastRunSummary>(guardedValue, (value) => ScheduledQueryLastRunSummary.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    lastRunSummaries = registerOutput<List<ScheduledQueryLastRunSummary>?>(
+      'lastRunSummaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ScheduledQueryLastRunSummary.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
     nextInvocationTime = registerOutput<String>('nextInvocationTime');
-    notificationConfiguration = registerOutput<ScheduledQueryNotificationConfiguration>('notificationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledQueryNotificationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    notificationConfiguration =
+        registerOutput<ScheduledQueryNotificationConfiguration>(
+          'notificationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ScheduledQueryNotificationConfiguration.fromMap,
+          ),
+        );
     previousInvocationTime = registerOutput<String>('previousInvocationTime');
     queryString = registerOutput<String>('queryString');
-    recentlyFailedRuns = registerOutput<List<ScheduledQueryRecentlyFailedRun>?>('recentlyFailedRuns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScheduledQueryRecentlyFailedRun>(guardedValue, (value) => ScheduledQueryRecentlyFailedRun.fromMap((value as Map).cast<String, dynamic>())); });
+    recentlyFailedRuns = registerOutput<List<ScheduledQueryRecentlyFailedRun>?>(
+      'recentlyFailedRuns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ScheduledQueryRecentlyFailedRun.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
-    scheduleConfiguration = registerOutput<ScheduledQueryScheduleConfiguration>('scheduleConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledQueryScheduleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scheduleConfiguration = registerOutput<ScheduledQueryScheduleConfiguration>(
+      'scheduleConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScheduledQueryScheduleConfiguration.fromMap,
+      ),
+    );
     state = registerOutput<String>('state');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetConfiguration = registerOutput<ScheduledQueryTargetConfiguration>('targetConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledQueryTargetConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<ScheduledQueryTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScheduledQueryTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetConfiguration = registerOutput<ScheduledQueryTargetConfiguration>(
+      'targetConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ScheduledQueryTargetConfiguration.fromMap,
+      ),
+    );
+    timeouts = registerOutput<ScheduledQueryTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScheduledQueryTimeouts.fromMap),
+    );
   }
 }

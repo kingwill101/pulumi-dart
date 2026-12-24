@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StreamRuleSetObjectFilterSourceObjectIdentifierOracleIdentifier {
+class const StreamRuleSetObjectFilterSourceObjectIdentifierOracleIdentifier({
   /// The schema name.
-  final pulumi.Input<String> schema;
+  required final pulumi.Input<String> schema,
+
   /// The table name.
-  final pulumi.Input<String> table;
-
-  /// Creates a new [StreamRuleSetObjectFilterSourceObjectIdentifierOracleIdentifier].
-  /// [schema] The schema name.
-  /// [table] The table name.
-  const StreamRuleSetObjectFilterSourceObjectIdentifierOracleIdentifier({
-    required this.schema,
-    required this.table,
-  });
-
+  required final pulumi.Input<String> table,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'schema': schema,
-      'table': table,
-    };
+    return <String, dynamic>{'schema': schema, 'table': table};
   }
 
-  factory StreamRuleSetObjectFilterSourceObjectIdentifierOracleIdentifier.fromMap(Map<String, dynamic> map) {
-    return StreamRuleSetObjectFilterSourceObjectIdentifierOracleIdentifier(
-      schema: pulumi.Input.fromValue(map['schema'] as String),
-      table: pulumi.Input.fromValue(map['table'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      schema: pulumi.decodeInput(map['schema'], pulumi.decodeString),
+      table: pulumi.decodeInput(map['table'], pulumi.decodeString),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes information on user who created this ComputeInstance.
-class ComputeInstanceCreatedByResponse {
+class const ComputeInstanceCreatedByResponse({
   /// Uniquely identifies the user within his/her organization.
-  final pulumi.Input<String> userId;
+  required final pulumi.Input<String> userId,
+
   /// Name of the user.
-  final pulumi.Input<String> userName;
+  required final pulumi.Input<String> userName,
+
   /// Uniquely identifies user' Azure Active Directory organization.
-  final pulumi.Input<String> userOrgId;
-
-  /// Creates a new [ComputeInstanceCreatedByResponse].
-  /// [userId] Uniquely identifies the user within his/her organization.
-  /// [userName] Name of the user.
-  /// [userOrgId] Uniquely identifies user' Azure Active Directory organization.
-  const ComputeInstanceCreatedByResponse({
-    required this.userId,
-    required this.userName,
-    required this.userOrgId,
-  });
-
+  required final pulumi.Input<String> userOrgId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'userId': userId,
@@ -29,11 +21,11 @@ class ComputeInstanceCreatedByResponse {
     };
   }
 
-  factory ComputeInstanceCreatedByResponse.fromMap(Map<String, dynamic> map) {
-    return ComputeInstanceCreatedByResponse(
-      userId: pulumi.Input.fromValue(map['userId'] as String),
-      userName: pulumi.Input.fromValue(map['userName'] as String),
-      userOrgId: pulumi.Input.fromValue(map['userOrgId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      userId: pulumi.decodeInput(map['userId'], pulumi.decodeString),
+      userName: pulumi.decodeInput(map['userName'], pulumi.decodeString),
+      userOrgId: pulumi.decodeInput(map['userOrgId'], pulumi.decodeString),
     );
   }
 }

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Information about a domain controller in the AD domain.
-class ActiveDirectoryDomainController {
+class const ActiveDirectoryDomainController({
   /// Fully-qualified domain name of a domain controller in the AD domain.
-  final pulumi.Input<String> hostname;
-
-  /// Creates a new [ActiveDirectoryDomainController].
-  /// [hostname] Fully-qualified domain name of a domain controller in the AD domain.
-  const ActiveDirectoryDomainController({
-    required this.hostname,
-  });
-
+  required final pulumi.Input<String> hostname,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'hostname': hostname,
-    };
+    return <String, dynamic>{'hostname': hostname};
   }
 
-  factory ActiveDirectoryDomainController.fromMap(Map<String, dynamic> map) {
-    return ActiveDirectoryDomainController(
-      hostname: pulumi.Input.fromValue(map['hostname'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostname: pulumi.decodeInput(map['hostname'], pulumi.decodeString),
     );
   }
 }

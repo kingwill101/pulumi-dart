@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessGrantGrantee {
+class const AccessGrantGrantee({
   /// Grantee identifier.
-  final pulumi.Input<String> granteeIdentifier;
+  required final pulumi.Input<String> granteeIdentifier,
+
   /// Grantee types. Valid values: `DIRECTORY_USER`, `DIRECTORY_GROUP`, `IAM`.
-  final pulumi.Input<String> granteeType;
-
-  /// Creates a new [AccessGrantGrantee].
-  /// [granteeIdentifier] Grantee identifier.
-  /// [granteeType] Grantee types. Valid values: `DIRECTORY_USER`, `DIRECTORY_GROUP`, `IAM`.
-  const AccessGrantGrantee({
-    required this.granteeIdentifier,
-    required this.granteeType,
-  });
-
+  required final pulumi.Input<String> granteeType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'granteeIdentifier': granteeIdentifier,
@@ -23,10 +16,13 @@ class AccessGrantGrantee {
     };
   }
 
-  factory AccessGrantGrantee.fromMap(Map<String, dynamic> map) {
-    return AccessGrantGrantee(
-      granteeIdentifier: pulumi.Input.fromValue(map['granteeIdentifier'] as String),
-      granteeType: pulumi.Input.fromValue(map['granteeType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      granteeIdentifier: pulumi.decodeInput(
+        map['granteeIdentifier'],
+        pulumi.decodeString,
+      ),
+      granteeType: pulumi.decodeInput(map['granteeType'], pulumi.decodeString),
     );
   }
 }

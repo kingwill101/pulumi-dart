@@ -2,30 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ToolsetMcpToolsetServiceDirectoryConfig {
+class const ToolsetMcpToolsetServiceDirectoryConfig({
   /// The name of [Service
   /// Directory](https://cloud.google.com/service-directory) service.
   /// Format:
   /// `projects/{project}/locations/{location}/namespaces/{namespace}/services/{service}`.
   /// Location of the service directory must be the same as the location of the
   /// app.
-  final pulumi.Input<String> service;
-
-  /// Creates a new [ToolsetMcpToolsetServiceDirectoryConfig].
-  /// [service] The name of [Service
-  const ToolsetMcpToolsetServiceDirectoryConfig({
-    required this.service,
-  });
-
+  required final pulumi.Input<String> service,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'service': service,
-    };
+    return <String, dynamic>{'service': service};
   }
 
-  factory ToolsetMcpToolsetServiceDirectoryConfig.fromMap(Map<String, dynamic> map) {
-    return ToolsetMcpToolsetServiceDirectoryConfig(
-      service: pulumi.Input.fromValue(map['service'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      service: pulumi.decodeInput(map['service'], pulumi.decodeString),
     );
   }
 }

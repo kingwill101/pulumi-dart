@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'provider_args.dart';
 
 class ProviderProvider extends pulumi.ProviderResource {
@@ -14,11 +15,11 @@ class ProviderProvider extends pulumi.ProviderResource {
     ProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'docker-build',
-          name,
-          pulumi.Input.mapToInputs((args ?? ProviderArgs()).toMap()),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'docker-build',
+         name,
+         pulumi.Input.mapToInputs((args ?? ProviderArgs()).toMap()),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     host = registerOutput<String>('host');
   }
 }

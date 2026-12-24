@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Upstream auth type enum.
-enum UpstreamAuthType implements pulumi.PulumiEnum<String> {
+enum UpstreamAuthType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNone("None"),
   valueManagedIdentity("ManagedIdentity");
 
-  const UpstreamAuthType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static UpstreamAuthType fromValue(String value) {
-    for (final item in UpstreamAuthType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown UpstreamAuthType value: $value');
-  }
+  static UpstreamAuthType fromValue(String value) => switch (value) {
+    "None" => .valueNone,
+    "ManagedIdentity" => .valueManagedIdentity,
+    _ => throw ArgumentError('Unknown UpstreamAuthType value: $value'),
+  };
 }

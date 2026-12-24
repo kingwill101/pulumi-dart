@@ -1,49 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_configuration_organization_configuration.dart';
 
 /// {@template pulumi_securityhub_organization_configuration_organization_configuration_args_doc}
 /// The set of arguments for OrganizationConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_securityhub_organization_configuration_organization_configuration_args_doc}
-class OrganizationConfigurationArgs {
+class const OrganizationConfigurationArgs({
   /// Whether to automatically enable Security Hub for new accounts in the organization.
-  final pulumi.Input<bool> autoEnable;
+  required final pulumi.Input<bool> autoEnable,
+
   /// Whether to automatically enable Security Hub default standards for new member accounts in the organization. By default, this parameter is equal to `DEFAULT`, and new member accounts are automatically enabled with default Security Hub standards. To opt out of enabling default standards for new member accounts, set this parameter equal to `NONE`.
-  final pulumi.Input<String?>? autoEnableStandards;
+  final pulumi.Input<String?>? autoEnableStandards,
+
   /// Provides information about the way an organization is configured in Security Hub.
-  final pulumi.Input<OrganizationConfigurationOrganizationConfiguration?>? organizationConfiguration;
+  final pulumi.Input<OrganizationConfigurationOrganizationConfiguration?>?
+  organizationConfiguration,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [OrganizationConfigurationArgs].
-  /// [autoEnable] Whether to automatically enable Security Hub for new accounts in the organization.
-  /// [autoEnableStandards] Whether to automatically enable Security Hub default standards for new member accounts in the organization. By default, this parameter is equal to `DEFAULT`, and new member accounts are automatically enabled with default Security Hub standards. To opt out of enabling default standards for new member accounts, set this parameter equal to `NONE`.
-  /// [organizationConfiguration] Provides information about the way an organization is configured in Security Hub.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const OrganizationConfigurationArgs({
-    required this.autoEnable,
-    this.autoEnableStandards,
-    this.organizationConfiguration,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoEnable': autoEnable,
       'autoEnableStandards': ?autoEnableStandards,
-      'organizationConfiguration': ?pulumi.Input.mapOptionalInputValue<OrganizationConfigurationOrganizationConfiguration, Map<String, dynamic>>(organizationConfiguration, (value) => value.toMap()),
+      'organizationConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            OrganizationConfigurationOrganizationConfiguration,
+            Map<String, dynamic>
+          >(organizationConfiguration, (value) => value.toMap()),
       'region': ?region,
     };
   }
 
-  factory OrganizationConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return OrganizationConfigurationArgs(
-      autoEnable: pulumi.Input.fromValue(map['autoEnable'] as bool),
-      autoEnableStandards: (() { final guardedValue = map['autoEnableStandards']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationConfiguration: (() { final guardedValue = map['organizationConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(OrganizationConfigurationOrganizationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoEnable: pulumi.decodeInput(map['autoEnable'], pulumi.decodeBool),
+      autoEnableStandards: pulumi.decodeOptionalInput(
+        map['autoEnableStandards'],
+        pulumi.decodeString,
+      ),
+      organizationConfiguration: pulumi.decodeOptionalObjectInput(
+        map['organizationConfiguration'],
+        OrganizationConfigurationOrganizationConfiguration.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

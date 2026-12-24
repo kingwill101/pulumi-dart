@@ -6,24 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLien.
 /// {@endtemplate}
 /// {@macro pulumi_cloudresourcemanager_v3_get_lien_cloudresourcemanager_v3_args_doc}
-class GetLienCloudresourcemanagerV3Args {
-  final pulumi.Input<String> lienId;
-
-  /// Creates a new [GetLienCloudresourcemanagerV3Args].
-  /// [lienId] Required.
-  const GetLienCloudresourcemanagerV3Args({
-    required this.lienId,
-  });
-
+class const GetLienCloudresourcemanagerV3Args({
+  required final pulumi.Input<String> lienId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'lienId': lienId,
-    };
+    return <String, dynamic>{'lienId': lienId};
   }
 
-  factory GetLienCloudresourcemanagerV3Args.fromMap(Map<String, dynamic> map) {
-    return GetLienCloudresourcemanagerV3Args(
-      lienId: pulumi.Input.fromValue(map['lienId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(lienId: pulumi.decodeInput(map['lienId'], pulumi.decodeString));
   }
 }

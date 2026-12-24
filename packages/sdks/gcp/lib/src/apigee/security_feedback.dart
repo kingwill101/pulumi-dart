@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_feedback_args.dart';
 import 'security_feedback_feedback_context.dart';
 import 'security_feedback_state.dart';
@@ -583,8 +584,10 @@ import 'security_feedback_state.dart';
 class SecurityFeedback extends pulumi.CustomResource {
   /// Optional text the user can provide for additional, unstructured context.
   late final pulumi.Output<String?> comment;
+
   /// The time when this specific feedback id was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -592,25 +595,34 @@ class SecurityFeedback extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The display name of the feedback.
   late final pulumi.Output<String?> displayName;
+
   /// One or more attribute/value pairs for constraining the feedback.
   /// Structure is documented below.
-  late final pulumi.Output<List<SecurityFeedbackFeedbackContext>> feedbackContexts;
+  late final pulumi.Output<List<SecurityFeedbackFeedbackContext>>
+  feedbackContexts;
+
   /// Resource ID of the security feedback.
   late final pulumi.Output<String> feedbackId;
+
   /// The type of feedback being submitted.
   /// Possible values are: `EXCLUDED_DETECTION`.
   late final pulumi.Output<String> feedbackType;
+
   /// Name of the security feedback resource,
   /// in the format `organizations/{{org_name}}/securityFeedback/{{feedback_id}}`.
   late final pulumi.Output<String> name;
+
   /// The Apigee Organization associated with the Apigee Security Feedback,
   /// in the format `organizations/{{org_name}}`.
   late final pulumi.Output<String> orgId;
+
   /// The reason for the feedback.
   /// Possible values are: `INTERNAL_SYSTEM`, `NON_RISK_CLIENT`, `NAT`, `PENETRATION_TEST`, `OTHER`.
   late final pulumi.Output<String?> reason;
+
   /// The time when this specific feedback id was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -623,16 +635,25 @@ class SecurityFeedback extends pulumi.CustomResource {
     SecurityFeedbackArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/securityFeedback:SecurityFeedback',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apigee/securityFeedback:SecurityFeedback',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     comment = registerOutput<String?>('comment');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    feedbackContexts = registerOutput<List<SecurityFeedbackFeedbackContext>>('feedbackContexts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityFeedbackFeedbackContext>(guardedValue, (value) => SecurityFeedbackFeedbackContext.fromMap((value as Map).cast<String, dynamic>())); });
+    feedbackContexts = registerOutput<List<SecurityFeedbackFeedbackContext>>(
+      'feedbackContexts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SecurityFeedbackFeedbackContext.fromMap,
+        ),
+      ),
+    );
     feedbackId = registerOutput<String>('feedbackId');
     feedbackType = registerOutput<String>('feedbackType');
     this.name = registerOutput<String>('name');
@@ -660,16 +681,25 @@ class SecurityFeedback extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/securityFeedback:SecurityFeedback',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apigee/securityFeedback:SecurityFeedback',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     comment = registerOutput<String?>('comment');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    feedbackContexts = registerOutput<List<SecurityFeedbackFeedbackContext>>('feedbackContexts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityFeedbackFeedbackContext>(guardedValue, (value) => SecurityFeedbackFeedbackContext.fromMap((value as Map).cast<String, dynamic>())); });
+    feedbackContexts = registerOutput<List<SecurityFeedbackFeedbackContext>>(
+      'feedbackContexts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SecurityFeedbackFeedbackContext.fromMap,
+        ),
+      ),
+    );
     feedbackId = registerOutput<String>('feedbackId');
     feedbackType = registerOutput<String>('feedbackType');
     this.name = registerOutput<String>('name');
@@ -691,10 +721,19 @@ class SecurityFeedback extends pulumi.CustomResource {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    feedbackContexts = registerOutput<List<SecurityFeedbackFeedbackContext>>('feedbackContexts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SecurityFeedbackFeedbackContext>(guardedValue, (value) => SecurityFeedbackFeedbackContext.fromMap((value as Map).cast<String, dynamic>())); });
+    feedbackContexts = registerOutput<List<SecurityFeedbackFeedbackContext>>(
+      'feedbackContexts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SecurityFeedbackFeedbackContext.fromMap,
+        ),
+      ),
+    );
     feedbackId = registerOutput<String>('feedbackId');
     feedbackType = registerOutput<String>('feedbackType');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     orgId = registerOutput<String>('orgId');
     reason = registerOutput<String?>('reason');
     updateTime = registerOutput<String>('updateTime');

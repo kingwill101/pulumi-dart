@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering GatewayApi resources.
-class GatewayApiState {
+class const GatewayApiState({
   /// The Identifier of the API Management API within the API Management Service. Changing this forces a new API Management Gateway API to be created.
-  final pulumi.Input<String?>? apiId;
+  final pulumi.Input<String?>? apiId,
+
   /// The Identifier for the API Management Gateway. Changing this forces a new API Management Gateway API to be created.
-  final pulumi.Input<String?>? gatewayId;
-
-  /// Creates a new [GatewayApiState].
-  /// [apiId] The Identifier of the API Management API within the API Management Service. Changing this forces a new API Management Gateway API to be created.
-  /// [gatewayId] The Identifier for the API Management Gateway. Changing this forces a new API Management Gateway API to be created.
-  const GatewayApiState({
-    this.apiId,
-    this.gatewayId,
-  });
-
+  final pulumi.Input<String?>? gatewayId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'apiId': ?apiId,
-      'gatewayId': ?gatewayId,
-    };
+    return <String, dynamic>{'apiId': ?apiId, 'gatewayId': ?gatewayId};
   }
 
-  factory GatewayApiState.fromMap(Map<String, dynamic> map) {
-    return GatewayApiState(
-      apiId: (() { final guardedValue = map['apiId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      gatewayId: (() { final guardedValue = map['gatewayId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeOptionalInput(map['apiId'], pulumi.decodeString),
+      gatewayId: pulumi.decodeOptionalInput(
+        map['gatewayId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

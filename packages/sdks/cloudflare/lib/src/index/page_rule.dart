@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'page_rule_actions.dart';
 import 'page_rule_args.dart';
 import 'page_rule_state.dart';
@@ -242,20 +243,25 @@ import 'page_rule_state.dart';
 /// ```
 class PageRule extends pulumi.CustomResource {
   late final pulumi.Output<PageRuleActions> actions;
+
   /// The timestamp of when the Page Rule was created.
   late final pulumi.Output<String> createdOn;
+
   /// The timestamp of when the Page Rule was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// The priority of the rule, used to define which Page Rule is processed
   /// over another. A higher number indicates a higher priority. For example,
   /// if you have a catch-all Page Rule (rule A: `/images/*`) but want a more
   /// specific Page Rule to take precedence (rule B: `/images/special/*`),
   /// specify a higher priority for rule B so it overrides rule A.
   late final pulumi.Output<int> priority;
+
   /// The status of the Page Rule.
   /// Available values: "active", "disabled".
   late final pulumi.Output<String> status;
   late final pulumi.Output<String> target;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -268,12 +274,16 @@ class PageRule extends pulumi.CustomResource {
     PageRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/pageRule:PageRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    actions = registerOutput<PageRuleActions>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PageRuleActions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'cloudflare:index/pageRule:PageRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    actions = registerOutput<PageRuleActions>(
+      'actions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PageRuleActions.fromMap),
+    );
     createdOn = registerOutput<String>('createdOn');
     modifiedOn = registerOutput<String>('modifiedOn');
     priority = registerOutput<int>('priority');
@@ -301,12 +311,16 @@ class PageRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/pageRule:PageRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actions = registerOutput<PageRuleActions>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PageRuleActions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'cloudflare:index/pageRule:PageRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actions = registerOutput<PageRuleActions>(
+      'actions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PageRuleActions.fromMap),
+    );
     createdOn = registerOutput<String>('createdOn');
     modifiedOn = registerOutput<String>('modifiedOn');
     priority = registerOutput<int>('priority');
@@ -324,7 +338,11 @@ class PageRule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actions = registerOutput<PageRuleActions>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PageRuleActions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    actions = registerOutput<PageRuleActions>(
+      'actions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PageRuleActions.fromMap),
+    );
     createdOn = registerOutput<String>('createdOn');
     modifiedOn = registerOutput<String>('modifiedOn');
     priority = registerOutput<int>('priority');

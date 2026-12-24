@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Microsoft Fabric endpoint Names properties
-class DataflowEndpointFabricOneLakeNames {
+class const DataflowEndpointFabricOneLakeNames({
   /// Lakehouse name.
-  final pulumi.Input<String> lakehouseName;
+  required final pulumi.Input<String> lakehouseName,
+
   /// Workspace name.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [DataflowEndpointFabricOneLakeNames].
-  /// [lakehouseName] Lakehouse name.
-  /// [workspaceName] Workspace name.
-  const DataflowEndpointFabricOneLakeNames({
-    required this.lakehouseName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lakehouseName': lakehouseName,
@@ -24,10 +17,16 @@ class DataflowEndpointFabricOneLakeNames {
     };
   }
 
-  factory DataflowEndpointFabricOneLakeNames.fromMap(Map<String, dynamic> map) {
-    return DataflowEndpointFabricOneLakeNames(
-      lakehouseName: pulumi.Input.fromValue(map['lakehouseName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lakehouseName: pulumi.decodeInput(
+        map['lakehouseName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

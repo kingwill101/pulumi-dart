@@ -1,41 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getNfsSnapshot.
-class GetNfsSnapshotResult {
-  final String? createdAt;
+class const GetNfsSnapshotResult({
+  final String? createdAt,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
-  final String? nameRegex;
-  final String? region;
-  final String? shareId;
-  final int? size;
-  final int? status;
-  final List<String>? tags;
-
-  /// Creates a new [GetNfsSnapshotResult].
-  /// [createdAt] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [nameRegex] Optional.
-  /// [region] Optional.
-  /// [shareId] Optional.
-  /// [size] Optional.
-  /// [status] Optional.
-  /// [tags] Optional.
-  const GetNfsSnapshotResult({
-    this.createdAt,
-    this.id,
-    this.name,
-    this.nameRegex,
-    this.region,
-    this.shareId,
-    this.size,
-    this.status,
-    this.tags,
-  });
-
+  final String? id,
+  final String? name,
+  final String? nameRegex,
+  final String? region,
+  final String? shareId,
+  final int? size,
+  final int? status,
+  final List<String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': ?createdAt,
@@ -50,17 +30,20 @@ class GetNfsSnapshotResult {
     };
   }
 
-  factory GetNfsSnapshotResult.fromMap(Map<String, dynamic> map) {
-    return GetNfsSnapshotResult(
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      nameRegex: (() { final guardedValue = map['nameRegex']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      shareId: (() { final guardedValue = map['shareId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      size: (() { final guardedValue = map['size']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      nameRegex: pulumi.decodeOptional(map['nameRegex'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      shareId: pulumi.decodeOptional(map['shareId'], pulumi.decodeString),
+      size: pulumi.decodeOptional(map['size'], pulumi.decodeInt),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeInt),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

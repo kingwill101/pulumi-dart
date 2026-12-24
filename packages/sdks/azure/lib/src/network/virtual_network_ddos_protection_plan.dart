@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualNetworkDdosProtectionPlan {
+class const VirtualNetworkDdosProtectionPlan({
   /// Enable/disable DDoS Protection Plan on Virtual Network.
-  final pulumi.Input<bool> enable;
+  required final pulumi.Input<bool> enable,
+
   /// The ID of DDoS Protection Plan.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [VirtualNetworkDdosProtectionPlan].
-  /// [enable] Enable/disable DDoS Protection Plan on Virtual Network.
-  /// [id] The ID of DDoS Protection Plan.
-  const VirtualNetworkDdosProtectionPlan({
-    required this.enable,
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enable': enable,
-      'id': id,
-    };
+    return <String, dynamic>{'enable': enable, 'id': id};
   }
 
-  factory VirtualNetworkDdosProtectionPlan.fromMap(Map<String, dynamic> map) {
-    return VirtualNetworkDdosProtectionPlan(
-      enable: pulumi.Input.fromValue(map['enable'] as bool),
-      id: pulumi.Input.fromValue(map['id'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enable: pulumi.decodeInput(map['enable'], pulumi.decodeBool),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
     );
   }
 }

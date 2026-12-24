@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// API Management service resource SKU properties.
-class ApiManagementServiceSkuProperties {
+class const ApiManagementServiceSkuProperties({
   /// Capacity of the SKU (number of deployed units of the SKU). For Consumption SKU capacity must be specified as 0.
-  final pulumi.Input<int> capacity;
+  required final pulumi.Input<int> capacity,
+
   /// Name of the Sku.
-  final pulumi.Input<dynamic> name;
-
-  /// Creates a new [ApiManagementServiceSkuProperties].
-  /// [capacity] Capacity of the SKU (number of deployed units of the SKU). For Consumption SKU capacity must be specified as 0.
-  /// [name] Name of the Sku.
-  const ApiManagementServiceSkuProperties({
-    required this.capacity,
-    required this.name,
-  });
-
+  required final pulumi.Input<dynamic> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'capacity': capacity,
-      'name': name,
-    };
+    return <String, dynamic>{'capacity': capacity, 'name': name};
   }
 
-  factory ApiManagementServiceSkuProperties.fromMap(Map<String, dynamic> map) {
-    return ApiManagementServiceSkuProperties(
-      capacity: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['capacity'])),
-      name: pulumi.Input.fromValue(map['name']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacity: pulumi.decodeInput(map['capacity'], pulumi.decodeInt),
+      name: pulumi.decodeInput(map['name'], (value) => value),
     );
   }
 }

@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum AutomationRulePropertyConditionSupportedOperator implements pulumi.PulumiEnum<String> {
+enum AutomationRulePropertyConditionSupportedOperator(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   valueEquals("Equals"),
   valueNotEquals("NotEquals"),
   valueContains("Contains"),
@@ -10,16 +12,19 @@ enum AutomationRulePropertyConditionSupportedOperator implements pulumi.PulumiEn
   valueEndsWith("EndsWith"),
   valueNotEndsWith("NotEndsWith");
 
-  const AutomationRulePropertyConditionSupportedOperator(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AutomationRulePropertyConditionSupportedOperator fromValue(String value) {
-    for (final item in AutomationRulePropertyConditionSupportedOperator.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AutomationRulePropertyConditionSupportedOperator value: $value');
-  }
+  static AutomationRulePropertyConditionSupportedOperator fromValue(
+    String value,
+  ) => switch (value) {
+    "Equals" => .valueEquals,
+    "NotEquals" => .valueNotEquals,
+    "Contains" => .valueContains,
+    "NotContains" => .valueNotContains,
+    "StartsWith" => .valueStartsWith,
+    "NotStartsWith" => .valueNotStartsWith,
+    "EndsWith" => .valueEndsWith,
+    "NotEndsWith" => .valueNotEndsWith,
+    _ => throw ArgumentError(
+      'Unknown AutomationRulePropertyConditionSupportedOperator value: $value',
+    ),
+  };
 }

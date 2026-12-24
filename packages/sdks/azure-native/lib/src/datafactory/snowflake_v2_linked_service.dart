@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
 
@@ -8,49 +9,71 @@ import 'parameter_specification.dart';
 class SnowflakeV2LinkedService {
   /// The account identifier of your Snowflake account, e.g. xy12345.east-us-2.azure
   final pulumi.Input<dynamic> accountIdentifier;
+
   /// List of tags that can be used for describing the linked service.
   final pulumi.Input<List<dynamic>?>? annotations;
+
   /// The type used for authentication. Type: string.
   final pulumi.Input<dynamic>? authenticationType;
+
   /// The client ID of the application registered in Azure Active Directory for AADServicePrincipal authentication.
   final pulumi.Input<dynamic>? clientId;
+
   /// The Azure key vault secret reference of client secret for AADServicePrincipal authentication.
   final pulumi.Input<dynamic>? clientSecret;
+
   /// The integration runtime reference.
   final pulumi.Input<IntegrationRuntimeReference?>? connectVia;
+
   /// The name of the Snowflake database.
   final pulumi.Input<dynamic> database;
+
   /// Linked service description.
   final pulumi.Input<String?>? description;
+
   /// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
   final pulumi.Input<String?>? encryptedCredential;
+
   /// The host name of the Snowflake account. Type: string (or Expression with resultType string).
   final pulumi.Input<dynamic>? host;
+
   /// Parameters for linked service.
   final pulumi.Input<Map<String, ParameterSpecification>?>? parameters;
+
   /// The Azure key vault secret reference of password in connection string.
   final pulumi.Input<dynamic>? password;
+
   /// The Azure key vault secret reference of privateKey for KeyPair auth.
   final pulumi.Input<dynamic>? privateKey;
+
   /// The Azure key vault secret reference of private key password for KeyPair auth with encrypted private key.
   final pulumi.Input<dynamic>? privateKeyPassphrase;
+
   /// The default access control role to use in the Snowflake session. Type: string (or Expression with resultType string).
   final pulumi.Input<dynamic>? role;
+
   /// Schema name for connection. Type: string (or Expression with resultType string).
   final pulumi.Input<dynamic>? schema;
+
   /// The scope of the application registered in Azure Active Directory for AADServicePrincipal authentication.
   final pulumi.Input<dynamic>? scope;
+
   /// The tenant ID of the application registered in Azure Active Directory for AADServicePrincipal authentication.
   final pulumi.Input<dynamic>? tenantId;
+
   /// Type of linked service.
   /// Expected value is 'SnowflakeV2'.
   final pulumi.Input<String> type;
+
   /// Indicates whether to use UTC timezone for timestamp data types. Type: boolean.
   final pulumi.Input<dynamic>? useUtcTimestamps;
+
   /// The name of the Snowflake user.
   final pulumi.Input<dynamic>? user;
+
   /// Version of the linked service.
   final pulumi.Input<String?>? version;
+
   /// The name of the Snowflake warehouse.
   final pulumi.Input<dynamic> warehouse;
 
@@ -78,7 +101,7 @@ class SnowflakeV2LinkedService {
   /// [user] The name of the Snowflake user.
   /// [version] Version of the linked service.
   /// [warehouse] The name of the Snowflake warehouse.
-  SnowflakeV2LinkedService({
+  new({
     required this.accountIdentifier,
     this.annotations,
     pulumi.Input<dynamic>? authenticationType,
@@ -102,7 +125,8 @@ class SnowflakeV2LinkedService {
     this.user,
     this.version,
     required this.warehouse,
-  }) : authenticationType = authenticationType ?? pulumi.Input.fromValue('Basic');
+  }) : authenticationType =
+           authenticationType ?? pulumi.Input.fromValue('Basic');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -111,12 +135,27 @@ class SnowflakeV2LinkedService {
       'authenticationType': ?authenticationType,
       'clientId': ?clientId,
       'clientSecret': ?clientSecret,
-      'connectVia': ?pulumi.Input.mapOptionalInputValue<IntegrationRuntimeReference, Map<String, dynamic>>(connectVia, (value) => value.toMap()),
+      'connectVia':
+          ?pulumi.Input.mapOptionalInputValue<
+            IntegrationRuntimeReference,
+            Map<String, dynamic>
+          >(connectVia, (value) => value.toMap()),
       'database': database,
       'description': ?description,
       'encryptedCredential': ?encryptedCredential,
       'host': ?host,
-      'parameters': ?pulumi.Input.mapOptionalInputValue<Map<String, ParameterSpecification>, Map<String, Map<String, dynamic>>>(parameters, (value) => pulumi.Input.encodeMapValues<ParameterSpecification, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'parameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, ParameterSpecification>,
+            Map<String, Map<String, dynamic>>
+          >(
+            parameters,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  ParameterSpecification,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'password': ?password,
       'privateKey': ?privateKey,
       'privateKeyPassphrase': ?privateKeyPassphrase,
@@ -132,31 +171,65 @@ class SnowflakeV2LinkedService {
     };
   }
 
-  factory SnowflakeV2LinkedService.fromMap(Map<String, dynamic> map) {
-    return SnowflakeV2LinkedService(
-      accountIdentifier: pulumi.Input.fromValue(map['accountIdentifier']),
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      authenticationType: (() { final guardedValue = map['authenticationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      connectVia: (() { final guardedValue = map['connectVia']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IntegrationRuntimeReference.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      database: pulumi.Input.fromValue(map['database']),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      encryptedCredential: (() { final guardedValue = map['encryptedCredential']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      host: (() { final guardedValue = map['host']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ParameterSpecification>(guardedValue, (value) => ParameterSpecification.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      privateKey: (() { final guardedValue = map['privateKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      privateKeyPassphrase: (() { final guardedValue = map['privateKeyPassphrase']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      schema: (() { final guardedValue = map['schema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      useUtcTimestamps: (() { final guardedValue = map['useUtcTimestamps']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      user: (() { final guardedValue = map['user']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      warehouse: pulumi.Input.fromValue(map['warehouse']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountIdentifier: pulumi.decodeInput(
+        map['accountIdentifier'],
+        (value) => value,
+      ),
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      authenticationType: pulumi.decodeOptionalInput(
+        map['authenticationType'],
+        (value) => value,
+      ),
+      clientId: pulumi.decodeOptionalInput(map['clientId'], (value) => value),
+      clientSecret: pulumi.decodeOptionalInput(
+        map['clientSecret'],
+        (value) => value,
+      ),
+      connectVia: pulumi.decodeOptionalObjectInput(
+        map['connectVia'],
+        IntegrationRuntimeReference.fromMap,
+      ),
+      database: pulumi.decodeInput(map['database'], (value) => value),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      encryptedCredential: pulumi.decodeOptionalInput(
+        map['encryptedCredential'],
+        pulumi.decodeString,
+      ),
+      host: pulumi.decodeOptionalInput(map['host'], (value) => value),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) =>
+            pulumi.decodeObjectMap(value, ParameterSpecification.fromMap),
+      ),
+      password: pulumi.decodeOptionalInput(map['password'], (value) => value),
+      privateKey: pulumi.decodeOptionalInput(
+        map['privateKey'],
+        (value) => value,
+      ),
+      privateKeyPassphrase: pulumi.decodeOptionalInput(
+        map['privateKeyPassphrase'],
+        (value) => value,
+      ),
+      role: pulumi.decodeOptionalInput(map['role'], (value) => value),
+      schema: pulumi.decodeOptionalInput(map['schema'], (value) => value),
+      scope: pulumi.decodeOptionalInput(map['scope'], (value) => value),
+      tenantId: pulumi.decodeOptionalInput(map['tenantId'], (value) => value),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      useUtcTimestamps: pulumi.decodeOptionalInput(
+        map['useUtcTimestamps'],
+        (value) => value,
+      ),
+      user: pulumi.decodeOptionalInput(map['user'], (value) => value),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
+      warehouse: pulumi.decodeInput(map['warehouse'], (value) => value),
     );
   }
 }

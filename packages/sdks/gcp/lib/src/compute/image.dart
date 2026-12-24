@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'image_args.dart';
 import 'image_guest_os_feature.dart';
 import 'image_image_encryption_key.dart';
@@ -840,8 +841,10 @@ class Image extends pulumi.CustomResource {
   /// Size of the image tar.gz archive stored in Google Cloud Storage (in
   /// bytes).
   late final pulumi.Output<int> archiveSizeBytes;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -849,38 +852,48 @@ class Image extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource. Provide this property when
   /// you create the resource.
   late final pulumi.Output<String?> description;
+
   /// Size of the image when restored onto a persistent disk (in GB).
   late final pulumi.Output<int> diskSizeGb;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The name of the image family to which this image belongs. You can
   /// create disks by specifying an image family instead of a specific
   /// image name. The image family always returns its latest image that is
   /// not deprecated. The name of the image family must comply with
   /// RFC1035.
   late final pulumi.Output<String?> family;
+
   /// A list of features to enable on the guest operating system.
   /// Applicable only for bootable images.
   /// Structure is documented below.
   late final pulumi.Output<List<ImageGuestOsFeature>> guestOsFeatures;
+
   /// Encrypts the image using a customer-supplied encryption key.
   /// After you encrypt an image with a customer-supplied key, you must
   /// provide the same key if you use the image later (e.g. to create a
   /// disk from the image)
   /// Structure is documented below.
   late final pulumi.Output<ImageImageEncryptionKey?> imageEncryptionKey;
+
   /// The fingerprint used for optimistic locking of this resource. Used
   /// internally during updates.
   late final pulumi.Output<String> labelFingerprint;
+
   /// Labels to apply to this Image.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Any applicable license URI.
   late final pulumi.Output<List<String>> licenses;
+
   /// Name of the resource; provided by the client when the resource is
   /// created. The name must be 1-63 characters long, and comply with
   /// RFC1035. Specifically, the name must be 1-63 characters long and
@@ -889,31 +902,42 @@ class Image extends pulumi.CustomResource {
   /// characters must be a dash, lowercase letter, or digit, except the
   /// last character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// Additional params passed with the request, but not persisted as part of resource payload.
   /// Structure is documented below.
   late final pulumi.Output<ImageParams?> params;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The parameters of the raw disk image.
   /// Structure is documented below.
   late final pulumi.Output<ImageRawDisk?> rawDisk;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// Set the secure boot keys of shielded instance.
   /// Structure is documented below.
-  late final pulumi.Output<ImageShieldedInstanceInitialState> shieldedInstanceInitialState;
+  late final pulumi.Output<ImageShieldedInstanceInitialState>
+  shieldedInstanceInitialState;
+
   /// The source disk to create this image based on.
   /// You must provide either this property or the
   /// rawDisk.source property but not both to create an image.
   late final pulumi.Output<String?> sourceDisk;
+
   /// The customer-supplied encryption key of the source disk. Required if
   /// the source disk is protected by a customer-supplied encryption key.
   /// Structure is documented below.
-  late final pulumi.Output<ImageSourceDiskEncryptionKey?> sourceDiskEncryptionKey;
+  late final pulumi.Output<ImageSourceDiskEncryptionKey?>
+  sourceDiskEncryptionKey;
+
   /// URL of the source image used to create this image. In order to create an image, you must provide the full or partial
   /// URL of one of the following:
   /// * The selfLink URL
@@ -921,10 +945,13 @@ class Image extends pulumi.CustomResource {
   /// * The rawDisk.source URL
   /// * The sourceDisk URL
   late final pulumi.Output<String?> sourceImage;
+
   /// The customer-supplied encryption key of the source image. Required if
   /// the source image is protected by a customer-supplied encryption key.
   /// Structure is documented below.
-  late final pulumi.Output<ImageSourceImageEncryptionKey?> sourceImageEncryptionKey;
+  late final pulumi.Output<ImageSourceImageEncryptionKey?>
+  sourceImageEncryptionKey;
+
   /// URL of the source snapshot used to create this image.
   /// In order to create an image, you must provide the full or partial URL of one of the following:
   /// * The selfLink URL
@@ -933,10 +960,13 @@ class Image extends pulumi.CustomResource {
   /// * The rawDisk.source URL
   /// * The sourceDisk URL
   late final pulumi.Output<String?> sourceSnapshot;
+
   /// The customer-supplied encryption key of the source snapshot. Required if
   /// the source snapshot is protected by a customer-supplied encryption key.
   /// Structure is documented below.
-  late final pulumi.Output<ImageSourceSnapshotEncryptionKey?> sourceSnapshotEncryptionKey;
+  late final pulumi.Output<ImageSourceSnapshotEncryptionKey?>
+  sourceSnapshotEncryptionKey;
+
   /// Cloud Storage bucket storage location of the image
   /// (regional or multi-regional).
   /// Reference link: https://cloud.google.com/compute/docs/reference/rest/v1/images
@@ -946,43 +976,114 @@ class Image extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Image]. {@macro pulumi_compute_image_image_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Image(
-    String name, {
-    ImageArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:compute/image:Image',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+  Image(String name, {ImageArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:compute/image:Image',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+      ) {
     archiveSizeBytes = registerOutput<int>('archiveSizeBytes');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     diskSizeGb = registerOutput<int>('diskSizeGb');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     family = registerOutput<String?>('family');
-    guestOsFeatures = registerOutput<List<ImageGuestOsFeature>>('guestOsFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImageGuestOsFeature>(guardedValue, (value) => ImageGuestOsFeature.fromMap((value as Map).cast<String, dynamic>())); });
-    imageEncryptionKey = registerOutput<ImageImageEncryptionKey?>('imageEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageImageEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    guestOsFeatures = registerOutput<List<ImageGuestOsFeature>>(
+      'guestOsFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ImageGuestOsFeature.fromMap),
+      ),
+    );
+    imageEncryptionKey = registerOutput<ImageImageEncryptionKey?>(
+      'imageEncryptionKey',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ImageImageEncryptionKey.fromMap),
+    );
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    licenses = registerOutput<List<String>>('licenses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    licenses = registerOutput<List<String>>(
+      'licenses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    params = registerOutput<ImageParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<ImageParams?>(
+      'params',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ImageParams.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    rawDisk = registerOutput<ImageRawDisk?>('rawDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageRawDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    rawDisk = registerOutput<ImageRawDisk?>(
+      'rawDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ImageRawDisk.fromMap),
+    );
     selfLink = registerOutput<String>('selfLink');
-    shieldedInstanceInitialState = registerOutput<ImageShieldedInstanceInitialState>('shieldedInstanceInitialState', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageShieldedInstanceInitialState.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    shieldedInstanceInitialState =
+        registerOutput<ImageShieldedInstanceInitialState>(
+          'shieldedInstanceInitialState',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ImageShieldedInstanceInitialState.fromMap,
+          ),
+        );
     sourceDisk = registerOutput<String?>('sourceDisk');
-    sourceDiskEncryptionKey = registerOutput<ImageSourceDiskEncryptionKey?>('sourceDiskEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageSourceDiskEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceDiskEncryptionKey = registerOutput<ImageSourceDiskEncryptionKey?>(
+      'sourceDiskEncryptionKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ImageSourceDiskEncryptionKey.fromMap,
+      ),
+    );
     sourceImage = registerOutput<String?>('sourceImage');
-    sourceImageEncryptionKey = registerOutput<ImageSourceImageEncryptionKey?>('sourceImageEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageSourceImageEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceImageEncryptionKey = registerOutput<ImageSourceImageEncryptionKey?>(
+      'sourceImageEncryptionKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ImageSourceImageEncryptionKey.fromMap,
+      ),
+    );
     sourceSnapshot = registerOutput<String?>('sourceSnapshot');
-    sourceSnapshotEncryptionKey = registerOutput<ImageSourceSnapshotEncryptionKey?>('sourceSnapshotEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageSourceSnapshotEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageLocations = registerOutput<List<String>>('storageLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sourceSnapshotEncryptionKey =
+        registerOutput<ImageSourceSnapshotEncryptionKey?>(
+          'sourceSnapshotEncryptionKey',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ImageSourceSnapshotEncryptionKey.fromMap,
+          ),
+        );
+    storageLocations = registerOutput<List<String>>(
+      'storageLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Image] resource's state with the given [name] and [id].
@@ -1004,37 +1105,111 @@ class Image extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/image:Image',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/image:Image',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     archiveSizeBytes = registerOutput<int>('archiveSizeBytes');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     diskSizeGb = registerOutput<int>('diskSizeGb');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     family = registerOutput<String?>('family');
-    guestOsFeatures = registerOutput<List<ImageGuestOsFeature>>('guestOsFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImageGuestOsFeature>(guardedValue, (value) => ImageGuestOsFeature.fromMap((value as Map).cast<String, dynamic>())); });
-    imageEncryptionKey = registerOutput<ImageImageEncryptionKey?>('imageEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageImageEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    guestOsFeatures = registerOutput<List<ImageGuestOsFeature>>(
+      'guestOsFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ImageGuestOsFeature.fromMap),
+      ),
+    );
+    imageEncryptionKey = registerOutput<ImageImageEncryptionKey?>(
+      'imageEncryptionKey',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ImageImageEncryptionKey.fromMap),
+    );
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    licenses = registerOutput<List<String>>('licenses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    licenses = registerOutput<List<String>>(
+      'licenses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    params = registerOutput<ImageParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<ImageParams?>(
+      'params',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ImageParams.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    rawDisk = registerOutput<ImageRawDisk?>('rawDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageRawDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    rawDisk = registerOutput<ImageRawDisk?>(
+      'rawDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ImageRawDisk.fromMap),
+    );
     selfLink = registerOutput<String>('selfLink');
-    shieldedInstanceInitialState = registerOutput<ImageShieldedInstanceInitialState>('shieldedInstanceInitialState', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageShieldedInstanceInitialState.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    shieldedInstanceInitialState =
+        registerOutput<ImageShieldedInstanceInitialState>(
+          'shieldedInstanceInitialState',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ImageShieldedInstanceInitialState.fromMap,
+          ),
+        );
     sourceDisk = registerOutput<String?>('sourceDisk');
-    sourceDiskEncryptionKey = registerOutput<ImageSourceDiskEncryptionKey?>('sourceDiskEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageSourceDiskEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceDiskEncryptionKey = registerOutput<ImageSourceDiskEncryptionKey?>(
+      'sourceDiskEncryptionKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ImageSourceDiskEncryptionKey.fromMap,
+      ),
+    );
     sourceImage = registerOutput<String?>('sourceImage');
-    sourceImageEncryptionKey = registerOutput<ImageSourceImageEncryptionKey?>('sourceImageEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageSourceImageEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceImageEncryptionKey = registerOutput<ImageSourceImageEncryptionKey?>(
+      'sourceImageEncryptionKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ImageSourceImageEncryptionKey.fromMap,
+      ),
+    );
     sourceSnapshot = registerOutput<String?>('sourceSnapshot');
-    sourceSnapshotEncryptionKey = registerOutput<ImageSourceSnapshotEncryptionKey?>('sourceSnapshotEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageSourceSnapshotEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageLocations = registerOutput<List<String>>('storageLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sourceSnapshotEncryptionKey =
+        registerOutput<ImageSourceSnapshotEncryptionKey?>(
+          'sourceSnapshotEncryptionKey',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ImageSourceSnapshotEncryptionKey.fromMap,
+          ),
+        );
+    storageLocations = registerOutput<List<String>>(
+      'storageLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Image] resource.
@@ -1044,7 +1219,7 @@ class Image extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     archiveSizeBytes = registerOutput<int>('archiveSizeBytes');
@@ -1052,26 +1227,100 @@ class Image extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     diskSizeGb = registerOutput<int>('diskSizeGb');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     family = registerOutput<String?>('family');
-    guestOsFeatures = registerOutput<List<ImageGuestOsFeature>>('guestOsFeatures', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ImageGuestOsFeature>(guardedValue, (value) => ImageGuestOsFeature.fromMap((value as Map).cast<String, dynamic>())); });
-    imageEncryptionKey = registerOutput<ImageImageEncryptionKey?>('imageEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageImageEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    guestOsFeatures = registerOutput<List<ImageGuestOsFeature>>(
+      'guestOsFeatures',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ImageGuestOsFeature.fromMap),
+      ),
+    );
+    imageEncryptionKey = registerOutput<ImageImageEncryptionKey?>(
+      'imageEncryptionKey',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ImageImageEncryptionKey.fromMap),
+    );
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    licenses = registerOutput<List<String>>('licenses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
-    params = registerOutput<ImageParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    licenses = registerOutput<List<String>>(
+      'licenses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    params = registerOutput<ImageParams?>(
+      'params',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ImageParams.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    rawDisk = registerOutput<ImageRawDisk?>('rawDisk', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageRawDisk.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    rawDisk = registerOutput<ImageRawDisk?>(
+      'rawDisk',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ImageRawDisk.fromMap),
+    );
     selfLink = registerOutput<String>('selfLink');
-    shieldedInstanceInitialState = registerOutput<ImageShieldedInstanceInitialState>('shieldedInstanceInitialState', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageShieldedInstanceInitialState.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    shieldedInstanceInitialState =
+        registerOutput<ImageShieldedInstanceInitialState>(
+          'shieldedInstanceInitialState',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ImageShieldedInstanceInitialState.fromMap,
+          ),
+        );
     sourceDisk = registerOutput<String?>('sourceDisk');
-    sourceDiskEncryptionKey = registerOutput<ImageSourceDiskEncryptionKey?>('sourceDiskEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageSourceDiskEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceDiskEncryptionKey = registerOutput<ImageSourceDiskEncryptionKey?>(
+      'sourceDiskEncryptionKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ImageSourceDiskEncryptionKey.fromMap,
+      ),
+    );
     sourceImage = registerOutput<String?>('sourceImage');
-    sourceImageEncryptionKey = registerOutput<ImageSourceImageEncryptionKey?>('sourceImageEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageSourceImageEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sourceImageEncryptionKey = registerOutput<ImageSourceImageEncryptionKey?>(
+      'sourceImageEncryptionKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ImageSourceImageEncryptionKey.fromMap,
+      ),
+    );
     sourceSnapshot = registerOutput<String?>('sourceSnapshot');
-    sourceSnapshotEncryptionKey = registerOutput<ImageSourceSnapshotEncryptionKey?>('sourceSnapshotEncryptionKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ImageSourceSnapshotEncryptionKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageLocations = registerOutput<List<String>>('storageLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sourceSnapshotEncryptionKey =
+        registerOutput<ImageSourceSnapshotEncryptionKey?>(
+          'sourceSnapshotEncryptionKey',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ImageSourceSnapshotEncryptionKey.fromMap,
+          ),
+        );
+    storageLocations = registerOutput<List<String>>(
+      'storageLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupRuleStatementRateBasedStatementScopeDownStatementLabelMatchStatement {
+class const RuleGroupRuleStatementRateBasedStatementScopeDownStatementLabelMatchStatement({
   /// String to match against.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Specify whether you want to match using the label name or just the namespace. Valid values are `LABEL` or `NAMESPACE`.
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [RuleGroupRuleStatementRateBasedStatementScopeDownStatementLabelMatchStatement].
-  /// [key] String to match against.
-  /// [scope] Specify whether you want to match using the label name or just the namespace. Valid values are `LABEL` or `NAMESPACE`.
-  const RuleGroupRuleStatementRateBasedStatementScopeDownStatementLabelMatchStatement({
-    required this.key,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'scope': scope,
-    };
+    return <String, dynamic>{'key': key, 'scope': scope};
   }
 
-  factory RuleGroupRuleStatementRateBasedStatementScopeDownStatementLabelMatchStatement.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleStatementRateBasedStatementScopeDownStatementLabelMatchStatement(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

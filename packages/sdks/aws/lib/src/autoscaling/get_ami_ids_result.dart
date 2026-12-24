@@ -1,49 +1,53 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ami_ids_filter.dart';
 
 /// Result data returned by getAmiIds.
-class GetAmiIdsResult {
+class const GetAmiIdsResult({
   /// List of the Auto Scaling groups ARNs in the current region.
-  final List<String>? arns;
-  final List<GetAmiIdsFilter>? filters;
+  final List<String>? arns,
+  final List<GetAmiIdsFilter>? filters,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final List<String>? names;
-  final String? region;
-
-  /// Creates a new [GetAmiIdsResult].
-  /// [arns] List of the Auto Scaling groups ARNs in the current region.
-  /// [filters] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [names] Optional.
-  /// [region] Optional.
-  const GetAmiIdsResult({
-    this.arns,
-    this.filters,
-    this.id,
-    this.names,
-    this.region,
-  });
-
+  final String? id,
+  final List<String>? names,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arns': ?arns,
-      'filters': ?(() { final guardedValue = filters; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetAmiIdsFilter, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'filters': ?switch (filters) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetAmiIdsFilter, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'id': ?id,
       'names': ?names,
       'region': ?region,
     };
   }
 
-  factory GetAmiIdsResult.fromMap(Map<String, dynamic> map) {
-    return GetAmiIdsResult(
-      arns: (() { final guardedValue = map['arns']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetAmiIdsFilter>(guardedValue, (value) => GetAmiIdsFilter.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      names: (() { final guardedValue = map['names']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arns: pulumi.decodeOptional(
+        map['arns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      filters: pulumi.decodeOptional(
+        map['filters'],
+        (value) => pulumi.decodeObjectList(value, GetAmiIdsFilter.fromMap),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      names: pulumi.decodeOptional(
+        map['names'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

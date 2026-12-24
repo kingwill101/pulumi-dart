@@ -6,18 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class WebhookReceiverResponse {
   /// Indicates the identifier uri for aad auth.
   final pulumi.Input<String?>? identifierUri;
+
   /// The principal id of the managed identity. The value can be "None", "SystemAssigned"
   final pulumi.Input<String?>? managedIdentity;
+
   /// The name of the webhook receiver. Names must be unique across all receivers within an action group.
   final pulumi.Input<String> name;
+
   /// Indicates the webhook app object Id for aad auth.
   final pulumi.Input<String?>? objectId;
+
   /// The URI where webhooks should be sent.
   final pulumi.Input<String> serviceUri;
+
   /// Indicates the tenant id for aad auth.
   final pulumi.Input<String?>? tenantId;
+
   /// Indicates whether or not use AAD authentication.
   final pulumi.Input<bool?>? useAadAuth;
+
   /// Indicates whether to use common alert schema.
   final pulumi.Input<bool?>? useCommonAlertSchema;
 
@@ -30,7 +37,7 @@ class WebhookReceiverResponse {
   /// [tenantId] Indicates the tenant id for aad auth.
   /// [useAadAuth] Indicates whether or not use AAD authentication.
   /// [useCommonAlertSchema] Indicates whether to use common alert schema.
-  WebhookReceiverResponse({
+  new({
     this.identifierUri,
     this.managedIdentity,
     required this.name,
@@ -39,7 +46,9 @@ class WebhookReceiverResponse {
     this.tenantId,
     pulumi.Input<bool?>? useAadAuth,
     pulumi.Input<bool?>? useCommonAlertSchema,
-  }) : useAadAuth = useAadAuth ?? pulumi.Input.fromValue(false), useCommonAlertSchema = useCommonAlertSchema ?? pulumi.Input.fromValue(false);
+  }) : useAadAuth = useAadAuth ?? pulumi.Input.fromValue(false),
+       useCommonAlertSchema =
+           useCommonAlertSchema ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -54,16 +63,34 @@ class WebhookReceiverResponse {
     };
   }
 
-  factory WebhookReceiverResponse.fromMap(Map<String, dynamic> map) {
-    return WebhookReceiverResponse(
-      identifierUri: (() { final guardedValue = map['identifierUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      managedIdentity: (() { final guardedValue = map['managedIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceUri: pulumi.Input.fromValue(map['serviceUri'] as String),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      useAadAuth: (() { final guardedValue = map['useAadAuth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      useCommonAlertSchema: (() { final guardedValue = map['useCommonAlertSchema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identifierUri: pulumi.decodeOptionalInput(
+        map['identifierUri'],
+        pulumi.decodeString,
+      ),
+      managedIdentity: pulumi.decodeOptionalInput(
+        map['managedIdentity'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      objectId: pulumi.decodeOptionalInput(
+        map['objectId'],
+        pulumi.decodeString,
+      ),
+      serviceUri: pulumi.decodeInput(map['serviceUri'], pulumi.decodeString),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      useAadAuth: pulumi.decodeOptionalInput(
+        map['useAadAuth'],
+        pulumi.decodeBool,
+      ),
+      useCommonAlertSchema: pulumi.decodeOptionalInput(
+        map['useCommonAlertSchema'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

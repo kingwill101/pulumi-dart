@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for controlling master global access settings.
-class PrivateClusterMasterGlobalAccessConfigResponseContainerV1beta1 {
+class const PrivateClusterMasterGlobalAccessConfigResponseContainerV1beta1({
   /// Whenever master is accessible globally or not.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [PrivateClusterMasterGlobalAccessConfigResponseContainerV1beta1].
-  /// [enabled] Whenever master is accessible globally or not.
-  const PrivateClusterMasterGlobalAccessConfigResponseContainerV1beta1({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory PrivateClusterMasterGlobalAccessConfigResponseContainerV1beta1.fromMap(Map<String, dynamic> map) {
-    return PrivateClusterMasterGlobalAccessConfigResponseContainerV1beta1(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

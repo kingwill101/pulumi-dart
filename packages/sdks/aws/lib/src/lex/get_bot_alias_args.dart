@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBotAlias.
 /// {@endtemplate}
 /// {@macro pulumi_lex_get_bot_alias_get_bot_alias_args_doc}
-class GetBotAliasArgs {
+class const GetBotAliasArgs({
   /// Name of the bot.
-  final pulumi.Input<String> botName;
+  required final pulumi.Input<String> botName,
+
   /// Name of the bot alias. The name is case sensitive.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetBotAliasArgs].
-  /// [botName] Name of the bot.
-  /// [name] Name of the bot alias. The name is case sensitive.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetBotAliasArgs({
-    required this.botName,
-    required this.name,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'botName': botName,
@@ -32,11 +24,11 @@ class GetBotAliasArgs {
     };
   }
 
-  factory GetBotAliasArgs.fromMap(Map<String, dynamic> map) {
-    return GetBotAliasArgs(
-      botName: pulumi.Input.fromValue(map['botName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      botName: pulumi.decodeInput(map['botName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

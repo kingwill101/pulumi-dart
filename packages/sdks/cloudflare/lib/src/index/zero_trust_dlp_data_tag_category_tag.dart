@@ -2,27 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustDlpDataTagCategoryTag {
-  final pulumi.Input<String?>? createdAt;
-  final pulumi.Input<String?>? description;
-  final pulumi.Input<String?>? id;
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? updatedAt;
-
-  /// Creates a new [ZeroTrustDlpDataTagCategoryTag].
-  /// [createdAt] Optional.
-  /// [description] Optional.
-  /// [id] Optional.
-  /// [name] Optional.
-  /// [updatedAt] Optional.
-  const ZeroTrustDlpDataTagCategoryTag({
-    this.createdAt,
-    this.description,
-    this.id,
-    this.name,
-    this.updatedAt,
-  });
-
+class const ZeroTrustDlpDataTagCategoryTag({
+  final pulumi.Input<String?>? createdAt,
+  final pulumi.Input<String?>? description,
+  final pulumi.Input<String?>? id,
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? updatedAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': ?createdAt,
@@ -33,13 +19,22 @@ class ZeroTrustDlpDataTagCategoryTag {
     };
   }
 
-  factory ZeroTrustDlpDataTagCategoryTag.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustDlpDataTagCategoryTag(
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeOptionalInput(
+        map['createdAt'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      updatedAt: pulumi.decodeOptionalInput(
+        map['updatedAt'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

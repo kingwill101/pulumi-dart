@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_folder_settings_args.dart';
 import 'get_folder_settings_result.dart';
 import 'get_organization_settings_args.dart';
@@ -143,11 +144,13 @@ pulumi.Output<GetFolderSettingsResult> getFolderSettingsOutput(
   GetFolderSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:observability/getFolderSettings:getFolderSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFolderSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:observability/getFolderSettings:getFolderSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFolderSettingsResult.fromMap);
 }
 
 /// Describes the Google Cloud Observability Settings associated with an organization.
@@ -287,11 +290,13 @@ pulumi.Output<GetOrganizationSettingsResult> getOrganizationSettingsOutput(
   GetOrganizationSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:observability/getOrganizationSettings:getOrganizationSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOrganizationSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:observability/getOrganizationSettings:getOrganizationSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOrganizationSettingsResult.fromMap);
 }
 
 /// Describes the Google Cloud Observability Settings associated with a project.
@@ -431,9 +436,11 @@ pulumi.Output<GetProjectSettingsResult> getProjectSettingsOutput(
   GetProjectSettingsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:observability/getProjectSettings:getProjectSettings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProjectSettingsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:observability/getProjectSettings:getProjectSettings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProjectSettingsResult.fromMap);
 }

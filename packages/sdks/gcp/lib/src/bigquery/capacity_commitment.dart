@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'capacity_commitment_args.dart';
 import 'capacity_commitment_state.dart';
 
@@ -173,10 +174,13 @@ class CapacityCommitment extends pulumi.CustomResource {
   /// cannot be a dash. Max length is 64 characters. NOTE: this ID won't be kept if the capacity commitment is split
   /// or merged.
   late final pulumi.Output<String> capacityCommitmentId;
+
   /// The start of the current commitment period. It is applicable only for ACTIVE capacity commitments.
   late final pulumi.Output<String> commitmentEndTime;
+
   /// The start of the current commitment period. It is applicable only for ACTIVE capacity commitments.
   late final pulumi.Output<String> commitmentStartTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -184,24 +188,33 @@ class CapacityCommitment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The edition type. Valid values are STANDARD, ENTERPRISE, ENTERPRISE_PLUS
   late final pulumi.Output<String?> edition;
+
   /// If true, fail the request if another project in the organization has a capacity commitment.
   late final pulumi.Output<String?> enforceSingleAdminProjectPerOrg;
+
   /// The geographic location where the transfer config should reside.
   /// Examples: US, EU, asia-northeast1. The default value is US.
   late final pulumi.Output<String?> location;
+
   /// The resource name of the capacity commitment, e.g., projects/myproject/locations/US/capacityCommitments/123
   late final pulumi.Output<String> name;
+
   /// Capacity commitment plan. Valid values are at https://cloud.google.com/bigquery/docs/reference/reservations/rpc/google.cloud.bigquery.reservation.v1#commitmentplan
   late final pulumi.Output<String> plan;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The plan this capacity commitment is converted to after commitmentEndTime passes. Once the plan is changed, committed period is extended according to commitment plan. Only applicable for some commitment plans.
   late final pulumi.Output<String?> renewalPlan;
+
   /// Number of slots in this commitment.
   late final pulumi.Output<int> slotCount;
+
   /// State of the commitment
   late final pulumi.Output<String> state;
 
@@ -214,17 +227,19 @@ class CapacityCommitment extends pulumi.CustomResource {
     CapacityCommitmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/capacityCommitment:CapacityCommitment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:bigquery/capacityCommitment:CapacityCommitment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     capacityCommitmentId = registerOutput<String>('capacityCommitmentId');
     commitmentEndTime = registerOutput<String>('commitmentEndTime');
     commitmentStartTime = registerOutput<String>('commitmentStartTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     edition = registerOutput<String?>('edition');
-    enforceSingleAdminProjectPerOrg = registerOutput<String?>('enforceSingleAdminProjectPerOrg');
+    enforceSingleAdminProjectPerOrg = registerOutput<String?>(
+      'enforceSingleAdminProjectPerOrg',
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     plan = registerOutput<String>('plan');
@@ -253,17 +268,19 @@ class CapacityCommitment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/capacityCommitment:CapacityCommitment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:bigquery/capacityCommitment:CapacityCommitment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     capacityCommitmentId = registerOutput<String>('capacityCommitmentId');
     commitmentEndTime = registerOutput<String>('commitmentEndTime');
     commitmentStartTime = registerOutput<String>('commitmentStartTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     edition = registerOutput<String?>('edition');
-    enforceSingleAdminProjectPerOrg = registerOutput<String?>('enforceSingleAdminProjectPerOrg');
+    enforceSingleAdminProjectPerOrg = registerOutput<String?>(
+      'enforceSingleAdminProjectPerOrg',
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     plan = registerOutput<String>('plan');
@@ -287,9 +304,11 @@ class CapacityCommitment extends pulumi.CustomResource {
     commitmentStartTime = registerOutput<String>('commitmentStartTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     edition = registerOutput<String?>('edition');
-    enforceSingleAdminProjectPerOrg = registerOutput<String?>('enforceSingleAdminProjectPerOrg');
+    enforceSingleAdminProjectPerOrg = registerOutput<String?>(
+      'enforceSingleAdminProjectPerOrg',
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     plan = registerOutput<String>('plan');
     project = registerOutput<String>('project');
     renewalPlan = registerOutput<String?>('renewalPlan');

@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration type. Eg: Deployment/Discovery
-enum SAPConfigurationType implements pulumi.PulumiEnum<String> {
+enum SAPConfigurationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   deployment("Deployment"),
   discovery("Discovery"),
   deploymentWithOSConfig("DeploymentWithOSConfig");
 
-  const SAPConfigurationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SAPConfigurationType fromValue(String value) {
-    for (final item in SAPConfigurationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SAPConfigurationType value: $value');
-  }
+  static SAPConfigurationType fromValue(String value) => switch (value) {
+    "Deployment" => .deployment,
+    "Discovery" => .discovery,
+    "DeploymentWithOSConfig" => .deploymentWithOSConfig,
+    _ => throw ArgumentError('Unknown SAPConfigurationType value: $value'),
+  };
 }

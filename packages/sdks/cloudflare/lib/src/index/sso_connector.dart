@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sso_connector_args.dart';
 import 'sso_connector_state.dart';
 import 'sso_connector_verification.dart';
@@ -144,16 +145,22 @@ import 'sso_connector_verification.dart';
 class SsoConnector extends pulumi.CustomResource {
   /// Account identifier tag.
   late final pulumi.Output<String> accountId;
+
   /// Begin the verification process after creation
   late final pulumi.Output<bool> beginVerification;
+
   /// Timestamp for the creation of the SSO connector
   late final pulumi.Output<String> createdOn;
+
   /// Email domain of the new SSO connector
   late final pulumi.Output<String> emailDomain;
+
   /// SSO Connector enabled state
   late final pulumi.Output<bool?> enabled;
+
   /// Timestamp for the last update of the SSO connector
   late final pulumi.Output<String> updatedOn;
+
   /// Controls the display of FedRAMP language to the user during SSO login
   late final pulumi.Output<bool> useFedrampLanguage;
   late final pulumi.Output<SsoConnectorVerification> verification;
@@ -167,11 +174,11 @@ class SsoConnector extends pulumi.CustomResource {
     SsoConnectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/ssoConnector:SsoConnector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/ssoConnector:SsoConnector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     beginVerification = registerOutput<bool>('beginVerification');
     createdOn = registerOutput<String>('createdOn');
@@ -179,7 +186,11 @@ class SsoConnector extends pulumi.CustomResource {
     enabled = registerOutput<bool?>('enabled');
     updatedOn = registerOutput<String>('updatedOn');
     useFedrampLanguage = registerOutput<bool>('useFedrampLanguage');
-    verification = registerOutput<SsoConnectorVerification>('verification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SsoConnectorVerification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    verification = registerOutput<SsoConnectorVerification>(
+      'verification',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SsoConnectorVerification.fromMap),
+    );
   }
 
   /// Gets an existing [SsoConnector] resource's state with the given [name] and [id].
@@ -201,11 +212,11 @@ class SsoConnector extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/ssoConnector:SsoConnector',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/ssoConnector:SsoConnector',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     beginVerification = registerOutput<bool>('beginVerification');
     createdOn = registerOutput<String>('createdOn');
@@ -213,7 +224,11 @@ class SsoConnector extends pulumi.CustomResource {
     enabled = registerOutput<bool?>('enabled');
     updatedOn = registerOutput<String>('updatedOn');
     useFedrampLanguage = registerOutput<bool>('useFedrampLanguage');
-    verification = registerOutput<SsoConnectorVerification>('verification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SsoConnectorVerification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    verification = registerOutput<SsoConnectorVerification>(
+      'verification',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SsoConnectorVerification.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [SsoConnector] resource.
@@ -232,6 +247,10 @@ class SsoConnector extends pulumi.CustomResource {
     enabled = registerOutput<bool?>('enabled');
     updatedOn = registerOutput<String>('updatedOn');
     useFedrampLanguage = registerOutput<bool>('useFedrampLanguage');
-    verification = registerOutput<SsoConnectorVerification>('verification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SsoConnectorVerification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    verification = registerOutput<SsoConnectorVerification>(
+      'verification',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SsoConnectorVerification.fromMap),
+    );
   }
 }

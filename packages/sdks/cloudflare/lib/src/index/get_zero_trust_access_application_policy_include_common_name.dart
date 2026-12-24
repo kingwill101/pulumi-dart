@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessApplicationPolicyIncludeCommonName {
+class const GetZeroTrustAccessApplicationPolicyIncludeCommonName({
   /// The common name to match.
-  final pulumi.Input<String> commonName;
-
-  /// Creates a new [GetZeroTrustAccessApplicationPolicyIncludeCommonName].
-  /// [commonName] The common name to match.
-  const GetZeroTrustAccessApplicationPolicyIncludeCommonName({
-    required this.commonName,
-  });
-
+  required final pulumi.Input<String> commonName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'commonName': commonName,
-    };
+    return <String, dynamic>{'commonName': commonName};
   }
 
-  factory GetZeroTrustAccessApplicationPolicyIncludeCommonName.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessApplicationPolicyIncludeCommonName(
-      commonName: pulumi.Input.fromValue(map['commonName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commonName: pulumi.decodeInput(map['commonName'], pulumi.decodeString),
     );
   }
 }

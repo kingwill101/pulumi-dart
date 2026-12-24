@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'gcm_channel_args.dart';
 import 'gcm_channel_state.dart';
 
@@ -15,14 +16,19 @@ import 'gcm_channel_state.dart';
 class GcmChannel extends pulumi.CustomResource {
   /// Platform credential API key from Google. Conflicts with `serviceJson`.
   late final pulumi.Output<String?> apiKey;
+
   /// Application ID.
   late final pulumi.Output<String> applicationId;
+
   /// Default authentication method used for GCM. Valid values: `KEY`, `TOKEN`. Defaults to `KEY`.
   late final pulumi.Output<String?> defaultAuthenticationMethod;
+
   /// Whether the channel is enabled or disabled. Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Service Account JSON from Google to use with the GCM API. Conflicts with `apiKey`.
   late final pulumi.Output<String?> serviceJson;
 
@@ -35,15 +41,17 @@ class GcmChannel extends pulumi.CustomResource {
     GcmChannelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/gcmChannel:GcmChannel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['apiKey', 'serviceJson'],
-        ) {
+         'aws:pinpoint/gcmChannel:GcmChannel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['apiKey', 'serviceJson'],
+       ) {
     apiKey = registerOutput<String?>('apiKey', isSecret: true);
     applicationId = registerOutput<String>('applicationId');
-    defaultAuthenticationMethod = registerOutput<String?>('defaultAuthenticationMethod');
+    defaultAuthenticationMethod = registerOutput<String?>(
+      'defaultAuthenticationMethod',
+    );
     enabled = registerOutput<bool?>('enabled');
     region = registerOutput<String>('region');
     serviceJson = registerOutput<String?>('serviceJson', isSecret: true);
@@ -68,14 +76,16 @@ class GcmChannel extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:pinpoint/gcmChannel:GcmChannel',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:pinpoint/gcmChannel:GcmChannel',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiKey = registerOutput<String?>('apiKey', isSecret: true);
     applicationId = registerOutput<String>('applicationId');
-    defaultAuthenticationMethod = registerOutput<String?>('defaultAuthenticationMethod');
+    defaultAuthenticationMethod = registerOutput<String?>(
+      'defaultAuthenticationMethod',
+    );
     enabled = registerOutput<bool?>('enabled');
     region = registerOutput<String>('region');
     serviceJson = registerOutput<String?>('serviceJson', isSecret: true);
@@ -88,12 +98,14 @@ class GcmChannel extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['apiKey', 'serviceJson'],
+        additionalSecretOutputs: const ['apiKey', 'serviceJson'],
         isResourceReference: true,
       ) {
     apiKey = registerOutput<String?>('apiKey', isSecret: true);
     applicationId = registerOutput<String>('applicationId');
-    defaultAuthenticationMethod = registerOutput<String?>('defaultAuthenticationMethod');
+    defaultAuthenticationMethod = registerOutput<String?>(
+      'defaultAuthenticationMethod',
+    );
     enabled = registerOutput<bool?>('enabled');
     region = registerOutput<String>('region');
     serviceJson = registerOutput<String?>('serviceJson', isSecret: true);

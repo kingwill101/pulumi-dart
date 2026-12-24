@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The collection of content validation properties
-class WebTestPropertiesValidationRulesContentValidation {
+class const WebTestPropertiesValidationRulesContentValidation({
   /// Content to look for in the return of the WebTest.  Must not be null or empty.
-  final pulumi.Input<String?>? contentMatch;
+  final pulumi.Input<String?>? contentMatch,
+
   /// When set, this value makes the ContentMatch validation case insensitive.
-  final pulumi.Input<bool?>? ignoreCase;
+  final pulumi.Input<bool?>? ignoreCase,
+
   /// When true, validation will pass if there is a match for the ContentMatch string.  If false, validation will fail if there is a match
-  final pulumi.Input<bool?>? passIfTextFound;
-
-  /// Creates a new [WebTestPropertiesValidationRulesContentValidation].
-  /// [contentMatch] Content to look for in the return of the WebTest.  Must not be null or empty.
-  /// [ignoreCase] When set, this value makes the ContentMatch validation case insensitive.
-  /// [passIfTextFound] When true, validation will pass if there is a match for the ContentMatch string.  If false, validation will fail if there is a match
-  const WebTestPropertiesValidationRulesContentValidation({
-    this.contentMatch,
-    this.ignoreCase,
-    this.passIfTextFound,
-  });
-
+  final pulumi.Input<bool?>? passIfTextFound,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contentMatch': ?contentMatch,
@@ -29,11 +21,20 @@ class WebTestPropertiesValidationRulesContentValidation {
     };
   }
 
-  factory WebTestPropertiesValidationRulesContentValidation.fromMap(Map<String, dynamic> map) {
-    return WebTestPropertiesValidationRulesContentValidation(
-      contentMatch: (() { final guardedValue = map['contentMatch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ignoreCase: (() { final guardedValue = map['ignoreCase']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      passIfTextFound: (() { final guardedValue = map['passIfTextFound']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contentMatch: pulumi.decodeOptionalInput(
+        map['contentMatch'],
+        pulumi.decodeString,
+      ),
+      ignoreCase: pulumi.decodeOptionalInput(
+        map['ignoreCase'],
+        pulumi.decodeBool,
+      ),
+      passIfTextFound: pulumi.decodeOptionalInput(
+        map['passIfTextFound'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

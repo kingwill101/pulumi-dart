@@ -2,27 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationUrlDispatchRulesDispatchRule {
+class const ApplicationUrlDispatchRulesDispatchRule({
   /// Domain name to match against. The wildcard "*" is supported if specified before a period: "*.".
   /// Defaults to matching all domains: "*".
-  final pulumi.Input<String?>? domain;
+  final pulumi.Input<String?>? domain,
+
   /// Pathname within the host. Must start with a "/". A single "*" can be included at the end of the path.
   /// The sum of the lengths of the domain and path may not exceed 100 characters.
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// Pathname within the host. Must start with a "/". A single "*" can be included at the end of the path.
   /// The sum of the lengths of the domain and path may not exceed 100 characters.
-  final pulumi.Input<String> service;
-
-  /// Creates a new [ApplicationUrlDispatchRulesDispatchRule].
-  /// [domain] Domain name to match against. The wildcard "*" is supported if specified before a period: "*.".
-  /// [path] Pathname within the host. Must start with a "/". A single "*" can be included at the end of the path.
-  /// [service] Pathname within the host. Must start with a "/". A single "*" can be included at the end of the path.
-  const ApplicationUrlDispatchRulesDispatchRule({
-    this.domain,
-    required this.path,
-    required this.service,
-  });
-
+  required final pulumi.Input<String> service,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domain': ?domain,
@@ -31,11 +23,11 @@ class ApplicationUrlDispatchRulesDispatchRule {
     };
   }
 
-  factory ApplicationUrlDispatchRulesDispatchRule.fromMap(Map<String, dynamic> map) {
-    return ApplicationUrlDispatchRulesDispatchRule(
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      path: pulumi.Input.fromValue(map['path'] as String),
-      service: pulumi.Input.fromValue(map['service'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domain: pulumi.decodeOptionalInput(map['domain'], pulumi.decodeString),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      service: pulumi.decodeInput(map['service'], pulumi.decodeString),
     );
   }
 }

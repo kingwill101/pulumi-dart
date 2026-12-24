@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFabricCapacity.
 /// {@endtemplate}
 /// {@macro pulumi_fabric_get_fabric_capacity_args_doc}
-class GetFabricCapacityArgs {
+class const GetFabricCapacityArgs({
   /// The name of the Microsoft Fabric capacity. It must be a minimum of 3 characters, and a maximum of 63.
-  final pulumi.Input<String> capacityName;
+  required final pulumi.Input<String> capacityName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetFabricCapacityArgs].
-  /// [capacityName] The name of the Microsoft Fabric capacity. It must be a minimum of 3 characters, and a maximum of 63.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetFabricCapacityArgs({
-    required this.capacityName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacityName': capacityName,
@@ -27,10 +20,16 @@ class GetFabricCapacityArgs {
     };
   }
 
-  factory GetFabricCapacityArgs.fromMap(Map<String, dynamic> map) {
-    return GetFabricCapacityArgs(
-      capacityName: pulumi.Input.fromValue(map['capacityName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacityName: pulumi.decodeInput(
+        map['capacityName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

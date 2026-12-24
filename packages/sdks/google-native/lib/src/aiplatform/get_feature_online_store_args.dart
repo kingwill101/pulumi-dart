@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFeatureOnlineStore.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1_get_feature_online_store_args_doc}
-class GetFeatureOnlineStoreArgs {
-  final pulumi.Input<String> featureOnlineStoreId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetFeatureOnlineStoreArgs].
-  /// [featureOnlineStoreId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetFeatureOnlineStoreArgs({
-    required this.featureOnlineStoreId,
-    required this.location,
-    this.project,
-  });
-
+class const GetFeatureOnlineStoreArgs({
+  required final pulumi.Input<String> featureOnlineStoreId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'featureOnlineStoreId': featureOnlineStoreId,
@@ -29,11 +19,14 @@ class GetFeatureOnlineStoreArgs {
     };
   }
 
-  factory GetFeatureOnlineStoreArgs.fromMap(Map<String, dynamic> map) {
-    return GetFeatureOnlineStoreArgs(
-      featureOnlineStoreId: pulumi.Input.fromValue(map['featureOnlineStoreId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      featureOnlineStoreId: pulumi.decodeInput(
+        map['featureOnlineStoreId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

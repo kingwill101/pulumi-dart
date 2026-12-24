@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. Scale tier of the hardware used for notebook execution. DEPRECATED Will be discontinued. As right now only CUSTOM is supported.
-enum ExecutionTemplateScaleTier implements pulumi.PulumiEnum<String> {
+enum ExecutionTemplateScaleTier(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   scaleTierUnspecified("SCALE_TIER_UNSPECIFIED"),
   basic("BASIC"),
   standard1("STANDARD_1"),
@@ -10,16 +11,16 @@ enum ExecutionTemplateScaleTier implements pulumi.PulumiEnum<String> {
   basicTpu("BASIC_TPU"),
   custom("CUSTOM");
 
-  const ExecutionTemplateScaleTier(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ExecutionTemplateScaleTier fromValue(String value) {
-    for (final item in ExecutionTemplateScaleTier.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ExecutionTemplateScaleTier value: $value');
-  }
+  static ExecutionTemplateScaleTier fromValue(String value) => switch (value) {
+    "SCALE_TIER_UNSPECIFIED" => .scaleTierUnspecified,
+    "BASIC" => .basic,
+    "STANDARD_1" => .standard1,
+    "PREMIUM_1" => .premium1,
+    "BASIC_GPU" => .basicGpu,
+    "BASIC_TPU" => .basicTpu,
+    "CUSTOM" => .custom,
+    _ => throw ArgumentError(
+      'Unknown ExecutionTemplateScaleTier value: $value',
+    ),
+  };
 }

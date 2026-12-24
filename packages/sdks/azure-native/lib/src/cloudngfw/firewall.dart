@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dnssettings_response.dart';
 import 'firewall_args.dart';
 import 'frontend_setting_response.dart';
@@ -1232,40 +1233,59 @@ import 'system_data_response.dart';
 class Firewall extends pulumi.CustomResource {
   /// Associated Rulestack
   late final pulumi.Output<RulestackDetailsResponse?> associatedRulestack;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// DNS settings for Firewall
   late final pulumi.Output<DNSSettingsResponse> dnsSettings;
+
   /// Frontend settings for Firewall
   late final pulumi.Output<List<FrontendSettingResponse>?> frontEndSettings;
+
   /// The managed service identities assigned to this resource.
   late final pulumi.Output<ManagedIdentityPropertiesResponse?> identity;
+
   /// Panorama Managed: Default is False. Default will be CloudSec managed
   late final pulumi.Output<String?> isPanoramaManaged;
+
   /// Strata Cloud Managed: Default is False. Default will be CloudSec managed
   late final pulumi.Output<String?> isStrataCloudManaged;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// Marketplace details
   late final pulumi.Output<MarketplaceDetailsResponse> marketplaceDetails;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Network settings
   late final pulumi.Output<NetworkProfileResponse> networkProfile;
+
   /// panEtag info
   late final pulumi.Output<String?> panEtag;
+
   /// Panorama Configuration
   late final pulumi.Output<PanoramaConfigResponse?> panoramaConfig;
+
   /// Billing plan information.
   late final pulumi.Output<PlanDataResponse> planData;
+
   /// Provisioning state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Strata Cloud Manager Configuration, only applicable if Strata Cloud Manager is selected.
-  late final pulumi.Output<StrataCloudManagerConfigResponse?> strataCloudManagerConfig;
+  late final pulumi.Output<StrataCloudManagerConfigResponse?>
+  strataCloudManagerConfig;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -1278,29 +1298,83 @@ class Firewall extends pulumi.CustomResource {
     FirewallArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:cloudngfw:Firewall',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    associatedRulestack = registerOutput<RulestackDetailsResponse?>('associatedRulestack', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RulestackDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure-native:cloudngfw:Firewall',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    associatedRulestack = registerOutput<RulestackDetailsResponse?>(
+      'associatedRulestack',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RulestackDetailsResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    dnsSettings = registerOutput<DNSSettingsResponse>('dnsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DNSSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    frontEndSettings = registerOutput<List<FrontendSettingResponse>?>('frontEndSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontendSettingResponse>(guardedValue, (value) => FrontendSettingResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<ManagedIdentityPropertiesResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedIdentityPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dnsSettings = registerOutput<DNSSettingsResponse>(
+      'dnsSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DNSSettingsResponse.fromMap),
+    );
+    frontEndSettings = registerOutput<List<FrontendSettingResponse>?>(
+      'frontEndSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FrontendSettingResponse.fromMap),
+      ),
+    );
+    identity = registerOutput<ManagedIdentityPropertiesResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedIdentityPropertiesResponse.fromMap,
+      ),
+    );
     isPanoramaManaged = registerOutput<String?>('isPanoramaManaged');
     isStrataCloudManaged = registerOutput<String?>('isStrataCloudManaged');
     location = registerOutput<String>('location');
-    marketplaceDetails = registerOutput<MarketplaceDetailsResponse>('marketplaceDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MarketplaceDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    marketplaceDetails = registerOutput<MarketplaceDetailsResponse>(
+      'marketplaceDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MarketplaceDetailsResponse.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NetworkProfileResponse>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile = registerOutput<NetworkProfileResponse>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NetworkProfileResponse.fromMap),
+    );
     panEtag = registerOutput<String?>('panEtag');
-    panoramaConfig = registerOutput<PanoramaConfigResponse?>('panoramaConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PanoramaConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    planData = registerOutput<PlanDataResponse>('planData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PlanDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    panoramaConfig = registerOutput<PanoramaConfigResponse?>(
+      'panoramaConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PanoramaConfigResponse.fromMap),
+    );
+    planData = registerOutput<PlanDataResponse>(
+      'planData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PlanDataResponse.fromMap),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    strataCloudManagerConfig = registerOutput<StrataCloudManagerConfigResponse?>('strataCloudManagerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StrataCloudManagerConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    strataCloudManagerConfig =
+        registerOutput<StrataCloudManagerConfigResponse?>(
+          'strataCloudManagerConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            StrataCloudManagerConfigResponse.fromMap,
+          ),
+        );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -1313,24 +1387,78 @@ class Firewall extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    associatedRulestack = registerOutput<RulestackDetailsResponse?>('associatedRulestack', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RulestackDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    associatedRulestack = registerOutput<RulestackDetailsResponse?>(
+      'associatedRulestack',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RulestackDetailsResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    dnsSettings = registerOutput<DNSSettingsResponse>('dnsSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DNSSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    frontEndSettings = registerOutput<List<FrontendSettingResponse>?>('frontEndSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontendSettingResponse>(guardedValue, (value) => FrontendSettingResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<ManagedIdentityPropertiesResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedIdentityPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dnsSettings = registerOutput<DNSSettingsResponse>(
+      'dnsSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DNSSettingsResponse.fromMap),
+    );
+    frontEndSettings = registerOutput<List<FrontendSettingResponse>?>(
+      'frontEndSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FrontendSettingResponse.fromMap),
+      ),
+    );
+    identity = registerOutput<ManagedIdentityPropertiesResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedIdentityPropertiesResponse.fromMap,
+      ),
+    );
     isPanoramaManaged = registerOutput<String?>('isPanoramaManaged');
     isStrataCloudManaged = registerOutput<String?>('isStrataCloudManaged');
     location = registerOutput<String>('location');
-    marketplaceDetails = registerOutput<MarketplaceDetailsResponse>('marketplaceDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MarketplaceDetailsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NetworkProfileResponse>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    marketplaceDetails = registerOutput<MarketplaceDetailsResponse>(
+      'marketplaceDetails',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MarketplaceDetailsResponse.fromMap),
+    );
+    name = registerOutput<String>('name');
+    networkProfile = registerOutput<NetworkProfileResponse>(
+      'networkProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NetworkProfileResponse.fromMap),
+    );
     panEtag = registerOutput<String?>('panEtag');
-    panoramaConfig = registerOutput<PanoramaConfigResponse?>('panoramaConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PanoramaConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    planData = registerOutput<PlanDataResponse>('planData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PlanDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    panoramaConfig = registerOutput<PanoramaConfigResponse?>(
+      'panoramaConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PanoramaConfigResponse.fromMap),
+    );
+    planData = registerOutput<PlanDataResponse>(
+      'planData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PlanDataResponse.fromMap),
+    );
     provisioningState = registerOutput<String>('provisioningState');
-    strataCloudManagerConfig = registerOutput<StrataCloudManagerConfigResponse?>('strataCloudManagerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StrataCloudManagerConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    strataCloudManagerConfig =
+        registerOutput<StrataCloudManagerConfigResponse?>(
+          'strataCloudManagerConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            StrataCloudManagerConfigResponse.fromMap,
+          ),
+        );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

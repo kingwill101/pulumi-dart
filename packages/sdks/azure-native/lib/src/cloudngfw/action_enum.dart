@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// rule action
-enum ActionEnum implements pulumi.PulumiEnum<String> {
+enum ActionEnum(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAllow("Allow"),
   valueDenySilent("DenySilent"),
   valueDenyResetServer("DenyResetServer"),
   valueDenyResetBoth("DenyResetBoth");
 
-  const ActionEnum(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ActionEnum fromValue(String value) {
-    for (final item in ActionEnum.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ActionEnum value: $value');
-  }
+  static ActionEnum fromValue(String value) => switch (value) {
+    "Allow" => .valueAllow,
+    "DenySilent" => .valueDenySilent,
+    "DenyResetServer" => .valueDenyResetServer,
+    "DenyResetBoth" => .valueDenyResetBoth,
+    _ => throw ArgumentError('Unknown ActionEnum value: $value'),
+  };
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Delegated resource properties - internal use only.
-class DelegatedResource {
+class const DelegatedResource({
   /// The source resource location - internal use only.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The delegation id of the referral delegation (optional) - internal use only.
-  final pulumi.Input<String?>? referralResource;
+  final pulumi.Input<String?>? referralResource,
+
   /// The ARM resource id of the delegated resource - internal use only.
-  final pulumi.Input<String?>? resourceId;
+  final pulumi.Input<String?>? resourceId,
+
   /// The tenant id of the delegated resource - internal use only.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [DelegatedResource].
-  /// [location] The source resource location - internal use only.
-  /// [referralResource] The delegation id of the referral delegation (optional) - internal use only.
-  /// [resourceId] The ARM resource id of the delegated resource - internal use only.
-  /// [tenantId] The tenant id of the delegated resource - internal use only.
-  const DelegatedResource({
-    this.location,
-    this.referralResource,
-    this.resourceId,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -34,12 +25,24 @@ class DelegatedResource {
     };
   }
 
-  factory DelegatedResource.fromMap(Map<String, dynamic> map) {
-    return DelegatedResource(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      referralResource: (() { final guardedValue = map['referralResource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      referralResource: pulumi.decodeOptionalInput(
+        map['referralResource'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

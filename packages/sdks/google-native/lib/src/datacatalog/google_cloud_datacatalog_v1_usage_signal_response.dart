@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The set of all usage signals that Data Catalog stores. Note: Usually, these signals are updated daily. In rare cases, an update may fail but will be performed again on the next day.
-class GoogleCloudDatacatalogV1UsageSignalResponse {
+class const GoogleCloudDatacatalogV1UsageSignalResponse({
   /// Common usage statistics over each of the predefined time ranges. Supported time ranges are `{"24H", "7D", "30D", "Lifetime"}`.
-  final pulumi.Input<Map<String, String>> commonUsageWithinTimeRange;
+  required final pulumi.Input<Map<String, String>> commonUsageWithinTimeRange,
+
   /// Favorite count in the source system.
-  final pulumi.Input<String> favoriteCount;
+  required final pulumi.Input<String> favoriteCount,
+
   /// The end timestamp of the duration of usage statistics.
-  final pulumi.Input<String> updateTime;
+  required final pulumi.Input<String> updateTime,
+
   /// BigQuery usage statistics over each of the predefined time ranges. Supported time ranges are `{"24H", "7D", "30D"}`.
-  final pulumi.Input<Map<String, String>> usageWithinTimeRange;
-
-  /// Creates a new [GoogleCloudDatacatalogV1UsageSignalResponse].
-  /// [commonUsageWithinTimeRange] Common usage statistics over each of the predefined time ranges. Supported time ranges are `{"24H", "7D", "30D", "Lifetime"}`.
-  /// [favoriteCount] Favorite count in the source system.
-  /// [updateTime] The end timestamp of the duration of usage statistics.
-  /// [usageWithinTimeRange] BigQuery usage statistics over each of the predefined time ranges. Supported time ranges are `{"24H", "7D", "30D"}`.
-  const GoogleCloudDatacatalogV1UsageSignalResponse({
-    required this.commonUsageWithinTimeRange,
-    required this.favoriteCount,
-    required this.updateTime,
-    required this.usageWithinTimeRange,
-  });
-
+  required final pulumi.Input<Map<String, String>> usageWithinTimeRange,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'commonUsageWithinTimeRange': commonUsageWithinTimeRange,
@@ -34,12 +25,21 @@ class GoogleCloudDatacatalogV1UsageSignalResponse {
     };
   }
 
-  factory GoogleCloudDatacatalogV1UsageSignalResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDatacatalogV1UsageSignalResponse(
-      commonUsageWithinTimeRange: pulumi.Input.fromValue((map['commonUsageWithinTimeRange'] as Map).cast<String, String>()),
-      favoriteCount: pulumi.Input.fromValue(map['favoriteCount'] as String),
-      updateTime: pulumi.Input.fromValue(map['updateTime'] as String),
-      usageWithinTimeRange: pulumi.Input.fromValue((map['usageWithinTimeRange'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commonUsageWithinTimeRange: pulumi.decodeInput(
+        map['commonUsageWithinTimeRange'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      favoriteCount: pulumi.decodeInput(
+        map['favoriteCount'],
+        pulumi.decodeString,
+      ),
+      updateTime: pulumi.decodeInput(map['updateTime'], pulumi.decodeString),
+      usageWithinTimeRange: pulumi.decodeInput(
+        map['usageWithinTimeRange'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

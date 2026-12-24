@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_attachment_args.dart';
 
 /// Creates a new attachment of an environment to an instance. **Note:** Not supported for Apigee hybrid.
@@ -6,9 +7,11 @@ import 'instance_attachment_args.dart';
 class InstanceAttachment extends pulumi.CustomResource {
   /// Time the attachment was created in milliseconds since epoch.
   late final pulumi.Output<String> createdAt;
+
   /// ID of the attached environment.
   late final pulumi.Output<String> environment;
   late final pulumi.Output<String> instanceId;
+
   /// ID of the attachment.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> organizationId;
@@ -22,11 +25,14 @@ class InstanceAttachment extends pulumi.CustomResource {
     InstanceAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:apigee/v1:InstanceAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['instanceId', 'organizationId']).merge(options),
-        ) {
+         'google-native:apigee/v1:InstanceAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['instanceId', 'organizationId'],
+         ).merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     environment = registerOutput<String>('environment');
     instanceId = registerOutput<String>('instanceId');
@@ -46,7 +52,7 @@ class InstanceAttachment extends pulumi.CustomResource {
     createdAt = registerOutput<String>('createdAt');
     environment = registerOutput<String>('environment');
     instanceId = registerOutput<String>('instanceId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
   }
 }

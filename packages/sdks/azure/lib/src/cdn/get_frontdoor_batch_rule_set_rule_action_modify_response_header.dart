@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFrontdoorBatchRuleSetRuleActionModifyResponseHeader {
+class const GetFrontdoorBatchRuleSetRuleActionModifyResponseHeader({
   /// The name of the response header.
-  final pulumi.Input<String> headerName;
+  required final pulumi.Input<String> headerName,
+
   /// The value associated with the response header action.
-  final pulumi.Input<String> headerValue;
+  required final pulumi.Input<String> headerValue,
+
   /// The operator for this condition.
-  final pulumi.Input<String> operator;
-
-  /// Creates a new [GetFrontdoorBatchRuleSetRuleActionModifyResponseHeader].
-  /// [headerName] The name of the response header.
-  /// [headerValue] The value associated with the response header action.
-  /// [operator] The operator for this condition.
-  const GetFrontdoorBatchRuleSetRuleActionModifyResponseHeader({
-    required this.headerName,
-    required this.headerValue,
-    required this.operator,
-  });
-
+  required final pulumi.Input<String> operator,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headerName': headerName,
@@ -28,11 +20,11 @@ class GetFrontdoorBatchRuleSetRuleActionModifyResponseHeader {
     };
   }
 
-  factory GetFrontdoorBatchRuleSetRuleActionModifyResponseHeader.fromMap(Map<String, dynamic> map) {
-    return GetFrontdoorBatchRuleSetRuleActionModifyResponseHeader(
-      headerName: pulumi.Input.fromValue(map['headerName'] as String),
-      headerValue: pulumi.Input.fromValue(map['headerValue'] as String),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerName: pulumi.decodeInput(map['headerName'], pulumi.decodeString),
+      headerValue: pulumi.decodeInput(map['headerValue'], pulumi.decodeString),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
     );
   }
 }

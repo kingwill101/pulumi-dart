@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_args.dart';
 import 'get_account_result.dart';
 import 'get_instance_args.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetAccountResult> getAccountOutput(
   GetAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceupdate:getAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceupdate:getAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// Returns instance details for the given instance and account name.
@@ -59,11 +62,13 @@ pulumi.Output<GetInstanceResult> getInstanceOutput(
   GetInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceupdate:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceupdate:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceResult.fromMap);
 }
 
 /// Get the specified private endpoint connection associated with the device update account.
@@ -84,15 +89,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceupdate:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceupdate:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// (INTERNAL - DO NOT USE) Get the specified private endpoint connection proxy associated with the device update account.
@@ -100,7 +108,8 @@ pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOu
 /// Uses Azure REST API version 2023-07-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_deviceupdate_get_private_endpoint_connection_proxy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetPrivateEndpointConnectionProxyResult> getPrivateEndpointConnectionProxy(
+Future<GetPrivateEndpointConnectionProxyResult>
+getPrivateEndpointConnectionProxy(
   GetPrivateEndpointConnectionProxyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -113,13 +122,16 @@ Future<GetPrivateEndpointConnectionProxyResult> getPrivateEndpointConnectionProx
   return GetPrivateEndpointConnectionProxyResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionProxyResult> getPrivateEndpointConnectionProxyOutput(
+pulumi.Output<GetPrivateEndpointConnectionProxyResult>
+getPrivateEndpointConnectionProxyOutput(
   GetPrivateEndpointConnectionProxyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:deviceupdate:getPrivateEndpointConnectionProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionProxyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:deviceupdate:getPrivateEndpointConnectionProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionProxyResult.fromMap);
 }

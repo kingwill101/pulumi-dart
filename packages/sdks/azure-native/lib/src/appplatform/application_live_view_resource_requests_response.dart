@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The resource quantity for required CPU and Memory of Application Live View component
-class ApplicationLiveViewResourceRequestsResponse {
+class const ApplicationLiveViewResourceRequestsResponse({
   /// Cpu quantity allocated to each Application Live View component instance. 1 core can be represented by 1 or 1000m.
-  final pulumi.Input<String> cpu;
+  required final pulumi.Input<String> cpu,
+
   /// Desired instance count of Application Live View component instance.
-  final pulumi.Input<int> instanceCount;
+  required final pulumi.Input<int> instanceCount,
+
   /// Memory quantity allocated to each Application Live View component instance. 1 GB can be represented by 1Gi or 1024Mi.
-  final pulumi.Input<String> memory;
-
-  /// Creates a new [ApplicationLiveViewResourceRequestsResponse].
-  /// [cpu] Cpu quantity allocated to each Application Live View component instance. 1 core can be represented by 1 or 1000m.
-  /// [instanceCount] Desired instance count of Application Live View component instance.
-  /// [memory] Memory quantity allocated to each Application Live View component instance. 1 GB can be represented by 1Gi or 1024Mi.
-  const ApplicationLiveViewResourceRequestsResponse({
-    required this.cpu,
-    required this.instanceCount,
-    required this.memory,
-  });
-
+  required final pulumi.Input<String> memory,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cpu': cpu,
@@ -29,11 +21,11 @@ class ApplicationLiveViewResourceRequestsResponse {
     };
   }
 
-  factory ApplicationLiveViewResourceRequestsResponse.fromMap(Map<String, dynamic> map) {
-    return ApplicationLiveViewResourceRequestsResponse(
-      cpu: pulumi.Input.fromValue(map['cpu'] as String),
-      instanceCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['instanceCount'])),
-      memory: pulumi.Input.fromValue(map['memory'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpu: pulumi.decodeInput(map['cpu'], pulumi.decodeString),
+      instanceCount: pulumi.decodeInput(map['instanceCount'], pulumi.decodeInt),
+      memory: pulumi.decodeInput(map['memory'], pulumi.decodeString),
     );
   }
 }

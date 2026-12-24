@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AlgorithmValidationSpecificationValidationProfilesTrainingJobDefinitionInputDataConfigDataSourceFileSystemDataSource {
+class const AlgorithmValidationSpecificationValidationProfilesTrainingJobDefinitionInputDataConfigDataSourceFileSystemDataSource({
   /// Path to the directory in the mounted file system.
-  final pulumi.Input<String> directoryPath;
+  required final pulumi.Input<String> directoryPath,
+
   /// File system access mode.
-  final pulumi.Input<String> fileSystemAccessMode;
+  required final pulumi.Input<String> fileSystemAccessMode,
+
   /// ID of the file system.
-  final pulumi.Input<String> fileSystemId;
+  required final pulumi.Input<String> fileSystemId,
+
   /// File system type.
-  final pulumi.Input<String> fileSystemType;
-
-  /// Creates a new [AlgorithmValidationSpecificationValidationProfilesTrainingJobDefinitionInputDataConfigDataSourceFileSystemDataSource].
-  /// [directoryPath] Path to the directory in the mounted file system.
-  /// [fileSystemAccessMode] File system access mode.
-  /// [fileSystemId] ID of the file system.
-  /// [fileSystemType] File system type.
-  const AlgorithmValidationSpecificationValidationProfilesTrainingJobDefinitionInputDataConfigDataSourceFileSystemDataSource({
-    required this.directoryPath,
-    required this.fileSystemAccessMode,
-    required this.fileSystemId,
-    required this.fileSystemType,
-  });
-
+  required final pulumi.Input<String> fileSystemType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'directoryPath': directoryPath,
@@ -33,12 +24,24 @@ class AlgorithmValidationSpecificationValidationProfilesTrainingJobDefinitionInp
     };
   }
 
-  factory AlgorithmValidationSpecificationValidationProfilesTrainingJobDefinitionInputDataConfigDataSourceFileSystemDataSource.fromMap(Map<String, dynamic> map) {
-    return AlgorithmValidationSpecificationValidationProfilesTrainingJobDefinitionInputDataConfigDataSourceFileSystemDataSource(
-      directoryPath: pulumi.Input.fromValue(map['directoryPath'] as String),
-      fileSystemAccessMode: pulumi.Input.fromValue(map['fileSystemAccessMode'] as String),
-      fileSystemId: pulumi.Input.fromValue(map['fileSystemId'] as String),
-      fileSystemType: pulumi.Input.fromValue(map['fileSystemType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      directoryPath: pulumi.decodeInput(
+        map['directoryPath'],
+        pulumi.decodeString,
+      ),
+      fileSystemAccessMode: pulumi.decodeInput(
+        map['fileSystemAccessMode'],
+        pulumi.decodeString,
+      ),
+      fileSystemId: pulumi.decodeInput(
+        map['fileSystemId'],
+        pulumi.decodeString,
+      ),
+      fileSystemType: pulumi.decodeInput(
+        map['fileSystemType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

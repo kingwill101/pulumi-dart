@@ -1,47 +1,67 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'customer_data_storage_properties_response.dart';
 import 'step_response.dart';
 
 /// Model that represents the Experiment properties model.
-class ExperimentPropertiesResponse {
+class const ExperimentPropertiesResponse({
   /// Optional customer-managed Storage account where Experiment schema will be stored.
-  final pulumi.Input<CustomerDataStoragePropertiesResponse?>? customerDataStorage;
+  final pulumi.Input<CustomerDataStoragePropertiesResponse?>?
+  customerDataStorage,
+
   /// Most recent provisioning state for the given experiment resource.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// List of selectors.
-  final pulumi.Input<List<dynamic>> selectors;
+  required final pulumi.Input<List<dynamic>> selectors,
+
   /// List of steps.
-  final pulumi.Input<List<StepResponse>> steps;
-
-  /// Creates a new [ExperimentPropertiesResponse].
-  /// [customerDataStorage] Optional customer-managed Storage account where Experiment schema will be stored.
-  /// [provisioningState] Most recent provisioning state for the given experiment resource.
-  /// [selectors] List of selectors.
-  /// [steps] List of steps.
-  const ExperimentPropertiesResponse({
-    this.customerDataStorage,
-    required this.provisioningState,
-    required this.selectors,
-    required this.steps,
-  });
-
+  required final pulumi.Input<List<StepResponse>> steps,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'customerDataStorage': ?pulumi.Input.mapOptionalInputValue<CustomerDataStoragePropertiesResponse, Map<String, dynamic>>(customerDataStorage, (value) => value.toMap()),
+      'customerDataStorage':
+          ?pulumi.Input.mapOptionalInputValue<
+            CustomerDataStoragePropertiesResponse,
+            Map<String, dynamic>
+          >(customerDataStorage, (value) => value.toMap()),
       'provisioningState': provisioningState,
       'selectors': selectors,
-      'steps': pulumi.Input.mapInputValue<List<StepResponse>, List<Map<String, dynamic>>>(steps, (value) => pulumi.Input.encodeList<StepResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'steps':
+          pulumi.Input.mapInputValue<
+            List<StepResponse>,
+            List<Map<String, dynamic>>
+          >(
+            steps,
+            (value) =>
+                pulumi.Input.encodeList<StepResponse, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
     };
   }
 
-  factory ExperimentPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ExperimentPropertiesResponse(
-      customerDataStorage: (() { final guardedValue = map['customerDataStorage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CustomerDataStoragePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      selectors: pulumi.Input.fromValue((map['selectors'] as List).cast<dynamic>()),
-      steps: pulumi.Input.fromValue(pulumi.Input.decodeList<StepResponse>(map['steps']!, (value) => StepResponse.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerDataStorage: pulumi.decodeOptionalObjectInput(
+        map['customerDataStorage'],
+        CustomerDataStoragePropertiesResponse.fromMap,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      selectors: pulumi.decodeInput(
+        map['selectors'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      steps: pulumi.decodeInput(
+        map['steps'],
+        (value) => pulumi.decodeObjectList(value, StepResponse.fromMap),
+      ),
     );
   }
 }

@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStreamWebhook.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_stream_webhook_get_stream_webhook_args_doc}
-class GetStreamWebhookArgs {
+class const GetStreamWebhookArgs({
   /// The account identifier tag.
-  final pulumi.Input<String?>? accountId;
-
-  /// Creates a new [GetStreamWebhookArgs].
-  /// [accountId] The account identifier tag.
-  const GetStreamWebhookArgs({
-    this.accountId,
-  });
-
+  final pulumi.Input<String?>? accountId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-    };
+    return <String, dynamic>{'accountId': ?accountId};
   }
 
-  factory GetStreamWebhookArgs.fromMap(Map<String, dynamic> map) {
-    return GetStreamWebhookArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'multi_region_cluster_args.dart';
 import 'multi_region_cluster_state.dart';
 import 'multi_region_cluster_timeouts.dart';
@@ -225,35 +226,49 @@ import 'multi_region_cluster_timeouts.dart';
 class MultiRegionCluster extends pulumi.CustomResource {
   /// ARN of the multi-region cluster.
   late final pulumi.Output<String> arn;
+
   /// Description for the multi-region cluster.
   late final pulumi.Output<String?> description;
+
   /// Name of the engine to be used for the multi-region cluster. Valid values are `redis` and `valkey`.
   late final pulumi.Output<String> engine;
+
   /// Version of the engine to be used for the multi-region cluster. Downgrades are not supported.
   late final pulumi.Output<String> engineVersion;
+
   /// Name of the multi-region cluster.
   late final pulumi.Output<String> multiRegionClusterName;
+
   /// Suffix to be added to the multi-region cluster name. An AWS generated prefix is automatically applied to the multi-region cluster name when it is created.
   late final pulumi.Output<String> multiRegionClusterNameSuffix;
+
   /// Name of the multi-region parameter group to be associated with the cluster.
   late final pulumi.Output<String> multiRegionParameterGroupName;
+
   /// Node type to be used for the multi-region cluster.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> nodeType;
+
   /// Number of shards for the multi-region cluster.
   late final pulumi.Output<int> numShards;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of the multi-region cluster.
   late final pulumi.Output<String> status;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<MultiRegionClusterTimeouts?> timeouts;
+
   /// Whether to enable in-transit encryption on the cluster.
   late final pulumi.Output<bool> tlsEnabled;
+
   /// Strategy to use for the multi-region cluster update. Valid values are `coordinated` and `uncoordinated`.
   late final pulumi.Output<String?> updateStrategy;
 
@@ -266,25 +281,45 @@ class MultiRegionCluster extends pulumi.CustomResource {
     MultiRegionClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:memorydb/multiRegionCluster:MultiRegionCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:memorydb/multiRegionCluster:MultiRegionCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     engine = registerOutput<String>('engine');
     engineVersion = registerOutput<String>('engineVersion');
     multiRegionClusterName = registerOutput<String>('multiRegionClusterName');
-    multiRegionClusterNameSuffix = registerOutput<String>('multiRegionClusterNameSuffix');
-    multiRegionParameterGroupName = registerOutput<String>('multiRegionParameterGroupName');
+    multiRegionClusterNameSuffix = registerOutput<String>(
+      'multiRegionClusterNameSuffix',
+    );
+    multiRegionParameterGroupName = registerOutput<String>(
+      'multiRegionParameterGroupName',
+    );
     nodeType = registerOutput<String>('nodeType');
     numShards = registerOutput<int>('numShards');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<MultiRegionClusterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiRegionClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<MultiRegionClusterTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MultiRegionClusterTimeouts.fromMap),
+    );
     tlsEnabled = registerOutput<bool>('tlsEnabled');
     updateStrategy = registerOutput<String?>('updateStrategy');
   }
@@ -308,25 +343,45 @@ class MultiRegionCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:memorydb/multiRegionCluster:MultiRegionCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:memorydb/multiRegionCluster:MultiRegionCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     description = registerOutput<String?>('description');
     engine = registerOutput<String>('engine');
     engineVersion = registerOutput<String>('engineVersion');
     multiRegionClusterName = registerOutput<String>('multiRegionClusterName');
-    multiRegionClusterNameSuffix = registerOutput<String>('multiRegionClusterNameSuffix');
-    multiRegionParameterGroupName = registerOutput<String>('multiRegionParameterGroupName');
+    multiRegionClusterNameSuffix = registerOutput<String>(
+      'multiRegionClusterNameSuffix',
+    );
+    multiRegionParameterGroupName = registerOutput<String>(
+      'multiRegionParameterGroupName',
+    );
     nodeType = registerOutput<String>('nodeType');
     numShards = registerOutput<int>('numShards');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<MultiRegionClusterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiRegionClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<MultiRegionClusterTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MultiRegionClusterTimeouts.fromMap),
+    );
     tlsEnabled = registerOutput<bool>('tlsEnabled');
     updateStrategy = registerOutput<String?>('updateStrategy');
   }
@@ -345,15 +400,35 @@ class MultiRegionCluster extends pulumi.CustomResource {
     engine = registerOutput<String>('engine');
     engineVersion = registerOutput<String>('engineVersion');
     multiRegionClusterName = registerOutput<String>('multiRegionClusterName');
-    multiRegionClusterNameSuffix = registerOutput<String>('multiRegionClusterNameSuffix');
-    multiRegionParameterGroupName = registerOutput<String>('multiRegionParameterGroupName');
+    multiRegionClusterNameSuffix = registerOutput<String>(
+      'multiRegionClusterNameSuffix',
+    );
+    multiRegionParameterGroupName = registerOutput<String>(
+      'multiRegionParameterGroupName',
+    );
     nodeType = registerOutput<String>('nodeType');
     numShards = registerOutput<int>('numShards');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<MultiRegionClusterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MultiRegionClusterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<MultiRegionClusterTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MultiRegionClusterTimeouts.fromMap),
+    );
     tlsEnabled = registerOutput<bool>('tlsEnabled');
     updateStrategy = registerOutput<String?>('updateStrategy');
   }

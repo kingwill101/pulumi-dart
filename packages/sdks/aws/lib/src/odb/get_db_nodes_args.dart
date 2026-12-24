@@ -6,22 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDbNodes.
 /// {@endtemplate}
 /// {@macro pulumi_odb_get_db_nodes_get_db_nodes_args_doc}
-class GetDbNodesArgs {
+class const GetDbNodesArgs({
   /// Unique identifier of the cloud vm cluster.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> cloudVmClusterId;
+  required final pulumi.Input<String> cloudVmClusterId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetDbNodesArgs].
-  /// [cloudVmClusterId] Unique identifier of the cloud vm cluster.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetDbNodesArgs({
-    required this.cloudVmClusterId,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudVmClusterId': cloudVmClusterId,
@@ -29,10 +22,13 @@ class GetDbNodesArgs {
     };
   }
 
-  factory GetDbNodesArgs.fromMap(Map<String, dynamic> map) {
-    return GetDbNodesArgs(
-      cloudVmClusterId: pulumi.Input.fromValue(map['cloudVmClusterId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudVmClusterId: pulumi.decodeInput(
+        map['cloudVmClusterId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

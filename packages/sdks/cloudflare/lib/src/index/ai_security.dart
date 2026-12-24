@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_security_args.dart';
 import 'ai_security_state.dart';
 
@@ -124,6 +125,7 @@ import 'ai_security_state.dart';
 class AiSecurity extends pulumi.CustomResource {
   /// Whether AI Security for Apps is enabled on the zone.
   late final pulumi.Output<bool?> enabled;
+
   /// Defines the zone.
   late final pulumi.Output<String> zoneId;
 
@@ -136,11 +138,11 @@ class AiSecurity extends pulumi.CustomResource {
     AiSecurityArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/aiSecurity:AiSecurity',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/aiSecurity:AiSecurity',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     enabled = registerOutput<bool?>('enabled');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -164,11 +166,11 @@ class AiSecurity extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/aiSecurity:AiSecurity',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/aiSecurity:AiSecurity',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     enabled = registerOutput<bool?>('enabled');
     zoneId = registerOutput<String>('zoneId');
   }

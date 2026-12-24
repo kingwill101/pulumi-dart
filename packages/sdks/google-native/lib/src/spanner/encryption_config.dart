@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Encryption configuration for a Cloud Spanner database.
-class EncryptionConfig {
+class const EncryptionConfig({
   /// The Cloud KMS key to be used for encrypting and decrypting the database. Values are of the form `projects//locations//keyRings//cryptoKeys/`.
-  final pulumi.Input<String?>? kmsKeyName;
-
-  /// Creates a new [EncryptionConfig].
-  /// [kmsKeyName] The Cloud KMS key to be used for encrypting and decrypting the database. Values are of the form `projects//locations//keyRings//cryptoKeys/`.
-  const EncryptionConfig({
-    this.kmsKeyName,
-  });
-
+  final pulumi.Input<String?>? kmsKeyName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKeyName': ?kmsKeyName,
-    };
+    return <String, dynamic>{'kmsKeyName': ?kmsKeyName};
   }
 
-  factory EncryptionConfig.fromMap(Map<String, dynamic> map) {
-    return EncryptionConfig(
-      kmsKeyName: (() { final guardedValue = map['kmsKeyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyName: pulumi.decodeOptionalInput(
+        map['kmsKeyName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

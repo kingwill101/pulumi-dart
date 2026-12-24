@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDdosCustomPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_ddos_custom_policy_args_doc}
-class GetDdosCustomPolicyArgs {
+class const GetDdosCustomPolicyArgs({
   /// The name of the DDoS custom policy.
-  final pulumi.Input<String> ddosCustomPolicyName;
+  required final pulumi.Input<String> ddosCustomPolicyName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDdosCustomPolicyArgs].
-  /// [ddosCustomPolicyName] The name of the DDoS custom policy.
-  /// [resourceGroupName] The name of the resource group.
-  const GetDdosCustomPolicyArgs({
-    required this.ddosCustomPolicyName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ddosCustomPolicyName': ddosCustomPolicyName,
@@ -27,10 +20,16 @@ class GetDdosCustomPolicyArgs {
     };
   }
 
-  factory GetDdosCustomPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetDdosCustomPolicyArgs(
-      ddosCustomPolicyName: pulumi.Input.fromValue(map['ddosCustomPolicyName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ddosCustomPolicyName: pulumi.decodeInput(
+        map['ddosCustomPolicyName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

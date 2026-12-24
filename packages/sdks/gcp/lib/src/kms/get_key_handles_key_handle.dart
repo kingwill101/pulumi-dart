@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetKeyHandlesKeyHandle {
+class const GetKeyHandlesKeyHandle({
   /// The identifier of the KMS Key created for the KeyHandle. Its format is `projects/{projectId}/locations/{location}/keyRings/{keyRingName}/cryptoKeys/{cryptoKeyName}`.
-  final pulumi.Input<String> kmsKey;
+  required final pulumi.Input<String> kmsKey,
+
   /// The name of the KeyHandle. Its format is `projects/{projectId}/locations/{location}/keyHandles/{keyHandleName}`.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The resource type by which to filter KeyHandle e.g. {SERVICE}.googleapis.com/{TYPE}. See documentation for supported resource types.
   ///
   /// - - -
-  final pulumi.Input<String> resourceTypeSelector;
-
-  /// Creates a new [GetKeyHandlesKeyHandle].
-  /// [kmsKey] The identifier of the KMS Key created for the KeyHandle. Its format is `projects/{projectId}/locations/{location}/keyRings/{keyRingName}/cryptoKeys/{cryptoKeyName}`.
-  /// [name] The name of the KeyHandle. Its format is `projects/{projectId}/locations/{location}/keyHandles/{keyHandleName}`.
-  /// [resourceTypeSelector] The resource type by which to filter KeyHandle e.g. {SERVICE}.googleapis.com/{TYPE}. See documentation for supported resource types.
-  const GetKeyHandlesKeyHandle({
-    required this.kmsKey,
-    required this.name,
-    required this.resourceTypeSelector,
-  });
-
+  required final pulumi.Input<String> resourceTypeSelector,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kmsKey': kmsKey,
@@ -30,11 +22,14 @@ class GetKeyHandlesKeyHandle {
     };
   }
 
-  factory GetKeyHandlesKeyHandle.fromMap(Map<String, dynamic> map) {
-    return GetKeyHandlesKeyHandle(
-      kmsKey: pulumi.Input.fromValue(map['kmsKey'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceTypeSelector: pulumi.Input.fromValue(map['resourceTypeSelector'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKey: pulumi.decodeInput(map['kmsKey'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceTypeSelector: pulumi.decodeInput(
+        map['resourceTypeSelector'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

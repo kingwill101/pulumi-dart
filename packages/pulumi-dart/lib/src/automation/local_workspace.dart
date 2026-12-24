@@ -417,7 +417,7 @@ class LocalWorkspace {
         'description: Inline Pulumi Dart automation project.\n'
         'publish_to: none\n'
         'environment:\n'
-        '  sdk: ">=3.11.0 <4.0.0"\n'
+        '  sdk: ">=3.13.0 <4.0.0"\n'
         'dependencies:\n'
         '$pulumiDependency',
         encoding: utf8,

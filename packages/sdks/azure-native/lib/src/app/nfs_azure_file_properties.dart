@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// NFS Azure File Properties.
-class NfsAzureFileProperties {
+class const NfsAzureFileProperties({
   /// Access mode for storage
-  final pulumi.Input<dynamic>? accessMode;
+  final pulumi.Input<dynamic>? accessMode,
+
   /// Server for NFS azure file.
-  final pulumi.Input<String?>? server;
+  final pulumi.Input<String?>? server,
+
   /// NFS Azure file share name.
-  final pulumi.Input<String?>? shareName;
-
-  /// Creates a new [NfsAzureFileProperties].
-  /// [accessMode] Access mode for storage
-  /// [server] Server for NFS azure file.
-  /// [shareName] NFS Azure file share name.
-  const NfsAzureFileProperties({
-    this.accessMode,
-    this.server,
-    this.shareName,
-  });
-
+  final pulumi.Input<String?>? shareName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessMode': ?accessMode,
@@ -29,11 +21,17 @@ class NfsAzureFileProperties {
     };
   }
 
-  factory NfsAzureFileProperties.fromMap(Map<String, dynamic> map) {
-    return NfsAzureFileProperties(
-      accessMode: (() { final guardedValue = map['accessMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      server: (() { final guardedValue = map['server']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      shareName: (() { final guardedValue = map['shareName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessMode: pulumi.decodeOptionalInput(
+        map['accessMode'],
+        (value) => value,
+      ),
+      server: pulumi.decodeOptionalInput(map['server'], pulumi.decodeString),
+      shareName: pulumi.decodeOptionalInput(
+        map['shareName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

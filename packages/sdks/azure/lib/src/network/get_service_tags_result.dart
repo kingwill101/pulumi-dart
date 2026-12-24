@@ -1,42 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getServiceTags.
-class GetServiceTagsResult {
+class const GetServiceTagsResult({
   /// List of address prefixes for the service type (and optionally a specific region).
-  final List<String>? addressPrefixes;
+  final List<String>? addressPrefixes,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// List of IPv4 addresses for the service type (and optionally a specific region)
-  final List<String>? ipv4Cidrs;
+  final List<String>? ipv4Cidrs,
+
   /// List of IPv6 addresses for the service type (and optionally a specific region)
-  final List<String>? ipv6Cidrs;
-  final String? location;
-  final String? locationFilter;
+  final List<String>? ipv6Cidrs,
+  final String? location,
+  final String? locationFilter,
+
   /// The name of this Service Tags block.
-  final String? name;
-  final String? service;
-
-  /// Creates a new [GetServiceTagsResult].
-  /// [addressPrefixes] List of address prefixes for the service type (and optionally a specific region).
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [ipv4Cidrs] List of IPv4 addresses for the service type (and optionally a specific region)
-  /// [ipv6Cidrs] List of IPv6 addresses for the service type (and optionally a specific region)
-  /// [location] Optional.
-  /// [locationFilter] Optional.
-  /// [name] The name of this Service Tags block.
-  /// [service] Optional.
-  const GetServiceTagsResult({
-    this.addressPrefixes,
-    this.id,
-    this.ipv4Cidrs,
-    this.ipv6Cidrs,
-    this.location,
-    this.locationFilter,
-    this.name,
-    this.service,
-  });
-
+  final String? name,
+  final String? service,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressPrefixes': ?addressPrefixes,
@@ -50,16 +35,28 @@ class GetServiceTagsResult {
     };
   }
 
-  factory GetServiceTagsResult.fromMap(Map<String, dynamic> map) {
-    return GetServiceTagsResult(
-      addressPrefixes: (() { final guardedValue = map['addressPrefixes']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ipv4Cidrs: (() { final guardedValue = map['ipv4Cidrs']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      ipv6Cidrs: (() { final guardedValue = map['ipv6Cidrs']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      locationFilter: (() { final guardedValue = map['locationFilter']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      service: (() { final guardedValue = map['service']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefixes: pulumi.decodeOptional(
+        map['addressPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ipv4Cidrs: pulumi.decodeOptional(
+        map['ipv4Cidrs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ipv6Cidrs: pulumi.decodeOptional(
+        map['ipv6Cidrs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      locationFilter: pulumi.decodeOptional(
+        map['locationFilter'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      service: pulumi.decodeOptional(map['service'], pulumi.decodeString),
     );
   }
 }

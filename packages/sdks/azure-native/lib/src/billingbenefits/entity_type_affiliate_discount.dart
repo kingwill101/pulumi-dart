@@ -3,37 +3,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Entity type for affiliate discounts
-class EntityTypeAffiliateDiscount {
+class const EntityTypeAffiliateDiscount({
   /// List of applied scopes supported for discounts.
-  final pulumi.Input<dynamic>? appliedScopeType;
+  final pulumi.Input<dynamic>? appliedScopeType,
+
   /// This defines a user friendly display name for the discount.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// This defines whether the entity being created is primary or affiliate. Supported values: primary, affiliate. Validation: Required, must match one of the 2 values.
   /// Expected value is 'Affiliate'.
-  final pulumi.Input<String> entityType;
+  required final pulumi.Input<String> entityType,
+
   /// This is the catalog UPN for the product.
-  final pulumi.Input<String> productCode;
+  required final pulumi.Input<String> productCode,
+
   /// Start date of the discount. Value is the date the discount started or will start in the future.
-  final pulumi.Input<String> startAt;
+  required final pulumi.Input<String> startAt,
+
   /// This is the globally unique identifier of the Discount which will not change for the lifetime of the Discount.
-  final pulumi.Input<String?>? systemId;
-
-  /// Creates a new [EntityTypeAffiliateDiscount].
-  /// [appliedScopeType] List of applied scopes supported for discounts.
-  /// [displayName] This defines a user friendly display name for the discount.
-  /// [entityType] This defines whether the entity being created is primary or affiliate. Supported values: primary, affiliate. Validation: Required, must match one of the 2 values.
-  /// [productCode] This is the catalog UPN for the product.
-  /// [startAt] Start date of the discount. Value is the date the discount started or will start in the future.
-  /// [systemId] This is the globally unique identifier of the Discount which will not change for the lifetime of the Discount.
-  const EntityTypeAffiliateDiscount({
-    this.appliedScopeType,
-    this.displayName,
-    required this.entityType,
-    required this.productCode,
-    required this.startAt,
-    this.systemId,
-  });
-
+  final pulumi.Input<String?>? systemId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appliedScopeType': ?appliedScopeType,
@@ -45,14 +34,23 @@ class EntityTypeAffiliateDiscount {
     };
   }
 
-  factory EntityTypeAffiliateDiscount.fromMap(Map<String, dynamic> map) {
-    return EntityTypeAffiliateDiscount(
-      appliedScopeType: (() { final guardedValue = map['appliedScopeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      entityType: pulumi.Input.fromValue(map['entityType'] as String),
-      productCode: pulumi.Input.fromValue(map['productCode'] as String),
-      startAt: pulumi.Input.fromValue(map['startAt'] as String),
-      systemId: (() { final guardedValue = map['systemId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appliedScopeType: pulumi.decodeOptionalInput(
+        map['appliedScopeType'],
+        (value) => value,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      entityType: pulumi.decodeInput(map['entityType'], pulumi.decodeString),
+      productCode: pulumi.decodeInput(map['productCode'], pulumi.decodeString),
+      startAt: pulumi.decodeInput(map['startAt'], pulumi.decodeString),
+      systemId: pulumi.decodeOptionalInput(
+        map['systemId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

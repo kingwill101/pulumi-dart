@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NetworkAclAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_network_acl_association_network_acl_association_args_doc}
-class NetworkAclAssociationArgs {
+class const NetworkAclAssociationArgs({
   /// ID of the network ACL.
-  final pulumi.Input<String> networkAclId;
+  required final pulumi.Input<String> networkAclId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the associated Subnet.
-  final pulumi.Input<String> subnetId;
-
-  /// Creates a new [NetworkAclAssociationArgs].
-  /// [networkAclId] ID of the network ACL.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [subnetId] ID of the associated Subnet.
-  const NetworkAclAssociationArgs({
-    required this.networkAclId,
-    this.region,
-    required this.subnetId,
-  });
-
+  required final pulumi.Input<String> subnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkAclId': networkAclId,
@@ -32,11 +24,14 @@ class NetworkAclAssociationArgs {
     };
   }
 
-  factory NetworkAclAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return NetworkAclAssociationArgs(
-      networkAclId: pulumi.Input.fromValue(map['networkAclId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subnetId: pulumi.Input.fromValue(map['subnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkAclId: pulumi.decodeInput(
+        map['networkAclId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      subnetId: pulumi.decodeInput(map['subnetId'], pulumi.decodeString),
     );
   }
 }

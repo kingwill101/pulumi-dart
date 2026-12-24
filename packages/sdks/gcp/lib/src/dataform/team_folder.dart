@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'team_folder_args.dart';
 import 'team_folder_state.dart';
 
@@ -157,15 +158,20 @@ class TeamFolder extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Required. The TeamFolder's user-friendly name.
   late final pulumi.Output<String> displayName;
+
   /// The TeamFolder's name.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// A reference to the region
   late final pulumi.Output<String> region;
+
   /// The unique identifier for the TeamFolder.
   late final pulumi.Output<String> teamfolderId;
 
@@ -178,11 +184,11 @@ class TeamFolder extends pulumi.CustomResource {
     TeamFolderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataform/teamFolder:TeamFolder',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:dataform/teamFolder:TeamFolder',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     this.name = registerOutput<String>('name');
@@ -210,11 +216,11 @@ class TeamFolder extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataform/teamFolder:TeamFolder',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:dataform/teamFolder:TeamFolder',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     this.name = registerOutput<String>('name');
@@ -234,7 +240,7 @@ class TeamFolder extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     teamfolderId = registerOutput<String>('teamfolderId');

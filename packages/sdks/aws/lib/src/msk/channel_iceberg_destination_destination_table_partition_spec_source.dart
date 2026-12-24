@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelIcebergDestinationDestinationTablePartitionSpecSource {
+class const ChannelIcebergDestinationDestinationTablePartitionSpecSource({
   /// Name of the source column. For `TIME_HOUR` partitioning this must be a timestamp column defined in the Glue Schema Registry schema.
-  final pulumi.Input<String?>? sourceName;
-
-  /// Creates a new [ChannelIcebergDestinationDestinationTablePartitionSpecSource].
-  /// [sourceName] Name of the source column. For `TIME_HOUR` partitioning this must be a timestamp column defined in the Glue Schema Registry schema.
-  const ChannelIcebergDestinationDestinationTablePartitionSpecSource({
-    this.sourceName,
-  });
-
+  final pulumi.Input<String?>? sourceName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sourceName': ?sourceName,
-    };
+    return <String, dynamic>{'sourceName': ?sourceName};
   }
 
-  factory ChannelIcebergDestinationDestinationTablePartitionSpecSource.fromMap(Map<String, dynamic> map) {
-    return ChannelIcebergDestinationDestinationTablePartitionSpecSource(
-      sourceName: (() { final guardedValue = map['sourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceName: pulumi.decodeOptionalInput(
+        map['sourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

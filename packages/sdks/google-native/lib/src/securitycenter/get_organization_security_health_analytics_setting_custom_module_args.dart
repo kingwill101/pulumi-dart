@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationSecurityHealthAnalyticsSettingCustomModule.
 /// {@endtemplate}
 /// {@macro pulumi_securitycenter_v1_get_organization_security_health_analytics_setting_custom_module_args_doc}
-class GetOrganizationSecurityHealthAnalyticsSettingCustomModuleArgs {
-  final pulumi.Input<String> customModuleId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetOrganizationSecurityHealthAnalyticsSettingCustomModuleArgs].
-  /// [customModuleId] Required.
-  /// [organizationId] Required.
-  const GetOrganizationSecurityHealthAnalyticsSettingCustomModuleArgs({
-    required this.customModuleId,
-    required this.organizationId,
-  });
-
+class const GetOrganizationSecurityHealthAnalyticsSettingCustomModuleArgs({
+  required final pulumi.Input<String> customModuleId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customModuleId': customModuleId,
@@ -25,10 +17,16 @@ class GetOrganizationSecurityHealthAnalyticsSettingCustomModuleArgs {
     };
   }
 
-  factory GetOrganizationSecurityHealthAnalyticsSettingCustomModuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationSecurityHealthAnalyticsSettingCustomModuleArgs(
-      customModuleId: pulumi.Input.fromValue(map['customModuleId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customModuleId: pulumi.decodeInput(
+        map['customModuleId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

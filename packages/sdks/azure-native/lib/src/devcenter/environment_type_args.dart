@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EnvironmentType.
 /// {@endtemplate}
 /// {@macro pulumi_devcenter_environment_type_args_doc}
-class EnvironmentTypeArgs {
+class const EnvironmentTypeArgs({
   /// The name of the devcenter.
-  final pulumi.Input<String> devCenterName;
+  required final pulumi.Input<String> devCenterName,
+
   /// The display name of the environment type.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The name of the environment type.
-  final pulumi.Input<String?>? environmentTypeName;
+  final pulumi.Input<String?>? environmentTypeName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [EnvironmentTypeArgs].
-  /// [devCenterName] The name of the devcenter.
-  /// [displayName] The display name of the environment type.
-  /// [environmentTypeName] The name of the environment type.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [tags] Resource tags.
-  const EnvironmentTypeArgs({
-    required this.devCenterName,
-    this.displayName,
-    this.environmentTypeName,
-    required this.resourceGroupName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'devCenterName': devCenterName,
@@ -42,13 +32,28 @@ class EnvironmentTypeArgs {
     };
   }
 
-  factory EnvironmentTypeArgs.fromMap(Map<String, dynamic> map) {
-    return EnvironmentTypeArgs(
-      devCenterName: pulumi.Input.fromValue(map['devCenterName'] as String),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      environmentTypeName: (() { final guardedValue = map['environmentTypeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      devCenterName: pulumi.decodeInput(
+        map['devCenterName'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      environmentTypeName: pulumi.decodeOptionalInput(
+        map['environmentTypeName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

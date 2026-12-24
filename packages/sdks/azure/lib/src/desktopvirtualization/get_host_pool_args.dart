@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHostPool.
 /// {@endtemplate}
 /// {@macro pulumi_desktopvirtualization_get_host_pool_get_host_pool_args_doc}
-class GetHostPoolArgs {
+class const GetHostPoolArgs({
   /// The name of the Virtual Desktop Host Pool to retrieve.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group where the Virtual Desktop Host Pool exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetHostPoolArgs].
-  /// [name] The name of the Virtual Desktop Host Pool to retrieve.
-  /// [resourceGroupName] The name of the resource group where the Virtual Desktop Host Pool exists.
-  const GetHostPoolArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetHostPoolArgs {
     };
   }
 
-  factory GetHostPoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetHostPoolArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

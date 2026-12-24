@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIdentityProvider.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_identity_provider_args_doc}
-class GetIdentityProviderArgs {
+class const GetIdentityProviderArgs({
   /// Identity Provider Type identifier.
-  final pulumi.Input<String> identityProviderName;
+  required final pulumi.Input<String> identityProviderName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetIdentityProviderArgs].
-  /// [identityProviderName] Identity Provider Type identifier.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  const GetIdentityProviderArgs({
-    required this.identityProviderName,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityProviderName': identityProviderName,
@@ -32,11 +24,17 @@ class GetIdentityProviderArgs {
     };
   }
 
-  factory GetIdentityProviderArgs.fromMap(Map<String, dynamic> map) {
-    return GetIdentityProviderArgs(
-      identityProviderName: pulumi.Input.fromValue(map['identityProviderName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityProviderName: pulumi.decodeInput(
+        map['identityProviderName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

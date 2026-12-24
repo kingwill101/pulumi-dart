@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The computation function for the KPI.
-enum KpiFunctions implements pulumi.PulumiEnum<String> {
+enum KpiFunctions(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSum("Sum"),
   valueAvg("Avg"),
   valueMin("Min"),
@@ -11,16 +12,15 @@ enum KpiFunctions implements pulumi.PulumiEnum<String> {
   valueNone("None"),
   valueCountDistinct("CountDistinct");
 
-  const KpiFunctions(this.wireValue);
-  @override
-  final String wireValue;
-
-  static KpiFunctions fromValue(String value) {
-    for (final item in KpiFunctions.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown KpiFunctions value: $value');
-  }
+  static KpiFunctions fromValue(String value) => switch (value) {
+    "Sum" => .valueSum,
+    "Avg" => .valueAvg,
+    "Min" => .valueMin,
+    "Max" => .valueMax,
+    "Last" => .valueLast,
+    "Count" => .valueCount,
+    "None" => .valueNone,
+    "CountDistinct" => .valueCountDistinct,
+    _ => throw ArgumentError('Unknown KpiFunctions value: $value'),
+  };
 }

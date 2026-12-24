@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsSlotValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationAudioSpecification {
-  final pulumi.Input<int> endTimeoutMs;
-  final pulumi.Input<int> maxLengthMs;
-
-  /// Creates a new [V2modelsSlotValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationAudioSpecification].
-  /// [endTimeoutMs] Required.
-  /// [maxLengthMs] Required.
-  const V2modelsSlotValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationAudioSpecification({
-    required this.endTimeoutMs,
-    required this.maxLengthMs,
-  });
-
+class const V2modelsSlotValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationAudioSpecification({
+  required final pulumi.Input<int> endTimeoutMs,
+  required final pulumi.Input<int> maxLengthMs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'endTimeoutMs': endTimeoutMs,
@@ -21,10 +13,10 @@ class V2modelsSlotValueElicitationSettingPromptSpecificationPromptAttemptsSpecif
     };
   }
 
-  factory V2modelsSlotValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationAudioSpecification.fromMap(Map<String, dynamic> map) {
-    return V2modelsSlotValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationAudioSpecification(
-      endTimeoutMs: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['endTimeoutMs'])),
-      maxLengthMs: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxLengthMs'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endTimeoutMs: pulumi.decodeInput(map['endTimeoutMs'], pulumi.decodeInt),
+      maxLengthMs: pulumi.decodeInput(map['maxLengthMs'], pulumi.decodeInt),
     );
   }
 }

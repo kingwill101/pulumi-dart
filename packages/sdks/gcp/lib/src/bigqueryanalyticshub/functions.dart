@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_data_exchange_iam_policy_args.dart';
 import 'get_data_exchange_iam_policy_result.dart';
 import 'get_listing_iam_policy_args.dart';
@@ -141,11 +142,13 @@ pulumi.Output<GetDataExchangeIamPolicyResult> getDataExchangeIamPolicyOutput(
   GetDataExchangeIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:bigqueryanalyticshub/getDataExchangeIamPolicy:getDataExchangeIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDataExchangeIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:bigqueryanalyticshub/getDataExchangeIamPolicy:getDataExchangeIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDataExchangeIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for listing
@@ -292,9 +295,11 @@ pulumi.Output<GetListingIamPolicyResult> getListingIamPolicyOutput(
   GetListingIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:bigqueryanalyticshub/getListingIamPolicy:getListingIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetListingIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:bigqueryanalyticshub/getListingIamPolicy:getListingIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetListingIamPolicyResult.fromMap);
 }

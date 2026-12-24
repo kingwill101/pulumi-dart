@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIntegrationAccountSession.
 /// {@endtemplate}
 /// {@macro pulumi_logic_get_integration_account_session_args_doc}
-class GetIntegrationAccountSessionArgs {
+class const GetIntegrationAccountSessionArgs({
   /// The integration account name.
-  final pulumi.Input<String> integrationAccountName;
+  required final pulumi.Input<String> integrationAccountName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The integration account session name.
-  final pulumi.Input<String> sessionName;
-
-  /// Creates a new [GetIntegrationAccountSessionArgs].
-  /// [integrationAccountName] The integration account name.
-  /// [resourceGroupName] The resource group name.
-  /// [sessionName] The integration account session name.
-  const GetIntegrationAccountSessionArgs({
-    required this.integrationAccountName,
-    required this.resourceGroupName,
-    required this.sessionName,
-  });
-
+  required final pulumi.Input<String> sessionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'integrationAccountName': integrationAccountName,
@@ -32,11 +24,17 @@ class GetIntegrationAccountSessionArgs {
     };
   }
 
-  factory GetIntegrationAccountSessionArgs.fromMap(Map<String, dynamic> map) {
-    return GetIntegrationAccountSessionArgs(
-      integrationAccountName: pulumi.Input.fromValue(map['integrationAccountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sessionName: pulumi.Input.fromValue(map['sessionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      integrationAccountName: pulumi.decodeInput(
+        map['integrationAccountName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sessionName: pulumi.decodeInput(map['sessionName'], pulumi.decodeString),
     );
   }
 }

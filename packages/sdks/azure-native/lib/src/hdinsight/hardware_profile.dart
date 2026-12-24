@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The hardware profile.
-class HardwareProfile {
+class const HardwareProfile({
   /// The size of the VM
-  final pulumi.Input<String?>? vmSize;
-
-  /// Creates a new [HardwareProfile].
-  /// [vmSize] The size of the VM
-  const HardwareProfile({
-    this.vmSize,
-  });
-
+  final pulumi.Input<String?>? vmSize,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'vmSize': ?vmSize,
-    };
+    return <String, dynamic>{'vmSize': ?vmSize};
   }
 
-  factory HardwareProfile.fromMap(Map<String, dynamic> map) {
-    return HardwareProfile(
-      vmSize: (() { final guardedValue = map['vmSize']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      vmSize: pulumi.decodeOptionalInput(map['vmSize'], pulumi.decodeString),
     );
   }
 }

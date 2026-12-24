@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterEnableK8sBetaApis {
+class const ClusterEnableK8sBetaApis({
   /// Enabled Kubernetes Beta APIs.
-  final pulumi.Input<List<String>> enabledApis;
-
-  /// Creates a new [ClusterEnableK8sBetaApis].
-  /// [enabledApis] Enabled Kubernetes Beta APIs.
-  const ClusterEnableK8sBetaApis({
-    required this.enabledApis,
-  });
-
+  required final pulumi.Input<List<String>> enabledApis,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabledApis': enabledApis,
-    };
+    return <String, dynamic>{'enabledApis': enabledApis};
   }
 
-  factory ClusterEnableK8sBetaApis.fromMap(Map<String, dynamic> map) {
-    return ClusterEnableK8sBetaApis(
-      enabledApis: pulumi.Input.fromValue((map['enabledApis'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabledApis: pulumi.decodeInput(
+        map['enabledApis'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

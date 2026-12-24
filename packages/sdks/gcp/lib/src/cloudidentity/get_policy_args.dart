@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_cloudidentity_get_policy_get_policy_args_doc}
-class GetPolicyArgs {
+class const GetPolicyArgs({
   /// The resource name of the policy to retrieve. Format: `policies/{policy_id}`.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetPolicyArgs].
-  /// [name] The resource name of the policy to retrieve. Format: `policies/{policy_id}`.
-  const GetPolicyArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetPolicyArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

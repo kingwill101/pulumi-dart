@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_rai_policy_args.dart';
 import 'account_rai_policy_content_filter.dart';
 import 'account_rai_policy_state.dart';
@@ -299,14 +300,19 @@ import 'account_rai_policy_state.dart';
 class AccountRaiPolicy extends pulumi.CustomResource {
   /// The name of the base policy to use for this RAI Policy. Changing this forces a new resource to be created.
   late final pulumi.Output<String> basePolicyName;
+
   /// The ID of the Cognitive Service Account to which this RAI Policy should be associated. Changing this forces a new resource to be created.
   late final pulumi.Output<String> cognitiveAccountId;
+
   /// A `contentFilter` block as defined below.
   late final pulumi.Output<List<AccountRaiPolicyContentFilter>> contentFilters;
+
   /// The mode of the RAI Policy. Possible values are `Default`, `Deferred`, `Blocking` or `Asynchronous_filter`.
   late final pulumi.Output<String?> mode;
+
   /// The name of the Cognitive Service Account RAI Policy. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -319,17 +325,32 @@ class AccountRaiPolicy extends pulumi.CustomResource {
     AccountRaiPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cognitive/accountRaiPolicy:AccountRaiPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:cognitive/accountRaiPolicy:AccountRaiPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     basePolicyName = registerOutput<String>('basePolicyName');
     cognitiveAccountId = registerOutput<String>('cognitiveAccountId');
-    contentFilters = registerOutput<List<AccountRaiPolicyContentFilter>>('contentFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountRaiPolicyContentFilter>(guardedValue, (value) => AccountRaiPolicyContentFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    contentFilters = registerOutput<List<AccountRaiPolicyContentFilter>>(
+      'contentFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AccountRaiPolicyContentFilter.fromMap,
+        ),
+      ),
+    );
     mode = registerOutput<String?>('mode');
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AccountRaiPolicy] resource's state with the given [name] and [id].
@@ -351,17 +372,32 @@ class AccountRaiPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cognitive/accountRaiPolicy:AccountRaiPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:cognitive/accountRaiPolicy:AccountRaiPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     basePolicyName = registerOutput<String>('basePolicyName');
     cognitiveAccountId = registerOutput<String>('cognitiveAccountId');
-    contentFilters = registerOutput<List<AccountRaiPolicyContentFilter>>('contentFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountRaiPolicyContentFilter>(guardedValue, (value) => AccountRaiPolicyContentFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    contentFilters = registerOutput<List<AccountRaiPolicyContentFilter>>(
+      'contentFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AccountRaiPolicyContentFilter.fromMap,
+        ),
+      ),
+    );
     mode = registerOutput<String?>('mode');
     this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AccountRaiPolicy] resource.
@@ -375,9 +411,24 @@ class AccountRaiPolicy extends pulumi.CustomResource {
       ) {
     basePolicyName = registerOutput<String>('basePolicyName');
     cognitiveAccountId = registerOutput<String>('cognitiveAccountId');
-    contentFilters = registerOutput<List<AccountRaiPolicyContentFilter>>('contentFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountRaiPolicyContentFilter>(guardedValue, (value) => AccountRaiPolicyContentFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    contentFilters = registerOutput<List<AccountRaiPolicyContentFilter>>(
+      'contentFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AccountRaiPolicyContentFilter.fromMap,
+        ),
+      ),
+    );
     mode = registerOutput<String?>('mode');
-    this.name = registerOutput<String>('name');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

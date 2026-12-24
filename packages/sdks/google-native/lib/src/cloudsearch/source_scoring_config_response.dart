@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Set the scoring configuration. This allows modifying the ranking of results for a source.
-class SourceScoringConfigResponse {
+class const SourceScoringConfigResponse({
   /// Importance of the source.
-  final pulumi.Input<String> sourceImportance;
-
-  /// Creates a new [SourceScoringConfigResponse].
-  /// [sourceImportance] Importance of the source.
-  const SourceScoringConfigResponse({
-    required this.sourceImportance,
-  });
-
+  required final pulumi.Input<String> sourceImportance,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sourceImportance': sourceImportance,
-    };
+    return <String, dynamic>{'sourceImportance': sourceImportance};
   }
 
-  factory SourceScoringConfigResponse.fromMap(Map<String, dynamic> map) {
-    return SourceScoringConfigResponse(
-      sourceImportance: pulumi.Input.fromValue(map['sourceImportance'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceImportance: pulumi.decodeInput(
+        map['sourceImportance'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

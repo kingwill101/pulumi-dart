@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'group_args.dart';
 import 'group_insights_configuration.dart';
 import 'group_state.dart';
@@ -164,16 +165,22 @@ import 'group_state.dart';
 class Group extends pulumi.CustomResource {
   /// ARN of the Group.
   late final pulumi.Output<String> arn;
+
   /// Filter expression defining criteria by which to group traces. More info can be found in official [docs](https://docs.aws.amazon.com/xray/latest/devguide/xray-console-filters.html).
   late final pulumi.Output<String> filterExpression;
+
   /// Name of the group.
   late final pulumi.Output<String> groupName;
+
   /// Configuration options for enabling insights.
   late final pulumi.Output<GroupInsightsConfiguration> insightsConfiguration;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -181,23 +188,36 @@ class Group extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Group]. {@macro pulumi_xray_group_group_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Group(
-    String name, {
-    GroupArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:xray/group:Group',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Group(String name, {GroupArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:xray/group:Group',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     filterExpression = registerOutput<String>('filterExpression');
     groupName = registerOutput<String>('groupName');
-    insightsConfiguration = registerOutput<GroupInsightsConfiguration>('insightsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupInsightsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    insightsConfiguration = registerOutput<GroupInsightsConfiguration>(
+      'insightsConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GroupInsightsConfiguration.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Group] resource's state with the given [name] and [id].
@@ -219,18 +239,34 @@ class Group extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:xray/group:Group',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:xray/group:Group',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     filterExpression = registerOutput<String>('filterExpression');
     groupName = registerOutput<String>('groupName');
-    insightsConfiguration = registerOutput<GroupInsightsConfiguration>('insightsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupInsightsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    insightsConfiguration = registerOutput<GroupInsightsConfiguration>(
+      'insightsConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GroupInsightsConfiguration.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Group] resource.
@@ -245,9 +281,25 @@ class Group extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     filterExpression = registerOutput<String>('filterExpression');
     groupName = registerOutput<String>('groupName');
-    insightsConfiguration = registerOutput<GroupInsightsConfiguration>('insightsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupInsightsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    insightsConfiguration = registerOutput<GroupInsightsConfiguration>(
+      'insightsConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GroupInsightsConfiguration.fromMap),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

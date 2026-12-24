@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'regex_match_set_args.dart';
 import 'regex_match_set_regex_match_tuple.dart';
 import 'regex_match_set_state.dart';
@@ -241,8 +242,11 @@ import 'regex_match_set_state.dart';
 class RegexMatchSet extends pulumi.CustomResource {
   /// Name or description of the Regex Match Set.
   late final pulumi.Output<String> name;
+
   /// Regular expression pattern that you want AWS WAF to search for in web requests, the location in requests that you want AWS WAF to search, and other settings. See `regexMatchTuple` Block below for details.
-  late final pulumi.Output<List<RegexMatchSetRegexMatchTuple>?> regexMatchTuples;
+  late final pulumi.Output<List<RegexMatchSetRegexMatchTuple>?>
+  regexMatchTuples;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -255,13 +259,22 @@ class RegexMatchSet extends pulumi.CustomResource {
     RegexMatchSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafregional/regexMatchSet:RegexMatchSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:wafregional/regexMatchSet:RegexMatchSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
-    regexMatchTuples = registerOutput<List<RegexMatchSetRegexMatchTuple>?>('regexMatchTuples', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegexMatchSetRegexMatchTuple>(guardedValue, (value) => RegexMatchSetRegexMatchTuple.fromMap((value as Map).cast<String, dynamic>())); });
+    regexMatchTuples = registerOutput<List<RegexMatchSetRegexMatchTuple>?>(
+      'regexMatchTuples',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RegexMatchSetRegexMatchTuple.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
   }
 
@@ -284,13 +297,22 @@ class RegexMatchSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:wafregional/regexMatchSet:RegexMatchSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:wafregional/regexMatchSet:RegexMatchSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
-    regexMatchTuples = registerOutput<List<RegexMatchSetRegexMatchTuple>?>('regexMatchTuples', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegexMatchSetRegexMatchTuple>(guardedValue, (value) => RegexMatchSetRegexMatchTuple.fromMap((value as Map).cast<String, dynamic>())); });
+    regexMatchTuples = registerOutput<List<RegexMatchSetRegexMatchTuple>?>(
+      'regexMatchTuples',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RegexMatchSetRegexMatchTuple.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
   }
 
@@ -303,8 +325,17 @@ class RegexMatchSet extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
-    regexMatchTuples = registerOutput<List<RegexMatchSetRegexMatchTuple>?>('regexMatchTuples', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegexMatchSetRegexMatchTuple>(guardedValue, (value) => RegexMatchSetRegexMatchTuple.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    regexMatchTuples = registerOutput<List<RegexMatchSetRegexMatchTuple>?>(
+      'regexMatchTuples',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          RegexMatchSetRegexMatchTuple.fromMap,
+        ),
+      ),
+    );
     region = registerOutput<String>('region');
   }
 }

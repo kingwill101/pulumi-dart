@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkersScriptSubdomain.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_workers_script_subdomain_get_workers_script_subdomain_args_doc}
-class GetWorkersScriptSubdomainArgs {
+class const GetWorkersScriptSubdomainArgs({
   /// Identifier.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Name of the script.
-  final pulumi.Input<String> scriptName;
-
-  /// Creates a new [GetWorkersScriptSubdomainArgs].
-  /// [accountId] Identifier.
-  /// [scriptName] Name of the script.
-  const GetWorkersScriptSubdomainArgs({
-    required this.accountId,
-    required this.scriptName,
-  });
-
+  required final pulumi.Input<String> scriptName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-      'scriptName': scriptName,
-    };
+    return <String, dynamic>{'accountId': accountId, 'scriptName': scriptName};
   }
 
-  factory GetWorkersScriptSubdomainArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkersScriptSubdomainArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      scriptName: pulumi.Input.fromValue(map['scriptName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      scriptName: pulumi.decodeInput(map['scriptName'], pulumi.decodeString),
     );
   }
 }

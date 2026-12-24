@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tool_args.dart';
 import 'tool_connector_spec.dart';
 import 'tool_function_spec.dart';
@@ -2530,12 +2531,15 @@ class Tool extends pulumi.CustomResource {
   /// If an action's confirmation requirement is not specified (either the key is not present, or its value is `CONFIRMATION_REQUIREMENT_UNSPECIFIED`), a default value will be populated depending on the action's method type: GET actions default to `NOT_REQUIRED`, and other actions default to `REQUIRED`.
   /// Valid values are `REQUIRED` and `NOT_REQUIRED`.
   late final pulumi.Output<Map<String, String>> actionConfirmationRequirement;
+
   /// Integration connectors tool specification.
   /// This field is part of a union field `specification`: Only one of `openApiSpec`, `functionSpec`, or `connectorSpec` may be set.
   /// Structure is documented below.
   late final pulumi.Output<ToolConnectorSpec?> connectorSpec;
+
   /// Output only. Creation time of this tool.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2543,35 +2547,47 @@ class Tool extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. Human readable description of the tool.
   late final pulumi.Output<String?> description;
+
   /// Optional. The human-readable name of the tool, unique within the project and location.
   late final pulumi.Output<String?> displayName;
+
   /// Client side executed function specification.
   /// This field is part of a union field `specification`: Only one of `openApiSpec`, `functionSpec`, or `connectorSpec` may be set.
   /// Structure is documented below.
   late final pulumi.Output<ToolFunctionSpec?> functionSpec;
+
   /// The location of the tool.
   late final pulumi.Output<String> location;
+
   /// The resource name of the tool. Format: `projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/tools/&lt;Tool ID&gt;`.
   late final pulumi.Output<String> name;
+
   /// OpenAPI specification of the Tool.
   /// This field is part of a union field `specification`: Only one of `openApiSpec`, `functionSpec`, or `connectorSpec` may be set.
   /// Structure is documented below.
   late final pulumi.Output<ToolOpenApiSpec?> openApiSpec;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Output only. A read only boolean field reflecting Zone Isolation status of the tool.
   late final pulumi.Output<bool> satisfiesPzi;
+
   /// Output only. A read only boolean field reflecting Zone Separation status of the tool.
   late final pulumi.Output<bool> satisfiesPzs;
+
   /// Optional. The ID to use for the tool, which will become the final component of the tool's resource name.
   /// The tool ID must be compliant with the regression formula `[a-zA-Z][a-zA-Z0-9_-]*` with the characters length in range of [3,64].
   /// If the field is not provided, an Id will be auto-generated.
   late final pulumi.Output<String> toolId;
+
   /// Required. A human readable short name of the tool, which should be unique within the project. It should only contain letters, numbers, and underscores, and it will be used by LLM to identify the tool.
   late final pulumi.Output<String> toolKey;
+
   /// Output only. Update time of this tool.
   late final pulumi.Output<String> updateTime;
 
@@ -2579,26 +2595,41 @@ class Tool extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Tool]. {@macro pulumi_diagflow_tool_tool_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Tool(
-    String name, {
-    ToolArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:diagflow/tool:Tool',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    actionConfirmationRequirement = registerOutput<Map<String, String>>('actionConfirmationRequirement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    connectorSpec = registerOutput<ToolConnectorSpec?>('connectorSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ToolConnectorSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+  Tool(String name, {ToolArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:diagflow/tool:Tool',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
+    actionConfirmationRequirement = registerOutput<Map<String, String>>(
+      'actionConfirmationRequirement',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    connectorSpec = registerOutput<ToolConnectorSpec?>(
+      'connectorSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ToolConnectorSpec.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    functionSpec = registerOutput<ToolFunctionSpec?>('functionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ToolFunctionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    functionSpec = registerOutput<ToolFunctionSpec?>(
+      'functionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ToolFunctionSpec.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    openApiSpec = registerOutput<ToolOpenApiSpec?>('openApiSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ToolOpenApiSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    openApiSpec = registerOutput<ToolOpenApiSpec?>(
+      'openApiSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ToolOpenApiSpec.fromMap),
+    );
     project = registerOutput<String>('project');
     satisfiesPzi = registerOutput<bool>('satisfiesPzi');
     satisfiesPzs = registerOutput<bool>('satisfiesPzs');
@@ -2626,21 +2657,39 @@ class Tool extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/tool:Tool',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actionConfirmationRequirement = registerOutput<Map<String, String>>('actionConfirmationRequirement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    connectorSpec = registerOutput<ToolConnectorSpec?>('connectorSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ToolConnectorSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:diagflow/tool:Tool',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actionConfirmationRequirement = registerOutput<Map<String, String>>(
+      'actionConfirmationRequirement',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    connectorSpec = registerOutput<ToolConnectorSpec?>(
+      'connectorSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ToolConnectorSpec.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    functionSpec = registerOutput<ToolFunctionSpec?>('functionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ToolFunctionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    functionSpec = registerOutput<ToolFunctionSpec?>(
+      'functionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ToolFunctionSpec.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    openApiSpec = registerOutput<ToolOpenApiSpec?>('openApiSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ToolOpenApiSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    openApiSpec = registerOutput<ToolOpenApiSpec?>(
+      'openApiSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ToolOpenApiSpec.fromMap),
+    );
     project = registerOutput<String>('project');
     satisfiesPzi = registerOutput<bool>('satisfiesPzi');
     satisfiesPzs = registerOutput<bool>('satisfiesPzs');
@@ -2658,16 +2707,34 @@ class Tool extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actionConfirmationRequirement = registerOutput<Map<String, String>>('actionConfirmationRequirement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    connectorSpec = registerOutput<ToolConnectorSpec?>('connectorSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ToolConnectorSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    actionConfirmationRequirement = registerOutput<Map<String, String>>(
+      'actionConfirmationRequirement',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    connectorSpec = registerOutput<ToolConnectorSpec?>(
+      'connectorSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ToolConnectorSpec.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    functionSpec = registerOutput<ToolFunctionSpec?>('functionSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ToolFunctionSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    functionSpec = registerOutput<ToolFunctionSpec?>(
+      'functionSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ToolFunctionSpec.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    openApiSpec = registerOutput<ToolOpenApiSpec?>('openApiSpec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ToolOpenApiSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    openApiSpec = registerOutput<ToolOpenApiSpec?>(
+      'openApiSpec',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ToolOpenApiSpec.fromMap),
+    );
     project = registerOutput<String>('project');
     satisfiesPzi = registerOutput<bool>('satisfiesPzi');
     satisfiesPzs = registerOutput<bool>('satisfiesPzs');

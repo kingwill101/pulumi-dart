@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_rotation_service_principal.dart';
 import 'environment_rotation_settings_args.dart';
 
@@ -509,12 +510,16 @@ import 'environment_rotation_settings_args.dart';
 class EnvironmentRotationSettings extends pulumi.CustomResource {
   /// Environment name.
   late final pulumi.Output<String> environment;
+
   /// Organization name.
   late final pulumi.Output<String> organization;
+
   /// Project name.
   late final pulumi.Output<String> project;
+
   /// The service principal that runs the environment's secret rotations, with the access it holds.
-  late final pulumi.Output<EnvironmentRotationServicePrincipal> servicePrincipal;
+  late final pulumi.Output<EnvironmentRotationServicePrincipal>
+  servicePrincipal;
 
   /// Creates a new [EnvironmentRotationSettings].
   /// [name] The Pulumi resource name.
@@ -525,15 +530,23 @@ class EnvironmentRotationSettings extends pulumi.CustomResource {
     EnvironmentRotationSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:index:EnvironmentRotationSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(replaceOnChanges: ['environment', 'organization', 'project']).merge(options),
-        ) {
+         'pulumiservice:index:EnvironmentRotationSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           replaceOnChanges: ['environment', 'organization', 'project'],
+         ).merge(options),
+       ) {
     environment = registerOutput<String>('environment');
     organization = registerOutput<String>('organization');
     project = registerOutput<String>('project');
-    servicePrincipal = registerOutput<EnvironmentRotationServicePrincipal>('servicePrincipal', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentRotationServicePrincipal.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    servicePrincipal = registerOutput<EnvironmentRotationServicePrincipal>(
+      'servicePrincipal',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentRotationServicePrincipal.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [EnvironmentRotationSettings] resource.
@@ -548,6 +561,12 @@ class EnvironmentRotationSettings extends pulumi.CustomResource {
     environment = registerOutput<String>('environment');
     organization = registerOutput<String>('organization');
     project = registerOutput<String>('project');
-    servicePrincipal = registerOutput<EnvironmentRotationServicePrincipal>('servicePrincipal', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnvironmentRotationServicePrincipal.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    servicePrincipal = registerOutput<EnvironmentRotationServicePrincipal>(
+      'servicePrincipal',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EnvironmentRotationServicePrincipal.fromMap,
+      ),
+    );
   }
 }

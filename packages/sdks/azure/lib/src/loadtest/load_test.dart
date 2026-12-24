@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'load_test_args.dart';
 import 'load_test_encryption.dart';
 import 'load_test_identity.dart';
@@ -236,18 +237,25 @@ import 'load_test_state.dart';
 class LoadTest extends pulumi.CustomResource {
   /// Resource data plane URI.
   late final pulumi.Output<String> dataPlaneUri;
+
   /// Description of the resource.
   late final pulumi.Output<String?> description;
+
   /// An `encryption` block as defined below. Changing this forces a new Load Test to be created.
   late final pulumi.Output<LoadTestEncryption?> encryption;
+
   /// An `identity` block as defined below. Specifies the Managed Identity which should be assigned to this Load Test.
   late final pulumi.Output<LoadTestIdentity?> identity;
+
   /// The Azure Region where the Load Test should exist. Changing this forces a new Load Test to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of this Load Test. Changing this forces a new Load Test to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the name of the Resource Group within which this Load Test should exist. Changing this forces a new Load Test to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags which should be assigned to the Load Test.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -260,19 +268,33 @@ class LoadTest extends pulumi.CustomResource {
     LoadTestArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:loadtest/loadTest:LoadTest',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:loadtest/loadTest:LoadTest',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     dataPlaneUri = registerOutput<String>('dataPlaneUri');
     description = registerOutput<String?>('description');
-    encryption = registerOutput<LoadTestEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadTestEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<LoadTestIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadTestIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<LoadTestEncryption?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadTestEncryption.fromMap),
+    );
+    identity = registerOutput<LoadTestIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadTestIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [LoadTest] resource's state with the given [name] and [id].
@@ -294,19 +316,33 @@ class LoadTest extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:loadtest/loadTest:LoadTest',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:loadtest/loadTest:LoadTest',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dataPlaneUri = registerOutput<String>('dataPlaneUri');
     description = registerOutput<String?>('description');
-    encryption = registerOutput<LoadTestEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadTestEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<LoadTestIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadTestIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<LoadTestEncryption?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadTestEncryption.fromMap),
+    );
+    identity = registerOutput<LoadTestIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadTestIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LoadTest] resource.
@@ -320,11 +356,25 @@ class LoadTest extends pulumi.CustomResource {
       ) {
     dataPlaneUri = registerOutput<String>('dataPlaneUri');
     description = registerOutput<String?>('description');
-    encryption = registerOutput<LoadTestEncryption?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadTestEncryption.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<LoadTestIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadTestIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<LoadTestEncryption?>(
+      'encryption',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadTestEncryption.fromMap),
+    );
+    identity = registerOutput<LoadTestIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadTestIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of the key vault.
-class KeyVaultPropertiesResponse {
+class const KeyVaultPropertiesResponse({
   /// The name of the key vault key.
-  final pulumi.Input<String> keyName;
+  required final pulumi.Input<String> keyName,
+
   /// The Uri of the key vault.
-  final pulumi.Input<String> keyVaultUri;
+  required final pulumi.Input<String> keyVaultUri,
+
   /// The version of the key vault key.
-  final pulumi.Input<String?>? keyVersion;
+  final pulumi.Input<String?>? keyVersion,
+
   /// The user assigned identity (ARM resource id) that has access to the key.
-  final pulumi.Input<String?>? userIdentity;
-
-  /// Creates a new [KeyVaultPropertiesResponse].
-  /// [keyName] The name of the key vault key.
-  /// [keyVaultUri] The Uri of the key vault.
-  /// [keyVersion] The version of the key vault key.
-  /// [userIdentity] The user assigned identity (ARM resource id) that has access to the key.
-  const KeyVaultPropertiesResponse({
-    required this.keyName,
-    required this.keyVaultUri,
-    this.keyVersion,
-    this.userIdentity,
-  });
-
+  final pulumi.Input<String?>? userIdentity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyName': keyName,
@@ -34,12 +25,18 @@ class KeyVaultPropertiesResponse {
     };
   }
 
-  factory KeyVaultPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return KeyVaultPropertiesResponse(
-      keyName: pulumi.Input.fromValue(map['keyName'] as String),
-      keyVaultUri: pulumi.Input.fromValue(map['keyVaultUri'] as String),
-      keyVersion: (() { final guardedValue = map['keyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userIdentity: (() { final guardedValue = map['userIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyName: pulumi.decodeInput(map['keyName'], pulumi.decodeString),
+      keyVaultUri: pulumi.decodeInput(map['keyVaultUri'], pulumi.decodeString),
+      keyVersion: pulumi.decodeOptionalInput(
+        map['keyVersion'],
+        pulumi.decodeString,
+      ),
+      userIdentity: pulumi.decodeOptionalInput(
+        map['userIdentity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

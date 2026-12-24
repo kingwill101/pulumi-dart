@@ -1,46 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'linked_service_reference.dart';
 
 /// (Deprecated. Please use LogSettings) Log storage settings.
-class LogStorageSettings {
+class const LogStorageSettings({
   /// Specifies whether to enable reliable logging. Type: boolean (or Expression with resultType boolean).
-  final pulumi.Input<dynamic>? enableReliableLogging;
+  final pulumi.Input<dynamic>? enableReliableLogging,
+
   /// Log storage linked service reference.
-  final pulumi.Input<LinkedServiceReference> linkedServiceName;
+  required final pulumi.Input<LinkedServiceReference> linkedServiceName,
+
   /// Gets or sets the log level, support: Info, Warning. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? logLevel;
+  final pulumi.Input<dynamic>? logLevel,
+
   /// The path to storage for storing detailed logs of activity execution. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? path;
-
-  /// Creates a new [LogStorageSettings].
-  /// [enableReliableLogging] Specifies whether to enable reliable logging. Type: boolean (or Expression with resultType boolean).
-  /// [linkedServiceName] Log storage linked service reference.
-  /// [logLevel] Gets or sets the log level, support: Info, Warning. Type: string (or Expression with resultType string).
-  /// [path] The path to storage for storing detailed logs of activity execution. Type: string (or Expression with resultType string).
-  const LogStorageSettings({
-    this.enableReliableLogging,
-    required this.linkedServiceName,
-    this.logLevel,
-    this.path,
-  });
-
+  final pulumi.Input<dynamic>? path,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableReliableLogging': ?enableReliableLogging,
-      'linkedServiceName': pulumi.Input.mapInputValue<LinkedServiceReference, Map<String, dynamic>>(linkedServiceName, (value) => value.toMap()),
+      'linkedServiceName':
+          pulumi.Input.mapInputValue<
+            LinkedServiceReference,
+            Map<String, dynamic>
+          >(linkedServiceName, (value) => value.toMap()),
       'logLevel': ?logLevel,
       'path': ?path,
     };
   }
 
-  factory LogStorageSettings.fromMap(Map<String, dynamic> map) {
-    return LogStorageSettings(
-      enableReliableLogging: (() { final guardedValue = map['enableReliableLogging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      linkedServiceName: pulumi.Input.fromValue(LinkedServiceReference.fromMap((map['linkedServiceName']! as Map).cast<String, dynamic>())),
-      logLevel: (() { final guardedValue = map['logLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableReliableLogging: pulumi.decodeOptionalInput(
+        map['enableReliableLogging'],
+        (value) => value,
+      ),
+      linkedServiceName: pulumi.decodeObjectInput(
+        map['linkedServiceName'],
+        LinkedServiceReference.fromMap,
+      ),
+      logLevel: pulumi.decodeOptionalInput(map['logLevel'], (value) => value),
+      path: pulumi.decodeOptionalInput(map['path'], (value) => value),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSharedImageGallery.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_shared_image_gallery_get_shared_image_gallery_args_doc}
-class GetSharedImageGalleryArgs {
+class const GetSharedImageGalleryArgs({
   /// The name of the Shared Image Gallery.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group in which the Shared Image Gallery exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetSharedImageGalleryArgs].
-  /// [name] The name of the Shared Image Gallery.
-  /// [resourceGroupName] The name of the Resource Group in which the Shared Image Gallery exists.
-  const GetSharedImageGalleryArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetSharedImageGalleryArgs {
     };
   }
 
-  factory GetSharedImageGalleryArgs.fromMap(Map<String, dynamic> map) {
-    return GetSharedImageGalleryArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subnet_network_security_group_association_args.dart';
 import 'subnet_network_security_group_association_state.dart';
 
@@ -425,6 +426,7 @@ import 'subnet_network_security_group_association_state.dart';
 class SubnetNetworkSecurityGroupAssociation extends pulumi.CustomResource {
   /// The ID of the Network Security Group which should be associated with the Subnet. Changing this forces a new resource to be created.
   late final pulumi.Output<String> networkSecurityGroupId;
+
   /// The ID of the Subnet. Changing this forces a new resource to be created.
   late final pulumi.Output<String> subnetId;
 
@@ -437,11 +439,11 @@ class SubnetNetworkSecurityGroupAssociation extends pulumi.CustomResource {
     SubnetNetworkSecurityGroupAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/subnetNetworkSecurityGroupAssociation:SubnetNetworkSecurityGroupAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:network/subnetNetworkSecurityGroupAssociation:SubnetNetworkSecurityGroupAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     networkSecurityGroupId = registerOutput<String>('networkSecurityGroupId');
     subnetId = registerOutput<String>('subnetId');
   }
@@ -465,11 +467,11 @@ class SubnetNetworkSecurityGroupAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/subnetNetworkSecurityGroupAssociation:SubnetNetworkSecurityGroupAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/subnetNetworkSecurityGroupAssociation:SubnetNetworkSecurityGroupAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     networkSecurityGroupId = registerOutput<String>('networkSecurityGroupId');
     subnetId = registerOutput<String>('subnetId');
   }

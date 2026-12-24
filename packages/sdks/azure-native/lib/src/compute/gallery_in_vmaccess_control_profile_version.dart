@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_control_rules_response.dart';
 import 'gallery_in_vmaccess_control_profile_version_args.dart';
 import 'replication_status_response.dart';
@@ -448,30 +449,43 @@ import 'target_region_response.dart';
 class GalleryInVMAccessControlProfileVersion extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// This property allows you to specify if the requests will be allowed to access the host endpoints. Possible values are: 'Allow', 'Deny'.
   late final pulumi.Output<String> defaultAccess;
+
   /// If set to true, Virtual Machines deployed from the latest version of the Resource Profile won't use this Profile version.
   late final pulumi.Output<bool?> excludeFromLatest;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// This property allows you to specify whether the access control rules are in Audit mode, in Enforce mode or Disabled. Possible values are: 'Audit', 'Enforce' or 'Disabled'.
   late final pulumi.Output<String> mode;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The provisioning state, which only appears in the response.
   late final pulumi.Output<String> provisioningState;
+
   /// The timestamp for when the Resource Profile Version is published.
   late final pulumi.Output<String> publishedDate;
+
   /// This is the replication status of the gallery image version.
   late final pulumi.Output<ReplicationStatusResponse> replicationStatus;
+
   /// This is the Access Control Rules specification for an inVMAccessControlProfile version.
   late final pulumi.Output<AccessControlRulesResponse?> rules;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The target regions where the Resource Profile version is going to be replicated to. This property is updatable.
   late final pulumi.Output<List<TargetRegionResponse>?> targetLocations;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -484,11 +498,11 @@ class GalleryInVMAccessControlProfileVersion extends pulumi.CustomResource {
     GalleryInVMAccessControlProfileVersionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:compute:GalleryInVMAccessControlProfileVersion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:compute:GalleryInVMAccessControlProfileVersion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     defaultAccess = registerOutput<String>('defaultAccess');
     excludeFromLatest = registerOutput<bool?>('excludeFromLatest');
@@ -497,11 +511,35 @@ class GalleryInVMAccessControlProfileVersion extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     publishedDate = registerOutput<String>('publishedDate');
-    replicationStatus = registerOutput<ReplicationStatusResponse>('replicationStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rules = registerOutput<AccessControlRulesResponse?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessControlRulesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetLocations = registerOutput<List<TargetRegionResponse>?>('targetLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetRegionResponse>(guardedValue, (value) => TargetRegionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    replicationStatus = registerOutput<ReplicationStatusResponse>(
+      'replicationStatus',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReplicationStatusResponse.fromMap),
+    );
+    rules = registerOutput<AccessControlRulesResponse?>(
+      'rules',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessControlRulesResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetLocations = registerOutput<List<TargetRegionResponse>?>(
+      'targetLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TargetRegionResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -519,14 +557,38 @@ class GalleryInVMAccessControlProfileVersion extends pulumi.CustomResource {
     excludeFromLatest = registerOutput<bool?>('excludeFromLatest');
     location = registerOutput<String>('location');
     mode = registerOutput<String>('mode');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
     publishedDate = registerOutput<String>('publishedDate');
-    replicationStatus = registerOutput<ReplicationStatusResponse>('replicationStatus', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rules = registerOutput<AccessControlRulesResponse?>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessControlRulesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetLocations = registerOutput<List<TargetRegionResponse>?>('targetLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TargetRegionResponse>(guardedValue, (value) => TargetRegionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    replicationStatus = registerOutput<ReplicationStatusResponse>(
+      'replicationStatus',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReplicationStatusResponse.fromMap),
+    );
+    rules = registerOutput<AccessControlRulesResponse?>(
+      'rules',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessControlRulesResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetLocations = registerOutput<List<TargetRegionResponse>?>(
+      'targetLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TargetRegionResponse.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

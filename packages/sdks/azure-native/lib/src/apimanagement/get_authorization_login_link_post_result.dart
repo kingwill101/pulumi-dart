@@ -1,26 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getAuthorizationLoginLinkPost.
-class GetAuthorizationLoginLinkPostResult {
+class const GetAuthorizationLoginLinkPostResult({
   /// The login link
-  final String? loginLink;
-
-  /// Creates a new [GetAuthorizationLoginLinkPostResult].
-  /// [loginLink] The login link
-  const GetAuthorizationLoginLinkPostResult({
-    this.loginLink,
-  });
-
+  final String? loginLink,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'loginLink': ?loginLink,
-    };
+    return <String, dynamic>{'loginLink': ?loginLink};
   }
 
-  factory GetAuthorizationLoginLinkPostResult.fromMap(Map<String, dynamic> map) {
-    return GetAuthorizationLoginLinkPostResult(
-      loginLink: (() { final guardedValue = map['loginLink']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      loginLink: pulumi.decodeOptional(map['loginLink'], pulumi.decodeString),
     );
   }
 }

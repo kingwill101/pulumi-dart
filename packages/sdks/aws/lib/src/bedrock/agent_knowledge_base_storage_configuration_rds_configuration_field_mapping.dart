@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentKnowledgeBaseStorageConfigurationRdsConfigurationFieldMapping {
+class const AgentKnowledgeBaseStorageConfigurationRdsConfigurationFieldMapping({
   /// Name for the universal metadata field where Amazon Bedrock will store any custom metadata from your data source.
-  final pulumi.Input<String?>? customMetadataField;
+  final pulumi.Input<String?>? customMetadataField,
+
   /// Name of the field in which Amazon Bedrock stores metadata about the vector store.
-  final pulumi.Input<String> metadataField;
+  required final pulumi.Input<String> metadataField,
+
   /// Name of the field in which Amazon Bedrock stores the ID for each entry.
-  final pulumi.Input<String> primaryKeyField;
+  required final pulumi.Input<String> primaryKeyField,
+
   /// Name of the field in which Amazon Bedrock stores the raw text from your data. The text is split according to the chunking strategy you choose.
-  final pulumi.Input<String> textField;
+  required final pulumi.Input<String> textField,
+
   /// Name of the field in which Amazon Bedrock stores the vector embeddings for your data sources.
-  final pulumi.Input<String> vectorField;
-
-  /// Creates a new [AgentKnowledgeBaseStorageConfigurationRdsConfigurationFieldMapping].
-  /// [customMetadataField] Name for the universal metadata field where Amazon Bedrock will store any custom metadata from your data source.
-  /// [metadataField] Name of the field in which Amazon Bedrock stores metadata about the vector store.
-  /// [primaryKeyField] Name of the field in which Amazon Bedrock stores the ID for each entry.
-  /// [textField] Name of the field in which Amazon Bedrock stores the raw text from your data. The text is split according to the chunking strategy you choose.
-  /// [vectorField] Name of the field in which Amazon Bedrock stores the vector embeddings for your data sources.
-  const AgentKnowledgeBaseStorageConfigurationRdsConfigurationFieldMapping({
-    this.customMetadataField,
-    required this.metadataField,
-    required this.primaryKeyField,
-    required this.textField,
-    required this.vectorField,
-  });
-
+  required final pulumi.Input<String> vectorField,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customMetadataField': ?customMetadataField,
@@ -38,13 +28,22 @@ class AgentKnowledgeBaseStorageConfigurationRdsConfigurationFieldMapping {
     };
   }
 
-  factory AgentKnowledgeBaseStorageConfigurationRdsConfigurationFieldMapping.fromMap(Map<String, dynamic> map) {
-    return AgentKnowledgeBaseStorageConfigurationRdsConfigurationFieldMapping(
-      customMetadataField: (() { final guardedValue = map['customMetadataField']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadataField: pulumi.Input.fromValue(map['metadataField'] as String),
-      primaryKeyField: pulumi.Input.fromValue(map['primaryKeyField'] as String),
-      textField: pulumi.Input.fromValue(map['textField'] as String),
-      vectorField: pulumi.Input.fromValue(map['vectorField'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customMetadataField: pulumi.decodeOptionalInput(
+        map['customMetadataField'],
+        pulumi.decodeString,
+      ),
+      metadataField: pulumi.decodeInput(
+        map['metadataField'],
+        pulumi.decodeString,
+      ),
+      primaryKeyField: pulumi.decodeInput(
+        map['primaryKeyField'],
+        pulumi.decodeString,
+      ),
+      textField: pulumi.decodeInput(map['textField'], pulumi.decodeString),
+      vectorField: pulumi.decodeInput(map['vectorField'], pulumi.decodeString),
     );
   }
 }

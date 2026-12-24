@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cx_test_case_args.dart';
 import 'cx_test_case_last_test_result.dart';
 import 'cx_test_case_state.dart';
@@ -1151,6 +1152,7 @@ import 'cx_test_case_test_config.dart';
 class CxTestCase extends pulumi.CustomResource {
   /// When the test was created. A timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -1158,25 +1160,34 @@ class CxTestCase extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The human-readable name of the test case, unique within the agent. Limit of 200 characters.
   late final pulumi.Output<String> displayName;
+
   /// The latest test result.
   /// Structure is documented below.
   late final pulumi.Output<List<CxTestCaseLastTestResult>> lastTestResults;
+
   /// The unique identifier of the page.
   /// Format: projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/agents/&lt;Agent ID&gt;/flows/&lt;Flow ID&gt;/pages/&lt;Page ID&gt;.
   late final pulumi.Output<String> name;
+
   /// Additional freeform notes about the test case. Limit of 400 characters.
   late final pulumi.Output<String?> notes;
+
   /// The agent to create the test case for.
   /// Format: projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/agents/&lt;Agent ID&gt;.
   late final pulumi.Output<String?> parent;
+
   /// Tags are short descriptions that users may apply to test cases for organizational and filtering purposes.
   /// Each tag should start with "#" and has a limit of 30 characters
   late final pulumi.Output<List<String>?> tags;
+
   /// The conversation turns uttered when the test case was created, in chronological order. These include the canonical set of agent utterances that should occur when the agent is working properly.
   /// Structure is documented below.
-  late final pulumi.Output<List<CxTestCaseTestCaseConversationTurn>?> testCaseConversationTurns;
+  late final pulumi.Output<List<CxTestCaseTestCaseConversationTurn>?>
+  testCaseConversationTurns;
+
   /// Config for the test case.
   /// Structure is documented below.
   late final pulumi.Output<CxTestCaseTestConfig?> testConfig;
@@ -1190,21 +1201,48 @@ class CxTestCase extends pulumi.CustomResource {
     CxTestCaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/cxTestCase:CxTestCase',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:diagflow/cxTestCase:CxTestCase',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     creationTime = registerOutput<String>('creationTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    lastTestResults = registerOutput<List<CxTestCaseLastTestResult>>('lastTestResults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CxTestCaseLastTestResult>(guardedValue, (value) => CxTestCaseLastTestResult.fromMap((value as Map).cast<String, dynamic>())); });
+    lastTestResults = registerOutput<List<CxTestCaseLastTestResult>>(
+      'lastTestResults',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CxTestCaseLastTestResult.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     notes = registerOutput<String?>('notes');
     parent = registerOutput<String?>('parent');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    testCaseConversationTurns = registerOutput<List<CxTestCaseTestCaseConversationTurn>?>('testCaseConversationTurns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CxTestCaseTestCaseConversationTurn>(guardedValue, (value) => CxTestCaseTestCaseConversationTurn.fromMap((value as Map).cast<String, dynamic>())); });
-    testConfig = registerOutput<CxTestCaseTestConfig?>('testConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxTestCaseTestConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    testCaseConversationTurns =
+        registerOutput<List<CxTestCaseTestCaseConversationTurn>?>(
+          'testCaseConversationTurns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CxTestCaseTestCaseConversationTurn.fromMap,
+            ),
+          ),
+        );
+    testConfig = registerOutput<CxTestCaseTestConfig?>(
+      'testConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxTestCaseTestConfig.fromMap),
+    );
   }
 
   /// Gets an existing [CxTestCase] resource's state with the given [name] and [id].
@@ -1226,21 +1264,48 @@ class CxTestCase extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/cxTestCase:CxTestCase',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:diagflow/cxTestCase:CxTestCase',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     creationTime = registerOutput<String>('creationTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    lastTestResults = registerOutput<List<CxTestCaseLastTestResult>>('lastTestResults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CxTestCaseLastTestResult>(guardedValue, (value) => CxTestCaseLastTestResult.fromMap((value as Map).cast<String, dynamic>())); });
+    lastTestResults = registerOutput<List<CxTestCaseLastTestResult>>(
+      'lastTestResults',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CxTestCaseLastTestResult.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
     notes = registerOutput<String?>('notes');
     parent = registerOutput<String?>('parent');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    testCaseConversationTurns = registerOutput<List<CxTestCaseTestCaseConversationTurn>?>('testCaseConversationTurns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CxTestCaseTestCaseConversationTurn>(guardedValue, (value) => CxTestCaseTestCaseConversationTurn.fromMap((value as Map).cast<String, dynamic>())); });
-    testConfig = registerOutput<CxTestCaseTestConfig?>('testConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxTestCaseTestConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    testCaseConversationTurns =
+        registerOutput<List<CxTestCaseTestCaseConversationTurn>?>(
+          'testCaseConversationTurns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CxTestCaseTestCaseConversationTurn.fromMap,
+            ),
+          ),
+        );
+    testConfig = registerOutput<CxTestCaseTestConfig?>(
+      'testConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxTestCaseTestConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [CxTestCase] resource.
@@ -1255,12 +1320,39 @@ class CxTestCase extends pulumi.CustomResource {
     creationTime = registerOutput<String>('creationTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    lastTestResults = registerOutput<List<CxTestCaseLastTestResult>>('lastTestResults', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CxTestCaseLastTestResult>(guardedValue, (value) => CxTestCaseLastTestResult.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    lastTestResults = registerOutput<List<CxTestCaseLastTestResult>>(
+      'lastTestResults',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CxTestCaseLastTestResult.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
     notes = registerOutput<String?>('notes');
     parent = registerOutput<String?>('parent');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    testCaseConversationTurns = registerOutput<List<CxTestCaseTestCaseConversationTurn>?>('testCaseConversationTurns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CxTestCaseTestCaseConversationTurn>(guardedValue, (value) => CxTestCaseTestCaseConversationTurn.fromMap((value as Map).cast<String, dynamic>())); });
-    testConfig = registerOutput<CxTestCaseTestConfig?>('testConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxTestCaseTestConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    testCaseConversationTurns =
+        registerOutput<List<CxTestCaseTestCaseConversationTurn>?>(
+          'testCaseConversationTurns',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CxTestCaseTestCaseConversationTurn.fromMap,
+            ),
+          ),
+        );
+    testConfig = registerOutput<CxTestCaseTestConfig?>(
+      'testConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CxTestCaseTestConfig.fromMap),
+    );
   }
 }

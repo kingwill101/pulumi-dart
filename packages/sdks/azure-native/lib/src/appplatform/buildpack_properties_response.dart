@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Buildpack properties payload
-class BuildpackPropertiesResponse {
+class const BuildpackPropertiesResponse({
   /// Id of the buildpack
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Version of the buildpack
-  final pulumi.Input<String> version;
-
-  /// Creates a new [BuildpackPropertiesResponse].
-  /// [id] Id of the buildpack
-  /// [version] Version of the buildpack
-  const BuildpackPropertiesResponse({
-    this.id,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'version': version,
-    };
+    return <String, dynamic>{'id': ?id, 'version': version};
   }
 
-  factory BuildpackPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return BuildpackPropertiesResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

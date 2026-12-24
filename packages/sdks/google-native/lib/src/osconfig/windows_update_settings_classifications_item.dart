@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum WindowsUpdateSettingsClassificationsItem implements pulumi.PulumiEnum<String> {
+enum WindowsUpdateSettingsClassificationsItem(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   classificationUnspecified("CLASSIFICATION_UNSPECIFIED"),
   critical("CRITICAL"),
   security("SECURITY"),
@@ -12,16 +13,20 @@ enum WindowsUpdateSettingsClassificationsItem implements pulumi.PulumiEnum<Strin
   updateRollup("UPDATE_ROLLUP"),
   update("UPDATE");
 
-  const WindowsUpdateSettingsClassificationsItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WindowsUpdateSettingsClassificationsItem fromValue(String value) {
-    for (final item in WindowsUpdateSettingsClassificationsItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WindowsUpdateSettingsClassificationsItem value: $value');
-  }
+  static WindowsUpdateSettingsClassificationsItem fromValue(String value) =>
+      switch (value) {
+        "CLASSIFICATION_UNSPECIFIED" => .classificationUnspecified,
+        "CRITICAL" => .critical,
+        "SECURITY" => .security,
+        "DEFINITION" => .definition,
+        "DRIVER" => .driver,
+        "FEATURE_PACK" => .featurePack,
+        "SERVICE_PACK" => .servicePack,
+        "TOOL" => .tool,
+        "UPDATE_ROLLUP" => .updateRollup,
+        "UPDATE" => .update,
+        _ => throw ArgumentError(
+          'Unknown WindowsUpdateSettingsClassificationsItem value: $value',
+        ),
+      };
 }

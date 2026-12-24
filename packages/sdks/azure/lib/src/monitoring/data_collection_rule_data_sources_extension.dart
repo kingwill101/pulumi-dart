@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataCollectionRuleDataSourcesExtension {
+class const DataCollectionRuleDataSourcesExtension({
   /// A JSON String which specifies the extension setting.
-  final pulumi.Input<String?>? extensionJson;
+  final pulumi.Input<String?>? extensionJson,
+
   /// The name of the VM extension.
-  final pulumi.Input<String> extensionName;
+  required final pulumi.Input<String> extensionName,
+
   /// Specifies a list of data sources this extension needs data from. An item should be a name of a supported data source which produces only one stream. Supported data sources type: `performanceCounter`, `windowsEventLog`,and `syslog`.
-  final pulumi.Input<List<String>?>? inputDataSources;
+  final pulumi.Input<List<String>?>? inputDataSources,
+
   /// The name which should be used for this data source. This name should be unique across all data sources regardless of type within the Data Collection Rule.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies a list of streams that this data source will be sent to. A stream indicates what schema will be used for this data and usually what table in Log Analytics the data will be sent to. Possible values include but not limited to `Microsoft-Event`, `Microsoft-InsightsMetrics`, `Microsoft-Perf`, `Microsoft-Syslog`, `Microsoft-WindowsEvent`.
-  final pulumi.Input<List<String>> streams;
-
-  /// Creates a new [DataCollectionRuleDataSourcesExtension].
-  /// [extensionJson] A JSON String which specifies the extension setting.
-  /// [extensionName] The name of the VM extension.
-  /// [inputDataSources] Specifies a list of data sources this extension needs data from. An item should be a name of a supported data source which produces only one stream. Supported data sources type: `performanceCounter`, `windowsEventLog`,and `syslog`.
-  /// [name] The name which should be used for this data source. This name should be unique across all data sources regardless of type within the Data Collection Rule.
-  /// [streams] Specifies a list of streams that this data source will be sent to. A stream indicates what schema will be used for this data and usually what table in Log Analytics the data will be sent to. Possible values include but not limited to `Microsoft-Event`, `Microsoft-InsightsMetrics`, `Microsoft-Perf`, `Microsoft-Syslog`, `Microsoft-WindowsEvent`.
-  const DataCollectionRuleDataSourcesExtension({
-    this.extensionJson,
-    required this.extensionName,
-    this.inputDataSources,
-    required this.name,
-    required this.streams,
-  });
-
+  required final pulumi.Input<List<String>> streams,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'extensionJson': ?extensionJson,
@@ -38,13 +28,25 @@ class DataCollectionRuleDataSourcesExtension {
     };
   }
 
-  factory DataCollectionRuleDataSourcesExtension.fromMap(Map<String, dynamic> map) {
-    return DataCollectionRuleDataSourcesExtension(
-      extensionJson: (() { final guardedValue = map['extensionJson']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      extensionName: pulumi.Input.fromValue(map['extensionName'] as String),
-      inputDataSources: (() { final guardedValue = map['inputDataSources']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      streams: pulumi.Input.fromValue((map['streams'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      extensionJson: pulumi.decodeOptionalInput(
+        map['extensionJson'],
+        pulumi.decodeString,
+      ),
+      extensionName: pulumi.decodeInput(
+        map['extensionName'],
+        pulumi.decodeString,
+      ),
+      inputDataSources: pulumi.decodeOptionalInput(
+        map['inputDataSources'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      streams: pulumi.decodeInput(
+        map['streams'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

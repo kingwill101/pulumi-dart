@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GoldengateConnectionPropertiesIcebergConnectionPropertiesStorageGoogleCloudStorageIcebergStorage {
+class const GoldengateConnectionPropertiesIcebergConnectionPropertiesStorageGoogleCloudStorageIcebergStorage({
   /// The bucket of Google Cloud Storage.
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// The project ID of Google Cloud Storage.
-  final pulumi.Input<String> projectId;
+  required final pulumi.Input<String> projectId,
+
   /// The service account key file of Google Cloud Storage.
-  final pulumi.Input<String?>? serviceAccountKeyFile;
-
-  /// Creates a new [GoldengateConnectionPropertiesIcebergConnectionPropertiesStorageGoogleCloudStorageIcebergStorage].
-  /// [bucket] The bucket of Google Cloud Storage.
-  /// [projectId] The project ID of Google Cloud Storage.
-  /// [serviceAccountKeyFile] The service account key file of Google Cloud Storage.
-  const GoldengateConnectionPropertiesIcebergConnectionPropertiesStorageGoogleCloudStorageIcebergStorage({
-    required this.bucket,
-    required this.projectId,
-    this.serviceAccountKeyFile,
-  });
-
+  final pulumi.Input<String?>? serviceAccountKeyFile,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -28,11 +20,14 @@ class GoldengateConnectionPropertiesIcebergConnectionPropertiesStorageGoogleClou
     };
   }
 
-  factory GoldengateConnectionPropertiesIcebergConnectionPropertiesStorageGoogleCloudStorageIcebergStorage.fromMap(Map<String, dynamic> map) {
-    return GoldengateConnectionPropertiesIcebergConnectionPropertiesStorageGoogleCloudStorageIcebergStorage(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      projectId: pulumi.Input.fromValue(map['projectId'] as String),
-      serviceAccountKeyFile: (() { final guardedValue = map['serviceAccountKeyFile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      projectId: pulumi.decodeInput(map['projectId'], pulumi.decodeString),
+      serviceAccountKeyFile: pulumi.decodeOptionalInput(
+        map['serviceAccountKeyFile'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

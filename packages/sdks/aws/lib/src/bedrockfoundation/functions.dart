@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_model_agreement_offers_args.dart';
 import 'get_model_agreement_offers_result.dart';
 import 'get_model_args.dart';
@@ -148,11 +149,13 @@ pulumi.Output<GetModelResult> getModelOutput(
   GetModelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:bedrockfoundation/getModel:getModel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetModelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:bedrockfoundation/getModel:getModel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetModelResult.fromMap);
 }
 
 /// Provides details about AWS Bedrock Foundation Model Agreement Offers.
@@ -297,11 +300,13 @@ pulumi.Output<GetModelAgreementOffersResult> getModelAgreementOffersOutput(
   GetModelAgreementOffersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:bedrockfoundation/getModelAgreementOffers:getModelAgreementOffers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetModelAgreementOffersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:bedrockfoundation/getModelAgreementOffers:getModelAgreementOffers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetModelAgreementOffersResult.fromMap);
 }
 
 /// Provides details about AWS Bedrock Foundation Models.
@@ -521,9 +526,11 @@ pulumi.Output<GetModelsResult> getModelsOutput(
   GetModelsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:bedrockfoundation/getModels:getModels',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetModelsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:bedrockfoundation/getModels:getModels',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetModelsResult.fromMap);
 }

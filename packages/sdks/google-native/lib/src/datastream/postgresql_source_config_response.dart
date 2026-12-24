@@ -1,52 +1,63 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'postgresql_rdbms_response.dart';
 
 /// PostgreSQL data source configuration
-class PostgresqlSourceConfigResponse {
+class const PostgresqlSourceConfigResponse({
   /// PostgreSQL objects to exclude from the stream.
-  final pulumi.Input<PostgresqlRdbmsResponse> excludeObjects;
+  required final pulumi.Input<PostgresqlRdbmsResponse> excludeObjects,
+
   /// PostgreSQL objects to include in the stream.
-  final pulumi.Input<PostgresqlRdbmsResponse> includeObjects;
+  required final pulumi.Input<PostgresqlRdbmsResponse> includeObjects,
+
   /// Maximum number of concurrent backfill tasks. The number should be non negative. If not set (or set to 0), the system's default value will be used.
-  final pulumi.Input<int> maxConcurrentBackfillTasks;
+  required final pulumi.Input<int> maxConcurrentBackfillTasks,
+
   /// The name of the publication that includes the set of all tables that are defined in the stream's include_objects.
-  final pulumi.Input<String> publication;
+  required final pulumi.Input<String> publication,
+
   /// Immutable. The name of the logical replication slot that's configured with the pgoutput plugin.
-  final pulumi.Input<String> replicationSlot;
-
-  /// Creates a new [PostgresqlSourceConfigResponse].
-  /// [excludeObjects] PostgreSQL objects to exclude from the stream.
-  /// [includeObjects] PostgreSQL objects to include in the stream.
-  /// [maxConcurrentBackfillTasks] Maximum number of concurrent backfill tasks. The number should be non negative. If not set (or set to 0), the system's default value will be used.
-  /// [publication] The name of the publication that includes the set of all tables that are defined in the stream's include_objects.
-  /// [replicationSlot] Immutable. The name of the logical replication slot that's configured with the pgoutput plugin.
-  const PostgresqlSourceConfigResponse({
-    required this.excludeObjects,
-    required this.includeObjects,
-    required this.maxConcurrentBackfillTasks,
-    required this.publication,
-    required this.replicationSlot,
-  });
-
+  required final pulumi.Input<String> replicationSlot,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'excludeObjects': pulumi.Input.mapInputValue<PostgresqlRdbmsResponse, Map<String, dynamic>>(excludeObjects, (value) => value.toMap()),
-      'includeObjects': pulumi.Input.mapInputValue<PostgresqlRdbmsResponse, Map<String, dynamic>>(includeObjects, (value) => value.toMap()),
+      'excludeObjects':
+          pulumi.Input.mapInputValue<
+            PostgresqlRdbmsResponse,
+            Map<String, dynamic>
+          >(excludeObjects, (value) => value.toMap()),
+      'includeObjects':
+          pulumi.Input.mapInputValue<
+            PostgresqlRdbmsResponse,
+            Map<String, dynamic>
+          >(includeObjects, (value) => value.toMap()),
       'maxConcurrentBackfillTasks': maxConcurrentBackfillTasks,
       'publication': publication,
       'replicationSlot': replicationSlot,
     };
   }
 
-  factory PostgresqlSourceConfigResponse.fromMap(Map<String, dynamic> map) {
-    return PostgresqlSourceConfigResponse(
-      excludeObjects: pulumi.Input.fromValue(PostgresqlRdbmsResponse.fromMap((map['excludeObjects']! as Map).cast<String, dynamic>())),
-      includeObjects: pulumi.Input.fromValue(PostgresqlRdbmsResponse.fromMap((map['includeObjects']! as Map).cast<String, dynamic>())),
-      maxConcurrentBackfillTasks: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxConcurrentBackfillTasks'])),
-      publication: pulumi.Input.fromValue(map['publication'] as String),
-      replicationSlot: pulumi.Input.fromValue(map['replicationSlot'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      excludeObjects: pulumi.decodeObjectInput(
+        map['excludeObjects'],
+        PostgresqlRdbmsResponse.fromMap,
+      ),
+      includeObjects: pulumi.decodeObjectInput(
+        map['includeObjects'],
+        PostgresqlRdbmsResponse.fromMap,
+      ),
+      maxConcurrentBackfillTasks: pulumi.decodeInput(
+        map['maxConcurrentBackfillTasks'],
+        pulumi.decodeInt,
+      ),
+      publication: pulumi.decodeInput(map['publication'], pulumi.decodeString),
+      replicationSlot: pulumi.decodeInput(
+        map['replicationSlot'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

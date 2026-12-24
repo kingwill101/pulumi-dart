@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The infrastructure the data controller is running on.
-enum Infrastructure implements pulumi.PulumiEnum<String> {
+enum Infrastructure(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAzure("azure"),
   valueGcp("gcp"),
   valueAws("aws"),
@@ -9,16 +10,13 @@ enum Infrastructure implements pulumi.PulumiEnum<String> {
   valueOnpremises("onpremises"),
   valueOther("other");
 
-  const Infrastructure(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Infrastructure fromValue(String value) {
-    for (final item in Infrastructure.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Infrastructure value: $value');
-  }
+  static Infrastructure fromValue(String value) => switch (value) {
+    "azure" => .valueAzure,
+    "gcp" => .valueGcp,
+    "aws" => .valueAws,
+    "alibaba" => .valueAlibaba,
+    "onpremises" => .valueOnpremises,
+    "other" => .valueOther,
+    _ => throw ArgumentError('Unknown Infrastructure value: $value'),
+  };
 }

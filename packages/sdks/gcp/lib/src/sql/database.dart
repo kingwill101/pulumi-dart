@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'database_args.dart';
 import 'database_state.dart';
 
@@ -435,12 +436,14 @@ class Database extends pulumi.CustomResource {
   /// for more details and supported values. Postgres databases only support
   /// a value of `UTF8` at creation time.
   late final pulumi.Output<String> charset;
+
   /// The collation value. See MySQL's
   /// [Supported Character Sets and Collations](https://dev.mysql.com/doc/refman/5.7/en/charset-charsets.html)
   /// and Postgres' [Collation Support](https://www.postgresql.org/docs/9.6/static/collation.html)
   /// for more details and supported values. Postgres databases only support
   /// a value of `en_US.UTF8` at creation time.
   late final pulumi.Output<String> collation;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -448,15 +451,19 @@ class Database extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The name of the Cloud SQL instance. This does not include the project
   /// ID.
   late final pulumi.Output<String> instance;
+
   /// The name of the database in the Cloud SQL instance.
   /// This does not include the project ID or instance name.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
 
@@ -469,11 +476,11 @@ class Database extends pulumi.CustomResource {
     DatabaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:sql/database:Database',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:sql/database:Database',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     charset = registerOutput<String>('charset');
     collation = registerOutput<String>('collation');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -502,11 +509,11 @@ class Database extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:sql/database:Database',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:sql/database:Database',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     charset = registerOutput<String>('charset');
     collation = registerOutput<String>('collation');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -529,7 +536,7 @@ class Database extends pulumi.CustomResource {
     collation = registerOutput<String>('collation');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     instance = registerOutput<String>('instance');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     selfLink = registerOutput<String>('selfLink');
   }

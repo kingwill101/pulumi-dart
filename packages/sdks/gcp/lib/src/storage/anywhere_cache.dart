@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'anywhere_cache_args.dart';
 import 'anywhere_cache_state.dart';
 
@@ -267,12 +268,16 @@ class AnywhereCache extends pulumi.CustomResource {
   ///
   /// &gt; **Warning:** `admit-on-second-miss` is deprecated and will be removed in a future major release. The backend will ignore this attribute and treat it as `admit-on-first-miss`.
   late final pulumi.Output<String?> admissionPolicy;
+
   /// The ID of the Anywhere cache instance.
   late final pulumi.Output<String> anywhereCacheId;
+
   /// A reference to Bucket resource
   late final pulumi.Output<String> bucket;
+
   /// The creation time of the cache instance in RFC 3339 format.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -280,16 +285,22 @@ class AnywhereCache extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Whether or not the cache ingests data as the data is written to the bucket.
   late final pulumi.Output<bool?> ingestOnWrite;
+
   /// True if the cache instance has an active Update long-running operation.
   late final pulumi.Output<bool> pendingUpdate;
+
   /// The current state of the cache instance.
   late final pulumi.Output<String> state;
+
   /// The TTL of all cache entries in whole seconds. e.g., "7200s". It defaults to `86400s`
   late final pulumi.Output<String?> ttl;
+
   /// The modification time of the cache instance metadata in RFC 3339 format.
   late final pulumi.Output<String> updateTime;
+
   /// The zone in which the cache instance needs to be created. For example, `us-central1-a.`
   late final pulumi.Output<String> zone;
 
@@ -302,11 +313,11 @@ class AnywhereCache extends pulumi.CustomResource {
     AnywhereCacheArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/anywhereCache:AnywhereCache',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:storage/anywhereCache:AnywhereCache',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     admissionPolicy = registerOutput<String?>('admissionPolicy');
     anywhereCacheId = registerOutput<String>('anywhereCacheId');
     bucket = registerOutput<String>('bucket');
@@ -339,11 +350,11 @@ class AnywhereCache extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/anywhereCache:AnywhereCache',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:storage/anywhereCache:AnywhereCache',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     admissionPolicy = registerOutput<String?>('admissionPolicy');
     anywhereCacheId = registerOutput<String>('anywhereCacheId');
     bucket = registerOutput<String>('bucket');

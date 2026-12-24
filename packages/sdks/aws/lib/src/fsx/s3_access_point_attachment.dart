@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 's3_access_point_attachment_args.dart';
 import 's3_access_point_attachment_ontap_configuration.dart';
 import 's3_access_point_attachment_openzfs_configuration.dart';
@@ -385,19 +386,28 @@ import 's3_access_point_attachment_timeouts.dart';
 class S3AccessPointAttachment extends pulumi.CustomResource {
   /// Name of the S3 access point.
   late final pulumi.Output<String> name;
+
   /// Configuration to use when creating and attaching an S3 access point to an FSx for NetApp ONTAP volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `ontapConfiguration` Block for details.
-  late final pulumi.Output<S3AccessPointAttachmentOntapConfiguration?> ontapConfiguration;
+  late final pulumi.Output<S3AccessPointAttachmentOntapConfiguration?>
+  ontapConfiguration;
+
   /// Configuration to use when creating and attaching an S3 access point to an FSx for OpenZFS volume. Exactly one of `ontapConfiguration` or `openzfsConfiguration` must be specified. See `openzfsConfiguration` Block for details.
-  late final pulumi.Output<S3AccessPointAttachmentOpenzfsConfiguration?> openzfsConfiguration;
+  late final pulumi.Output<S3AccessPointAttachmentOpenzfsConfiguration?>
+  openzfsConfiguration;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// S3 access point configuration. See `s3AccessPoint` Block for details.
   late final pulumi.Output<S3AccessPointAttachmentS3AccessPoint?> s3AccessPoint;
+
   /// S3 access point's alias.
   late final pulumi.Output<String> s3AccessPointAlias;
+
   /// S3 access point's ARN.
   late final pulumi.Output<String> s3AccessPointArn;
   late final pulumi.Output<S3AccessPointAttachmentTimeouts?> timeouts;
+
   /// Type of S3 access point. Valid values: `ONTAP`, `OPENZFS`.
   ///
   /// The following arguments are optional:
@@ -412,19 +422,45 @@ class S3AccessPointAttachment extends pulumi.CustomResource {
     S3AccessPointAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fsx/s3AccessPointAttachment:S3AccessPointAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:fsx/s3AccessPointAttachment:S3AccessPointAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
-    ontapConfiguration = registerOutput<S3AccessPointAttachmentOntapConfiguration?>('ontapConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3AccessPointAttachmentOntapConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    openzfsConfiguration = registerOutput<S3AccessPointAttachmentOpenzfsConfiguration?>('openzfsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3AccessPointAttachmentOpenzfsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ontapConfiguration =
+        registerOutput<S3AccessPointAttachmentOntapConfiguration?>(
+          'ontapConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            S3AccessPointAttachmentOntapConfiguration.fromMap,
+          ),
+        );
+    openzfsConfiguration =
+        registerOutput<S3AccessPointAttachmentOpenzfsConfiguration?>(
+          'openzfsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            S3AccessPointAttachmentOpenzfsConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    s3AccessPoint = registerOutput<S3AccessPointAttachmentS3AccessPoint?>('s3AccessPoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3AccessPointAttachmentS3AccessPoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    s3AccessPoint = registerOutput<S3AccessPointAttachmentS3AccessPoint?>(
+      's3AccessPoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        S3AccessPointAttachmentS3AccessPoint.fromMap,
+      ),
+    );
     s3AccessPointAlias = registerOutput<String>('s3AccessPointAlias');
     s3AccessPointArn = registerOutput<String>('s3AccessPointArn');
-    timeouts = registerOutput<S3AccessPointAttachmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3AccessPointAttachmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<S3AccessPointAttachmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        S3AccessPointAttachmentTimeouts.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -447,19 +483,45 @@ class S3AccessPointAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:fsx/s3AccessPointAttachment:S3AccessPointAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:fsx/s3AccessPointAttachment:S3AccessPointAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
-    ontapConfiguration = registerOutput<S3AccessPointAttachmentOntapConfiguration?>('ontapConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3AccessPointAttachmentOntapConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    openzfsConfiguration = registerOutput<S3AccessPointAttachmentOpenzfsConfiguration?>('openzfsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3AccessPointAttachmentOpenzfsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ontapConfiguration =
+        registerOutput<S3AccessPointAttachmentOntapConfiguration?>(
+          'ontapConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            S3AccessPointAttachmentOntapConfiguration.fromMap,
+          ),
+        );
+    openzfsConfiguration =
+        registerOutput<S3AccessPointAttachmentOpenzfsConfiguration?>(
+          'openzfsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            S3AccessPointAttachmentOpenzfsConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    s3AccessPoint = registerOutput<S3AccessPointAttachmentS3AccessPoint?>('s3AccessPoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3AccessPointAttachmentS3AccessPoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    s3AccessPoint = registerOutput<S3AccessPointAttachmentS3AccessPoint?>(
+      's3AccessPoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        S3AccessPointAttachmentS3AccessPoint.fromMap,
+      ),
+    );
     s3AccessPointAlias = registerOutput<String>('s3AccessPointAlias');
     s3AccessPointArn = registerOutput<String>('s3AccessPointArn');
-    timeouts = registerOutput<S3AccessPointAttachmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3AccessPointAttachmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<S3AccessPointAttachmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        S3AccessPointAttachmentTimeouts.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -472,14 +534,40 @@ class S3AccessPointAttachment extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
-    ontapConfiguration = registerOutput<S3AccessPointAttachmentOntapConfiguration?>('ontapConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3AccessPointAttachmentOntapConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    openzfsConfiguration = registerOutput<S3AccessPointAttachmentOpenzfsConfiguration?>('openzfsConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3AccessPointAttachmentOpenzfsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    ontapConfiguration =
+        registerOutput<S3AccessPointAttachmentOntapConfiguration?>(
+          'ontapConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            S3AccessPointAttachmentOntapConfiguration.fromMap,
+          ),
+        );
+    openzfsConfiguration =
+        registerOutput<S3AccessPointAttachmentOpenzfsConfiguration?>(
+          'openzfsConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            S3AccessPointAttachmentOpenzfsConfiguration.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    s3AccessPoint = registerOutput<S3AccessPointAttachmentS3AccessPoint?>('s3AccessPoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3AccessPointAttachmentS3AccessPoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    s3AccessPoint = registerOutput<S3AccessPointAttachmentS3AccessPoint?>(
+      's3AccessPoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        S3AccessPointAttachmentS3AccessPoint.fromMap,
+      ),
+    );
     s3AccessPointAlias = registerOutput<String>('s3AccessPointAlias');
     s3AccessPointArn = registerOutput<String>('s3AccessPointArn');
-    timeouts = registerOutput<S3AccessPointAttachmentTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return S3AccessPointAttachmentTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<S3AccessPointAttachmentTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        S3AccessPointAttachmentTimeouts.fromMap,
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

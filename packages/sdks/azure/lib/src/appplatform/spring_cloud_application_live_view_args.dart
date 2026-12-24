@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SpringCloudApplicationLiveView.
 /// {@endtemplate}
 /// {@macro pulumi_appplatform_spring_cloud_application_live_view_spring_cloud_application_live_view_args_doc}
-class SpringCloudApplicationLiveViewArgs {
+class const SpringCloudApplicationLiveViewArgs({
   /// The name which should be used for this Spring Cloud Application Live View. Changing this forces a new Spring Cloud Application Live View to be created. The only possible value is `default`.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the Spring Cloud Service. Changing this forces a new Spring Cloud Application Live View to be created.
-  final pulumi.Input<String> springCloudServiceId;
-
-  /// Creates a new [SpringCloudApplicationLiveViewArgs].
-  /// [name] The name which should be used for this Spring Cloud Application Live View. Changing this forces a new Spring Cloud Application Live View to be created. The only possible value is `default`.
-  /// [springCloudServiceId] The ID of the Spring Cloud Service. Changing this forces a new Spring Cloud Application Live View to be created.
-  const SpringCloudApplicationLiveViewArgs({
-    this.name,
-    required this.springCloudServiceId,
-  });
-
+  required final pulumi.Input<String> springCloudServiceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -27,10 +20,13 @@ class SpringCloudApplicationLiveViewArgs {
     };
   }
 
-  factory SpringCloudApplicationLiveViewArgs.fromMap(Map<String, dynamic> map) {
-    return SpringCloudApplicationLiveViewArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      springCloudServiceId: pulumi.Input.fromValue(map['springCloudServiceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      springCloudServiceId: pulumi.decodeInput(
+        map['springCloudServiceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cx_generative_settings_args.dart';
 import 'cx_generative_settings_fallback_settings.dart';
 import 'cx_generative_settings_generative_safety_settings.dart';
@@ -415,21 +416,31 @@ import 'cx_generative_settings_state.dart';
 class CxGenerativeSettings extends pulumi.CustomResource {
   /// Settings for Generative Fallback.
   /// Structure is documented below.
-  late final pulumi.Output<CxGenerativeSettingsFallbackSettings?> fallbackSettings;
+  late final pulumi.Output<CxGenerativeSettingsFallbackSettings?>
+  fallbackSettings;
+
   /// Settings for Generative Safety.
   /// Structure is documented below.
-  late final pulumi.Output<CxGenerativeSettingsGenerativeSafetySettings?> generativeSafetySettings;
+  late final pulumi.Output<CxGenerativeSettingsGenerativeSafetySettings?>
+  generativeSafetySettings;
+
   /// Settings for knowledge connector.
   /// Structure is documented below.
-  late final pulumi.Output<CxGenerativeSettingsKnowledgeConnectorSettings?> knowledgeConnectorSettings;
+  late final pulumi.Output<CxGenerativeSettingsKnowledgeConnectorSettings?>
+  knowledgeConnectorSettings;
+
   /// Language for this settings.
   late final pulumi.Output<String> languageCode;
+
   /// LLM model settings.
   /// Structure is documented below.
-  late final pulumi.Output<CxGenerativeSettingsLlmModelSettings?> llmModelSettings;
+  late final pulumi.Output<CxGenerativeSettingsLlmModelSettings?>
+  llmModelSettings;
+
   /// The unique identifier of the generativeSettings.
   /// Format: projects/&lt;ProjectID&gt;/locations/&lt;LocationID&gt;/agents/&lt;AgentID&gt;/generativeSettings.
   late final pulumi.Output<String> name;
+
   /// The agent to create a flow for.
   /// Format: projects/&lt;Project ID&gt;/locations/&lt;Location ID&gt;/agents/&lt;Agent ID&gt;.
   late final pulumi.Output<String?> parent;
@@ -443,16 +454,42 @@ class CxGenerativeSettings extends pulumi.CustomResource {
     CxGenerativeSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/cxGenerativeSettings:CxGenerativeSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    fallbackSettings = registerOutput<CxGenerativeSettingsFallbackSettings?>('fallbackSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGenerativeSettingsFallbackSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    generativeSafetySettings = registerOutput<CxGenerativeSettingsGenerativeSafetySettings?>('generativeSafetySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGenerativeSettingsGenerativeSafetySettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    knowledgeConnectorSettings = registerOutput<CxGenerativeSettingsKnowledgeConnectorSettings?>('knowledgeConnectorSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGenerativeSettingsKnowledgeConnectorSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:diagflow/cxGenerativeSettings:CxGenerativeSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    fallbackSettings = registerOutput<CxGenerativeSettingsFallbackSettings?>(
+      'fallbackSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CxGenerativeSettingsFallbackSettings.fromMap,
+      ),
+    );
+    generativeSafetySettings =
+        registerOutput<CxGenerativeSettingsGenerativeSafetySettings?>(
+          'generativeSafetySettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CxGenerativeSettingsGenerativeSafetySettings.fromMap,
+          ),
+        );
+    knowledgeConnectorSettings =
+        registerOutput<CxGenerativeSettingsKnowledgeConnectorSettings?>(
+          'knowledgeConnectorSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CxGenerativeSettingsKnowledgeConnectorSettings.fromMap,
+          ),
+        );
     languageCode = registerOutput<String>('languageCode');
-    llmModelSettings = registerOutput<CxGenerativeSettingsLlmModelSettings?>('llmModelSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGenerativeSettingsLlmModelSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    llmModelSettings = registerOutput<CxGenerativeSettingsLlmModelSettings?>(
+      'llmModelSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CxGenerativeSettingsLlmModelSettings.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     parent = registerOutput<String?>('parent');
   }
@@ -476,16 +513,42 @@ class CxGenerativeSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:diagflow/cxGenerativeSettings:CxGenerativeSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    fallbackSettings = registerOutput<CxGenerativeSettingsFallbackSettings?>('fallbackSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGenerativeSettingsFallbackSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    generativeSafetySettings = registerOutput<CxGenerativeSettingsGenerativeSafetySettings?>('generativeSafetySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGenerativeSettingsGenerativeSafetySettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    knowledgeConnectorSettings = registerOutput<CxGenerativeSettingsKnowledgeConnectorSettings?>('knowledgeConnectorSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGenerativeSettingsKnowledgeConnectorSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:diagflow/cxGenerativeSettings:CxGenerativeSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    fallbackSettings = registerOutput<CxGenerativeSettingsFallbackSettings?>(
+      'fallbackSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CxGenerativeSettingsFallbackSettings.fromMap,
+      ),
+    );
+    generativeSafetySettings =
+        registerOutput<CxGenerativeSettingsGenerativeSafetySettings?>(
+          'generativeSafetySettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CxGenerativeSettingsGenerativeSafetySettings.fromMap,
+          ),
+        );
+    knowledgeConnectorSettings =
+        registerOutput<CxGenerativeSettingsKnowledgeConnectorSettings?>(
+          'knowledgeConnectorSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CxGenerativeSettingsKnowledgeConnectorSettings.fromMap,
+          ),
+        );
     languageCode = registerOutput<String>('languageCode');
-    llmModelSettings = registerOutput<CxGenerativeSettingsLlmModelSettings?>('llmModelSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGenerativeSettingsLlmModelSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    llmModelSettings = registerOutput<CxGenerativeSettingsLlmModelSettings?>(
+      'llmModelSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CxGenerativeSettingsLlmModelSettings.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     parent = registerOutput<String?>('parent');
   }
@@ -499,12 +562,38 @@ class CxGenerativeSettings extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    fallbackSettings = registerOutput<CxGenerativeSettingsFallbackSettings?>('fallbackSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGenerativeSettingsFallbackSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    generativeSafetySettings = registerOutput<CxGenerativeSettingsGenerativeSafetySettings?>('generativeSafetySettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGenerativeSettingsGenerativeSafetySettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    knowledgeConnectorSettings = registerOutput<CxGenerativeSettingsKnowledgeConnectorSettings?>('knowledgeConnectorSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGenerativeSettingsKnowledgeConnectorSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    fallbackSettings = registerOutput<CxGenerativeSettingsFallbackSettings?>(
+      'fallbackSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CxGenerativeSettingsFallbackSettings.fromMap,
+      ),
+    );
+    generativeSafetySettings =
+        registerOutput<CxGenerativeSettingsGenerativeSafetySettings?>(
+          'generativeSafetySettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CxGenerativeSettingsGenerativeSafetySettings.fromMap,
+          ),
+        );
+    knowledgeConnectorSettings =
+        registerOutput<CxGenerativeSettingsKnowledgeConnectorSettings?>(
+          'knowledgeConnectorSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CxGenerativeSettingsKnowledgeConnectorSettings.fromMap,
+          ),
+        );
     languageCode = registerOutput<String>('languageCode');
-    llmModelSettings = registerOutput<CxGenerativeSettingsLlmModelSettings?>('llmModelSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CxGenerativeSettingsLlmModelSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    llmModelSettings = registerOutput<CxGenerativeSettingsLlmModelSettings?>(
+      'llmModelSettings',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CxGenerativeSettingsLlmModelSettings.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     parent = registerOutput<String?>('parent');
   }
 }

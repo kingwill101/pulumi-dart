@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_service_args.dart';
 import 'get_service_quota_args.dart';
 import 'get_service_quota_result.dart';
@@ -130,11 +131,13 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:servicequotas/getService:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:servicequotas/getService:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }
 
 /// Retrieve information about a Service Quota.
@@ -302,11 +305,13 @@ pulumi.Output<GetServiceQuotaResult> getServiceQuotaOutput(
   GetServiceQuotaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:servicequotas/getServiceQuota:getServiceQuota',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceQuotaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:servicequotas/getServiceQuota:getServiceQuota',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceQuotaResult.fromMap);
 }
 
 /// Data source for managing AWS Service Quotas Templates.
@@ -433,9 +438,11 @@ pulumi.Output<GetTemplatesResult> getTemplatesOutput(
   GetTemplatesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:servicequotas/getTemplates:getTemplates',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTemplatesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:servicequotas/getTemplates:getTemplates',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTemplatesResult.fromMap);
 }

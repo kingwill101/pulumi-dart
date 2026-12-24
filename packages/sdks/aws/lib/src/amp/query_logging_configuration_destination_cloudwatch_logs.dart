@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class QueryLoggingConfigurationDestinationCloudwatchLogs {
+class const QueryLoggingConfigurationDestinationCloudwatchLogs({
   /// ARN of the CloudWatch log group to which query logs will be sent. The ARN must end with `:*`
-  final pulumi.Input<String> logGroupArn;
-
-  /// Creates a new [QueryLoggingConfigurationDestinationCloudwatchLogs].
-  /// [logGroupArn] ARN of the CloudWatch log group to which query logs will be sent. The ARN must end with `:*`
-  const QueryLoggingConfigurationDestinationCloudwatchLogs({
-    required this.logGroupArn,
-  });
-
+  required final pulumi.Input<String> logGroupArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'logGroupArn': logGroupArn,
-    };
+    return <String, dynamic>{'logGroupArn': logGroupArn};
   }
 
-  factory QueryLoggingConfigurationDestinationCloudwatchLogs.fromMap(Map<String, dynamic> map) {
-    return QueryLoggingConfigurationDestinationCloudwatchLogs(
-      logGroupArn: pulumi.Input.fromValue(map['logGroupArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logGroupArn: pulumi.decodeInput(map['logGroupArn'], pulumi.decodeString),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Entity Uptime.
-class EntityUptimeResponse {
+class const EntityUptimeResponse({
   /// Gets the days per month.
-  final pulumi.Input<int?>? daysPerMonth;
+  final pulumi.Input<int?>? daysPerMonth,
+
   /// Gets the hours per day.
-  final pulumi.Input<int?>? hoursPerDay;
-
-  /// Creates a new [EntityUptimeResponse].
-  /// [daysPerMonth] Gets the days per month.
-  /// [hoursPerDay] Gets the hours per day.
-  const EntityUptimeResponse({
-    this.daysPerMonth,
-    this.hoursPerDay,
-  });
-
+  final pulumi.Input<int?>? hoursPerDay,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'daysPerMonth': ?daysPerMonth,
@@ -24,10 +17,16 @@ class EntityUptimeResponse {
     };
   }
 
-  factory EntityUptimeResponse.fromMap(Map<String, dynamic> map) {
-    return EntityUptimeResponse(
-      daysPerMonth: (() { final guardedValue = map['daysPerMonth']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      hoursPerDay: (() { final guardedValue = map['hoursPerDay']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      daysPerMonth: pulumi.decodeOptionalInput(
+        map['daysPerMonth'],
+        pulumi.decodeInt,
+      ),
+      hoursPerDay: pulumi.decodeOptionalInput(
+        map['hoursPerDay'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

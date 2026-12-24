@@ -6,7 +6,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetblockIPRanges.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_netblock_ipranges_get_netblock_ipranges_args_doc}
-class GetNetblockIPRangesArgs {
+class const GetNetblockIPRangesArgs({
   /// The type of range for which to provide results.
   ///
   /// Defaults to `cloud-netblocks`. The following `rangeType`s are supported:
@@ -30,23 +30,18 @@ class GetNetblockIPRangesArgs {
   /// * `health-checkers` - Corresponds to the IP addresses used for health checking in Cloud Load Balancing. [More details.](https://cloud.google.com/load-balancing/docs/health-checks)
   ///
   /// * `legacy-health-checkers` - Corresponds to the IP addresses used for legacy style health checkers (used by Network Load Balancing). [More details.](https://cloud.google.com/load-balancing/docs/health-checks)
-  final pulumi.Input<String?>? rangeType;
-
-  /// Creates a new [GetNetblockIPRangesArgs].
-  /// [rangeType] The type of range for which to provide results.
-  const GetNetblockIPRangesArgs({
-    this.rangeType,
-  });
-
+  final pulumi.Input<String?>? rangeType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'rangeType': ?rangeType,
-    };
+    return <String, dynamic>{'rangeType': ?rangeType};
   }
 
-  factory GetNetblockIPRangesArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetblockIPRangesArgs(
-      rangeType: (() { final guardedValue = map['rangeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      rangeType: pulumi.decodeOptionalInput(
+        map['rangeType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

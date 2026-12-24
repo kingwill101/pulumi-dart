@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for PermissionSetInlinePolicy.
 /// {@endtemplate}
 /// {@macro pulumi_ssoadmin_permission_set_inline_policy_permission_set_inline_policy_args_doc}
-class PermissionSetInlinePolicyArgs {
+class const PermissionSetInlinePolicyArgs({
   /// The IAM inline policy to attach to a Permission Set.
-  final pulumi.Input<String> inlinePolicy;
+  required final pulumi.Input<String> inlinePolicy,
+
   /// ARN of the SSO Instance under which the operation will be executed.
-  final pulumi.Input<String> instanceArn;
+  required final pulumi.Input<String> instanceArn,
+
   /// ARN of the Permission Set.
-  final pulumi.Input<String> permissionSetArn;
+  required final pulumi.Input<String> permissionSetArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [PermissionSetInlinePolicyArgs].
-  /// [inlinePolicy] The IAM inline policy to attach to a Permission Set.
-  /// [instanceArn] ARN of the SSO Instance under which the operation will be executed.
-  /// [permissionSetArn] ARN of the Permission Set.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const PermissionSetInlinePolicyArgs({
-    required this.inlinePolicy,
-    required this.instanceArn,
-    required this.permissionSetArn,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'inlinePolicy': inlinePolicy,
@@ -37,12 +28,18 @@ class PermissionSetInlinePolicyArgs {
     };
   }
 
-  factory PermissionSetInlinePolicyArgs.fromMap(Map<String, dynamic> map) {
-    return PermissionSetInlinePolicyArgs(
-      inlinePolicy: pulumi.Input.fromValue(map['inlinePolicy'] as String),
-      instanceArn: pulumi.Input.fromValue(map['instanceArn'] as String),
-      permissionSetArn: pulumi.Input.fromValue(map['permissionSetArn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      inlinePolicy: pulumi.decodeInput(
+        map['inlinePolicy'],
+        pulumi.decodeString,
+      ),
+      instanceArn: pulumi.decodeInput(map['instanceArn'], pulumi.decodeString),
+      permissionSetArn: pulumi.decodeInput(
+        map['permissionSetArn'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

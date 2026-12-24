@@ -1,23 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'marketplace_saa_sinfo_response.dart';
 import 'partner_billing_entity_response.dart';
 
 /// Result data returned by getBillingInfo.
-class GetBillingInfoResult {
+class const GetBillingInfoResult({
   /// Marketplace Subscription details
-  final MarketplaceSaaSInfoResponse? marketplaceSaasInfo;
+  final MarketplaceSaaSInfoResponse? marketplaceSaasInfo,
+
   /// Partner Billing Entity details: Organization Info
-  final PartnerBillingEntityResponse? partnerBillingEntity;
-
-  /// Creates a new [GetBillingInfoResult].
-  /// [marketplaceSaasInfo] Marketplace Subscription details
-  /// [partnerBillingEntity] Partner Billing Entity details: Organization Info
-  const GetBillingInfoResult({
-    this.marketplaceSaasInfo,
-    this.partnerBillingEntity,
-  });
-
+  final PartnerBillingEntityResponse? partnerBillingEntity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'marketplaceSaasInfo': ?marketplaceSaasInfo?.toMap(),
@@ -25,10 +20,16 @@ class GetBillingInfoResult {
     };
   }
 
-  factory GetBillingInfoResult.fromMap(Map<String, dynamic> map) {
-    return GetBillingInfoResult(
-      marketplaceSaasInfo: (() { final guardedValue = map['marketplaceSaasInfo']; if (guardedValue == null) return null; return MarketplaceSaaSInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      partnerBillingEntity: (() { final guardedValue = map['partnerBillingEntity']; if (guardedValue == null) return null; return PartnerBillingEntityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      marketplaceSaasInfo: pulumi.decodeNullableObject(
+        map['marketplaceSaasInfo'],
+        MarketplaceSaaSInfoResponse.fromMap,
+      ),
+      partnerBillingEntity: pulumi.decodeNullableObject(
+        map['partnerBillingEntity'],
+        PartnerBillingEntityResponse.fromMap,
+      ),
     );
   }
 }

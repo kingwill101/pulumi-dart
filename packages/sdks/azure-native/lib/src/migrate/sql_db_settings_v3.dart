@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SQL database assessment settings V3.
-class SqlDbSettingsV3 {
+class const SqlDbSettingsV3({
   /// Gets or sets the azure SQL compute tier.
-  final pulumi.Input<dynamic>? azureSqlComputeTier;
+  final pulumi.Input<dynamic>? azureSqlComputeTier,
+
   /// Gets or sets the azure PAAS SQL instance type.
-  final pulumi.Input<dynamic>? azureSqlDataBaseType;
+  final pulumi.Input<dynamic>? azureSqlDataBaseType,
+
   /// Gets or sets the azure SQL purchase model.
-  final pulumi.Input<dynamic>? azureSqlPurchaseModel;
+  final pulumi.Input<dynamic>? azureSqlPurchaseModel,
+
   /// Gets or sets the azure SQL service tier.
-  final pulumi.Input<dynamic>? azureSqlServiceTier;
-
-  /// Creates a new [SqlDbSettingsV3].
-  /// [azureSqlComputeTier] Gets or sets the azure SQL compute tier.
-  /// [azureSqlDataBaseType] Gets or sets the azure PAAS SQL instance type.
-  /// [azureSqlPurchaseModel] Gets or sets the azure SQL purchase model.
-  /// [azureSqlServiceTier] Gets or sets the azure SQL service tier.
-  const SqlDbSettingsV3({
-    this.azureSqlComputeTier,
-    this.azureSqlDataBaseType,
-    this.azureSqlPurchaseModel,
-    this.azureSqlServiceTier,
-  });
-
+  final pulumi.Input<dynamic>? azureSqlServiceTier,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureSqlComputeTier': ?azureSqlComputeTier,
@@ -34,12 +25,24 @@ class SqlDbSettingsV3 {
     };
   }
 
-  factory SqlDbSettingsV3.fromMap(Map<String, dynamic> map) {
-    return SqlDbSettingsV3(
-      azureSqlComputeTier: (() { final guardedValue = map['azureSqlComputeTier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      azureSqlDataBaseType: (() { final guardedValue = map['azureSqlDataBaseType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      azureSqlPurchaseModel: (() { final guardedValue = map['azureSqlPurchaseModel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      azureSqlServiceTier: (() { final guardedValue = map['azureSqlServiceTier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureSqlComputeTier: pulumi.decodeOptionalInput(
+        map['azureSqlComputeTier'],
+        (value) => value,
+      ),
+      azureSqlDataBaseType: pulumi.decodeOptionalInput(
+        map['azureSqlDataBaseType'],
+        (value) => value,
+      ),
+      azureSqlPurchaseModel: pulumi.decodeOptionalInput(
+        map['azureSqlPurchaseModel'],
+        (value) => value,
+      ),
+      azureSqlServiceTier: pulumi.decodeOptionalInput(
+        map['azureSqlServiceTier'],
+        (value) => value,
+      ),
     );
   }
 }

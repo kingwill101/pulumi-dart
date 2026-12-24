@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getClusterTokenAuthUser.
 /// {@endtemplate}
 /// {@macro pulumi_redis_get_cluster_token_auth_user_get_cluster_token_auth_user_args_doc}
-class GetClusterTokenAuthUserArgs {
+class const GetClusterTokenAuthUserArgs({
   /// The name or resource ID of the Redis Cluster.
-  final pulumi.Input<String> cluster;
+  required final pulumi.Input<String> cluster,
+
   /// The ID of the project in which the resource belongs. If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The region in which the cluster belongs. If it is not provided, the provider region is used.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The unique ID of the token auth user. Can also be set to `"default"` to inspect the cluster's built-in default user.
-  final pulumi.Input<String> userId;
-
-  /// Creates a new [GetClusterTokenAuthUserArgs].
-  /// [cluster] The name or resource ID of the Redis Cluster.
-  /// [project] The ID of the project in which the resource belongs. If it is not provided, the provider project is used.
-  /// [region] The region in which the cluster belongs. If it is not provided, the provider region is used.
-  /// [userId] The unique ID of the token auth user. Can also be set to `"default"` to inspect the cluster's built-in default user.
-  const GetClusterTokenAuthUserArgs({
-    required this.cluster,
-    this.project,
-    this.region,
-    required this.userId,
-  });
-
+  required final pulumi.Input<String> userId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cluster': cluster,
@@ -37,12 +28,12 @@ class GetClusterTokenAuthUserArgs {
     };
   }
 
-  factory GetClusterTokenAuthUserArgs.fromMap(Map<String, dynamic> map) {
-    return GetClusterTokenAuthUserArgs(
-      cluster: pulumi.Input.fromValue(map['cluster'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userId: pulumi.Input.fromValue(map['userId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cluster: pulumi.decodeInput(map['cluster'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      userId: pulumi.decodeInput(map['userId'], pulumi.decodeString),
     );
   }
 }

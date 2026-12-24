@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'storage_account_response.dart';
 import 'storage_insight_config_args.dart';
 import 'storage_insight_status_response.dart';
@@ -222,20 +223,28 @@ import 'storage_insight_status_response.dart';
 class StorageInsightConfig extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The names of the blob containers that the workspace should read
   late final pulumi.Output<List<String>?> containers;
+
   /// The ETag of the storage insight.
   late final pulumi.Output<String?> eTag;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The status of the storage insight
   late final pulumi.Output<StorageInsightStatusResponse> status;
+
   /// The storage account connection details
   late final pulumi.Output<StorageAccountResponse> storageAccount;
+
   /// The names of the Azure tables that the workspace should read
   late final pulumi.Output<List<String>?> tables;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -248,19 +257,47 @@ class StorageInsightConfig extends pulumi.CustomResource {
     StorageInsightConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:operationalinsights:StorageInsightConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:operationalinsights:StorageInsightConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    containers = registerOutput<List<String>?>('containers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    containers = registerOutput<List<String>?>(
+      'containers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     eTag = registerOutput<String?>('eTag');
     this.name = registerOutput<String>('name');
-    status = registerOutput<StorageInsightStatusResponse>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageInsightStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccount = registerOutput<StorageAccountResponse>('storageAccount', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageAccountResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tables = registerOutput<List<String>?>('tables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    status = registerOutput<StorageInsightStatusResponse>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StorageInsightStatusResponse.fromMap,
+      ),
+    );
+    storageAccount = registerOutput<StorageAccountResponse>(
+      'storageAccount',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StorageAccountResponse.fromMap),
+    );
+    tables = registerOutput<List<String>?>(
+      'tables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -274,13 +311,41 @@ class StorageInsightConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    containers = registerOutput<List<String>?>('containers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    containers = registerOutput<List<String>?>(
+      'containers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     eTag = registerOutput<String?>('eTag');
-    this.name = registerOutput<String>('name');
-    status = registerOutput<StorageInsightStatusResponse>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageInsightStatusResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccount = registerOutput<StorageAccountResponse>('storageAccount', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageAccountResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tables = registerOutput<List<String>?>('tables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    status = registerOutput<StorageInsightStatusResponse>(
+      'status',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StorageInsightStatusResponse.fromMap,
+      ),
+    );
+    storageAccount = registerOutput<StorageAccountResponse>(
+      'storageAccount',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, StorageAccountResponse.fromMap),
+    );
+    tables = registerOutput<List<String>?>(
+      'tables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScheduleDailyRecurrence {
+class const ScheduleDailyRecurrence({
   /// The time each day when the schedule takes effect.
-  final pulumi.Input<String> time;
-
-  /// Creates a new [ScheduleDailyRecurrence].
-  /// [time] The time each day when the schedule takes effect.
-  const ScheduleDailyRecurrence({
-    required this.time,
-  });
-
+  required final pulumi.Input<String> time,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'time': time,
-    };
+    return <String, dynamic>{'time': time};
   }
 
-  factory ScheduleDailyRecurrence.fromMap(Map<String, dynamic> map) {
-    return ScheduleDailyRecurrence(
-      time: pulumi.Input.fromValue(map['time'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(time: pulumi.decodeInput(map['time'], pulumi.decodeString));
   }
 }

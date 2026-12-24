@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'static_site_user_provided_function_app_for_static_site_build_args.dart';
 import 'system_data_response.dart';
 
@@ -180,21 +181,29 @@ import 'system_data_response.dart';
 /// ```sh
 /// $ pulumi import azure-native:web:StaticSiteUserProvidedFunctionAppForStaticSiteBuild testFunctionApp /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Web/staticSites/{name}/builds/{environmentName}/userProvidedFunctionApps/{functionAppName}
 /// ```
-class StaticSiteUserProvidedFunctionAppForStaticSiteBuild extends pulumi.CustomResource {
+class StaticSiteUserProvidedFunctionAppForStaticSiteBuild
+    extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The date and time on which the function app was registered with the static site.
   late final pulumi.Output<String> createdOn;
+
   /// The region of the function app registered with the static site
   late final pulumi.Output<String?> functionAppRegion;
+
   /// The resource id of the function app registered with the static site
   late final pulumi.Output<String?> functionAppResourceId;
+
   /// Kind of resource.
   late final pulumi.Output<String?> kind;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -207,18 +216,22 @@ class StaticSiteUserProvidedFunctionAppForStaticSiteBuild extends pulumi.CustomR
     StaticSiteUserProvidedFunctionAppForStaticSiteBuildArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:web:StaticSiteUserProvidedFunctionAppForStaticSiteBuild',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:web:StaticSiteUserProvidedFunctionAppForStaticSiteBuild',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     createdOn = registerOutput<String>('createdOn');
     functionAppRegion = registerOutput<String?>('functionAppRegion');
     functionAppResourceId = registerOutput<String?>('functionAppResourceId');
     kind = registerOutput<String?>('kind');
     this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -236,8 +249,12 @@ class StaticSiteUserProvidedFunctionAppForStaticSiteBuild extends pulumi.CustomR
     functionAppRegion = registerOutput<String?>('functionAppRegion');
     functionAppResourceId = registerOutput<String?>('functionAppResourceId');
     kind = registerOutput<String?>('kind');
-    this.name = registerOutput<String>('name');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

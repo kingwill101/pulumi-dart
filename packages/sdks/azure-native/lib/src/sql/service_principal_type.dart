@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Service principal type.
-enum ServicePrincipalType implements pulumi.PulumiEnum<String> {
+enum ServicePrincipalType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueNone("None"),
   valueSystemAssigned("SystemAssigned");
 
-  const ServicePrincipalType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ServicePrincipalType fromValue(String value) {
-    for (final item in ServicePrincipalType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ServicePrincipalType value: $value');
-  }
+  static ServicePrincipalType fromValue(String value) => switch (value) {
+    "None" => .valueNone,
+    "SystemAssigned" => .valueSystemAssigned,
+    _ => throw ArgumentError('Unknown ServicePrincipalType value: $value'),
+  };
 }

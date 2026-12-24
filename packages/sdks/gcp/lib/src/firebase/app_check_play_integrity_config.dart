@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_check_play_integrity_config_args.dart';
 import 'app_check_play_integrity_config_state.dart';
 
@@ -684,11 +685,14 @@ class AppCheckPlayIntegrityConfig extends pulumi.CustomResource {
   /// The ID of an
   /// [Android App](https://firebase.google.com/docs/reference/firebase-management/rest/v1beta1/projects.androidApps#AndroidApp.FIELDS.app_id).
   late final pulumi.Output<String> appId;
+
   /// The relative resource name of the Play Integrity configuration object
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Specifies the duration for which App Check tokens exchanged from Play Integrity artifacts will be valid.
   /// If unset, a default value of 1 hour is assumed. Must be between 30 minutes and 7 days, inclusive.
   /// A duration in seconds with up to nine fractional digits, ending with 's'. Example: "3.5s".
@@ -703,11 +707,11 @@ class AppCheckPlayIntegrityConfig extends pulumi.CustomResource {
     AppCheckPlayIntegrityConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appCheckPlayIntegrityConfig:AppCheckPlayIntegrityConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:firebase/appCheckPlayIntegrityConfig:AppCheckPlayIntegrityConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     appId = registerOutput<String>('appId');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -733,11 +737,11 @@ class AppCheckPlayIntegrityConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firebase/appCheckPlayIntegrityConfig:AppCheckPlayIntegrityConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firebase/appCheckPlayIntegrityConfig:AppCheckPlayIntegrityConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     appId = registerOutput<String>('appId');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
@@ -754,7 +758,7 @@ class AppCheckPlayIntegrityConfig extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     appId = registerOutput<String>('appId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     tokenTtl = registerOutput<String>('tokenTtl');
   }

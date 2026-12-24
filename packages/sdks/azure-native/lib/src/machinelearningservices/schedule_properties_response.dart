@@ -6,18 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class SchedulePropertiesResponse {
   /// [Required] Specifies the action of the schedule
   final pulumi.Input<dynamic> action;
+
   /// The asset description text.
   final pulumi.Input<String?>? description;
+
   /// Display name of schedule.
   final pulumi.Input<String?>? displayName;
+
   /// Is the schedule enabled?
   final pulumi.Input<bool?>? isEnabled;
+
   /// The asset property dictionary.
   final pulumi.Input<Map<String, String>?>? properties;
+
   /// Provisioning state for the schedule.
   final pulumi.Input<String> provisioningState;
+
   /// Tag dictionary. Tags can be added, removed, and updated.
   final pulumi.Input<Map<String, String>?>? tags;
+
   /// [Required] Specifies the trigger details
   final pulumi.Input<dynamic> trigger;
 
@@ -30,7 +37,7 @@ class SchedulePropertiesResponse {
   /// [provisioningState] Provisioning state for the schedule.
   /// [tags] Tag dictionary. Tags can be added, removed, and updated.
   /// [trigger] [Required] Specifies the trigger details
-  SchedulePropertiesResponse({
+  new({
     required this.action,
     this.description,
     this.displayName,
@@ -54,16 +61,34 @@ class SchedulePropertiesResponse {
     };
   }
 
-  factory SchedulePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SchedulePropertiesResponse(
-      action: pulumi.Input.fromValue(map['action']),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      isEnabled: (() { final guardedValue = map['isEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      trigger: pulumi.Input.fromValue(map['trigger']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], (value) => value),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      isEnabled: pulumi.decodeOptionalInput(
+        map['isEnabled'],
+        pulumi.decodeBool,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      trigger: pulumi.decodeInput(map['trigger'], (value) => value),
     );
   }
 }

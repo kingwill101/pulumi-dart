@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering SpringCloudCustomDomain resources.
-class SpringCloudCustomDomainState {
+class const SpringCloudCustomDomainState({
   /// Specifies the name of the Spring Cloud Certificate that binds to the Spring Cloud Custom Domain. Required when `thumbprint` is specified
-  final pulumi.Input<String?>? certificateName;
+  final pulumi.Input<String?>? certificateName,
+
   /// Specifies the name of the Spring Cloud Custom Domain. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the resource ID of the Spring Cloud Application. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? springCloudAppId;
+  final pulumi.Input<String?>? springCloudAppId,
+
   /// Specifies the thumbprint of the Spring Cloud Certificate that binds to the Spring Cloud Custom Domain. Required when `certificateName` is specified. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? thumbprint;
-
-  /// Creates a new [SpringCloudCustomDomainState].
-  /// [certificateName] Specifies the name of the Spring Cloud Certificate that binds to the Spring Cloud Custom Domain. Required when `thumbprint` is specified
-  /// [name] Specifies the name of the Spring Cloud Custom Domain. Changing this forces a new resource to be created.
-  /// [springCloudAppId] Specifies the resource ID of the Spring Cloud Application. Changing this forces a new resource to be created.
-  /// [thumbprint] Specifies the thumbprint of the Spring Cloud Certificate that binds to the Spring Cloud Custom Domain. Required when `certificateName` is specified. Changing this forces a new resource to be created.
-  const SpringCloudCustomDomainState({
-    this.certificateName,
-    this.name,
-    this.springCloudAppId,
-    this.thumbprint,
-  });
-
+  final pulumi.Input<String?>? thumbprint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateName': ?certificateName,
@@ -34,12 +25,21 @@ class SpringCloudCustomDomainState {
     };
   }
 
-  factory SpringCloudCustomDomainState.fromMap(Map<String, dynamic> map) {
-    return SpringCloudCustomDomainState(
-      certificateName: (() { final guardedValue = map['certificateName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      springCloudAppId: (() { final guardedValue = map['springCloudAppId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      thumbprint: (() { final guardedValue = map['thumbprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateName: pulumi.decodeOptionalInput(
+        map['certificateName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      springCloudAppId: pulumi.decodeOptionalInput(
+        map['springCloudAppId'],
+        pulumi.decodeString,
+      ),
+      thumbprint: pulumi.decodeOptionalInput(
+        map['thumbprint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterClientAuthenticationTls {
+class const ClusterClientAuthenticationTls({
   /// List of ACM Certificate Authority ARNs.
-  final pulumi.Input<List<String>?>? certificateAuthorityArns;
-
-  /// Creates a new [ClusterClientAuthenticationTls].
-  /// [certificateAuthorityArns] List of ACM Certificate Authority ARNs.
-  const ClusterClientAuthenticationTls({
-    this.certificateAuthorityArns,
-  });
-
+  final pulumi.Input<List<String>?>? certificateAuthorityArns,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateAuthorityArns': ?certificateAuthorityArns,
     };
   }
 
-  factory ClusterClientAuthenticationTls.fromMap(Map<String, dynamic> map) {
-    return ClusterClientAuthenticationTls(
-      certificateAuthorityArns: (() { final guardedValue = map['certificateAuthorityArns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateAuthorityArns: pulumi.decodeOptionalInput(
+        map['certificateAuthorityArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFunctionDeadLetterConfig {
+class const GetFunctionDeadLetterConfig({
   /// ARN of an SNS topic or SQS queue to notify when an invocation fails.
-  final pulumi.Input<String> targetArn;
-
-  /// Creates a new [GetFunctionDeadLetterConfig].
-  /// [targetArn] ARN of an SNS topic or SQS queue to notify when an invocation fails.
-  const GetFunctionDeadLetterConfig({
-    required this.targetArn,
-  });
-
+  required final pulumi.Input<String> targetArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'targetArn': targetArn,
-    };
+    return <String, dynamic>{'targetArn': targetArn};
   }
 
-  factory GetFunctionDeadLetterConfig.fromMap(Map<String, dynamic> map) {
-    return GetFunctionDeadLetterConfig(
-      targetArn: pulumi.Input.fromValue(map['targetArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetArn: pulumi.decodeInput(map['targetArn'], pulumi.decodeString),
     );
   }
 }

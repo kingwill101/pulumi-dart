@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Kubernetes storage class info.
-class KubernetesRoleStorageClassInfoResponse {
+class const KubernetesRoleStorageClassInfoResponse({
   /// Storage class name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// If provisioned storage is posix compliant.
-  final pulumi.Input<String> posixCompliant;
+  required final pulumi.Input<String> posixCompliant,
+
   /// Storage class type.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [KubernetesRoleStorageClassInfoResponse].
-  /// [name] Storage class name.
-  /// [posixCompliant] If provisioned storage is posix compliant.
-  /// [type] Storage class type.
-  const KubernetesRoleStorageClassInfoResponse({
-    required this.name,
-    required this.posixCompliant,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -29,11 +21,14 @@ class KubernetesRoleStorageClassInfoResponse {
     };
   }
 
-  factory KubernetesRoleStorageClassInfoResponse.fromMap(Map<String, dynamic> map) {
-    return KubernetesRoleStorageClassInfoResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      posixCompliant: pulumi.Input.fromValue(map['posixCompliant'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      posixCompliant: pulumi.decodeInput(
+        map['posixCompliant'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

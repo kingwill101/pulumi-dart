@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NodePoolNodeConfigConfidentialNodes {
+class const NodePoolNodeConfigConfidentialNodes({
   /// Defines the type of technology used by the confidential node.
-  final pulumi.Input<String?>? confidentialInstanceType;
+  final pulumi.Input<String?>? confidentialInstanceType,
+
   /// Whether Confidential Nodes feature is enabled for all nodes in this pool.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [NodePoolNodeConfigConfidentialNodes].
-  /// [confidentialInstanceType] Defines the type of technology used by the confidential node.
-  /// [enabled] Whether Confidential Nodes feature is enabled for all nodes in this pool.
-  const NodePoolNodeConfigConfidentialNodes({
-    this.confidentialInstanceType,
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'confidentialInstanceType': ?confidentialInstanceType,
@@ -23,10 +16,13 @@ class NodePoolNodeConfigConfidentialNodes {
     };
   }
 
-  factory NodePoolNodeConfigConfidentialNodes.fromMap(Map<String, dynamic> map) {
-    return NodePoolNodeConfigConfidentialNodes(
-      confidentialInstanceType: (() { final guardedValue = map['confidentialInstanceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      confidentialInstanceType: pulumi.decodeOptionalInput(
+        map['confidentialInstanceType'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

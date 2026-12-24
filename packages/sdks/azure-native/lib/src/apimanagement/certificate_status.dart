@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Certificate Status.
-enum CertificateStatus implements pulumi.PulumiEnum<String> {
+enum CertificateStatus(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueCompleted("Completed"),
   valueFailed("Failed"),
   valueInProgress("InProgress");
 
-  const CertificateStatus(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CertificateStatus fromValue(String value) {
-    for (final item in CertificateStatus.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CertificateStatus value: $value');
-  }
+  static CertificateStatus fromValue(String value) => switch (value) {
+    "Completed" => .valueCompleted,
+    "Failed" => .valueFailed,
+    "InProgress" => .valueInProgress,
+    _ => throw ArgumentError('Unknown CertificateStatus value: $value'),
+  };
 }

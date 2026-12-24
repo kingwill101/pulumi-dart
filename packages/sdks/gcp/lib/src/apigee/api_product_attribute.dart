@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApiProductAttribute {
+class const ApiProductAttribute({
   /// Key of the attribute.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Value of the attribute.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [ApiProductAttribute].
-  /// [name] Key of the attribute.
-  /// [value] Value of the attribute.
-  const ApiProductAttribute({
-    this.name,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'value': ?value,
-    };
+    return <String, dynamic>{'name': ?name, 'value': ?value};
   }
 
-  factory ApiProductAttribute.fromMap(Map<String, dynamic> map) {
-    return ApiProductAttribute(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

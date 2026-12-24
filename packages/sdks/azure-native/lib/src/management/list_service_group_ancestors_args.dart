@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listServiceGroupAncestors.
 /// {@endtemplate}
 /// {@macro pulumi_management_list_service_group_ancestors_args_doc}
-class ListServiceGroupAncestorsArgs {
+class const ListServiceGroupAncestorsArgs({
   /// ServiceGroup Name.
-  final pulumi.Input<String> serviceGroupName;
-
-  /// Creates a new [ListServiceGroupAncestorsArgs].
-  /// [serviceGroupName] ServiceGroup Name.
-  const ListServiceGroupAncestorsArgs({
-    required this.serviceGroupName,
-  });
-
+  required final pulumi.Input<String> serviceGroupName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serviceGroupName': serviceGroupName,
-    };
+    return <String, dynamic>{'serviceGroupName': serviceGroupName};
   }
 
-  factory ListServiceGroupAncestorsArgs.fromMap(Map<String, dynamic> map) {
-    return ListServiceGroupAncestorsArgs(
-      serviceGroupName: pulumi.Input.fromValue(map['serviceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceGroupName: pulumi.decodeInput(
+        map['serviceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

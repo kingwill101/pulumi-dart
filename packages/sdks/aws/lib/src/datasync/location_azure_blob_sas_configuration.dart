@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LocationAzureBlobSasConfiguration {
+class const LocationAzureBlobSasConfiguration({
   /// A SAS token that provides permissions to access your Azure Blob Storage.
-  final pulumi.Input<String> token;
-
-  /// Creates a new [LocationAzureBlobSasConfiguration].
-  /// [token] A SAS token that provides permissions to access your Azure Blob Storage.
-  const LocationAzureBlobSasConfiguration({
-    required this.token,
-  });
-
+  required final pulumi.Input<String> token,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'token': token,
-    };
+    return <String, dynamic>{'token': token};
   }
 
-  factory LocationAzureBlobSasConfiguration.fromMap(Map<String, dynamic> map) {
-    return LocationAzureBlobSasConfiguration(
-      token: pulumi.Input.fromValue(map['token'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(token: pulumi.decodeInput(map['token'], pulumi.decodeString));
   }
 }

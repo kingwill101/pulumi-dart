@@ -1,74 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getCosmosDbDataConnection.
-class GetCosmosDbDataConnectionResult {
+class const GetCosmosDbDataConnectionResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The resource ID of the Cosmos DB account used to create the data connection.
-  final String? cosmosDbAccountResourceId;
+  final String? cosmosDbAccountResourceId,
+
   /// The name of an existing container in the Cosmos DB database.
-  final String? cosmosDbContainer;
+  final String? cosmosDbContainer,
+
   /// The name of an existing database in the Cosmos DB account.
-  final String? cosmosDbDatabase;
+  final String? cosmosDbDatabase,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// Kind of the endpoint for the data connection
   /// Expected value is 'CosmosDb'.
-  final String? kind;
+  final String? kind,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// The object ID of the managed identity resource.
-  final String? managedIdentityObjectId;
+  final String? managedIdentityObjectId,
+
   /// The resource ID of a managed system or user-assigned identity. The identity is used to authenticate with Cosmos DB.
-  final String? managedIdentityResourceId;
+  final String? managedIdentityResourceId,
+
   /// The name of an existing mapping rule to use when ingesting the retrieved data.
-  final String? mappingRuleName;
+  final String? mappingRuleName,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The provisioned state of the resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Optional. If defined, the data connection retrieves Cosmos DB documents created or updated after the specified retrieval start date.
-  final String? retrievalStartDate;
+  final String? retrievalStartDate,
+
   /// The case-sensitive name of the existing target table in your cluster. Retrieved data is ingested into this table.
-  final String? tableName;
+  final String? tableName,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetCosmosDbDataConnectionResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [cosmosDbAccountResourceId] The resource ID of the Cosmos DB account used to create the data connection.
-  /// [cosmosDbContainer] The name of an existing container in the Cosmos DB database.
-  /// [cosmosDbDatabase] The name of an existing database in the Cosmos DB account.
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [kind] Kind of the endpoint for the data connection
-  /// [location] Resource location.
-  /// [managedIdentityObjectId] The object ID of the managed identity resource.
-  /// [managedIdentityResourceId] The resource ID of a managed system or user-assigned identity. The identity is used to authenticate with Cosmos DB.
-  /// [mappingRuleName] The name of an existing mapping rule to use when ingesting the retrieved data.
-  /// [name] The name of the resource
-  /// [provisioningState] The provisioned state of the resource.
-  /// [retrievalStartDate] Optional. If defined, the data connection retrieves Cosmos DB documents created or updated after the specified retrieval start date.
-  /// [tableName] The case-sensitive name of the existing target table in your cluster. Retrieved data is ingested into this table.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetCosmosDbDataConnectionResult({
-    this.azureApiVersion,
-    this.cosmosDbAccountResourceId,
-    this.cosmosDbContainer,
-    this.cosmosDbDatabase,
-    this.id,
-    this.kind,
-    this.location,
-    this.managedIdentityObjectId,
-    this.managedIdentityResourceId,
-    this.mappingRuleName,
-    this.name,
-    this.provisioningState,
-    this.retrievalStartDate,
-    this.tableName,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -89,23 +70,50 @@ class GetCosmosDbDataConnectionResult {
     };
   }
 
-  factory GetCosmosDbDataConnectionResult.fromMap(Map<String, dynamic> map) {
-    return GetCosmosDbDataConnectionResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      cosmosDbAccountResourceId: (() { final guardedValue = map['cosmosDbAccountResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      cosmosDbContainer: (() { final guardedValue = map['cosmosDbContainer']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      cosmosDbDatabase: (() { final guardedValue = map['cosmosDbDatabase']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      managedIdentityObjectId: (() { final guardedValue = map['managedIdentityObjectId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      managedIdentityResourceId: (() { final guardedValue = map['managedIdentityResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      mappingRuleName: (() { final guardedValue = map['mappingRuleName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      retrievalStartDate: (() { final guardedValue = map['retrievalStartDate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tableName: (() { final guardedValue = map['tableName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      cosmosDbAccountResourceId: pulumi.decodeOptional(
+        map['cosmosDbAccountResourceId'],
+        pulumi.decodeString,
+      ),
+      cosmosDbContainer: pulumi.decodeOptional(
+        map['cosmosDbContainer'],
+        pulumi.decodeString,
+      ),
+      cosmosDbDatabase: pulumi.decodeOptional(
+        map['cosmosDbDatabase'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      managedIdentityObjectId: pulumi.decodeOptional(
+        map['managedIdentityObjectId'],
+        pulumi.decodeString,
+      ),
+      managedIdentityResourceId: pulumi.decodeOptional(
+        map['managedIdentityResourceId'],
+        pulumi.decodeString,
+      ),
+      mappingRuleName: pulumi.decodeOptional(
+        map['mappingRuleName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      retrievalStartDate: pulumi.decodeOptional(
+        map['retrievalStartDate'],
+        pulumi.decodeString,
+      ),
+      tableName: pulumi.decodeOptional(map['tableName'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

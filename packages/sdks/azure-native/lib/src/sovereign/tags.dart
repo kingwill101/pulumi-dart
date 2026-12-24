@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Key-value pairs that can be assigned to this resource.
-class Tags {
+class const Tags({
   /// A tag name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// A tag value.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [Tags].
-  /// [name] A tag name.
-  /// [value] A tag value.
-  const Tags({
-    required this.name,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': ?value,
-    };
+    return <String, dynamic>{'name': name, 'value': ?value};
   }
 
-  factory Tags.fromMap(Map<String, dynamic> map) {
-    return Tags(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

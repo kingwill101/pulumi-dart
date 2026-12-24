@@ -2,19 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetListItemHostname {
+class const GetListItemHostname({
   /// Only applies to wildcard hostnames (e.g., *.example.com). When true (default), the rule blocks only subdomains. When false, the rule blocks both the root domain and subdomains.
-  final pulumi.Input<bool> excludeExactHostname;
-  final pulumi.Input<String> urlHostname;
-
-  /// Creates a new [GetListItemHostname].
-  /// [excludeExactHostname] Only applies to wildcard hostnames (e.g., *.example.com). When true (default), the rule blocks only subdomains. When false, the rule blocks both the root domain and subdomains.
-  /// [urlHostname] Required.
-  const GetListItemHostname({
-    required this.excludeExactHostname,
-    required this.urlHostname,
-  });
-
+  required final pulumi.Input<bool> excludeExactHostname,
+  required final pulumi.Input<String> urlHostname,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'excludeExactHostname': excludeExactHostname,
@@ -22,10 +14,13 @@ class GetListItemHostname {
     };
   }
 
-  factory GetListItemHostname.fromMap(Map<String, dynamic> map) {
-    return GetListItemHostname(
-      excludeExactHostname: pulumi.Input.fromValue(map['excludeExactHostname'] as bool),
-      urlHostname: pulumi.Input.fromValue(map['urlHostname'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      excludeExactHostname: pulumi.decodeInput(
+        map['excludeExactHostname'],
+        pulumi.decodeBool,
+      ),
+      urlHostname: pulumi.decodeInput(map['urlHostname'], pulumi.decodeString),
     );
   }
 }

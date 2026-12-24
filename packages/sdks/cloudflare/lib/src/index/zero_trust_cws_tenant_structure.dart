@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_cws_tenant_structure_args.dart';
 import 'zero_trust_cws_tenant_structure_state.dart';
 
@@ -138,12 +139,15 @@ import 'zero_trust_cws_tenant_structure_state.dart';
 class ZeroTrustCwsTenantStructure extends pulumi.CustomResource {
   /// Cloudflare account ID (32-character hexadecimal string)
   late final pulumi.Output<String> accountId;
+
   /// Platform this structure models. Immutable after creation.
   /// Available values: "aws", "cloudflare".
   late final pulumi.Output<String> application;
   late final pulumi.Output<String> createdAt;
+
   /// Optional unique Rego mount path in the form tenant.\n\n.\n\n; application must match. Omit to leave unmounted.
   late final pulumi.Output<String?> importPath;
+
   /// Human-readable name; unique per account
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> updatedAt;
@@ -157,11 +161,11 @@ class ZeroTrustCwsTenantStructure extends pulumi.CustomResource {
     ZeroTrustCwsTenantStructureArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsTenantStructure:ZeroTrustCwsTenantStructure',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustCwsTenantStructure:ZeroTrustCwsTenantStructure',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     application = registerOutput<String>('application');
     createdAt = registerOutput<String>('createdAt');
@@ -189,11 +193,11 @@ class ZeroTrustCwsTenantStructure extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsTenantStructure:ZeroTrustCwsTenantStructure',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustCwsTenantStructure:ZeroTrustCwsTenantStructure',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     application = registerOutput<String>('application');
     createdAt = registerOutput<String>('createdAt');
@@ -215,7 +219,7 @@ class ZeroTrustCwsTenantStructure extends pulumi.CustomResource {
     application = registerOutput<String>('application');
     createdAt = registerOutput<String>('createdAt');
     importPath = registerOutput<String?>('importPath');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

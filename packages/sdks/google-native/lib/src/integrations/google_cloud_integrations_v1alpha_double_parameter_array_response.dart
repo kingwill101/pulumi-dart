@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This message only contains a field of double number array.
-class GoogleCloudIntegrationsV1alphaDoubleParameterArrayResponse {
+class const GoogleCloudIntegrationsV1alphaDoubleParameterArrayResponse({
   /// Double number array.
-  final pulumi.Input<List<double>> doubleValues;
-
-  /// Creates a new [GoogleCloudIntegrationsV1alphaDoubleParameterArrayResponse].
-  /// [doubleValues] Double number array.
-  const GoogleCloudIntegrationsV1alphaDoubleParameterArrayResponse({
-    required this.doubleValues,
-  });
-
+  required final pulumi.Input<List<double>> doubleValues,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'doubleValues': doubleValues,
-    };
+    return <String, dynamic>{'doubleValues': doubleValues};
   }
 
-  factory GoogleCloudIntegrationsV1alphaDoubleParameterArrayResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudIntegrationsV1alphaDoubleParameterArrayResponse(
-      doubleValues: pulumi.Input.fromValue((map['doubleValues'] as List).cast<double>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      doubleValues: pulumi.decodeInput(
+        map['doubleValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeNumber),
+      ),
     );
   }
 }

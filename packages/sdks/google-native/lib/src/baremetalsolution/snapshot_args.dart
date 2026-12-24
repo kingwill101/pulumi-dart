@@ -6,29 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Snapshot.
 /// {@endtemplate}
 /// {@macro pulumi_baremetalsolution_v2_snapshot_args_doc}
-class SnapshotArgs {
+class const SnapshotArgs({
   /// The description of the snapshot.
-  final pulumi.Input<String?>? description;
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? description,
+  final pulumi.Input<String?>? location,
+
   /// The name of the snapshot.
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> volumeId;
-
-  /// Creates a new [SnapshotArgs].
-  /// [description] The description of the snapshot.
-  /// [location] Optional.
-  /// [name] The name of the snapshot.
-  /// [project] Optional.
-  /// [volumeId] Required.
-  const SnapshotArgs({
-    this.description,
-    this.location,
-    this.name,
-    this.project,
-    required this.volumeId,
-  });
-
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> volumeId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -39,13 +26,19 @@ class SnapshotArgs {
     };
   }
 
-  factory SnapshotArgs.fromMap(Map<String, dynamic> map) {
-    return SnapshotArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      volumeId: pulumi.Input.fromValue(map['volumeId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      volumeId: pulumi.decodeInput(map['volumeId'], pulumi.decodeString),
     );
   }
 }

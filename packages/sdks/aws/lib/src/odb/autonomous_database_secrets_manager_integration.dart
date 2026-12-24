@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'autonomous_database_secrets_manager_integration_args.dart';
 import 'autonomous_database_secrets_manager_integration_state.dart';
 import 'autonomous_database_secrets_manager_integration_timeouts.dart';
@@ -135,16 +136,21 @@ import 'autonomous_database_secrets_manager_integration_timeouts.dart';
 /// ```sh
 /// $ pulumi import aws:odb/autonomousDatabaseSecretsManagerIntegration:AutonomousDatabaseSecretsManagerIntegration example us-east-1
 /// ```
-class AutonomousDatabaseSecretsManagerIntegration extends pulumi.CustomResource {
+class AutonomousDatabaseSecretsManagerIntegration
+    extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the Oracle-managed service role that assumes the customer-managed IAM role.
   late final pulumi.Output<String> roleArn;
+
   /// Current lifecycle status of the service role.
   late final pulumi.Output<String> status;
+
   /// Additional lifecycle-status information, if available.
   late final pulumi.Output<String> statusReason;
-  late final pulumi.Output<AutonomousDatabaseSecretsManagerIntegrationTimeouts?> timeouts;
+  late final pulumi.Output<AutonomousDatabaseSecretsManagerIntegrationTimeouts?>
+  timeouts;
 
   /// Creates a new [AutonomousDatabaseSecretsManagerIntegration].
   /// [name] The Pulumi resource name.
@@ -155,16 +161,23 @@ class AutonomousDatabaseSecretsManagerIntegration extends pulumi.CustomResource 
     AutonomousDatabaseSecretsManagerIntegrationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:odb/autonomousDatabaseSecretsManagerIntegration:AutonomousDatabaseSecretsManagerIntegration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:odb/autonomousDatabaseSecretsManagerIntegration:AutonomousDatabaseSecretsManagerIntegration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    timeouts = registerOutput<AutonomousDatabaseSecretsManagerIntegrationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseSecretsManagerIntegrationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts =
+        registerOutput<AutonomousDatabaseSecretsManagerIntegrationTimeouts?>(
+          'timeouts',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseSecretsManagerIntegrationTimeouts.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [AutonomousDatabaseSecretsManagerIntegration] resource's state with the given [name] and [id].
@@ -186,16 +199,23 @@ class AutonomousDatabaseSecretsManagerIntegration extends pulumi.CustomResource 
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:odb/autonomousDatabaseSecretsManagerIntegration:AutonomousDatabaseSecretsManagerIntegration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:odb/autonomousDatabaseSecretsManagerIntegration:AutonomousDatabaseSecretsManagerIntegration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    timeouts = registerOutput<AutonomousDatabaseSecretsManagerIntegrationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseSecretsManagerIntegrationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts =
+        registerOutput<AutonomousDatabaseSecretsManagerIntegrationTimeouts?>(
+          'timeouts',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseSecretsManagerIntegrationTimeouts.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [AutonomousDatabaseSecretsManagerIntegration] resource.
@@ -211,6 +231,13 @@ class AutonomousDatabaseSecretsManagerIntegration extends pulumi.CustomResource 
     roleArn = registerOutput<String>('roleArn');
     status = registerOutput<String>('status');
     statusReason = registerOutput<String>('statusReason');
-    timeouts = registerOutput<AutonomousDatabaseSecretsManagerIntegrationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AutonomousDatabaseSecretsManagerIntegrationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts =
+        registerOutput<AutonomousDatabaseSecretsManagerIntegrationTimeouts?>(
+          'timeouts',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AutonomousDatabaseSecretsManagerIntegrationTimeouts.fromMap,
+          ),
+        );
   }
 }

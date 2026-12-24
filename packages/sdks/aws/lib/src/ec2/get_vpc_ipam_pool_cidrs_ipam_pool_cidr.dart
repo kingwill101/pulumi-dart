@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVpcIpamPoolCidrsIpamPoolCidr {
+class const GetVpcIpamPoolCidrsIpamPoolCidr({
   /// Network CIDR.
-  final pulumi.Input<String> cidr;
+  required final pulumi.Input<String> cidr,
+
   /// Provisioning state of that CIDR.
-  final pulumi.Input<String> state;
-
-  /// Creates a new [GetVpcIpamPoolCidrsIpamPoolCidr].
-  /// [cidr] Network CIDR.
-  /// [state] Provisioning state of that CIDR.
-  const GetVpcIpamPoolCidrsIpamPoolCidr({
-    required this.cidr,
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cidr': cidr,
-      'state': state,
-    };
+    return <String, dynamic>{'cidr': cidr, 'state': state};
   }
 
-  factory GetVpcIpamPoolCidrsIpamPoolCidr.fromMap(Map<String, dynamic> map) {
-    return GetVpcIpamPoolCidrsIpamPoolCidr(
-      cidr: pulumi.Input.fromValue(map['cidr'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidr: pulumi.decodeInput(map['cidr'], pulumi.decodeString),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
     );
   }
 }

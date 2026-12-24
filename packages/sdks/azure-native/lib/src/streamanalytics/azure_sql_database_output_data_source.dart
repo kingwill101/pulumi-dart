@@ -3,49 +3,35 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes an Azure SQL database output data source.
-class AzureSqlDatabaseOutputDataSource {
+class const AzureSqlDatabaseOutputDataSource({
   /// Authentication Mode.
-  final pulumi.Input<dynamic>? authenticationMode;
+  final pulumi.Input<dynamic>? authenticationMode,
+
   /// The name of the Azure SQL database. Required on PUT (CreateOrReplace) requests.
-  final pulumi.Input<String?>? database;
+  final pulumi.Input<String?>? database,
+
   /// Max Batch count for write to Sql database, the default value is 10,000. Optional on PUT requests.
-  final pulumi.Input<double?>? maxBatchCount;
+  final pulumi.Input<double?>? maxBatchCount,
+
   /// Max Writer count, currently only 1(single writer) and 0(based on query partition) are available. Optional on PUT requests.
-  final pulumi.Input<double?>? maxWriterCount;
+  final pulumi.Input<double?>? maxWriterCount,
+
   /// The password that will be used to connect to the Azure SQL database. Required on PUT (CreateOrReplace) requests.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// The name of the SQL server containing the Azure SQL database. Required on PUT (CreateOrReplace) requests.
-  final pulumi.Input<String?>? server;
+  final pulumi.Input<String?>? server,
+
   /// The name of the table in the Azure SQL database. Required on PUT (CreateOrReplace) requests.
-  final pulumi.Input<String?>? table;
+  final pulumi.Input<String?>? table,
+
   /// Indicates the type of data source output will be written to. Required on PUT (CreateOrReplace) requests.
   /// Expected value is 'Microsoft.Sql/Server/Database'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The user name that will be used to connect to the Azure SQL database. Required on PUT (CreateOrReplace) requests.
-  final pulumi.Input<String?>? user;
-
-  /// Creates a new [AzureSqlDatabaseOutputDataSource].
-  /// [authenticationMode] Authentication Mode.
-  /// [database] The name of the Azure SQL database. Required on PUT (CreateOrReplace) requests.
-  /// [maxBatchCount] Max Batch count for write to Sql database, the default value is 10,000. Optional on PUT requests.
-  /// [maxWriterCount] Max Writer count, currently only 1(single writer) and 0(based on query partition) are available. Optional on PUT requests.
-  /// [password] The password that will be used to connect to the Azure SQL database. Required on PUT (CreateOrReplace) requests.
-  /// [server] The name of the SQL server containing the Azure SQL database. Required on PUT (CreateOrReplace) requests.
-  /// [table] The name of the table in the Azure SQL database. Required on PUT (CreateOrReplace) requests.
-  /// [type] Indicates the type of data source output will be written to. Required on PUT (CreateOrReplace) requests.
-  /// [user] The user name that will be used to connect to the Azure SQL database. Required on PUT (CreateOrReplace) requests.
-  const AzureSqlDatabaseOutputDataSource({
-    this.authenticationMode,
-    this.database,
-    this.maxBatchCount,
-    this.maxWriterCount,
-    this.password,
-    this.server,
-    this.table,
-    required this.type,
-    this.user,
-  });
-
+  final pulumi.Input<String?>? user,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationMode': ?authenticationMode,
@@ -60,17 +46,32 @@ class AzureSqlDatabaseOutputDataSource {
     };
   }
 
-  factory AzureSqlDatabaseOutputDataSource.fromMap(Map<String, dynamic> map) {
-    return AzureSqlDatabaseOutputDataSource(
-      authenticationMode: (() { final guardedValue = map['authenticationMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      database: (() { final guardedValue = map['database']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxBatchCount: (() { final guardedValue = map['maxBatchCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      maxWriterCount: (() { final guardedValue = map['maxWriterCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      server: (() { final guardedValue = map['server']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      table: (() { final guardedValue = map['table']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      user: (() { final guardedValue = map['user']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationMode: pulumi.decodeOptionalInput(
+        map['authenticationMode'],
+        (value) => value,
+      ),
+      database: pulumi.decodeOptionalInput(
+        map['database'],
+        pulumi.decodeString,
+      ),
+      maxBatchCount: pulumi.decodeOptionalInput(
+        map['maxBatchCount'],
+        pulumi.decodeNumber,
+      ),
+      maxWriterCount: pulumi.decodeOptionalInput(
+        map['maxWriterCount'],
+        pulumi.decodeNumber,
+      ),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      server: pulumi.decodeOptionalInput(map['server'], pulumi.decodeString),
+      table: pulumi.decodeOptionalInput(map['table'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      user: pulumi.decodeOptionalInput(map['user'], pulumi.decodeString),
     );
   }
 }

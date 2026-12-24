@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBrokerListener.
 /// {@endtemplate}
 /// {@macro pulumi_iotoperations_get_broker_listener_args_doc}
-class GetBrokerListenerArgs {
+class const GetBrokerListenerArgs({
   /// Name of broker.
-  final pulumi.Input<String> brokerName;
+  required final pulumi.Input<String> brokerName,
+
   /// Name of instance.
-  final pulumi.Input<String> instanceName;
+  required final pulumi.Input<String> instanceName,
+
   /// Name of Instance broker listener resource
-  final pulumi.Input<String> listenerName;
+  required final pulumi.Input<String> listenerName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetBrokerListenerArgs].
-  /// [brokerName] Name of broker.
-  /// [instanceName] Name of instance.
-  /// [listenerName] Name of Instance broker listener resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetBrokerListenerArgs({
-    required this.brokerName,
-    required this.instanceName,
-    required this.listenerName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'brokerName': brokerName,
@@ -37,12 +28,21 @@ class GetBrokerListenerArgs {
     };
   }
 
-  factory GetBrokerListenerArgs.fromMap(Map<String, dynamic> map) {
-    return GetBrokerListenerArgs(
-      brokerName: pulumi.Input.fromValue(map['brokerName'] as String),
-      instanceName: pulumi.Input.fromValue(map['instanceName'] as String),
-      listenerName: pulumi.Input.fromValue(map['listenerName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      brokerName: pulumi.decodeInput(map['brokerName'], pulumi.decodeString),
+      instanceName: pulumi.decodeInput(
+        map['instanceName'],
+        pulumi.decodeString,
+      ),
+      listenerName: pulumi.decodeInput(
+        map['listenerName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

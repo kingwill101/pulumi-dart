@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDedicatedInferenceAcceleratorsAccelerator {
+class const GetDedicatedInferenceAcceleratorsAccelerator({
   /// The date and time when the accelerator was created.
-  final pulumi.Input<String> createdAt;
+  required final pulumi.Input<String> createdAt,
+
   /// The unique ID of the accelerator.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The name of the accelerator.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The slug identifier for the accelerator type.
-  final pulumi.Input<String> slug;
+  required final pulumi.Input<String> slug,
+
   /// The current status of the accelerator.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [GetDedicatedInferenceAcceleratorsAccelerator].
-  /// [createdAt] The date and time when the accelerator was created.
-  /// [id] The unique ID of the accelerator.
-  /// [name] The name of the accelerator.
-  /// [slug] The slug identifier for the accelerator type.
-  /// [status] The current status of the accelerator.
-  const GetDedicatedInferenceAcceleratorsAccelerator({
-    required this.createdAt,
-    required this.id,
-    required this.name,
-    required this.slug,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': createdAt,
@@ -38,13 +28,13 @@ class GetDedicatedInferenceAcceleratorsAccelerator {
     };
   }
 
-  factory GetDedicatedInferenceAcceleratorsAccelerator.fromMap(Map<String, dynamic> map) {
-    return GetDedicatedInferenceAcceleratorsAccelerator(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      slug: pulumi.Input.fromValue(map['slug'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      slug: pulumi.decodeInput(map['slug'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pipeline_stream_args.dart';
 import 'pipeline_stream_format.dart';
 import 'pipeline_stream_http.dart';
@@ -333,16 +334,21 @@ class PipelineStream extends pulumi.CustomResource {
   /// Specifies the public ID of the account.
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<String> createdAt;
+
   /// Indicates the endpoint URL of this stream.
   late final pulumi.Output<String> endpoint;
+
   /// Defines the data format of the events.
   late final pulumi.Output<PipelineStreamFormat?> format;
   late final pulumi.Output<PipelineStreamHttp> http;
   late final pulumi.Output<String> modifiedAt;
+
   /// Specifies the name of the Stream.
   late final pulumi.Output<String> name;
+
   /// Defines the schema of the events in the data stream.
   late final pulumi.Output<PipelineStreamSchema?> schema;
+
   /// Indicates the current version of this stream.
   late final pulumi.Output<int> version;
   late final pulumi.Output<PipelineStreamWorkerBinding> workerBinding;
@@ -356,21 +362,37 @@ class PipelineStream extends pulumi.CustomResource {
     PipelineStreamArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/pipelineStream:PipelineStream',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/pipelineStream:PipelineStream',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     endpoint = registerOutput<String>('endpoint');
-    format = registerOutput<PipelineStreamFormat?>('format', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineStreamFormat.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    http = registerOutput<PipelineStreamHttp>('http', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineStreamHttp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    format = registerOutput<PipelineStreamFormat?>(
+      'format',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineStreamFormat.fromMap),
+    );
+    http = registerOutput<PipelineStreamHttp>(
+      'http',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineStreamHttp.fromMap),
+    );
     modifiedAt = registerOutput<String>('modifiedAt');
     this.name = registerOutput<String>('name');
-    schema = registerOutput<PipelineStreamSchema?>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineStreamSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schema = registerOutput<PipelineStreamSchema?>(
+      'schema',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineStreamSchema.fromMap),
+    );
     version = registerOutput<int>('version');
-    workerBinding = registerOutput<PipelineStreamWorkerBinding>('workerBinding', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineStreamWorkerBinding.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workerBinding = registerOutput<PipelineStreamWorkerBinding>(
+      'workerBinding',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineStreamWorkerBinding.fromMap),
+    );
   }
 
   /// Gets an existing [PipelineStream] resource's state with the given [name] and [id].
@@ -392,21 +414,37 @@ class PipelineStream extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/pipelineStream:PipelineStream',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/pipelineStream:PipelineStream',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     endpoint = registerOutput<String>('endpoint');
-    format = registerOutput<PipelineStreamFormat?>('format', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineStreamFormat.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    http = registerOutput<PipelineStreamHttp>('http', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineStreamHttp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    format = registerOutput<PipelineStreamFormat?>(
+      'format',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineStreamFormat.fromMap),
+    );
+    http = registerOutput<PipelineStreamHttp>(
+      'http',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineStreamHttp.fromMap),
+    );
     modifiedAt = registerOutput<String>('modifiedAt');
     this.name = registerOutput<String>('name');
-    schema = registerOutput<PipelineStreamSchema?>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineStreamSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schema = registerOutput<PipelineStreamSchema?>(
+      'schema',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineStreamSchema.fromMap),
+    );
     version = registerOutput<int>('version');
-    workerBinding = registerOutput<PipelineStreamWorkerBinding>('workerBinding', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineStreamWorkerBinding.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workerBinding = registerOutput<PipelineStreamWorkerBinding>(
+      'workerBinding',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineStreamWorkerBinding.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [PipelineStream] resource.
@@ -421,12 +459,28 @@ class PipelineStream extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
     endpoint = registerOutput<String>('endpoint');
-    format = registerOutput<PipelineStreamFormat?>('format', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineStreamFormat.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    http = registerOutput<PipelineStreamHttp>('http', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineStreamHttp.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    format = registerOutput<PipelineStreamFormat?>(
+      'format',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineStreamFormat.fromMap),
+    );
+    http = registerOutput<PipelineStreamHttp>(
+      'http',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineStreamHttp.fromMap),
+    );
     modifiedAt = registerOutput<String>('modifiedAt');
-    this.name = registerOutput<String>('name');
-    schema = registerOutput<PipelineStreamSchema?>('schema', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineStreamSchema.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    schema = registerOutput<PipelineStreamSchema?>(
+      'schema',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineStreamSchema.fromMap),
+    );
     version = registerOutput<int>('version');
-    workerBinding = registerOutput<PipelineStreamWorkerBinding>('workerBinding', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineStreamWorkerBinding.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workerBinding = registerOutput<PipelineStreamWorkerBinding>(
+      'workerBinding',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineStreamWorkerBinding.fromMap),
+    );
   }
 }

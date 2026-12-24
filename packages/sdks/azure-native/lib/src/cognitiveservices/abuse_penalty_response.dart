@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The abuse penalty.
-class AbusePenaltyResponse {
+class const AbusePenaltyResponse({
   /// The action of AbusePenalty.
-  final pulumi.Input<String?>? action;
+  final pulumi.Input<String?>? action,
+
   /// The datetime of expiration of the AbusePenalty.
-  final pulumi.Input<String?>? expiration;
+  final pulumi.Input<String?>? expiration,
+
   /// The percentage of rate limit.
-  final pulumi.Input<double?>? rateLimitPercentage;
-
-  /// Creates a new [AbusePenaltyResponse].
-  /// [action] The action of AbusePenalty.
-  /// [expiration] The datetime of expiration of the AbusePenalty.
-  /// [rateLimitPercentage] The percentage of rate limit.
-  const AbusePenaltyResponse({
-    this.action,
-    this.expiration,
-    this.rateLimitPercentage,
-  });
-
+  final pulumi.Input<double?>? rateLimitPercentage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action,
@@ -29,11 +21,17 @@ class AbusePenaltyResponse {
     };
   }
 
-  factory AbusePenaltyResponse.fromMap(Map<String, dynamic> map) {
-    return AbusePenaltyResponse(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expiration: (() { final guardedValue = map['expiration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rateLimitPercentage: (() { final guardedValue = map['rateLimitPercentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], pulumi.decodeString),
+      expiration: pulumi.decodeOptionalInput(
+        map['expiration'],
+        pulumi.decodeString,
+      ),
+      rateLimitPercentage: pulumi.decodeOptionalInput(
+        map['rateLimitPercentage'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

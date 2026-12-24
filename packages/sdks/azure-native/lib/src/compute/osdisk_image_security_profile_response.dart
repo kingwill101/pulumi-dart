@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains security profile for an OS disk image.
-class OSDiskImageSecurityProfileResponse {
+class const OSDiskImageSecurityProfileResponse({
   /// confidential VM encryption types
-  final pulumi.Input<String?>? confidentialVMEncryptionType;
+  final pulumi.Input<String?>? confidentialVMEncryptionType,
+
   /// secure VM disk encryption set id
-  final pulumi.Input<String?>? secureVMDiskEncryptionSetId;
-
-  /// Creates a new [OSDiskImageSecurityProfileResponse].
-  /// [confidentialVMEncryptionType] confidential VM encryption types
-  /// [secureVMDiskEncryptionSetId] secure VM disk encryption set id
-  const OSDiskImageSecurityProfileResponse({
-    this.confidentialVMEncryptionType,
-    this.secureVMDiskEncryptionSetId,
-  });
-
+  final pulumi.Input<String?>? secureVMDiskEncryptionSetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'confidentialVMEncryptionType': ?confidentialVMEncryptionType,
@@ -24,10 +17,16 @@ class OSDiskImageSecurityProfileResponse {
     };
   }
 
-  factory OSDiskImageSecurityProfileResponse.fromMap(Map<String, dynamic> map) {
-    return OSDiskImageSecurityProfileResponse(
-      confidentialVMEncryptionType: (() { final guardedValue = map['confidentialVMEncryptionType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secureVMDiskEncryptionSetId: (() { final guardedValue = map['secureVMDiskEncryptionSetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      confidentialVMEncryptionType: pulumi.decodeOptionalInput(
+        map['confidentialVMEncryptionType'],
+        pulumi.decodeString,
+      ),
+      secureVMDiskEncryptionSetId: pulumi.decodeOptionalInput(
+        map['secureVMDiskEncryptionSetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

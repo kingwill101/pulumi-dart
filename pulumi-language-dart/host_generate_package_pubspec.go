@@ -86,6 +86,7 @@ func updateExistingGeneratedPubspec(path string, generated codegen.PubSpec) erro
 		return fmt.Errorf("failed to parse existing pubspec.yaml: %w", err)
 	}
 	mutated := applyGeneratedPulumiDependency(existing, &generated)
+	mutated = applyGeneratedSDKFloor(existing, &generated) || mutated
 	mutated = applyLocalPathPublishPolicy(existing) || mutated
 	missing := missingRequiredDependencies(existing, generated.Dependencies)
 	if len(missing) > 0 && !shouldUpdateExistingPubspec() {

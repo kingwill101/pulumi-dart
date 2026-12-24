@@ -1,55 +1,41 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_workers_custom_domains_result.dart';
 
 /// Result data returned by getWorkersCustomDomains.
-class GetWorkersCustomDomainsInvokeResult {
+class const GetWorkersCustomDomainsInvokeResult({
   /// Identifier.
-  final String? accountId;
+  final String? accountId,
+
   /// Whether the configured hostname is routable for the domain.
-  final bool? enabled;
+  final bool? enabled,
+
   /// Worker environment associated with the domain.
-  final String? environment;
+  final String? environment,
+
   /// Hostname of the domain.
-  final String? hostname;
+  final String? hostname,
+
   /// Max items to fetch, default: 1000
-  final int? maxItems;
+  final int? maxItems,
+
   /// Whether previews are routable for the domain.
-  final bool? previewsEnabled;
+  final bool? previewsEnabled,
+
   /// The items returned by the data source
-  final List<GetWorkersCustomDomainsResult>? results;
+  final List<GetWorkersCustomDomainsResult>? results,
+
   /// Name of the Worker associated with the domain.
-  final String? service;
+  final String? service,
+
   /// ID of the zone containing the domain hostname.
-  final String? zoneId;
+  final String? zoneId,
+
   /// Name of the zone containing the domain hostname.
-  final String? zoneName;
-
-  /// Creates a new [GetWorkersCustomDomainsInvokeResult].
-  /// [accountId] Identifier.
-  /// [enabled] Whether the configured hostname is routable for the domain.
-  /// [environment] Worker environment associated with the domain.
-  /// [hostname] Hostname of the domain.
-  /// [maxItems] Max items to fetch, default: 1000
-  /// [previewsEnabled] Whether previews are routable for the domain.
-  /// [results] The items returned by the data source
-  /// [service] Name of the Worker associated with the domain.
-  /// [zoneId] ID of the zone containing the domain hostname.
-  /// [zoneName] Name of the zone containing the domain hostname.
-  const GetWorkersCustomDomainsInvokeResult({
-    this.accountId,
-    this.enabled,
-    this.environment,
-    this.hostname,
-    this.maxItems,
-    this.previewsEnabled,
-    this.results,
-    this.service,
-    this.zoneId,
-    this.zoneName,
-  });
-
+  final String? zoneName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -58,25 +44,44 @@ class GetWorkersCustomDomainsInvokeResult {
       'hostname': ?hostname,
       'maxItems': ?maxItems,
       'previewsEnabled': ?previewsEnabled,
-      'results': ?(() { final guardedValue = results; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetWorkersCustomDomainsResult, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'results': ?switch (results) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetWorkersCustomDomainsResult,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'service': ?service,
       'zoneId': ?zoneId,
       'zoneName': ?zoneName,
     };
   }
 
-  factory GetWorkersCustomDomainsInvokeResult.fromMap(Map<String, dynamic> map) {
-    return GetWorkersCustomDomainsInvokeResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      environment: (() { final guardedValue = map['environment']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      hostname: (() { final guardedValue = map['hostname']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      maxItems: (() { final guardedValue = map['maxItems']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      previewsEnabled: (() { final guardedValue = map['previewsEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      results: (() { final guardedValue = map['results']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetWorkersCustomDomainsResult>(guardedValue, (value) => GetWorkersCustomDomainsResult.fromMap((value as Map).cast<String, dynamic>())); })(),
-      service: (() { final guardedValue = map['service']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneName: (() { final guardedValue = map['zoneName']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      enabled: pulumi.decodeOptional(map['enabled'], pulumi.decodeBool),
+      environment: pulumi.decodeOptional(
+        map['environment'],
+        pulumi.decodeString,
+      ),
+      hostname: pulumi.decodeOptional(map['hostname'], pulumi.decodeString),
+      maxItems: pulumi.decodeOptional(map['maxItems'], pulumi.decodeInt),
+      previewsEnabled: pulumi.decodeOptional(
+        map['previewsEnabled'],
+        pulumi.decodeBool,
+      ),
+      results: pulumi.decodeOptional(
+        map['results'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetWorkersCustomDomainsResult.fromMap,
+        ),
+      ),
+      service: pulumi.decodeOptional(map['service'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
+      zoneName: pulumi.decodeOptional(map['zoneName'], pulumi.decodeString),
     );
   }
 }

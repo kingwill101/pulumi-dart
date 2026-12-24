@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration settings of the checks that should be made while validating the JWT Claims.
-class JwtClaimChecks {
+class const JwtClaimChecks({
   /// The list of the allowed client applications.
-  final pulumi.Input<List<String>?>? allowedClientApplications;
+  final pulumi.Input<List<String>?>? allowedClientApplications,
+
   /// The list of the allowed groups.
-  final pulumi.Input<List<String>?>? allowedGroups;
-
-  /// Creates a new [JwtClaimChecks].
-  /// [allowedClientApplications] The list of the allowed client applications.
-  /// [allowedGroups] The list of the allowed groups.
-  const JwtClaimChecks({
-    this.allowedClientApplications,
-    this.allowedGroups,
-  });
-
+  final pulumi.Input<List<String>?>? allowedGroups,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedClientApplications': ?allowedClientApplications,
@@ -24,10 +17,16 @@ class JwtClaimChecks {
     };
   }
 
-  factory JwtClaimChecks.fromMap(Map<String, dynamic> map) {
-    return JwtClaimChecks(
-      allowedClientApplications: (() { final guardedValue = map['allowedClientApplications']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      allowedGroups: (() { final guardedValue = map['allowedGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedClientApplications: pulumi.decodeOptionalInput(
+        map['allowedClientApplications'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      allowedGroups: pulumi.decodeOptionalInput(
+        map['allowedGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

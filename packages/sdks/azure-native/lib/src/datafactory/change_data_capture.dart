@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'change_data_capture_args.dart';
 import 'change_data_capture_folder_response.dart';
 import 'mapper_policy_response.dart';
@@ -9055,26 +9056,39 @@ import 'system_data_response.dart';
 class ChangeDataCapture extends pulumi.CustomResource {
   /// A boolean to determine if the vnet configuration needs to be overwritten.
   late final pulumi.Output<bool?> allowVNetOverride;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The description of the change data capture.
   late final pulumi.Output<String?> description;
+
   /// "If etag is provided in the response body, it may also be provided as a header per the normal etag convention.  Entity tags are used for comparing two or more entities from the same requested resource. HTTP/1.1 uses entity tags in the etag (section 14.19), If-Match (section 14.24), If-None-Match (section 14.26), and If-Range (section 14.27) header fields.")
   late final pulumi.Output<String> etag;
+
   /// The folder that this CDC is in. If not specified, CDC will appear at the root level.
   late final pulumi.Output<ChangeDataCaptureFolderResponse?> folder;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// CDC policy
   late final pulumi.Output<MapperPolicyResponse> policy;
+
   /// List of sources connections that can be used as sources in the CDC.
-  late final pulumi.Output<List<MapperSourceConnectionsInfoResponse>> sourceConnectionsInfo;
+  late final pulumi.Output<List<MapperSourceConnectionsInfoResponse>>
+  sourceConnectionsInfo;
+
   /// Status of the CDC as to if it is running or stopped.
   late final pulumi.Output<String?> status;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// List of target connections that can be used as sources in the CDC.
-  late final pulumi.Output<List<MapperTargetConnectionsInfoResponse>> targetConnectionsInfo;
+  late final pulumi.Output<List<MapperTargetConnectionsInfoResponse>>
+  targetConnectionsInfo;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -9087,22 +9101,56 @@ class ChangeDataCapture extends pulumi.CustomResource {
     ChangeDataCaptureArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:datafactory:ChangeDataCapture',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:datafactory:ChangeDataCapture',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowVNetOverride = registerOutput<bool?>('allowVNetOverride');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
     etag = registerOutput<String>('etag');
-    folder = registerOutput<ChangeDataCaptureFolderResponse?>('folder', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChangeDataCaptureFolderResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    folder = registerOutput<ChangeDataCaptureFolderResponse?>(
+      'folder',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ChangeDataCaptureFolderResponse.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    policy = registerOutput<MapperPolicyResponse>('policy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MapperPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sourceConnectionsInfo = registerOutput<List<MapperSourceConnectionsInfoResponse>>('sourceConnectionsInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MapperSourceConnectionsInfoResponse>(guardedValue, (value) => MapperSourceConnectionsInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    policy = registerOutput<MapperPolicyResponse>(
+      'policy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MapperPolicyResponse.fromMap),
+    );
+    sourceConnectionsInfo =
+        registerOutput<List<MapperSourceConnectionsInfoResponse>>(
+          'sourceConnectionsInfo',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MapperSourceConnectionsInfoResponse.fromMap,
+            ),
+          ),
+        );
     status = registerOutput<String?>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetConnectionsInfo = registerOutput<List<MapperTargetConnectionsInfoResponse>>('targetConnectionsInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MapperTargetConnectionsInfoResponse>(guardedValue, (value) => MapperTargetConnectionsInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    targetConnectionsInfo =
+        registerOutput<List<MapperTargetConnectionsInfoResponse>>(
+          'targetConnectionsInfo',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MapperTargetConnectionsInfoResponse.fromMap,
+            ),
+          ),
+        );
     type = registerOutput<String>('type');
   }
 
@@ -9119,13 +9167,47 @@ class ChangeDataCapture extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     description = registerOutput<String?>('description');
     etag = registerOutput<String>('etag');
-    folder = registerOutput<ChangeDataCaptureFolderResponse?>('folder', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChangeDataCaptureFolderResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    policy = registerOutput<MapperPolicyResponse>('policy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MapperPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sourceConnectionsInfo = registerOutput<List<MapperSourceConnectionsInfoResponse>>('sourceConnectionsInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MapperSourceConnectionsInfoResponse>(guardedValue, (value) => MapperSourceConnectionsInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    folder = registerOutput<ChangeDataCaptureFolderResponse?>(
+      'folder',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ChangeDataCaptureFolderResponse.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    policy = registerOutput<MapperPolicyResponse>(
+      'policy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MapperPolicyResponse.fromMap),
+    );
+    sourceConnectionsInfo =
+        registerOutput<List<MapperSourceConnectionsInfoResponse>>(
+          'sourceConnectionsInfo',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MapperSourceConnectionsInfoResponse.fromMap,
+            ),
+          ),
+        );
     status = registerOutput<String?>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    targetConnectionsInfo = registerOutput<List<MapperTargetConnectionsInfoResponse>>('targetConnectionsInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MapperTargetConnectionsInfoResponse>(guardedValue, (value) => MapperTargetConnectionsInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    targetConnectionsInfo =
+        registerOutput<List<MapperTargetConnectionsInfoResponse>>(
+          'targetConnectionsInfo',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MapperTargetConnectionsInfoResponse.fromMap,
+            ),
+          ),
+        );
     type = registerOutput<String>('type');
   }
 }

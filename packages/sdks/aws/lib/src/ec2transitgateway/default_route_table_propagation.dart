@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'default_route_table_propagation_args.dart';
 import 'default_route_table_propagation_state.dart';
 import 'default_route_table_propagation_timeouts.dart';
@@ -120,11 +121,14 @@ import 'default_route_table_propagation_timeouts.dart';
 /// ```
 class DefaultRouteTablePropagation extends pulumi.CustomResource {
   late final pulumi.Output<String> originalDefaultRouteTableId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<DefaultRouteTablePropagationTimeouts?> timeouts;
+
   /// ID of the Transit Gateway to change the default association route table on.
   late final pulumi.Output<String> transitGatewayId;
+
   /// ID of the Transit Gateway Route Table to be made the default association route table.
   late final pulumi.Output<String> transitGatewayRouteTableId;
 
@@ -137,16 +141,26 @@ class DefaultRouteTablePropagation extends pulumi.CustomResource {
     DefaultRouteTablePropagationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2transitgateway/defaultRouteTablePropagation:DefaultRouteTablePropagation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    originalDefaultRouteTableId = registerOutput<String>('originalDefaultRouteTableId');
+         'aws:ec2transitgateway/defaultRouteTablePropagation:DefaultRouteTablePropagation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    originalDefaultRouteTableId = registerOutput<String>(
+      'originalDefaultRouteTableId',
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<DefaultRouteTablePropagationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DefaultRouteTablePropagationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<DefaultRouteTablePropagationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DefaultRouteTablePropagationTimeouts.fromMap,
+      ),
+    );
     transitGatewayId = registerOutput<String>('transitGatewayId');
-    transitGatewayRouteTableId = registerOutput<String>('transitGatewayRouteTableId');
+    transitGatewayRouteTableId = registerOutput<String>(
+      'transitGatewayRouteTableId',
+    );
   }
 
   /// Gets an existing [DefaultRouteTablePropagation] resource's state with the given [name] and [id].
@@ -168,16 +182,26 @@ class DefaultRouteTablePropagation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2transitgateway/defaultRouteTablePropagation:DefaultRouteTablePropagation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    originalDefaultRouteTableId = registerOutput<String>('originalDefaultRouteTableId');
+         'aws:ec2transitgateway/defaultRouteTablePropagation:DefaultRouteTablePropagation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    originalDefaultRouteTableId = registerOutput<String>(
+      'originalDefaultRouteTableId',
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<DefaultRouteTablePropagationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DefaultRouteTablePropagationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<DefaultRouteTablePropagationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DefaultRouteTablePropagationTimeouts.fromMap,
+      ),
+    );
     transitGatewayId = registerOutput<String>('transitGatewayId');
-    transitGatewayRouteTableId = registerOutput<String>('transitGatewayRouteTableId');
+    transitGatewayRouteTableId = registerOutput<String>(
+      'transitGatewayRouteTableId',
+    );
   }
 
   /// Creates a typed reference to an existing [DefaultRouteTablePropagation] resource.
@@ -189,10 +213,20 @@ class DefaultRouteTablePropagation extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    originalDefaultRouteTableId = registerOutput<String>('originalDefaultRouteTableId');
+    originalDefaultRouteTableId = registerOutput<String>(
+      'originalDefaultRouteTableId',
+    );
     region = registerOutput<String>('region');
-    timeouts = registerOutput<DefaultRouteTablePropagationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DefaultRouteTablePropagationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<DefaultRouteTablePropagationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DefaultRouteTablePropagationTimeouts.fromMap,
+      ),
+    );
     transitGatewayId = registerOutput<String>('transitGatewayId');
-    transitGatewayRouteTableId = registerOutput<String>('transitGatewayRouteTableId');
+    transitGatewayRouteTableId = registerOutput<String>(
+      'transitGatewayRouteTableId',
+    );
   }
 }

@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum ReplicationProtectedItemOperation implements pulumi.PulumiEnum<String> {
+enum ReplicationProtectedItemOperation(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueReverseReplicate("ReverseReplicate"),
   valueCommit("Commit"),
   valuePlannedFailover("PlannedFailover"),
@@ -16,16 +17,24 @@ enum ReplicationProtectedItemOperation implements pulumi.PulumiEnum<String> {
   valueSwitchProtection("SwitchProtection"),
   valueCompleteMigration("CompleteMigration");
 
-  const ReplicationProtectedItemOperation(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ReplicationProtectedItemOperation fromValue(String value) {
-    for (final item in ReplicationProtectedItemOperation.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ReplicationProtectedItemOperation value: $value');
-  }
+  static ReplicationProtectedItemOperation fromValue(String value) =>
+      switch (value) {
+        "ReverseReplicate" => .valueReverseReplicate,
+        "Commit" => .valueCommit,
+        "PlannedFailover" => .valuePlannedFailover,
+        "UnplannedFailover" => .valueUnplannedFailover,
+        "DisableProtection" => .valueDisableProtection,
+        "TestFailover" => .valueTestFailover,
+        "TestFailoverCleanup" => .valueTestFailoverCleanup,
+        "Failback" => .valueFailback,
+        "FinalizeFailback" => .valueFinalizeFailback,
+        "CancelFailover" => .valueCancelFailover,
+        "ChangePit" => .valueChangePit,
+        "RepairReplication" => .valueRepairReplication,
+        "SwitchProtection" => .valueSwitchProtection,
+        "CompleteMigration" => .valueCompleteMigration,
+        _ => throw ArgumentError(
+          'Unknown ReplicationProtectedItemOperation value: $value',
+        ),
+      };
 }

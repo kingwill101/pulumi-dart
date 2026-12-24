@@ -9,20 +9,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class RoleAssignmentArgs {
   /// The conditions on the role assignment. This limits the resources it can be assigned to. e.g.: @Resource[Microsoft.Storage/storageAccounts/blobServices/containers:ContainerName] StringEqualsIgnoreCase 'foo_storage_container'
   final pulumi.Input<String?>? condition;
+
   /// Version of the condition. Currently the only accepted value is '2.0'
   final pulumi.Input<String?>? conditionVersion;
+
   /// Id of the delegated managed identity resource
   final pulumi.Input<String?>? delegatedManagedIdentityResourceId;
+
   /// Description of role assignment
   final pulumi.Input<String?>? description;
+
   /// The principal ID.
   final pulumi.Input<String> principalId;
+
   /// The principal type of the assigned principal ID.
   final pulumi.Input<dynamic>? principalType;
+
   /// The name of the role assignment. It can be any valid GUID.
   final pulumi.Input<String?>? roleAssignmentName;
+
   /// The role definition ID.
   final pulumi.Input<String> roleDefinitionId;
+
   /// The fully qualified Azure Resource manager identifier of the resource.
   final pulumi.Input<String> scope;
 
@@ -36,7 +44,7 @@ class RoleAssignmentArgs {
   /// [roleAssignmentName] The name of the role assignment. It can be any valid GUID.
   /// [roleDefinitionId] The role definition ID.
   /// [scope] The fully qualified Azure Resource manager identifier of the resource.
-  RoleAssignmentArgs({
+  new({
     this.condition,
     this.conditionVersion,
     this.delegatedManagedIdentityResourceId,
@@ -62,17 +70,38 @@ class RoleAssignmentArgs {
     };
   }
 
-  factory RoleAssignmentArgs.fromMap(Map<String, dynamic> map) {
-    return RoleAssignmentArgs(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      conditionVersion: (() { final guardedValue = map['conditionVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      delegatedManagedIdentityResourceId: (() { final guardedValue = map['delegatedManagedIdentityResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      principalType: (() { final guardedValue = map['principalType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      roleAssignmentName: (() { final guardedValue = map['roleAssignmentName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleDefinitionId: pulumi.Input.fromValue(map['roleDefinitionId'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalInput(
+        map['condition'],
+        pulumi.decodeString,
+      ),
+      conditionVersion: pulumi.decodeOptionalInput(
+        map['conditionVersion'],
+        pulumi.decodeString,
+      ),
+      delegatedManagedIdentityResourceId: pulumi.decodeOptionalInput(
+        map['delegatedManagedIdentityResourceId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      principalType: pulumi.decodeOptionalInput(
+        map['principalType'],
+        (value) => value,
+      ),
+      roleAssignmentName: pulumi.decodeOptionalInput(
+        map['roleAssignmentName'],
+        pulumi.decodeString,
+      ),
+      roleDefinitionId: pulumi.decodeInput(
+        map['roleDefinitionId'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

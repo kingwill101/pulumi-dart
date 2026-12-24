@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Column properties for TableCard.
-class GoogleCloudDialogflowV2IntentMessageColumnPropertiesResponse {
+class const GoogleCloudDialogflowV2IntentMessageColumnPropertiesResponse({
   /// Column heading.
-  final pulumi.Input<String> header;
+  required final pulumi.Input<String> header,
+
   /// Optional. Defines text alignment for all cells in this column.
-  final pulumi.Input<String> horizontalAlignment;
-
-  /// Creates a new [GoogleCloudDialogflowV2IntentMessageColumnPropertiesResponse].
-  /// [header] Column heading.
-  /// [horizontalAlignment] Optional. Defines text alignment for all cells in this column.
-  const GoogleCloudDialogflowV2IntentMessageColumnPropertiesResponse({
-    required this.header,
-    required this.horizontalAlignment,
-  });
-
+  required final pulumi.Input<String> horizontalAlignment,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'header': header,
@@ -24,10 +17,13 @@ class GoogleCloudDialogflowV2IntentMessageColumnPropertiesResponse {
     };
   }
 
-  factory GoogleCloudDialogflowV2IntentMessageColumnPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2IntentMessageColumnPropertiesResponse(
-      header: pulumi.Input.fromValue(map['header'] as String),
-      horizontalAlignment: pulumi.Input.fromValue(map['horizontalAlignment'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      header: pulumi.decodeInput(map['header'], pulumi.decodeString),
+      horizontalAlignment: pulumi.decodeInput(
+        map['horizontalAlignment'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

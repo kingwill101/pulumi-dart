@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_private_record_set_args.dart';
 import 'get_private_record_set_result.dart';
 import 'get_private_zone_args.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetPrivateRecordSetResult> getPrivateRecordSetOutput(
   GetPrivateRecordSetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:privatedns:getPrivateRecordSet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateRecordSetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:privatedns:getPrivateRecordSet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateRecordSetResult.fromMap);
 }
 
 /// Gets a Private DNS zone. Retrieves the zone properties, but not the virtual networks links or the record sets within the zone.
@@ -61,11 +64,13 @@ pulumi.Output<GetPrivateZoneResult> getPrivateZoneOutput(
   GetPrivateZoneArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:privatedns:getPrivateZone',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateZoneResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:privatedns:getPrivateZone',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateZoneResult.fromMap);
 }
 
 /// Gets a virtual network link to the specified Private DNS zone.
@@ -92,9 +97,11 @@ pulumi.Output<GetVirtualNetworkLinkResult> getVirtualNetworkLinkOutput(
   GetVirtualNetworkLinkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:privatedns:getVirtualNetworkLink',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkLinkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:privatedns:getVirtualNetworkLink',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkLinkResult.fromMap);
 }

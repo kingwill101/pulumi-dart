@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'approval_settings_response.dart';
 import 'community_args.dart';
 import 'governed_service_item_response.dart';
@@ -23,40 +24,62 @@ import 'system_data_response.dart';
 class Community extends pulumi.CustomResource {
   /// Address Space.
   late final pulumi.Output<String?> addressSpace;
+
   /// Approval requirements for various actions on the community's resources.
   late final pulumi.Output<ApprovalSettingsResponse?> approvalSettings;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Community role assignments
-  late final pulumi.Output<List<RoleAssignmentItemResponse>?> communityRoleAssignments;
+  late final pulumi.Output<List<RoleAssignmentItemResponse>?>
+  communityRoleAssignments;
+
   /// DNS Servers.
   late final pulumi.Output<List<String>?> dnsServers;
+
   /// SKU of the community's Azure Firewall (Basic, Standard, Premium). Standard is the default
   late final pulumi.Output<String?> firewallSku;
+
   /// List of services governed by a community.
-  late final pulumi.Output<List<GovernedServiceItemResponse>?> governedServiceList;
+  late final pulumi.Output<List<GovernedServiceItemResponse>?>
+  governedServiceList;
+
   /// The managed service identities assigned to this resource.
   late final pulumi.Output<ManagedServiceIdentityResponse?> identity;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// Maintenance Mode configuration.
-  late final pulumi.Output<MaintenanceModeConfigurationModelResponse?> maintenanceModeConfiguration;
+  late final pulumi.Output<MaintenanceModeConfigurationModelResponse?>
+  maintenanceModeConfiguration;
+
   /// Managed On Behalf Of Configuration.
-  late final pulumi.Output<ManagedOnBehalfOfConfigurationResponse> managedOnBehalfOfConfiguration;
+  late final pulumi.Output<ManagedOnBehalfOfConfigurationResponse>
+  managedOnBehalfOfConfiguration;
+
   /// Managed resource group name.
   late final pulumi.Output<String> managedResourceGroupName;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Policy override setting for the community. Specifies whether to apply enclave-specific policies or disable policy enforcement.
   late final pulumi.Output<String?> policyOverride;
+
   /// Provisioning State.
   late final pulumi.Output<String> provisioningState;
+
   /// List of resource ids created by communities.
   late final pulumi.Output<List<String>> resourceCollection;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -69,29 +92,94 @@ class Community extends pulumi.CustomResource {
     CommunityArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:mission:Community',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:mission:Community',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     addressSpace = registerOutput<String?>('addressSpace');
-    approvalSettings = registerOutput<ApprovalSettingsResponse?>('approvalSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApprovalSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    approvalSettings = registerOutput<ApprovalSettingsResponse?>(
+      'approvalSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApprovalSettingsResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    communityRoleAssignments = registerOutput<List<RoleAssignmentItemResponse>?>('communityRoleAssignments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoleAssignmentItemResponse>(guardedValue, (value) => RoleAssignmentItemResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    communityRoleAssignments =
+        registerOutput<List<RoleAssignmentItemResponse>?>(
+          'communityRoleAssignments',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RoleAssignmentItemResponse.fromMap,
+            ),
+          ),
+        );
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     firewallSku = registerOutput<String?>('firewallSku');
-    governedServiceList = registerOutput<List<GovernedServiceItemResponse>?>('governedServiceList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GovernedServiceItemResponse>(guardedValue, (value) => GovernedServiceItemResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    governedServiceList = registerOutput<List<GovernedServiceItemResponse>?>(
+      'governedServiceList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, GovernedServiceItemResponse.fromMap),
+      ),
+    );
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    maintenanceModeConfiguration = registerOutput<MaintenanceModeConfigurationModelResponse?>('maintenanceModeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MaintenanceModeConfigurationModelResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedOnBehalfOfConfiguration = registerOutput<ManagedOnBehalfOfConfigurationResponse>('managedOnBehalfOfConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedOnBehalfOfConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedResourceGroupName = registerOutput<String>('managedResourceGroupName');
+    maintenanceModeConfiguration =
+        registerOutput<MaintenanceModeConfigurationModelResponse?>(
+          'maintenanceModeConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MaintenanceModeConfigurationModelResponse.fromMap,
+          ),
+        );
+    managedOnBehalfOfConfiguration =
+        registerOutput<ManagedOnBehalfOfConfigurationResponse>(
+          'managedOnBehalfOfConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedOnBehalfOfConfigurationResponse.fromMap,
+          ),
+        );
+    managedResourceGroupName = registerOutput<String>(
+      'managedResourceGroupName',
+    );
     this.name = registerOutput<String>('name');
     policyOverride = registerOutput<String?>('policyOverride');
     provisioningState = registerOutput<String>('provisioningState');
-    resourceCollection = registerOutput<List<String>>('resourceCollection', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    resourceCollection = registerOutput<List<String>>(
+      'resourceCollection',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -105,23 +193,88 @@ class Community extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     addressSpace = registerOutput<String?>('addressSpace');
-    approvalSettings = registerOutput<ApprovalSettingsResponse?>('approvalSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApprovalSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    approvalSettings = registerOutput<ApprovalSettingsResponse?>(
+      'approvalSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApprovalSettingsResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    communityRoleAssignments = registerOutput<List<RoleAssignmentItemResponse>?>('communityRoleAssignments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoleAssignmentItemResponse>(guardedValue, (value) => RoleAssignmentItemResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    communityRoleAssignments =
+        registerOutput<List<RoleAssignmentItemResponse>?>(
+          'communityRoleAssignments',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RoleAssignmentItemResponse.fromMap,
+            ),
+          ),
+        );
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     firewallSku = registerOutput<String?>('firewallSku');
-    governedServiceList = registerOutput<List<GovernedServiceItemResponse>?>('governedServiceList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GovernedServiceItemResponse>(guardedValue, (value) => GovernedServiceItemResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    governedServiceList = registerOutput<List<GovernedServiceItemResponse>?>(
+      'governedServiceList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, GovernedServiceItemResponse.fromMap),
+      ),
+    );
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    maintenanceModeConfiguration = registerOutput<MaintenanceModeConfigurationModelResponse?>('maintenanceModeConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MaintenanceModeConfigurationModelResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedOnBehalfOfConfiguration = registerOutput<ManagedOnBehalfOfConfigurationResponse>('managedOnBehalfOfConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedOnBehalfOfConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    managedResourceGroupName = registerOutput<String>('managedResourceGroupName');
-    this.name = registerOutput<String>('name');
+    maintenanceModeConfiguration =
+        registerOutput<MaintenanceModeConfigurationModelResponse?>(
+          'maintenanceModeConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MaintenanceModeConfigurationModelResponse.fromMap,
+          ),
+        );
+    managedOnBehalfOfConfiguration =
+        registerOutput<ManagedOnBehalfOfConfigurationResponse>(
+          'managedOnBehalfOfConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedOnBehalfOfConfigurationResponse.fromMap,
+          ),
+        );
+    managedResourceGroupName = registerOutput<String>(
+      'managedResourceGroupName',
+    );
+    name = registerOutput<String>('name');
     policyOverride = registerOutput<String?>('policyOverride');
     provisioningState = registerOutput<String>('provisioningState');
-    resourceCollection = registerOutput<List<String>>('resourceCollection', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    resourceCollection = registerOutput<List<String>>(
+      'resourceCollection',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

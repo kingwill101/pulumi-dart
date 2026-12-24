@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Registration.
 /// {@endtemplate}
 /// {@macro pulumi_azurestack_registration_args_doc}
-class RegistrationArgs {
+class const RegistrationArgs({
   /// Location of the resource.
-  final pulumi.Input<dynamic>? location;
+  final pulumi.Input<dynamic>? location,
+
   /// Name of the Azure Stack registration.
-  final pulumi.Input<String?>? registrationName;
+  final pulumi.Input<String?>? registrationName,
+
   /// The token identifying registered Azure Stack
-  final pulumi.Input<String> registrationToken;
+  required final pulumi.Input<String> registrationToken,
+
   /// Name of the resource group.
-  final pulumi.Input<String> resourceGroup;
-
-  /// Creates a new [RegistrationArgs].
-  /// [location] Location of the resource.
-  /// [registrationName] Name of the Azure Stack registration.
-  /// [registrationToken] The token identifying registered Azure Stack
-  /// [resourceGroup] Name of the resource group.
-  const RegistrationArgs({
-    this.location,
-    this.registrationName,
-    required this.registrationToken,
-    required this.resourceGroup,
-  });
-
+  required final pulumi.Input<String> resourceGroup,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -37,12 +28,21 @@ class RegistrationArgs {
     };
   }
 
-  factory RegistrationArgs.fromMap(Map<String, dynamic> map) {
-    return RegistrationArgs(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      registrationName: (() { final guardedValue = map['registrationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registrationToken: pulumi.Input.fromValue(map['registrationToken'] as String),
-      resourceGroup: pulumi.Input.fromValue(map['resourceGroup'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(map['location'], (value) => value),
+      registrationName: pulumi.decodeOptionalInput(
+        map['registrationName'],
+        pulumi.decodeString,
+      ),
+      registrationToken: pulumi.decodeInput(
+        map['registrationToken'],
+        pulumi.decodeString,
+      ),
+      resourceGroup: pulumi.decodeInput(
+        map['resourceGroup'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

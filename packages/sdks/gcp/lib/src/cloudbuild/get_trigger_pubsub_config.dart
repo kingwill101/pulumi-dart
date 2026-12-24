@@ -2,29 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTriggerPubsubConfig {
+class const GetTriggerPubsubConfig({
   /// Service account that will make the push request.
-  final pulumi.Input<String> serviceAccountEmail;
+  required final pulumi.Input<String> serviceAccountEmail,
+
   /// Potential issues with the underlying Pub/Sub subscription configuration.
   /// Only populated on get requests.
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Output only. Name of the subscription.
-  final pulumi.Input<String> subscription;
+  required final pulumi.Input<String> subscription,
+
   /// The name of the topic from which this subscription is receiving messages.
-  final pulumi.Input<String> topic;
-
-  /// Creates a new [GetTriggerPubsubConfig].
-  /// [serviceAccountEmail] Service account that will make the push request.
-  /// [state] Potential issues with the underlying Pub/Sub subscription configuration.
-  /// [subscription] Output only. Name of the subscription.
-  /// [topic] The name of the topic from which this subscription is receiving messages.
-  const GetTriggerPubsubConfig({
-    required this.serviceAccountEmail,
-    required this.state,
-    required this.subscription,
-    required this.topic,
-  });
-
+  required final pulumi.Input<String> topic,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'serviceAccountEmail': serviceAccountEmail,
@@ -34,12 +25,18 @@ class GetTriggerPubsubConfig {
     };
   }
 
-  factory GetTriggerPubsubConfig.fromMap(Map<String, dynamic> map) {
-    return GetTriggerPubsubConfig(
-      serviceAccountEmail: pulumi.Input.fromValue(map['serviceAccountEmail'] as String),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      subscription: pulumi.Input.fromValue(map['subscription'] as String),
-      topic: pulumi.Input.fromValue(map['topic'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceAccountEmail: pulumi.decodeInput(
+        map['serviceAccountEmail'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      subscription: pulumi.decodeInput(
+        map['subscription'],
+        pulumi.decodeString,
+      ),
+      topic: pulumi.decodeInput(map['topic'], pulumi.decodeString),
     );
   }
 }

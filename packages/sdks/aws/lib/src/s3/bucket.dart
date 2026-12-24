@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_args.dart';
 import 'bucket_cors_rule.dart';
 import 'bucket_grant.dart';
@@ -384,58 +385,88 @@ import 'bucket_website.dart';
 class Bucket extends pulumi.CustomResource {
   /// Sets the accelerate configuration of an existing bucket. Can be `Enabled` or `Suspended`. Cannot be used in `cn-north-1` or `us-gov-west-1`. This provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAccelerateConfiguration` instead.
   late final pulumi.Output<String> accelerationStatus;
+
   /// [Canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl) to apply. Valid values are `private`, `public-read`, `public-read-write`, `aws-exec-read`, `authenticated-read`, and `log-delivery-write`. Defaults to `private`. Conflicts with `grant`. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAcl` instead.
   late final pulumi.Output<String> acl;
+
   /// ARN of the bucket. Will be of format `arn:aws:s3:::bucketname`.
   late final pulumi.Output<String> arn;
+
   /// Name of the bucket. If omitted, the provider will assign a random, unique name. Must be lowercase and less than or equal to 63 characters in length. A full list of bucket naming rules [may be found here](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html). The name must not be in the format `[bucketName]--[azid]--x-s3`. Use the `aws.s3.DirectoryBucket` resource to manage S3 Express buckets.
   late final pulumi.Output<String> bucket;
+
   /// Bucket domain name. Will be of format `bucketname.s3.amazonaws.com`.
   late final pulumi.Output<String> bucketDomainName;
+
   /// Namespace for the bucket. Determines bucket naming scope. Valid values: `account-regional`, `global`. Defaults to `global` (AWS).
   late final pulumi.Output<String> bucketNamespace;
+
   /// Creates a unique bucket name beginning with the specified prefix. Conflicts with `bucket`. Must be lowercase and less than or equal to 37 characters in length. A full list of bucket naming rules [may be found here](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucketnamingrules.html).
   late final pulumi.Output<String> bucketPrefix;
+
   /// AWS region this bucket resides in.
   late final pulumi.Output<String> bucketRegion;
+
   /// Bucket region-specific domain name. The bucket domain name including the region name. Please refer to the [S3 endpoints reference](https://docs.aws.amazon.com/general/latest/gr/s3.html#s3_region) for format. Note: AWS CloudFront allows specifying an S3 region-specific endpoint when creating an S3 origin. This will prevent redirect issues from CloudFront to the S3 Origin URL. For more information, see the [Virtual Hosted-Style Requests for Other Regions](https://docs.aws.amazon.com/AmazonS3/latest/userguide/VirtualHosting.html#deprecated-global-endpoint) section in the AWS S3 User Guide.
   late final pulumi.Output<String> bucketRegionalDomainName;
+
   /// Rule of [Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html). See `corsRule` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketCorsConfiguration` instead.
   late final pulumi.Output<List<BucketCorsRule>> corsRules;
+
   /// Boolean that indicates all objects (including any [locked objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html)) should be deleted from the bucket *when the bucket is destroyed* so that the bucket can be destroyed without error. These objects are *not* recoverable. This only deletes objects when the bucket is destroyed, *not* when setting this parameter to `true`. Once this parameter is set to `true`, there must be a successful `pulumi up` run before a destroy is required to update this value in the resource state. Without a successful `pulumi up` after this parameter is set, this flag will have no effect. If setting this field in the same operation that would require replacing the bucket or destroying the bucket, this flag will not work. Additionally when importing a bucket, a successful `pulumi up` is required to set this value in state before it will take effect on a destroy operation.
   late final pulumi.Output<bool?> forceDestroy;
+
   /// [ACL policy grant](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#sample-acl). See `grant` Block below for details. Conflicts with `acl`. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketAcl` instead.
   late final pulumi.Output<List<BucketGrant>> grants;
+
   /// [Route 53 Hosted Zone ID](https://docs.aws.amazon.com/general/latest/gr/rande.html#s3_website_region_endpoints) for this bucket's region.
   late final pulumi.Output<String> hostedZoneId;
+
   /// Configuration of [object lifecycle management](http://docs.aws.amazon.com/AmazonS3/latest/dev/object-lifecycle-mgmt.html). See `lifecycleRule` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketLifecycleConfiguration` instead.
   late final pulumi.Output<List<BucketLifecycleRule>> lifecycleRules;
+
   /// Configuration of [S3 bucket logging](https://docs.aws.amazon.com/AmazonS3/latest/UG/ManagingBucketLogging.html) parameters. See `logging` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketLogging` instead.
   late final pulumi.Output<BucketLogging> logging;
+
   /// Configuration of [S3 object locking](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock.html). See `objectLockConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the `objectLockEnabled` parameter and the resource `aws.s3.BucketObjectLockConfiguration` instead.
-  late final pulumi.Output<BucketObjectLockConfiguration> objectLockConfiguration;
+  late final pulumi.Output<BucketObjectLockConfiguration>
+  objectLockConfiguration;
+
   /// Whether this bucket has an Object Lock configuration enabled. Valid values are `true` or `false`. This argument is not supported in all regions or partitions.
   late final pulumi.Output<bool> objectLockEnabled;
+
   /// Valid [bucket policy](https://docs.aws.amazon.com/AmazonS3/latest/dev/example-bucket-policies.html) JSON document. Note that if the policy document is not specific enough (but still valid), this provider may view the policy as constantly changing. In this case, please make sure you use the verbose/specific version of the policy. For more information about building AWS IAM policy documents with this provider, see the AWS IAM Policy Document Guide. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketPolicy` instead.
   late final pulumi.Output<String> policy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration of [replication configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/crr.html). See `replicationConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketReplicationConfig` instead.
-  late final pulumi.Output<BucketReplicationConfiguration> replicationConfiguration;
+  late final pulumi.Output<BucketReplicationConfiguration>
+  replicationConfiguration;
+
   /// Who should bear the cost of Amazon S3 data transfer. Can be either `BucketOwner` or `Requester`. By default, the owner of the S3 bucket would incur the costs of any data transfer. See [Requester Pays Buckets](http://docs.aws.amazon.com/AmazonS3/latest/dev/RequesterPaysBuckets.html) developer guide for more information. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketRequestPaymentConfiguration` instead.
   late final pulumi.Output<String> requestPayer;
+
   /// Configuration of [server-side encryption configuration](http://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-encryption.html). See `serverSideEncryptionConfiguration` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketServerSideEncryptionConfiguration` instead.
-  late final pulumi.Output<BucketServerSideEncryptionConfiguration> serverSideEncryptionConfiguration;
+  late final pulumi.Output<BucketServerSideEncryptionConfiguration>
+  serverSideEncryptionConfiguration;
+
   /// Map of tags to assign to the bucket. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration of the [S3 bucket versioning state](https://docs.aws.amazon.com/AmazonS3/latest/dev/Versioning.html). See `versioning` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketVersioning` instead.
   late final pulumi.Output<BucketVersioning> versioning;
+
   /// Configuration of the [S3 bucket website](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html). See `website` Block below for details. The provider will only perform drift detection if a configuration value is provided. Use the resource `aws.s3.BucketWebsiteConfiguration` instead.
   late final pulumi.Output<BucketWebsite> website;
+
   /// (**Deprecated**) Domain of the website endpoint, if the bucket is configured with a website. If not, this will be an empty string. This is used to create Route 53 alias records. Use the resource `aws.s3.BucketWebsiteConfiguration` instead.
   late final pulumi.Output<String> websiteDomain;
+
   /// (**Deprecated**) Website endpoint, if the bucket is configured with a website. If not, this will be an empty string. Use the resource `aws.s3.BucketWebsiteConfiguration` instead.
   late final pulumi.Output<String> websiteEndpoint;
 
@@ -443,16 +474,13 @@ class Bucket extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Bucket]. {@macro pulumi_s3_bucket_bucket_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Bucket(
-    String name, {
-    BucketArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:s3/bucket:Bucket',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Bucket(String name, {BucketArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:s3/bucket:Bucket',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     accelerationStatus = registerOutput<String>('accelerationStatus');
     acl = registerOutput<String>('acl');
     arn = registerOutput<String>('arn');
@@ -461,24 +489,85 @@ class Bucket extends pulumi.CustomResource {
     bucketNamespace = registerOutput<String>('bucketNamespace');
     bucketPrefix = registerOutput<String>('bucketPrefix');
     bucketRegion = registerOutput<String>('bucketRegion');
-    bucketRegionalDomainName = registerOutput<String>('bucketRegionalDomainName');
-    corsRules = registerOutput<List<BucketCorsRule>>('corsRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketCorsRule>(guardedValue, (value) => BucketCorsRule.fromMap((value as Map).cast<String, dynamic>())); });
+    bucketRegionalDomainName = registerOutput<String>(
+      'bucketRegionalDomainName',
+    );
+    corsRules = registerOutput<List<BucketCorsRule>>(
+      'corsRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BucketCorsRule.fromMap),
+      ),
+    );
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    grants = registerOutput<List<BucketGrant>>('grants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketGrant>(guardedValue, (value) => BucketGrant.fromMap((value as Map).cast<String, dynamic>())); });
+    grants = registerOutput<List<BucketGrant>>(
+      'grants',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BucketGrant.fromMap),
+      ),
+    );
     hostedZoneId = registerOutput<String>('hostedZoneId');
-    lifecycleRules = registerOutput<List<BucketLifecycleRule>>('lifecycleRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketLifecycleRule>(guardedValue, (value) => BucketLifecycleRule.fromMap((value as Map).cast<String, dynamic>())); });
-    logging = registerOutput<BucketLogging>('logging', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketLogging.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    objectLockConfiguration = registerOutput<BucketObjectLockConfiguration>('objectLockConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketObjectLockConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lifecycleRules = registerOutput<List<BucketLifecycleRule>>(
+      'lifecycleRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BucketLifecycleRule.fromMap),
+      ),
+    );
+    logging = registerOutput<BucketLogging>(
+      'logging',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BucketLogging.fromMap),
+    );
+    objectLockConfiguration = registerOutput<BucketObjectLockConfiguration>(
+      'objectLockConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BucketObjectLockConfiguration.fromMap,
+      ),
+    );
     objectLockEnabled = registerOutput<bool>('objectLockEnabled');
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');
-    replicationConfiguration = registerOutput<BucketReplicationConfiguration>('replicationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketReplicationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    replicationConfiguration = registerOutput<BucketReplicationConfiguration>(
+      'replicationConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BucketReplicationConfiguration.fromMap,
+      ),
+    );
     requestPayer = registerOutput<String>('requestPayer');
-    serverSideEncryptionConfiguration = registerOutput<BucketServerSideEncryptionConfiguration>('serverSideEncryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketServerSideEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    versioning = registerOutput<BucketVersioning>('versioning', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketVersioning.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    website = registerOutput<BucketWebsite>('website', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketWebsite.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serverSideEncryptionConfiguration =
+        registerOutput<BucketServerSideEncryptionConfiguration>(
+          'serverSideEncryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            BucketServerSideEncryptionConfiguration.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    versioning = registerOutput<BucketVersioning>(
+      'versioning',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BucketVersioning.fromMap),
+    );
+    website = registerOutput<BucketWebsite>(
+      'website',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BucketWebsite.fromMap),
+    );
     websiteDomain = registerOutput<String>('websiteDomain');
     websiteEndpoint = registerOutput<String>('websiteEndpoint');
   }
@@ -502,11 +591,11 @@ class Bucket extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucket:Bucket',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/bucket:Bucket',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accelerationStatus = registerOutput<String>('accelerationStatus');
     acl = registerOutput<String>('acl');
     arn = registerOutput<String>('arn');
@@ -515,24 +604,85 @@ class Bucket extends pulumi.CustomResource {
     bucketNamespace = registerOutput<String>('bucketNamespace');
     bucketPrefix = registerOutput<String>('bucketPrefix');
     bucketRegion = registerOutput<String>('bucketRegion');
-    bucketRegionalDomainName = registerOutput<String>('bucketRegionalDomainName');
-    corsRules = registerOutput<List<BucketCorsRule>>('corsRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketCorsRule>(guardedValue, (value) => BucketCorsRule.fromMap((value as Map).cast<String, dynamic>())); });
+    bucketRegionalDomainName = registerOutput<String>(
+      'bucketRegionalDomainName',
+    );
+    corsRules = registerOutput<List<BucketCorsRule>>(
+      'corsRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BucketCorsRule.fromMap),
+      ),
+    );
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    grants = registerOutput<List<BucketGrant>>('grants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketGrant>(guardedValue, (value) => BucketGrant.fromMap((value as Map).cast<String, dynamic>())); });
+    grants = registerOutput<List<BucketGrant>>(
+      'grants',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BucketGrant.fromMap),
+      ),
+    );
     hostedZoneId = registerOutput<String>('hostedZoneId');
-    lifecycleRules = registerOutput<List<BucketLifecycleRule>>('lifecycleRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketLifecycleRule>(guardedValue, (value) => BucketLifecycleRule.fromMap((value as Map).cast<String, dynamic>())); });
-    logging = registerOutput<BucketLogging>('logging', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketLogging.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    objectLockConfiguration = registerOutput<BucketObjectLockConfiguration>('objectLockConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketObjectLockConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lifecycleRules = registerOutput<List<BucketLifecycleRule>>(
+      'lifecycleRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BucketLifecycleRule.fromMap),
+      ),
+    );
+    logging = registerOutput<BucketLogging>(
+      'logging',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BucketLogging.fromMap),
+    );
+    objectLockConfiguration = registerOutput<BucketObjectLockConfiguration>(
+      'objectLockConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BucketObjectLockConfiguration.fromMap,
+      ),
+    );
     objectLockEnabled = registerOutput<bool>('objectLockEnabled');
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');
-    replicationConfiguration = registerOutput<BucketReplicationConfiguration>('replicationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketReplicationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    replicationConfiguration = registerOutput<BucketReplicationConfiguration>(
+      'replicationConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BucketReplicationConfiguration.fromMap,
+      ),
+    );
     requestPayer = registerOutput<String>('requestPayer');
-    serverSideEncryptionConfiguration = registerOutput<BucketServerSideEncryptionConfiguration>('serverSideEncryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketServerSideEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    versioning = registerOutput<BucketVersioning>('versioning', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketVersioning.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    website = registerOutput<BucketWebsite>('website', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketWebsite.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serverSideEncryptionConfiguration =
+        registerOutput<BucketServerSideEncryptionConfiguration>(
+          'serverSideEncryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            BucketServerSideEncryptionConfiguration.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    versioning = registerOutput<BucketVersioning>(
+      'versioning',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BucketVersioning.fromMap),
+    );
+    website = registerOutput<BucketWebsite>(
+      'website',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BucketWebsite.fromMap),
+    );
     websiteDomain = registerOutput<String>('websiteDomain');
     websiteEndpoint = registerOutput<String>('websiteEndpoint');
   }
@@ -554,24 +704,85 @@ class Bucket extends pulumi.CustomResource {
     bucketNamespace = registerOutput<String>('bucketNamespace');
     bucketPrefix = registerOutput<String>('bucketPrefix');
     bucketRegion = registerOutput<String>('bucketRegion');
-    bucketRegionalDomainName = registerOutput<String>('bucketRegionalDomainName');
-    corsRules = registerOutput<List<BucketCorsRule>>('corsRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketCorsRule>(guardedValue, (value) => BucketCorsRule.fromMap((value as Map).cast<String, dynamic>())); });
+    bucketRegionalDomainName = registerOutput<String>(
+      'bucketRegionalDomainName',
+    );
+    corsRules = registerOutput<List<BucketCorsRule>>(
+      'corsRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BucketCorsRule.fromMap),
+      ),
+    );
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    grants = registerOutput<List<BucketGrant>>('grants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketGrant>(guardedValue, (value) => BucketGrant.fromMap((value as Map).cast<String, dynamic>())); });
+    grants = registerOutput<List<BucketGrant>>(
+      'grants',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BucketGrant.fromMap),
+      ),
+    );
     hostedZoneId = registerOutput<String>('hostedZoneId');
-    lifecycleRules = registerOutput<List<BucketLifecycleRule>>('lifecycleRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BucketLifecycleRule>(guardedValue, (value) => BucketLifecycleRule.fromMap((value as Map).cast<String, dynamic>())); });
-    logging = registerOutput<BucketLogging>('logging', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketLogging.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    objectLockConfiguration = registerOutput<BucketObjectLockConfiguration>('objectLockConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketObjectLockConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lifecycleRules = registerOutput<List<BucketLifecycleRule>>(
+      'lifecycleRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, BucketLifecycleRule.fromMap),
+      ),
+    );
+    logging = registerOutput<BucketLogging>(
+      'logging',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BucketLogging.fromMap),
+    );
+    objectLockConfiguration = registerOutput<BucketObjectLockConfiguration>(
+      'objectLockConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BucketObjectLockConfiguration.fromMap,
+      ),
+    );
     objectLockEnabled = registerOutput<bool>('objectLockEnabled');
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');
-    replicationConfiguration = registerOutput<BucketReplicationConfiguration>('replicationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketReplicationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    replicationConfiguration = registerOutput<BucketReplicationConfiguration>(
+      'replicationConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        BucketReplicationConfiguration.fromMap,
+      ),
+    );
     requestPayer = registerOutput<String>('requestPayer');
-    serverSideEncryptionConfiguration = registerOutput<BucketServerSideEncryptionConfiguration>('serverSideEncryptionConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketServerSideEncryptionConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    versioning = registerOutput<BucketVersioning>('versioning', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketVersioning.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    website = registerOutput<BucketWebsite>('website', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BucketWebsite.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serverSideEncryptionConfiguration =
+        registerOutput<BucketServerSideEncryptionConfiguration>(
+          'serverSideEncryptionConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            BucketServerSideEncryptionConfiguration.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    versioning = registerOutput<BucketVersioning>(
+      'versioning',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BucketVersioning.fromMap),
+    );
+    website = registerOutput<BucketWebsite>(
+      'website',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BucketWebsite.fromMap),
+    );
     websiteDomain = registerOutput<String>('websiteDomain');
     websiteEndpoint = registerOutput<String>('websiteEndpoint');
   }

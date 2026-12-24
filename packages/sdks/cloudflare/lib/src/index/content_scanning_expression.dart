@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'content_scanning_expression_args.dart';
 import 'content_scanning_expression_body.dart';
 import 'content_scanning_expression_state.dart';
@@ -147,8 +148,10 @@ import 'content_scanning_expression_state.dart';
 /// &gt; This resource does not currently support `pulumi import`.
 class ContentScanningExpression extends pulumi.CustomResource {
   late final pulumi.Output<List<ContentScanningExpressionBody>> bodies;
+
   /// Defines the custom content extraction expression used to reach content objects in the request.
   late final pulumi.Output<String?> payload;
+
   /// Defines an identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -161,12 +164,21 @@ class ContentScanningExpression extends pulumi.CustomResource {
     ContentScanningExpressionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/contentScanningExpression:ContentScanningExpression',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    bodies = registerOutput<List<ContentScanningExpressionBody>>('bodies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContentScanningExpressionBody>(guardedValue, (value) => ContentScanningExpressionBody.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/contentScanningExpression:ContentScanningExpression',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    bodies = registerOutput<List<ContentScanningExpressionBody>>(
+      'bodies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ContentScanningExpressionBody.fromMap,
+        ),
+      ),
+    );
     payload = registerOutput<String?>('payload');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -190,12 +202,21 @@ class ContentScanningExpression extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/contentScanningExpression:ContentScanningExpression',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    bodies = registerOutput<List<ContentScanningExpressionBody>>('bodies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContentScanningExpressionBody>(guardedValue, (value) => ContentScanningExpressionBody.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/contentScanningExpression:ContentScanningExpression',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    bodies = registerOutput<List<ContentScanningExpressionBody>>(
+      'bodies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ContentScanningExpressionBody.fromMap,
+        ),
+      ),
+    );
     payload = registerOutput<String?>('payload');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -209,7 +230,16 @@ class ContentScanningExpression extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    bodies = registerOutput<List<ContentScanningExpressionBody>>('bodies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ContentScanningExpressionBody>(guardedValue, (value) => ContentScanningExpressionBody.fromMap((value as Map).cast<String, dynamic>())); });
+    bodies = registerOutput<List<ContentScanningExpressionBody>>(
+      'bodies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ContentScanningExpressionBody.fromMap,
+        ),
+      ),
+    );
     payload = registerOutput<String?>('payload');
     zoneId = registerOutput<String>('zoneId');
   }

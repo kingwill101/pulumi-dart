@@ -1,88 +1,66 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_image_image_scanning_configuration.dart';
 import 'get_image_image_tests_configuration.dart';
 import 'get_image_output_resource.dart';
 
 /// Result data returned by getImage.
-class GetImageResult {
-  final String? arn;
+class const GetImageResult({
+  final String? arn,
+
   /// Build version ARN of the image. This will always have the `#.#.#/#` suffix.
-  final String? buildVersionArn;
+  final String? buildVersionArn,
+
   /// ARN of the container recipe.
-  final String? containerRecipeArn;
+  final String? containerRecipeArn,
+
   /// Date the image was created.
-  final String? dateCreated;
+  final String? dateCreated,
+
   /// ARN of the Image Builder Distribution Configuration.
-  final String? distributionConfigurationArn;
+  final String? distributionConfigurationArn,
+
   /// Whether additional information about the image being created is collected.
-  final bool? enhancedImageMetadataEnabled;
+  final bool? enhancedImageMetadataEnabled,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// ARN of the image recipe.
-  final String? imageRecipeArn;
+  final String? imageRecipeArn,
+
   /// List of an object with image scanning configuration fields.
-  final List<GetImageImageScanningConfiguration>? imageScanningConfigurations;
+  final List<GetImageImageScanningConfiguration>? imageScanningConfigurations,
+
   /// List of an object with image tests configuration.
-  final List<GetImageImageTestsConfiguration>? imageTestsConfigurations;
+  final List<GetImageImageTestsConfiguration>? imageTestsConfigurations,
+
   /// ARN of the Image Builder Infrastructure Configuration.
-  final String? infrastructureConfigurationArn;
+  final String? infrastructureConfigurationArn,
+
   /// Name of the AMI.
-  final String? name;
+  final String? name,
+
   /// Operating System version of the image.
-  final String? osVersion;
+  final String? osVersion,
+
   /// List of objects with resources created by the image.
-  final List<GetImageOutputResource>? outputResources;
+  final List<GetImageOutputResource>? outputResources,
+
   /// Platform of the image.
-  final String? platform;
+  final String? platform,
+
   /// Region of the container image.
-  final String? region;
+  final String? region,
+
   /// Key-value map of resource tags for the image.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Version of the image.
-  final String? version;
-
-  /// Creates a new [GetImageResult].
-  /// [arn] Optional.
-  /// [buildVersionArn] Build version ARN of the image. This will always have the `#.#.#/#` suffix.
-  /// [containerRecipeArn] ARN of the container recipe.
-  /// [dateCreated] Date the image was created.
-  /// [distributionConfigurationArn] ARN of the Image Builder Distribution Configuration.
-  /// [enhancedImageMetadataEnabled] Whether additional information about the image being created is collected.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [imageRecipeArn] ARN of the image recipe.
-  /// [imageScanningConfigurations] List of an object with image scanning configuration fields.
-  /// [imageTestsConfigurations] List of an object with image tests configuration.
-  /// [infrastructureConfigurationArn] ARN of the Image Builder Infrastructure Configuration.
-  /// [name] Name of the AMI.
-  /// [osVersion] Operating System version of the image.
-  /// [outputResources] List of objects with resources created by the image.
-  /// [platform] Platform of the image.
-  /// [region] Region of the container image.
-  /// [tags] Key-value map of resource tags for the image.
-  /// [version] Version of the image.
-  const GetImageResult({
-    this.arn,
-    this.buildVersionArn,
-    this.containerRecipeArn,
-    this.dateCreated,
-    this.distributionConfigurationArn,
-    this.enhancedImageMetadataEnabled,
-    this.id,
-    this.imageRecipeArn,
-    this.imageScanningConfigurations,
-    this.imageTestsConfigurations,
-    this.infrastructureConfigurationArn,
-    this.name,
-    this.osVersion,
-    this.outputResources,
-    this.platform,
-    this.region,
-    this.tags,
-    this.version,
-  });
-
+  final String? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -93,12 +71,33 @@ class GetImageResult {
       'enhancedImageMetadataEnabled': ?enhancedImageMetadataEnabled,
       'id': ?id,
       'imageRecipeArn': ?imageRecipeArn,
-      'imageScanningConfigurations': ?(() { final guardedValue = imageScanningConfigurations; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetImageImageScanningConfiguration, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'imageTestsConfigurations': ?(() { final guardedValue = imageTestsConfigurations; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetImageImageTestsConfiguration, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'imageScanningConfigurations': ?switch (imageScanningConfigurations) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetImageImageScanningConfiguration,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
+      'imageTestsConfigurations': ?switch (imageTestsConfigurations) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetImageImageTestsConfiguration,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'infrastructureConfigurationArn': ?infrastructureConfigurationArn,
       'name': ?name,
       'osVersion': ?osVersion,
-      'outputResources': ?(() { final guardedValue = outputResources; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetImageOutputResource, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'outputResources': ?switch (outputResources) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetImageOutputResource, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'platform': ?platform,
       'region': ?region,
       'tags': ?tags,
@@ -106,26 +105,66 @@ class GetImageResult {
     };
   }
 
-  factory GetImageResult.fromMap(Map<String, dynamic> map) {
-    return GetImageResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      buildVersionArn: (() { final guardedValue = map['buildVersionArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      containerRecipeArn: (() { final guardedValue = map['containerRecipeArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dateCreated: (() { final guardedValue = map['dateCreated']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      distributionConfigurationArn: (() { final guardedValue = map['distributionConfigurationArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      enhancedImageMetadataEnabled: (() { final guardedValue = map['enhancedImageMetadataEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      imageRecipeArn: (() { final guardedValue = map['imageRecipeArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      imageScanningConfigurations: (() { final guardedValue = map['imageScanningConfigurations']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetImageImageScanningConfiguration>(guardedValue, (value) => GetImageImageScanningConfiguration.fromMap((value as Map).cast<String, dynamic>())); })(),
-      imageTestsConfigurations: (() { final guardedValue = map['imageTestsConfigurations']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetImageImageTestsConfiguration>(guardedValue, (value) => GetImageImageTestsConfiguration.fromMap((value as Map).cast<String, dynamic>())); })(),
-      infrastructureConfigurationArn: (() { final guardedValue = map['infrastructureConfigurationArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      osVersion: (() { final guardedValue = map['osVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      outputResources: (() { final guardedValue = map['outputResources']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetImageOutputResource>(guardedValue, (value) => GetImageOutputResource.fromMap((value as Map).cast<String, dynamic>())); })(),
-      platform: (() { final guardedValue = map['platform']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      buildVersionArn: pulumi.decodeOptional(
+        map['buildVersionArn'],
+        pulumi.decodeString,
+      ),
+      containerRecipeArn: pulumi.decodeOptional(
+        map['containerRecipeArn'],
+        pulumi.decodeString,
+      ),
+      dateCreated: pulumi.decodeOptional(
+        map['dateCreated'],
+        pulumi.decodeString,
+      ),
+      distributionConfigurationArn: pulumi.decodeOptional(
+        map['distributionConfigurationArn'],
+        pulumi.decodeString,
+      ),
+      enhancedImageMetadataEnabled: pulumi.decodeOptional(
+        map['enhancedImageMetadataEnabled'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      imageRecipeArn: pulumi.decodeOptional(
+        map['imageRecipeArn'],
+        pulumi.decodeString,
+      ),
+      imageScanningConfigurations: pulumi.decodeOptional(
+        map['imageScanningConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetImageImageScanningConfiguration.fromMap,
+        ),
+      ),
+      imageTestsConfigurations: pulumi.decodeOptional(
+        map['imageTestsConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetImageImageTestsConfiguration.fromMap,
+        ),
+      ),
+      infrastructureConfigurationArn: pulumi.decodeOptional(
+        map['infrastructureConfigurationArn'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      osVersion: pulumi.decodeOptional(map['osVersion'], pulumi.decodeString),
+      outputResources: pulumi.decodeOptional(
+        map['outputResources'],
+        (value) =>
+            pulumi.decodeObjectList(value, GetImageOutputResource.fromMap),
+      ),
+      platform: pulumi.decodeOptional(map['platform'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      version: pulumi.decodeOptional(map['version'], pulumi.decodeString),
     );
   }
 }

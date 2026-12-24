@@ -6,24 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGradientaiIndexingJobDataSources.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_gradientai_indexing_job_data_sources_get_gradientai_indexing_job_data_sources_args_doc}
-class GetGradientaiIndexingJobDataSourcesArgs {
-  final pulumi.Input<String> indexingJobUuid;
-
-  /// Creates a new [GetGradientaiIndexingJobDataSourcesArgs].
-  /// [indexingJobUuid] Required.
-  const GetGradientaiIndexingJobDataSourcesArgs({
-    required this.indexingJobUuid,
-  });
-
+class const GetGradientaiIndexingJobDataSourcesArgs({
+  required final pulumi.Input<String> indexingJobUuid,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'indexingJobUuid': indexingJobUuid,
-    };
+    return <String, dynamic>{'indexingJobUuid': indexingJobUuid};
   }
 
-  factory GetGradientaiIndexingJobDataSourcesArgs.fromMap(Map<String, dynamic> map) {
-    return GetGradientaiIndexingJobDataSourcesArgs(
-      indexingJobUuid: pulumi.Input.fromValue(map['indexingJobUuid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      indexingJobUuid: pulumi.decodeInput(
+        map['indexingJobUuid'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

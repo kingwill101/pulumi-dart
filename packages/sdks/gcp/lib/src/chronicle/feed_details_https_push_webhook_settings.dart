@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeedDetailsHttpsPushWebhookSettings {
+class const FeedDetailsHttpsPushWebhookSettings({
   /// Delimiter to split on for the feed.
-  final pulumi.Input<String?>? splitDelimiter;
-
-  /// Creates a new [FeedDetailsHttpsPushWebhookSettings].
-  /// [splitDelimiter] Delimiter to split on for the feed.
-  const FeedDetailsHttpsPushWebhookSettings({
-    this.splitDelimiter,
-  });
-
+  final pulumi.Input<String?>? splitDelimiter,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'splitDelimiter': ?splitDelimiter,
-    };
+    return <String, dynamic>{'splitDelimiter': ?splitDelimiter};
   }
 
-  factory FeedDetailsHttpsPushWebhookSettings.fromMap(Map<String, dynamic> map) {
-    return FeedDetailsHttpsPushWebhookSettings(
-      splitDelimiter: (() { final guardedValue = map['splitDelimiter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      splitDelimiter: pulumi.decodeOptionalInput(
+        map['splitDelimiter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

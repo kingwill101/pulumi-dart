@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'certificate_args.dart';
 import 'certificate_state.dart';
 
@@ -16,25 +17,35 @@ import 'certificate_state.dart';
 class Certificate extends pulumi.CustomResource {
   /// Date when the certificate becomes active
   late final pulumi.Output<String> activeDate;
+
   /// ARN of the certificate
   late final pulumi.Output<String> arn;
+
   /// Valid certificate file required for the transfer.
   late final pulumi.Output<String> certificate;
+
   /// Optional list of certificate that make up the chain for the certificate that is being imported.
   late final pulumi.Output<String?> certificateChain;
+
   /// Unique identifier for the AS2 certificate
   late final pulumi.Output<String> certificateId;
+
   /// Short description that helps identify the certificate.
   late final pulumi.Output<String?> description;
+
   /// Date when the certificate becomes inactive
   late final pulumi.Output<String> inactiveDate;
+
   /// Private key associated with the certificate being imported.
   late final pulumi.Output<String?> privateKey;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Whether a certificate is being used for signing or encryption. The valid values are SIGNING and ENCRYPTION.
   late final pulumi.Output<String> usage;
 
@@ -47,23 +58,42 @@ class Certificate extends pulumi.CustomResource {
     CertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:transfer/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['certificate', 'certificateChain', 'privateKey'],
-        ) {
+         'aws:transfer/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const [
+           'certificate',
+           'certificateChain',
+           'privateKey',
+         ],
+       ) {
     activeDate = registerOutput<String>('activeDate');
     arn = registerOutput<String>('arn');
     certificate = registerOutput<String>('certificate', isSecret: true);
-    certificateChain = registerOutput<String?>('certificateChain', isSecret: true);
+    certificateChain = registerOutput<String?>(
+      'certificateChain',
+      isSecret: true,
+    );
     certificateId = registerOutput<String>('certificateId');
     description = registerOutput<String?>('description');
     inactiveDate = registerOutput<String>('inactiveDate');
     privateKey = registerOutput<String?>('privateKey', isSecret: true);
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     usage = registerOutput<String>('usage');
   }
 
@@ -86,22 +116,37 @@ class Certificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:transfer/certificate:Certificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:transfer/certificate:Certificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     activeDate = registerOutput<String>('activeDate');
     arn = registerOutput<String>('arn');
     certificate = registerOutput<String>('certificate', isSecret: true);
-    certificateChain = registerOutput<String?>('certificateChain', isSecret: true);
+    certificateChain = registerOutput<String?>(
+      'certificateChain',
+      isSecret: true,
+    );
     certificateId = registerOutput<String>('certificateId');
     description = registerOutput<String?>('description');
     inactiveDate = registerOutput<String>('inactiveDate');
     privateKey = registerOutput<String?>('privateKey', isSecret: true);
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     usage = registerOutput<String>('usage');
   }
 
@@ -112,20 +157,39 @@ class Certificate extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['certificate', 'certificateChain', 'privateKey'],
+        additionalSecretOutputs: const [
+          'certificate',
+          'certificateChain',
+          'privateKey',
+        ],
         isResourceReference: true,
       ) {
     activeDate = registerOutput<String>('activeDate');
     arn = registerOutput<String>('arn');
     certificate = registerOutput<String>('certificate', isSecret: true);
-    certificateChain = registerOutput<String?>('certificateChain', isSecret: true);
+    certificateChain = registerOutput<String?>(
+      'certificateChain',
+      isSecret: true,
+    );
     certificateId = registerOutput<String>('certificateId');
     description = registerOutput<String?>('description');
     inactiveDate = registerOutput<String>('inactiveDate');
     privateKey = registerOutput<String?>('privateKey', isSecret: true);
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     usage = registerOutput<String>('usage');
   }
 }

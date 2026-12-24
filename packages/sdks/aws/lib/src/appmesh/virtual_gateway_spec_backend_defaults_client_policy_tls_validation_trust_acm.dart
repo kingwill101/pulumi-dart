@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VirtualGatewaySpecBackendDefaultsClientPolicyTlsValidationTrustAcm {
+class const VirtualGatewaySpecBackendDefaultsClientPolicyTlsValidationTrustAcm({
   /// One or more ACM ARNs.
-  final pulumi.Input<List<String>> certificateAuthorityArns;
-
-  /// Creates a new [VirtualGatewaySpecBackendDefaultsClientPolicyTlsValidationTrustAcm].
-  /// [certificateAuthorityArns] One or more ACM ARNs.
-  const VirtualGatewaySpecBackendDefaultsClientPolicyTlsValidationTrustAcm({
-    required this.certificateAuthorityArns,
-  });
-
+  required final pulumi.Input<List<String>> certificateAuthorityArns,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateAuthorityArns': certificateAuthorityArns,
     };
   }
 
-  factory VirtualGatewaySpecBackendDefaultsClientPolicyTlsValidationTrustAcm.fromMap(Map<String, dynamic> map) {
-    return VirtualGatewaySpecBackendDefaultsClientPolicyTlsValidationTrustAcm(
-      certificateAuthorityArns: pulumi.Input.fromValue((map['certificateAuthorityArns'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateAuthorityArns: pulumi.decodeInput(
+        map['certificateAuthorityArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

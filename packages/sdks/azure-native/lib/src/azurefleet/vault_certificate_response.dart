@@ -4,7 +4,7 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes a single certificate reference in a Key Vault, and where the
 /// certificate should reside on the VM.
-class VaultCertificateResponse {
+class const VaultCertificateResponse({
   /// For Windows VMs, specifies the certificate store on the Virtual Machine to
   /// which the certificate should be added. The specified certificate store is
   /// implicitly in the LocalMachine account. For Linux VMs, the certificate file is
@@ -12,7 +12,8 @@ class VaultCertificateResponse {
   /// &lt;UppercaseThumbprint&gt;.crt for the X509 certificate file and
   /// &lt;UppercaseThumbprint&gt;.prv for private key. Both of these files are .pem
   /// formatted.
-  final pulumi.Input<String?>? certificateStore;
+  final pulumi.Input<String?>? certificateStore,
+
   /// This is the URL of a certificate that has been uploaded to Key Vault as a
   /// secret. For adding a secret to the Key Vault, see [Add a key or secret to the
   /// key
@@ -26,16 +27,8 @@ class VaultCertificateResponse {
   /// Linux](https://learn.microsoft.com/azure/virtual-machines/extensions/key-vault-linux)
   /// or the [Azure Key Vault virtual machine extension for
   /// Windows](https://learn.microsoft.com/azure/virtual-machines/extensions/key-vault-windows).
-  final pulumi.Input<String?>? certificateUrl;
-
-  /// Creates a new [VaultCertificateResponse].
-  /// [certificateStore] For Windows VMs, specifies the certificate store on the Virtual Machine to
-  /// [certificateUrl] This is the URL of a certificate that has been uploaded to Key Vault as a
-  const VaultCertificateResponse({
-    this.certificateStore,
-    this.certificateUrl,
-  });
-
+  final pulumi.Input<String?>? certificateUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateStore': ?certificateStore,
@@ -43,10 +36,16 @@ class VaultCertificateResponse {
     };
   }
 
-  factory VaultCertificateResponse.fromMap(Map<String, dynamic> map) {
-    return VaultCertificateResponse(
-      certificateStore: (() { final guardedValue = map['certificateStore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      certificateUrl: (() { final guardedValue = map['certificateUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateStore: pulumi.decodeOptionalInput(
+        map['certificateStore'],
+        pulumi.decodeString,
+      ),
+      certificateUrl: pulumi.decodeOptionalInput(
+        map['certificateUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

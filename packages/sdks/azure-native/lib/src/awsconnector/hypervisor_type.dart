@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum HypervisorType implements pulumi.PulumiEnum<String> {
+enum HypervisorType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   ovm("ovm"),
   xen("xen");
 
-  const HypervisorType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static HypervisorType fromValue(String value) {
-    for (final item in HypervisorType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown HypervisorType value: $value');
-  }
+  static HypervisorType fromValue(String value) => switch (value) {
+    "ovm" => .ovm,
+    "xen" => .xen,
+    _ => throw ArgumentError('Unknown HypervisorType value: $value'),
+  };
 }

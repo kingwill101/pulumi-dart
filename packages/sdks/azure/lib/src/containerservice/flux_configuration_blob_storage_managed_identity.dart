@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FluxConfigurationBlobStorageManagedIdentity {
+class const FluxConfigurationBlobStorageManagedIdentity({
   /// Specifies the client ID for authenticating a Managed Identity.
-  final pulumi.Input<String> clientId;
-
-  /// Creates a new [FluxConfigurationBlobStorageManagedIdentity].
-  /// [clientId] Specifies the client ID for authenticating a Managed Identity.
-  const FluxConfigurationBlobStorageManagedIdentity({
-    required this.clientId,
-  });
-
+  required final pulumi.Input<String> clientId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'clientId': clientId,
-    };
+    return <String, dynamic>{'clientId': clientId};
   }
 
-  factory FluxConfigurationBlobStorageManagedIdentity.fromMap(Map<String, dynamic> map) {
-    return FluxConfigurationBlobStorageManagedIdentity(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
     );
   }
 }

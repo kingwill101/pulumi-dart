@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStoredInfoType.
 /// {@endtemplate}
 /// {@macro pulumi_dlp_v2_get_stored_info_type_args_doc}
-class GetStoredInfoTypeArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> storedInfoTypeId;
-
-  /// Creates a new [GetStoredInfoTypeArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [storedInfoTypeId] Required.
-  const GetStoredInfoTypeArgs({
-    required this.location,
-    this.project,
-    required this.storedInfoTypeId,
-  });
-
+class const GetStoredInfoTypeArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> storedInfoTypeId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetStoredInfoTypeArgs {
     };
   }
 
-  factory GetStoredInfoTypeArgs.fromMap(Map<String, dynamic> map) {
-    return GetStoredInfoTypeArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storedInfoTypeId: pulumi.Input.fromValue(map['storedInfoTypeId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      storedInfoTypeId: pulumi.decodeInput(
+        map['storedInfoTypeId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

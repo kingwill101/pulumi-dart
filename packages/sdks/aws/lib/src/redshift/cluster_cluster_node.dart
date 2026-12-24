@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterClusterNode {
+class const ClusterClusterNode({
   /// Whether the node is a leader node or a compute node
-  final pulumi.Input<String?>? nodeRole;
+  final pulumi.Input<String?>? nodeRole,
+
   /// The private IP address of a node within a cluster
-  final pulumi.Input<String?>? privateIpAddress;
+  final pulumi.Input<String?>? privateIpAddress,
+
   /// The public IP address of a node within a cluster
-  final pulumi.Input<String?>? publicIpAddress;
-
-  /// Creates a new [ClusterClusterNode].
-  /// [nodeRole] Whether the node is a leader node or a compute node
-  /// [privateIpAddress] The private IP address of a node within a cluster
-  /// [publicIpAddress] The public IP address of a node within a cluster
-  const ClusterClusterNode({
-    this.nodeRole,
-    this.privateIpAddress,
-    this.publicIpAddress,
-  });
-
+  final pulumi.Input<String?>? publicIpAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nodeRole': ?nodeRole,
@@ -28,11 +20,20 @@ class ClusterClusterNode {
     };
   }
 
-  factory ClusterClusterNode.fromMap(Map<String, dynamic> map) {
-    return ClusterClusterNode(
-      nodeRole: (() { final guardedValue = map['nodeRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateIpAddress: (() { final guardedValue = map['privateIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicIpAddress: (() { final guardedValue = map['publicIpAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nodeRole: pulumi.decodeOptionalInput(
+        map['nodeRole'],
+        pulumi.decodeString,
+      ),
+      privateIpAddress: pulumi.decodeOptionalInput(
+        map['privateIpAddress'],
+        pulumi.decodeString,
+      ),
+      publicIpAddress: pulumi.decodeOptionalInput(
+        map['publicIpAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

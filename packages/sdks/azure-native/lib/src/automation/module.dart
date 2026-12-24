@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'content_link_response.dart';
 import 'module_args.dart';
 import 'module_error_info_response.dart';
@@ -215,38 +216,55 @@ import 'system_data_response.dart';
 class Module extends pulumi.CustomResource {
   /// Gets or sets the activity count of the module.
   late final pulumi.Output<int?> activityCount;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Gets or sets the contentLink of the module.
   late final pulumi.Output<ContentLinkResponse?> contentLink;
+
   /// Gets or sets the creation time.
   late final pulumi.Output<String?> creationTime;
+
   /// Gets or sets the description.
   late final pulumi.Output<String?> description;
+
   /// Gets or sets the error info of the module.
   late final pulumi.Output<ModuleErrorInfoResponse?> error;
+
   /// Gets or sets the etag of the resource.
   late final pulumi.Output<String?> etag;
+
   /// Gets or sets type of module, if its composite or not.
   late final pulumi.Output<bool?> isComposite;
+
   /// Gets or sets the isGlobal flag of the module.
   late final pulumi.Output<bool?> isGlobal;
+
   /// Gets or sets the last modified time.
   late final pulumi.Output<String?> lastModifiedTime;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Gets or sets the provisioning state of the module.
   late final pulumi.Output<String?> provisioningState;
+
   /// Gets or sets the size in bytes of the module.
   late final pulumi.Output<double?> sizeInBytes;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Gets or sets the version of the module.
   late final pulumi.Output<String?> version;
 
@@ -254,22 +272,27 @@ class Module extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Module]. {@macro pulumi_automation_module_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Module(
-    String name, {
-    ModuleArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure-native:automation:Module',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+  Module(String name, {ModuleArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure-native:automation:Module',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
     activityCount = registerOutput<int?>('activityCount');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    contentLink = registerOutput<ContentLinkResponse?>('contentLink', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContentLinkResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    contentLink = registerOutput<ContentLinkResponse?>(
+      'contentLink',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ContentLinkResponse.fromMap),
+    );
     creationTime = registerOutput<String?>('creationTime');
     description = registerOutput<String?>('description');
-    error = registerOutput<ModuleErrorInfoResponse?>('error', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModuleErrorInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    error = registerOutput<ModuleErrorInfoResponse?>(
+      'error',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModuleErrorInfoResponse.fromMap),
+    );
     etag = registerOutput<String?>('etag');
     isComposite = registerOutput<bool?>('isComposite');
     isGlobal = registerOutput<bool?>('isGlobal');
@@ -278,8 +301,18 @@ class Module extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String?>('provisioningState');
     sizeInBytes = registerOutput<double?>('sizeInBytes');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     version = registerOutput<String?>('version');
   }
@@ -295,20 +328,38 @@ class Module extends pulumi.CustomResource {
       ) {
     activityCount = registerOutput<int?>('activityCount');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    contentLink = registerOutput<ContentLinkResponse?>('contentLink', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ContentLinkResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    contentLink = registerOutput<ContentLinkResponse?>(
+      'contentLink',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ContentLinkResponse.fromMap),
+    );
     creationTime = registerOutput<String?>('creationTime');
     description = registerOutput<String?>('description');
-    error = registerOutput<ModuleErrorInfoResponse?>('error', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ModuleErrorInfoResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    error = registerOutput<ModuleErrorInfoResponse?>(
+      'error',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ModuleErrorInfoResponse.fromMap),
+    );
     etag = registerOutput<String?>('etag');
     isComposite = registerOutput<bool?>('isComposite');
     isGlobal = registerOutput<bool?>('isGlobal');
     lastModifiedTime = registerOutput<String?>('lastModifiedTime');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String?>('provisioningState');
     sizeInBytes = registerOutput<double?>('sizeInBytes');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     version = registerOutput<String?>('version');
   }

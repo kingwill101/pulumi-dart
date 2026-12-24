@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_account_args.dart';
 import 'get_account_blob_container_sasargs.dart';
 import 'get_account_blob_container_sasresult.dart';
@@ -181,11 +182,13 @@ pulumi.Output<GetAccountResult> getAccountOutput(
   GetAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:storage/getAccount:getAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:storage/getAccount:getAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountResult.fromMap);
 }
 
 /// Use this data source to obtain a Shared Access Signature (SAS Token) for an existing Storage Account Blob Container.
@@ -593,15 +596,18 @@ Future<GetAccountBlobContainerSASResult> getAccountBlobContainerSAS(
   return GetAccountBlobContainerSASResult.fromMap(result);
 }
 
-pulumi.Output<GetAccountBlobContainerSASResult> getAccountBlobContainerSASOutput(
+pulumi.Output<GetAccountBlobContainerSASResult>
+getAccountBlobContainerSASOutput(
   GetAccountBlobContainerSASArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:storage/getAccountBlobContainerSAS:getAccountBlobContainerSAS',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountBlobContainerSASResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:storage/getAccountBlobContainerSAS:getAccountBlobContainerSAS',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountBlobContainerSASResult.fromMap);
 }
 
 /// Use this data source to obtain a Shared Access Signature (SAS Token) for an existing Storage Account.
@@ -1056,11 +1062,13 @@ pulumi.Output<GetAccountSASResult> getAccountSASOutput(
   GetAccountSASArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:storage/getAccountSAS:getAccountSAS',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAccountSASResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:storage/getAccountSAS:getAccountSAS',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAccountSASResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Storage Blob.
@@ -1192,11 +1200,13 @@ pulumi.Output<GetBlobResult> getBlobOutput(
   GetBlobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:storage/getBlob:getBlob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBlobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:storage/getBlob:getBlob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBlobResult.fromMap);
 }
 
 /// Use this data source to access information about the existing Storage Containers within a Storage Account.
@@ -1335,11 +1345,13 @@ pulumi.Output<GetContainersResult> getContainersOutput(
   GetContainersArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:storage/getContainers:getContainers',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetContainersResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:storage/getContainers:getContainers',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetContainersResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Storage Encryption Scope.
@@ -1528,11 +1540,13 @@ pulumi.Output<GetEncryptionScopeResult> getEncryptionScopeOutput(
   GetEncryptionScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:storage/getEncryptionScope:getEncryptionScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEncryptionScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:storage/getEncryptionScope:getEncryptionScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEncryptionScopeResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Storage Management Policy.
@@ -1700,11 +1714,13 @@ pulumi.Output<GetPolicyResult> getPolicyOutput(
   GetPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:storage/getPolicy:getPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:storage/getPolicy:getPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPolicyResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Storage Queue.
@@ -1844,11 +1860,13 @@ pulumi.Output<GetQueueResult> getQueueOutput(
   GetQueueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:storage/getQueue:getQueue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetQueueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:storage/getQueue:getQueue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetQueueResult.fromMap);
 }
 
 /// Use this data source to access information about an existing File Share.
@@ -2025,11 +2043,13 @@ pulumi.Output<GetShareResult> getShareOutput(
   GetShareArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:storage/getShare:getShare',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetShareResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:storage/getShare:getShare',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetShareResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Storage Container.
@@ -2204,11 +2224,13 @@ pulumi.Output<GetStorageContainerResult> getStorageContainerOutput(
   GetStorageContainerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:storage/getStorageContainer:getStorageContainer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageContainerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:storage/getStorageContainer:getStorageContainer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageContainerResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Storage Sync.
@@ -2362,11 +2384,13 @@ pulumi.Output<GetSyncResult> getSyncOutput(
   GetSyncArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:storage/getSync:getSync',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSyncResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:storage/getSync:getSync',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSyncResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Storage Sync Group.
@@ -2520,11 +2544,13 @@ pulumi.Output<GetSyncGroupResult> getSyncGroupOutput(
   GetSyncGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:storage/getSyncGroup:getSyncGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSyncGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:storage/getSyncGroup:getSyncGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSyncGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Storage Table.
@@ -2656,11 +2682,13 @@ pulumi.Output<GetTableResult> getTableOutput(
   GetTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:storage/getTable:getTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:storage/getTable:getTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTableResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Storage Table Entity.
@@ -2792,11 +2820,13 @@ pulumi.Output<GetTableEntitiesResult> getTableEntitiesOutput(
   GetTableEntitiesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:storage/getTableEntities:getTableEntities',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTableEntitiesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:storage/getTableEntities:getTableEntities',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTableEntitiesResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Storage Table Entity.
@@ -2935,9 +2965,11 @@ pulumi.Output<GetTableEntityResult> getTableEntityOutput(
   GetTableEntityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:storage/getTableEntity:getTableEntity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTableEntityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:storage/getTableEntity:getTableEntity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTableEntityResult.fromMap);
 }

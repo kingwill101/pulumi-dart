@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getImage.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_image_get_image_args_doc}
-class GetImageArgs {
+class const GetImageArgs({
   /// The id of the image
-  final pulumi.Input<int?>? id;
+  final pulumi.Input<int?>? id,
+
   /// The name of the image.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The slug of the official image.
   ///
   /// If `name` is specified, you may also specify:
-  final pulumi.Input<String?>? slug;
+  final pulumi.Input<String?>? slug,
+
   /// Restrict the search to one of the following categories of images:
-  final pulumi.Input<String?>? source;
-
-  /// Creates a new [GetImageArgs].
-  /// [id] The id of the image
-  /// [name] The name of the image.
-  /// [slug] The slug of the official image.
-  /// [source] Restrict the search to one of the following categories of images:
-  const GetImageArgs({
-    this.id,
-    this.name,
-    this.slug,
-    this.source,
-  });
-
+  final pulumi.Input<String?>? source,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -39,12 +30,12 @@ class GetImageArgs {
     };
   }
 
-  factory GetImageArgs.fromMap(Map<String, dynamic> map) {
-    return GetImageArgs(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      slug: (() { final guardedValue = map['slug']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeInt),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      slug: pulumi.decodeOptionalInput(map['slug'], pulumi.decodeString),
+      source: pulumi.decodeOptionalInput(map['source'], pulumi.decodeString),
     );
   }
 }

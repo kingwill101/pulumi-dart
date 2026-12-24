@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for MapContainer.
 /// {@endtemplate}
 /// {@macro pulumi_index_map_container_args_doc}
-class MapContainerArgs {
-  final pulumi.Input<Map<String, String>> tags;
-
-  /// Creates a new [MapContainerArgs].
-  /// [tags] Required.
-  const MapContainerArgs({
-    required this.tags,
-  });
-
+class const MapContainerArgs({
+  required final pulumi.Input<Map<String, String>> tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'tags': tags,
     };
   }
 
-  factory MapContainerArgs.fromMap(Map<String, dynamic> map) {
-    return MapContainerArgs(
-      tags: pulumi.Input.fromValue((map['tags'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tags: pulumi.decodeInput(map['tags'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
     );
   }
 }

@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegistrationDnsSettingsGlueRecord {
+class const RegistrationDnsSettingsGlueRecord({
   /// Required. Domain name of the host in Punycode format.
-  final pulumi.Input<String> hostName;
+  required final pulumi.Input<String> hostName,
+
   /// List of IPv4 addresses corresponding to this host in the standard decimal format (e.g. 198.51.100.1).
   /// At least one of ipv4Address and ipv6Address must be set.
-  final pulumi.Input<List<String>?>? ipv4Addresses;
+  final pulumi.Input<List<String>?>? ipv4Addresses,
+
   /// List of IPv4 addresses corresponding to this host in the standard decimal format (e.g. 198.51.100.1).
   /// At least one of ipv4Address and ipv6Address must be set.
-  final pulumi.Input<List<String>?>? ipv6Addresses;
-
-  /// Creates a new [RegistrationDnsSettingsGlueRecord].
-  /// [hostName] Required. Domain name of the host in Punycode format.
-  /// [ipv4Addresses] List of IPv4 addresses corresponding to this host in the standard decimal format (e.g. 198.51.100.1).
-  /// [ipv6Addresses] List of IPv4 addresses corresponding to this host in the standard decimal format (e.g. 198.51.100.1).
-  const RegistrationDnsSettingsGlueRecord({
-    required this.hostName,
-    this.ipv4Addresses,
-    this.ipv6Addresses,
-  });
-
+  final pulumi.Input<List<String>?>? ipv6Addresses,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostName': hostName,
@@ -30,11 +22,17 @@ class RegistrationDnsSettingsGlueRecord {
     };
   }
 
-  factory RegistrationDnsSettingsGlueRecord.fromMap(Map<String, dynamic> map) {
-    return RegistrationDnsSettingsGlueRecord(
-      hostName: pulumi.Input.fromValue(map['hostName'] as String),
-      ipv4Addresses: (() { final guardedValue = map['ipv4Addresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      ipv6Addresses: (() { final guardedValue = map['ipv6Addresses']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostName: pulumi.decodeInput(map['hostName'], pulumi.decodeString),
+      ipv4Addresses: pulumi.decodeOptionalInput(
+        map['ipv4Addresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      ipv6Addresses: pulumi.decodeOptionalInput(
+        map['ipv6Addresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

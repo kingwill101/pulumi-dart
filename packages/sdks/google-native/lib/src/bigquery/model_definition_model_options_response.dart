@@ -3,21 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Output-only, Beta] Model options used for the first training run. These options are immutable for subsequent training runs. Default values are used for any options not specified in the input query.
-class ModelDefinitionModelOptionsResponse {
-  final pulumi.Input<List<String>> labels;
-  final pulumi.Input<String> lossType;
-  final pulumi.Input<String> modelType;
-
-  /// Creates a new [ModelDefinitionModelOptionsResponse].
-  /// [labels] Required.
-  /// [lossType] Required.
-  /// [modelType] Required.
-  const ModelDefinitionModelOptionsResponse({
-    required this.labels,
-    required this.lossType,
-    required this.modelType,
-  });
-
+class const ModelDefinitionModelOptionsResponse({
+  required final pulumi.Input<List<String>> labels,
+  required final pulumi.Input<String> lossType,
+  required final pulumi.Input<String> modelType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'labels': labels,
@@ -26,11 +16,14 @@ class ModelDefinitionModelOptionsResponse {
     };
   }
 
-  factory ModelDefinitionModelOptionsResponse.fromMap(Map<String, dynamic> map) {
-    return ModelDefinitionModelOptionsResponse(
-      labels: pulumi.Input.fromValue((map['labels'] as List).cast<String>()),
-      lossType: pulumi.Input.fromValue(map['lossType'] as String),
-      modelType: pulumi.Input.fromValue(map['modelType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      labels: pulumi.decodeInput(
+        map['labels'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      lossType: pulumi.decodeInput(map['lossType'], pulumi.decodeString),
+      modelType: pulumi.decodeInput(map['modelType'], pulumi.decodeString),
     );
   }
 }

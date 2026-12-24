@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_desired_user_created_endpoints_args.dart';
 import 'instance_desired_user_created_endpoints_desired_user_created_endpoint.dart';
 import 'instance_desired_user_created_endpoints_state.dart';
@@ -2209,14 +2210,21 @@ class InstanceDesiredUserCreatedEndpoints extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A list of desired user endpoints
   /// Structure is documented below.
-  late final pulumi.Output<List<InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint>?> desiredUserCreatedEndpoints;
+  late final pulumi.Output<
+    List<InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint>?
+  >
+  desiredUserCreatedEndpoints;
+
   /// The name of the Memorystore instance these endpoints should be added to.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The name of the region of the Memorystore instance these endpoints should be added to.
   late final pulumi.Output<String> region;
 
@@ -2229,13 +2237,26 @@ class InstanceDesiredUserCreatedEndpoints extends pulumi.CustomResource {
     InstanceDesiredUserCreatedEndpointsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:memorystore/instanceDesiredUserCreatedEndpoints:InstanceDesiredUserCreatedEndpoints',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:memorystore/instanceDesiredUserCreatedEndpoints:InstanceDesiredUserCreatedEndpoints',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    desiredUserCreatedEndpoints = registerOutput<List<InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint>?>('desiredUserCreatedEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint>(guardedValue, (value) => InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    desiredUserCreatedEndpoints =
+        registerOutput<
+          List<InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint>?
+        >(
+          'desiredUserCreatedEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint
+                  .fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
@@ -2260,13 +2281,26 @@ class InstanceDesiredUserCreatedEndpoints extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:memorystore/instanceDesiredUserCreatedEndpoints:InstanceDesiredUserCreatedEndpoints',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:memorystore/instanceDesiredUserCreatedEndpoints:InstanceDesiredUserCreatedEndpoints',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    desiredUserCreatedEndpoints = registerOutput<List<InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint>?>('desiredUserCreatedEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint>(guardedValue, (value) => InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
+    desiredUserCreatedEndpoints =
+        registerOutput<
+          List<InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint>?
+        >(
+          'desiredUserCreatedEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint
+                  .fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
@@ -2282,8 +2316,21 @@ class InstanceDesiredUserCreatedEndpoints extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    desiredUserCreatedEndpoints = registerOutput<List<InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint>?>('desiredUserCreatedEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint>(guardedValue, (value) => InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    desiredUserCreatedEndpoints =
+        registerOutput<
+          List<InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint>?
+        >(
+          'desiredUserCreatedEndpoints',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InstanceDesiredUserCreatedEndpointsDesiredUserCreatedEndpoint
+                  .fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
   }

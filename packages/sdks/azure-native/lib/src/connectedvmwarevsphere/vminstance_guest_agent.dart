@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'guest_credential_vminstance_guest_agent_response.dart';
 import 'http_proxy_configuration_response.dart';
 import 'resource_status_response.dart';
@@ -209,28 +210,41 @@ import 'vminstance_guest_agent_args.dart';
 class VMInstanceGuestAgent extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Username / Password Credentials to provision guest agent.
-  late final pulumi.Output<GuestCredentialVMInstanceGuestAgentResponse?> credentials;
+  late final pulumi.Output<GuestCredentialVMInstanceGuestAgentResponse?>
+  credentials;
+
   /// Gets the name of the corresponding resource in Kubernetes.
   late final pulumi.Output<String> customResourceName;
+
   /// HTTP Proxy configuration for the VM.
   late final pulumi.Output<HttpProxyConfigurationResponse?> httpProxyConfig;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The resource id of the private link scope this machine is assigned to, if any.
   late final pulumi.Output<String?> privateLinkScopeResourceId;
+
   /// Gets or sets the guest agent provisioning action.
   late final pulumi.Output<String?> provisioningAction;
+
   /// Gets the provisioning state.
   late final pulumi.Output<String> provisioningState;
+
   /// Gets or sets the guest agent status.
   late final pulumi.Output<String> status;
+
   /// The resource status information.
   late final pulumi.Output<List<ResourceStatusResponse>> statuses;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Gets or sets a unique identifier for this resource.
   late final pulumi.Output<String> uuid;
 
@@ -243,22 +257,47 @@ class VMInstanceGuestAgent extends pulumi.CustomResource {
     VMInstanceGuestAgentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:connectedvmwarevsphere:VMInstanceGuestAgent',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:connectedvmwarevsphere:VMInstanceGuestAgent',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    credentials = registerOutput<GuestCredentialVMInstanceGuestAgentResponse?>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuestCredentialVMInstanceGuestAgentResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    credentials = registerOutput<GuestCredentialVMInstanceGuestAgentResponse?>(
+      'credentials',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GuestCredentialVMInstanceGuestAgentResponse.fromMap,
+      ),
+    );
     customResourceName = registerOutput<String>('customResourceName');
-    httpProxyConfig = registerOutput<HttpProxyConfigurationResponse?>('httpProxyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HttpProxyConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    httpProxyConfig = registerOutput<HttpProxyConfigurationResponse?>(
+      'httpProxyConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HttpProxyConfigurationResponse.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    privateLinkScopeResourceId = registerOutput<String?>('privateLinkScopeResourceId');
+    privateLinkScopeResourceId = registerOutput<String?>(
+      'privateLinkScopeResourceId',
+    );
     provisioningAction = registerOutput<String?>('provisioningAction');
     provisioningState = registerOutput<String>('provisioningState');
     status = registerOutput<String>('status');
-    statuses = registerOutput<List<ResourceStatusResponse>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceStatusResponse>(guardedValue, (value) => ResourceStatusResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    statuses = registerOutput<List<ResourceStatusResponse>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ResourceStatusResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     uuid = registerOutput<String>('uuid');
   }
@@ -273,16 +312,41 @@ class VMInstanceGuestAgent extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    credentials = registerOutput<GuestCredentialVMInstanceGuestAgentResponse?>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GuestCredentialVMInstanceGuestAgentResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    credentials = registerOutput<GuestCredentialVMInstanceGuestAgentResponse?>(
+      'credentials',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GuestCredentialVMInstanceGuestAgentResponse.fromMap,
+      ),
+    );
     customResourceName = registerOutput<String>('customResourceName');
-    httpProxyConfig = registerOutput<HttpProxyConfigurationResponse?>('httpProxyConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HttpProxyConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    privateLinkScopeResourceId = registerOutput<String?>('privateLinkScopeResourceId');
+    httpProxyConfig = registerOutput<HttpProxyConfigurationResponse?>(
+      'httpProxyConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        HttpProxyConfigurationResponse.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    privateLinkScopeResourceId = registerOutput<String?>(
+      'privateLinkScopeResourceId',
+    );
     provisioningAction = registerOutput<String?>('provisioningAction');
     provisioningState = registerOutput<String>('provisioningState');
     status = registerOutput<String>('status');
-    statuses = registerOutput<List<ResourceStatusResponse>>('statuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResourceStatusResponse>(guardedValue, (value) => ResourceStatusResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    statuses = registerOutput<List<ResourceStatusResponse>>(
+      'statuses',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ResourceStatusResponse.fromMap),
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
     uuid = registerOutput<String>('uuid');
   }

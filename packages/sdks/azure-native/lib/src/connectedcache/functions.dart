@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cache_nodes_operation_args.dart';
 import 'get_cache_nodes_operation_result.dart';
 import 'get_enterprise_customer_operation_args.dart';
@@ -50,11 +51,13 @@ pulumi.Output<GetCacheNodesOperationResult> getCacheNodesOperationOutput(
   GetCacheNodesOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:connectedcache:getCacheNodesOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCacheNodesOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:connectedcache:getCacheNodesOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCacheNodesOperationResult.fromMap);
 }
 
 /// Retrieves the properties of a Enterprise customer
@@ -75,15 +78,18 @@ Future<GetEnterpriseCustomerOperationResult> getEnterpriseCustomerOperation(
   return GetEnterpriseCustomerOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetEnterpriseCustomerOperationResult> getEnterpriseCustomerOperationOutput(
+pulumi.Output<GetEnterpriseCustomerOperationResult>
+getEnterpriseCustomerOperationOutput(
   GetEnterpriseCustomerOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:connectedcache:getEnterpriseCustomerOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnterpriseCustomerOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:connectedcache:getEnterpriseCustomerOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnterpriseCustomerOperationResult.fromMap);
 }
 
 /// This api gets ispCacheNode resource information
@@ -93,7 +99,8 @@ pulumi.Output<GetEnterpriseCustomerOperationResult> getEnterpriseCustomerOperati
 /// Other available API versions: 2024-11-30-preview, 2026-06-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native connectedcache [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_connectedcache_get_enterprise_mcc_cache_nodes_operation_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetEnterpriseMccCacheNodesOperationResult> getEnterpriseMccCacheNodesOperation(
+Future<GetEnterpriseMccCacheNodesOperationResult>
+getEnterpriseMccCacheNodesOperation(
   GetEnterpriseMccCacheNodesOperationArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -106,15 +113,18 @@ Future<GetEnterpriseMccCacheNodesOperationResult> getEnterpriseMccCacheNodesOper
   return GetEnterpriseMccCacheNodesOperationResult.fromMap(result);
 }
 
-pulumi.Output<GetEnterpriseMccCacheNodesOperationResult> getEnterpriseMccCacheNodesOperationOutput(
+pulumi.Output<GetEnterpriseMccCacheNodesOperationResult>
+getEnterpriseMccCacheNodesOperationOutput(
   GetEnterpriseMccCacheNodesOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:connectedcache:getEnterpriseMccCacheNodesOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnterpriseMccCacheNodesOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:connectedcache:getEnterpriseMccCacheNodesOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnterpriseMccCacheNodesOperationResult.fromMap);
 }
 
 /// This api gets ispCacheNode resource auto update histrory information
@@ -124,7 +134,8 @@ pulumi.Output<GetEnterpriseMccCacheNodesOperationResult> getEnterpriseMccCacheNo
 /// Other available API versions: 2026-06-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native connectedcache [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_connectedcache_get_enterprise_mcc_cache_nodes_operation_cache_node_auto_update_history_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistoryResult> getEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistory(
+Future<GetEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistoryResult>
+getEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistory(
   GetEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistoryArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -134,18 +145,28 @@ Future<GetEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistoryResult> getE
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistoryResult.fromMap(result);
+  return GetEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistoryResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistoryResult> getEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistoryOutput(
+pulumi.Output<
+  GetEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistoryResult
+>
+getEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistoryOutput(
   GetEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:connectedcache:getEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistory',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:connectedcache:getEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistory',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistoryResult
+            .fromMap,
+      );
 }
 
 /// This api gets secrets of the ispCacheNode resource install details
@@ -155,7 +176,8 @@ pulumi.Output<GetEnterpriseMccCacheNodesOperationCacheNodeAutoUpdateHistoryResul
 /// Other available API versions: 2024-11-30-preview, 2026-06-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native connectedcache [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_connectedcache_get_enterprise_mcc_cache_nodes_operation_cache_node_install_details_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsResult> getEnterpriseMccCacheNodesOperationCacheNodeInstallDetails(
+Future<GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsResult>
+getEnterpriseMccCacheNodesOperationCacheNodeInstallDetails(
   GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -165,18 +187,26 @@ Future<GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsResult> getEnte
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsResult.fromMap(result);
+  return GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsResult> getEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsOutput(
+pulumi.Output<GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsResult>
+getEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsOutput(
   GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:connectedcache:getEnterpriseMccCacheNodesOperationCacheNodeInstallDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:connectedcache:getEnterpriseMccCacheNodesOperationCacheNodeInstallDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsResult
+            .fromMap,
+      );
 }
 
 /// This api gets ispCacheNode resource issues details histrory information
@@ -186,7 +216,8 @@ pulumi.Output<GetEnterpriseMccCacheNodesOperationCacheNodeInstallDetailsResult> 
 /// Other available API versions: 2026-06-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native connectedcache [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_connectedcache_get_enterprise_mcc_cache_nodes_operation_cache_node_mcc_issue_details_history_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult> getEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistory(
+Future<GetEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult>
+getEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistory(
   GetEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistoryArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -196,18 +227,28 @@ Future<GetEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult>
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult.fromMap(result);
+  return GetEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult> getEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistoryOutput(
+pulumi.Output<
+  GetEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult
+>
+getEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistoryOutput(
   GetEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:connectedcache:getEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistory',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:connectedcache:getEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistory',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult
+            .fromMap,
+      );
 }
 
 /// This api gets ispCacheNode resource tls certificate histrory information
@@ -217,7 +258,8 @@ pulumi.Output<GetEnterpriseMccCacheNodesOperationCacheNodeMccIssueDetailsHistory
 /// Other available API versions: 2026-06-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native connectedcache [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_connectedcache_get_enterprise_mcc_cache_nodes_operation_cache_node_tls_certificate_history_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistoryResult> getEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistory(
+Future<GetEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistoryResult>
+getEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistory(
   GetEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistoryArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -227,18 +269,28 @@ Future<GetEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistoryResult> 
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistoryResult.fromMap(result);
+  return GetEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistoryResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistoryResult> getEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistoryOutput(
+pulumi.Output<
+  GetEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistoryResult
+>
+getEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistoryOutput(
   GetEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:connectedcache:getEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistory',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:connectedcache:getEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistory',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetEnterpriseMccCacheNodesOperationCacheNodeTlsCertificateHistoryResult
+            .fromMap,
+      );
 }
 
 /// Gets the enterprise mcc customer resource information using this get call
@@ -265,11 +317,13 @@ pulumi.Output<GetEnterpriseMccCustomerResult> getEnterpriseMccCustomerOutput(
   GetEnterpriseMccCustomerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:connectedcache:getEnterpriseMccCustomer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnterpriseMccCustomerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:connectedcache:getEnterpriseMccCustomer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnterpriseMccCustomerResult.fromMap);
 }
 
 /// This api gets ispCacheNode resource information
@@ -296,11 +350,13 @@ pulumi.Output<GetIspCacheNodesOperationResult> getIspCacheNodesOperationOutput(
   GetIspCacheNodesOperationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:connectedcache:getIspCacheNodesOperation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIspCacheNodesOperationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:connectedcache:getIspCacheNodesOperation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIspCacheNodesOperationResult.fromMap);
 }
 
 /// This api gets ispCacheNode resource information
@@ -310,7 +366,8 @@ pulumi.Output<GetIspCacheNodesOperationResult> getIspCacheNodesOperationOutput(
 /// Other available API versions: 2024-11-30-preview, 2026-06-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native connectedcache [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_connectedcache_get_isp_cache_nodes_operation_bgp_cidrs_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetIspCacheNodesOperationBgpCidrsResult> getIspCacheNodesOperationBgpCidrs(
+Future<GetIspCacheNodesOperationBgpCidrsResult>
+getIspCacheNodesOperationBgpCidrs(
   GetIspCacheNodesOperationBgpCidrsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -323,15 +380,18 @@ Future<GetIspCacheNodesOperationBgpCidrsResult> getIspCacheNodesOperationBgpCidr
   return GetIspCacheNodesOperationBgpCidrsResult.fromMap(result);
 }
 
-pulumi.Output<GetIspCacheNodesOperationBgpCidrsResult> getIspCacheNodesOperationBgpCidrsOutput(
+pulumi.Output<GetIspCacheNodesOperationBgpCidrsResult>
+getIspCacheNodesOperationBgpCidrsOutput(
   GetIspCacheNodesOperationBgpCidrsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:connectedcache:getIspCacheNodesOperationBgpCidrs',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIspCacheNodesOperationBgpCidrsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:connectedcache:getIspCacheNodesOperationBgpCidrs',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIspCacheNodesOperationBgpCidrsResult.fromMap);
 }
 
 /// This api gets ispCacheNode resource auto update histrory information
@@ -341,7 +401,8 @@ pulumi.Output<GetIspCacheNodesOperationBgpCidrsResult> getIspCacheNodesOperation
 /// Other available API versions: 2026-06-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native connectedcache [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_connectedcache_get_isp_cache_nodes_operation_cache_node_auto_update_history_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetIspCacheNodesOperationCacheNodeAutoUpdateHistoryResult> getIspCacheNodesOperationCacheNodeAutoUpdateHistory(
+Future<GetIspCacheNodesOperationCacheNodeAutoUpdateHistoryResult>
+getIspCacheNodesOperationCacheNodeAutoUpdateHistory(
   GetIspCacheNodesOperationCacheNodeAutoUpdateHistoryArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -351,18 +412,23 @@ Future<GetIspCacheNodesOperationCacheNodeAutoUpdateHistoryResult> getIspCacheNod
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetIspCacheNodesOperationCacheNodeAutoUpdateHistoryResult.fromMap(result);
+  return GetIspCacheNodesOperationCacheNodeAutoUpdateHistoryResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetIspCacheNodesOperationCacheNodeAutoUpdateHistoryResult> getIspCacheNodesOperationCacheNodeAutoUpdateHistoryOutput(
+pulumi.Output<GetIspCacheNodesOperationCacheNodeAutoUpdateHistoryResult>
+getIspCacheNodesOperationCacheNodeAutoUpdateHistoryOutput(
   GetIspCacheNodesOperationCacheNodeAutoUpdateHistoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:connectedcache:getIspCacheNodesOperationCacheNodeAutoUpdateHistory',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIspCacheNodesOperationCacheNodeAutoUpdateHistoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:connectedcache:getIspCacheNodesOperationCacheNodeAutoUpdateHistory',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIspCacheNodesOperationCacheNodeAutoUpdateHistoryResult.fromMap);
 }
 
 /// This api gets secrets of the ispCacheNode resource install details
@@ -372,7 +438,8 @@ pulumi.Output<GetIspCacheNodesOperationCacheNodeAutoUpdateHistoryResult> getIspC
 /// Other available API versions: 2024-11-30-preview, 2026-06-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native connectedcache [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_connectedcache_get_isp_cache_nodes_operation_cache_node_install_details_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetIspCacheNodesOperationCacheNodeInstallDetailsResult> getIspCacheNodesOperationCacheNodeInstallDetails(
+Future<GetIspCacheNodesOperationCacheNodeInstallDetailsResult>
+getIspCacheNodesOperationCacheNodeInstallDetails(
   GetIspCacheNodesOperationCacheNodeInstallDetailsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -385,15 +452,18 @@ Future<GetIspCacheNodesOperationCacheNodeInstallDetailsResult> getIspCacheNodesO
   return GetIspCacheNodesOperationCacheNodeInstallDetailsResult.fromMap(result);
 }
 
-pulumi.Output<GetIspCacheNodesOperationCacheNodeInstallDetailsResult> getIspCacheNodesOperationCacheNodeInstallDetailsOutput(
+pulumi.Output<GetIspCacheNodesOperationCacheNodeInstallDetailsResult>
+getIspCacheNodesOperationCacheNodeInstallDetailsOutput(
   GetIspCacheNodesOperationCacheNodeInstallDetailsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:connectedcache:getIspCacheNodesOperationCacheNodeInstallDetails',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIspCacheNodesOperationCacheNodeInstallDetailsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:connectedcache:getIspCacheNodesOperationCacheNodeInstallDetails',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIspCacheNodesOperationCacheNodeInstallDetailsResult.fromMap);
 }
 
 /// This api gets ispCacheNode resource issues details histrory information
@@ -403,7 +473,8 @@ pulumi.Output<GetIspCacheNodesOperationCacheNodeInstallDetailsResult> getIspCach
 /// Other available API versions: 2026-06-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native connectedcache [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_connectedcache_get_isp_cache_nodes_operation_cache_node_mcc_issue_details_history_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetIspCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult> getIspCacheNodesOperationCacheNodeMccIssueDetailsHistory(
+Future<GetIspCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult>
+getIspCacheNodesOperationCacheNodeMccIssueDetailsHistory(
   GetIspCacheNodesOperationCacheNodeMccIssueDetailsHistoryArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -413,18 +484,25 @@ Future<GetIspCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult> getIspCac
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetIspCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult.fromMap(result);
+  return GetIspCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetIspCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult> getIspCacheNodesOperationCacheNodeMccIssueDetailsHistoryOutput(
+pulumi.Output<GetIspCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult>
+getIspCacheNodesOperationCacheNodeMccIssueDetailsHistoryOutput(
   GetIspCacheNodesOperationCacheNodeMccIssueDetailsHistoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:connectedcache:getIspCacheNodesOperationCacheNodeMccIssueDetailsHistory',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIspCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:connectedcache:getIspCacheNodesOperationCacheNodeMccIssueDetailsHistory',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(
+        GetIspCacheNodesOperationCacheNodeMccIssueDetailsHistoryResult.fromMap,
+      );
 }
 
 /// Gets the ispCustomer resource information using this get call
@@ -451,9 +529,11 @@ pulumi.Output<GetIspCustomerResult> getIspCustomerOutput(
   GetIspCustomerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:connectedcache:getIspCustomer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIspCustomerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:connectedcache:getIspCustomer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIspCustomerResult.fromMap);
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'topic_authorization_rule_args.dart';
 import 'topic_authorization_rule_state.dart';
 
@@ -309,24 +310,34 @@ import 'topic_authorization_rule_state.dart';
 class TopicAuthorizationRule extends pulumi.CustomResource {
   /// Grants listen access to this this Authorization Rule. Defaults to `false`.
   late final pulumi.Output<bool?> listen;
+
   /// Grants manage access to this this Authorization Rule. When this property is `true` - both `listen` and `send` must be too. Defaults to `false`.
   late final pulumi.Output<bool?> manage;
+
   /// Specifies the name of the ServiceBus Topic Authorization Rule resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The Primary Connection String for the ServiceBus Topic authorization Rule.
   late final pulumi.Output<String> primaryConnectionString;
+
   /// The alias Primary Connection String for the ServiceBus Namespace, if the namespace is Geo DR paired.
   late final pulumi.Output<String> primaryConnectionStringAlias;
+
   /// The Primary Key for the ServiceBus Topic authorization Rule.
   late final pulumi.Output<String> primaryKey;
+
   /// The Secondary Connection String for the ServiceBus Topic authorization Rule.
   late final pulumi.Output<String> secondaryConnectionString;
+
   /// The alias Secondary Connection String for the ServiceBus Namespace
   late final pulumi.Output<String> secondaryConnectionStringAlias;
+
   /// The Secondary Key for the ServiceBus Topic authorization Rule.
   late final pulumi.Output<String> secondaryKey;
+
   /// Grants send access to this this Authorization Rule. Defaults to `false`.
   late final pulumi.Output<bool?> send;
+
   /// Specifies the ID of the ServiceBus Topic. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** At least one of the 3 permissions below needs to be set.
@@ -341,20 +352,39 @@ class TopicAuthorizationRule extends pulumi.CustomResource {
     TopicAuthorizationRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:servicebus/topicAuthorizationRule:TopicAuthorizationRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['primaryConnectionString', 'primaryConnectionStringAlias', 'primaryKey', 'secondaryConnectionString', 'secondaryConnectionStringAlias', 'secondaryKey'],
-        ) {
+         'azure:servicebus/topicAuthorizationRule:TopicAuthorizationRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'primaryConnectionString',
+           'primaryConnectionStringAlias',
+           'primaryKey',
+           'secondaryConnectionString',
+           'secondaryConnectionStringAlias',
+           'secondaryKey',
+         ],
+       ) {
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
     this.name = registerOutput<String>('name');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
-    primaryConnectionStringAlias = registerOutput<String>('primaryConnectionStringAlias', isSecret: true);
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
+    primaryConnectionStringAlias = registerOutput<String>(
+      'primaryConnectionStringAlias',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
-    secondaryConnectionStringAlias = registerOutput<String>('secondaryConnectionStringAlias', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
+    secondaryConnectionStringAlias = registerOutput<String>(
+      'secondaryConnectionStringAlias',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     send = registerOutput<bool?>('send');
     topicId = registerOutput<String>('topicId');
@@ -379,19 +409,31 @@ class TopicAuthorizationRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:servicebus/topicAuthorizationRule:TopicAuthorizationRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:servicebus/topicAuthorizationRule:TopicAuthorizationRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
     this.name = registerOutput<String>('name');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
-    primaryConnectionStringAlias = registerOutput<String>('primaryConnectionStringAlias', isSecret: true);
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
+    primaryConnectionStringAlias = registerOutput<String>(
+      'primaryConnectionStringAlias',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
-    secondaryConnectionStringAlias = registerOutput<String>('secondaryConnectionStringAlias', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
+    secondaryConnectionStringAlias = registerOutput<String>(
+      'secondaryConnectionStringAlias',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     send = registerOutput<bool?>('send');
     topicId = registerOutput<String>('topicId');
@@ -404,17 +446,36 @@ class TopicAuthorizationRule extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['primaryConnectionString', 'primaryConnectionStringAlias', 'primaryKey', 'secondaryConnectionString', 'secondaryConnectionStringAlias', 'secondaryKey'],
+        additionalSecretOutputs: const [
+          'primaryConnectionString',
+          'primaryConnectionStringAlias',
+          'primaryKey',
+          'secondaryConnectionString',
+          'secondaryConnectionStringAlias',
+          'secondaryKey',
+        ],
         isResourceReference: true,
       ) {
     listen = registerOutput<bool?>('listen');
     manage = registerOutput<bool?>('manage');
-    this.name = registerOutput<String>('name');
-    primaryConnectionString = registerOutput<String>('primaryConnectionString', isSecret: true);
-    primaryConnectionStringAlias = registerOutput<String>('primaryConnectionStringAlias', isSecret: true);
+    name = registerOutput<String>('name');
+    primaryConnectionString = registerOutput<String>(
+      'primaryConnectionString',
+      isSecret: true,
+    );
+    primaryConnectionStringAlias = registerOutput<String>(
+      'primaryConnectionStringAlias',
+      isSecret: true,
+    );
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
-    secondaryConnectionString = registerOutput<String>('secondaryConnectionString', isSecret: true);
-    secondaryConnectionStringAlias = registerOutput<String>('secondaryConnectionStringAlias', isSecret: true);
+    secondaryConnectionString = registerOutput<String>(
+      'secondaryConnectionString',
+      isSecret: true,
+    );
+    secondaryConnectionStringAlias = registerOutput<String>(
+      'secondaryConnectionStringAlias',
+      isSecret: true,
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
     send = registerOutput<bool?>('send');
     topicId = registerOutput<String>('topicId');

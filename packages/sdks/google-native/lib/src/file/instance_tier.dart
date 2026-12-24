@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The service tier of the instance.
-enum InstanceTier implements pulumi.PulumiEnum<String> {
+enum InstanceTier(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   tierUnspecified("TIER_UNSPECIFIED"),
   standard("STANDARD"),
   premium("PREMIUM"),
@@ -12,16 +13,16 @@ enum InstanceTier implements pulumi.PulumiEnum<String> {
   zonal("ZONAL"),
   regional("REGIONAL");
 
-  const InstanceTier(this.wireValue);
-  @override
-  final String wireValue;
-
-  static InstanceTier fromValue(String value) {
-    for (final item in InstanceTier.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown InstanceTier value: $value');
-  }
+  static InstanceTier fromValue(String value) => switch (value) {
+    "TIER_UNSPECIFIED" => .tierUnspecified,
+    "STANDARD" => .standard,
+    "PREMIUM" => .premium,
+    "BASIC_HDD" => .basicHdd,
+    "BASIC_SSD" => .basicSsd,
+    "HIGH_SCALE_SSD" => .highScaleSsd,
+    "ENTERPRISE" => .enterprise,
+    "ZONAL" => .zonal,
+    "REGIONAL" => .regional,
+    _ => throw ArgumentError('Unknown InstanceTier value: $value'),
+  };
 }

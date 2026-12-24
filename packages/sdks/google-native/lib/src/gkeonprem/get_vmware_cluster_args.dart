@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVmwareCluster.
 /// {@endtemplate}
 /// {@macro pulumi_gkeonprem_v1_get_vmware_cluster_args_doc}
-class GetVmwareClusterArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String?>? view;
-  final pulumi.Input<String> vmwareClusterId;
-
-  /// Creates a new [GetVmwareClusterArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [view] Optional.
-  /// [vmwareClusterId] Required.
-  const GetVmwareClusterArgs({
-    required this.location,
-    this.project,
-    this.view,
-    required this.vmwareClusterId,
-  });
-
+class const GetVmwareClusterArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  final pulumi.Input<String?>? view,
+  required final pulumi.Input<String> vmwareClusterId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,15 @@ class GetVmwareClusterArgs {
     };
   }
 
-  factory GetVmwareClusterArgs.fromMap(Map<String, dynamic> map) {
-    return GetVmwareClusterArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      view: (() { final guardedValue = map['view']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vmwareClusterId: pulumi.Input.fromValue(map['vmwareClusterId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      view: pulumi.decodeOptionalInput(map['view'], pulumi.decodeString),
+      vmwareClusterId: pulumi.decodeInput(
+        map['vmwareClusterId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

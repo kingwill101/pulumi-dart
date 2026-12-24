@@ -1,47 +1,56 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'lifecycle_policy_action.dart';
 import 'lifecycle_policy_selection.dart';
 
 /// Represents a rule in an ECR lifecycle policy.
-class LifecyclePolicyRule {
+class const LifecyclePolicyRule({
   /// The action to take when the rule is triggered.
-  final pulumi.Input<LifecyclePolicyAction> action;
+  required final pulumi.Input<LifecyclePolicyAction> action,
+
   /// A description of the rule.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The priority of the rule, must be unique within the policy.
-  final pulumi.Input<int> rulePriority;
+  required final pulumi.Input<int> rulePriority,
+
   /// The selection criteria for the rule.
-  final pulumi.Input<LifecyclePolicySelection> selection;
-
-  /// Creates a new [LifecyclePolicyRule].
-  /// [action] The action to take when the rule is triggered.
-  /// [description] A description of the rule.
-  /// [rulePriority] The priority of the rule, must be unique within the policy.
-  /// [selection] The selection criteria for the rule.
-  const LifecyclePolicyRule({
-    required this.action,
-    this.description,
-    required this.rulePriority,
-    required this.selection,
-  });
-
+  required final pulumi.Input<LifecyclePolicySelection> selection,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'action': pulumi.Input.mapInputValue<LifecyclePolicyAction, Map<String, dynamic>>(action, (value) => value.toMap()),
+      'action':
+          pulumi.Input.mapInputValue<
+            LifecyclePolicyAction,
+            Map<String, dynamic>
+          >(action, (value) => value.toMap()),
       'description': ?description,
       'rulePriority': rulePriority,
-      'selection': pulumi.Input.mapInputValue<LifecyclePolicySelection, Map<String, dynamic>>(selection, (value) => value.toMap()),
+      'selection':
+          pulumi.Input.mapInputValue<
+            LifecyclePolicySelection,
+            Map<String, dynamic>
+          >(selection, (value) => value.toMap()),
     };
   }
 
-  factory LifecyclePolicyRule.fromMap(Map<String, dynamic> map) {
-    return LifecyclePolicyRule(
-      action: pulumi.Input.fromValue(LifecyclePolicyAction.fromMap((map['action']! as Map).cast<String, dynamic>())),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rulePriority: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['rulePriority'])),
-      selection: pulumi.Input.fromValue(LifecyclePolicySelection.fromMap((map['selection']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeObjectInput(
+        map['action'],
+        LifecyclePolicyAction.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      rulePriority: pulumi.decodeInput(map['rulePriority'], pulumi.decodeInt),
+      selection: pulumi.decodeObjectInput(
+        map['selection'],
+        LifecyclePolicySelection.fromMap,
+      ),
     );
   }
 }

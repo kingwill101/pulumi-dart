@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GatewayRouteSpecHttpRouteActionRewriteHostname {
+class const GatewayRouteSpecHttpRouteActionRewriteHostname({
   /// Default target host name to write to. Valid values: `ENABLED`, `DISABLED`.
-  final pulumi.Input<String> defaultTargetHostname;
-
-  /// Creates a new [GatewayRouteSpecHttpRouteActionRewriteHostname].
-  /// [defaultTargetHostname] Default target host name to write to. Valid values: `ENABLED`, `DISABLED`.
-  const GatewayRouteSpecHttpRouteActionRewriteHostname({
-    required this.defaultTargetHostname,
-  });
-
+  required final pulumi.Input<String> defaultTargetHostname,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'defaultTargetHostname': defaultTargetHostname,
-    };
+    return <String, dynamic>{'defaultTargetHostname': defaultTargetHostname};
   }
 
-  factory GatewayRouteSpecHttpRouteActionRewriteHostname.fromMap(Map<String, dynamic> map) {
-    return GatewayRouteSpecHttpRouteActionRewriteHostname(
-      defaultTargetHostname: pulumi.Input.fromValue(map['defaultTargetHostname'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultTargetHostname: pulumi.decodeInput(
+        map['defaultTargetHostname'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

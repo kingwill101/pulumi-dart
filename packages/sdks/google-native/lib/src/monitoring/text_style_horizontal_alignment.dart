@@ -1,22 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The horizontal alignment of both the title and content
-enum TextStyleHorizontalAlignment implements pulumi.PulumiEnum<String> {
+enum TextStyleHorizontalAlignment(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   horizontalAlignmentUnspecified("HORIZONTAL_ALIGNMENT_UNSPECIFIED"),
   hLeft("H_LEFT"),
   hCenter("H_CENTER"),
   hRight("H_RIGHT");
 
-  const TextStyleHorizontalAlignment(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TextStyleHorizontalAlignment fromValue(String value) {
-    for (final item in TextStyleHorizontalAlignment.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TextStyleHorizontalAlignment value: $value');
-  }
+  static TextStyleHorizontalAlignment fromValue(String value) =>
+      switch (value) {
+        "HORIZONTAL_ALIGNMENT_UNSPECIFIED" => .horizontalAlignmentUnspecified,
+        "H_LEFT" => .hLeft,
+        "H_CENTER" => .hCenter,
+        "H_RIGHT" => .hRight,
+        _ => throw ArgumentError(
+          'Unknown TextStyleHorizontalAlignment value: $value',
+        ),
+      };
 }

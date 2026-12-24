@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_pool_account_recovery_setting.dart';
 import 'user_pool_admin_create_user_config.dart';
 import 'user_pool_device_configuration.dart';
@@ -22,193 +23,314 @@ import 'user_pool_web_authn_configuration.dart';
 /// The set of arguments for UserPool.
 /// {@endtemplate}
 /// {@macro pulumi_cognito_user_pool_user_pool_args_doc}
-class UserPoolArgs {
+class const UserPoolArgs({
   /// Configuration block to define which verified available method a user can use to recover their forgotten password. Detailed below.
-  final pulumi.Input<UserPoolAccountRecoverySetting?>? accountRecoverySetting;
+  final pulumi.Input<UserPoolAccountRecoverySetting?>? accountRecoverySetting,
+
   /// Configuration block for creating a new user profile. Detailed below.
-  final pulumi.Input<UserPoolAdminCreateUserConfig?>? adminCreateUserConfig;
+  final pulumi.Input<UserPoolAdminCreateUserConfig?>? adminCreateUserConfig,
+
   /// Attributes supported as an alias for this user pool. Valid values: `phoneNumber`, `email`, or `preferredUsername`. Conflicts with `usernameAttributes`.
-  final pulumi.Input<List<String>?>? aliasAttributes;
+  final pulumi.Input<List<String>?>? aliasAttributes,
+
   /// Attributes to be auto-verified. Valid values: `email`, `phoneNumber`.
-  final pulumi.Input<List<String>?>? autoVerifiedAttributes;
+  final pulumi.Input<List<String>?>? autoVerifiedAttributes,
+
   /// When active, DeletionProtection prevents accidental deletion of your user pool. Before you can delete a user pool that you have protected against deletion, you must deactivate this feature. Valid values are `ACTIVE` and `INACTIVE`, Default value is `INACTIVE`.
-  final pulumi.Input<String?>? deletionProtection;
+  final pulumi.Input<String?>? deletionProtection,
+
   /// Configuration block for the user pool's device tracking. Detailed below.
-  final pulumi.Input<UserPoolDeviceConfiguration?>? deviceConfiguration;
+  final pulumi.Input<UserPoolDeviceConfiguration?>? deviceConfiguration,
+
   /// Configuration block for configuring email. Detailed below.
-  final pulumi.Input<UserPoolEmailConfiguration?>? emailConfiguration;
+  final pulumi.Input<UserPoolEmailConfiguration?>? emailConfiguration,
+
   /// Configuration block for configuring email Multi-Factor Authentication (MFA); requires at least 2 `accountRecoverySetting` entries; requires an `emailConfiguration` configuration block. Effective only when `mfaConfiguration` is `ON` or `OPTIONAL`. Detailed below.
-  final pulumi.Input<UserPoolEmailMfaConfiguration?>? emailMfaConfiguration;
+  final pulumi.Input<UserPoolEmailMfaConfiguration?>? emailMfaConfiguration,
+
   /// String representing the email verification message. Conflicts with `verificationMessageTemplate` configuration block `emailMessage` argument.
-  final pulumi.Input<String?>? emailVerificationMessage;
+  final pulumi.Input<String?>? emailVerificationMessage,
+
   /// String representing the email verification subject. Conflicts with `verificationMessageTemplate` configuration block `emailSubject` argument.
-  final pulumi.Input<String?>? emailVerificationSubject;
+  final pulumi.Input<String?>? emailVerificationSubject,
+
   /// Configuration block for the AWS Lambda triggers associated with the user pool. Detailed below.
-  final pulumi.Input<UserPoolLambdaConfig?>? lambdaConfig;
+  final pulumi.Input<UserPoolLambdaConfig?>? lambdaConfig,
+
   /// Multi-Factor Authentication (MFA) configuration for the User Pool. Defaults of `OFF`. Valid values are `OFF` (MFA Tokens are not required), `ON` (MFA is required for all users to sign in; requires at least one of `emailMfaConfiguration`, `smsConfiguration` or `softwareTokenMfaConfiguration` to be configured), or `OPTIONAL` (MFA Will be required only for individual users who have MFA Enabled; requires at least one of `emailMfaConfiguration`, `smsConfiguration` or `softwareTokenMfaConfiguration` to be configured).
-  final pulumi.Input<String?>? mfaConfiguration;
+  final pulumi.Input<String?>? mfaConfiguration,
+
   /// Name of the user pool.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Configuration block for information about the user pool password policy. Detailed below.
-  final pulumi.Input<UserPoolPasswordPolicy?>? passwordPolicy;
+  final pulumi.Input<UserPoolPasswordPolicy?>? passwordPolicy,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Configuration block for the schema attributes of a user pool. Detailed below. Schema attributes from the [standard attribute set](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#cognito-user-pools-standard-attributes) only need to be specified if they are different from the default configuration. Attributes can be added, but not modified or removed. Maximum of 50 attributes.
-  final pulumi.Input<List<UserPoolSchema>?>? schemas;
+  final pulumi.Input<List<UserPoolSchema>?>? schemas,
+
   /// Configuration block for information about the user pool sign in policy. Detailed below.
-  final pulumi.Input<UserPoolSignInPolicy?>? signInPolicy;
+  final pulumi.Input<UserPoolSignInPolicy?>? signInPolicy,
+
   /// String representing the SMS authentication message. The Message must contain the `{####}` placeholder, which will be replaced with the code.
-  final pulumi.Input<String?>? smsAuthenticationMessage;
+  final pulumi.Input<String?>? smsAuthenticationMessage,
+
   /// Configuration block for Short Message Service (SMS) settings. Detailed below. These settings apply to SMS user verification and SMS Multi-Factor Authentication (MFA). SMS MFA is activated only when `mfaConfiguration` is set to `ON` or `OPTIONAL` along with this block. Due to Cognito API restrictions, the SMS configuration cannot be removed without recreating the Cognito User Pool. For user data safety, this resource will ignore the removal of this configuration by disabling drift detection. To force resource recreation after this configuration has been applied, see the `taint` command.
-  final pulumi.Input<UserPoolSmsConfiguration?>? smsConfiguration;
+  final pulumi.Input<UserPoolSmsConfiguration?>? smsConfiguration,
+
   /// String representing the SMS verification message. Conflicts with `verificationMessageTemplate` configuration block `smsMessage` argument.
-  final pulumi.Input<String?>? smsVerificationMessage;
+  final pulumi.Input<String?>? smsVerificationMessage,
+
   /// Configuration block for software token Mult-Factor Authentication (MFA) settings. Effective only when `mfaConfiguration` is `ON` or `OPTIONAL`. Detailed below.
-  final pulumi.Input<UserPoolSoftwareTokenMfaConfiguration?>? softwareTokenMfaConfiguration;
+  final pulumi.Input<UserPoolSoftwareTokenMfaConfiguration?>?
+  softwareTokenMfaConfiguration,
+
   /// Map of tags to assign to the User Pool. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Configuration block for user attribute update settings. Detailed below.
-  final pulumi.Input<UserPoolUserAttributeUpdateSettings?>? userAttributeUpdateSettings;
+  final pulumi.Input<UserPoolUserAttributeUpdateSettings?>?
+  userAttributeUpdateSettings,
+
   /// Configuration block for user pool add-ons to enable user pool advanced security mode features. Detailed below.
-  final pulumi.Input<UserPoolUserPoolAddOns?>? userPoolAddOns;
+  final pulumi.Input<UserPoolUserPoolAddOns?>? userPoolAddOns,
+
   /// The user pool [feature plan](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html), or tier. Valid values: `LITE`, `ESSENTIALS`, `PLUS`.
-  final pulumi.Input<String?>? userPoolTier;
+  final pulumi.Input<String?>? userPoolTier,
+
   /// Whether email addresses or phone numbers can be specified as usernames when a user signs up. Conflicts with `aliasAttributes`.
-  final pulumi.Input<List<String>?>? usernameAttributes;
+  final pulumi.Input<List<String>?>? usernameAttributes,
+
   /// Configuration block for username configuration. Detailed below.
-  final pulumi.Input<UserPoolUsernameConfiguration?>? usernameConfiguration;
+  final pulumi.Input<UserPoolUsernameConfiguration?>? usernameConfiguration,
+
   /// Configuration block for verification message templates. Detailed below.
-  final pulumi.Input<UserPoolVerificationMessageTemplate?>? verificationMessageTemplate;
+  final pulumi.Input<UserPoolVerificationMessageTemplate?>?
+  verificationMessageTemplate,
+
   /// Configuration block for web authn configuration. Detailed below.
-  final pulumi.Input<UserPoolWebAuthnConfiguration?>? webAuthnConfiguration;
-
-  /// Creates a new [UserPoolArgs].
-  /// [accountRecoverySetting] Configuration block to define which verified available method a user can use to recover their forgotten password. Detailed below.
-  /// [adminCreateUserConfig] Configuration block for creating a new user profile. Detailed below.
-  /// [aliasAttributes] Attributes supported as an alias for this user pool. Valid values: `phoneNumber`, `email`, or `preferredUsername`. Conflicts with `usernameAttributes`.
-  /// [autoVerifiedAttributes] Attributes to be auto-verified. Valid values: `email`, `phoneNumber`.
-  /// [deletionProtection] When active, DeletionProtection prevents accidental deletion of your user pool. Before you can delete a user pool that you have protected against deletion, you must deactivate this feature. Valid values are `ACTIVE` and `INACTIVE`, Default value is `INACTIVE`.
-  /// [deviceConfiguration] Configuration block for the user pool's device tracking. Detailed below.
-  /// [emailConfiguration] Configuration block for configuring email. Detailed below.
-  /// [emailMfaConfiguration] Configuration block for configuring email Multi-Factor Authentication (MFA); requires at least 2 `accountRecoverySetting` entries; requires an `emailConfiguration` configuration block. Effective only when `mfaConfiguration` is `ON` or `OPTIONAL`. Detailed below.
-  /// [emailVerificationMessage] String representing the email verification message. Conflicts with `verificationMessageTemplate` configuration block `emailMessage` argument.
-  /// [emailVerificationSubject] String representing the email verification subject. Conflicts with `verificationMessageTemplate` configuration block `emailSubject` argument.
-  /// [lambdaConfig] Configuration block for the AWS Lambda triggers associated with the user pool. Detailed below.
-  /// [mfaConfiguration] Multi-Factor Authentication (MFA) configuration for the User Pool. Defaults of `OFF`. Valid values are `OFF` (MFA Tokens are not required), `ON` (MFA is required for all users to sign in; requires at least one of `emailMfaConfiguration`, `smsConfiguration` or `softwareTokenMfaConfiguration` to be configured), or `OPTIONAL` (MFA Will be required only for individual users who have MFA Enabled; requires at least one of `emailMfaConfiguration`, `smsConfiguration` or `softwareTokenMfaConfiguration` to be configured).
-  /// [name] Name of the user pool.
-  /// [passwordPolicy] Configuration block for information about the user pool password policy. Detailed below.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [schemas] Configuration block for the schema attributes of a user pool. Detailed below. Schema attributes from the [standard attribute set](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-settings-attributes.html#cognito-user-pools-standard-attributes) only need to be specified if they are different from the default configuration. Attributes can be added, but not modified or removed. Maximum of 50 attributes.
-  /// [signInPolicy] Configuration block for information about the user pool sign in policy. Detailed below.
-  /// [smsAuthenticationMessage] String representing the SMS authentication message. The Message must contain the `{####}` placeholder, which will be replaced with the code.
-  /// [smsConfiguration] Configuration block for Short Message Service (SMS) settings. Detailed below. These settings apply to SMS user verification and SMS Multi-Factor Authentication (MFA). SMS MFA is activated only when `mfaConfiguration` is set to `ON` or `OPTIONAL` along with this block. Due to Cognito API restrictions, the SMS configuration cannot be removed without recreating the Cognito User Pool. For user data safety, this resource will ignore the removal of this configuration by disabling drift detection. To force resource recreation after this configuration has been applied, see the `taint` command.
-  /// [smsVerificationMessage] String representing the SMS verification message. Conflicts with `verificationMessageTemplate` configuration block `smsMessage` argument.
-  /// [softwareTokenMfaConfiguration] Configuration block for software token Mult-Factor Authentication (MFA) settings. Effective only when `mfaConfiguration` is `ON` or `OPTIONAL`. Detailed below.
-  /// [tags] Map of tags to assign to the User Pool. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [userAttributeUpdateSettings] Configuration block for user attribute update settings. Detailed below.
-  /// [userPoolAddOns] Configuration block for user pool add-ons to enable user pool advanced security mode features. Detailed below.
-  /// [userPoolTier] The user pool [feature plan](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-sign-in-feature-plans.html), or tier. Valid values: `LITE`, `ESSENTIALS`, `PLUS`.
-  /// [usernameAttributes] Whether email addresses or phone numbers can be specified as usernames when a user signs up. Conflicts with `aliasAttributes`.
-  /// [usernameConfiguration] Configuration block for username configuration. Detailed below.
-  /// [verificationMessageTemplate] Configuration block for verification message templates. Detailed below.
-  /// [webAuthnConfiguration] Configuration block for web authn configuration. Detailed below.
-  const UserPoolArgs({
-    this.accountRecoverySetting,
-    this.adminCreateUserConfig,
-    this.aliasAttributes,
-    this.autoVerifiedAttributes,
-    this.deletionProtection,
-    this.deviceConfiguration,
-    this.emailConfiguration,
-    this.emailMfaConfiguration,
-    this.emailVerificationMessage,
-    this.emailVerificationSubject,
-    this.lambdaConfig,
-    this.mfaConfiguration,
-    this.name,
-    this.passwordPolicy,
-    this.region,
-    this.schemas,
-    this.signInPolicy,
-    this.smsAuthenticationMessage,
-    this.smsConfiguration,
-    this.smsVerificationMessage,
-    this.softwareTokenMfaConfiguration,
-    this.tags,
-    this.userAttributeUpdateSettings,
-    this.userPoolAddOns,
-    this.userPoolTier,
-    this.usernameAttributes,
-    this.usernameConfiguration,
-    this.verificationMessageTemplate,
-    this.webAuthnConfiguration,
-  });
-
+  final pulumi.Input<UserPoolWebAuthnConfiguration?>? webAuthnConfiguration,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'accountRecoverySetting': ?pulumi.Input.mapOptionalInputValue<UserPoolAccountRecoverySetting, Map<String, dynamic>>(accountRecoverySetting, (value) => value.toMap()),
-      'adminCreateUserConfig': ?pulumi.Input.mapOptionalInputValue<UserPoolAdminCreateUserConfig, Map<String, dynamic>>(adminCreateUserConfig, (value) => value.toMap()),
+      'accountRecoverySetting':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserPoolAccountRecoverySetting,
+            Map<String, dynamic>
+          >(accountRecoverySetting, (value) => value.toMap()),
+      'adminCreateUserConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserPoolAdminCreateUserConfig,
+            Map<String, dynamic>
+          >(adminCreateUserConfig, (value) => value.toMap()),
       'aliasAttributes': ?aliasAttributes,
       'autoVerifiedAttributes': ?autoVerifiedAttributes,
       'deletionProtection': ?deletionProtection,
-      'deviceConfiguration': ?pulumi.Input.mapOptionalInputValue<UserPoolDeviceConfiguration, Map<String, dynamic>>(deviceConfiguration, (value) => value.toMap()),
-      'emailConfiguration': ?pulumi.Input.mapOptionalInputValue<UserPoolEmailConfiguration, Map<String, dynamic>>(emailConfiguration, (value) => value.toMap()),
-      'emailMfaConfiguration': ?pulumi.Input.mapOptionalInputValue<UserPoolEmailMfaConfiguration, Map<String, dynamic>>(emailMfaConfiguration, (value) => value.toMap()),
+      'deviceConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserPoolDeviceConfiguration,
+            Map<String, dynamic>
+          >(deviceConfiguration, (value) => value.toMap()),
+      'emailConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserPoolEmailConfiguration,
+            Map<String, dynamic>
+          >(emailConfiguration, (value) => value.toMap()),
+      'emailMfaConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserPoolEmailMfaConfiguration,
+            Map<String, dynamic>
+          >(emailMfaConfiguration, (value) => value.toMap()),
       'emailVerificationMessage': ?emailVerificationMessage,
       'emailVerificationSubject': ?emailVerificationSubject,
-      'lambdaConfig': ?pulumi.Input.mapOptionalInputValue<UserPoolLambdaConfig, Map<String, dynamic>>(lambdaConfig, (value) => value.toMap()),
+      'lambdaConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserPoolLambdaConfig,
+            Map<String, dynamic>
+          >(lambdaConfig, (value) => value.toMap()),
       'mfaConfiguration': ?mfaConfiguration,
       'name': ?name,
-      'passwordPolicy': ?pulumi.Input.mapOptionalInputValue<UserPoolPasswordPolicy, Map<String, dynamic>>(passwordPolicy, (value) => value.toMap()),
+      'passwordPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserPoolPasswordPolicy,
+            Map<String, dynamic>
+          >(passwordPolicy, (value) => value.toMap()),
       'region': ?region,
-      'schemas': ?pulumi.Input.mapOptionalInputValue<List<UserPoolSchema>, List<Map<String, dynamic>>>(schemas, (value) => pulumi.Input.encodeList<UserPoolSchema, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'signInPolicy': ?pulumi.Input.mapOptionalInputValue<UserPoolSignInPolicy, Map<String, dynamic>>(signInPolicy, (value) => value.toMap()),
+      'schemas':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<UserPoolSchema>,
+            List<Map<String, dynamic>>
+          >(
+            schemas,
+            (value) =>
+                pulumi.Input.encodeList<UserPoolSchema, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
+      'signInPolicy':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserPoolSignInPolicy,
+            Map<String, dynamic>
+          >(signInPolicy, (value) => value.toMap()),
       'smsAuthenticationMessage': ?smsAuthenticationMessage,
-      'smsConfiguration': ?pulumi.Input.mapOptionalInputValue<UserPoolSmsConfiguration, Map<String, dynamic>>(smsConfiguration, (value) => value.toMap()),
+      'smsConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserPoolSmsConfiguration,
+            Map<String, dynamic>
+          >(smsConfiguration, (value) => value.toMap()),
       'smsVerificationMessage': ?smsVerificationMessage,
-      'softwareTokenMfaConfiguration': ?pulumi.Input.mapOptionalInputValue<UserPoolSoftwareTokenMfaConfiguration, Map<String, dynamic>>(softwareTokenMfaConfiguration, (value) => value.toMap()),
+      'softwareTokenMfaConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserPoolSoftwareTokenMfaConfiguration,
+            Map<String, dynamic>
+          >(softwareTokenMfaConfiguration, (value) => value.toMap()),
       'tags': ?tags,
-      'userAttributeUpdateSettings': ?pulumi.Input.mapOptionalInputValue<UserPoolUserAttributeUpdateSettings, Map<String, dynamic>>(userAttributeUpdateSettings, (value) => value.toMap()),
-      'userPoolAddOns': ?pulumi.Input.mapOptionalInputValue<UserPoolUserPoolAddOns, Map<String, dynamic>>(userPoolAddOns, (value) => value.toMap()),
+      'userAttributeUpdateSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserPoolUserAttributeUpdateSettings,
+            Map<String, dynamic>
+          >(userAttributeUpdateSettings, (value) => value.toMap()),
+      'userPoolAddOns':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserPoolUserPoolAddOns,
+            Map<String, dynamic>
+          >(userPoolAddOns, (value) => value.toMap()),
       'userPoolTier': ?userPoolTier,
       'usernameAttributes': ?usernameAttributes,
-      'usernameConfiguration': ?pulumi.Input.mapOptionalInputValue<UserPoolUsernameConfiguration, Map<String, dynamic>>(usernameConfiguration, (value) => value.toMap()),
-      'verificationMessageTemplate': ?pulumi.Input.mapOptionalInputValue<UserPoolVerificationMessageTemplate, Map<String, dynamic>>(verificationMessageTemplate, (value) => value.toMap()),
-      'webAuthnConfiguration': ?pulumi.Input.mapOptionalInputValue<UserPoolWebAuthnConfiguration, Map<String, dynamic>>(webAuthnConfiguration, (value) => value.toMap()),
+      'usernameConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserPoolUsernameConfiguration,
+            Map<String, dynamic>
+          >(usernameConfiguration, (value) => value.toMap()),
+      'verificationMessageTemplate':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserPoolVerificationMessageTemplate,
+            Map<String, dynamic>
+          >(verificationMessageTemplate, (value) => value.toMap()),
+      'webAuthnConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            UserPoolWebAuthnConfiguration,
+            Map<String, dynamic>
+          >(webAuthnConfiguration, (value) => value.toMap()),
     };
   }
 
-  factory UserPoolArgs.fromMap(Map<String, dynamic> map) {
-    return UserPoolArgs(
-      accountRecoverySetting: (() { final guardedValue = map['accountRecoverySetting']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserPoolAccountRecoverySetting.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      adminCreateUserConfig: (() { final guardedValue = map['adminCreateUserConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserPoolAdminCreateUserConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      aliasAttributes: (() { final guardedValue = map['aliasAttributes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      autoVerifiedAttributes: (() { final guardedValue = map['autoVerifiedAttributes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      deletionProtection: (() { final guardedValue = map['deletionProtection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deviceConfiguration: (() { final guardedValue = map['deviceConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserPoolDeviceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      emailConfiguration: (() { final guardedValue = map['emailConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserPoolEmailConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      emailMfaConfiguration: (() { final guardedValue = map['emailMfaConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserPoolEmailMfaConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      emailVerificationMessage: (() { final guardedValue = map['emailVerificationMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      emailVerificationSubject: (() { final guardedValue = map['emailVerificationSubject']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lambdaConfig: (() { final guardedValue = map['lambdaConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserPoolLambdaConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      mfaConfiguration: (() { final guardedValue = map['mfaConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      passwordPolicy: (() { final guardedValue = map['passwordPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserPoolPasswordPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemas: (() { final guardedValue = map['schemas']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<UserPoolSchema>(guardedValue, (value) => UserPoolSchema.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      signInPolicy: (() { final guardedValue = map['signInPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserPoolSignInPolicy.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      smsAuthenticationMessage: (() { final guardedValue = map['smsAuthenticationMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      smsConfiguration: (() { final guardedValue = map['smsConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserPoolSmsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      smsVerificationMessage: (() { final guardedValue = map['smsVerificationMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      softwareTokenMfaConfiguration: (() { final guardedValue = map['softwareTokenMfaConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserPoolSoftwareTokenMfaConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      userAttributeUpdateSettings: (() { final guardedValue = map['userAttributeUpdateSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserPoolUserAttributeUpdateSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      userPoolAddOns: (() { final guardedValue = map['userPoolAddOns']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserPoolUserPoolAddOns.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      userPoolTier: (() { final guardedValue = map['userPoolTier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      usernameAttributes: (() { final guardedValue = map['usernameAttributes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      usernameConfiguration: (() { final guardedValue = map['usernameConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserPoolUsernameConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      verificationMessageTemplate: (() { final guardedValue = map['verificationMessageTemplate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserPoolVerificationMessageTemplate.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      webAuthnConfiguration: (() { final guardedValue = map['webAuthnConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(UserPoolWebAuthnConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountRecoverySetting: pulumi.decodeOptionalObjectInput(
+        map['accountRecoverySetting'],
+        UserPoolAccountRecoverySetting.fromMap,
+      ),
+      adminCreateUserConfig: pulumi.decodeOptionalObjectInput(
+        map['adminCreateUserConfig'],
+        UserPoolAdminCreateUserConfig.fromMap,
+      ),
+      aliasAttributes: pulumi.decodeOptionalInput(
+        map['aliasAttributes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      autoVerifiedAttributes: pulumi.decodeOptionalInput(
+        map['autoVerifiedAttributes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      deletionProtection: pulumi.decodeOptionalInput(
+        map['deletionProtection'],
+        pulumi.decodeString,
+      ),
+      deviceConfiguration: pulumi.decodeOptionalObjectInput(
+        map['deviceConfiguration'],
+        UserPoolDeviceConfiguration.fromMap,
+      ),
+      emailConfiguration: pulumi.decodeOptionalObjectInput(
+        map['emailConfiguration'],
+        UserPoolEmailConfiguration.fromMap,
+      ),
+      emailMfaConfiguration: pulumi.decodeOptionalObjectInput(
+        map['emailMfaConfiguration'],
+        UserPoolEmailMfaConfiguration.fromMap,
+      ),
+      emailVerificationMessage: pulumi.decodeOptionalInput(
+        map['emailVerificationMessage'],
+        pulumi.decodeString,
+      ),
+      emailVerificationSubject: pulumi.decodeOptionalInput(
+        map['emailVerificationSubject'],
+        pulumi.decodeString,
+      ),
+      lambdaConfig: pulumi.decodeOptionalObjectInput(
+        map['lambdaConfig'],
+        UserPoolLambdaConfig.fromMap,
+      ),
+      mfaConfiguration: pulumi.decodeOptionalInput(
+        map['mfaConfiguration'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      passwordPolicy: pulumi.decodeOptionalObjectInput(
+        map['passwordPolicy'],
+        UserPoolPasswordPolicy.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      schemas: pulumi.decodeOptionalInput(
+        map['schemas'],
+        (value) => pulumi.decodeObjectList(value, UserPoolSchema.fromMap),
+      ),
+      signInPolicy: pulumi.decodeOptionalObjectInput(
+        map['signInPolicy'],
+        UserPoolSignInPolicy.fromMap,
+      ),
+      smsAuthenticationMessage: pulumi.decodeOptionalInput(
+        map['smsAuthenticationMessage'],
+        pulumi.decodeString,
+      ),
+      smsConfiguration: pulumi.decodeOptionalObjectInput(
+        map['smsConfiguration'],
+        UserPoolSmsConfiguration.fromMap,
+      ),
+      smsVerificationMessage: pulumi.decodeOptionalInput(
+        map['smsVerificationMessage'],
+        pulumi.decodeString,
+      ),
+      softwareTokenMfaConfiguration: pulumi.decodeOptionalObjectInput(
+        map['softwareTokenMfaConfiguration'],
+        UserPoolSoftwareTokenMfaConfiguration.fromMap,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      userAttributeUpdateSettings: pulumi.decodeOptionalObjectInput(
+        map['userAttributeUpdateSettings'],
+        UserPoolUserAttributeUpdateSettings.fromMap,
+      ),
+      userPoolAddOns: pulumi.decodeOptionalObjectInput(
+        map['userPoolAddOns'],
+        UserPoolUserPoolAddOns.fromMap,
+      ),
+      userPoolTier: pulumi.decodeOptionalInput(
+        map['userPoolTier'],
+        pulumi.decodeString,
+      ),
+      usernameAttributes: pulumi.decodeOptionalInput(
+        map['usernameAttributes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      usernameConfiguration: pulumi.decodeOptionalObjectInput(
+        map['usernameConfiguration'],
+        UserPoolUsernameConfiguration.fromMap,
+      ),
+      verificationMessageTemplate: pulumi.decodeOptionalObjectInput(
+        map['verificationMessageTemplate'],
+        UserPoolVerificationMessageTemplate.fromMap,
+      ),
+      webAuthnConfiguration: pulumi.decodeOptionalObjectInput(
+        map['webAuthnConfiguration'],
+        UserPoolWebAuthnConfiguration.fromMap,
+      ),
     );
   }
 }

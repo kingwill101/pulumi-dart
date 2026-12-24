@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getResponsePolicy.
 /// {@endtemplate}
 /// {@macro pulumi_dns_v1beta2_get_response_policy_dns_v1beta2_args_doc}
-class GetResponsePolicyDnsV1beta2Args {
-  final pulumi.Input<String?>? clientOperationId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> responsePolicy;
-
-  /// Creates a new [GetResponsePolicyDnsV1beta2Args].
-  /// [clientOperationId] Optional.
-  /// [project] Optional.
-  /// [responsePolicy] Required.
-  const GetResponsePolicyDnsV1beta2Args({
-    this.clientOperationId,
-    this.project,
-    required this.responsePolicy,
-  });
-
+class const GetResponsePolicyDnsV1beta2Args({
+  final pulumi.Input<String?>? clientOperationId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> responsePolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientOperationId': ?clientOperationId,
@@ -29,11 +19,17 @@ class GetResponsePolicyDnsV1beta2Args {
     };
   }
 
-  factory GetResponsePolicyDnsV1beta2Args.fromMap(Map<String, dynamic> map) {
-    return GetResponsePolicyDnsV1beta2Args(
-      clientOperationId: (() { final guardedValue = map['clientOperationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      responsePolicy: pulumi.Input.fromValue(map['responsePolicy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientOperationId: pulumi.decodeOptionalInput(
+        map['clientOperationId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      responsePolicy: pulumi.decodeInput(
+        map['responsePolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

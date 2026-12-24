@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAccountApiTokenPermissionGroups.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_account_api_token_permission_groups_get_account_api_token_permission_groups_args_doc}
-class GetAccountApiTokenPermissionGroupsArgs {
+class const GetAccountApiTokenPermissionGroupsArgs({
   /// Account identifier tag.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Filter by the name of the permission group.
   /// The value must be URL-encoded.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Filter by the scope of the permission group.
   /// The value must be URL-encoded.
-  final pulumi.Input<String?>? scope;
-
-  /// Creates a new [GetAccountApiTokenPermissionGroupsArgs].
-  /// [accountId] Account identifier tag.
-  /// [name] Filter by the name of the permission group.
-  /// [scope] Filter by the scope of the permission group.
-  const GetAccountApiTokenPermissionGroupsArgs({
-    this.accountId,
-    this.name,
-    this.scope,
-  });
-
+  final pulumi.Input<String?>? scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -34,11 +26,14 @@ class GetAccountApiTokenPermissionGroupsArgs {
     };
   }
 
-  factory GetAccountApiTokenPermissionGroupsArgs.fromMap(Map<String, dynamic> map) {
-    return GetAccountApiTokenPermissionGroupsArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      scope: pulumi.decodeOptionalInput(map['scope'], pulumi.decodeString),
     );
   }
 }

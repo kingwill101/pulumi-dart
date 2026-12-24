@@ -1,28 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getKubernetesVersions.
-class GetKubernetesVersionsResult {
+class const GetKubernetesVersionsResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The most recent version available.
-  final String? latestVersion;
+  final String? latestVersion,
+
   /// A list of available versions.
-  final List<String>? validVersions;
-  final String? versionPrefix;
-
-  /// Creates a new [GetKubernetesVersionsResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [latestVersion] The most recent version available.
-  /// [validVersions] A list of available versions.
-  /// [versionPrefix] Optional.
-  const GetKubernetesVersionsResult({
-    this.id,
-    this.latestVersion,
-    this.validVersions,
-    this.versionPrefix,
-  });
-
+  final List<String>? validVersions,
+  final String? versionPrefix,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -32,12 +23,21 @@ class GetKubernetesVersionsResult {
     };
   }
 
-  factory GetKubernetesVersionsResult.fromMap(Map<String, dynamic> map) {
-    return GetKubernetesVersionsResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      latestVersion: (() { final guardedValue = map['latestVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      validVersions: (() { final guardedValue = map['validVersions']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      versionPrefix: (() { final guardedValue = map['versionPrefix']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      latestVersion: pulumi.decodeOptional(
+        map['latestVersion'],
+        pulumi.decodeString,
+      ),
+      validVersions: pulumi.decodeOptional(
+        map['validVersions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      versionPrefix: pulumi.decodeOptional(
+        map['versionPrefix'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

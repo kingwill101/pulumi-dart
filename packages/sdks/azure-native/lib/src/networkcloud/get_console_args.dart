@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConsole.
 /// {@endtemplate}
 /// {@macro pulumi_networkcloud_get_console_args_doc}
-class GetConsoleArgs {
+class const GetConsoleArgs({
   /// The name of the virtual machine console.
-  final pulumi.Input<String> consoleName;
+  required final pulumi.Input<String> consoleName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the virtual machine.
-  final pulumi.Input<String> virtualMachineName;
-
-  /// Creates a new [GetConsoleArgs].
-  /// [consoleName] The name of the virtual machine console.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [virtualMachineName] The name of the virtual machine.
-  const GetConsoleArgs({
-    required this.consoleName,
-    required this.resourceGroupName,
-    required this.virtualMachineName,
-  });
-
+  required final pulumi.Input<String> virtualMachineName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consoleName': consoleName,
@@ -32,11 +24,17 @@ class GetConsoleArgs {
     };
   }
 
-  factory GetConsoleArgs.fromMap(Map<String, dynamic> map) {
-    return GetConsoleArgs(
-      consoleName: pulumi.Input.fromValue(map['consoleName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualMachineName: pulumi.Input.fromValue(map['virtualMachineName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consoleName: pulumi.decodeInput(map['consoleName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualMachineName: pulumi.decodeInput(
+        map['virtualMachineName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

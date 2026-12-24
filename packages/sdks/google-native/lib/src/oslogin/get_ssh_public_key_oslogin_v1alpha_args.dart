@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSshPublicKey.
 /// {@endtemplate}
 /// {@macro pulumi_oslogin_v1alpha_get_ssh_public_key_oslogin_v1alpha_args_doc}
-class GetSshPublicKeyOsloginV1alphaArgs {
-  final pulumi.Input<String> sshPublicKeyId;
-  final pulumi.Input<String> userId;
-
-  /// Creates a new [GetSshPublicKeyOsloginV1alphaArgs].
-  /// [sshPublicKeyId] Required.
-  /// [userId] Required.
-  const GetSshPublicKeyOsloginV1alphaArgs({
-    required this.sshPublicKeyId,
-    required this.userId,
-  });
-
+class const GetSshPublicKeyOsloginV1alphaArgs({
+  required final pulumi.Input<String> sshPublicKeyId,
+  required final pulumi.Input<String> userId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'sshPublicKeyId': sshPublicKeyId,
@@ -25,10 +17,13 @@ class GetSshPublicKeyOsloginV1alphaArgs {
     };
   }
 
-  factory GetSshPublicKeyOsloginV1alphaArgs.fromMap(Map<String, dynamic> map) {
-    return GetSshPublicKeyOsloginV1alphaArgs(
-      sshPublicKeyId: pulumi.Input.fromValue(map['sshPublicKeyId'] as String),
-      userId: pulumi.Input.fromValue(map['userId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sshPublicKeyId: pulumi.decodeInput(
+        map['sshPublicKeyId'],
+        pulumi.decodeString,
+      ),
+      userId: pulumi.decodeInput(map['userId'], pulumi.decodeString),
     );
   }
 }

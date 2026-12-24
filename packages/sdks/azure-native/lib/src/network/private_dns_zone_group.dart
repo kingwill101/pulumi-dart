@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'private_dns_zone_config_response.dart';
 import 'private_dns_zone_group_args.dart';
 
@@ -182,12 +183,17 @@ import 'private_dns_zone_group_args.dart';
 class PrivateDnsZoneGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// Name of the resource that is unique within a resource group. This name can be used to access the resource.
   late final pulumi.Output<String?> name;
+
   /// A collection of private dns zone configurations of the private dns zone group.
-  late final pulumi.Output<List<PrivateDnsZoneConfigResponse>?> privateDnsZoneConfigs;
+  late final pulumi.Output<List<PrivateDnsZoneConfigResponse>?>
+  privateDnsZoneConfigs;
+
   /// The provisioning state of the private dns zone group resource.
   late final pulumi.Output<String> provisioningState;
 
@@ -200,15 +206,24 @@ class PrivateDnsZoneGroup extends pulumi.CustomResource {
     PrivateDnsZoneGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:PrivateDnsZoneGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:PrivateDnsZoneGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String?>('name');
-    privateDnsZoneConfigs = registerOutput<List<PrivateDnsZoneConfigResponse>?>('privateDnsZoneConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateDnsZoneConfigResponse>(guardedValue, (value) => PrivateDnsZoneConfigResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    privateDnsZoneConfigs = registerOutput<List<PrivateDnsZoneConfigResponse>?>(
+      'privateDnsZoneConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PrivateDnsZoneConfigResponse.fromMap,
+        ),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
   }
 
@@ -223,8 +238,17 @@ class PrivateDnsZoneGroup extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
-    this.name = registerOutput<String?>('name');
-    privateDnsZoneConfigs = registerOutput<List<PrivateDnsZoneConfigResponse>?>('privateDnsZoneConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateDnsZoneConfigResponse>(guardedValue, (value) => PrivateDnsZoneConfigResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String?>('name');
+    privateDnsZoneConfigs = registerOutput<List<PrivateDnsZoneConfigResponse>?>(
+      'privateDnsZoneConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          PrivateDnsZoneConfigResponse.fromMap,
+        ),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
   }
 }

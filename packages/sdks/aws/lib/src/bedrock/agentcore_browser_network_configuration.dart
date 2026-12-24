@@ -1,33 +1,34 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agentcore_browser_network_configuration_vpc_config.dart';
 
-class AgentcoreBrowserNetworkConfiguration {
+class const AgentcoreBrowserNetworkConfiguration({
   /// Network mode for the browser. Valid values: `PUBLIC`, `VPC`.
-  final pulumi.Input<String> networkMode;
+  required final pulumi.Input<String> networkMode,
+
   /// VPC configuration when `networkMode` is `VPC`. See `vpcConfig` below.
-  final pulumi.Input<AgentcoreBrowserNetworkConfigurationVpcConfig?>? vpcConfig;
-
-  /// Creates a new [AgentcoreBrowserNetworkConfiguration].
-  /// [networkMode] Network mode for the browser. Valid values: `PUBLIC`, `VPC`.
-  /// [vpcConfig] VPC configuration when `networkMode` is `VPC`. See `vpcConfig` below.
-  const AgentcoreBrowserNetworkConfiguration({
-    required this.networkMode,
-    this.vpcConfig,
-  });
-
+  final pulumi.Input<AgentcoreBrowserNetworkConfigurationVpcConfig?>? vpcConfig,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkMode': networkMode,
-      'vpcConfig': ?pulumi.Input.mapOptionalInputValue<AgentcoreBrowserNetworkConfigurationVpcConfig, Map<String, dynamic>>(vpcConfig, (value) => value.toMap()),
+      'vpcConfig':
+          ?pulumi.Input.mapOptionalInputValue<
+            AgentcoreBrowserNetworkConfigurationVpcConfig,
+            Map<String, dynamic>
+          >(vpcConfig, (value) => value.toMap()),
     };
   }
 
-  factory AgentcoreBrowserNetworkConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentcoreBrowserNetworkConfiguration(
-      networkMode: pulumi.Input.fromValue(map['networkMode'] as String),
-      vpcConfig: (() { final guardedValue = map['vpcConfig']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AgentcoreBrowserNetworkConfigurationVpcConfig.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkMode: pulumi.decodeInput(map['networkMode'], pulumi.decodeString),
+      vpcConfig: pulumi.decodeOptionalObjectInput(
+        map['vpcConfig'],
+        AgentcoreBrowserNetworkConfigurationVpcConfig.fromMap,
+      ),
     );
   }
 }

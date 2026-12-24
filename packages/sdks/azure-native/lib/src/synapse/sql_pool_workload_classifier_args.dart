@@ -6,56 +6,40 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SqlPoolWorkloadClassifier.
 /// {@endtemplate}
 /// {@macro pulumi_synapse_sql_pool_workload_classifier_args_doc}
-class SqlPoolWorkloadClassifierArgs {
+class const SqlPoolWorkloadClassifierArgs({
   /// The workload classifier context.
-  final pulumi.Input<String?>? context;
+  final pulumi.Input<String?>? context,
+
   /// The workload classifier end time for classification.
-  final pulumi.Input<String?>? endTime;
+  final pulumi.Input<String?>? endTime,
+
   /// The workload classifier importance.
-  final pulumi.Input<String?>? importance;
+  final pulumi.Input<String?>? importance,
+
   /// The workload classifier label.
-  final pulumi.Input<String?>? label;
+  final pulumi.Input<String?>? label,
+
   /// The workload classifier member name.
-  final pulumi.Input<String> memberName;
+  required final pulumi.Input<String> memberName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// SQL pool name
-  final pulumi.Input<String> sqlPoolName;
+  required final pulumi.Input<String> sqlPoolName,
+
   /// The workload classifier start time for classification.
-  final pulumi.Input<String?>? startTime;
+  final pulumi.Input<String?>? startTime,
+
   /// The name of the workload classifier.
-  final pulumi.Input<String?>? workloadClassifierName;
+  final pulumi.Input<String?>? workloadClassifierName,
+
   /// The name of the workload group.
-  final pulumi.Input<String> workloadGroupName;
+  required final pulumi.Input<String> workloadGroupName,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [SqlPoolWorkloadClassifierArgs].
-  /// [context] The workload classifier context.
-  /// [endTime] The workload classifier end time for classification.
-  /// [importance] The workload classifier importance.
-  /// [label] The workload classifier label.
-  /// [memberName] The workload classifier member name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sqlPoolName] SQL pool name
-  /// [startTime] The workload classifier start time for classification.
-  /// [workloadClassifierName] The name of the workload classifier.
-  /// [workloadGroupName] The name of the workload group.
-  /// [workspaceName] The name of the workspace.
-  const SqlPoolWorkloadClassifierArgs({
-    this.context,
-    this.endTime,
-    this.importance,
-    this.label,
-    required this.memberName,
-    required this.resourceGroupName,
-    required this.sqlPoolName,
-    this.startTime,
-    this.workloadClassifierName,
-    required this.workloadGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'context': ?context,
@@ -72,19 +56,37 @@ class SqlPoolWorkloadClassifierArgs {
     };
   }
 
-  factory SqlPoolWorkloadClassifierArgs.fromMap(Map<String, dynamic> map) {
-    return SqlPoolWorkloadClassifierArgs(
-      context: (() { final guardedValue = map['context']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      importance: (() { final guardedValue = map['importance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      label: (() { final guardedValue = map['label']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      memberName: pulumi.Input.fromValue(map['memberName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sqlPoolName: pulumi.Input.fromValue(map['sqlPoolName'] as String),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workloadClassifierName: (() { final guardedValue = map['workloadClassifierName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workloadGroupName: pulumi.Input.fromValue(map['workloadGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      context: pulumi.decodeOptionalInput(map['context'], pulumi.decodeString),
+      endTime: pulumi.decodeOptionalInput(map['endTime'], pulumi.decodeString),
+      importance: pulumi.decodeOptionalInput(
+        map['importance'],
+        pulumi.decodeString,
+      ),
+      label: pulumi.decodeOptionalInput(map['label'], pulumi.decodeString),
+      memberName: pulumi.decodeInput(map['memberName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sqlPoolName: pulumi.decodeInput(map['sqlPoolName'], pulumi.decodeString),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
+      workloadClassifierName: pulumi.decodeOptionalInput(
+        map['workloadClassifierName'],
+        pulumi.decodeString,
+      ),
+      workloadGroupName: pulumi.decodeInput(
+        map['workloadGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

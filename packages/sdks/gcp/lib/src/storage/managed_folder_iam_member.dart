@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_folder_iam_member_args.dart';
 import 'managed_folder_iam_member_condition.dart';
 import 'managed_folder_iam_member_state.dart';
@@ -2066,13 +2067,17 @@ import 'managed_folder_iam_member_state.dart';
 class ManagedFolderIamMember extends pulumi.CustomResource {
   /// The name of the bucket that contains the managed folder. Used to find the parent resource to bind the IAM policy to
   late final pulumi.Output<String> bucket;
+
   /// An [IAM Condition](https://cloud.google.com/iam/docs/conditions-overview) for a given binding.
   /// Structure is documented below.
   late final pulumi.Output<ManagedFolderIamMemberCondition?> condition;
+
   /// (Computed) The etag of the IAM policy.
   late final pulumi.Output<String> etag;
+
   /// Used to find the parent resource to bind the IAM policy to
   late final pulumi.Output<String> managedFolder;
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -2086,6 +2091,7 @@ class ManagedFolderIamMember extends pulumi.CustomResource {
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **principalSet://iam.googleapis.com/{poolResourceName}/attribute.{key}/{value}**: An external identity set from a Workload Identity Pool, optionally constrained by an attribute (e.g. GitHub Actions branch via attribute.repository). Example: "principalSet://iam.googleapis.com/projects/123/locations/global/workloadIdentityPools/github-pool/attribute.repository/your-org/your-repo"
   late final pulumi.Output<String> member;
+
   /// The role that should be applied. Only one
   /// `gcp.storage.ManagedFolderIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
@@ -2100,13 +2106,19 @@ class ManagedFolderIamMember extends pulumi.CustomResource {
     ManagedFolderIamMemberArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/managedFolderIamMember:ManagedFolderIamMember',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:storage/managedFolderIamMember:ManagedFolderIamMember',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     bucket = registerOutput<String>('bucket');
-    condition = registerOutput<ManagedFolderIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedFolderIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<ManagedFolderIamMemberCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedFolderIamMemberCondition.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
     managedFolder = registerOutput<String>('managedFolder');
     member = registerOutput<String>('member');
@@ -2132,13 +2144,19 @@ class ManagedFolderIamMember extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/managedFolderIamMember:ManagedFolderIamMember',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:storage/managedFolderIamMember:ManagedFolderIamMember',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
-    condition = registerOutput<ManagedFolderIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedFolderIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<ManagedFolderIamMemberCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedFolderIamMemberCondition.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
     managedFolder = registerOutput<String>('managedFolder');
     member = registerOutput<String>('member');
@@ -2155,7 +2173,13 @@ class ManagedFolderIamMember extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     bucket = registerOutput<String>('bucket');
-    condition = registerOutput<ManagedFolderIamMemberCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedFolderIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<ManagedFolderIamMemberCondition?>(
+      'condition',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedFolderIamMemberCondition.fromMap,
+      ),
+    );
     etag = registerOutput<String>('etag');
     managedFolder = registerOutput<String>('managedFolder');
     member = registerOutput<String>('member');

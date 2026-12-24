@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_app_config.dart';
 import 'application_args.dart';
 import 'application_data_source.dart';
@@ -1350,22 +1351,32 @@ import 'application_timeouts.dart';
 class Application extends pulumi.CustomResource {
   /// Configuration block(s) for OpenSearch application settings. See `appConfig` Block below.
   late final pulumi.Output<List<ApplicationAppConfig>?> appConfigs;
+
   /// ARN of the OpenSearch application.
   late final pulumi.Output<String> arn;
+
   /// Configuration block(s) for data sources to link to the OpenSearch application. See `dataSource` Block below.
   late final pulumi.Output<List<ApplicationDataSource>?> dataSources;
+
   /// Endpoint URL of the OpenSearch application.
   late final pulumi.Output<String> endpoint;
+
   /// Configuration block for integrating AWS IAM Identity Center with the OpenSearch application. See `iamIdentityCenterOptions` Block below.
-  late final pulumi.Output<ApplicationIamIdentityCenterOptions?> iamIdentityCenterOptions;
+  late final pulumi.Output<ApplicationIamIdentityCenterOptions?>
+  iamIdentityCenterOptions;
+
   /// ARN of the KMS key used to encrypt the application's data at rest.
   late final pulumi.Output<String?> kmsKeyArn;
+
   /// Unique name of the OpenSearch application. Names must be unique within an AWS Region for each account. Must be between 3 and 30 characters, start with a lowercase letter, and contain only lowercase letters, numbers, and hyphens.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<ApplicationTimeouts?> timeouts;
@@ -1379,22 +1390,58 @@ class Application extends pulumi.CustomResource {
     ApplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearch/application:Application',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    appConfigs = registerOutput<List<ApplicationAppConfig>?>('appConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationAppConfig>(guardedValue, (value) => ApplicationAppConfig.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:opensearch/application:Application',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    appConfigs = registerOutput<List<ApplicationAppConfig>?>(
+      'appConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ApplicationAppConfig.fromMap),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    dataSources = registerOutput<List<ApplicationDataSource>?>('dataSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationDataSource>(guardedValue, (value) => ApplicationDataSource.fromMap((value as Map).cast<String, dynamic>())); });
+    dataSources = registerOutput<List<ApplicationDataSource>?>(
+      'dataSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationDataSource.fromMap),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
-    iamIdentityCenterOptions = registerOutput<ApplicationIamIdentityCenterOptions?>('iamIdentityCenterOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationIamIdentityCenterOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    iamIdentityCenterOptions =
+        registerOutput<ApplicationIamIdentityCenterOptions?>(
+          'iamIdentityCenterOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationIamIdentityCenterOptions.fromMap,
+          ),
+        );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ApplicationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ApplicationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Application] resource's state with the given [name] and [id].
@@ -1416,22 +1463,58 @@ class Application extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearch/application:Application',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    appConfigs = registerOutput<List<ApplicationAppConfig>?>('appConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationAppConfig>(guardedValue, (value) => ApplicationAppConfig.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:opensearch/application:Application',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    appConfigs = registerOutput<List<ApplicationAppConfig>?>(
+      'appConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ApplicationAppConfig.fromMap),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    dataSources = registerOutput<List<ApplicationDataSource>?>('dataSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationDataSource>(guardedValue, (value) => ApplicationDataSource.fromMap((value as Map).cast<String, dynamic>())); });
+    dataSources = registerOutput<List<ApplicationDataSource>?>(
+      'dataSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationDataSource.fromMap),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
-    iamIdentityCenterOptions = registerOutput<ApplicationIamIdentityCenterOptions?>('iamIdentityCenterOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationIamIdentityCenterOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    iamIdentityCenterOptions =
+        registerOutput<ApplicationIamIdentityCenterOptions?>(
+          'iamIdentityCenterOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationIamIdentityCenterOptions.fromMap,
+          ),
+        );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ApplicationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ApplicationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Application] resource.
@@ -1443,16 +1526,52 @@ class Application extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    appConfigs = registerOutput<List<ApplicationAppConfig>?>('appConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationAppConfig>(guardedValue, (value) => ApplicationAppConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    appConfigs = registerOutput<List<ApplicationAppConfig>?>(
+      'appConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ApplicationAppConfig.fromMap),
+      ),
+    );
     arn = registerOutput<String>('arn');
-    dataSources = registerOutput<List<ApplicationDataSource>?>('dataSources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ApplicationDataSource>(guardedValue, (value) => ApplicationDataSource.fromMap((value as Map).cast<String, dynamic>())); });
+    dataSources = registerOutput<List<ApplicationDataSource>?>(
+      'dataSources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ApplicationDataSource.fromMap),
+      ),
+    );
     endpoint = registerOutput<String>('endpoint');
-    iamIdentityCenterOptions = registerOutput<ApplicationIamIdentityCenterOptions?>('iamIdentityCenterOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationIamIdentityCenterOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    iamIdentityCenterOptions =
+        registerOutput<ApplicationIamIdentityCenterOptions?>(
+          'iamIdentityCenterOptions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ApplicationIamIdentityCenterOptions.fromMap,
+          ),
+        );
     kmsKeyArn = registerOutput<String?>('kmsKeyArn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<ApplicationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<ApplicationTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationTimeouts.fromMap),
+    );
   }
 }

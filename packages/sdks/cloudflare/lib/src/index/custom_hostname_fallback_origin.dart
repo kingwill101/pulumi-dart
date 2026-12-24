@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_hostname_fallback_origin_args.dart';
 import 'custom_hostname_fallback_origin_state.dart';
 
@@ -129,15 +130,20 @@ import 'custom_hostname_fallback_origin_state.dart';
 class CustomHostnameFallbackOrigin extends pulumi.CustomResource {
   /// This is the time the fallback origin was created.
   late final pulumi.Output<String> createdAt;
+
   /// These are errors that were encountered while trying to activate a fallback origin.
   late final pulumi.Output<List<String>> errors;
+
   /// Your origin hostname that requests to your custom hostnames will be sent to.
   late final pulumi.Output<String> origin;
+
   /// Status of the fallback origin's activation.
   /// Available values: "initializing", "pending*deployment", "pending*deletion", "active", "deployment*timed*out", "deletion*timed*out".
   late final pulumi.Output<String> status;
+
   /// This is the time the fallback origin was updated.
   late final pulumi.Output<String> updatedAt;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -150,13 +156,19 @@ class CustomHostnameFallbackOrigin extends pulumi.CustomResource {
     CustomHostnameFallbackOriginArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/customHostnameFallbackOrigin:CustomHostnameFallbackOrigin',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/customHostnameFallbackOrigin:CustomHostnameFallbackOrigin',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
-    errors = registerOutput<List<String>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    errors = registerOutput<List<String>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     origin = registerOutput<String>('origin');
     status = registerOutput<String>('status');
     updatedAt = registerOutput<String>('updatedAt');
@@ -182,13 +194,19 @@ class CustomHostnameFallbackOrigin extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/customHostnameFallbackOrigin:CustomHostnameFallbackOrigin',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/customHostnameFallbackOrigin:CustomHostnameFallbackOrigin',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
-    errors = registerOutput<List<String>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    errors = registerOutput<List<String>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     origin = registerOutput<String>('origin');
     status = registerOutput<String>('status');
     updatedAt = registerOutput<String>('updatedAt');
@@ -205,7 +223,13 @@ class CustomHostnameFallbackOrigin extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createdAt = registerOutput<String>('createdAt');
-    errors = registerOutput<List<String>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    errors = registerOutput<List<String>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     origin = registerOutput<String>('origin');
     status = registerOutput<String>('status');
     updatedAt = registerOutput<String>('updatedAt');

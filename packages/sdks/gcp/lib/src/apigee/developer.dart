@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'developer_args.dart';
 import 'developer_attribute.dart';
 import 'developer_state.dart';
@@ -975,8 +976,10 @@ class Developer extends pulumi.CustomResource {
   /// Developer attributes (name/value pairs). The custom attribute limit is 18.
   /// Structure is documented below.
   late final pulumi.Output<List<DeveloperAttribute>?> attributes;
+
   /// Time at which the developer was created in milliseconds since epoch.
   late final pulumi.Output<String> createdAt;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -984,21 +987,29 @@ class Developer extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Email address of the developer. This value is used to uniquely identify the developer in Apigee hybrid. Note that the email address has to be in lowercase only..
   late final pulumi.Output<String> email;
+
   /// First name of the developer.
   late final pulumi.Output<String> firstName;
+
   /// Time at which the developer was last modified in milliseconds since epoch.
   late final pulumi.Output<String> lastModifiedAt;
+
   /// Last name of the developer.
   late final pulumi.Output<String> lastName;
+
   /// The Apigee Organization associated with the Apigee instance,
   /// in the format `organizations/{{org_name}}`.
   late final pulumi.Output<String> orgId;
+
   /// Name of the Apigee organization in which the developer resides.
   late final pulumi.Output<String> organizatioName;
+
   /// Status of the developer. Valid values are active and inactive.
   late final pulumi.Output<String> status;
+
   /// User name of the developer. Not used by Apigee hybrid.
   late final pulumi.Output<String> userName;
 
@@ -1011,12 +1022,18 @@ class Developer extends pulumi.CustomResource {
     DeveloperArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/developer:Developer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    attributes = registerOutput<List<DeveloperAttribute>?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DeveloperAttribute>(guardedValue, (value) => DeveloperAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:apigee/developer:Developer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    attributes = registerOutput<List<DeveloperAttribute>?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DeveloperAttribute.fromMap),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     email = registerOutput<String>('email');
@@ -1048,12 +1065,18 @@ class Developer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apigee/developer:Developer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    attributes = registerOutput<List<DeveloperAttribute>?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DeveloperAttribute>(guardedValue, (value) => DeveloperAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:apigee/developer:Developer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    attributes = registerOutput<List<DeveloperAttribute>?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DeveloperAttribute.fromMap),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     email = registerOutput<String>('email');
@@ -1075,7 +1098,13 @@ class Developer extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    attributes = registerOutput<List<DeveloperAttribute>?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DeveloperAttribute>(guardedValue, (value) => DeveloperAttribute.fromMap((value as Map).cast<String, dynamic>())); });
+    attributes = registerOutput<List<DeveloperAttribute>?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, DeveloperAttribute.fromMap),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     email = registerOutput<String>('email');

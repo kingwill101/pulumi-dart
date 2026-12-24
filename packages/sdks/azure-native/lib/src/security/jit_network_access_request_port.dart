@@ -2,39 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JitNetworkAccessRequestPort {
+class const JitNetworkAccessRequestPort({
   /// Mutually exclusive with the "allowedSourceAddressPrefixes" parameter. Should be an IP address or CIDR, for example "192.168.0.3" or "192.168.0.0/16".
-  final pulumi.Input<String?>? allowedSourceAddressPrefix;
+  final pulumi.Input<String?>? allowedSourceAddressPrefix,
+
   /// Mutually exclusive with the "allowedSourceAddressPrefix" parameter.
-  final pulumi.Input<List<String>?>? allowedSourceAddressPrefixes;
+  final pulumi.Input<List<String>?>? allowedSourceAddressPrefixes,
+
   /// The date & time at which the request ends in UTC
-  final pulumi.Input<String> endTimeUtc;
+  required final pulumi.Input<String> endTimeUtc,
+
   /// The port which is mapped to this port's `number` in the Azure Firewall, if applicable
-  final pulumi.Input<int?>? mappedPort;
-  final pulumi.Input<int> number;
+  final pulumi.Input<int?>? mappedPort,
+  required final pulumi.Input<int> number,
+
   /// The status of the port
-  final pulumi.Input<dynamic> status;
+  required final pulumi.Input<dynamic> status,
+
   /// A description of why the `status` has its value
-  final pulumi.Input<dynamic> statusReason;
-
-  /// Creates a new [JitNetworkAccessRequestPort].
-  /// [allowedSourceAddressPrefix] Mutually exclusive with the "allowedSourceAddressPrefixes" parameter. Should be an IP address or CIDR, for example "192.168.0.3" or "192.168.0.0/16".
-  /// [allowedSourceAddressPrefixes] Mutually exclusive with the "allowedSourceAddressPrefix" parameter.
-  /// [endTimeUtc] The date & time at which the request ends in UTC
-  /// [mappedPort] The port which is mapped to this port's `number` in the Azure Firewall, if applicable
-  /// [number] Required.
-  /// [status] The status of the port
-  /// [statusReason] A description of why the `status` has its value
-  const JitNetworkAccessRequestPort({
-    this.allowedSourceAddressPrefix,
-    this.allowedSourceAddressPrefixes,
-    required this.endTimeUtc,
-    this.mappedPort,
-    required this.number,
-    required this.status,
-    required this.statusReason,
-  });
-
+  required final pulumi.Input<dynamic> statusReason,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedSourceAddressPrefix': ?allowedSourceAddressPrefix,
@@ -47,15 +34,24 @@ class JitNetworkAccessRequestPort {
     };
   }
 
-  factory JitNetworkAccessRequestPort.fromMap(Map<String, dynamic> map) {
-    return JitNetworkAccessRequestPort(
-      allowedSourceAddressPrefix: (() { final guardedValue = map['allowedSourceAddressPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      allowedSourceAddressPrefixes: (() { final guardedValue = map['allowedSourceAddressPrefixes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      endTimeUtc: pulumi.Input.fromValue(map['endTimeUtc'] as String),
-      mappedPort: (() { final guardedValue = map['mappedPort']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      number: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['number'])),
-      status: pulumi.Input.fromValue(map['status']),
-      statusReason: pulumi.Input.fromValue(map['statusReason']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedSourceAddressPrefix: pulumi.decodeOptionalInput(
+        map['allowedSourceAddressPrefix'],
+        pulumi.decodeString,
+      ),
+      allowedSourceAddressPrefixes: pulumi.decodeOptionalInput(
+        map['allowedSourceAddressPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      endTimeUtc: pulumi.decodeInput(map['endTimeUtc'], pulumi.decodeString),
+      mappedPort: pulumi.decodeOptionalInput(
+        map['mappedPort'],
+        pulumi.decodeInt,
+      ),
+      number: pulumi.decodeInput(map['number'], pulumi.decodeInt),
+      status: pulumi.decodeInput(map['status'], (value) => value),
+      statusReason: pulumi.decodeInput(map['statusReason'], (value) => value),
     );
   }
 }

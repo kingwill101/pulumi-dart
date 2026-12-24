@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Vendor.
 /// {@endtemplate}
 /// {@macro pulumi_hybridnetwork_vendor_args_doc}
-class VendorArgs {
+class const VendorArgs({
   /// The name of the vendor.
-  final pulumi.Input<String?>? vendorName;
-
-  /// Creates a new [VendorArgs].
-  /// [vendorName] The name of the vendor.
-  const VendorArgs({
-    this.vendorName,
-  });
-
+  final pulumi.Input<String?>? vendorName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'vendorName': ?vendorName,
-    };
+    return <String, dynamic>{'vendorName': ?vendorName};
   }
 
-  factory VendorArgs.fromMap(Map<String, dynamic> map) {
-    return VendorArgs(
-      vendorName: (() { final guardedValue = map['vendorName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      vendorName: pulumi.decodeOptionalInput(
+        map['vendorName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

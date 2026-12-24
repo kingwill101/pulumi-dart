@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiTrainingPipelineModelToUploadContainerSpecHealthProbeExec {
+class const AiTrainingPipelineModelToUploadContainerSpecHealthProbeExec({
   /// Command is the command line to execute inside the container.
-  final pulumi.Input<List<String>?>? commands;
-
-  /// Creates a new [AiTrainingPipelineModelToUploadContainerSpecHealthProbeExec].
-  /// [commands] Command is the command line to execute inside the container.
-  const AiTrainingPipelineModelToUploadContainerSpecHealthProbeExec({
-    this.commands,
-  });
-
+  final pulumi.Input<List<String>?>? commands,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'commands': ?commands,
-    };
+    return <String, dynamic>{'commands': ?commands};
   }
 
-  factory AiTrainingPipelineModelToUploadContainerSpecHealthProbeExec.fromMap(Map<String, dynamic> map) {
-    return AiTrainingPipelineModelToUploadContainerSpecHealthProbeExec(
-      commands: (() { final guardedValue = map['commands']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commands: pulumi.decodeOptionalInput(
+        map['commands'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

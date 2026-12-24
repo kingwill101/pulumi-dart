@@ -30,300 +30,104 @@ import 'tstring3.dart';
 /// Arguments for toSecret.
 /// {@endtemplate}
 /// {@macro pulumi_index_to_secret_args_doc}
-class ToSecretArgs {
-  final pulumi.Input<bool?>? bool1;
-  final pulumi.Input<bool?>? bool2;
-  final pulumi.Input<bool?>? bool3;
-  final pulumi.Input<int?>? int1;
-  final pulumi.Input<int?>? int2;
-  final pulumi.Input<int?>? int3;
-  final pulumi.Input<List<bool>?>? listBool1;
-  final pulumi.Input<List<bool>?>? listBool2;
-  final pulumi.Input<List<bool>?>? listBool3;
-  final pulumi.Input<List<int>?>? listInt1;
-  final pulumi.Input<List<int>?>? listInt2;
-  final pulumi.Input<List<int>?>? listInt3;
-  final pulumi.Input<List<double>?>? listNum1;
-  final pulumi.Input<List<double>?>? listNum2;
-  final pulumi.Input<List<double>?>? listNum3;
-  final pulumi.Input<List<bool>?>? listSecretBool1;
-  final pulumi.Input<List<bool>?>? listSecretBool2;
-  final pulumi.Input<List<bool>?>? listSecretBool3;
-  final pulumi.Input<List<int>?>? listSecretInt1;
-  final pulumi.Input<List<int>?>? listSecretInt2;
-  final pulumi.Input<List<int>?>? listSecretInt3;
-  final pulumi.Input<List<double>?>? listSecretNum1;
-  final pulumi.Input<List<double>?>? listSecretNum2;
-  final pulumi.Input<List<double>?>? listSecretNum3;
-  final pulumi.Input<List<String>?>? listSecretString1;
-  final pulumi.Input<List<String>?>? listSecretString2;
-  final pulumi.Input<List<String>?>? listSecretString3;
-  final pulumi.Input<List<String>?>? listString1;
-  final pulumi.Input<List<String>?>? listString2;
-  final pulumi.Input<List<String>?>? listString3;
-  final pulumi.Input<Map<String, bool>?>? mapBool1;
-  final pulumi.Input<Map<String, bool>?>? mapBool2;
-  final pulumi.Input<Map<String, bool>?>? mapBool3;
-  final pulumi.Input<Map<String, int>?>? mapInt1;
-  final pulumi.Input<Map<String, int>?>? mapInt2;
-  final pulumi.Input<Map<String, int>?>? mapInt3;
-  final pulumi.Input<Map<String, double>?>? mapNum1;
-  final pulumi.Input<Map<String, double>?>? mapNum2;
-  final pulumi.Input<Map<String, double>?>? mapNum3;
-  final pulumi.Input<Map<String, bool>?>? mapSecretBool1;
-  final pulumi.Input<Map<String, bool>?>? mapSecretBool2;
-  final pulumi.Input<Map<String, bool>?>? mapSecretBool3;
-  final pulumi.Input<Map<String, int>?>? mapSecretInt1;
-  final pulumi.Input<Map<String, int>?>? mapSecretInt2;
-  final pulumi.Input<Map<String, int>?>? mapSecretInt3;
-  final pulumi.Input<Map<String, double>?>? mapSecretNum1;
-  final pulumi.Input<Map<String, double>?>? mapSecretNum2;
-  final pulumi.Input<Map<String, double>?>? mapSecretNum3;
-  final pulumi.Input<Map<String, String>?>? mapSecretString1;
-  final pulumi.Input<Map<String, String>?>? mapSecretString2;
-  final pulumi.Input<Map<String, String>?>? mapSecretString3;
-  final pulumi.Input<Map<String, String>?>? mapString1;
-  final pulumi.Input<Map<String, String>?>? mapString2;
-  final pulumi.Input<Map<String, String>?>? mapString3;
-  final pulumi.Input<double?>? num1;
-  final pulumi.Input<double?>? num2;
-  final pulumi.Input<double?>? num3;
-  final pulumi.Input<Tbool1?>? objBool1;
-  final pulumi.Input<Tbool2?>? objBool2;
-  final pulumi.Input<Tbool3?>? objBool3;
-  final pulumi.Input<Tint1?>? objInt1;
-  final pulumi.Input<Tint2?>? objInt2;
-  final pulumi.Input<Tint3?>? objInt3;
-  final pulumi.Input<Tnum1?>? objNum1;
-  final pulumi.Input<Tnum2?>? objNum2;
-  final pulumi.Input<Tnum3?>? objNum3;
-  final pulumi.Input<TsecretBool1?>? objSecretBool1;
-  final pulumi.Input<TsecretBool2?>? objSecretBool2;
-  final pulumi.Input<TsecretBool3?>? objSecretBool3;
-  final pulumi.Input<TsecretInt1?>? objSecretInt1;
-  final pulumi.Input<TsecretInt2?>? objSecretInt2;
-  final pulumi.Input<TsecretInt3?>? objSecretInt3;
-  final pulumi.Input<TsecretNum1?>? objSecretNum1;
-  final pulumi.Input<TsecretNum2?>? objSecretNum2;
-  final pulumi.Input<TsecretNum3?>? objSecretNum3;
-  final pulumi.Input<TsecretString1?>? objSecretString1;
-  final pulumi.Input<TsecretString2?>? objSecretString2;
-  final pulumi.Input<TsecretString3?>? objSecretString3;
-  final pulumi.Input<Tstring1?>? objString1;
-  final pulumi.Input<Tstring2?>? objString2;
-  final pulumi.Input<Tstring3?>? objString3;
-  final pulumi.Input<bool?>? secretBool1;
-  final pulumi.Input<bool?>? secretBool2;
-  final pulumi.Input<bool?>? secretBool3;
-  final pulumi.Input<int?>? secretInt1;
-  final pulumi.Input<int?>? secretInt2;
-  final pulumi.Input<int?>? secretInt3;
-  final pulumi.Input<double?>? secretNum1;
-  final pulumi.Input<double?>? secretNum2;
-  final pulumi.Input<double?>? secretNum3;
-  final pulumi.Input<String?>? secretString1;
-  final pulumi.Input<String?>? secretString2;
-  final pulumi.Input<String?>? secretString3;
-  final pulumi.Input<String?>? string1;
-  final pulumi.Input<String?>? string2;
-  final pulumi.Input<String?>? string3;
-
-  /// Creates a new [ToSecretArgs].
-  /// [bool1] Optional.
-  /// [bool2] Optional.
-  /// [bool3] Optional.
-  /// [int1] Optional.
-  /// [int2] Optional.
-  /// [int3] Optional.
-  /// [listBool1] Optional.
-  /// [listBool2] Optional.
-  /// [listBool3] Optional.
-  /// [listInt1] Optional.
-  /// [listInt2] Optional.
-  /// [listInt3] Optional.
-  /// [listNum1] Optional.
-  /// [listNum2] Optional.
-  /// [listNum3] Optional.
-  /// [listSecretBool1] Optional.
-  /// [listSecretBool2] Optional.
-  /// [listSecretBool3] Optional.
-  /// [listSecretInt1] Optional.
-  /// [listSecretInt2] Optional.
-  /// [listSecretInt3] Optional.
-  /// [listSecretNum1] Optional.
-  /// [listSecretNum2] Optional.
-  /// [listSecretNum3] Optional.
-  /// [listSecretString1] Optional.
-  /// [listSecretString2] Optional.
-  /// [listSecretString3] Optional.
-  /// [listString1] Optional.
-  /// [listString2] Optional.
-  /// [listString3] Optional.
-  /// [mapBool1] Optional.
-  /// [mapBool2] Optional.
-  /// [mapBool3] Optional.
-  /// [mapInt1] Optional.
-  /// [mapInt2] Optional.
-  /// [mapInt3] Optional.
-  /// [mapNum1] Optional.
-  /// [mapNum2] Optional.
-  /// [mapNum3] Optional.
-  /// [mapSecretBool1] Optional.
-  /// [mapSecretBool2] Optional.
-  /// [mapSecretBool3] Optional.
-  /// [mapSecretInt1] Optional.
-  /// [mapSecretInt2] Optional.
-  /// [mapSecretInt3] Optional.
-  /// [mapSecretNum1] Optional.
-  /// [mapSecretNum2] Optional.
-  /// [mapSecretNum3] Optional.
-  /// [mapSecretString1] Optional.
-  /// [mapSecretString2] Optional.
-  /// [mapSecretString3] Optional.
-  /// [mapString1] Optional.
-  /// [mapString2] Optional.
-  /// [mapString3] Optional.
-  /// [num1] Optional.
-  /// [num2] Optional.
-  /// [num3] Optional.
-  /// [objBool1] Optional.
-  /// [objBool2] Optional.
-  /// [objBool3] Optional.
-  /// [objInt1] Optional.
-  /// [objInt2] Optional.
-  /// [objInt3] Optional.
-  /// [objNum1] Optional.
-  /// [objNum2] Optional.
-  /// [objNum3] Optional.
-  /// [objSecretBool1] Optional.
-  /// [objSecretBool2] Optional.
-  /// [objSecretBool3] Optional.
-  /// [objSecretInt1] Optional.
-  /// [objSecretInt2] Optional.
-  /// [objSecretInt3] Optional.
-  /// [objSecretNum1] Optional.
-  /// [objSecretNum2] Optional.
-  /// [objSecretNum3] Optional.
-  /// [objSecretString1] Optional.
-  /// [objSecretString2] Optional.
-  /// [objSecretString3] Optional.
-  /// [objString1] Optional.
-  /// [objString2] Optional.
-  /// [objString3] Optional.
-  /// [secretBool1] Optional.
-  /// [secretBool2] Optional.
-  /// [secretBool3] Optional.
-  /// [secretInt1] Optional.
-  /// [secretInt2] Optional.
-  /// [secretInt3] Optional.
-  /// [secretNum1] Optional.
-  /// [secretNum2] Optional.
-  /// [secretNum3] Optional.
-  /// [secretString1] Optional.
-  /// [secretString2] Optional.
-  /// [secretString3] Optional.
-  /// [string1] Optional.
-  /// [string2] Optional.
-  /// [string3] Optional.
-  const ToSecretArgs({
-    this.bool1,
-    this.bool2,
-    this.bool3,
-    this.int1,
-    this.int2,
-    this.int3,
-    this.listBool1,
-    this.listBool2,
-    this.listBool3,
-    this.listInt1,
-    this.listInt2,
-    this.listInt3,
-    this.listNum1,
-    this.listNum2,
-    this.listNum3,
-    this.listSecretBool1,
-    this.listSecretBool2,
-    this.listSecretBool3,
-    this.listSecretInt1,
-    this.listSecretInt2,
-    this.listSecretInt3,
-    this.listSecretNum1,
-    this.listSecretNum2,
-    this.listSecretNum3,
-    this.listSecretString1,
-    this.listSecretString2,
-    this.listSecretString3,
-    this.listString1,
-    this.listString2,
-    this.listString3,
-    this.mapBool1,
-    this.mapBool2,
-    this.mapBool3,
-    this.mapInt1,
-    this.mapInt2,
-    this.mapInt3,
-    this.mapNum1,
-    this.mapNum2,
-    this.mapNum3,
-    this.mapSecretBool1,
-    this.mapSecretBool2,
-    this.mapSecretBool3,
-    this.mapSecretInt1,
-    this.mapSecretInt2,
-    this.mapSecretInt3,
-    this.mapSecretNum1,
-    this.mapSecretNum2,
-    this.mapSecretNum3,
-    this.mapSecretString1,
-    this.mapSecretString2,
-    this.mapSecretString3,
-    this.mapString1,
-    this.mapString2,
-    this.mapString3,
-    this.num1,
-    this.num2,
-    this.num3,
-    this.objBool1,
-    this.objBool2,
-    this.objBool3,
-    this.objInt1,
-    this.objInt2,
-    this.objInt3,
-    this.objNum1,
-    this.objNum2,
-    this.objNum3,
-    this.objSecretBool1,
-    this.objSecretBool2,
-    this.objSecretBool3,
-    this.objSecretInt1,
-    this.objSecretInt2,
-    this.objSecretInt3,
-    this.objSecretNum1,
-    this.objSecretNum2,
-    this.objSecretNum3,
-    this.objSecretString1,
-    this.objSecretString2,
-    this.objSecretString3,
-    this.objString1,
-    this.objString2,
-    this.objString3,
-    this.secretBool1,
-    this.secretBool2,
-    this.secretBool3,
-    this.secretInt1,
-    this.secretInt2,
-    this.secretInt3,
-    this.secretNum1,
-    this.secretNum2,
-    this.secretNum3,
-    this.secretString1,
-    this.secretString2,
-    this.secretString3,
-    this.string1,
-    this.string2,
-    this.string3,
-  });
-
+class const ToSecretArgs({
+  final pulumi.Input<bool?>? bool1,
+  final pulumi.Input<bool?>? bool2,
+  final pulumi.Input<bool?>? bool3,
+  final pulumi.Input<int?>? int1,
+  final pulumi.Input<int?>? int2,
+  final pulumi.Input<int?>? int3,
+  final pulumi.Input<List<bool>?>? listBool1,
+  final pulumi.Input<List<bool>?>? listBool2,
+  final pulumi.Input<List<bool>?>? listBool3,
+  final pulumi.Input<List<int>?>? listInt1,
+  final pulumi.Input<List<int>?>? listInt2,
+  final pulumi.Input<List<int>?>? listInt3,
+  final pulumi.Input<List<double>?>? listNum1,
+  final pulumi.Input<List<double>?>? listNum2,
+  final pulumi.Input<List<double>?>? listNum3,
+  final pulumi.Input<List<bool>?>? listSecretBool1,
+  final pulumi.Input<List<bool>?>? listSecretBool2,
+  final pulumi.Input<List<bool>?>? listSecretBool3,
+  final pulumi.Input<List<int>?>? listSecretInt1,
+  final pulumi.Input<List<int>?>? listSecretInt2,
+  final pulumi.Input<List<int>?>? listSecretInt3,
+  final pulumi.Input<List<double>?>? listSecretNum1,
+  final pulumi.Input<List<double>?>? listSecretNum2,
+  final pulumi.Input<List<double>?>? listSecretNum3,
+  final pulumi.Input<List<String>?>? listSecretString1,
+  final pulumi.Input<List<String>?>? listSecretString2,
+  final pulumi.Input<List<String>?>? listSecretString3,
+  final pulumi.Input<List<String>?>? listString1,
+  final pulumi.Input<List<String>?>? listString2,
+  final pulumi.Input<List<String>?>? listString3,
+  final pulumi.Input<Map<String, bool>?>? mapBool1,
+  final pulumi.Input<Map<String, bool>?>? mapBool2,
+  final pulumi.Input<Map<String, bool>?>? mapBool3,
+  final pulumi.Input<Map<String, int>?>? mapInt1,
+  final pulumi.Input<Map<String, int>?>? mapInt2,
+  final pulumi.Input<Map<String, int>?>? mapInt3,
+  final pulumi.Input<Map<String, double>?>? mapNum1,
+  final pulumi.Input<Map<String, double>?>? mapNum2,
+  final pulumi.Input<Map<String, double>?>? mapNum3,
+  final pulumi.Input<Map<String, bool>?>? mapSecretBool1,
+  final pulumi.Input<Map<String, bool>?>? mapSecretBool2,
+  final pulumi.Input<Map<String, bool>?>? mapSecretBool3,
+  final pulumi.Input<Map<String, int>?>? mapSecretInt1,
+  final pulumi.Input<Map<String, int>?>? mapSecretInt2,
+  final pulumi.Input<Map<String, int>?>? mapSecretInt3,
+  final pulumi.Input<Map<String, double>?>? mapSecretNum1,
+  final pulumi.Input<Map<String, double>?>? mapSecretNum2,
+  final pulumi.Input<Map<String, double>?>? mapSecretNum3,
+  final pulumi.Input<Map<String, String>?>? mapSecretString1,
+  final pulumi.Input<Map<String, String>?>? mapSecretString2,
+  final pulumi.Input<Map<String, String>?>? mapSecretString3,
+  final pulumi.Input<Map<String, String>?>? mapString1,
+  final pulumi.Input<Map<String, String>?>? mapString2,
+  final pulumi.Input<Map<String, String>?>? mapString3,
+  final pulumi.Input<double?>? num1,
+  final pulumi.Input<double?>? num2,
+  final pulumi.Input<double?>? num3,
+  final pulumi.Input<Tbool1?>? objBool1,
+  final pulumi.Input<Tbool2?>? objBool2,
+  final pulumi.Input<Tbool3?>? objBool3,
+  final pulumi.Input<Tint1?>? objInt1,
+  final pulumi.Input<Tint2?>? objInt2,
+  final pulumi.Input<Tint3?>? objInt3,
+  final pulumi.Input<Tnum1?>? objNum1,
+  final pulumi.Input<Tnum2?>? objNum2,
+  final pulumi.Input<Tnum3?>? objNum3,
+  final pulumi.Input<TsecretBool1?>? objSecretBool1,
+  final pulumi.Input<TsecretBool2?>? objSecretBool2,
+  final pulumi.Input<TsecretBool3?>? objSecretBool3,
+  final pulumi.Input<TsecretInt1?>? objSecretInt1,
+  final pulumi.Input<TsecretInt2?>? objSecretInt2,
+  final pulumi.Input<TsecretInt3?>? objSecretInt3,
+  final pulumi.Input<TsecretNum1?>? objSecretNum1,
+  final pulumi.Input<TsecretNum2?>? objSecretNum2,
+  final pulumi.Input<TsecretNum3?>? objSecretNum3,
+  final pulumi.Input<TsecretString1?>? objSecretString1,
+  final pulumi.Input<TsecretString2?>? objSecretString2,
+  final pulumi.Input<TsecretString3?>? objSecretString3,
+  final pulumi.Input<Tstring1?>? objString1,
+  final pulumi.Input<Tstring2?>? objString2,
+  final pulumi.Input<Tstring3?>? objString3,
+  final pulumi.Input<bool?>? secretBool1,
+  final pulumi.Input<bool?>? secretBool2,
+  final pulumi.Input<bool?>? secretBool3,
+  final pulumi.Input<int?>? secretInt1,
+  final pulumi.Input<int?>? secretInt2,
+  final pulumi.Input<int?>? secretInt3,
+  final pulumi.Input<double?>? secretNum1,
+  final pulumi.Input<double?>? secretNum2,
+  final pulumi.Input<double?>? secretNum3,
+  final pulumi.Input<String?>? secretString1,
+  final pulumi.Input<String?>? secretString2,
+  final pulumi.Input<String?>? secretString3,
+  final pulumi.Input<String?>? string1,
+  final pulumi.Input<String?>? string2,
+  final pulumi.Input<String?>? string3,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bool1': ?bool1,
@@ -425,104 +229,104 @@ class ToSecretArgs {
     };
   }
 
-  factory ToSecretArgs.fromMap(Map<String, dynamic> map) {
-    return ToSecretArgs(
-      bool1: (() { final guardedValue = map['bool1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      bool2: (() { final guardedValue = map['bool2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      bool3: (() { final guardedValue = map['bool3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      int1: (() { final guardedValue = map['int1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      int2: (() { final guardedValue = map['int2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      int3: (() { final guardedValue = map['int3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      listBool1: (() { final guardedValue = map['listBool1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<bool>()); })(),
-      listBool2: (() { final guardedValue = map['listBool2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<bool>()); })(),
-      listBool3: (() { final guardedValue = map['listBool3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<bool>()); })(),
-      listInt1: (() { final guardedValue = map['listInt1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
-      listInt2: (() { final guardedValue = map['listInt2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
-      listInt3: (() { final guardedValue = map['listInt3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
-      listNum1: (() { final guardedValue = map['listNum1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<double>()); })(),
-      listNum2: (() { final guardedValue = map['listNum2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<double>()); })(),
-      listNum3: (() { final guardedValue = map['listNum3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<double>()); })(),
-      listSecretBool1: (() { final guardedValue = map['listSecretBool1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<bool>()); })(),
-      listSecretBool2: (() { final guardedValue = map['listSecretBool2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<bool>()); })(),
-      listSecretBool3: (() { final guardedValue = map['listSecretBool3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<bool>()); })(),
-      listSecretInt1: (() { final guardedValue = map['listSecretInt1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
-      listSecretInt2: (() { final guardedValue = map['listSecretInt2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
-      listSecretInt3: (() { final guardedValue = map['listSecretInt3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<int>()); })(),
-      listSecretNum1: (() { final guardedValue = map['listSecretNum1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<double>()); })(),
-      listSecretNum2: (() { final guardedValue = map['listSecretNum2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<double>()); })(),
-      listSecretNum3: (() { final guardedValue = map['listSecretNum3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<double>()); })(),
-      listSecretString1: (() { final guardedValue = map['listSecretString1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      listSecretString2: (() { final guardedValue = map['listSecretString2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      listSecretString3: (() { final guardedValue = map['listSecretString3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      listString1: (() { final guardedValue = map['listString1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      listString2: (() { final guardedValue = map['listString2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      listString3: (() { final guardedValue = map['listString3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      mapBool1: (() { final guardedValue = map['mapBool1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, bool>()); })(),
-      mapBool2: (() { final guardedValue = map['mapBool2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, bool>()); })(),
-      mapBool3: (() { final guardedValue = map['mapBool3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, bool>()); })(),
-      mapInt1: (() { final guardedValue = map['mapInt1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, int>()); })(),
-      mapInt2: (() { final guardedValue = map['mapInt2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, int>()); })(),
-      mapInt3: (() { final guardedValue = map['mapInt3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, int>()); })(),
-      mapNum1: (() { final guardedValue = map['mapNum1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, double>()); })(),
-      mapNum2: (() { final guardedValue = map['mapNum2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, double>()); })(),
-      mapNum3: (() { final guardedValue = map['mapNum3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, double>()); })(),
-      mapSecretBool1: (() { final guardedValue = map['mapSecretBool1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, bool>()); })(),
-      mapSecretBool2: (() { final guardedValue = map['mapSecretBool2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, bool>()); })(),
-      mapSecretBool3: (() { final guardedValue = map['mapSecretBool3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, bool>()); })(),
-      mapSecretInt1: (() { final guardedValue = map['mapSecretInt1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, int>()); })(),
-      mapSecretInt2: (() { final guardedValue = map['mapSecretInt2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, int>()); })(),
-      mapSecretInt3: (() { final guardedValue = map['mapSecretInt3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, int>()); })(),
-      mapSecretNum1: (() { final guardedValue = map['mapSecretNum1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, double>()); })(),
-      mapSecretNum2: (() { final guardedValue = map['mapSecretNum2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, double>()); })(),
-      mapSecretNum3: (() { final guardedValue = map['mapSecretNum3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, double>()); })(),
-      mapSecretString1: (() { final guardedValue = map['mapSecretString1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      mapSecretString2: (() { final guardedValue = map['mapSecretString2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      mapSecretString3: (() { final guardedValue = map['mapSecretString3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      mapString1: (() { final guardedValue = map['mapString1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      mapString2: (() { final guardedValue = map['mapString2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      mapString3: (() { final guardedValue = map['mapString3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      num1: (() { final guardedValue = map['num1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      num2: (() { final guardedValue = map['num2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      num3: (() { final guardedValue = map['num3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      objBool1: (() { final guardedValue = map['objBool1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Tbool1.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objBool2: (() { final guardedValue = map['objBool2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Tbool2.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objBool3: (() { final guardedValue = map['objBool3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Tbool3.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objInt1: (() { final guardedValue = map['objInt1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Tint1.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objInt2: (() { final guardedValue = map['objInt2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Tint2.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objInt3: (() { final guardedValue = map['objInt3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Tint3.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objNum1: (() { final guardedValue = map['objNum1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Tnum1.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objNum2: (() { final guardedValue = map['objNum2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Tnum2.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objNum3: (() { final guardedValue = map['objNum3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Tnum3.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objSecretBool1: (() { final guardedValue = map['objSecretBool1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TsecretBool1.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objSecretBool2: (() { final guardedValue = map['objSecretBool2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TsecretBool2.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objSecretBool3: (() { final guardedValue = map['objSecretBool3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TsecretBool3.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objSecretInt1: (() { final guardedValue = map['objSecretInt1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TsecretInt1.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objSecretInt2: (() { final guardedValue = map['objSecretInt2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TsecretInt2.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objSecretInt3: (() { final guardedValue = map['objSecretInt3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TsecretInt3.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objSecretNum1: (() { final guardedValue = map['objSecretNum1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TsecretNum1.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objSecretNum2: (() { final guardedValue = map['objSecretNum2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TsecretNum2.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objSecretNum3: (() { final guardedValue = map['objSecretNum3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TsecretNum3.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objSecretString1: (() { final guardedValue = map['objSecretString1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TsecretString1.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objSecretString2: (() { final guardedValue = map['objSecretString2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TsecretString2.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objSecretString3: (() { final guardedValue = map['objSecretString3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TsecretString3.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objString1: (() { final guardedValue = map['objString1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Tstring1.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objString2: (() { final guardedValue = map['objString2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Tstring2.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      objString3: (() { final guardedValue = map['objString3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Tstring3.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      secretBool1: (() { final guardedValue = map['secretBool1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      secretBool2: (() { final guardedValue = map['secretBool2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      secretBool3: (() { final guardedValue = map['secretBool3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      secretInt1: (() { final guardedValue = map['secretInt1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      secretInt2: (() { final guardedValue = map['secretInt2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      secretInt3: (() { final guardedValue = map['secretInt3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      secretNum1: (() { final guardedValue = map['secretNum1']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      secretNum2: (() { final guardedValue = map['secretNum2']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      secretNum3: (() { final guardedValue = map['secretNum3']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      secretString1: (() { final guardedValue = map['secretString1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretString2: (() { final guardedValue = map['secretString2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secretString3: (() { final guardedValue = map['secretString3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      string1: (() { final guardedValue = map['string1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      string2: (() { final guardedValue = map['string2']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      string3: (() { final guardedValue = map['string3']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bool1: pulumi.decodeOptionalInput(map['bool1'], pulumi.decodeBool),
+      bool2: pulumi.decodeOptionalInput(map['bool2'], pulumi.decodeBool),
+      bool3: pulumi.decodeOptionalInput(map['bool3'], pulumi.decodeBool),
+      int1: pulumi.decodeOptionalInput(map['int1'], pulumi.decodeInt),
+      int2: pulumi.decodeOptionalInput(map['int2'], pulumi.decodeInt),
+      int3: pulumi.decodeOptionalInput(map['int3'], pulumi.decodeInt),
+      listBool1: pulumi.decodeOptionalInput(map['listBool1'], (value) => pulumi.decodeList(value, pulumi.decodeBool)),
+      listBool2: pulumi.decodeOptionalInput(map['listBool2'], (value) => pulumi.decodeList(value, pulumi.decodeBool)),
+      listBool3: pulumi.decodeOptionalInput(map['listBool3'], (value) => pulumi.decodeList(value, pulumi.decodeBool)),
+      listInt1: pulumi.decodeOptionalInput(map['listInt1'], (value) => pulumi.decodeList(value, pulumi.decodeInt)),
+      listInt2: pulumi.decodeOptionalInput(map['listInt2'], (value) => pulumi.decodeList(value, pulumi.decodeInt)),
+      listInt3: pulumi.decodeOptionalInput(map['listInt3'], (value) => pulumi.decodeList(value, pulumi.decodeInt)),
+      listNum1: pulumi.decodeOptionalInput(map['listNum1'], (value) => pulumi.decodeList(value, pulumi.decodeNumber)),
+      listNum2: pulumi.decodeOptionalInput(map['listNum2'], (value) => pulumi.decodeList(value, pulumi.decodeNumber)),
+      listNum3: pulumi.decodeOptionalInput(map['listNum3'], (value) => pulumi.decodeList(value, pulumi.decodeNumber)),
+      listSecretBool1: pulumi.decodeOptionalInput(map['listSecretBool1'], (value) => pulumi.decodeList(value, pulumi.decodeBool)),
+      listSecretBool2: pulumi.decodeOptionalInput(map['listSecretBool2'], (value) => pulumi.decodeList(value, pulumi.decodeBool)),
+      listSecretBool3: pulumi.decodeOptionalInput(map['listSecretBool3'], (value) => pulumi.decodeList(value, pulumi.decodeBool)),
+      listSecretInt1: pulumi.decodeOptionalInput(map['listSecretInt1'], (value) => pulumi.decodeList(value, pulumi.decodeInt)),
+      listSecretInt2: pulumi.decodeOptionalInput(map['listSecretInt2'], (value) => pulumi.decodeList(value, pulumi.decodeInt)),
+      listSecretInt3: pulumi.decodeOptionalInput(map['listSecretInt3'], (value) => pulumi.decodeList(value, pulumi.decodeInt)),
+      listSecretNum1: pulumi.decodeOptionalInput(map['listSecretNum1'], (value) => pulumi.decodeList(value, pulumi.decodeNumber)),
+      listSecretNum2: pulumi.decodeOptionalInput(map['listSecretNum2'], (value) => pulumi.decodeList(value, pulumi.decodeNumber)),
+      listSecretNum3: pulumi.decodeOptionalInput(map['listSecretNum3'], (value) => pulumi.decodeList(value, pulumi.decodeNumber)),
+      listSecretString1: pulumi.decodeOptionalInput(map['listSecretString1'], (value) => pulumi.decodeList(value, pulumi.decodeString)),
+      listSecretString2: pulumi.decodeOptionalInput(map['listSecretString2'], (value) => pulumi.decodeList(value, pulumi.decodeString)),
+      listSecretString3: pulumi.decodeOptionalInput(map['listSecretString3'], (value) => pulumi.decodeList(value, pulumi.decodeString)),
+      listString1: pulumi.decodeOptionalInput(map['listString1'], (value) => pulumi.decodeList(value, pulumi.decodeString)),
+      listString2: pulumi.decodeOptionalInput(map['listString2'], (value) => pulumi.decodeList(value, pulumi.decodeString)),
+      listString3: pulumi.decodeOptionalInput(map['listString3'], (value) => pulumi.decodeList(value, pulumi.decodeString)),
+      mapBool1: pulumi.decodeOptionalInput(map['mapBool1'], (value) => pulumi.decodeMap(value, pulumi.decodeBool)),
+      mapBool2: pulumi.decodeOptionalInput(map['mapBool2'], (value) => pulumi.decodeMap(value, pulumi.decodeBool)),
+      mapBool3: pulumi.decodeOptionalInput(map['mapBool3'], (value) => pulumi.decodeMap(value, pulumi.decodeBool)),
+      mapInt1: pulumi.decodeOptionalInput(map['mapInt1'], (value) => pulumi.decodeMap(value, pulumi.decodeInt)),
+      mapInt2: pulumi.decodeOptionalInput(map['mapInt2'], (value) => pulumi.decodeMap(value, pulumi.decodeInt)),
+      mapInt3: pulumi.decodeOptionalInput(map['mapInt3'], (value) => pulumi.decodeMap(value, pulumi.decodeInt)),
+      mapNum1: pulumi.decodeOptionalInput(map['mapNum1'], (value) => pulumi.decodeMap(value, pulumi.decodeNumber)),
+      mapNum2: pulumi.decodeOptionalInput(map['mapNum2'], (value) => pulumi.decodeMap(value, pulumi.decodeNumber)),
+      mapNum3: pulumi.decodeOptionalInput(map['mapNum3'], (value) => pulumi.decodeMap(value, pulumi.decodeNumber)),
+      mapSecretBool1: pulumi.decodeOptionalInput(map['mapSecretBool1'], (value) => pulumi.decodeMap(value, pulumi.decodeBool)),
+      mapSecretBool2: pulumi.decodeOptionalInput(map['mapSecretBool2'], (value) => pulumi.decodeMap(value, pulumi.decodeBool)),
+      mapSecretBool3: pulumi.decodeOptionalInput(map['mapSecretBool3'], (value) => pulumi.decodeMap(value, pulumi.decodeBool)),
+      mapSecretInt1: pulumi.decodeOptionalInput(map['mapSecretInt1'], (value) => pulumi.decodeMap(value, pulumi.decodeInt)),
+      mapSecretInt2: pulumi.decodeOptionalInput(map['mapSecretInt2'], (value) => pulumi.decodeMap(value, pulumi.decodeInt)),
+      mapSecretInt3: pulumi.decodeOptionalInput(map['mapSecretInt3'], (value) => pulumi.decodeMap(value, pulumi.decodeInt)),
+      mapSecretNum1: pulumi.decodeOptionalInput(map['mapSecretNum1'], (value) => pulumi.decodeMap(value, pulumi.decodeNumber)),
+      mapSecretNum2: pulumi.decodeOptionalInput(map['mapSecretNum2'], (value) => pulumi.decodeMap(value, pulumi.decodeNumber)),
+      mapSecretNum3: pulumi.decodeOptionalInput(map['mapSecretNum3'], (value) => pulumi.decodeMap(value, pulumi.decodeNumber)),
+      mapSecretString1: pulumi.decodeOptionalInput(map['mapSecretString1'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
+      mapSecretString2: pulumi.decodeOptionalInput(map['mapSecretString2'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
+      mapSecretString3: pulumi.decodeOptionalInput(map['mapSecretString3'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
+      mapString1: pulumi.decodeOptionalInput(map['mapString1'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
+      mapString2: pulumi.decodeOptionalInput(map['mapString2'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
+      mapString3: pulumi.decodeOptionalInput(map['mapString3'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
+      num1: pulumi.decodeOptionalInput(map['num1'], pulumi.decodeNumber),
+      num2: pulumi.decodeOptionalInput(map['num2'], pulumi.decodeNumber),
+      num3: pulumi.decodeOptionalInput(map['num3'], pulumi.decodeNumber),
+      objBool1: pulumi.decodeOptionalObjectInput(map['objBool1'], Tbool1.fromMap),
+      objBool2: pulumi.decodeOptionalObjectInput(map['objBool2'], Tbool2.fromMap),
+      objBool3: pulumi.decodeOptionalObjectInput(map['objBool3'], Tbool3.fromMap),
+      objInt1: pulumi.decodeOptionalObjectInput(map['objInt1'], Tint1.fromMap),
+      objInt2: pulumi.decodeOptionalObjectInput(map['objInt2'], Tint2.fromMap),
+      objInt3: pulumi.decodeOptionalObjectInput(map['objInt3'], Tint3.fromMap),
+      objNum1: pulumi.decodeOptionalObjectInput(map['objNum1'], Tnum1.fromMap),
+      objNum2: pulumi.decodeOptionalObjectInput(map['objNum2'], Tnum2.fromMap),
+      objNum3: pulumi.decodeOptionalObjectInput(map['objNum3'], Tnum3.fromMap),
+      objSecretBool1: pulumi.decodeOptionalObjectInput(map['objSecretBool1'], TsecretBool1.fromMap),
+      objSecretBool2: pulumi.decodeOptionalObjectInput(map['objSecretBool2'], TsecretBool2.fromMap),
+      objSecretBool3: pulumi.decodeOptionalObjectInput(map['objSecretBool3'], TsecretBool3.fromMap),
+      objSecretInt1: pulumi.decodeOptionalObjectInput(map['objSecretInt1'], TsecretInt1.fromMap),
+      objSecretInt2: pulumi.decodeOptionalObjectInput(map['objSecretInt2'], TsecretInt2.fromMap),
+      objSecretInt3: pulumi.decodeOptionalObjectInput(map['objSecretInt3'], TsecretInt3.fromMap),
+      objSecretNum1: pulumi.decodeOptionalObjectInput(map['objSecretNum1'], TsecretNum1.fromMap),
+      objSecretNum2: pulumi.decodeOptionalObjectInput(map['objSecretNum2'], TsecretNum2.fromMap),
+      objSecretNum3: pulumi.decodeOptionalObjectInput(map['objSecretNum3'], TsecretNum3.fromMap),
+      objSecretString1: pulumi.decodeOptionalObjectInput(map['objSecretString1'], TsecretString1.fromMap),
+      objSecretString2: pulumi.decodeOptionalObjectInput(map['objSecretString2'], TsecretString2.fromMap),
+      objSecretString3: pulumi.decodeOptionalObjectInput(map['objSecretString3'], TsecretString3.fromMap),
+      objString1: pulumi.decodeOptionalObjectInput(map['objString1'], Tstring1.fromMap),
+      objString2: pulumi.decodeOptionalObjectInput(map['objString2'], Tstring2.fromMap),
+      objString3: pulumi.decodeOptionalObjectInput(map['objString3'], Tstring3.fromMap),
+      secretBool1: pulumi.decodeOptionalInput(map['secretBool1'], pulumi.decodeBool),
+      secretBool2: pulumi.decodeOptionalInput(map['secretBool2'], pulumi.decodeBool),
+      secretBool3: pulumi.decodeOptionalInput(map['secretBool3'], pulumi.decodeBool),
+      secretInt1: pulumi.decodeOptionalInput(map['secretInt1'], pulumi.decodeInt),
+      secretInt2: pulumi.decodeOptionalInput(map['secretInt2'], pulumi.decodeInt),
+      secretInt3: pulumi.decodeOptionalInput(map['secretInt3'], pulumi.decodeInt),
+      secretNum1: pulumi.decodeOptionalInput(map['secretNum1'], pulumi.decodeNumber),
+      secretNum2: pulumi.decodeOptionalInput(map['secretNum2'], pulumi.decodeNumber),
+      secretNum3: pulumi.decodeOptionalInput(map['secretNum3'], pulumi.decodeNumber),
+      secretString1: pulumi.decodeOptionalInput(map['secretString1'], pulumi.decodeString),
+      secretString2: pulumi.decodeOptionalInput(map['secretString2'], pulumi.decodeString),
+      secretString3: pulumi.decodeOptionalInput(map['secretString3'], pulumi.decodeString),
+      string1: pulumi.decodeOptionalInput(map['string1'], pulumi.decodeString),
+      string2: pulumi.decodeOptionalInput(map['string2'], pulumi.decodeString),
+      string3: pulumi.decodeOptionalInput(map['string3'], pulumi.decodeString),
     );
   }
 }

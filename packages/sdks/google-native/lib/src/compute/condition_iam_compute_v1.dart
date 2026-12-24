@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This is deprecated and has no effect. Do not use.
-enum ConditionIamComputeV1 implements pulumi.PulumiEnum<String> {
+enum ConditionIamComputeV1(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   approver("APPROVER"),
   attribution("ATTRIBUTION"),
   authority("AUTHORITY"),
@@ -11,16 +12,15 @@ enum ConditionIamComputeV1 implements pulumi.PulumiEnum<String> {
   noAttr("NO_ATTR"),
   securityRealm("SECURITY_REALM");
 
-  const ConditionIamComputeV1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ConditionIamComputeV1 fromValue(String value) {
-    for (final item in ConditionIamComputeV1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ConditionIamComputeV1 value: $value');
-  }
+  static ConditionIamComputeV1 fromValue(String value) => switch (value) {
+    "APPROVER" => .approver,
+    "ATTRIBUTION" => .attribution,
+    "AUTHORITY" => .authority,
+    "CREDENTIALS_TYPE" => .credentialsType,
+    "CREDS_ASSERTION" => .credsAssertion,
+    "JUSTIFICATION_TYPE" => .justificationType,
+    "NO_ATTR" => .noAttr,
+    "SECURITY_REALM" => .securityRealm,
+    _ => throw ArgumentError('Unknown ConditionIamComputeV1 value: $value'),
+  };
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'server_args.dart';
 import 'server_network.dart';
 import 'server_public_net.dart';
@@ -948,61 +949,87 @@ import 'server_state.dart';
 class Server extends pulumi.CustomResource {
   /// Unused attribute, consider removing it from your configuration.
   late final pulumi.Output<bool?> allowDeprecatedImages;
+
   /// (string) The backup window of the server, if enabled.
   late final pulumi.Output<String> backupWindow;
+
   /// Enable or disable backups.
   late final pulumi.Output<bool?> backups;
+
   /// The datacenter name to create the server in. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-datacenters-are-there) for more details about datacenters.
   late final pulumi.Output<String> datacenter;
+
   /// Enable or disable delete protection (Needs to be the same as `rebuildProtection`). See "Delete Protection" in the Provider Docs for details.
   late final pulumi.Output<bool?> deleteProtection;
+
   /// Firewall IDs the server should be attached to on creation.
   late final pulumi.Output<List<int>> firewallIds;
+
   /// Ignores any updates
   /// to the `firewallIds` argument which were received from the server.
   /// This should not be used in normal cases. See the documentation of the
   /// `hcloud.FirewallAttachment` resource for a reason to use this
   /// argument.
   late final pulumi.Output<bool?> ignoreRemoteFirewallIds;
+
   /// Name or ID of the image the server is created from. **Note** the `image` property is only required when using the resource to create servers. As the Hetzner Cloud API may return servers without an image ID set it is not marked as required in the Terraform Provider itself. Thus, users will get an error from the underlying client library if they forget to set the property and try to create a server.
   late final pulumi.Output<String> image;
+
   /// (string) The IPv4 address.
   late final pulumi.Output<String> ipv4Address;
+
   /// (string) The first IPv6 address of the assigned network.
   late final pulumi.Output<String> ipv6Address;
+
   /// (string) The IPv6 network.
   late final pulumi.Output<String> ipv6Network;
+
   /// ID or Name of an ISO image to mount.
   late final pulumi.Output<String?> iso;
+
   /// If true, do not upgrade the disk. This allows downgrading the server type later.
   late final pulumi.Output<bool?> keepDisk;
+
   /// User-defined labels (key-value pairs) should be created with.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location name to create the server in. See the [Hetzner Docs](https://docs.hetzner.com/cloud/general/locations/#what-locations-are-there) for more details about locations.
   late final pulumi.Output<String> location;
+
   /// Name of the server to create (must be unique per project and a valid hostname as per RFC 1123).
   late final pulumi.Output<String> name;
+
   /// Network the server should be attached to on creation. (Can be specified multiple times)
   late final pulumi.Output<List<ServerNetwork>?> networks;
+
   /// Placement Group ID the server added to on creation.
   late final pulumi.Output<int?> placementGroupId;
+
   /// (int) The size of the primary disk in GB.
   late final pulumi.Output<int> primaryDiskSize;
+
   /// In this block you can either enable / disable ipv4 and ipv6 or link existing primary IPs (checkout the examples).
   /// If this block is not defined, two primary (ipv4 & ipv6) ips getting auto generated.
   late final pulumi.Output<List<ServerPublicNet>?> publicNets;
+
   /// Enable or disable rebuild protection (Needs to be the same as `deleteProtection`).
   late final pulumi.Output<bool?> rebuildProtection;
+
   /// Enable and boot in to the specified rescue system. This enables simple installation of custom operating systems. `linux64` or `linux32`
   late final pulumi.Output<String?> rescue;
+
   /// Name of the server type this server should be created with.
   late final pulumi.Output<String> serverType;
+
   /// Whether to try shutting the server down gracefully before deleting it.
   late final pulumi.Output<bool?> shutdownBeforeDeletion;
+
   /// SSH key IDs or names which should be injected into the server at creation time. Once the server is created, you can not update the list of SSH Keys. If you do change this, you will be prompted to destroy and recreate the server. You can avoid this by setting lifecycle.ignore_changes to `[ sshKeys ]`.
   late final pulumi.Output<List<String>?> sshKeys;
+
   /// (string) The status of the server.
   late final pulumi.Output<String> status;
+
   /// Cloud-Init user data to use during server creation. This field is limited to 32KiB.
   late final pulumi.Output<String?> userData;
 
@@ -1010,22 +1037,25 @@ class Server extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Server]. {@macro pulumi_index_server_server_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Server(
-    String name, {
-    ServerArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'hcloud:index/server:Server',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-        ) {
+  Server(String name, {ServerArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'hcloud:index/server:Server',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+      ) {
     allowDeprecatedImages = registerOutput<bool?>('allowDeprecatedImages');
     backupWindow = registerOutput<String>('backupWindow');
     backups = registerOutput<bool?>('backups');
     datacenter = registerOutput<String>('datacenter');
     deleteProtection = registerOutput<bool?>('deleteProtection');
-    firewallIds = registerOutput<List<int>>('firewallIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
+    firewallIds = registerOutput<List<int>>(
+      'firewallIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
     ignoreRemoteFirewallIds = registerOutput<bool?>('ignoreRemoteFirewallIds');
     image = registerOutput<String>('image');
     ipv4Address = registerOutput<String>('ipv4Address');
@@ -1033,18 +1063,42 @@ class Server extends pulumi.CustomResource {
     ipv6Network = registerOutput<String>('ipv6Network');
     iso = registerOutput<String?>('iso');
     keepDisk = registerOutput<bool?>('keepDisk');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networks = registerOutput<List<ServerNetwork>?>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerNetwork>(guardedValue, (value) => ServerNetwork.fromMap((value as Map).cast<String, dynamic>())); });
+    networks = registerOutput<List<ServerNetwork>?>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServerNetwork.fromMap),
+      ),
+    );
     placementGroupId = registerOutput<int?>('placementGroupId');
     primaryDiskSize = registerOutput<int>('primaryDiskSize');
-    publicNets = registerOutput<List<ServerPublicNet>?>('publicNets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerPublicNet>(guardedValue, (value) => ServerPublicNet.fromMap((value as Map).cast<String, dynamic>())); });
+    publicNets = registerOutput<List<ServerPublicNet>?>(
+      'publicNets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServerPublicNet.fromMap),
+      ),
+    );
     rebuildProtection = registerOutput<bool?>('rebuildProtection');
     rescue = registerOutput<String?>('rescue');
     serverType = registerOutput<String>('serverType');
     shutdownBeforeDeletion = registerOutput<bool?>('shutdownBeforeDeletion');
-    sshKeys = registerOutput<List<String>?>('sshKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sshKeys = registerOutput<List<String>?>(
+      'sshKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
     userData = registerOutput<String?>('userData');
   }
@@ -1068,17 +1122,23 @@ class Server extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/server:Server',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'hcloud:index/server:Server',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowDeprecatedImages = registerOutput<bool?>('allowDeprecatedImages');
     backupWindow = registerOutput<String>('backupWindow');
     backups = registerOutput<bool?>('backups');
     datacenter = registerOutput<String>('datacenter');
     deleteProtection = registerOutput<bool?>('deleteProtection');
-    firewallIds = registerOutput<List<int>>('firewallIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
+    firewallIds = registerOutput<List<int>>(
+      'firewallIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
     ignoreRemoteFirewallIds = registerOutput<bool?>('ignoreRemoteFirewallIds');
     image = registerOutput<String>('image');
     ipv4Address = registerOutput<String>('ipv4Address');
@@ -1086,18 +1146,42 @@ class Server extends pulumi.CustomResource {
     ipv6Network = registerOutput<String>('ipv6Network');
     iso = registerOutput<String?>('iso');
     keepDisk = registerOutput<bool?>('keepDisk');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    networks = registerOutput<List<ServerNetwork>?>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerNetwork>(guardedValue, (value) => ServerNetwork.fromMap((value as Map).cast<String, dynamic>())); });
+    networks = registerOutput<List<ServerNetwork>?>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServerNetwork.fromMap),
+      ),
+    );
     placementGroupId = registerOutput<int?>('placementGroupId');
     primaryDiskSize = registerOutput<int>('primaryDiskSize');
-    publicNets = registerOutput<List<ServerPublicNet>?>('publicNets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerPublicNet>(guardedValue, (value) => ServerPublicNet.fromMap((value as Map).cast<String, dynamic>())); });
+    publicNets = registerOutput<List<ServerPublicNet>?>(
+      'publicNets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServerPublicNet.fromMap),
+      ),
+    );
     rebuildProtection = registerOutput<bool?>('rebuildProtection');
     rescue = registerOutput<String?>('rescue');
     serverType = registerOutput<String>('serverType');
     shutdownBeforeDeletion = registerOutput<bool?>('shutdownBeforeDeletion');
-    sshKeys = registerOutput<List<String>?>('sshKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sshKeys = registerOutput<List<String>?>(
+      'sshKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
     userData = registerOutput<String?>('userData');
   }
@@ -1116,7 +1200,13 @@ class Server extends pulumi.CustomResource {
     backups = registerOutput<bool?>('backups');
     datacenter = registerOutput<String>('datacenter');
     deleteProtection = registerOutput<bool?>('deleteProtection');
-    firewallIds = registerOutput<List<int>>('firewallIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
+    firewallIds = registerOutput<List<int>>(
+      'firewallIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
     ignoreRemoteFirewallIds = registerOutput<bool?>('ignoreRemoteFirewallIds');
     image = registerOutput<String>('image');
     ipv4Address = registerOutput<String>('ipv4Address');
@@ -1124,18 +1214,42 @@ class Server extends pulumi.CustomResource {
     ipv6Network = registerOutput<String>('ipv6Network');
     iso = registerOutput<String?>('iso');
     keepDisk = registerOutput<bool?>('keepDisk');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    networks = registerOutput<List<ServerNetwork>?>('networks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerNetwork>(guardedValue, (value) => ServerNetwork.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    networks = registerOutput<List<ServerNetwork>?>(
+      'networks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServerNetwork.fromMap),
+      ),
+    );
     placementGroupId = registerOutput<int?>('placementGroupId');
     primaryDiskSize = registerOutput<int>('primaryDiskSize');
-    publicNets = registerOutput<List<ServerPublicNet>?>('publicNets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ServerPublicNet>(guardedValue, (value) => ServerPublicNet.fromMap((value as Map).cast<String, dynamic>())); });
+    publicNets = registerOutput<List<ServerPublicNet>?>(
+      'publicNets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ServerPublicNet.fromMap),
+      ),
+    );
     rebuildProtection = registerOutput<bool?>('rebuildProtection');
     rescue = registerOutput<String?>('rescue');
     serverType = registerOutput<String>('serverType');
     shutdownBeforeDeletion = registerOutput<bool?>('shutdownBeforeDeletion');
-    sshKeys = registerOutput<List<String>?>('sshKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sshKeys = registerOutput<List<String>?>(
+      'sshKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
     userData = registerOutput<String?>('userData');
   }

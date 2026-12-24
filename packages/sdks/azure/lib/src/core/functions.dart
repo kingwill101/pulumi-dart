@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_client_config_result.dart';
 import 'get_extended_locations_args.dart';
 import 'get_extended_locations_result.dart';
@@ -129,8 +130,7 @@ import 'get_user_assigned_identity_result.dart';
 ///   accountId: ${current.clientId}
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetClientConfigResult> getClientConfig(
-  {
+Future<GetClientConfigResult> getClientConfig({
   pulumi.InvokeOptions? options,
 }) async {
   final deployment = pulumi.Deployment.instance;
@@ -142,15 +142,16 @@ Future<GetClientConfigResult> getClientConfig(
   return GetClientConfigResult.fromMap(result);
 }
 
-pulumi.Output<GetClientConfigResult> getClientConfigOutput(
-  {
+pulumi.Output<GetClientConfigResult> getClientConfigOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:core/getClientConfig:getClientConfig',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-  ).apply(GetClientConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:core/getClientConfig:getClientConfig',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+      )
+      .apply(GetClientConfigResult.fromMap);
 }
 
 /// This data source return the available Extended Locations for a specific Azure Region.
@@ -275,11 +276,13 @@ pulumi.Output<GetExtendedLocationsResult> getExtendedLocationsOutput(
   GetExtendedLocationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:core/getExtendedLocations:getExtendedLocations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExtendedLocationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:core/getExtendedLocations:getExtendedLocations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExtendedLocationsResult.fromMap);
 }
 
 /// Use this data source to access information of a specific physical location.
@@ -404,11 +407,13 @@ pulumi.Output<GetLocationResult> getLocationOutput(
   GetLocationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:core/getLocation:getLocation',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLocationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:core/getLocation:getLocation',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLocationResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Resource Group.
@@ -547,11 +552,13 @@ pulumi.Output<GetResourceGroupResult> getResourceGroupOutput(
   GetResourceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:core/getResourceGroup:getResourceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:core/getResourceGroup:getResourceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Resource Group Template Deployment.
@@ -712,7 +719,8 @@ pulumi.Output<GetResourceGroupResult> getResourceGroupOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_core_get_resource_group_template_deployment_get_resource_group_template_deployment_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetResourceGroupTemplateDeploymentResult> getResourceGroupTemplateDeployment(
+Future<GetResourceGroupTemplateDeploymentResult>
+getResourceGroupTemplateDeployment(
   GetResourceGroupTemplateDeploymentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -725,15 +733,18 @@ Future<GetResourceGroupTemplateDeploymentResult> getResourceGroupTemplateDeploym
   return GetResourceGroupTemplateDeploymentResult.fromMap(result);
 }
 
-pulumi.Output<GetResourceGroupTemplateDeploymentResult> getResourceGroupTemplateDeploymentOutput(
+pulumi.Output<GetResourceGroupTemplateDeploymentResult>
+getResourceGroupTemplateDeploymentOutput(
   GetResourceGroupTemplateDeploymentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:core/getResourceGroupTemplateDeployment:getResourceGroupTemplateDeployment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceGroupTemplateDeploymentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:core/getResourceGroupTemplateDeployment:getResourceGroupTemplateDeployment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceGroupTemplateDeploymentResult.fromMap);
 }
 
 /// Use this data source to access information about existing resources.
@@ -756,11 +767,13 @@ pulumi.Output<GetResourcesResult> getResourcesOutput(
   GetResourcesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:core/getResources:getResources',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourcesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:core/getResources:getResources',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourcesResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Subscription.
@@ -889,11 +902,13 @@ pulumi.Output<GetSubscriptionResult> getSubscriptionOutput(
   GetSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:core/getSubscription:getSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:core/getSubscription:getSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubscriptionResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Subscription Template Deployment.
@@ -1047,7 +1062,8 @@ pulumi.Output<GetSubscriptionResult> getSubscriptionOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_core_get_subscription_template_deployment_get_subscription_template_deployment_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSubscriptionTemplateDeploymentResult> getSubscriptionTemplateDeployment(
+Future<GetSubscriptionTemplateDeploymentResult>
+getSubscriptionTemplateDeployment(
   GetSubscriptionTemplateDeploymentArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -1060,15 +1076,18 @@ Future<GetSubscriptionTemplateDeploymentResult> getSubscriptionTemplateDeploymen
   return GetSubscriptionTemplateDeploymentResult.fromMap(result);
 }
 
-pulumi.Output<GetSubscriptionTemplateDeploymentResult> getSubscriptionTemplateDeploymentOutput(
+pulumi.Output<GetSubscriptionTemplateDeploymentResult>
+getSubscriptionTemplateDeploymentOutput(
   GetSubscriptionTemplateDeploymentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:core/getSubscriptionTemplateDeployment:getSubscriptionTemplateDeployment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubscriptionTemplateDeploymentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:core/getSubscriptionTemplateDeployment:getSubscriptionTemplateDeployment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubscriptionTemplateDeploymentResult.fromMap);
 }
 
 /// Use this data source to access information about all the Subscriptions currently available.
@@ -1206,11 +1225,13 @@ pulumi.Output<GetSubscriptionsResult> getSubscriptionsOutput(
   GetSubscriptionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:core/getSubscriptions:getSubscriptions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubscriptionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:core/getSubscriptions:getSubscriptions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubscriptionsResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Template Spec Version.
@@ -1371,11 +1392,13 @@ pulumi.Output<GetTemplateSpecVersionResult> getTemplateSpecVersionOutput(
   GetTemplateSpecVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:core/getTemplateSpecVersion:getTemplateSpecVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTemplateSpecVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:core/getTemplateSpecVersion:getTemplateSpecVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTemplateSpecVersionResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Tenant Template Deployment.
@@ -1542,15 +1565,18 @@ Future<GetTenantTemplateDeploymentResult> getTenantTemplateDeployment(
   return GetTenantTemplateDeploymentResult.fromMap(result);
 }
 
-pulumi.Output<GetTenantTemplateDeploymentResult> getTenantTemplateDeploymentOutput(
+pulumi.Output<GetTenantTemplateDeploymentResult>
+getTenantTemplateDeploymentOutput(
   GetTenantTemplateDeploymentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:core/getTenantTemplateDeployment:getTenantTemplateDeployment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTenantTemplateDeploymentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:core/getTenantTemplateDeployment:getTenantTemplateDeployment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTenantTemplateDeploymentResult.fromMap);
 }
 
 /// Use this data source to access information about an existing User Assigned Identity.
@@ -1724,9 +1750,11 @@ pulumi.Output<GetUserAssignedIdentityResult> getUserAssignedIdentityOutput(
   GetUserAssignedIdentityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:core/getUserAssignedIdentity:getUserAssignedIdentity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserAssignedIdentityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:core/getUserAssignedIdentity:getUserAssignedIdentity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserAssignedIdentityResult.fromMap);
 }

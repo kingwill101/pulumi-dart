@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Description of a NotificationHub XiaomiCredential.
-class XiaomiCredential {
+class const XiaomiCredential({
   /// Gets or sets app secret.
-  final pulumi.Input<String?>? appSecret;
+  final pulumi.Input<String?>? appSecret,
+
   /// Gets or sets xiaomi service endpoint.
-  final pulumi.Input<String?>? endpoint;
-
-  /// Creates a new [XiaomiCredential].
-  /// [appSecret] Gets or sets app secret.
-  /// [endpoint] Gets or sets xiaomi service endpoint.
-  const XiaomiCredential({
-    this.appSecret,
-    this.endpoint,
-  });
-
+  final pulumi.Input<String?>? endpoint,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'appSecret': ?appSecret,
-      'endpoint': ?endpoint,
-    };
+    return <String, dynamic>{'appSecret': ?appSecret, 'endpoint': ?endpoint};
   }
 
-  factory XiaomiCredential.fromMap(Map<String, dynamic> map) {
-    return XiaomiCredential(
-      appSecret: (() { final guardedValue = map['appSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appSecret: pulumi.decodeOptionalInput(
+        map['appSecret'],
+        pulumi.decodeString,
+      ),
+      endpoint: pulumi.decodeOptionalInput(
+        map['endpoint'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

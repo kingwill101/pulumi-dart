@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ExtensionActionPointAction {
+class const ExtensionActionPointAction({
   /// Information about the action.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Action name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// ARN for an Identity and Access Management assume role.
-  final pulumi.Input<String?>? roleArn;
+  final pulumi.Input<String?>? roleArn,
+
   /// Extension URI associated to the action point in the extension definition. The URI can be an ARN for one of the following: an Lambda function, an Amazon Simple Queue Service queue, an Amazon Simple Notification Service topic, or the Amazon EventBridge default event bus.
-  final pulumi.Input<String> uri;
-
-  /// Creates a new [ExtensionActionPointAction].
-  /// [description] Information about the action.
-  /// [name] Action name.
-  /// [roleArn] ARN for an Identity and Access Management assume role.
-  /// [uri] Extension URI associated to the action point in the extension definition. The URI can be an ARN for one of the following: an Lambda function, an Amazon Simple Queue Service queue, an Amazon Simple Notification Service topic, or the Amazon EventBridge default event bus.
-  const ExtensionActionPointAction({
-    this.description,
-    required this.name,
-    this.roleArn,
-    required this.uri,
-  });
-
+  required final pulumi.Input<String> uri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -33,12 +24,15 @@ class ExtensionActionPointAction {
     };
   }
 
-  factory ExtensionActionPointAction.fromMap(Map<String, dynamic> map) {
-    return ExtensionActionPointAction(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      roleArn: pulumi.decodeOptionalInput(map['roleArn'], pulumi.decodeString),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
     );
   }
 }

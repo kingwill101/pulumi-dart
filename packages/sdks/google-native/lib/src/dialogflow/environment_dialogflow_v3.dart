@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_dialogflow_v3_args.dart';
 import 'google_cloud_dialogflow_cx_v3_environment_test_cases_config_response.dart';
 import 'google_cloud_dialogflow_cx_v3_environment_version_config_response.dart';
@@ -7,22 +8,38 @@ import 'google_cloud_dialogflow_cx_v3_environment_webhook_config_response.dart';
 /// Creates an Environment in the specified Agent. This method is a [long-running operation](https://cloud.google.com/dialogflow/cx/docs/how/long-running-operation). The returned `Operation` type has the following method-specific fields: - `metadata`: An empty [Struct message](https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#struct) - `response`: Environment
 class EnvironmentDialogflowV3 extends pulumi.CustomResource {
   late final pulumi.Output<String> agentId;
+
   /// The human-readable description of the environment. The maximum length is 500 characters. If exceeded, the request is rejected.
   late final pulumi.Output<String> description;
+
   /// The human-readable name of the environment (unique in an agent). Limit of 64 characters.
   late final pulumi.Output<String> displayName;
   late final pulumi.Output<String> location;
+
   /// The name of the environment. Format: `projects//locations//agents//environments/`.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> project;
+
   /// The test cases config for continuous tests of this environment.
-  late final pulumi.Output<GoogleCloudDialogflowCxV3EnvironmentTestCasesConfigResponse> testCasesConfig;
+  late final pulumi.Output<
+    GoogleCloudDialogflowCxV3EnvironmentTestCasesConfigResponse
+  >
+  testCasesConfig;
+
   /// Update time of this environment.
   late final pulumi.Output<String> updateTime;
+
   /// A list of configurations for flow versions. You should include version configs for all flows that are reachable from `Start Flow` in the agent. Otherwise, an error will be returned.
-  late final pulumi.Output<List<GoogleCloudDialogflowCxV3EnvironmentVersionConfigResponse>> versionConfigs;
+  late final pulumi.Output<
+    List<GoogleCloudDialogflowCxV3EnvironmentVersionConfigResponse>
+  >
+  versionConfigs;
+
   /// The webhook configuration for this environment.
-  late final pulumi.Output<GoogleCloudDialogflowCxV3EnvironmentWebhookConfigResponse> webhookConfig;
+  late final pulumi.Output<
+    GoogleCloudDialogflowCxV3EnvironmentWebhookConfigResponse
+  >
+  webhookConfig;
 
   /// Creates a new [EnvironmentDialogflowV3].
   /// [name] The Pulumi resource name.
@@ -33,21 +50,54 @@ class EnvironmentDialogflowV3 extends pulumi.CustomResource {
     EnvironmentDialogflowV3Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:dialogflow/v3:Environment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['agentId', 'location', 'project']).merge(options),
-        ) {
+         'google-native:dialogflow/v3:Environment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['agentId', 'location', 'project'],
+         ).merge(options),
+       ) {
     agentId = registerOutput<String>('agentId');
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    testCasesConfig = registerOutput<GoogleCloudDialogflowCxV3EnvironmentTestCasesConfigResponse>('testCasesConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GoogleCloudDialogflowCxV3EnvironmentTestCasesConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    testCasesConfig =
+        registerOutput<
+          GoogleCloudDialogflowCxV3EnvironmentTestCasesConfigResponse
+        >(
+          'testCasesConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GoogleCloudDialogflowCxV3EnvironmentTestCasesConfigResponse.fromMap,
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
-    versionConfigs = registerOutput<List<GoogleCloudDialogflowCxV3EnvironmentVersionConfigResponse>>('versionConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudDialogflowCxV3EnvironmentVersionConfigResponse>(guardedValue, (value) => GoogleCloudDialogflowCxV3EnvironmentVersionConfigResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    webhookConfig = registerOutput<GoogleCloudDialogflowCxV3EnvironmentWebhookConfigResponse>('webhookConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GoogleCloudDialogflowCxV3EnvironmentWebhookConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    versionConfigs =
+        registerOutput<
+          List<GoogleCloudDialogflowCxV3EnvironmentVersionConfigResponse>
+        >(
+          'versionConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GoogleCloudDialogflowCxV3EnvironmentVersionConfigResponse.fromMap,
+            ),
+          ),
+        );
+    webhookConfig =
+        registerOutput<
+          GoogleCloudDialogflowCxV3EnvironmentWebhookConfigResponse
+        >(
+          'webhookConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GoogleCloudDialogflowCxV3EnvironmentWebhookConfigResponse.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [EnvironmentDialogflowV3] resource.
@@ -63,11 +113,41 @@ class EnvironmentDialogflowV3 extends pulumi.CustomResource {
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    testCasesConfig = registerOutput<GoogleCloudDialogflowCxV3EnvironmentTestCasesConfigResponse>('testCasesConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GoogleCloudDialogflowCxV3EnvironmentTestCasesConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    testCasesConfig =
+        registerOutput<
+          GoogleCloudDialogflowCxV3EnvironmentTestCasesConfigResponse
+        >(
+          'testCasesConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GoogleCloudDialogflowCxV3EnvironmentTestCasesConfigResponse.fromMap,
+          ),
+        );
     updateTime = registerOutput<String>('updateTime');
-    versionConfigs = registerOutput<List<GoogleCloudDialogflowCxV3EnvironmentVersionConfigResponse>>('versionConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudDialogflowCxV3EnvironmentVersionConfigResponse>(guardedValue, (value) => GoogleCloudDialogflowCxV3EnvironmentVersionConfigResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    webhookConfig = registerOutput<GoogleCloudDialogflowCxV3EnvironmentWebhookConfigResponse>('webhookConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GoogleCloudDialogflowCxV3EnvironmentWebhookConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    versionConfigs =
+        registerOutput<
+          List<GoogleCloudDialogflowCxV3EnvironmentVersionConfigResponse>
+        >(
+          'versionConfigs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GoogleCloudDialogflowCxV3EnvironmentVersionConfigResponse.fromMap,
+            ),
+          ),
+        );
+    webhookConfig =
+        registerOutput<
+          GoogleCloudDialogflowCxV3EnvironmentWebhookConfigResponse
+        >(
+          'webhookConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            GoogleCloudDialogflowCxV3EnvironmentWebhookConfigResponse.fromMap,
+          ),
+        );
   }
 }

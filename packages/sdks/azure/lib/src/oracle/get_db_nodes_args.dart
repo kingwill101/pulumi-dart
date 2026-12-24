@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDbNodes.
 /// {@endtemplate}
 /// {@macro pulumi_oracle_get_db_nodes_get_db_nodes_args_doc}
-class GetDbNodesArgs {
+class const GetDbNodesArgs({
   /// The id of the Cloud VM cluster.
-  final pulumi.Input<String> cloudVmClusterId;
-
-  /// Creates a new [GetDbNodesArgs].
-  /// [cloudVmClusterId] The id of the Cloud VM cluster.
-  const GetDbNodesArgs({
-    required this.cloudVmClusterId,
-  });
-
+  required final pulumi.Input<String> cloudVmClusterId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cloudVmClusterId': cloudVmClusterId,
-    };
+    return <String, dynamic>{'cloudVmClusterId': cloudVmClusterId};
   }
 
-  factory GetDbNodesArgs.fromMap(Map<String, dynamic> map) {
-    return GetDbNodesArgs(
-      cloudVmClusterId: pulumi.Input.fromValue(map['cloudVmClusterId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudVmClusterId: pulumi.decodeInput(
+        map['cloudVmClusterId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetNetworkInsightsAnalysisExplanationClassicLoadBalancerListener {
-  final pulumi.Input<int> instancePort;
-  final pulumi.Input<int> loadBalancerPort;
-
-  /// Creates a new [GetNetworkInsightsAnalysisExplanationClassicLoadBalancerListener].
-  /// [instancePort] Required.
-  /// [loadBalancerPort] Required.
-  const GetNetworkInsightsAnalysisExplanationClassicLoadBalancerListener({
-    required this.instancePort,
-    required this.loadBalancerPort,
-  });
-
+class const GetNetworkInsightsAnalysisExplanationClassicLoadBalancerListener({
+  required final pulumi.Input<int> instancePort,
+  required final pulumi.Input<int> loadBalancerPort,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instancePort': instancePort,
@@ -21,10 +13,13 @@ class GetNetworkInsightsAnalysisExplanationClassicLoadBalancerListener {
     };
   }
 
-  factory GetNetworkInsightsAnalysisExplanationClassicLoadBalancerListener.fromMap(Map<String, dynamic> map) {
-    return GetNetworkInsightsAnalysisExplanationClassicLoadBalancerListener(
-      instancePort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['instancePort'])),
-      loadBalancerPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['loadBalancerPort'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instancePort: pulumi.decodeInput(map['instancePort'], pulumi.decodeInt),
+      loadBalancerPort: pulumi.decodeInput(
+        map['loadBalancerPort'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

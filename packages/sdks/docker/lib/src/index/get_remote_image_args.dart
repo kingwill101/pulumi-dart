@@ -6,25 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRemoteImage.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_remote_image_get_remote_image_args_doc}
-class GetRemoteImageArgs {
+class const GetRemoteImageArgs({
   /// The name of the Docker image, including any tags or SHA256 repo digests.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetRemoteImageArgs].
-  /// [name] The name of the Docker image, including any tags or SHA256 repo digests.
-  const GetRemoteImageArgs({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory GetRemoteImageArgs.fromMap(Map<String, dynamic> map) {
-    return GetRemoteImageArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

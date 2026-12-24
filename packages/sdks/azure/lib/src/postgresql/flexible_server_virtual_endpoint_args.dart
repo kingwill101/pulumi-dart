@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for FlexibleServerVirtualEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_postgresql_flexible_server_virtual_endpoint_flexible_server_virtual_endpoint_args_doc}
-class FlexibleServerVirtualEndpointArgs {
+class const FlexibleServerVirtualEndpointArgs({
   /// The name of the Virtual Endpoint. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The Resource ID of the *Replica* Postgres Flexible Server this should be associated with
   ///
   /// &gt; **Note:** If a fail-over has occurred, you will be unable to update `replicaServerId`. You can remove the resource from state and reimport it back in with `sourceServerId` and `replicaServerId` flipped and then update `replicaServerId`.
-  final pulumi.Input<String> replicaServerId;
+  required final pulumi.Input<String> replicaServerId,
+
   /// The Resource ID of the *Source* Postgres Flexible Server this should be associated with. Changing this forces a new resource to be created.
-  final pulumi.Input<String> sourceServerId;
+  required final pulumi.Input<String> sourceServerId,
+
   /// The type of Virtual Endpoint. Currently only `ReadWrite` is supported. Changing this forces a new resource to be created.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [FlexibleServerVirtualEndpointArgs].
-  /// [name] The name of the Virtual Endpoint. Changing this forces a new resource to be created.
-  /// [replicaServerId] The Resource ID of the *Replica* Postgres Flexible Server this should be associated with
-  /// [sourceServerId] The Resource ID of the *Source* Postgres Flexible Server this should be associated with. Changing this forces a new resource to be created.
-  /// [type] The type of Virtual Endpoint. Currently only `ReadWrite` is supported. Changing this forces a new resource to be created.
-  const FlexibleServerVirtualEndpointArgs({
-    this.name,
-    required this.replicaServerId,
-    required this.sourceServerId,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -39,12 +30,18 @@ class FlexibleServerVirtualEndpointArgs {
     };
   }
 
-  factory FlexibleServerVirtualEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return FlexibleServerVirtualEndpointArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replicaServerId: pulumi.Input.fromValue(map['replicaServerId'] as String),
-      sourceServerId: pulumi.Input.fromValue(map['sourceServerId'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      replicaServerId: pulumi.decodeInput(
+        map['replicaServerId'],
+        pulumi.decodeString,
+      ),
+      sourceServerId: pulumi.decodeInput(
+        map['sourceServerId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

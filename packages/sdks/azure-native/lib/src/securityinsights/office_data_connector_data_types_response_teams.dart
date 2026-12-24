@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Teams data type connection.
-class OfficeDataConnectorDataTypesResponseTeams {
+class const OfficeDataConnectorDataTypesResponseTeams({
   /// Describe whether this data type connection is enabled or not.
-  final pulumi.Input<String> state;
-
-  /// Creates a new [OfficeDataConnectorDataTypesResponseTeams].
-  /// [state] Describe whether this data type connection is enabled or not.
-  const OfficeDataConnectorDataTypesResponseTeams({
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': state,
-    };
+    return <String, dynamic>{'state': state};
   }
 
-  factory OfficeDataConnectorDataTypesResponseTeams.fromMap(Map<String, dynamic> map) {
-    return OfficeDataConnectorDataTypesResponseTeams(
-      state: pulumi.Input.fromValue(map['state'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(state: pulumi.decodeInput(map['state'], pulumi.decodeString));
   }
 }

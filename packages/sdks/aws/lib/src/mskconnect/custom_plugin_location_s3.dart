@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CustomPluginLocationS3 {
+class const CustomPluginLocationS3({
   /// ARN of an S3 bucket.
-  final pulumi.Input<String> bucketArn;
+  required final pulumi.Input<String> bucketArn,
+
   /// File key for an object in an S3 bucket.
-  final pulumi.Input<String> fileKey;
+  required final pulumi.Input<String> fileKey,
+
   /// Version of an object in an S3 bucket.
-  final pulumi.Input<String?>? objectVersion;
-
-  /// Creates a new [CustomPluginLocationS3].
-  /// [bucketArn] ARN of an S3 bucket.
-  /// [fileKey] File key for an object in an S3 bucket.
-  /// [objectVersion] Version of an object in an S3 bucket.
-  const CustomPluginLocationS3({
-    required this.bucketArn,
-    required this.fileKey,
-    this.objectVersion,
-  });
-
+  final pulumi.Input<String?>? objectVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketArn': bucketArn,
@@ -28,11 +20,14 @@ class CustomPluginLocationS3 {
     };
   }
 
-  factory CustomPluginLocationS3.fromMap(Map<String, dynamic> map) {
-    return CustomPluginLocationS3(
-      bucketArn: pulumi.Input.fromValue(map['bucketArn'] as String),
-      fileKey: pulumi.Input.fromValue(map['fileKey'] as String),
-      objectVersion: (() { final guardedValue = map['objectVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketArn: pulumi.decodeInput(map['bucketArn'], pulumi.decodeString),
+      fileKey: pulumi.decodeInput(map['fileKey'], pulumi.decodeString),
+      objectVersion: pulumi.decodeOptionalInput(
+        map['objectVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

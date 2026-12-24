@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEndpointAssociationsAssociationPrivateDnsEntry {
+class const GetEndpointAssociationsAssociationPrivateDnsEntry({
   /// DNS name.
-  final pulumi.Input<String> dnsName;
+  required final pulumi.Input<String> dnsName,
+
   /// ID of the private hosted zone.
-  final pulumi.Input<String> hostedZoneId;
-
-  /// Creates a new [GetEndpointAssociationsAssociationPrivateDnsEntry].
-  /// [dnsName] DNS name.
-  /// [hostedZoneId] ID of the private hosted zone.
-  const GetEndpointAssociationsAssociationPrivateDnsEntry({
-    required this.dnsName,
-    required this.hostedZoneId,
-  });
-
+  required final pulumi.Input<String> hostedZoneId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dnsName': dnsName,
-      'hostedZoneId': hostedZoneId,
-    };
+    return <String, dynamic>{'dnsName': dnsName, 'hostedZoneId': hostedZoneId};
   }
 
-  factory GetEndpointAssociationsAssociationPrivateDnsEntry.fromMap(Map<String, dynamic> map) {
-    return GetEndpointAssociationsAssociationPrivateDnsEntry(
-      dnsName: pulumi.Input.fromValue(map['dnsName'] as String),
-      hostedZoneId: pulumi.Input.fromValue(map['hostedZoneId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsName: pulumi.decodeInput(map['dnsName'], pulumi.decodeString),
+      hostedZoneId: pulumi.decodeInput(
+        map['hostedZoneId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProviderMonitorSettingPropertiesResponse {
+class const ProviderMonitorSettingPropertiesResponse({
   /// The provisioning state.
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [ProviderMonitorSettingPropertiesResponse].
-  /// [provisioningState] The provisioning state.
-  const ProviderMonitorSettingPropertiesResponse({
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'provisioningState': provisioningState,
-    };
+    return <String, dynamic>{'provisioningState': provisioningState};
   }
 
-  factory ProviderMonitorSettingPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ProviderMonitorSettingPropertiesResponse(
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetContainersContainer {
+class const GetContainersContainer({
   /// The data plane ID of the Storage Container.
-  final pulumi.Input<String> dataPlaneId;
+  required final pulumi.Input<String> dataPlaneId,
+
   /// The name of this Storage Container.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The resource manager ID of the Storage Container.
-  final pulumi.Input<String> resourceManagerId;
-
-  /// Creates a new [GetContainersContainer].
-  /// [dataPlaneId] The data plane ID of the Storage Container.
-  /// [name] The name of this Storage Container.
-  /// [resourceManagerId] The resource manager ID of the Storage Container.
-  const GetContainersContainer({
-    required this.dataPlaneId,
-    required this.name,
-    required this.resourceManagerId,
-  });
-
+  required final pulumi.Input<String> resourceManagerId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataPlaneId': dataPlaneId,
@@ -28,11 +20,14 @@ class GetContainersContainer {
     };
   }
 
-  factory GetContainersContainer.fromMap(Map<String, dynamic> map) {
-    return GetContainersContainer(
-      dataPlaneId: pulumi.Input.fromValue(map['dataPlaneId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceManagerId: pulumi.Input.fromValue(map['resourceManagerId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataPlaneId: pulumi.decodeInput(map['dataPlaneId'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceManagerId: pulumi.decodeInput(
+        map['resourceManagerId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

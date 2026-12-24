@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_firewall_rule_args.dart';
 import 'get_firewall_rule_result.dart';
 import 'get_fleet_args.dart';
@@ -32,11 +33,13 @@ pulumi.Output<GetFirewallRuleResult> getFirewallRuleOutput(
   GetFirewallRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:databasefleetmanager:getFirewallRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:databasefleetmanager:getFirewallRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallRuleResult.fromMap);
 }
 
 /// Gets a fleet resource.
@@ -61,11 +64,13 @@ pulumi.Output<GetFleetResult> getFleetOutput(
   GetFleetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:databasefleetmanager:getFleet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:databasefleetmanager:getFleet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetResult.fromMap);
 }
 
 /// Gets a fleet database.
@@ -90,11 +95,13 @@ pulumi.Output<GetFleetDatabaseResult> getFleetDatabaseOutput(
   GetFleetDatabaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:databasefleetmanager:getFleetDatabase',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetDatabaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:databasefleetmanager:getFleetDatabase',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetDatabaseResult.fromMap);
 }
 
 /// Gets a tier resource.
@@ -119,11 +126,13 @@ pulumi.Output<GetFleetTierResult> getFleetTierOutput(
   GetFleetTierArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:databasefleetmanager:getFleetTier',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetTierResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:databasefleetmanager:getFleetTier',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetTierResult.fromMap);
 }
 
 /// Gets fleetspace resource.
@@ -148,9 +157,11 @@ pulumi.Output<GetFleetspaceResult> getFleetspaceOutput(
   GetFleetspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:databasefleetmanager:getFleetspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:databasefleetmanager:getFleetspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetspaceResult.fromMap);
 }

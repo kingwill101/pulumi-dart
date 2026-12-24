@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getImageVersion.
 /// {@endtemplate}
 /// {@macro pulumi_lambdamicrovms_get_image_version_get_image_version_args_doc}
-class GetImageVersionArgs {
+class const GetImageVersionArgs({
   /// ARN or ID of the MicroVM image.
-  final pulumi.Input<String> imageIdentifier;
+  required final pulumi.Input<String> imageIdentifier,
+
   /// Version of the MicroVM image.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> imageVersion;
+  required final pulumi.Input<String> imageVersion,
+
   /// Region where this data source will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetImageVersionArgs].
-  /// [imageIdentifier] ARN or ID of the MicroVM image.
-  /// [imageVersion] Version of the MicroVM image.
-  /// [region] Region where this data source will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetImageVersionArgs({
-    required this.imageIdentifier,
-    required this.imageVersion,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'imageIdentifier': imageIdentifier,
@@ -34,11 +26,17 @@ class GetImageVersionArgs {
     };
   }
 
-  factory GetImageVersionArgs.fromMap(Map<String, dynamic> map) {
-    return GetImageVersionArgs(
-      imageIdentifier: pulumi.Input.fromValue(map['imageIdentifier'] as String),
-      imageVersion: pulumi.Input.fromValue(map['imageVersion'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      imageIdentifier: pulumi.decodeInput(
+        map['imageIdentifier'],
+        pulumi.decodeString,
+      ),
+      imageVersion: pulumi.decodeInput(
+        map['imageVersion'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

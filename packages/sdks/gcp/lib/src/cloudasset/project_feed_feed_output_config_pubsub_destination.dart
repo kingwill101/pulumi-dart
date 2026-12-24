@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProjectFeedFeedOutputConfigPubsubDestination {
+class const ProjectFeedFeedOutputConfigPubsubDestination({
   /// Destination on Cloud Pubsub topic.
-  final pulumi.Input<String> topic;
-
-  /// Creates a new [ProjectFeedFeedOutputConfigPubsubDestination].
-  /// [topic] Destination on Cloud Pubsub topic.
-  const ProjectFeedFeedOutputConfigPubsubDestination({
-    required this.topic,
-  });
-
+  required final pulumi.Input<String> topic,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'topic': topic,
-    };
+    return <String, dynamic>{'topic': topic};
   }
 
-  factory ProjectFeedFeedOutputConfigPubsubDestination.fromMap(Map<String, dynamic> map) {
-    return ProjectFeedFeedOutputConfigPubsubDestination(
-      topic: pulumi.Input.fromValue(map['topic'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(topic: pulumi.decodeInput(map['topic'], pulumi.decodeString));
   }
 }

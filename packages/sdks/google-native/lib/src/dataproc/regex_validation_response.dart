@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Validation based on regular expressions.
-class RegexValidationResponse {
+class const RegexValidationResponse({
   /// RE2 regular expressions used to validate the parameter's value. The value must match the regex in its entirety (substring matches are not sufficient).
-  final pulumi.Input<List<String>> regexes;
-
-  /// Creates a new [RegexValidationResponse].
-  /// [regexes] RE2 regular expressions used to validate the parameter's value. The value must match the regex in its entirety (substring matches are not sufficient).
-  const RegexValidationResponse({
-    required this.regexes,
-  });
-
+  required final pulumi.Input<List<String>> regexes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'regexes': regexes,
-    };
+    return <String, dynamic>{'regexes': regexes};
   }
 
-  factory RegexValidationResponse.fromMap(Map<String, dynamic> map) {
-    return RegexValidationResponse(
-      regexes: pulumi.Input.fromValue((map['regexes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      regexes: pulumi.decodeInput(
+        map['regexes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

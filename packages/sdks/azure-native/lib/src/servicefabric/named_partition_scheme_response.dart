@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the named partition scheme of the service.
-class NamedPartitionSchemeResponse {
+class const NamedPartitionSchemeResponse({
   /// Array for the names of the partitions.
-  final pulumi.Input<List<String>> names;
+  required final pulumi.Input<List<String>> names,
+
   /// Enumerates the ways that a service can be partitioned.
   /// Expected value is 'Named'.
-  final pulumi.Input<String> partitionScheme;
-
-  /// Creates a new [NamedPartitionSchemeResponse].
-  /// [names] Array for the names of the partitions.
-  /// [partitionScheme] Enumerates the ways that a service can be partitioned.
-  const NamedPartitionSchemeResponse({
-    required this.names,
-    required this.partitionScheme,
-  });
-
+  required final pulumi.Input<String> partitionScheme,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'names': names,
@@ -25,10 +18,16 @@ class NamedPartitionSchemeResponse {
     };
   }
 
-  factory NamedPartitionSchemeResponse.fromMap(Map<String, dynamic> map) {
-    return NamedPartitionSchemeResponse(
-      names: pulumi.Input.fromValue((map['names'] as List).cast<String>()),
-      partitionScheme: pulumi.Input.fromValue(map['partitionScheme'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      names: pulumi.decodeInput(
+        map['names'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      partitionScheme: pulumi.decodeInput(
+        map['partitionScheme'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

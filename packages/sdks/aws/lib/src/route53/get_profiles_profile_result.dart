@@ -1,46 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getProfilesProfile.
-class GetProfilesProfileResult {
+class const GetProfilesProfileResult({
   /// ARN of the Profile.
-  final String? arn;
-  final String? id;
-  final String? name;
+  final String? arn,
+  final String? id,
+  final String? name,
+
   /// ID of the AWS account that owns the Profile.
-  final String? ownerId;
-  final String? region;
+  final String? ownerId,
+  final String? region,
+
   /// Share status of the Profile.
-  final String? shareStatus;
+  final String? shareStatus,
+
   /// Status of the Profile.
-  final String? status;
+  final String? status,
+
   /// Status message of the Profile.
-  final String? statusMessage;
+  final String? statusMessage,
+
   /// Map of tags assigned to the Profile.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetProfilesProfileResult].
-  /// [arn] ARN of the Profile.
-  /// [id] Optional.
-  /// [name] Optional.
-  /// [ownerId] ID of the AWS account that owns the Profile.
-  /// [region] Optional.
-  /// [shareStatus] Share status of the Profile.
-  /// [status] Status of the Profile.
-  /// [statusMessage] Status message of the Profile.
-  /// [tags] Map of tags assigned to the Profile.
-  const GetProfilesProfileResult({
-    this.arn,
-    this.id,
-    this.name,
-    this.ownerId,
-    this.region,
-    this.shareStatus,
-    this.status,
-    this.statusMessage,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -55,17 +39,26 @@ class GetProfilesProfileResult {
     };
   }
 
-  factory GetProfilesProfileResult.fromMap(Map<String, dynamic> map) {
-    return GetProfilesProfileResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ownerId: (() { final guardedValue = map['ownerId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      shareStatus: (() { final guardedValue = map['shareStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      statusMessage: (() { final guardedValue = map['statusMessage']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      ownerId: pulumi.decodeOptional(map['ownerId'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      shareStatus: pulumi.decodeOptional(
+        map['shareStatus'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptional(map['status'], pulumi.decodeString),
+      statusMessage: pulumi.decodeOptional(
+        map['statusMessage'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

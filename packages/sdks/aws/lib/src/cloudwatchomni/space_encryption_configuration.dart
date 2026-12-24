@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SpaceEncryptionConfiguration {
+class const SpaceEncryptionConfiguration({
   /// Encryption strategy. Valid values are `AWS_OWNED` and `CUSTOMER_MANAGED`.
-  final pulumi.Input<String> encryptionStrategy;
+  required final pulumi.Input<String> encryptionStrategy,
+
   /// ARN of the KMS key to use. Required when `encryptionStrategy` is `CUSTOMER_MANAGED`.
-  final pulumi.Input<String?>? kmsKeyArn;
-
-  /// Creates a new [SpaceEncryptionConfiguration].
-  /// [encryptionStrategy] Encryption strategy. Valid values are `AWS_OWNED` and `CUSTOMER_MANAGED`.
-  /// [kmsKeyArn] ARN of the KMS key to use. Required when `encryptionStrategy` is `CUSTOMER_MANAGED`.
-  const SpaceEncryptionConfiguration({
-    required this.encryptionStrategy,
-    this.kmsKeyArn,
-  });
-
+  final pulumi.Input<String?>? kmsKeyArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encryptionStrategy': encryptionStrategy,
@@ -23,10 +16,16 @@ class SpaceEncryptionConfiguration {
     };
   }
 
-  factory SpaceEncryptionConfiguration.fromMap(Map<String, dynamic> map) {
-    return SpaceEncryptionConfiguration(
-      encryptionStrategy: pulumi.Input.fromValue(map['encryptionStrategy'] as String),
-      kmsKeyArn: (() { final guardedValue = map['kmsKeyArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encryptionStrategy: pulumi.decodeInput(
+        map['encryptionStrategy'],
+        pulumi.decodeString,
+      ),
+      kmsKeyArn: pulumi.decodeOptionalInput(
+        map['kmsKeyArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

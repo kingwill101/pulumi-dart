@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dps_args.dart';
 import 'get_dps_result.dart';
 import 'get_dps_shared_access_policy_args.dart';
@@ -145,11 +146,13 @@ pulumi.Output<GetDpsResult> getDpsOutput(
   GetDpsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:iot/getDps:getDps',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDpsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:iot/getDps:getDps',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDpsResult.fromMap);
 }
 
 /// Use this data source to access information about an existing IotHub Device Provisioning Service Shared Access Policy
@@ -296,11 +299,13 @@ pulumi.Output<GetDpsSharedAccessPolicyResult> getDpsSharedAccessPolicyOutput(
   GetDpsSharedAccessPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:iot/getDpsSharedAccessPolicy:getDpsSharedAccessPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDpsSharedAccessPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:iot/getDpsSharedAccessPolicy:getDpsSharedAccessPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDpsSharedAccessPolicyResult.fromMap);
 }
 
 /// Use this data source to access information about an existing IoTHub.
@@ -446,11 +451,13 @@ pulumi.Output<GetIotHubResult> getIotHubOutput(
   GetIotHubArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:iot/getIotHub:getIotHub',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIotHubResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:iot/getIotHub:getIotHub',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIotHubResult.fromMap);
 }
 
 /// Use this data source to access information about an existing IotHub Shared Access Policy
@@ -589,9 +596,11 @@ pulumi.Output<GetSharedAccessPolicyResult> getSharedAccessPolicyOutput(
   GetSharedAccessPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:iot/getSharedAccessPolicy:getSharedAccessPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSharedAccessPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:iot/getSharedAccessPolicy:getSharedAccessPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSharedAccessPolicyResult.fromMap);
 }

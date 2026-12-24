@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FtpServerInternalConfigConsumerRejectList {
+class const FtpServerInternalConfigConsumerRejectList({
   /// The project that is rejected from connecting, in the format `projects/{project}`.
-  final pulumi.Input<String> project;
-
-  /// Creates a new [FtpServerInternalConfigConsumerRejectList].
-  /// [project] The project that is rejected from connecting, in the format `projects/{project}`.
-  const FtpServerInternalConfigConsumerRejectList({
-    required this.project,
-  });
-
+  required final pulumi.Input<String> project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'project': project,
-    };
+    return <String, dynamic>{'project': project};
   }
 
-  factory FtpServerInternalConfigConsumerRejectList.fromMap(Map<String, dynamic> map) {
-    return FtpServerInternalConfigConsumerRejectList(
-      project: pulumi.Input.fromValue(map['project'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
     );
   }
 }

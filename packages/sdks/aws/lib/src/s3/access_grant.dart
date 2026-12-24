@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_grant_access_grants_location_configuration.dart';
 import 'access_grant_args.dart';
 import 'access_grant_grantee.dart';
@@ -259,26 +260,38 @@ import 'access_grant_state.dart';
 class AccessGrant extends pulumi.CustomResource {
   /// ARN of the S3 Access Grant.
   late final pulumi.Output<String> accessGrantArn;
+
   /// Unique ID of the S3 Access Grant.
   late final pulumi.Output<String> accessGrantId;
+
   /// See `accessGrantsLocationConfiguration` Block below for more details.
-  late final pulumi.Output<AccessGrantAccessGrantsLocationConfiguration?> accessGrantsLocationConfiguration;
+  late final pulumi.Output<AccessGrantAccessGrantsLocationConfiguration?>
+  accessGrantsLocationConfiguration;
+
   /// ID of the S3 Access Grants location to with the access grant is giving access.
   late final pulumi.Output<String> accessGrantsLocationId;
+
   /// AWS account ID for the S3 Access Grants location. Defaults to automatically determined account ID of the Terraform AWS provider.
   late final pulumi.Output<String> accountId;
+
   /// Access grant's scope.
   late final pulumi.Output<String> grantScope;
+
   /// See `grantee` Block below for more details.
   late final pulumi.Output<AccessGrantGrantee> grantee;
+
   /// Access grant's level of access. Valid values: `READ`, `WRITE`, `READWRITE`.
   late final pulumi.Output<String> permission;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// If you are creating an access grant that grants access to only one object, set this to `Object`. Valid values: `Object`.
   late final pulumi.Output<String?> s3PrefixType;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -291,23 +304,46 @@ class AccessGrant extends pulumi.CustomResource {
     AccessGrantArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3control/accessGrant:AccessGrant',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3control/accessGrant:AccessGrant',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accessGrantArn = registerOutput<String>('accessGrantArn');
     accessGrantId = registerOutput<String>('accessGrantId');
-    accessGrantsLocationConfiguration = registerOutput<AccessGrantAccessGrantsLocationConfiguration?>('accessGrantsLocationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessGrantAccessGrantsLocationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accessGrantsLocationConfiguration =
+        registerOutput<AccessGrantAccessGrantsLocationConfiguration?>(
+          'accessGrantsLocationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccessGrantAccessGrantsLocationConfiguration.fromMap,
+          ),
+        );
     accessGrantsLocationId = registerOutput<String>('accessGrantsLocationId');
     accountId = registerOutput<String>('accountId');
     grantScope = registerOutput<String>('grantScope');
-    grantee = registerOutput<AccessGrantGrantee>('grantee', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessGrantGrantee.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    grantee = registerOutput<AccessGrantGrantee>(
+      'grantee',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessGrantGrantee.fromMap),
+    );
     permission = registerOutput<String>('permission');
     region = registerOutput<String>('region');
     s3PrefixType = registerOutput<String?>('s3PrefixType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [AccessGrant] resource's state with the given [name] and [id].
@@ -329,23 +365,46 @@ class AccessGrant extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3control/accessGrant:AccessGrant',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3control/accessGrant:AccessGrant',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessGrantArn = registerOutput<String>('accessGrantArn');
     accessGrantId = registerOutput<String>('accessGrantId');
-    accessGrantsLocationConfiguration = registerOutput<AccessGrantAccessGrantsLocationConfiguration?>('accessGrantsLocationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessGrantAccessGrantsLocationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accessGrantsLocationConfiguration =
+        registerOutput<AccessGrantAccessGrantsLocationConfiguration?>(
+          'accessGrantsLocationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccessGrantAccessGrantsLocationConfiguration.fromMap,
+          ),
+        );
     accessGrantsLocationId = registerOutput<String>('accessGrantsLocationId');
     accountId = registerOutput<String>('accountId');
     grantScope = registerOutput<String>('grantScope');
-    grantee = registerOutput<AccessGrantGrantee>('grantee', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessGrantGrantee.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    grantee = registerOutput<AccessGrantGrantee>(
+      'grantee',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessGrantGrantee.fromMap),
+    );
     permission = registerOutput<String>('permission');
     region = registerOutput<String>('region');
     s3PrefixType = registerOutput<String?>('s3PrefixType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AccessGrant] resource.
@@ -359,15 +418,38 @@ class AccessGrant extends pulumi.CustomResource {
       ) {
     accessGrantArn = registerOutput<String>('accessGrantArn');
     accessGrantId = registerOutput<String>('accessGrantId');
-    accessGrantsLocationConfiguration = registerOutput<AccessGrantAccessGrantsLocationConfiguration?>('accessGrantsLocationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessGrantAccessGrantsLocationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accessGrantsLocationConfiguration =
+        registerOutput<AccessGrantAccessGrantsLocationConfiguration?>(
+          'accessGrantsLocationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AccessGrantAccessGrantsLocationConfiguration.fromMap,
+          ),
+        );
     accessGrantsLocationId = registerOutput<String>('accessGrantsLocationId');
     accountId = registerOutput<String>('accountId');
     grantScope = registerOutput<String>('grantScope');
-    grantee = registerOutput<AccessGrantGrantee>('grantee', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessGrantGrantee.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    grantee = registerOutput<AccessGrantGrantee>(
+      'grantee',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessGrantGrantee.fromMap),
+    );
     permission = registerOutput<String>('permission');
     region = registerOutput<String>('region');
     s3PrefixType = registerOutput<String?>('s3PrefixType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -3,31 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// IP traffic information.
-class IPTrafficResponse {
+class const IPTrafficResponse({
   /// List of destination IP addresses of the traffic..
-  final pulumi.Input<List<String>> destinationIps;
+  required final pulumi.Input<List<String>> destinationIps,
+
   /// The destination ports of the traffic.
-  final pulumi.Input<List<String>> destinationPorts;
-  final pulumi.Input<List<String>> protocols;
+  required final pulumi.Input<List<String>> destinationPorts,
+  required final pulumi.Input<List<String>> protocols,
+
   /// List of source IP addresses of the traffic..
-  final pulumi.Input<List<String>> sourceIps;
+  required final pulumi.Input<List<String>> sourceIps,
+
   /// The source ports of the traffic.
-  final pulumi.Input<List<String>> sourcePorts;
-
-  /// Creates a new [IPTrafficResponse].
-  /// [destinationIps] List of destination IP addresses of the traffic..
-  /// [destinationPorts] The destination ports of the traffic.
-  /// [protocols] Required.
-  /// [sourceIps] List of source IP addresses of the traffic..
-  /// [sourcePorts] The source ports of the traffic.
-  const IPTrafficResponse({
-    required this.destinationIps,
-    required this.destinationPorts,
-    required this.protocols,
-    required this.sourceIps,
-    required this.sourcePorts,
-  });
-
+  required final pulumi.Input<List<String>> sourcePorts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'destinationIps': destinationIps,
@@ -38,13 +27,28 @@ class IPTrafficResponse {
     };
   }
 
-  factory IPTrafficResponse.fromMap(Map<String, dynamic> map) {
-    return IPTrafficResponse(
-      destinationIps: pulumi.Input.fromValue((map['destinationIps'] as List).cast<String>()),
-      destinationPorts: pulumi.Input.fromValue((map['destinationPorts'] as List).cast<String>()),
-      protocols: pulumi.Input.fromValue((map['protocols'] as List).cast<String>()),
-      sourceIps: pulumi.Input.fromValue((map['sourceIps'] as List).cast<String>()),
-      sourcePorts: pulumi.Input.fromValue((map['sourcePorts'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationIps: pulumi.decodeInput(
+        map['destinationIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destinationPorts: pulumi.decodeInput(
+        map['destinationPorts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      protocols: pulumi.decodeInput(
+        map['protocols'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sourceIps: pulumi.decodeInput(
+        map['sourceIps'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sourcePorts: pulumi.decodeInput(
+        map['sourcePorts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

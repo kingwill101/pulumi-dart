@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SubscriptionDeadLetterPolicy {
+class const SubscriptionDeadLetterPolicy({
   /// The name of the topic to which dead letter messages should be published.
   /// Format is `projects/{project}/topics/{topic}`.
   /// The Cloud Pub/Sub service account associated with the enclosing subscription's
@@ -12,7 +12,8 @@ class SubscriptionDeadLetterPolicy {
   /// The operation will fail if the topic does not exist.
   /// Users should ensure that there is a subscription attached to this topic
   /// since messages published to a topic with no subscriptions are lost.
-  final pulumi.Input<String?>? deadLetterTopic;
+  final pulumi.Input<String?>? deadLetterTopic,
+
   /// The maximum number of delivery attempts for any message. The value must be
   /// between 5 and 100.
   /// The number of delivery attempts is defined as 1 + (the sum of number of
@@ -21,16 +22,8 @@ class SubscriptionDeadLetterPolicy {
   /// client libraries may automatically extend ack_deadlines.
   /// This field will be honored on a best effort basis.
   /// If this parameter is 0, a default value of 5 is used.
-  final pulumi.Input<int?>? maxDeliveryAttempts;
-
-  /// Creates a new [SubscriptionDeadLetterPolicy].
-  /// [deadLetterTopic] The name of the topic to which dead letter messages should be published.
-  /// [maxDeliveryAttempts] The maximum number of delivery attempts for any message. The value must be
-  const SubscriptionDeadLetterPolicy({
-    this.deadLetterTopic,
-    this.maxDeliveryAttempts,
-  });
-
+  final pulumi.Input<int?>? maxDeliveryAttempts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deadLetterTopic': ?deadLetterTopic,
@@ -38,10 +31,16 @@ class SubscriptionDeadLetterPolicy {
     };
   }
 
-  factory SubscriptionDeadLetterPolicy.fromMap(Map<String, dynamic> map) {
-    return SubscriptionDeadLetterPolicy(
-      deadLetterTopic: (() { final guardedValue = map['deadLetterTopic']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      maxDeliveryAttempts: (() { final guardedValue = map['maxDeliveryAttempts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deadLetterTopic: pulumi.decodeOptionalInput(
+        map['deadLetterTopic'],
+        pulumi.decodeString,
+      ),
+      maxDeliveryAttempts: pulumi.decodeOptionalInput(
+        map['maxDeliveryAttempts'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

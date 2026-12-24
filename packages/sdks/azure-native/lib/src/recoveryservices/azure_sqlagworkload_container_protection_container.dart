@@ -1,68 +1,57 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'azure_workload_container_extended_info.dart';
 
 /// Container for SQL workloads under SQL Availability Group.
-class AzureSQLAGWorkloadContainerProtectionContainer {
+class const AzureSQLAGWorkloadContainerProtectionContainer({
   /// Type of backup management for the container.
-  final pulumi.Input<dynamic>? backupManagementType;
+  final pulumi.Input<dynamic>? backupManagementType,
+
   /// Type of the container. The value of this property for: 1. Compute Azure VM is Microsoft.Compute/virtualMachines 2.
   /// Classic Compute Azure VM is Microsoft.ClassicCompute/virtualMachines 3. Windows machines (like MAB, DPM etc) is
   /// Windows 4. Azure SQL instance is AzureSqlContainer. 5. Storage containers is StorageContainer. 6. Azure workload
   /// Backup is VMAppContainer
   /// Expected value is 'SQLAGWorkLoadContainer'.
-  final pulumi.Input<String> containerType;
+  required final pulumi.Input<String> containerType,
+
   /// Additional details of a workload container.
-  final pulumi.Input<AzureWorkloadContainerExtendedInfo?>? extendedInfo;
+  final pulumi.Input<AzureWorkloadContainerExtendedInfo?>? extendedInfo,
+
   /// Friendly name of the container.
-  final pulumi.Input<String?>? friendlyName;
+  final pulumi.Input<String?>? friendlyName,
+
   /// Status of health of the container.
-  final pulumi.Input<String?>? healthStatus;
+  final pulumi.Input<String?>? healthStatus,
+
   /// Time stamp when this container was updated.
-  final pulumi.Input<String?>? lastUpdatedTime;
+  final pulumi.Input<String?>? lastUpdatedTime,
+
   /// Re-Do Operation
-  final pulumi.Input<dynamic>? operationType;
+  final pulumi.Input<dynamic>? operationType,
+
   /// Type of the protectable object associated with this container
-  final pulumi.Input<String?>? protectableObjectType;
+  final pulumi.Input<String?>? protectableObjectType,
+
   /// Status of registration of the container with the Recovery Services Vault.
-  final pulumi.Input<String?>? registrationStatus;
+  final pulumi.Input<String?>? registrationStatus,
+
   /// ARM ID of the virtual machine represented by this Azure Workload Container
-  final pulumi.Input<String?>? sourceResourceId;
+  final pulumi.Input<String?>? sourceResourceId,
+
   /// Workload type for which registration was sent.
-  final pulumi.Input<dynamic>? workloadType;
-
-  /// Creates a new [AzureSQLAGWorkloadContainerProtectionContainer].
-  /// [backupManagementType] Type of backup management for the container.
-  /// [containerType] Type of the container. The value of this property for: 1. Compute Azure VM is Microsoft.Compute/virtualMachines 2.
-  /// [extendedInfo] Additional details of a workload container.
-  /// [friendlyName] Friendly name of the container.
-  /// [healthStatus] Status of health of the container.
-  /// [lastUpdatedTime] Time stamp when this container was updated.
-  /// [operationType] Re-Do Operation
-  /// [protectableObjectType] Type of the protectable object associated with this container
-  /// [registrationStatus] Status of registration of the container with the Recovery Services Vault.
-  /// [sourceResourceId] ARM ID of the virtual machine represented by this Azure Workload Container
-  /// [workloadType] Workload type for which registration was sent.
-  const AzureSQLAGWorkloadContainerProtectionContainer({
-    this.backupManagementType,
-    required this.containerType,
-    this.extendedInfo,
-    this.friendlyName,
-    this.healthStatus,
-    this.lastUpdatedTime,
-    this.operationType,
-    this.protectableObjectType,
-    this.registrationStatus,
-    this.sourceResourceId,
-    this.workloadType,
-  });
-
+  final pulumi.Input<dynamic>? workloadType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backupManagementType': ?backupManagementType,
       'containerType': containerType,
-      'extendedInfo': ?pulumi.Input.mapOptionalInputValue<AzureWorkloadContainerExtendedInfo, Map<String, dynamic>>(extendedInfo, (value) => value.toMap()),
+      'extendedInfo':
+          ?pulumi.Input.mapOptionalInputValue<
+            AzureWorkloadContainerExtendedInfo,
+            Map<String, dynamic>
+          >(extendedInfo, (value) => value.toMap()),
       'friendlyName': ?friendlyName,
       'healthStatus': ?healthStatus,
       'lastUpdatedTime': ?lastUpdatedTime,
@@ -74,19 +63,52 @@ class AzureSQLAGWorkloadContainerProtectionContainer {
     };
   }
 
-  factory AzureSQLAGWorkloadContainerProtectionContainer.fromMap(Map<String, dynamic> map) {
-    return AzureSQLAGWorkloadContainerProtectionContainer(
-      backupManagementType: (() { final guardedValue = map['backupManagementType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      containerType: pulumi.Input.fromValue(map['containerType'] as String),
-      extendedInfo: (() { final guardedValue = map['extendedInfo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AzureWorkloadContainerExtendedInfo.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      friendlyName: (() { final guardedValue = map['friendlyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      healthStatus: (() { final guardedValue = map['healthStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastUpdatedTime: (() { final guardedValue = map['lastUpdatedTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operationType: (() { final guardedValue = map['operationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      protectableObjectType: (() { final guardedValue = map['protectableObjectType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      registrationStatus: (() { final guardedValue = map['registrationStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceResourceId: (() { final guardedValue = map['sourceResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workloadType: (() { final guardedValue = map['workloadType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backupManagementType: pulumi.decodeOptionalInput(
+        map['backupManagementType'],
+        (value) => value,
+      ),
+      containerType: pulumi.decodeInput(
+        map['containerType'],
+        pulumi.decodeString,
+      ),
+      extendedInfo: pulumi.decodeOptionalObjectInput(
+        map['extendedInfo'],
+        AzureWorkloadContainerExtendedInfo.fromMap,
+      ),
+      friendlyName: pulumi.decodeOptionalInput(
+        map['friendlyName'],
+        pulumi.decodeString,
+      ),
+      healthStatus: pulumi.decodeOptionalInput(
+        map['healthStatus'],
+        pulumi.decodeString,
+      ),
+      lastUpdatedTime: pulumi.decodeOptionalInput(
+        map['lastUpdatedTime'],
+        pulumi.decodeString,
+      ),
+      operationType: pulumi.decodeOptionalInput(
+        map['operationType'],
+        (value) => value,
+      ),
+      protectableObjectType: pulumi.decodeOptionalInput(
+        map['protectableObjectType'],
+        pulumi.decodeString,
+      ),
+      registrationStatus: pulumi.decodeOptionalInput(
+        map['registrationStatus'],
+        pulumi.decodeString,
+      ),
+      sourceResourceId: pulumi.decodeOptionalInput(
+        map['sourceResourceId'],
+        pulumi.decodeString,
+      ),
+      workloadType: pulumi.decodeOptionalInput(
+        map['workloadType'],
+        (value) => value,
+      ),
     );
   }
 }

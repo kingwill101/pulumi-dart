@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_endpoint_args.dart';
 import 'vpc_endpoint_state.dart';
 import 'vpc_endpoint_vpc_options.dart';
@@ -186,10 +187,13 @@ import 'vpc_endpoint_vpc_options.dart';
 class VpcEndpoint extends pulumi.CustomResource {
   /// ARN of the domain to create the endpoint for.
   late final pulumi.Output<String> domainArn;
+
   /// Connection endpoint ID for connecting to the domain.
   late final pulumi.Output<String> endpoint;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Options to specify the subnets and security groups for the endpoint.
   late final pulumi.Output<VpcEndpointVpcOptions> vpcOptions;
 
@@ -202,15 +206,19 @@ class VpcEndpoint extends pulumi.CustomResource {
     VpcEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearch/vpcEndpoint:VpcEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:opensearch/vpcEndpoint:VpcEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     domainArn = registerOutput<String>('domainArn');
     endpoint = registerOutput<String>('endpoint');
     region = registerOutput<String>('region');
-    vpcOptions = registerOutput<VpcEndpointVpcOptions>('vpcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcEndpointVpcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcOptions = registerOutput<VpcEndpointVpcOptions>(
+      'vpcOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpcEndpointVpcOptions.fromMap),
+    );
   }
 
   /// Gets an existing [VpcEndpoint] resource's state with the given [name] and [id].
@@ -232,15 +240,19 @@ class VpcEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:opensearch/vpcEndpoint:VpcEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:opensearch/vpcEndpoint:VpcEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     domainArn = registerOutput<String>('domainArn');
     endpoint = registerOutput<String>('endpoint');
     region = registerOutput<String>('region');
-    vpcOptions = registerOutput<VpcEndpointVpcOptions>('vpcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcEndpointVpcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcOptions = registerOutput<VpcEndpointVpcOptions>(
+      'vpcOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpcEndpointVpcOptions.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [VpcEndpoint] resource.
@@ -255,6 +267,10 @@ class VpcEndpoint extends pulumi.CustomResource {
     domainArn = registerOutput<String>('domainArn');
     endpoint = registerOutput<String>('endpoint');
     region = registerOutput<String>('region');
-    vpcOptions = registerOutput<VpcEndpointVpcOptions>('vpcOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VpcEndpointVpcOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcOptions = registerOutput<VpcEndpointVpcOptions>(
+      'vpcOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VpcEndpointVpcOptions.fromMap),
+    );
   }
 }

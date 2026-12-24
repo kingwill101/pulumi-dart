@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEnvironmentConfigPrivateEnvironmentConfig {
+class const GetEnvironmentConfigPrivateEnvironmentConfig({
   /// When specified, the environment will use Private Service Connect instead of VPC peerings to connect to Cloud SQL in the Tenant Project, and the PSC endpoint in the Customer Project will use an IP address from this subnetwork. This field is supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer.
-  final pulumi.Input<String> cloudComposerConnectionSubnetwork;
+  required final pulumi.Input<String> cloudComposerConnectionSubnetwork,
+
   /// The CIDR block from which IP range for Cloud Composer Network in tenant project will be reserved. Needs to be disjoint from private_cluster_config.master_ipv4_cidr_block and cloud_sql_ipv4_cidr_block. This field is supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer.
-  final pulumi.Input<String> cloudComposerNetworkIpv4CidrBlock;
+  required final pulumi.Input<String> cloudComposerNetworkIpv4CidrBlock,
+
   /// The CIDR block from which IP range in tenant project will be reserved for Cloud SQL. Needs to be disjoint from web_server_ipv4_cidr_block.
-  final pulumi.Input<String> cloudSqlIpv4CidrBlock;
+  required final pulumi.Input<String> cloudSqlIpv4CidrBlock,
+
   /// Mode of internal communication within the Composer environment. Must be one of "VPC_PEERING" or "PRIVATE_SERVICE_CONNECT".
-  final pulumi.Input<String> connectionType;
+  required final pulumi.Input<String> connectionType,
+
   /// If true, access to the public endpoint of the GKE cluster is denied. If this field is set to true, ip_allocation_policy.use_ip_aliases must be set to true for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*.
-  final pulumi.Input<bool> enablePrivateEndpoint;
+  required final pulumi.Input<bool> enablePrivateEndpoint,
+
   /// When enabled, IPs from public (non-RFC1918) ranges can be used for ip_allocation_policy.cluster_ipv4_cidr_block and ip_allocation_policy.service_ipv4_cidr_block.
-  final pulumi.Input<bool> enablePrivatelyUsedPublicIps;
+  required final pulumi.Input<bool> enablePrivatelyUsedPublicIps,
+
   /// The IP range in CIDR notation to use for the hosted master network. This range is used for assigning internal IP addresses to the cluster master or set of masters and to the internal load balancer virtual IP. This range must not overlap with any other ranges in use within the cluster's network. If left blank, the default value of '172.16.0.0/28' is used.
-  final pulumi.Input<String> masterIpv4CidrBlock;
+  required final pulumi.Input<String> masterIpv4CidrBlock,
+
   /// The CIDR block from which IP range for web server will be reserved. Needs to be disjoint from masterIpv4CidrBlock and cloud_sql_ipv4_cidr_block. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*.
-  final pulumi.Input<String> webServerIpv4CidrBlock;
-
-  /// Creates a new [GetEnvironmentConfigPrivateEnvironmentConfig].
-  /// [cloudComposerConnectionSubnetwork] When specified, the environment will use Private Service Connect instead of VPC peerings to connect to Cloud SQL in the Tenant Project, and the PSC endpoint in the Customer Project will use an IP address from this subnetwork. This field is supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer.
-  /// [cloudComposerNetworkIpv4CidrBlock] The CIDR block from which IP range for Cloud Composer Network in tenant project will be reserved. Needs to be disjoint from private_cluster_config.master_ipv4_cidr_block and cloud_sql_ipv4_cidr_block. This field is supported for Cloud Composer environments in versions composer-2.*.*-airflow-*.*.* and newer.
-  /// [cloudSqlIpv4CidrBlock] The CIDR block from which IP range in tenant project will be reserved for Cloud SQL. Needs to be disjoint from web_server_ipv4_cidr_block.
-  /// [connectionType] Mode of internal communication within the Composer environment. Must be one of "VPC_PEERING" or "PRIVATE_SERVICE_CONNECT".
-  /// [enablePrivateEndpoint] If true, access to the public endpoint of the GKE cluster is denied. If this field is set to true, ip_allocation_policy.use_ip_aliases must be set to true for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*.
-  /// [enablePrivatelyUsedPublicIps] When enabled, IPs from public (non-RFC1918) ranges can be used for ip_allocation_policy.cluster_ipv4_cidr_block and ip_allocation_policy.service_ipv4_cidr_block.
-  /// [masterIpv4CidrBlock] The IP range in CIDR notation to use for the hosted master network. This range is used for assigning internal IP addresses to the cluster master or set of masters and to the internal load balancer virtual IP. This range must not overlap with any other ranges in use within the cluster's network. If left blank, the default value of '172.16.0.0/28' is used.
-  /// [webServerIpv4CidrBlock] The CIDR block from which IP range for web server will be reserved. Needs to be disjoint from masterIpv4CidrBlock and cloud_sql_ipv4_cidr_block. This field is supported for Cloud Composer environments in versions composer-1.*.*-airflow-*.*.*.
-  const GetEnvironmentConfigPrivateEnvironmentConfig({
-    required this.cloudComposerConnectionSubnetwork,
-    required this.cloudComposerNetworkIpv4CidrBlock,
-    required this.cloudSqlIpv4CidrBlock,
-    required this.connectionType,
-    required this.enablePrivateEndpoint,
-    required this.enablePrivatelyUsedPublicIps,
-    required this.masterIpv4CidrBlock,
-    required this.webServerIpv4CidrBlock,
-  });
-
+  required final pulumi.Input<String> webServerIpv4CidrBlock,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudComposerConnectionSubnetwork': cloudComposerConnectionSubnetwork,
@@ -53,16 +40,40 @@ class GetEnvironmentConfigPrivateEnvironmentConfig {
     };
   }
 
-  factory GetEnvironmentConfigPrivateEnvironmentConfig.fromMap(Map<String, dynamic> map) {
-    return GetEnvironmentConfigPrivateEnvironmentConfig(
-      cloudComposerConnectionSubnetwork: pulumi.Input.fromValue(map['cloudComposerConnectionSubnetwork'] as String),
-      cloudComposerNetworkIpv4CidrBlock: pulumi.Input.fromValue(map['cloudComposerNetworkIpv4CidrBlock'] as String),
-      cloudSqlIpv4CidrBlock: pulumi.Input.fromValue(map['cloudSqlIpv4CidrBlock'] as String),
-      connectionType: pulumi.Input.fromValue(map['connectionType'] as String),
-      enablePrivateEndpoint: pulumi.Input.fromValue(map['enablePrivateEndpoint'] as bool),
-      enablePrivatelyUsedPublicIps: pulumi.Input.fromValue(map['enablePrivatelyUsedPublicIps'] as bool),
-      masterIpv4CidrBlock: pulumi.Input.fromValue(map['masterIpv4CidrBlock'] as String),
-      webServerIpv4CidrBlock: pulumi.Input.fromValue(map['webServerIpv4CidrBlock'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudComposerConnectionSubnetwork: pulumi.decodeInput(
+        map['cloudComposerConnectionSubnetwork'],
+        pulumi.decodeString,
+      ),
+      cloudComposerNetworkIpv4CidrBlock: pulumi.decodeInput(
+        map['cloudComposerNetworkIpv4CidrBlock'],
+        pulumi.decodeString,
+      ),
+      cloudSqlIpv4CidrBlock: pulumi.decodeInput(
+        map['cloudSqlIpv4CidrBlock'],
+        pulumi.decodeString,
+      ),
+      connectionType: pulumi.decodeInput(
+        map['connectionType'],
+        pulumi.decodeString,
+      ),
+      enablePrivateEndpoint: pulumi.decodeInput(
+        map['enablePrivateEndpoint'],
+        pulumi.decodeBool,
+      ),
+      enablePrivatelyUsedPublicIps: pulumi.decodeInput(
+        map['enablePrivatelyUsedPublicIps'],
+        pulumi.decodeBool,
+      ),
+      masterIpv4CidrBlock: pulumi.decodeInput(
+        map['masterIpv4CidrBlock'],
+        pulumi.decodeString,
+      ),
+      webServerIpv4CidrBlock: pulumi.decodeInput(
+        map['webServerIpv4CidrBlock'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

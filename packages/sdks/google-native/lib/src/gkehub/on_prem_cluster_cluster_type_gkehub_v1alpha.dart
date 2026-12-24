@@ -1,23 +1,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Immutable. The on prem cluster's type.
-enum OnPremClusterClusterTypeGkehubV1alpha implements pulumi.PulumiEnum<String> {
+enum OnPremClusterClusterTypeGkehubV1alpha(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   clustertypeUnspecified("CLUSTERTYPE_UNSPECIFIED"),
   bootstrap("BOOTSTRAP"),
   hybrid("HYBRID"),
   standalone("STANDALONE"),
   user("USER");
 
-  const OnPremClusterClusterTypeGkehubV1alpha(this.wireValue);
-  @override
-  final String wireValue;
-
-  static OnPremClusterClusterTypeGkehubV1alpha fromValue(String value) {
-    for (final item in OnPremClusterClusterTypeGkehubV1alpha.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown OnPremClusterClusterTypeGkehubV1alpha value: $value');
-  }
+  static OnPremClusterClusterTypeGkehubV1alpha fromValue(String value) =>
+      switch (value) {
+        "CLUSTERTYPE_UNSPECIFIED" => .clustertypeUnspecified,
+        "BOOTSTRAP" => .bootstrap,
+        "HYBRID" => .hybrid,
+        "STANDALONE" => .standalone,
+        "USER" => .user,
+        _ => throw ArgumentError(
+          'Unknown OnPremClusterClusterTypeGkehubV1alpha value: $value',
+        ),
+      };
 }

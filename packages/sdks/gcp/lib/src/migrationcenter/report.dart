@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'report_args.dart';
 import 'report_state.dart';
 import 'report_summary.dart';
@@ -325,6 +326,7 @@ import 'report_summary.dart';
 class Report extends pulumi.CustomResource {
   /// Creation timestamp.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -332,39 +334,50 @@ class Report extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Free-text description.
   late final pulumi.Output<String?> description;
+
   /// User-friendly display name. Maximum length is 63 characters.
   late final pulumi.Output<String?> displayName;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Name of resource.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> reportConfig;
+
   /// User specified id for the report. It will become the last component
   /// of the report name. The id must be unique within the project, must
   /// conform with RFC-1034, is restricted to lower-cased letters, and has a
   /// maximum length of 63 characters. The id must match the regular expression:
   /// a-z?.
   late final pulumi.Output<String> reportId;
+
   /// Report creation state.
   /// Possible values:
   /// PENDING
   /// SUCCEEDED
   /// FAILED
   late final pulumi.Output<String> state;
+
   /// Describes the Summary view of a Report, which contains aggregated values
   /// for all the groups and preference sets included in this Report.
   /// Structure is documented below.
   late final pulumi.Output<List<ReportSummary>> summaries;
+
   /// Report type.
   /// Possible values:
   /// TOTAL_COST_OF_OWNERSHIP
   late final pulumi.Output<String?> type;
+
   /// Last update timestamp.
   late final pulumi.Output<String> updateTime;
 
@@ -372,16 +385,13 @@ class Report extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Report]. {@macro pulumi_migrationcenter_report_report_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Report(
-    String name, {
-    ReportArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:migrationcenter/report:Report',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Report(String name, {ReportArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:migrationcenter/report:Report',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -392,7 +402,13 @@ class Report extends pulumi.CustomResource {
     reportConfig = registerOutput<String>('reportConfig');
     reportId = registerOutput<String>('reportId');
     state = registerOutput<String>('state');
-    summaries = registerOutput<List<ReportSummary>>('summaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReportSummary>(guardedValue, (value) => ReportSummary.fromMap((value as Map).cast<String, dynamic>())); });
+    summaries = registerOutput<List<ReportSummary>>(
+      'summaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ReportSummary.fromMap),
+      ),
+    );
     type = registerOutput<String?>('type');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -416,11 +432,11 @@ class Report extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/report:Report',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:migrationcenter/report:Report',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -431,7 +447,13 @@ class Report extends pulumi.CustomResource {
     reportConfig = registerOutput<String>('reportConfig');
     reportId = registerOutput<String>('reportId');
     this.state = registerOutput<String>('state');
-    summaries = registerOutput<List<ReportSummary>>('summaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReportSummary>(guardedValue, (value) => ReportSummary.fromMap((value as Map).cast<String, dynamic>())); });
+    summaries = registerOutput<List<ReportSummary>>(
+      'summaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ReportSummary.fromMap),
+      ),
+    );
     type = registerOutput<String?>('type');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -450,12 +472,18 @@ class Report extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     reportConfig = registerOutput<String>('reportConfig');
     reportId = registerOutput<String>('reportId');
     state = registerOutput<String>('state');
-    summaries = registerOutput<List<ReportSummary>>('summaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReportSummary>(guardedValue, (value) => ReportSummary.fromMap((value as Map).cast<String, dynamic>())); });
+    summaries = registerOutput<List<ReportSummary>>(
+      'summaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ReportSummary.fromMap),
+      ),
+    );
     type = registerOutput<String?>('type');
     updateTime = registerOutput<String>('updateTime');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_backup_args.dart';
 import 'get_backup_plan_args.dart';
 import 'get_backup_plan_backup_iam_policy_args.dart';
@@ -40,11 +41,13 @@ pulumi.Output<GetBackupResult> getBackupOutput(
   GetBackupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkebackup/v1:getBackup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkebackup/v1:getBackup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupResult.fromMap);
 }
 
 /// Retrieve the details of a single BackupPlan.
@@ -67,11 +70,13 @@ pulumi.Output<GetBackupPlanResult> getBackupPlanOutput(
   GetBackupPlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkebackup/v1:getBackupPlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupPlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkebackup/v1:getBackupPlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupPlanResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -90,21 +95,25 @@ Future<GetBackupPlanBackupIamPolicyResult> getBackupPlanBackupIamPolicy(
   return GetBackupPlanBackupIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetBackupPlanBackupIamPolicyResult> getBackupPlanBackupIamPolicyOutput(
+pulumi.Output<GetBackupPlanBackupIamPolicyResult>
+getBackupPlanBackupIamPolicyOutput(
   GetBackupPlanBackupIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkebackup/v1:getBackupPlanBackupIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupPlanBackupIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkebackup/v1:getBackupPlanBackupIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupPlanBackupIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_gkebackup_v1_get_backup_plan_backup_volume_backup_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetBackupPlanBackupVolumeBackupIamPolicyResult> getBackupPlanBackupVolumeBackupIamPolicy(
+Future<GetBackupPlanBackupVolumeBackupIamPolicyResult>
+getBackupPlanBackupVolumeBackupIamPolicy(
   GetBackupPlanBackupVolumeBackupIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -117,15 +126,18 @@ Future<GetBackupPlanBackupVolumeBackupIamPolicyResult> getBackupPlanBackupVolume
   return GetBackupPlanBackupVolumeBackupIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetBackupPlanBackupVolumeBackupIamPolicyResult> getBackupPlanBackupVolumeBackupIamPolicyOutput(
+pulumi.Output<GetBackupPlanBackupVolumeBackupIamPolicyResult>
+getBackupPlanBackupVolumeBackupIamPolicyOutput(
   GetBackupPlanBackupVolumeBackupIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkebackup/v1:getBackupPlanBackupVolumeBackupIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupPlanBackupVolumeBackupIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkebackup/v1:getBackupPlanBackupVolumeBackupIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupPlanBackupVolumeBackupIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -148,11 +160,13 @@ pulumi.Output<GetBackupPlanIamPolicyResult> getBackupPlanIamPolicyOutput(
   GetBackupPlanIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkebackup/v1:getBackupPlanIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupPlanIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkebackup/v1:getBackupPlanIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupPlanIamPolicyResult.fromMap);
 }
 
 /// Retrieves the details of a single Restore.
@@ -175,11 +189,13 @@ pulumi.Output<GetRestoreResult> getRestoreOutput(
   GetRestoreArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkebackup/v1:getRestore',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRestoreResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkebackup/v1:getRestore',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRestoreResult.fromMap);
 }
 
 /// Retrieve the details of a single RestorePlan.
@@ -202,11 +218,13 @@ pulumi.Output<GetRestorePlanResult> getRestorePlanOutput(
   GetRestorePlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkebackup/v1:getRestorePlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRestorePlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkebackup/v1:getRestorePlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRestorePlanResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -229,11 +247,13 @@ pulumi.Output<GetRestorePlanIamPolicyResult> getRestorePlanIamPolicyOutput(
   GetRestorePlanIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkebackup/v1:getRestorePlanIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRestorePlanIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkebackup/v1:getRestorePlanIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRestorePlanIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -252,21 +272,25 @@ Future<GetRestorePlanRestoreIamPolicyResult> getRestorePlanRestoreIamPolicy(
   return GetRestorePlanRestoreIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetRestorePlanRestoreIamPolicyResult> getRestorePlanRestoreIamPolicyOutput(
+pulumi.Output<GetRestorePlanRestoreIamPolicyResult>
+getRestorePlanRestoreIamPolicyOutput(
   GetRestorePlanRestoreIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkebackup/v1:getRestorePlanRestoreIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRestorePlanRestoreIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkebackup/v1:getRestorePlanRestoreIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRestorePlanRestoreIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_gkebackup_v1_get_restore_plan_restore_volume_restore_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetRestorePlanRestoreVolumeRestoreIamPolicyResult> getRestorePlanRestoreVolumeRestoreIamPolicy(
+Future<GetRestorePlanRestoreVolumeRestoreIamPolicyResult>
+getRestorePlanRestoreVolumeRestoreIamPolicy(
   GetRestorePlanRestoreVolumeRestoreIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -279,13 +303,16 @@ Future<GetRestorePlanRestoreVolumeRestoreIamPolicyResult> getRestorePlanRestoreV
   return GetRestorePlanRestoreVolumeRestoreIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetRestorePlanRestoreVolumeRestoreIamPolicyResult> getRestorePlanRestoreVolumeRestoreIamPolicyOutput(
+pulumi.Output<GetRestorePlanRestoreVolumeRestoreIamPolicyResult>
+getRestorePlanRestoreVolumeRestoreIamPolicyOutput(
   GetRestorePlanRestoreVolumeRestoreIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:gkebackup/v1:getRestorePlanRestoreVolumeRestoreIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRestorePlanRestoreVolumeRestoreIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:gkebackup/v1:getRestorePlanRestoreVolumeRestoreIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRestorePlanRestoreVolumeRestoreIamPolicyResult.fromMap);
 }

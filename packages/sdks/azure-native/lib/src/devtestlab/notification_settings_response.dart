@@ -6,12 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class NotificationSettingsResponse {
   /// The email recipient to send notifications to (can be a list of semi-colon separated email addresses).
   final pulumi.Input<String?>? emailRecipient;
+
   /// The locale to use when sending a notification (fallback for unsupported languages is EN).
   final pulumi.Input<String?>? notificationLocale;
+
   /// If notifications are enabled for this schedule (i.e. Enabled, Disabled).
   final pulumi.Input<String?>? status;
+
   /// Time in minutes before event at which notification will be sent.
   final pulumi.Input<int?>? timeInMinutes;
+
   /// The webhook URL to which the notification will be sent.
   final pulumi.Input<String?>? webhookUrl;
 
@@ -21,7 +25,7 @@ class NotificationSettingsResponse {
   /// [status] If notifications are enabled for this schedule (i.e. Enabled, Disabled).
   /// [timeInMinutes] Time in minutes before event at which notification will be sent.
   /// [webhookUrl] The webhook URL to which the notification will be sent.
-  NotificationSettingsResponse({
+  new({
     this.emailRecipient,
     this.notificationLocale,
     pulumi.Input<String?>? status,
@@ -39,13 +43,25 @@ class NotificationSettingsResponse {
     };
   }
 
-  factory NotificationSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return NotificationSettingsResponse(
-      emailRecipient: (() { final guardedValue = map['emailRecipient']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      notificationLocale: (() { final guardedValue = map['notificationLocale']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeInMinutes: (() { final guardedValue = map['timeInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      webhookUrl: (() { final guardedValue = map['webhookUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      emailRecipient: pulumi.decodeOptionalInput(
+        map['emailRecipient'],
+        pulumi.decodeString,
+      ),
+      notificationLocale: pulumi.decodeOptionalInput(
+        map['notificationLocale'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      timeInMinutes: pulumi.decodeOptionalInput(
+        map['timeInMinutes'],
+        pulumi.decodeInt,
+      ),
+      webhookUrl: pulumi.decodeOptionalInput(
+        map['webhookUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

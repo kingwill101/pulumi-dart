@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_analytical_storage.dart';
 import 'account_args.dart';
 import 'account_backup.dart';
@@ -803,6 +804,7 @@ import 'account_virtual_network_rule.dart';
 /// ```
 class Account extends pulumi.CustomResource {
   late final pulumi.Output<bool?> accessKeyMetadataWritesEnabled;
+
   /// An `analyticalStorage` block as defined below.
   late final pulumi.Output<AccountAnalyticalStorage> analyticalStorage;
   late final pulumi.Output<bool?> analyticalStorageEnabled;
@@ -810,16 +812,20 @@ class Account extends pulumi.CustomResource {
   late final pulumi.Output<AccountBackup> backup;
   late final pulumi.Output<bool?> burstCapacityEnabled;
   late final pulumi.Output<List<AccountCapability>> capabilities;
+
   /// A `capacity` block as defined below.
   late final pulumi.Output<AccountCapacity> capacity;
   late final pulumi.Output<AccountConsistencyPolicy> consistencyPolicy;
   late final pulumi.Output<AccountCorsRule?> corsRule;
+
   /// The creation mode for the CosmosDB Account. Possible values are `Default` and `Restore`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** `createMode` can only be defined when the `backup.type` is set to `Continuous`.
   late final pulumi.Output<String> createMode;
+
   /// The default identity for accessing Key Vault. Possible values are `FirstPartyIdentity`, `SystemAssignedIdentity` or `UserAssignedIdentity`. Defaults to `FirstPartyIdentity`.
   late final pulumi.Output<String?> defaultIdentityType;
+
   /// The endpoint used to connect to the CosmosDB account.
   late final pulumi.Output<String> endpoint;
   late final pulumi.Output<bool?> freeTierEnabled;
@@ -831,55 +837,76 @@ class Account extends pulumi.CustomResource {
   late final pulumi.Output<String?> kind;
   late final pulumi.Output<bool> localAuthenticationDisabled;
   late final pulumi.Output<bool> localAuthenticationEnabled;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
   late final pulumi.Output<String?> managedHsmKeyId;
+
   /// Specifies the minimal TLS version for the CosmosDB account. Possible values are: `Tls`, `Tls11`, and `Tls12`. Defaults to `Tls12`.
   ///
   /// &gt; **Note:** Azure Services will require TLS 1.2+ by August 2025, please see this [announcement](https://azure.microsoft.com/en-us/updates/v2/update-retirement-tls1-0-tls1-1-versions-azure-services/) for more details.
   late final pulumi.Output<String?> minimalTlsVersion;
   late final pulumi.Output<String> mongoServerVersion;
   late final pulumi.Output<bool?> multipleWriteLocationsEnabled;
+
   /// Specifies the name of the CosmosDB Account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
   late final pulumi.Output<bool?> networkAclBypassForAzureServices;
   late final pulumi.Output<List<String>?> networkAclBypassIds;
+
   /// Specifies the Offer Type to use for this CosmosDB Account; currently, this can only be set to `Standard`.
   late final pulumi.Output<String> offerType;
   late final pulumi.Output<bool?> partitionMergeEnabled;
+
   /// The Primary key for the CosmosDB Account.
   late final pulumi.Output<String> primaryKey;
+
   /// Primary Mongodb connection string for the CosmosDB Account.
   late final pulumi.Output<String> primaryMongodbConnectionString;
+
   /// The Primary read-only Key for the CosmosDB Account.
   late final pulumi.Output<String> primaryReadonlyKey;
+
   /// Primary readonly Mongodb connection string for the CosmosDB Account.
   late final pulumi.Output<String> primaryReadonlyMongodbConnectionString;
+
   /// Primary readonly SQL connection string for the CosmosDB Account.
   late final pulumi.Output<String> primaryReadonlySqlConnectionString;
+
   /// Primary SQL connection string for the CosmosDB Account.
   late final pulumi.Output<String> primarySqlConnectionString;
   late final pulumi.Output<bool?> publicNetworkAccessEnabled;
+
   /// A list of read endpoints available for this CosmosDB account.
   late final pulumi.Output<List<String>> readEndpoints;
+
   /// The name of the resource group in which the CosmosDB Account is created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
   late final pulumi.Output<AccountRestore?> restore;
+
   /// The Secondary key for the CosmosDB Account.
   late final pulumi.Output<String> secondaryKey;
+
   /// Secondary Mongodb connection string for the CosmosDB Account.
   late final pulumi.Output<String> secondaryMongodbConnectionString;
+
   /// The Secondary read-only key for the CosmosDB Account.
   late final pulumi.Output<String> secondaryReadonlyKey;
+
   /// Secondary readonly Mongodb connection string for the CosmosDB Account.
   late final pulumi.Output<String> secondaryReadonlyMongodbConnectionString;
+
   /// Secondary readonly SQL connection string for the CosmosDB Account.
   late final pulumi.Output<String> secondaryReadonlySqlConnectionString;
+
   /// Secondary SQL connection string for the CosmosDB Account.
   late final pulumi.Output<String> secondarySqlConnectionString;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
-  late final pulumi.Output<List<AccountVirtualNetworkRule>?> virtualNetworkRules;
+  late final pulumi.Output<List<AccountVirtualNetworkRule>?>
+  virtualNetworkRules;
+
   /// A list of write endpoints available for this CosmosDB account.
   late final pulumi.Output<List<String>> writeEndpoints;
 
@@ -892,63 +919,200 @@ class Account extends pulumi.CustomResource {
     AccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cosmosdb/account:Account',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['primaryKey', 'primaryMongodbConnectionString', 'primaryReadonlyKey', 'primaryReadonlyMongodbConnectionString', 'primaryReadonlySqlConnectionString', 'primarySqlConnectionString', 'secondaryKey', 'secondaryMongodbConnectionString', 'secondaryReadonlyKey', 'secondaryReadonlyMongodbConnectionString', 'secondaryReadonlySqlConnectionString', 'secondarySqlConnectionString'],
-        ) {
-    accessKeyMetadataWritesEnabled = registerOutput<bool?>('accessKeyMetadataWritesEnabled');
-    analyticalStorage = registerOutput<AccountAnalyticalStorage>('analyticalStorage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountAnalyticalStorage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    analyticalStorageEnabled = registerOutput<bool?>('analyticalStorageEnabled');
-    automaticFailoverEnabled = registerOutput<bool?>('automaticFailoverEnabled');
-    backup = registerOutput<AccountBackup>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:cosmosdb/account:Account',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const [
+           'primaryKey',
+           'primaryMongodbConnectionString',
+           'primaryReadonlyKey',
+           'primaryReadonlyMongodbConnectionString',
+           'primaryReadonlySqlConnectionString',
+           'primarySqlConnectionString',
+           'secondaryKey',
+           'secondaryMongodbConnectionString',
+           'secondaryReadonlyKey',
+           'secondaryReadonlyMongodbConnectionString',
+           'secondaryReadonlySqlConnectionString',
+           'secondarySqlConnectionString',
+         ],
+       ) {
+    accessKeyMetadataWritesEnabled = registerOutput<bool?>(
+      'accessKeyMetadataWritesEnabled',
+    );
+    analyticalStorage = registerOutput<AccountAnalyticalStorage>(
+      'analyticalStorage',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountAnalyticalStorage.fromMap),
+    );
+    analyticalStorageEnabled = registerOutput<bool?>(
+      'analyticalStorageEnabled',
+    );
+    automaticFailoverEnabled = registerOutput<bool?>(
+      'automaticFailoverEnabled',
+    );
+    backup = registerOutput<AccountBackup>(
+      'backup',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AccountBackup.fromMap),
+    );
     burstCapacityEnabled = registerOutput<bool?>('burstCapacityEnabled');
-    capabilities = registerOutput<List<AccountCapability>>('capabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountCapability>(guardedValue, (value) => AccountCapability.fromMap((value as Map).cast<String, dynamic>())); });
-    capacity = registerOutput<AccountCapacity>('capacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountCapacity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    consistencyPolicy = registerOutput<AccountConsistencyPolicy>('consistencyPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountConsistencyPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    corsRule = registerOutput<AccountCorsRule?>('corsRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountCorsRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capabilities = registerOutput<List<AccountCapability>>(
+      'capabilities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountCapability.fromMap),
+      ),
+    );
+    capacity = registerOutput<AccountCapacity>(
+      'capacity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountCapacity.fromMap),
+    );
+    consistencyPolicy = registerOutput<AccountConsistencyPolicy>(
+      'consistencyPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountConsistencyPolicy.fromMap),
+    );
+    corsRule = registerOutput<AccountCorsRule?>(
+      'corsRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountCorsRule.fromMap),
+    );
     createMode = registerOutput<String>('createMode');
     defaultIdentityType = registerOutput<String?>('defaultIdentityType');
     endpoint = registerOutput<String>('endpoint');
     freeTierEnabled = registerOutput<bool?>('freeTierEnabled');
-    geoLocations = registerOutput<List<AccountGeoLocation>>('geoLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountGeoLocation>(guardedValue, (value) => AccountGeoLocation.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<AccountIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ipRangeFilters = registerOutput<List<String>?>('ipRangeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    isVirtualNetworkFilterEnabled = registerOutput<bool?>('isVirtualNetworkFilterEnabled');
+    geoLocations = registerOutput<List<AccountGeoLocation>>(
+      'geoLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountGeoLocation.fromMap),
+      ),
+    );
+    identity = registerOutput<AccountIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
+    ipRangeFilters = registerOutput<List<String>?>(
+      'ipRangeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    isVirtualNetworkFilterEnabled = registerOutput<bool?>(
+      'isVirtualNetworkFilterEnabled',
+    );
     keyVaultKeyId = registerOutput<String?>('keyVaultKeyId');
     kind = registerOutput<String?>('kind');
-    localAuthenticationDisabled = registerOutput<bool>('localAuthenticationDisabled');
-    localAuthenticationEnabled = registerOutput<bool>('localAuthenticationEnabled');
+    localAuthenticationDisabled = registerOutput<bool>(
+      'localAuthenticationDisabled',
+    );
+    localAuthenticationEnabled = registerOutput<bool>(
+      'localAuthenticationEnabled',
+    );
     location = registerOutput<String>('location');
     managedHsmKeyId = registerOutput<String?>('managedHsmKeyId');
     minimalTlsVersion = registerOutput<String?>('minimalTlsVersion');
     mongoServerVersion = registerOutput<String>('mongoServerVersion');
-    multipleWriteLocationsEnabled = registerOutput<bool?>('multipleWriteLocationsEnabled');
+    multipleWriteLocationsEnabled = registerOutput<bool?>(
+      'multipleWriteLocationsEnabled',
+    );
     this.name = registerOutput<String>('name');
-    networkAclBypassForAzureServices = registerOutput<bool?>('networkAclBypassForAzureServices');
-    networkAclBypassIds = registerOutput<List<String>?>('networkAclBypassIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkAclBypassForAzureServices = registerOutput<bool?>(
+      'networkAclBypassForAzureServices',
+    );
+    networkAclBypassIds = registerOutput<List<String>?>(
+      'networkAclBypassIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     offerType = registerOutput<String>('offerType');
     partitionMergeEnabled = registerOutput<bool?>('partitionMergeEnabled');
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
-    primaryMongodbConnectionString = registerOutput<String>('primaryMongodbConnectionString', isSecret: true);
-    primaryReadonlyKey = registerOutput<String>('primaryReadonlyKey', isSecret: true);
-    primaryReadonlyMongodbConnectionString = registerOutput<String>('primaryReadonlyMongodbConnectionString', isSecret: true);
-    primaryReadonlySqlConnectionString = registerOutput<String>('primaryReadonlySqlConnectionString', isSecret: true);
-    primarySqlConnectionString = registerOutput<String>('primarySqlConnectionString', isSecret: true);
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
-    readEndpoints = registerOutput<List<String>>('readEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    primaryMongodbConnectionString = registerOutput<String>(
+      'primaryMongodbConnectionString',
+      isSecret: true,
+    );
+    primaryReadonlyKey = registerOutput<String>(
+      'primaryReadonlyKey',
+      isSecret: true,
+    );
+    primaryReadonlyMongodbConnectionString = registerOutput<String>(
+      'primaryReadonlyMongodbConnectionString',
+      isSecret: true,
+    );
+    primaryReadonlySqlConnectionString = registerOutput<String>(
+      'primaryReadonlySqlConnectionString',
+      isSecret: true,
+    );
+    primarySqlConnectionString = registerOutput<String>(
+      'primarySqlConnectionString',
+      isSecret: true,
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
+    readEndpoints = registerOutput<List<String>>(
+      'readEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    restore = registerOutput<AccountRestore?>('restore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restore = registerOutput<AccountRestore?>(
+      'restore',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountRestore.fromMap),
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
-    secondaryMongodbConnectionString = registerOutput<String>('secondaryMongodbConnectionString', isSecret: true);
-    secondaryReadonlyKey = registerOutput<String>('secondaryReadonlyKey', isSecret: true);
-    secondaryReadonlyMongodbConnectionString = registerOutput<String>('secondaryReadonlyMongodbConnectionString', isSecret: true);
-    secondaryReadonlySqlConnectionString = registerOutput<String>('secondaryReadonlySqlConnectionString', isSecret: true);
-    secondarySqlConnectionString = registerOutput<String>('secondarySqlConnectionString', isSecret: true);
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    virtualNetworkRules = registerOutput<List<AccountVirtualNetworkRule>?>('virtualNetworkRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountVirtualNetworkRule>(guardedValue, (value) => AccountVirtualNetworkRule.fromMap((value as Map).cast<String, dynamic>())); });
-    writeEndpoints = registerOutput<List<String>>('writeEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    secondaryMongodbConnectionString = registerOutput<String>(
+      'secondaryMongodbConnectionString',
+      isSecret: true,
+    );
+    secondaryReadonlyKey = registerOutput<String>(
+      'secondaryReadonlyKey',
+      isSecret: true,
+    );
+    secondaryReadonlyMongodbConnectionString = registerOutput<String>(
+      'secondaryReadonlyMongodbConnectionString',
+      isSecret: true,
+    );
+    secondaryReadonlySqlConnectionString = registerOutput<String>(
+      'secondaryReadonlySqlConnectionString',
+      isSecret: true,
+    );
+    secondarySqlConnectionString = registerOutput<String>(
+      'secondarySqlConnectionString',
+      isSecret: true,
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    virtualNetworkRules = registerOutput<List<AccountVirtualNetworkRule>?>(
+      'virtualNetworkRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccountVirtualNetworkRule.fromMap),
+      ),
+    );
+    writeEndpoints = registerOutput<List<String>>(
+      'writeEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Account] resource's state with the given [name] and [id].
@@ -970,62 +1134,186 @@ class Account extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cosmosdb/account:Account',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accessKeyMetadataWritesEnabled = registerOutput<bool?>('accessKeyMetadataWritesEnabled');
-    analyticalStorage = registerOutput<AccountAnalyticalStorage>('analyticalStorage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountAnalyticalStorage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    analyticalStorageEnabled = registerOutput<bool?>('analyticalStorageEnabled');
-    automaticFailoverEnabled = registerOutput<bool?>('automaticFailoverEnabled');
-    backup = registerOutput<AccountBackup>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:cosmosdb/account:Account',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accessKeyMetadataWritesEnabled = registerOutput<bool?>(
+      'accessKeyMetadataWritesEnabled',
+    );
+    analyticalStorage = registerOutput<AccountAnalyticalStorage>(
+      'analyticalStorage',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountAnalyticalStorage.fromMap),
+    );
+    analyticalStorageEnabled = registerOutput<bool?>(
+      'analyticalStorageEnabled',
+    );
+    automaticFailoverEnabled = registerOutput<bool?>(
+      'automaticFailoverEnabled',
+    );
+    backup = registerOutput<AccountBackup>(
+      'backup',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AccountBackup.fromMap),
+    );
     burstCapacityEnabled = registerOutput<bool?>('burstCapacityEnabled');
-    capabilities = registerOutput<List<AccountCapability>>('capabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountCapability>(guardedValue, (value) => AccountCapability.fromMap((value as Map).cast<String, dynamic>())); });
-    capacity = registerOutput<AccountCapacity>('capacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountCapacity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    consistencyPolicy = registerOutput<AccountConsistencyPolicy>('consistencyPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountConsistencyPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    corsRule = registerOutput<AccountCorsRule?>('corsRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountCorsRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capabilities = registerOutput<List<AccountCapability>>(
+      'capabilities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountCapability.fromMap),
+      ),
+    );
+    capacity = registerOutput<AccountCapacity>(
+      'capacity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountCapacity.fromMap),
+    );
+    consistencyPolicy = registerOutput<AccountConsistencyPolicy>(
+      'consistencyPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountConsistencyPolicy.fromMap),
+    );
+    corsRule = registerOutput<AccountCorsRule?>(
+      'corsRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountCorsRule.fromMap),
+    );
     createMode = registerOutput<String>('createMode');
     defaultIdentityType = registerOutput<String?>('defaultIdentityType');
     endpoint = registerOutput<String>('endpoint');
     freeTierEnabled = registerOutput<bool?>('freeTierEnabled');
-    geoLocations = registerOutput<List<AccountGeoLocation>>('geoLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountGeoLocation>(guardedValue, (value) => AccountGeoLocation.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<AccountIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ipRangeFilters = registerOutput<List<String>?>('ipRangeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    isVirtualNetworkFilterEnabled = registerOutput<bool?>('isVirtualNetworkFilterEnabled');
+    geoLocations = registerOutput<List<AccountGeoLocation>>(
+      'geoLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountGeoLocation.fromMap),
+      ),
+    );
+    identity = registerOutput<AccountIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
+    ipRangeFilters = registerOutput<List<String>?>(
+      'ipRangeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    isVirtualNetworkFilterEnabled = registerOutput<bool?>(
+      'isVirtualNetworkFilterEnabled',
+    );
     keyVaultKeyId = registerOutput<String?>('keyVaultKeyId');
     kind = registerOutput<String?>('kind');
-    localAuthenticationDisabled = registerOutput<bool>('localAuthenticationDisabled');
-    localAuthenticationEnabled = registerOutput<bool>('localAuthenticationEnabled');
+    localAuthenticationDisabled = registerOutput<bool>(
+      'localAuthenticationDisabled',
+    );
+    localAuthenticationEnabled = registerOutput<bool>(
+      'localAuthenticationEnabled',
+    );
     location = registerOutput<String>('location');
     managedHsmKeyId = registerOutput<String?>('managedHsmKeyId');
     minimalTlsVersion = registerOutput<String?>('minimalTlsVersion');
     mongoServerVersion = registerOutput<String>('mongoServerVersion');
-    multipleWriteLocationsEnabled = registerOutput<bool?>('multipleWriteLocationsEnabled');
+    multipleWriteLocationsEnabled = registerOutput<bool?>(
+      'multipleWriteLocationsEnabled',
+    );
     this.name = registerOutput<String>('name');
-    networkAclBypassForAzureServices = registerOutput<bool?>('networkAclBypassForAzureServices');
-    networkAclBypassIds = registerOutput<List<String>?>('networkAclBypassIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    networkAclBypassForAzureServices = registerOutput<bool?>(
+      'networkAclBypassForAzureServices',
+    );
+    networkAclBypassIds = registerOutput<List<String>?>(
+      'networkAclBypassIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     offerType = registerOutput<String>('offerType');
     partitionMergeEnabled = registerOutput<bool?>('partitionMergeEnabled');
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
-    primaryMongodbConnectionString = registerOutput<String>('primaryMongodbConnectionString', isSecret: true);
-    primaryReadonlyKey = registerOutput<String>('primaryReadonlyKey', isSecret: true);
-    primaryReadonlyMongodbConnectionString = registerOutput<String>('primaryReadonlyMongodbConnectionString', isSecret: true);
-    primaryReadonlySqlConnectionString = registerOutput<String>('primaryReadonlySqlConnectionString', isSecret: true);
-    primarySqlConnectionString = registerOutput<String>('primarySqlConnectionString', isSecret: true);
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
-    readEndpoints = registerOutput<List<String>>('readEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    primaryMongodbConnectionString = registerOutput<String>(
+      'primaryMongodbConnectionString',
+      isSecret: true,
+    );
+    primaryReadonlyKey = registerOutput<String>(
+      'primaryReadonlyKey',
+      isSecret: true,
+    );
+    primaryReadonlyMongodbConnectionString = registerOutput<String>(
+      'primaryReadonlyMongodbConnectionString',
+      isSecret: true,
+    );
+    primaryReadonlySqlConnectionString = registerOutput<String>(
+      'primaryReadonlySqlConnectionString',
+      isSecret: true,
+    );
+    primarySqlConnectionString = registerOutput<String>(
+      'primarySqlConnectionString',
+      isSecret: true,
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
+    readEndpoints = registerOutput<List<String>>(
+      'readEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    restore = registerOutput<AccountRestore?>('restore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restore = registerOutput<AccountRestore?>(
+      'restore',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountRestore.fromMap),
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
-    secondaryMongodbConnectionString = registerOutput<String>('secondaryMongodbConnectionString', isSecret: true);
-    secondaryReadonlyKey = registerOutput<String>('secondaryReadonlyKey', isSecret: true);
-    secondaryReadonlyMongodbConnectionString = registerOutput<String>('secondaryReadonlyMongodbConnectionString', isSecret: true);
-    secondaryReadonlySqlConnectionString = registerOutput<String>('secondaryReadonlySqlConnectionString', isSecret: true);
-    secondarySqlConnectionString = registerOutput<String>('secondarySqlConnectionString', isSecret: true);
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    virtualNetworkRules = registerOutput<List<AccountVirtualNetworkRule>?>('virtualNetworkRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountVirtualNetworkRule>(guardedValue, (value) => AccountVirtualNetworkRule.fromMap((value as Map).cast<String, dynamic>())); });
-    writeEndpoints = registerOutput<List<String>>('writeEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    secondaryMongodbConnectionString = registerOutput<String>(
+      'secondaryMongodbConnectionString',
+      isSecret: true,
+    );
+    secondaryReadonlyKey = registerOutput<String>(
+      'secondaryReadonlyKey',
+      isSecret: true,
+    );
+    secondaryReadonlyMongodbConnectionString = registerOutput<String>(
+      'secondaryReadonlyMongodbConnectionString',
+      isSecret: true,
+    );
+    secondaryReadonlySqlConnectionString = registerOutput<String>(
+      'secondaryReadonlySqlConnectionString',
+      isSecret: true,
+    );
+    secondarySqlConnectionString = registerOutput<String>(
+      'secondarySqlConnectionString',
+      isSecret: true,
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    virtualNetworkRules = registerOutput<List<AccountVirtualNetworkRule>?>(
+      'virtualNetworkRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccountVirtualNetworkRule.fromMap),
+      ),
+    );
+    writeEndpoints = registerOutput<List<String>>(
+      'writeEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Account] resource.
@@ -1035,59 +1323,196 @@ class Account extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['primaryKey', 'primaryMongodbConnectionString', 'primaryReadonlyKey', 'primaryReadonlyMongodbConnectionString', 'primaryReadonlySqlConnectionString', 'primarySqlConnectionString', 'secondaryKey', 'secondaryMongodbConnectionString', 'secondaryReadonlyKey', 'secondaryReadonlyMongodbConnectionString', 'secondaryReadonlySqlConnectionString', 'secondarySqlConnectionString'],
+        additionalSecretOutputs: const [
+          'primaryKey',
+          'primaryMongodbConnectionString',
+          'primaryReadonlyKey',
+          'primaryReadonlyMongodbConnectionString',
+          'primaryReadonlySqlConnectionString',
+          'primarySqlConnectionString',
+          'secondaryKey',
+          'secondaryMongodbConnectionString',
+          'secondaryReadonlyKey',
+          'secondaryReadonlyMongodbConnectionString',
+          'secondaryReadonlySqlConnectionString',
+          'secondarySqlConnectionString',
+        ],
         isResourceReference: true,
       ) {
-    accessKeyMetadataWritesEnabled = registerOutput<bool?>('accessKeyMetadataWritesEnabled');
-    analyticalStorage = registerOutput<AccountAnalyticalStorage>('analyticalStorage', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountAnalyticalStorage.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    analyticalStorageEnabled = registerOutput<bool?>('analyticalStorageEnabled');
-    automaticFailoverEnabled = registerOutput<bool?>('automaticFailoverEnabled');
-    backup = registerOutput<AccountBackup>('backup', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountBackup.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accessKeyMetadataWritesEnabled = registerOutput<bool?>(
+      'accessKeyMetadataWritesEnabled',
+    );
+    analyticalStorage = registerOutput<AccountAnalyticalStorage>(
+      'analyticalStorage',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountAnalyticalStorage.fromMap),
+    );
+    analyticalStorageEnabled = registerOutput<bool?>(
+      'analyticalStorageEnabled',
+    );
+    automaticFailoverEnabled = registerOutput<bool?>(
+      'automaticFailoverEnabled',
+    );
+    backup = registerOutput<AccountBackup>(
+      'backup',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, AccountBackup.fromMap),
+    );
     burstCapacityEnabled = registerOutput<bool?>('burstCapacityEnabled');
-    capabilities = registerOutput<List<AccountCapability>>('capabilities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountCapability>(guardedValue, (value) => AccountCapability.fromMap((value as Map).cast<String, dynamic>())); });
-    capacity = registerOutput<AccountCapacity>('capacity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountCapacity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    consistencyPolicy = registerOutput<AccountConsistencyPolicy>('consistencyPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountConsistencyPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    corsRule = registerOutput<AccountCorsRule?>('corsRule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountCorsRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capabilities = registerOutput<List<AccountCapability>>(
+      'capabilities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountCapability.fromMap),
+      ),
+    );
+    capacity = registerOutput<AccountCapacity>(
+      'capacity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountCapacity.fromMap),
+    );
+    consistencyPolicy = registerOutput<AccountConsistencyPolicy>(
+      'consistencyPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountConsistencyPolicy.fromMap),
+    );
+    corsRule = registerOutput<AccountCorsRule?>(
+      'corsRule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountCorsRule.fromMap),
+    );
     createMode = registerOutput<String>('createMode');
     defaultIdentityType = registerOutput<String?>('defaultIdentityType');
     endpoint = registerOutput<String>('endpoint');
     freeTierEnabled = registerOutput<bool?>('freeTierEnabled');
-    geoLocations = registerOutput<List<AccountGeoLocation>>('geoLocations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountGeoLocation>(guardedValue, (value) => AccountGeoLocation.fromMap((value as Map).cast<String, dynamic>())); });
-    identity = registerOutput<AccountIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ipRangeFilters = registerOutput<List<String>?>('ipRangeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    isVirtualNetworkFilterEnabled = registerOutput<bool?>('isVirtualNetworkFilterEnabled');
+    geoLocations = registerOutput<List<AccountGeoLocation>>(
+      'geoLocations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountGeoLocation.fromMap),
+      ),
+    );
+    identity = registerOutput<AccountIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
+    ipRangeFilters = registerOutput<List<String>?>(
+      'ipRangeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    isVirtualNetworkFilterEnabled = registerOutput<bool?>(
+      'isVirtualNetworkFilterEnabled',
+    );
     keyVaultKeyId = registerOutput<String?>('keyVaultKeyId');
     kind = registerOutput<String?>('kind');
-    localAuthenticationDisabled = registerOutput<bool>('localAuthenticationDisabled');
-    localAuthenticationEnabled = registerOutput<bool>('localAuthenticationEnabled');
+    localAuthenticationDisabled = registerOutput<bool>(
+      'localAuthenticationDisabled',
+    );
+    localAuthenticationEnabled = registerOutput<bool>(
+      'localAuthenticationEnabled',
+    );
     location = registerOutput<String>('location');
     managedHsmKeyId = registerOutput<String?>('managedHsmKeyId');
     minimalTlsVersion = registerOutput<String?>('minimalTlsVersion');
     mongoServerVersion = registerOutput<String>('mongoServerVersion');
-    multipleWriteLocationsEnabled = registerOutput<bool?>('multipleWriteLocationsEnabled');
-    this.name = registerOutput<String>('name');
-    networkAclBypassForAzureServices = registerOutput<bool?>('networkAclBypassForAzureServices');
-    networkAclBypassIds = registerOutput<List<String>?>('networkAclBypassIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    multipleWriteLocationsEnabled = registerOutput<bool?>(
+      'multipleWriteLocationsEnabled',
+    );
+    name = registerOutput<String>('name');
+    networkAclBypassForAzureServices = registerOutput<bool?>(
+      'networkAclBypassForAzureServices',
+    );
+    networkAclBypassIds = registerOutput<List<String>?>(
+      'networkAclBypassIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     offerType = registerOutput<String>('offerType');
     partitionMergeEnabled = registerOutput<bool?>('partitionMergeEnabled');
     primaryKey = registerOutput<String>('primaryKey', isSecret: true);
-    primaryMongodbConnectionString = registerOutput<String>('primaryMongodbConnectionString', isSecret: true);
-    primaryReadonlyKey = registerOutput<String>('primaryReadonlyKey', isSecret: true);
-    primaryReadonlyMongodbConnectionString = registerOutput<String>('primaryReadonlyMongodbConnectionString', isSecret: true);
-    primaryReadonlySqlConnectionString = registerOutput<String>('primaryReadonlySqlConnectionString', isSecret: true);
-    primarySqlConnectionString = registerOutput<String>('primarySqlConnectionString', isSecret: true);
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
-    readEndpoints = registerOutput<List<String>>('readEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    primaryMongodbConnectionString = registerOutput<String>(
+      'primaryMongodbConnectionString',
+      isSecret: true,
+    );
+    primaryReadonlyKey = registerOutput<String>(
+      'primaryReadonlyKey',
+      isSecret: true,
+    );
+    primaryReadonlyMongodbConnectionString = registerOutput<String>(
+      'primaryReadonlyMongodbConnectionString',
+      isSecret: true,
+    );
+    primaryReadonlySqlConnectionString = registerOutput<String>(
+      'primaryReadonlySqlConnectionString',
+      isSecret: true,
+    );
+    primarySqlConnectionString = registerOutput<String>(
+      'primarySqlConnectionString',
+      isSecret: true,
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
+    readEndpoints = registerOutput<List<String>>(
+      'readEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    restore = registerOutput<AccountRestore?>('restore', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountRestore.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restore = registerOutput<AccountRestore?>(
+      'restore',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountRestore.fromMap),
+    );
     secondaryKey = registerOutput<String>('secondaryKey', isSecret: true);
-    secondaryMongodbConnectionString = registerOutput<String>('secondaryMongodbConnectionString', isSecret: true);
-    secondaryReadonlyKey = registerOutput<String>('secondaryReadonlyKey', isSecret: true);
-    secondaryReadonlyMongodbConnectionString = registerOutput<String>('secondaryReadonlyMongodbConnectionString', isSecret: true);
-    secondaryReadonlySqlConnectionString = registerOutput<String>('secondaryReadonlySqlConnectionString', isSecret: true);
-    secondarySqlConnectionString = registerOutput<String>('secondarySqlConnectionString', isSecret: true);
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    virtualNetworkRules = registerOutput<List<AccountVirtualNetworkRule>?>('virtualNetworkRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountVirtualNetworkRule>(guardedValue, (value) => AccountVirtualNetworkRule.fromMap((value as Map).cast<String, dynamic>())); });
-    writeEndpoints = registerOutput<List<String>>('writeEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    secondaryMongodbConnectionString = registerOutput<String>(
+      'secondaryMongodbConnectionString',
+      isSecret: true,
+    );
+    secondaryReadonlyKey = registerOutput<String>(
+      'secondaryReadonlyKey',
+      isSecret: true,
+    );
+    secondaryReadonlyMongodbConnectionString = registerOutput<String>(
+      'secondaryReadonlyMongodbConnectionString',
+      isSecret: true,
+    );
+    secondaryReadonlySqlConnectionString = registerOutput<String>(
+      'secondaryReadonlySqlConnectionString',
+      isSecret: true,
+    );
+    secondarySqlConnectionString = registerOutput<String>(
+      'secondarySqlConnectionString',
+      isSecret: true,
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    virtualNetworkRules = registerOutput<List<AccountVirtualNetworkRule>?>(
+      'virtualNetworkRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccountVirtualNetworkRule.fromMap),
+      ),
+    );
+    writeEndpoints = registerOutput<List<String>>(
+      'writeEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

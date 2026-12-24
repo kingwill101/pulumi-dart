@@ -9,12 +9,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class PolicyArgs {
   /// Format of the policyContent.
   final pulumi.Input<dynamic>? format;
+
   /// The identifier of the Policy.
   final pulumi.Input<String?>? policyId;
+
   /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
+
   /// The name of the API Management service.
   final pulumi.Input<String> serviceName;
+
   /// Contents of the Policy as defined by the format.
   final pulumi.Input<String> value;
 
@@ -24,7 +28,7 @@ class PolicyArgs {
   /// [resourceGroupName] The name of the resource group. The name is case insensitive.
   /// [serviceName] The name of the API Management service.
   /// [value] Contents of the Policy as defined by the format.
-  PolicyArgs({
+  new({
     pulumi.Input<dynamic>? format,
     this.policyId,
     required this.resourceGroupName,
@@ -42,13 +46,19 @@ class PolicyArgs {
     };
   }
 
-  factory PolicyArgs.fromMap(Map<String, dynamic> map) {
-    return PolicyArgs(
-      format: (() { final guardedValue = map['format']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      policyId: (() { final guardedValue = map['policyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      format: pulumi.decodeOptionalInput(map['format'], (value) => value),
+      policyId: pulumi.decodeOptionalInput(
+        map['policyId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

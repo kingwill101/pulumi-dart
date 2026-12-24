@@ -3,34 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering RoleAssociation resources.
-class RoleAssociationState {
+class const RoleAssociationState({
   /// AWS SSO group IDs to be assigned the role given in `role`.
-  final pulumi.Input<List<String>?>? groupIds;
+  final pulumi.Input<List<String>?>? groupIds,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Grafana role. Valid values can be found [here](https://docs.aws.amazon.com/grafana/latest/APIReference/API_UpdateInstruction.html#ManagedGrafana-Type-UpdateInstruction-role).
-  final pulumi.Input<String?>? role;
+  final pulumi.Input<String?>? role,
+
   /// AWS SSO user IDs to be assigned the role given in `role`.
-  final pulumi.Input<List<String>?>? userIds;
+  final pulumi.Input<List<String>?>? userIds,
+
   /// Workspace ID.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? workspaceId;
-
-  /// Creates a new [RoleAssociationState].
-  /// [groupIds] AWS SSO group IDs to be assigned the role given in `role`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [role] Grafana role. Valid values can be found [here](https://docs.aws.amazon.com/grafana/latest/APIReference/API_UpdateInstruction.html#ManagedGrafana-Type-UpdateInstruction-role).
-  /// [userIds] AWS SSO user IDs to be assigned the role given in `role`.
-  /// [workspaceId] Workspace ID.
-  const RoleAssociationState({
-    this.groupIds,
-    this.region,
-    this.role,
-    this.userIds,
-    this.workspaceId,
-  });
-
+  final pulumi.Input<String?>? workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupIds': ?groupIds,
@@ -41,13 +31,22 @@ class RoleAssociationState {
     };
   }
 
-  factory RoleAssociationState.fromMap(Map<String, dynamic> map) {
-    return RoleAssociationState(
-      groupIds: (() { final guardedValue = map['groupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userIds: (() { final guardedValue = map['userIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      workspaceId: (() { final guardedValue = map['workspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupIds: pulumi.decodeOptionalInput(
+        map['groupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
+      userIds: pulumi.decodeOptionalInput(
+        map['userIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      workspaceId: pulumi.decodeOptionalInput(
+        map['workspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

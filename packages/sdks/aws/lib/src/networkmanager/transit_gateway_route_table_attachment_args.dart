@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for TransitGatewayRouteTableAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_networkmanager_transit_gateway_route_table_attachment_transit_gateway_route_table_attachment_args_doc}
-class TransitGatewayRouteTableAttachmentArgs {
+class const TransitGatewayRouteTableAttachmentArgs({
   /// ID of the peer for the attachment.
-  final pulumi.Input<String> peeringId;
+  required final pulumi.Input<String> peeringId,
+
   /// Routing policy label to apply to the Transit Gateway route table attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
-  final pulumi.Input<String?>? routingPolicyLabel;
+  final pulumi.Input<String?>? routingPolicyLabel,
+
   /// Key-value tags for the attachment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// ARN of the transit gateway route table for the attachment.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> transitGatewayRouteTableArn;
-
-  /// Creates a new [TransitGatewayRouteTableAttachmentArgs].
-  /// [peeringId] ID of the peer for the attachment.
-  /// [routingPolicyLabel] Routing policy label to apply to the Transit Gateway route table attachment for traffic routing decisions. Maximum length of 256 characters. Changing this value will force recreation of the resource.
-  /// [tags] Key-value tags for the attachment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [transitGatewayRouteTableArn] ARN of the transit gateway route table for the attachment.
-  const TransitGatewayRouteTableAttachmentArgs({
-    required this.peeringId,
-    this.routingPolicyLabel,
-    this.tags,
-    required this.transitGatewayRouteTableArn,
-  });
-
+  required final pulumi.Input<String> transitGatewayRouteTableArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'peeringId': peeringId,
@@ -39,12 +30,21 @@ class TransitGatewayRouteTableAttachmentArgs {
     };
   }
 
-  factory TransitGatewayRouteTableAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return TransitGatewayRouteTableAttachmentArgs(
-      peeringId: pulumi.Input.fromValue(map['peeringId'] as String),
-      routingPolicyLabel: (() { final guardedValue = map['routingPolicyLabel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      transitGatewayRouteTableArn: pulumi.Input.fromValue(map['transitGatewayRouteTableArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      peeringId: pulumi.decodeInput(map['peeringId'], pulumi.decodeString),
+      routingPolicyLabel: pulumi.decodeOptionalInput(
+        map['routingPolicyLabel'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      transitGatewayRouteTableArn: pulumi.decodeInput(
+        map['transitGatewayRouteTableArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

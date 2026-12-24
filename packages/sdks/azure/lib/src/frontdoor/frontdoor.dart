@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'frontdoor_args.dart';
 import 'frontdoor_backend_pool.dart';
 import 'frontdoor_backend_pool_health_probe.dart';
@@ -473,42 +474,64 @@ import 'frontdoor_state.dart';
 /// ```
 class Frontdoor extends pulumi.CustomResource {
   /// A `backendPoolHealthProbe` block as defined below.
-  late final pulumi.Output<List<FrontdoorBackendPoolHealthProbe>> backendPoolHealthProbes;
+  late final pulumi.Output<List<FrontdoorBackendPoolHealthProbe>>
+  backendPoolHealthProbes;
+
   /// A map/dictionary of Backend Pool Health Probe Names (key) to the Backend Pool Health Probe ID (value)
   late final pulumi.Output<Map<String, String>> backendPoolHealthProbesMap;
+
   /// A map/dictionary of Backend Pool Load Balancing Setting Names (key) to the Backend Pool Load Balancing Setting ID (value)
-  late final pulumi.Output<Map<String, String>> backendPoolLoadBalancingSettingsMap;
+  late final pulumi.Output<Map<String, String>>
+  backendPoolLoadBalancingSettingsMap;
+
   /// A `backendPoolLoadBalancing` block as defined below.
-  late final pulumi.Output<List<FrontdoorBackendPoolLoadBalancing>> backendPoolLoadBalancings;
+  late final pulumi.Output<List<FrontdoorBackendPoolLoadBalancing>>
+  backendPoolLoadBalancings;
+
   /// A `backendPoolSettings` block as defined below.
-  late final pulumi.Output<List<FrontdoorBackendPoolSetting>> backendPoolSettings;
+  late final pulumi.Output<List<FrontdoorBackendPoolSetting>>
+  backendPoolSettings;
+
   /// A `backendPool` block as defined below.
   ///
   /// &gt; Azure by default allows specifying up to 50 Backend Pools - but this quota can be increased via Microsoft Support.
   late final pulumi.Output<List<FrontdoorBackendPool>> backendPools;
+
   /// A map/dictionary of Backend Pool Names (key) to the Backend Pool ID (value)
   late final pulumi.Output<Map<String, String>> backendPoolsMap;
+
   /// The host that each frontendEndpoint must CNAME to.
   late final pulumi.Output<String> cname;
-  late final pulumi.Output<List<FrontdoorExplicitResourceOrder>> explicitResourceOrders;
+  late final pulumi.Output<List<FrontdoorExplicitResourceOrder>>
+  explicitResourceOrders;
+
   /// A friendly name for the Front Door service.
   late final pulumi.Output<String?> friendlyName;
+
   /// A `frontendEndpoint` block as defined below.
   late final pulumi.Output<List<FrontdoorFrontendEndpoint>> frontendEndpoints;
+
   /// A map/dictionary of Frontend Endpoint Names (key) to the Frontend Endpoint ID (value)
   late final pulumi.Output<Map<String, String>> frontendEndpointsMap;
+
   /// The unique ID of the Front Door which is embedded into the incoming headers `X-Azure-FDID` attribute and maybe used to filter traffic sent by the Front Door to your backend.
   late final pulumi.Output<String> headerFrontdoorId;
+
   /// Should the Front Door Load Balancer be Enabled? Defaults to `true`.
   late final pulumi.Output<bool?> loadBalancerEnabled;
+
   /// Specifies the name of the Front Door service. Must be globally unique. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the name of the Resource Group in which the Front Door service should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `routingRule` block as defined below.
   late final pulumi.Output<List<FrontdoorRoutingRule>> routingRules;
+
   /// A map/dictionary of Routing Rule Names (key) to the Routing Rule ID (value)
   late final pulumi.Output<Map<String, String>> routingRulesMap;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -521,30 +544,122 @@ class Frontdoor extends pulumi.CustomResource {
     FrontdoorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:frontdoor/frontdoor:Frontdoor',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    backendPoolHealthProbes = registerOutput<List<FrontdoorBackendPoolHealthProbe>>('backendPoolHealthProbes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorBackendPoolHealthProbe>(guardedValue, (value) => FrontdoorBackendPoolHealthProbe.fromMap((value as Map).cast<String, dynamic>())); });
-    backendPoolHealthProbesMap = registerOutput<Map<String, String>>('backendPoolHealthProbesMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    backendPoolLoadBalancingSettingsMap = registerOutput<Map<String, String>>('backendPoolLoadBalancingSettingsMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    backendPoolLoadBalancings = registerOutput<List<FrontdoorBackendPoolLoadBalancing>>('backendPoolLoadBalancings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorBackendPoolLoadBalancing>(guardedValue, (value) => FrontdoorBackendPoolLoadBalancing.fromMap((value as Map).cast<String, dynamic>())); });
-    backendPoolSettings = registerOutput<List<FrontdoorBackendPoolSetting>>('backendPoolSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorBackendPoolSetting>(guardedValue, (value) => FrontdoorBackendPoolSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    backendPools = registerOutput<List<FrontdoorBackendPool>>('backendPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorBackendPool>(guardedValue, (value) => FrontdoorBackendPool.fromMap((value as Map).cast<String, dynamic>())); });
-    backendPoolsMap = registerOutput<Map<String, String>>('backendPoolsMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'azure:frontdoor/frontdoor:Frontdoor',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    backendPoolHealthProbes =
+        registerOutput<List<FrontdoorBackendPoolHealthProbe>>(
+          'backendPoolHealthProbes',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrontdoorBackendPoolHealthProbe.fromMap,
+            ),
+          ),
+        );
+    backendPoolHealthProbesMap = registerOutput<Map<String, String>>(
+      'backendPoolHealthProbesMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    backendPoolLoadBalancingSettingsMap = registerOutput<Map<String, String>>(
+      'backendPoolLoadBalancingSettingsMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    backendPoolLoadBalancings =
+        registerOutput<List<FrontdoorBackendPoolLoadBalancing>>(
+          'backendPoolLoadBalancings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrontdoorBackendPoolLoadBalancing.fromMap,
+            ),
+          ),
+        );
+    backendPoolSettings = registerOutput<List<FrontdoorBackendPoolSetting>>(
+      'backendPoolSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FrontdoorBackendPoolSetting.fromMap),
+      ),
+    );
+    backendPools = registerOutput<List<FrontdoorBackendPool>>(
+      'backendPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FrontdoorBackendPool.fromMap),
+      ),
+    );
+    backendPoolsMap = registerOutput<Map<String, String>>(
+      'backendPoolsMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     cname = registerOutput<String>('cname');
-    explicitResourceOrders = registerOutput<List<FrontdoorExplicitResourceOrder>>('explicitResourceOrders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorExplicitResourceOrder>(guardedValue, (value) => FrontdoorExplicitResourceOrder.fromMap((value as Map).cast<String, dynamic>())); });
+    explicitResourceOrders =
+        registerOutput<List<FrontdoorExplicitResourceOrder>>(
+          'explicitResourceOrders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrontdoorExplicitResourceOrder.fromMap,
+            ),
+          ),
+        );
     friendlyName = registerOutput<String?>('friendlyName');
-    frontendEndpoints = registerOutput<List<FrontdoorFrontendEndpoint>>('frontendEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorFrontendEndpoint>(guardedValue, (value) => FrontdoorFrontendEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    frontendEndpointsMap = registerOutput<Map<String, String>>('frontendEndpointsMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    frontendEndpoints = registerOutput<List<FrontdoorFrontendEndpoint>>(
+      'frontendEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FrontdoorFrontendEndpoint.fromMap),
+      ),
+    );
+    frontendEndpointsMap = registerOutput<Map<String, String>>(
+      'frontendEndpointsMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     headerFrontdoorId = registerOutput<String>('headerFrontdoorId');
     loadBalancerEnabled = registerOutput<bool?>('loadBalancerEnabled');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    routingRules = registerOutput<List<FrontdoorRoutingRule>>('routingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorRoutingRule>(guardedValue, (value) => FrontdoorRoutingRule.fromMap((value as Map).cast<String, dynamic>())); });
-    routingRulesMap = registerOutput<Map<String, String>>('routingRulesMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    routingRules = registerOutput<List<FrontdoorRoutingRule>>(
+      'routingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FrontdoorRoutingRule.fromMap),
+      ),
+    );
+    routingRulesMap = registerOutput<Map<String, String>>(
+      'routingRulesMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Frontdoor] resource's state with the given [name] and [id].
@@ -566,30 +681,122 @@ class Frontdoor extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:frontdoor/frontdoor:Frontdoor',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    backendPoolHealthProbes = registerOutput<List<FrontdoorBackendPoolHealthProbe>>('backendPoolHealthProbes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorBackendPoolHealthProbe>(guardedValue, (value) => FrontdoorBackendPoolHealthProbe.fromMap((value as Map).cast<String, dynamic>())); });
-    backendPoolHealthProbesMap = registerOutput<Map<String, String>>('backendPoolHealthProbesMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    backendPoolLoadBalancingSettingsMap = registerOutput<Map<String, String>>('backendPoolLoadBalancingSettingsMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    backendPoolLoadBalancings = registerOutput<List<FrontdoorBackendPoolLoadBalancing>>('backendPoolLoadBalancings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorBackendPoolLoadBalancing>(guardedValue, (value) => FrontdoorBackendPoolLoadBalancing.fromMap((value as Map).cast<String, dynamic>())); });
-    backendPoolSettings = registerOutput<List<FrontdoorBackendPoolSetting>>('backendPoolSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorBackendPoolSetting>(guardedValue, (value) => FrontdoorBackendPoolSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    backendPools = registerOutput<List<FrontdoorBackendPool>>('backendPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorBackendPool>(guardedValue, (value) => FrontdoorBackendPool.fromMap((value as Map).cast<String, dynamic>())); });
-    backendPoolsMap = registerOutput<Map<String, String>>('backendPoolsMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'azure:frontdoor/frontdoor:Frontdoor',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    backendPoolHealthProbes =
+        registerOutput<List<FrontdoorBackendPoolHealthProbe>>(
+          'backendPoolHealthProbes',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrontdoorBackendPoolHealthProbe.fromMap,
+            ),
+          ),
+        );
+    backendPoolHealthProbesMap = registerOutput<Map<String, String>>(
+      'backendPoolHealthProbesMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    backendPoolLoadBalancingSettingsMap = registerOutput<Map<String, String>>(
+      'backendPoolLoadBalancingSettingsMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    backendPoolLoadBalancings =
+        registerOutput<List<FrontdoorBackendPoolLoadBalancing>>(
+          'backendPoolLoadBalancings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrontdoorBackendPoolLoadBalancing.fromMap,
+            ),
+          ),
+        );
+    backendPoolSettings = registerOutput<List<FrontdoorBackendPoolSetting>>(
+      'backendPoolSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FrontdoorBackendPoolSetting.fromMap),
+      ),
+    );
+    backendPools = registerOutput<List<FrontdoorBackendPool>>(
+      'backendPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FrontdoorBackendPool.fromMap),
+      ),
+    );
+    backendPoolsMap = registerOutput<Map<String, String>>(
+      'backendPoolsMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     cname = registerOutput<String>('cname');
-    explicitResourceOrders = registerOutput<List<FrontdoorExplicitResourceOrder>>('explicitResourceOrders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorExplicitResourceOrder>(guardedValue, (value) => FrontdoorExplicitResourceOrder.fromMap((value as Map).cast<String, dynamic>())); });
+    explicitResourceOrders =
+        registerOutput<List<FrontdoorExplicitResourceOrder>>(
+          'explicitResourceOrders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrontdoorExplicitResourceOrder.fromMap,
+            ),
+          ),
+        );
     friendlyName = registerOutput<String?>('friendlyName');
-    frontendEndpoints = registerOutput<List<FrontdoorFrontendEndpoint>>('frontendEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorFrontendEndpoint>(guardedValue, (value) => FrontdoorFrontendEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    frontendEndpointsMap = registerOutput<Map<String, String>>('frontendEndpointsMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    frontendEndpoints = registerOutput<List<FrontdoorFrontendEndpoint>>(
+      'frontendEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FrontdoorFrontendEndpoint.fromMap),
+      ),
+    );
+    frontendEndpointsMap = registerOutput<Map<String, String>>(
+      'frontendEndpointsMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     headerFrontdoorId = registerOutput<String>('headerFrontdoorId');
     loadBalancerEnabled = registerOutput<bool?>('loadBalancerEnabled');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    routingRules = registerOutput<List<FrontdoorRoutingRule>>('routingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorRoutingRule>(guardedValue, (value) => FrontdoorRoutingRule.fromMap((value as Map).cast<String, dynamic>())); });
-    routingRulesMap = registerOutput<Map<String, String>>('routingRulesMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    routingRules = registerOutput<List<FrontdoorRoutingRule>>(
+      'routingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FrontdoorRoutingRule.fromMap),
+      ),
+    );
+    routingRulesMap = registerOutput<Map<String, String>>(
+      'routingRulesMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Frontdoor] resource.
@@ -601,24 +808,116 @@ class Frontdoor extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    backendPoolHealthProbes = registerOutput<List<FrontdoorBackendPoolHealthProbe>>('backendPoolHealthProbes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorBackendPoolHealthProbe>(guardedValue, (value) => FrontdoorBackendPoolHealthProbe.fromMap((value as Map).cast<String, dynamic>())); });
-    backendPoolHealthProbesMap = registerOutput<Map<String, String>>('backendPoolHealthProbesMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    backendPoolLoadBalancingSettingsMap = registerOutput<Map<String, String>>('backendPoolLoadBalancingSettingsMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    backendPoolLoadBalancings = registerOutput<List<FrontdoorBackendPoolLoadBalancing>>('backendPoolLoadBalancings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorBackendPoolLoadBalancing>(guardedValue, (value) => FrontdoorBackendPoolLoadBalancing.fromMap((value as Map).cast<String, dynamic>())); });
-    backendPoolSettings = registerOutput<List<FrontdoorBackendPoolSetting>>('backendPoolSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorBackendPoolSetting>(guardedValue, (value) => FrontdoorBackendPoolSetting.fromMap((value as Map).cast<String, dynamic>())); });
-    backendPools = registerOutput<List<FrontdoorBackendPool>>('backendPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorBackendPool>(guardedValue, (value) => FrontdoorBackendPool.fromMap((value as Map).cast<String, dynamic>())); });
-    backendPoolsMap = registerOutput<Map<String, String>>('backendPoolsMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    backendPoolHealthProbes =
+        registerOutput<List<FrontdoorBackendPoolHealthProbe>>(
+          'backendPoolHealthProbes',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrontdoorBackendPoolHealthProbe.fromMap,
+            ),
+          ),
+        );
+    backendPoolHealthProbesMap = registerOutput<Map<String, String>>(
+      'backendPoolHealthProbesMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    backendPoolLoadBalancingSettingsMap = registerOutput<Map<String, String>>(
+      'backendPoolLoadBalancingSettingsMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    backendPoolLoadBalancings =
+        registerOutput<List<FrontdoorBackendPoolLoadBalancing>>(
+          'backendPoolLoadBalancings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrontdoorBackendPoolLoadBalancing.fromMap,
+            ),
+          ),
+        );
+    backendPoolSettings = registerOutput<List<FrontdoorBackendPoolSetting>>(
+      'backendPoolSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FrontdoorBackendPoolSetting.fromMap),
+      ),
+    );
+    backendPools = registerOutput<List<FrontdoorBackendPool>>(
+      'backendPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FrontdoorBackendPool.fromMap),
+      ),
+    );
+    backendPoolsMap = registerOutput<Map<String, String>>(
+      'backendPoolsMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     cname = registerOutput<String>('cname');
-    explicitResourceOrders = registerOutput<List<FrontdoorExplicitResourceOrder>>('explicitResourceOrders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorExplicitResourceOrder>(guardedValue, (value) => FrontdoorExplicitResourceOrder.fromMap((value as Map).cast<String, dynamic>())); });
+    explicitResourceOrders =
+        registerOutput<List<FrontdoorExplicitResourceOrder>>(
+          'explicitResourceOrders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrontdoorExplicitResourceOrder.fromMap,
+            ),
+          ),
+        );
     friendlyName = registerOutput<String?>('friendlyName');
-    frontendEndpoints = registerOutput<List<FrontdoorFrontendEndpoint>>('frontendEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorFrontendEndpoint>(guardedValue, (value) => FrontdoorFrontendEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    frontendEndpointsMap = registerOutput<Map<String, String>>('frontendEndpointsMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    frontendEndpoints = registerOutput<List<FrontdoorFrontendEndpoint>>(
+      'frontendEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FrontdoorFrontendEndpoint.fromMap),
+      ),
+    );
+    frontendEndpointsMap = registerOutput<Map<String, String>>(
+      'frontendEndpointsMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     headerFrontdoorId = registerOutput<String>('headerFrontdoorId');
     loadBalancerEnabled = registerOutput<bool?>('loadBalancerEnabled');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    routingRules = registerOutput<List<FrontdoorRoutingRule>>('routingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontdoorRoutingRule>(guardedValue, (value) => FrontdoorRoutingRule.fromMap((value as Map).cast<String, dynamic>())); });
-    routingRulesMap = registerOutput<Map<String, String>>('routingRulesMap', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    routingRules = registerOutput<List<FrontdoorRoutingRule>>(
+      'routingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FrontdoorRoutingRule.fromMap),
+      ),
+    );
+    routingRulesMap = registerOutput<Map<String, String>>(
+      'routingRulesMap',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

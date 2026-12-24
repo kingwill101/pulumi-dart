@@ -6,24 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPartnerAttachmentServiceKey.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_partner_attachment_service_key_get_partner_attachment_service_key_args_doc}
-class GetPartnerAttachmentServiceKeyArgs {
-  final pulumi.Input<String> attachmentId;
-
-  /// Creates a new [GetPartnerAttachmentServiceKeyArgs].
-  /// [attachmentId] Required.
-  const GetPartnerAttachmentServiceKeyArgs({
-    required this.attachmentId,
-  });
-
+class const GetPartnerAttachmentServiceKeyArgs({
+  required final pulumi.Input<String> attachmentId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'attachmentId': attachmentId,
-    };
+    return <String, dynamic>{'attachmentId': attachmentId};
   }
 
-  factory GetPartnerAttachmentServiceKeyArgs.fromMap(Map<String, dynamic> map) {
-    return GetPartnerAttachmentServiceKeyArgs(
-      attachmentId: pulumi.Input.fromValue(map['attachmentId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attachmentId: pulumi.decodeInput(
+        map['attachmentId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

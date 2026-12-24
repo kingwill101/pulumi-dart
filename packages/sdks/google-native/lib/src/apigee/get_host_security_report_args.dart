@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHostSecurityReport.
 /// {@endtemplate}
 /// {@macro pulumi_apigee_v1_get_host_security_report_args_doc}
-class GetHostSecurityReportArgs {
-  final pulumi.Input<String> hostSecurityReportId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetHostSecurityReportArgs].
-  /// [hostSecurityReportId] Required.
-  /// [organizationId] Required.
-  const GetHostSecurityReportArgs({
-    required this.hostSecurityReportId,
-    required this.organizationId,
-  });
-
+class const GetHostSecurityReportArgs({
+  required final pulumi.Input<String> hostSecurityReportId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostSecurityReportId': hostSecurityReportId,
@@ -25,10 +17,16 @@ class GetHostSecurityReportArgs {
     };
   }
 
-  factory GetHostSecurityReportArgs.fromMap(Map<String, dynamic> map) {
-    return GetHostSecurityReportArgs(
-      hostSecurityReportId: pulumi.Input.fromValue(map['hostSecurityReportId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostSecurityReportId: pulumi.decodeInput(
+        map['hostSecurityReportId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

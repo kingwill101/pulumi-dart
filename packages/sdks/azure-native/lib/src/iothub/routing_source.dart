@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The source that the routing rule is to be applied to, such as DeviceMessages.
-enum RoutingSource implements pulumi.PulumiEnum<String> {
+enum RoutingSource(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueInvalid("Invalid"),
   valueDeviceMessages("DeviceMessages"),
   valueTwinChangeEvents("TwinChangeEvents"),
@@ -9,16 +10,13 @@ enum RoutingSource implements pulumi.PulumiEnum<String> {
   valueDeviceJobLifecycleEvents("DeviceJobLifecycleEvents"),
   valueDeviceConnectionStateEvents("DeviceConnectionStateEvents");
 
-  const RoutingSource(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RoutingSource fromValue(String value) {
-    for (final item in RoutingSource.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RoutingSource value: $value');
-  }
+  static RoutingSource fromValue(String value) => switch (value) {
+    "Invalid" => .valueInvalid,
+    "DeviceMessages" => .valueDeviceMessages,
+    "TwinChangeEvents" => .valueTwinChangeEvents,
+    "DeviceLifecycleEvents" => .valueDeviceLifecycleEvents,
+    "DeviceJobLifecycleEvents" => .valueDeviceJobLifecycleEvents,
+    "DeviceConnectionStateEvents" => .valueDeviceConnectionStateEvents,
+    _ => throw ArgumentError('Unknown RoutingSource value: $value'),
+  };
 }

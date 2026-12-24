@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstanceCreditSpecification {
-  final pulumi.Input<String> cpuCredits;
-
-  /// Creates a new [GetInstanceCreditSpecification].
-  /// [cpuCredits] Required.
-  const GetInstanceCreditSpecification({
-    required this.cpuCredits,
-  });
-
+class const GetInstanceCreditSpecification({
+  required final pulumi.Input<String> cpuCredits,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cpuCredits': cpuCredits,
-    };
+    return <String, dynamic>{'cpuCredits': cpuCredits};
   }
 
-  factory GetInstanceCreditSpecification.fromMap(Map<String, dynamic> map) {
-    return GetInstanceCreditSpecification(
-      cpuCredits: pulumi.Input.fromValue(map['cpuCredits'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpuCredits: pulumi.decodeInput(map['cpuCredits'], pulumi.decodeString),
     );
   }
 }

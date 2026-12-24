@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2VmSchedulingConfig {
+class const V2VmSchedulingConfig({
   /// Defines whether the node is preemptible.
-  final pulumi.Input<bool?>? preemptible;
+  final pulumi.Input<bool?>? preemptible,
+
   /// Whether the node is created under a reservation.
-  final pulumi.Input<bool?>? reserved;
+  final pulumi.Input<bool?>? reserved,
+
   /// Optional. Defines whether the node is Spot VM.
-  final pulumi.Input<bool?>? spot;
-
-  /// Creates a new [V2VmSchedulingConfig].
-  /// [preemptible] Defines whether the node is preemptible.
-  /// [reserved] Whether the node is created under a reservation.
-  /// [spot] Optional. Defines whether the node is Spot VM.
-  const V2VmSchedulingConfig({
-    this.preemptible,
-    this.reserved,
-    this.spot,
-  });
-
+  final pulumi.Input<bool?>? spot,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'preemptible': ?preemptible,
@@ -28,11 +20,14 @@ class V2VmSchedulingConfig {
     };
   }
 
-  factory V2VmSchedulingConfig.fromMap(Map<String, dynamic> map) {
-    return V2VmSchedulingConfig(
-      preemptible: (() { final guardedValue = map['preemptible']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      reserved: (() { final guardedValue = map['reserved']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      spot: (() { final guardedValue = map['spot']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      preemptible: pulumi.decodeOptionalInput(
+        map['preemptible'],
+        pulumi.decodeBool,
+      ),
+      reserved: pulumi.decodeOptionalInput(map['reserved'], pulumi.decodeBool),
+      spot: pulumi.decodeOptionalInput(map['spot'], pulumi.decodeBool),
     );
   }
 }

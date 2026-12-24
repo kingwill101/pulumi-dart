@@ -4,7 +4,8 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Classic Compute Azure VM is Microsoft.ClassicCompute/virtualMachines 3. Windows machines (like MAB, DPM etc) is
 /// Windows 4. Azure SQL instance is AzureSqlContainer. 5. Storage containers is StorageContainer. 6. Azure workload
 /// Backup is VMAppContainer
-enum ProtectableContainerType implements pulumi.PulumiEnum<String> {
+enum ProtectableContainerType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueInvalid("Invalid"),
   valueUnknown("Unknown"),
   valueIaasVMContainer("IaasVMContainer"),
@@ -20,20 +21,33 @@ enum ProtectableContainerType implements pulumi.PulumiEnum<String> {
   valueSQLAGWorkLoadContainer("SQLAGWorkLoadContainer"),
   valueStorageContainer("StorageContainer"),
   valueGenericContainer("GenericContainer"),
-  valueMicrosoftClassicComputeVirtualMachines("Microsoft.ClassicCompute/virtualMachines"),
+  valueMicrosoftClassicComputeVirtualMachines(
+    "Microsoft.ClassicCompute/virtualMachines",
+  ),
   valueMicrosoftComputeVirtualMachines("Microsoft.Compute/virtualMachines"),
   valueAzureWorkloadContainer("AzureWorkloadContainer");
 
-  const ProtectableContainerType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ProtectableContainerType fromValue(String value) {
-    for (final item in ProtectableContainerType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ProtectableContainerType value: $value');
-  }
+  static ProtectableContainerType fromValue(String value) => switch (value) {
+    "Invalid" => .valueInvalid,
+    "Unknown" => .valueUnknown,
+    "IaasVMContainer" => .valueIaasVMContainer,
+    "IaasVMServiceContainer" => .valueIaasVMServiceContainer,
+    "DPMContainer" => .valueDPMContainer,
+    "AzureBackupServerContainer" => .valueAzureBackupServerContainer,
+    "MABContainer" => .valueMABContainer,
+    "Cluster" => .valueCluster,
+    "AzureSqlContainer" => .valueAzureSqlContainer,
+    "Windows" => .valueWindows,
+    "VCenter" => .valueVCenter,
+    "VMAppContainer" => .valueVMAppContainer,
+    "SQLAGWorkLoadContainer" => .valueSQLAGWorkLoadContainer,
+    "StorageContainer" => .valueStorageContainer,
+    "GenericContainer" => .valueGenericContainer,
+    "Microsoft.ClassicCompute/virtualMachines" =>
+      .valueMicrosoftClassicComputeVirtualMachines,
+    "Microsoft.Compute/virtualMachines" =>
+      .valueMicrosoftComputeVirtualMachines,
+    "AzureWorkloadContainer" => .valueAzureWorkloadContainer,
+    _ => throw ArgumentError('Unknown ProtectableContainerType value: $value'),
+  };
 }

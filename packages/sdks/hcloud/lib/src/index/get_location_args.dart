@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLocation.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_location_get_location_args_doc}
-class GetLocationArgs {
+class const GetLocationArgs({
   /// ID of the Location.
-  final pulumi.Input<int?>? id;
+  final pulumi.Input<int?>? id,
+
   /// Name of the Location.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [GetLocationArgs].
-  /// [id] ID of the Location.
-  /// [name] Name of the Location.
-  const GetLocationArgs({
-    this.id,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-      'name': ?name,
-    };
+    return <String, dynamic>{'id': ?id, 'name': ?name};
   }
 
-  factory GetLocationArgs.fromMap(Map<String, dynamic> map) {
-    return GetLocationArgs(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeInt),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InputInputDevice {
+class const InputInputDevice({
   /// Unique ID for the device.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [InputInputDevice].
-  /// [id] Unique ID for the device.
-  const InputInputDevice({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory InputInputDevice.fromMap(Map<String, dynamic> map) {
-    return InputInputDevice(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

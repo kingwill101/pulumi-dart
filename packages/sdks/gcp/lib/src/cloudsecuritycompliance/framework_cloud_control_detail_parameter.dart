@@ -1,34 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'framework_cloud_control_detail_parameter_parameter_value.dart';
 
-class FrameworkCloudControlDetailParameter {
+class const FrameworkCloudControlDetailParameter({
   /// The name of the parameter.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Possible parameter value types.
   /// Structure is documented below.
-  final pulumi.Input<FrameworkCloudControlDetailParameterParameterValue> parameterValue;
-
-  /// Creates a new [FrameworkCloudControlDetailParameter].
-  /// [name] The name of the parameter.
-  /// [parameterValue] Possible parameter value types.
-  const FrameworkCloudControlDetailParameter({
-    required this.name,
-    required this.parameterValue,
-  });
-
+  required final pulumi.Input<
+    FrameworkCloudControlDetailParameterParameterValue
+  >
+  parameterValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
-      'parameterValue': pulumi.Input.mapInputValue<FrameworkCloudControlDetailParameterParameterValue, Map<String, dynamic>>(parameterValue, (value) => value.toMap()),
+      'parameterValue':
+          pulumi.Input.mapInputValue<
+            FrameworkCloudControlDetailParameterParameterValue,
+            Map<String, dynamic>
+          >(parameterValue, (value) => value.toMap()),
     };
   }
 
-  factory FrameworkCloudControlDetailParameter.fromMap(Map<String, dynamic> map) {
-    return FrameworkCloudControlDetailParameter(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      parameterValue: pulumi.Input.fromValue(FrameworkCloudControlDetailParameterParameterValue.fromMap((map['parameterValue']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      parameterValue: pulumi.decodeObjectInput(
+        map['parameterValue'],
+        FrameworkCloudControlDetailParameterParameterValue.fromMap,
+      ),
     );
   }
 }

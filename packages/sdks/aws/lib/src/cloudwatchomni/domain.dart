@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_args.dart';
 import 'domain_identity_provider_configuration.dart';
 import 'domain_state.dart';
@@ -342,22 +343,31 @@ import 'domain_state.dart';
 class Domain extends pulumi.CustomResource {
   /// ARN of the domain.
   late final pulumi.Output<String> arn;
+
   /// Additional endpoint URLs derived from the domain name.
   late final pulumi.Output<List<String>> customEndpointUrls;
+
   /// HTTPS endpoint URL for accessing the domain.
   late final pulumi.Output<String> domainEndpointUrl;
+
   /// Unique identifier of the domain.
   late final pulumi.Output<String> domainId;
+
   /// ARN of the IAM Identity Center application. Only set when `identityProviders` includes `IDC`.
   late final pulumi.Output<String> identityCenterApplicationArn;
+
   /// Identity provider configuration. Required when `identityProviders` includes `IDC`. See below.
-  late final pulumi.Output<DomainIdentityProviderConfiguration?> identityProviderConfiguration;
+  late final pulumi.Output<DomainIdentityProviderConfiguration?>
+  identityProviderConfiguration;
+
   /// Set of identity providers that users can sign in with. Valid values: `IAM`, `IDC`.
   late final pulumi.Output<List<String>> identityProviders;
+
   /// Name of the domain. Must be 3-63 characters, contain only lowercase letters, numbers, and hyphens, begin and end with a letter or number, and not contain consecutive hyphens. Changing the name changes the domain's custom endpoint URLs.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -365,23 +375,41 @@ class Domain extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Domain]. {@macro pulumi_cloudwatchomni_domain_domain_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Domain(
-    String name, {
-    DomainArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:cloudwatchomni/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Domain(String name, {DomainArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:cloudwatchomni/domain:Domain',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
-    customEndpointUrls = registerOutput<List<String>>('customEndpointUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    customEndpointUrls = registerOutput<List<String>>(
+      'customEndpointUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     domainEndpointUrl = registerOutput<String>('domainEndpointUrl');
     domainId = registerOutput<String>('domainId');
-    identityCenterApplicationArn = registerOutput<String>('identityCenterApplicationArn');
-    identityProviderConfiguration = registerOutput<DomainIdentityProviderConfiguration?>('identityProviderConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainIdentityProviderConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identityProviders = registerOutput<List<String>>('identityProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    identityCenterApplicationArn = registerOutput<String>(
+      'identityCenterApplicationArn',
+    );
+    identityProviderConfiguration =
+        registerOutput<DomainIdentityProviderConfiguration?>(
+          'identityProviderConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DomainIdentityProviderConfiguration.fromMap,
+          ),
+        );
+    identityProviders = registerOutput<List<String>>(
+      'identityProviders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
   }
@@ -405,18 +433,39 @@ class Domain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatchomni/domain:Domain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatchomni/domain:Domain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    customEndpointUrls = registerOutput<List<String>>('customEndpointUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    customEndpointUrls = registerOutput<List<String>>(
+      'customEndpointUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     domainEndpointUrl = registerOutput<String>('domainEndpointUrl');
     domainId = registerOutput<String>('domainId');
-    identityCenterApplicationArn = registerOutput<String>('identityCenterApplicationArn');
-    identityProviderConfiguration = registerOutput<DomainIdentityProviderConfiguration?>('identityProviderConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainIdentityProviderConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identityProviders = registerOutput<List<String>>('identityProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    identityCenterApplicationArn = registerOutput<String>(
+      'identityCenterApplicationArn',
+    );
+    identityProviderConfiguration =
+        registerOutput<DomainIdentityProviderConfiguration?>(
+          'identityProviderConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DomainIdentityProviderConfiguration.fromMap,
+          ),
+        );
+    identityProviders = registerOutput<List<String>>(
+      'identityProviders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
   }
@@ -431,13 +480,34 @@ class Domain extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    customEndpointUrls = registerOutput<List<String>>('customEndpointUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    customEndpointUrls = registerOutput<List<String>>(
+      'customEndpointUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     domainEndpointUrl = registerOutput<String>('domainEndpointUrl');
     domainId = registerOutput<String>('domainId');
-    identityCenterApplicationArn = registerOutput<String>('identityCenterApplicationArn');
-    identityProviderConfiguration = registerOutput<DomainIdentityProviderConfiguration?>('identityProviderConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DomainIdentityProviderConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identityProviders = registerOutput<List<String>>('identityProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    identityCenterApplicationArn = registerOutput<String>(
+      'identityCenterApplicationArn',
+    );
+    identityProviderConfiguration =
+        registerOutput<DomainIdentityProviderConfiguration?>(
+          'identityProviderConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            DomainIdentityProviderConfiguration.fromMap,
+          ),
+        );
+    identityProviders = registerOutput<List<String>>(
+      'identityProviders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
   }
 }

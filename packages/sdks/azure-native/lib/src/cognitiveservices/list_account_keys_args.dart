@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listAccountKeys.
 /// {@endtemplate}
 /// {@macro pulumi_cognitiveservices_list_account_keys_args_doc}
-class ListAccountKeysArgs {
+class const ListAccountKeysArgs({
   /// The name of Cognitive Services account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ListAccountKeysArgs].
-  /// [accountName] The name of Cognitive Services account.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const ListAccountKeysArgs({
-    required this.accountName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -27,10 +20,13 @@ class ListAccountKeysArgs {
     };
   }
 
-  factory ListAccountKeysArgs.fromMap(Map<String, dynamic> map) {
-    return ListAccountKeysArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

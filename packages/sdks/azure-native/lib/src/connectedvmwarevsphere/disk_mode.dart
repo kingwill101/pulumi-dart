@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the disk mode.
-enum DiskMode implements pulumi.PulumiEnum<String> {
+enum DiskMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valuePersistent("persistent"),
   valueIndependentPersistent("independent_persistent"),
   valueIndependentNonpersistent("independent_nonpersistent");
 
-  const DiskMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DiskMode fromValue(String value) {
-    for (final item in DiskMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DiskMode value: $value');
-  }
+  static DiskMode fromValue(String value) => switch (value) {
+    "persistent" => .valuePersistent,
+    "independent_persistent" => .valueIndependentPersistent,
+    "independent_nonpersistent" => .valueIndependentNonpersistent,
+    _ => throw ArgumentError('Unknown DiskMode value: $value'),
+  };
 }

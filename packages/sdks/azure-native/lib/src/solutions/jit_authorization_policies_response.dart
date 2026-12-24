@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The JIT authorization policies.
-class JitAuthorizationPoliciesResponse {
+class const JitAuthorizationPoliciesResponse({
   /// The the principal id that will be granted JIT access.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The role definition id that will be granted to the Principal.
-  final pulumi.Input<String> roleDefinitionId;
-
-  /// Creates a new [JitAuthorizationPoliciesResponse].
-  /// [principalId] The the principal id that will be granted JIT access.
-  /// [roleDefinitionId] The role definition id that will be granted to the Principal.
-  const JitAuthorizationPoliciesResponse({
-    required this.principalId,
-    required this.roleDefinitionId,
-  });
-
+  required final pulumi.Input<String> roleDefinitionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': principalId,
@@ -24,10 +17,13 @@ class JitAuthorizationPoliciesResponse {
     };
   }
 
-  factory JitAuthorizationPoliciesResponse.fromMap(Map<String, dynamic> map) {
-    return JitAuthorizationPoliciesResponse(
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      roleDefinitionId: pulumi.Input.fromValue(map['roleDefinitionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      roleDefinitionId: pulumi.decodeInput(
+        map['roleDefinitionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

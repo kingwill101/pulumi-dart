@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the parameters for the cache expiration action.
-class CacheExpirationActionParameters {
+class const CacheExpirationActionParameters({
   /// Caching behavior for the requests
-  final pulumi.Input<dynamic> cacheBehavior;
+  required final pulumi.Input<dynamic> cacheBehavior,
+
   /// The duration for which the content needs to be cached. Allowed format is [d.]hh:mm:ss
-  final pulumi.Input<String?>? cacheDuration;
+  final pulumi.Input<String?>? cacheDuration,
+
   /// The level at which the content needs to be cached.
-  final pulumi.Input<dynamic> cacheType;
+  required final pulumi.Input<dynamic> cacheType,
+
   /// Expected value is 'DeliveryRuleCacheExpirationActionParameters'.
-  final pulumi.Input<String> typeName;
-
-  /// Creates a new [CacheExpirationActionParameters].
-  /// [cacheBehavior] Caching behavior for the requests
-  /// [cacheDuration] The duration for which the content needs to be cached. Allowed format is [d.]hh:mm:ss
-  /// [cacheType] The level at which the content needs to be cached.
-  /// [typeName] Expected value is 'DeliveryRuleCacheExpirationActionParameters'.
-  const CacheExpirationActionParameters({
-    required this.cacheBehavior,
-    this.cacheDuration,
-    required this.cacheType,
-    required this.typeName,
-  });
-
+  required final pulumi.Input<String> typeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cacheBehavior': cacheBehavior,
@@ -34,12 +25,15 @@ class CacheExpirationActionParameters {
     };
   }
 
-  factory CacheExpirationActionParameters.fromMap(Map<String, dynamic> map) {
-    return CacheExpirationActionParameters(
-      cacheBehavior: pulumi.Input.fromValue(map['cacheBehavior']),
-      cacheDuration: (() { final guardedValue = map['cacheDuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cacheType: pulumi.Input.fromValue(map['cacheType']),
-      typeName: pulumi.Input.fromValue(map['typeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cacheBehavior: pulumi.decodeInput(map['cacheBehavior'], (value) => value),
+      cacheDuration: pulumi.decodeOptionalInput(
+        map['cacheDuration'],
+        pulumi.decodeString,
+      ),
+      cacheType: pulumi.decodeInput(map['cacheType'], (value) => value),
+      typeName: pulumi.decodeInput(map['typeName'], pulumi.decodeString),
     );
   }
 }

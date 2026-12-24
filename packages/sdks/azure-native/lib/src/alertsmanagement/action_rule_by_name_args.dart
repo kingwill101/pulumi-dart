@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ActionRuleByName.
 /// {@endtemplate}
 /// {@macro pulumi_alertsmanagement_action_rule_by_name_args_doc}
-class ActionRuleByNameArgs {
+class const ActionRuleByNameArgs({
   /// The name of action rule that needs to be created/updated
-  final pulumi.Input<String?>? actionRuleName;
+  final pulumi.Input<String?>? actionRuleName,
+
   /// Resource location
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// action rule properties
-  final pulumi.Input<dynamic>? properties;
+  final pulumi.Input<dynamic>? properties,
+
   /// Resource group name where the resource is created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Resource tags
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ActionRuleByNameArgs].
-  /// [actionRuleName] The name of action rule that needs to be created/updated
-  /// [location] Resource location
-  /// [properties] action rule properties
-  /// [resourceGroupName] Resource group name where the resource is created.
-  /// [tags] Resource tags
-  const ActionRuleByNameArgs({
-    this.actionRuleName,
-    this.location,
-    this.properties,
-    required this.resourceGroupName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionRuleName': ?actionRuleName,
@@ -42,13 +32,28 @@ class ActionRuleByNameArgs {
     };
   }
 
-  factory ActionRuleByNameArgs.fromMap(Map<String, dynamic> map) {
-    return ActionRuleByNameArgs(
-      actionRuleName: (() { final guardedValue = map['actionRuleName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionRuleName: pulumi.decodeOptionalInput(
+        map['actionRuleName'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

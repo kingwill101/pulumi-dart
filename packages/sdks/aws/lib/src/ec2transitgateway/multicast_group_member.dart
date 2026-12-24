@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'multicast_group_member_args.dart';
 import 'multicast_group_member_state.dart';
 
@@ -126,10 +127,13 @@ import 'multicast_group_member_state.dart';
 class MulticastGroupMember extends pulumi.CustomResource {
   /// The IP address assigned to the transit gateway multicast group.
   late final pulumi.Output<String> groupIpAddress;
+
   /// The group members' network interface ID to register with the transit gateway multicast group.
   late final pulumi.Output<String> networkInterfaceId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The ID of the transit gateway multicast domain.
   late final pulumi.Output<String> transitGatewayMulticastDomainId;
 
@@ -142,15 +146,17 @@ class MulticastGroupMember extends pulumi.CustomResource {
     MulticastGroupMemberArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2transitgateway/multicastGroupMember:MulticastGroupMember',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2transitgateway/multicastGroupMember:MulticastGroupMember',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     groupIpAddress = registerOutput<String>('groupIpAddress');
     networkInterfaceId = registerOutput<String>('networkInterfaceId');
     region = registerOutput<String>('region');
-    transitGatewayMulticastDomainId = registerOutput<String>('transitGatewayMulticastDomainId');
+    transitGatewayMulticastDomainId = registerOutput<String>(
+      'transitGatewayMulticastDomainId',
+    );
   }
 
   /// Gets an existing [MulticastGroupMember] resource's state with the given [name] and [id].
@@ -172,15 +178,17 @@ class MulticastGroupMember extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2transitgateway/multicastGroupMember:MulticastGroupMember',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2transitgateway/multicastGroupMember:MulticastGroupMember',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     groupIpAddress = registerOutput<String>('groupIpAddress');
     networkInterfaceId = registerOutput<String>('networkInterfaceId');
     region = registerOutput<String>('region');
-    transitGatewayMulticastDomainId = registerOutput<String>('transitGatewayMulticastDomainId');
+    transitGatewayMulticastDomainId = registerOutput<String>(
+      'transitGatewayMulticastDomainId',
+    );
   }
 
   /// Creates a typed reference to an existing [MulticastGroupMember] resource.
@@ -195,6 +203,8 @@ class MulticastGroupMember extends pulumi.CustomResource {
     groupIpAddress = registerOutput<String>('groupIpAddress');
     networkInterfaceId = registerOutput<String>('networkInterfaceId');
     region = registerOutput<String>('region');
-    transitGatewayMulticastDomainId = registerOutput<String>('transitGatewayMulticastDomainId');
+    transitGatewayMulticastDomainId = registerOutput<String>(
+      'transitGatewayMulticastDomainId',
+    );
   }
 }

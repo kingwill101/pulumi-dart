@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainFeaturesCapabilitiesFsetId {
+class const DomainFeaturesCapabilitiesFsetId({
   /// Sets the state of the capability to wake from an alarm.
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [DomainFeaturesCapabilitiesFsetId].
-  /// [state] Sets the state of the capability to wake from an alarm.
-  const DomainFeaturesCapabilitiesFsetId({
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': ?state,
-    };
+    return <String, dynamic>{'state': ?state};
   }
 
-  factory DomainFeaturesCapabilitiesFsetId.fromMap(Map<String, dynamic> map) {
-    return DomainFeaturesCapabilitiesFsetId(
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

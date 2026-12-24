@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of the recovery orchestration group action.
-enum RecoveryGroupActionType implements pulumi.PulumiEnum<String> {
+enum RecoveryGroupActionType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   manualAction("ManualAction"),
   customRunbook("CustomRunbook");
 
-  const RecoveryGroupActionType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RecoveryGroupActionType fromValue(String value) {
-    for (final item in RecoveryGroupActionType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RecoveryGroupActionType value: $value');
-  }
+  static RecoveryGroupActionType fromValue(String value) => switch (value) {
+    "ManualAction" => .manualAction,
+    "CustomRunbook" => .customRunbook,
+    _ => throw ArgumentError('Unknown RecoveryGroupActionType value: $value'),
+  };
 }

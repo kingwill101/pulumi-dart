@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The stand-by agent scheme is determined based on historical demand.
-class AutomaticResourcePredictionsProfileResponse {
+class const AutomaticResourcePredictionsProfileResponse({
   /// Determines how the stand-by scheme should be provided.
   /// Expected value is 'Automatic'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// Determines the balance between cost and performance.
-  final pulumi.Input<String?>? predictionPreference;
-
-  /// Creates a new [AutomaticResourcePredictionsProfileResponse].
-  /// [kind] Determines how the stand-by scheme should be provided.
-  /// [predictionPreference] Determines the balance between cost and performance.
-  const AutomaticResourcePredictionsProfileResponse({
-    required this.kind,
-    this.predictionPreference,
-  });
-
+  final pulumi.Input<String?>? predictionPreference,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kind': kind,
@@ -25,10 +18,13 @@ class AutomaticResourcePredictionsProfileResponse {
     };
   }
 
-  factory AutomaticResourcePredictionsProfileResponse.fromMap(Map<String, dynamic> map) {
-    return AutomaticResourcePredictionsProfileResponse(
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      predictionPreference: (() { final guardedValue = map['predictionPreference']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      predictionPreference: pulumi.decodeOptionalInput(
+        map['predictionPreference'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

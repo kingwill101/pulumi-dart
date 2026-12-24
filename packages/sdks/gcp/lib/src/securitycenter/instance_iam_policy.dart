@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_iam_policy_args.dart';
 import 'instance_iam_policy_state.dart';
 
@@ -1815,12 +1816,15 @@ import 'instance_iam_policy_state.dart';
 /// ```
 class InstanceIamPolicy extends pulumi.CustomResource {
   late final pulumi.Output<String> etag;
+
   /// The ID of the instance or a fully qualified identifier for the instance.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> policyData;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The region of the Data Fusion instance.
   late final pulumi.Output<String> region;
 
@@ -1833,11 +1837,11 @@ class InstanceIamPolicy extends pulumi.CustomResource {
     InstanceIamPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/instanceIamPolicy:InstanceIamPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:securitycenter/instanceIamPolicy:InstanceIamPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String>('name');
     policyData = registerOutput<String>('policyData');
@@ -1864,11 +1868,11 @@ class InstanceIamPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/instanceIamPolicy:InstanceIamPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:securitycenter/instanceIamPolicy:InstanceIamPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     etag = registerOutput<String>('etag');
     this.name = registerOutput<String>('name');
     policyData = registerOutput<String>('policyData');
@@ -1886,7 +1890,7 @@ class InstanceIamPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     etag = registerOutput<String>('etag');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     policyData = registerOutput<String>('policyData');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AuthorityUserDefinedAccessUrls {
+class const AuthorityUserDefinedAccessUrls({
   /// A list of URLs where this CertificateAuthority's CA certificate is published that is specified by users.
-  final pulumi.Input<List<String>?>? aiaIssuingCertificateUrls;
+  final pulumi.Input<List<String>?>? aiaIssuingCertificateUrls,
+
   /// A list of URLs where this CertificateAuthority's CRLs are published that is specified by users.
-  final pulumi.Input<List<String>?>? crlAccessUrls;
-
-  /// Creates a new [AuthorityUserDefinedAccessUrls].
-  /// [aiaIssuingCertificateUrls] A list of URLs where this CertificateAuthority's CA certificate is published that is specified by users.
-  /// [crlAccessUrls] A list of URLs where this CertificateAuthority's CRLs are published that is specified by users.
-  const AuthorityUserDefinedAccessUrls({
-    this.aiaIssuingCertificateUrls,
-    this.crlAccessUrls,
-  });
-
+  final pulumi.Input<List<String>?>? crlAccessUrls,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aiaIssuingCertificateUrls': ?aiaIssuingCertificateUrls,
@@ -23,10 +16,16 @@ class AuthorityUserDefinedAccessUrls {
     };
   }
 
-  factory AuthorityUserDefinedAccessUrls.fromMap(Map<String, dynamic> map) {
-    return AuthorityUserDefinedAccessUrls(
-      aiaIssuingCertificateUrls: (() { final guardedValue = map['aiaIssuingCertificateUrls']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      crlAccessUrls: (() { final guardedValue = map['crlAccessUrls']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aiaIssuingCertificateUrls: pulumi.decodeOptionalInput(
+        map['aiaIssuingCertificateUrls'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      crlAccessUrls: pulumi.decodeOptionalInput(
+        map['crlAccessUrls'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

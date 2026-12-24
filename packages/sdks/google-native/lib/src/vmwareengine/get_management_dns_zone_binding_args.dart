@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getManagementDnsZoneBinding.
 /// {@endtemplate}
 /// {@macro pulumi_vmwareengine_v1_get_management_dns_zone_binding_args_doc}
-class GetManagementDnsZoneBindingArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> managementDnsZoneBindingId;
-  final pulumi.Input<String> privateCloudId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetManagementDnsZoneBindingArgs].
-  /// [location] Required.
-  /// [managementDnsZoneBindingId] Required.
-  /// [privateCloudId] Required.
-  /// [project] Optional.
-  const GetManagementDnsZoneBindingArgs({
-    required this.location,
-    required this.managementDnsZoneBindingId,
-    required this.privateCloudId,
-    this.project,
-  });
-
+class const GetManagementDnsZoneBindingArgs({
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> managementDnsZoneBindingId,
+  required final pulumi.Input<String> privateCloudId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -33,12 +21,18 @@ class GetManagementDnsZoneBindingArgs {
     };
   }
 
-  factory GetManagementDnsZoneBindingArgs.fromMap(Map<String, dynamic> map) {
-    return GetManagementDnsZoneBindingArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      managementDnsZoneBindingId: pulumi.Input.fromValue(map['managementDnsZoneBindingId'] as String),
-      privateCloudId: pulumi.Input.fromValue(map['privateCloudId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      managementDnsZoneBindingId: pulumi.decodeInput(
+        map['managementDnsZoneBindingId'],
+        pulumi.decodeString,
+      ),
+      privateCloudId: pulumi.decodeInput(
+        map['privateCloudId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,67 +1,95 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_flow_source_dataset.dart';
 import 'data_flow_source_flowlet.dart';
 import 'data_flow_source_linked_service.dart';
 import 'data_flow_source_rejected_linked_service.dart';
 import 'data_flow_source_schema_linked_service.dart';
 
-class DataFlowSource {
+class const DataFlowSource({
   /// A `dataset` block as defined below.
-  final pulumi.Input<DataFlowSourceDataset?>? dataset;
+  final pulumi.Input<DataFlowSourceDataset?>? dataset,
+
   /// The description for the Data Flow Source.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// A `flowlet` block as defined below.
-  final pulumi.Input<DataFlowSourceFlowlet?>? flowlet;
+  final pulumi.Input<DataFlowSourceFlowlet?>? flowlet,
+
   /// A `linkedService` block as defined below.
-  final pulumi.Input<DataFlowSourceLinkedService?>? linkedService;
+  final pulumi.Input<DataFlowSourceLinkedService?>? linkedService,
+
   /// The name for the Data Flow Source.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// A `rejectedLinkedService` block as defined below.
-  final pulumi.Input<DataFlowSourceRejectedLinkedService?>? rejectedLinkedService;
+  final pulumi.Input<DataFlowSourceRejectedLinkedService?>?
+  rejectedLinkedService,
+
   /// A `schemaLinkedService` block as defined below.
-  final pulumi.Input<DataFlowSourceSchemaLinkedService?>? schemaLinkedService;
-
-  /// Creates a new [DataFlowSource].
-  /// [dataset] A `dataset` block as defined below.
-  /// [description] The description for the Data Flow Source.
-  /// [flowlet] A `flowlet` block as defined below.
-  /// [linkedService] A `linkedService` block as defined below.
-  /// [name] The name for the Data Flow Source.
-  /// [rejectedLinkedService] A `rejectedLinkedService` block as defined below.
-  /// [schemaLinkedService] A `schemaLinkedService` block as defined below.
-  const DataFlowSource({
-    this.dataset,
-    this.description,
-    this.flowlet,
-    this.linkedService,
-    required this.name,
-    this.rejectedLinkedService,
-    this.schemaLinkedService,
-  });
-
+  final pulumi.Input<DataFlowSourceSchemaLinkedService?>? schemaLinkedService,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'dataset': ?pulumi.Input.mapOptionalInputValue<DataFlowSourceDataset, Map<String, dynamic>>(dataset, (value) => value.toMap()),
+      'dataset':
+          ?pulumi.Input.mapOptionalInputValue<
+            DataFlowSourceDataset,
+            Map<String, dynamic>
+          >(dataset, (value) => value.toMap()),
       'description': ?description,
-      'flowlet': ?pulumi.Input.mapOptionalInputValue<DataFlowSourceFlowlet, Map<String, dynamic>>(flowlet, (value) => value.toMap()),
-      'linkedService': ?pulumi.Input.mapOptionalInputValue<DataFlowSourceLinkedService, Map<String, dynamic>>(linkedService, (value) => value.toMap()),
+      'flowlet':
+          ?pulumi.Input.mapOptionalInputValue<
+            DataFlowSourceFlowlet,
+            Map<String, dynamic>
+          >(flowlet, (value) => value.toMap()),
+      'linkedService':
+          ?pulumi.Input.mapOptionalInputValue<
+            DataFlowSourceLinkedService,
+            Map<String, dynamic>
+          >(linkedService, (value) => value.toMap()),
       'name': name,
-      'rejectedLinkedService': ?pulumi.Input.mapOptionalInputValue<DataFlowSourceRejectedLinkedService, Map<String, dynamic>>(rejectedLinkedService, (value) => value.toMap()),
-      'schemaLinkedService': ?pulumi.Input.mapOptionalInputValue<DataFlowSourceSchemaLinkedService, Map<String, dynamic>>(schemaLinkedService, (value) => value.toMap()),
+      'rejectedLinkedService':
+          ?pulumi.Input.mapOptionalInputValue<
+            DataFlowSourceRejectedLinkedService,
+            Map<String, dynamic>
+          >(rejectedLinkedService, (value) => value.toMap()),
+      'schemaLinkedService':
+          ?pulumi.Input.mapOptionalInputValue<
+            DataFlowSourceSchemaLinkedService,
+            Map<String, dynamic>
+          >(schemaLinkedService, (value) => value.toMap()),
     };
   }
 
-  factory DataFlowSource.fromMap(Map<String, dynamic> map) {
-    return DataFlowSource(
-      dataset: (() { final guardedValue = map['dataset']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DataFlowSourceDataset.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      flowlet: (() { final guardedValue = map['flowlet']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DataFlowSourceFlowlet.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      linkedService: (() { final guardedValue = map['linkedService']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DataFlowSourceLinkedService.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      rejectedLinkedService: (() { final guardedValue = map['rejectedLinkedService']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DataFlowSourceRejectedLinkedService.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      schemaLinkedService: (() { final guardedValue = map['schemaLinkedService']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DataFlowSourceSchemaLinkedService.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataset: pulumi.decodeOptionalObjectInput(
+        map['dataset'],
+        DataFlowSourceDataset.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      flowlet: pulumi.decodeOptionalObjectInput(
+        map['flowlet'],
+        DataFlowSourceFlowlet.fromMap,
+      ),
+      linkedService: pulumi.decodeOptionalObjectInput(
+        map['linkedService'],
+        DataFlowSourceLinkedService.fromMap,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      rejectedLinkedService: pulumi.decodeOptionalObjectInput(
+        map['rejectedLinkedService'],
+        DataFlowSourceRejectedLinkedService.fromMap,
+      ),
+      schemaLinkedService: pulumi.decodeOptionalObjectInput(
+        map['schemaLinkedService'],
+        DataFlowSourceSchemaLinkedService.fromMap,
+      ),
     );
   }
 }

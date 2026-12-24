@@ -3,26 +3,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The license information for the API.
-class LicenseResponse {
+class const LicenseResponse({
   /// SPDX license information for the API. The identifier field is mutually
   /// exclusive of the URL field.
-  final pulumi.Input<String?>? identifier;
+  final pulumi.Input<String?>? identifier,
+
   /// Name of the license.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// URL pointing to the license details. The URL field is mutually exclusive of the
   /// identifier field.
-  final pulumi.Input<String?>? url;
-
-  /// Creates a new [LicenseResponse].
-  /// [identifier] SPDX license information for the API. The identifier field is mutually
-  /// [name] Name of the license.
-  /// [url] URL pointing to the license details. The URL field is mutually exclusive of the
-  const LicenseResponse({
-    this.identifier,
-    this.name,
-    this.url,
-  });
-
+  final pulumi.Input<String?>? url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identifier': ?identifier,
@@ -31,11 +23,14 @@ class LicenseResponse {
     };
   }
 
-  factory LicenseResponse.fromMap(Map<String, dynamic> map) {
-    return LicenseResponse(
-      identifier: (() { final guardedValue = map['identifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identifier: pulumi.decodeOptionalInput(
+        map['identifier'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
     );
   }
 }

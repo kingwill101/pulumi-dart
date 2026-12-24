@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getScalingPlan.
 /// {@endtemplate}
 /// {@macro pulumi_desktopvirtualization_get_scaling_plan_args_doc}
-class GetScalingPlanArgs {
+class const GetScalingPlanArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the scaling plan.
-  final pulumi.Input<String> scalingPlanName;
-
-  /// Creates a new [GetScalingPlanArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [scalingPlanName] The name of the scaling plan.
-  const GetScalingPlanArgs({
-    required this.resourceGroupName,
-    required this.scalingPlanName,
-  });
-
+  required final pulumi.Input<String> scalingPlanName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetScalingPlanArgs {
     };
   }
 
-  factory GetScalingPlanArgs.fromMap(Map<String, dynamic> map) {
-    return GetScalingPlanArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      scalingPlanName: pulumi.Input.fromValue(map['scalingPlanName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      scalingPlanName: pulumi.decodeInput(
+        map['scalingPlanName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

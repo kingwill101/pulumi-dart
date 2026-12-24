@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Vault properties.
-class VaultModelPropertiesResponse {
+class const VaultModelPropertiesResponse({
   /// Gets or sets the provisioning state of the vault.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Gets or sets the service resource Id.
-  final pulumi.Input<String> serviceResourceId;
+  required final pulumi.Input<String> serviceResourceId,
+
   /// Gets or sets the type of vault.
-  final pulumi.Input<String?>? vaultType;
-
-  /// Creates a new [VaultModelPropertiesResponse].
-  /// [provisioningState] Gets or sets the provisioning state of the vault.
-  /// [serviceResourceId] Gets or sets the service resource Id.
-  /// [vaultType] Gets or sets the type of vault.
-  const VaultModelPropertiesResponse({
-    required this.provisioningState,
-    required this.serviceResourceId,
-    this.vaultType,
-  });
-
+  final pulumi.Input<String?>? vaultType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'provisioningState': provisioningState,
@@ -29,11 +21,20 @@ class VaultModelPropertiesResponse {
     };
   }
 
-  factory VaultModelPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return VaultModelPropertiesResponse(
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      serviceResourceId: pulumi.Input.fromValue(map['serviceResourceId'] as String),
-      vaultType: (() { final guardedValue = map['vaultType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      serviceResourceId: pulumi.decodeInput(
+        map['serviceResourceId'],
+        pulumi.decodeString,
+      ),
+      vaultType: pulumi.decodeOptionalInput(
+        map['vaultType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The value of a parameter.
-class ParameterValuesValueResponse {
+class const ParameterValuesValueResponse({
   /// The value of the parameter.
-  final pulumi.Input<dynamic>? value;
-
-  /// Creates a new [ParameterValuesValueResponse].
-  /// [value] The value of the parameter.
-  const ParameterValuesValueResponse({
-    this.value,
-  });
-
+  final pulumi.Input<dynamic>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory ParameterValuesValueResponse.fromMap(Map<String, dynamic> map) {
-    return ParameterValuesValueResponse(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptionalInput(map['value'], (value) => value),
     );
   }
 }

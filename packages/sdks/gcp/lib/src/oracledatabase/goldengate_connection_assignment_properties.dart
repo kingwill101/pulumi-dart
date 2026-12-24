@@ -2,23 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GoldengateConnectionAssignmentProperties {
+class const GoldengateConnectionAssignmentProperties({
   /// (Output)
   /// Credential store alias.
-  final pulumi.Input<String?>? alias;
+  final pulumi.Input<String?>? alias,
+
   /// The GoldengateConnection resource to be assigned.
   /// Format:
   /// projects/{project}/locations/{location}/goldengateConnections/{goldengate_connection}
-  final pulumi.Input<String> goldengateConnection;
+  required final pulumi.Input<String> goldengateConnection,
+
   /// The GoldenGateDeployment to assign the connection to.
   /// Format:
   /// projects/{project}/locations/{location}/goldengateDeployments/{goldengate_deployment}
-  final pulumi.Input<String> goldengateDeployment;
+  required final pulumi.Input<String> goldengateDeployment,
+
   /// (Output)
   /// The
   /// [OCID](https://docs.cloud.oracle.com/Content/General/Concepts/identifiers.htm)
   /// of the connection assignment being referenced.
-  final pulumi.Input<String?>? ocid;
+  final pulumi.Input<String?>? ocid,
+
   /// (Output)
   /// The lifecycle state of the connection assignment.
   /// Possible values:
@@ -27,22 +31,8 @@ class GoldengateConnectionAssignmentProperties {
   /// FAILED
   /// UPDATING
   /// DELETING
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [GoldengateConnectionAssignmentProperties].
-  /// [alias] (Output)
-  /// [goldengateConnection] The GoldengateConnection resource to be assigned.
-  /// [goldengateDeployment] The GoldenGateDeployment to assign the connection to.
-  /// [ocid] (Output)
-  /// [state] (Output)
-  const GoldengateConnectionAssignmentProperties({
-    this.alias,
-    required this.goldengateConnection,
-    required this.goldengateDeployment,
-    this.ocid,
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alias': ?alias,
@@ -53,13 +43,19 @@ class GoldengateConnectionAssignmentProperties {
     };
   }
 
-  factory GoldengateConnectionAssignmentProperties.fromMap(Map<String, dynamic> map) {
-    return GoldengateConnectionAssignmentProperties(
-      alias: (() { final guardedValue = map['alias']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      goldengateConnection: pulumi.Input.fromValue(map['goldengateConnection'] as String),
-      goldengateDeployment: pulumi.Input.fromValue(map['goldengateDeployment'] as String),
-      ocid: (() { final guardedValue = map['ocid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alias: pulumi.decodeOptionalInput(map['alias'], pulumi.decodeString),
+      goldengateConnection: pulumi.decodeInput(
+        map['goldengateConnection'],
+        pulumi.decodeString,
+      ),
+      goldengateDeployment: pulumi.decodeInput(
+        map['goldengateDeployment'],
+        pulumi.decodeString,
+      ),
+      ocid: pulumi.decodeOptionalInput(map['ocid'], pulumi.decodeString),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

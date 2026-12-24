@@ -1,23 +1,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of resource for which this commitment applies. Possible values are VCPU, MEMORY, LOCAL_SSD, and ACCELERATOR.
-enum ResourceCommitmentTypeComputeBeta implements pulumi.PulumiEnum<String> {
+enum ResourceCommitmentTypeComputeBeta(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   accelerator("ACCELERATOR"),
   localSsd("LOCAL_SSD"),
   memory("MEMORY"),
   unspecified("UNSPECIFIED"),
   vcpu("VCPU");
 
-  const ResourceCommitmentTypeComputeBeta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ResourceCommitmentTypeComputeBeta fromValue(String value) {
-    for (final item in ResourceCommitmentTypeComputeBeta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ResourceCommitmentTypeComputeBeta value: $value');
-  }
+  static ResourceCommitmentTypeComputeBeta fromValue(String value) =>
+      switch (value) {
+        "ACCELERATOR" => .accelerator,
+        "LOCAL_SSD" => .localSsd,
+        "MEMORY" => .memory,
+        "UNSPECIFIED" => .unspecified,
+        "VCPU" => .vcpu,
+        _ => throw ArgumentError(
+          'Unknown ResourceCommitmentTypeComputeBeta value: $value',
+        ),
+      };
 }

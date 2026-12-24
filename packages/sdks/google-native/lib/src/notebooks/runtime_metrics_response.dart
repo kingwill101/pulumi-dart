@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains runtime daemon metrics, such as OS and kernels and sessions stats.
-class RuntimeMetricsResponse {
+class const RuntimeMetricsResponse({
   /// The system metrics.
-  final pulumi.Input<Map<String, String>> systemMetrics;
-
-  /// Creates a new [RuntimeMetricsResponse].
-  /// [systemMetrics] The system metrics.
-  const RuntimeMetricsResponse({
-    required this.systemMetrics,
-  });
-
+  required final pulumi.Input<Map<String, String>> systemMetrics,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'systemMetrics': systemMetrics,
-    };
+    return <String, dynamic>{'systemMetrics': systemMetrics};
   }
 
-  factory RuntimeMetricsResponse.fromMap(Map<String, dynamic> map) {
-    return RuntimeMetricsResponse(
-      systemMetrics: pulumi.Input.fromValue((map['systemMetrics'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      systemMetrics: pulumi.decodeInput(
+        map['systemMetrics'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

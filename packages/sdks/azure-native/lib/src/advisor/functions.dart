@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_assessment_args.dart';
 import 'get_assessment_result.dart';
 import 'get_suppression_args.dart';
@@ -28,11 +29,13 @@ pulumi.Output<GetAssessmentResult> getAssessmentOutput(
   GetAssessmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:advisor:getAssessment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssessmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:advisor:getAssessment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssessmentResult.fromMap);
 }
 
 /// Obtains the details of a suppression.
@@ -59,9 +62,11 @@ pulumi.Output<GetSuppressionResult> getSuppressionOutput(
   GetSuppressionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:advisor:getSuppression',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSuppressionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:advisor:getSuppression',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSuppressionResult.fromMap);
 }

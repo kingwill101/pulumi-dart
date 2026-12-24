@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// FileShareSnapshot properties
-class FileShareSnapshotPropertiesResponse {
+class const FileShareSnapshotPropertiesResponse({
   /// The initiator of the FileShareSnapshot. This is a user-defined value.
-  final pulumi.Input<String?>? initiatorId;
+  final pulumi.Input<String?>? initiatorId,
+
   /// The metadata
-  final pulumi.Input<Map<String, String>?>? metadata;
+  final pulumi.Input<Map<String, String>?>? metadata,
+
   /// The FileShareSnapshot time in UTC in string representation
-  final pulumi.Input<String> snapshotTime;
-
-  /// Creates a new [FileShareSnapshotPropertiesResponse].
-  /// [initiatorId] The initiator of the FileShareSnapshot. This is a user-defined value.
-  /// [metadata] The metadata
-  /// [snapshotTime] The FileShareSnapshot time in UTC in string representation
-  const FileShareSnapshotPropertiesResponse({
-    this.initiatorId,
-    this.metadata,
-    required this.snapshotTime,
-  });
-
+  required final pulumi.Input<String> snapshotTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'initiatorId': ?initiatorId,
@@ -29,11 +21,20 @@ class FileShareSnapshotPropertiesResponse {
     };
   }
 
-  factory FileShareSnapshotPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return FileShareSnapshotPropertiesResponse(
-      initiatorId: (() { final guardedValue = map['initiatorId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      snapshotTime: pulumi.Input.fromValue(map['snapshotTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      initiatorId: pulumi.decodeOptionalInput(
+        map['initiatorId'],
+        pulumi.decodeString,
+      ),
+      metadata: pulumi.decodeOptionalInput(
+        map['metadata'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      snapshotTime: pulumi.decodeInput(
+        map['snapshotTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreMemoryStrategyConfigurationExtraction {
+class const AgentcoreMemoryStrategyConfigurationExtraction({
   /// Additional text to append to the model prompt for extraction processing.
-  final pulumi.Input<String> appendToPrompt;
+  required final pulumi.Input<String> appendToPrompt,
+
   /// ID of the foundation model to use for extraction processing.
-  final pulumi.Input<String> modelId;
-
-  /// Creates a new [AgentcoreMemoryStrategyConfigurationExtraction].
-  /// [appendToPrompt] Additional text to append to the model prompt for extraction processing.
-  /// [modelId] ID of the foundation model to use for extraction processing.
-  const AgentcoreMemoryStrategyConfigurationExtraction({
-    required this.appendToPrompt,
-    required this.modelId,
-  });
-
+  required final pulumi.Input<String> modelId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appendToPrompt': appendToPrompt,
@@ -23,10 +16,13 @@ class AgentcoreMemoryStrategyConfigurationExtraction {
     };
   }
 
-  factory AgentcoreMemoryStrategyConfigurationExtraction.fromMap(Map<String, dynamic> map) {
-    return AgentcoreMemoryStrategyConfigurationExtraction(
-      appendToPrompt: pulumi.Input.fromValue(map['appendToPrompt'] as String),
-      modelId: pulumi.Input.fromValue(map['modelId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appendToPrompt: pulumi.decodeInput(
+        map['appendToPrompt'],
+        pulumi.decodeString,
+      ),
+      modelId: pulumi.decodeInput(map['modelId'], pulumi.decodeString),
     );
   }
 }

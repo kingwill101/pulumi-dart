@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTarget.
 /// {@endtemplate}
 /// {@macro pulumi_clouddeploy_v1_get_target_args_doc}
-class GetTargetArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> targetId;
-
-  /// Creates a new [GetTargetArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [targetId] Required.
-  const GetTargetArgs({
-    required this.location,
-    this.project,
-    required this.targetId,
-  });
-
+class const GetTargetArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> targetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetTargetArgs {
     };
   }
 
-  factory GetTargetArgs.fromMap(Map<String, dynamic> map) {
-    return GetTargetArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetId: pulumi.Input.fromValue(map['targetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      targetId: pulumi.decodeInput(map['targetId'], pulumi.decodeString),
     );
   }
 }

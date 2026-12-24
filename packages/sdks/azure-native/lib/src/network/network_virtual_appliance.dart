@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'delegation_properties_response.dart';
 import 'internet_ingress_public_ips_properties_response.dart';
 import 'managed_service_identity_response.dart';
@@ -225,55 +226,90 @@ import 'virtual_appliance_sku_properties_response.dart';
 /// ```
 class NetworkVirtualAppliance extends pulumi.CustomResource {
   /// Details required for Additional Network Interface.
-  late final pulumi.Output<List<VirtualApplianceAdditionalNicPropertiesResponse>?> additionalNics;
+  late final pulumi.Output<
+    List<VirtualApplianceAdditionalNicPropertiesResponse>?
+  >
+  additionalNics;
+
   /// Address Prefix.
   late final pulumi.Output<String> addressPrefix;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// BootStrapConfigurationBlobs storage URLs.
   late final pulumi.Output<List<String>?> bootStrapConfigurationBlobs;
+
   /// CloudInitConfiguration string in plain text.
   late final pulumi.Output<String?> cloudInitConfiguration;
+
   /// CloudInitConfigurationBlob storage URLs.
   late final pulumi.Output<List<String>?> cloudInitConfigurationBlobs;
+
   /// The delegation for the Virtual Appliance
   late final pulumi.Output<DelegationPropertiesResponse?> delegation;
+
   /// The deployment type. PartnerManaged for the SaaS NVA
   late final pulumi.Output<String> deploymentType;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// The service principal that has read access to cloud-init and config blob.
   late final pulumi.Output<ManagedServiceIdentityResponse?> identity;
+
   /// List of references to InboundSecurityRules.
   late final pulumi.Output<List<SubResourceResponse>> inboundSecurityRules;
+
   /// List of Resource Uri of Public IPs for Internet Ingress Scenario.
-  late final pulumi.Output<List<InternetIngressPublicIpsPropertiesResponse>?> internetIngressPublicIps;
+  late final pulumi.Output<List<InternetIngressPublicIpsPropertiesResponse>?>
+  internetIngressPublicIps;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Network Profile containing configurations for Public and Private NIC.
-  late final pulumi.Output<NetworkVirtualAppliancePropertiesFormatResponseNetworkProfile?> networkProfile;
+  late final pulumi.Output<
+    NetworkVirtualAppliancePropertiesFormatResponseNetworkProfile?
+  >
+  networkProfile;
+
   /// Network Virtual Appliance SKU.
   late final pulumi.Output<VirtualApplianceSkuPropertiesResponse?> nvaSku;
+
   /// The delegation for the Virtual Appliance
-  late final pulumi.Output<PartnerManagedResourcePropertiesResponse?> partnerManagedResource;
+  late final pulumi.Output<PartnerManagedResourcePropertiesResponse?>
+  partnerManagedResource;
+
   /// The provisioning state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Public key for SSH login.
   late final pulumi.Output<String?> sshPublicKey;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
+
   /// VirtualAppliance ASN. Microsoft private, public and IANA reserved ASN are not supported.
   late final pulumi.Output<double?> virtualApplianceAsn;
+
   /// List of references to VirtualApplianceConnections.
-  late final pulumi.Output<List<SubResourceResponse>> virtualApplianceConnections;
+  late final pulumi.Output<List<SubResourceResponse>>
+  virtualApplianceConnections;
+
   /// List of Virtual Appliance Network Interfaces.
-  late final pulumi.Output<List<VirtualApplianceNicPropertiesResponse>> virtualApplianceNics;
+  late final pulumi.Output<List<VirtualApplianceNicPropertiesResponse>>
+  virtualApplianceNics;
+
   /// List of references to VirtualApplianceSite.
   late final pulumi.Output<List<SubResourceResponse>> virtualApplianceSites;
+
   /// The Virtual Hub where Network Virtual Appliance is being deployed.
   late final pulumi.Output<SubResourceResponse?> virtualHub;
 
@@ -286,37 +322,142 @@ class NetworkVirtualAppliance extends pulumi.CustomResource {
     NetworkVirtualApplianceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:NetworkVirtualAppliance',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalNics = registerOutput<List<VirtualApplianceAdditionalNicPropertiesResponse>?>('additionalNics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualApplianceAdditionalNicPropertiesResponse>(guardedValue, (value) => VirtualApplianceAdditionalNicPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure-native:network:NetworkVirtualAppliance',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalNics =
+        registerOutput<List<VirtualApplianceAdditionalNicPropertiesResponse>?>(
+          'additionalNics',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualApplianceAdditionalNicPropertiesResponse.fromMap,
+            ),
+          ),
+        );
     addressPrefix = registerOutput<String>('addressPrefix');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    bootStrapConfigurationBlobs = registerOutput<List<String>?>('bootStrapConfigurationBlobs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    bootStrapConfigurationBlobs = registerOutput<List<String>?>(
+      'bootStrapConfigurationBlobs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cloudInitConfiguration = registerOutput<String?>('cloudInitConfiguration');
-    cloudInitConfigurationBlobs = registerOutput<List<String>?>('cloudInitConfigurationBlobs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    delegation = registerOutput<DelegationPropertiesResponse?>('delegation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DelegationPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cloudInitConfigurationBlobs = registerOutput<List<String>?>(
+      'cloudInitConfigurationBlobs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    delegation = registerOutput<DelegationPropertiesResponse?>(
+      'delegation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DelegationPropertiesResponse.fromMap,
+      ),
+    );
     deploymentType = registerOutput<String>('deploymentType');
     etag = registerOutput<String>('etag');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inboundSecurityRules = registerOutput<List<SubResourceResponse>>('inboundSecurityRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    internetIngressPublicIps = registerOutput<List<InternetIngressPublicIpsPropertiesResponse>?>('internetIngressPublicIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InternetIngressPublicIpsPropertiesResponse>(guardedValue, (value) => InternetIngressPublicIpsPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
+    inboundSecurityRules = registerOutput<List<SubResourceResponse>>(
+      'inboundSecurityRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    internetIngressPublicIps =
+        registerOutput<List<InternetIngressPublicIpsPropertiesResponse>?>(
+          'internetIngressPublicIps',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InternetIngressPublicIpsPropertiesResponse.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NetworkVirtualAppliancePropertiesFormatResponseNetworkProfile?>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkVirtualAppliancePropertiesFormatResponseNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nvaSku = registerOutput<VirtualApplianceSkuPropertiesResponse?>('nvaSku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualApplianceSkuPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    partnerManagedResource = registerOutput<PartnerManagedResourcePropertiesResponse?>('partnerManagedResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PartnerManagedResourcePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    networkProfile =
+        registerOutput<
+          NetworkVirtualAppliancePropertiesFormatResponseNetworkProfile?
+        >(
+          'networkProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NetworkVirtualAppliancePropertiesFormatResponseNetworkProfile
+                .fromMap,
+          ),
+        );
+    nvaSku = registerOutput<VirtualApplianceSkuPropertiesResponse?>(
+      'nvaSku',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualApplianceSkuPropertiesResponse.fromMap,
+      ),
+    );
+    partnerManagedResource =
+        registerOutput<PartnerManagedResourcePropertiesResponse?>(
+          'partnerManagedResource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PartnerManagedResourcePropertiesResponse.fromMap,
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     sshPublicKey = registerOutput<String?>('sshPublicKey');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     virtualApplianceAsn = registerOutput<double?>('virtualApplianceAsn');
-    virtualApplianceConnections = registerOutput<List<SubResourceResponse>>('virtualApplianceConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    virtualApplianceNics = registerOutput<List<VirtualApplianceNicPropertiesResponse>>('virtualApplianceNics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualApplianceNicPropertiesResponse>(guardedValue, (value) => VirtualApplianceNicPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    virtualApplianceSites = registerOutput<List<SubResourceResponse>>('virtualApplianceSites', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    virtualHub = registerOutput<SubResourceResponse?>('virtualHub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualApplianceConnections = registerOutput<List<SubResourceResponse>>(
+      'virtualApplianceConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    virtualApplianceNics =
+        registerOutput<List<VirtualApplianceNicPropertiesResponse>>(
+          'virtualApplianceNics',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualApplianceNicPropertiesResponse.fromMap,
+            ),
+          ),
+        );
+    virtualApplianceSites = registerOutput<List<SubResourceResponse>>(
+      'virtualApplianceSites',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    virtualHub = registerOutput<SubResourceResponse?>(
+      'virtualHub',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [NetworkVirtualAppliance] resource.
@@ -328,31 +469,136 @@ class NetworkVirtualAppliance extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalNics = registerOutput<List<VirtualApplianceAdditionalNicPropertiesResponse>?>('additionalNics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualApplianceAdditionalNicPropertiesResponse>(guardedValue, (value) => VirtualApplianceAdditionalNicPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    additionalNics =
+        registerOutput<List<VirtualApplianceAdditionalNicPropertiesResponse>?>(
+          'additionalNics',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualApplianceAdditionalNicPropertiesResponse.fromMap,
+            ),
+          ),
+        );
     addressPrefix = registerOutput<String>('addressPrefix');
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    bootStrapConfigurationBlobs = registerOutput<List<String>?>('bootStrapConfigurationBlobs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    bootStrapConfigurationBlobs = registerOutput<List<String>?>(
+      'bootStrapConfigurationBlobs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cloudInitConfiguration = registerOutput<String?>('cloudInitConfiguration');
-    cloudInitConfigurationBlobs = registerOutput<List<String>?>('cloudInitConfigurationBlobs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    delegation = registerOutput<DelegationPropertiesResponse?>('delegation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DelegationPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cloudInitConfigurationBlobs = registerOutput<List<String>?>(
+      'cloudInitConfigurationBlobs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    delegation = registerOutput<DelegationPropertiesResponse?>(
+      'delegation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DelegationPropertiesResponse.fromMap,
+      ),
+    );
     deploymentType = registerOutput<String>('deploymentType');
     etag = registerOutput<String>('etag');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    inboundSecurityRules = registerOutput<List<SubResourceResponse>>('inboundSecurityRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    internetIngressPublicIps = registerOutput<List<InternetIngressPublicIpsPropertiesResponse>?>('internetIngressPublicIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InternetIngressPublicIpsPropertiesResponse>(guardedValue, (value) => InternetIngressPublicIpsPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
+    inboundSecurityRules = registerOutput<List<SubResourceResponse>>(
+      'inboundSecurityRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    internetIngressPublicIps =
+        registerOutput<List<InternetIngressPublicIpsPropertiesResponse>?>(
+          'internetIngressPublicIps',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              InternetIngressPublicIpsPropertiesResponse.fromMap,
+            ),
+          ),
+        );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    networkProfile = registerOutput<NetworkVirtualAppliancePropertiesFormatResponseNetworkProfile?>('networkProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NetworkVirtualAppliancePropertiesFormatResponseNetworkProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    nvaSku = registerOutput<VirtualApplianceSkuPropertiesResponse?>('nvaSku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualApplianceSkuPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    partnerManagedResource = registerOutput<PartnerManagedResourcePropertiesResponse?>('partnerManagedResource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PartnerManagedResourcePropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    networkProfile =
+        registerOutput<
+          NetworkVirtualAppliancePropertiesFormatResponseNetworkProfile?
+        >(
+          'networkProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            NetworkVirtualAppliancePropertiesFormatResponseNetworkProfile
+                .fromMap,
+          ),
+        );
+    nvaSku = registerOutput<VirtualApplianceSkuPropertiesResponse?>(
+      'nvaSku',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        VirtualApplianceSkuPropertiesResponse.fromMap,
+      ),
+    );
+    partnerManagedResource =
+        registerOutput<PartnerManagedResourcePropertiesResponse?>(
+          'partnerManagedResource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PartnerManagedResourcePropertiesResponse.fromMap,
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     sshPublicKey = registerOutput<String?>('sshPublicKey');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     virtualApplianceAsn = registerOutput<double?>('virtualApplianceAsn');
-    virtualApplianceConnections = registerOutput<List<SubResourceResponse>>('virtualApplianceConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    virtualApplianceNics = registerOutput<List<VirtualApplianceNicPropertiesResponse>>('virtualApplianceNics', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VirtualApplianceNicPropertiesResponse>(guardedValue, (value) => VirtualApplianceNicPropertiesResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    virtualApplianceSites = registerOutput<List<SubResourceResponse>>('virtualApplianceSites', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    virtualHub = registerOutput<SubResourceResponse?>('virtualHub', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualApplianceConnections = registerOutput<List<SubResourceResponse>>(
+      'virtualApplianceConnections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    virtualApplianceNics =
+        registerOutput<List<VirtualApplianceNicPropertiesResponse>>(
+          'virtualApplianceNics',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VirtualApplianceNicPropertiesResponse.fromMap,
+            ),
+          ),
+        );
+    virtualApplianceSites = registerOutput<List<SubResourceResponse>>(
+      'virtualApplianceSites',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    virtualHub = registerOutput<SubResourceResponse?>(
+      'virtualHub',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SubResourceResponse.fromMap),
+    );
   }
 }

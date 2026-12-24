@@ -2,36 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRoleDefinitionPermission {
+class const GetRoleDefinitionPermission({
   /// A list of actions supported by this role.
-  final pulumi.Input<List<String>> actions;
+  required final pulumi.Input<List<String>> actions,
+
   /// The conditions on this role definition, which limits the resources it can be assigned to.
-  final pulumi.Input<String> condition;
+  required final pulumi.Input<String> condition,
+
   /// The version of the condition.
-  final pulumi.Input<String> conditionVersion;
+  required final pulumi.Input<String> conditionVersion,
+
   /// A list of data actions allowed by this role.
-  final pulumi.Input<List<String>?>? dataActions;
+  final pulumi.Input<List<String>?>? dataActions,
+
   /// A list of actions which are denied by this role.
-  final pulumi.Input<List<String>> notActions;
+  required final pulumi.Input<List<String>> notActions,
+
   /// A list of data actions which are denied by this role.
-  final pulumi.Input<List<String>?>? notDataActions;
-
-  /// Creates a new [GetRoleDefinitionPermission].
-  /// [actions] A list of actions supported by this role.
-  /// [condition] The conditions on this role definition, which limits the resources it can be assigned to.
-  /// [conditionVersion] The version of the condition.
-  /// [dataActions] A list of data actions allowed by this role.
-  /// [notActions] A list of actions which are denied by this role.
-  /// [notDataActions] A list of data actions which are denied by this role.
-  const GetRoleDefinitionPermission({
-    required this.actions,
-    required this.condition,
-    required this.conditionVersion,
-    this.dataActions,
-    required this.notActions,
-    this.notDataActions,
-  });
-
+  final pulumi.Input<List<String>?>? notDataActions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actions': actions,
@@ -43,14 +32,29 @@ class GetRoleDefinitionPermission {
     };
   }
 
-  factory GetRoleDefinitionPermission.fromMap(Map<String, dynamic> map) {
-    return GetRoleDefinitionPermission(
-      actions: pulumi.Input.fromValue((map['actions'] as List).cast<String>()),
-      condition: pulumi.Input.fromValue(map['condition'] as String),
-      conditionVersion: pulumi.Input.fromValue(map['conditionVersion'] as String),
-      dataActions: (() { final guardedValue = map['dataActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      notActions: pulumi.Input.fromValue((map['notActions'] as List).cast<String>()),
-      notDataActions: (() { final guardedValue = map['notDataActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actions: pulumi.decodeInput(
+        map['actions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      condition: pulumi.decodeInput(map['condition'], pulumi.decodeString),
+      conditionVersion: pulumi.decodeInput(
+        map['conditionVersion'],
+        pulumi.decodeString,
+      ),
+      dataActions: pulumi.decodeOptionalInput(
+        map['dataActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      notActions: pulumi.decodeInput(
+        map['notActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      notDataActions: pulumi.decodeOptionalInput(
+        map['notDataActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

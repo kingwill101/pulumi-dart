@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getLeakedCredentialCheckRule.
-class GetLeakedCredentialCheckRuleResult {
+class const GetLeakedCredentialCheckRuleResult({
   /// Defines the unique ID for this custom detection.
-  final String? detectionId;
+  final String? detectionId,
+
   /// Defines the unique ID for this custom detection.
-  final String? id;
+  final String? id,
+
   /// Defines ehe ruleset expression to use in matching the password in a request.
-  final String? password;
+  final String? password,
+
   /// Defines the ruleset expression to use in matching the username in a request.
-  final String? username;
+  final String? username,
+
   /// Defines an identifier.
-  final String? zoneId;
-
-  /// Creates a new [GetLeakedCredentialCheckRuleResult].
-  /// [detectionId] Defines the unique ID for this custom detection.
-  /// [id] Defines the unique ID for this custom detection.
-  /// [password] Defines ehe ruleset expression to use in matching the password in a request.
-  /// [username] Defines the ruleset expression to use in matching the username in a request.
-  /// [zoneId] Defines an identifier.
-  const GetLeakedCredentialCheckRuleResult({
-    this.detectionId,
-    this.id,
-    this.password,
-    this.username,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'detectionId': ?detectionId,
@@ -38,13 +29,16 @@ class GetLeakedCredentialCheckRuleResult {
     };
   }
 
-  factory GetLeakedCredentialCheckRuleResult.fromMap(Map<String, dynamic> map) {
-    return GetLeakedCredentialCheckRuleResult(
-      detectionId: (() { final guardedValue = map['detectionId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      detectionId: pulumi.decodeOptional(
+        map['detectionId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      password: pulumi.decodeOptional(map['password'], pulumi.decodeString),
+      username: pulumi.decodeOptional(map['username'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

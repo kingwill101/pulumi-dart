@@ -6,24 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for terraformConfig.
 /// {@endtemplate}
 /// {@macro pulumi_providers_terraform_config_args_doc}
-class TerraformConfigArgs {
-  final pulumi.Input<pulumi.ProviderResource> self;
-
-  /// Creates a new [TerraformConfigArgs].
-  /// [self] Required.
-  const TerraformConfigArgs({
-    required this.self,
-  });
-
+class const TerraformConfigArgs({
+  required final pulumi.Input<pulumi.ProviderResource> self,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      '__self__': self,
-    };
+    return <String, dynamic>{'__self__': self};
   }
 
-  factory TerraformConfigArgs.fromMap(Map<String, dynamic> map) {
-    return TerraformConfigArgs(
-      self: pulumi.Input.fromValue(map['__self__'] as pulumi.ProviderResource),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      self: pulumi.decodeInput(
+        map['__self__'],
+        (value) => value as pulumi.ProviderResource,
+      ),
     );
   }
 }

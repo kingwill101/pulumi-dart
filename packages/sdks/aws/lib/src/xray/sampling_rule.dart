@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sampling_rule_args.dart';
 import 'sampling_rule_state.dart';
 
@@ -221,34 +222,49 @@ import 'sampling_rule_state.dart';
 class SamplingRule extends pulumi.CustomResource {
   /// ARN of the sampling rule.
   late final pulumi.Output<String> arn;
+
   /// Matches attributes derived from the request.
   late final pulumi.Output<Map<String, String>?> attributes;
+
   /// Percentage of matching requests to instrument, after the reservoir is exhausted.
   late final pulumi.Output<double> fixedRate;
+
   /// Matches the hostname from a request URL.
   late final pulumi.Output<String> host;
+
   /// Matches the HTTP method of a request.
   late final pulumi.Output<String> httpMethod;
+
   /// Priority of the sampling rule.
   late final pulumi.Output<int> priority;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Fixed number of matching requests to instrument per second, prior to applying the fixed rate. The reservoir is not used directly by services, but applies to all services using the rule collectively.
   late final pulumi.Output<int> reservoirSize;
+
   /// Matches the ARN of the AWS resource on which the service runs.
   late final pulumi.Output<String> resourceArn;
+
   /// Name of the sampling rule.
   late final pulumi.Output<String?> ruleName;
+
   /// Matches the `name` that the service uses to identify itself in segments.
   late final pulumi.Output<String> serviceName;
+
   /// Matches the `origin` that the service uses to identify its type in segments.
   late final pulumi.Output<String> serviceType;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Matches the path from a request URL.
   late final pulumi.Output<String> urlPath;
+
   /// Version of the sampling rule format (`1` )
   late final pulumi.Output<int> version;
 
@@ -261,13 +277,19 @@ class SamplingRule extends pulumi.CustomResource {
     SamplingRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:xray/samplingRule:SamplingRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:xray/samplingRule:SamplingRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    attributes = registerOutput<Map<String, String>?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    attributes = registerOutput<Map<String, String>?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     fixedRate = registerOutput<double>('fixedRate');
     host = registerOutput<String>('host');
     httpMethod = registerOutput<String>('httpMethod');
@@ -278,8 +300,20 @@ class SamplingRule extends pulumi.CustomResource {
     ruleName = registerOutput<String?>('ruleName');
     serviceName = registerOutput<String>('serviceName');
     serviceType = registerOutput<String>('serviceType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     urlPath = registerOutput<String>('urlPath');
     version = registerOutput<int>('version');
   }
@@ -303,13 +337,19 @@ class SamplingRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:xray/samplingRule:SamplingRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:xray/samplingRule:SamplingRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    attributes = registerOutput<Map<String, String>?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    attributes = registerOutput<Map<String, String>?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     fixedRate = registerOutput<double>('fixedRate');
     host = registerOutput<String>('host');
     httpMethod = registerOutput<String>('httpMethod');
@@ -320,8 +360,20 @@ class SamplingRule extends pulumi.CustomResource {
     ruleName = registerOutput<String?>('ruleName');
     serviceName = registerOutput<String>('serviceName');
     serviceType = registerOutput<String>('serviceType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     urlPath = registerOutput<String>('urlPath');
     version = registerOutput<int>('version');
   }
@@ -336,7 +388,13 @@ class SamplingRule extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    attributes = registerOutput<Map<String, String>?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    attributes = registerOutput<Map<String, String>?>(
+      'attributes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     fixedRate = registerOutput<double>('fixedRate');
     host = registerOutput<String>('host');
     httpMethod = registerOutput<String>('httpMethod');
@@ -347,8 +405,20 @@ class SamplingRule extends pulumi.CustomResource {
     ruleName = registerOutput<String?>('ruleName');
     serviceName = registerOutput<String>('serviceName');
     serviceType = registerOutput<String>('serviceType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     urlPath = registerOutput<String>('urlPath');
     version = registerOutput<int>('version');
   }

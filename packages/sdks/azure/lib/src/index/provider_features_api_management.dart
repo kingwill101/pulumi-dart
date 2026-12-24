@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ProviderFeaturesApiManagement {
-  final pulumi.Input<bool?>? purgeSoftDeleteOnDestroy;
-  final pulumi.Input<bool?>? recoverSoftDeleted;
-
-  /// Creates a new [ProviderFeaturesApiManagement].
-  /// [purgeSoftDeleteOnDestroy] Optional.
-  /// [recoverSoftDeleted] Optional.
-  const ProviderFeaturesApiManagement({
-    this.purgeSoftDeleteOnDestroy,
-    this.recoverSoftDeleted,
-  });
-
+class const ProviderFeaturesApiManagement({
+  final pulumi.Input<bool?>? purgeSoftDeleteOnDestroy,
+  final pulumi.Input<bool?>? recoverSoftDeleted,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'purgeSoftDeleteOnDestroy': ?purgeSoftDeleteOnDestroy,
@@ -21,10 +13,16 @@ class ProviderFeaturesApiManagement {
     };
   }
 
-  factory ProviderFeaturesApiManagement.fromMap(Map<String, dynamic> map) {
-    return ProviderFeaturesApiManagement(
-      purgeSoftDeleteOnDestroy: (() { final guardedValue = map['purgeSoftDeleteOnDestroy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      recoverSoftDeleted: (() { final guardedValue = map['recoverSoftDeleted']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      purgeSoftDeleteOnDestroy: pulumi.decodeOptionalInput(
+        map['purgeSoftDeleteOnDestroy'],
+        pulumi.decodeBool,
+      ),
+      recoverSoftDeleted: pulumi.decodeOptionalInput(
+        map['recoverSoftDeleted'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

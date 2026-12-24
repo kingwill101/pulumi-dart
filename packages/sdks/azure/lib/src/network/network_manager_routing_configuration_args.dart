@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NetworkManagerRoutingConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_network_network_manager_routing_configuration_network_manager_routing_configuration_args_doc}
-class NetworkManagerRoutingConfigurationArgs {
+class const NetworkManagerRoutingConfigurationArgs({
   /// The description of the Network Manager Routing Configuration.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The name which should be used for this Network Manager Routing Configuration. Changing this forces a new Network Manager Routing Configuration to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the Network Manager. Changing this forces a new Network Manager Routing Configuration to be created.
-  final pulumi.Input<String> networkManagerId;
+  required final pulumi.Input<String> networkManagerId,
+
   /// The route table usage mode for the Network Manager Routing Configuration. Possible values are `ManagedOnly` and `UseExisting`. Defaults to `ManagedOnly`.
-  final pulumi.Input<String?>? routeTableUsageMode;
-
-  /// Creates a new [NetworkManagerRoutingConfigurationArgs].
-  /// [description] The description of the Network Manager Routing Configuration.
-  /// [name] The name which should be used for this Network Manager Routing Configuration. Changing this forces a new Network Manager Routing Configuration to be created.
-  /// [networkManagerId] The ID of the Network Manager. Changing this forces a new Network Manager Routing Configuration to be created.
-  /// [routeTableUsageMode] The route table usage mode for the Network Manager Routing Configuration. Possible values are `ManagedOnly` and `UseExisting`. Defaults to `ManagedOnly`.
-  const NetworkManagerRoutingConfigurationArgs({
-    this.description,
-    this.name,
-    required this.networkManagerId,
-    this.routeTableUsageMode,
-  });
-
+  final pulumi.Input<String?>? routeTableUsageMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -37,12 +28,21 @@ class NetworkManagerRoutingConfigurationArgs {
     };
   }
 
-  factory NetworkManagerRoutingConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return NetworkManagerRoutingConfigurationArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkManagerId: pulumi.Input.fromValue(map['networkManagerId'] as String),
-      routeTableUsageMode: (() { final guardedValue = map['routeTableUsageMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      networkManagerId: pulumi.decodeInput(
+        map['networkManagerId'],
+        pulumi.decodeString,
+      ),
+      routeTableUsageMode: pulumi.decodeOptionalInput(
+        map['routeTableUsageMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeatureSubset {
+class const FeatureSubset({
   /// [Required] The list of features to include.
-  final pulumi.Input<List<String>> features;
+  required final pulumi.Input<List<String>> features,
+
   /// Expected value is 'FeatureSubset'.
-  final pulumi.Input<String> filterType;
-
-  /// Creates a new [FeatureSubset].
-  /// [features] [Required] The list of features to include.
-  /// [filterType] Expected value is 'FeatureSubset'.
-  const FeatureSubset({
-    required this.features,
-    required this.filterType,
-  });
-
+  required final pulumi.Input<String> filterType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'features': features,
-      'filterType': filterType,
-    };
+    return <String, dynamic>{'features': features, 'filterType': filterType};
   }
 
-  factory FeatureSubset.fromMap(Map<String, dynamic> map) {
-    return FeatureSubset(
-      features: pulumi.Input.fromValue((map['features'] as List).cast<String>()),
-      filterType: pulumi.Input.fromValue(map['filterType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      features: pulumi.decodeInput(
+        map['features'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      filterType: pulumi.decodeInput(map['filterType'], pulumi.decodeString),
     );
   }
 }

@@ -1,34 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'private_link_service_connection_state.dart';
 
 /// The Private Endpoint Connection resource.
-class PrivateEndpointConnection {
+class const PrivateEndpointConnection({
   /// Array of group IDs.
-  final pulumi.Input<List<String>?>? groupIds;
+  final pulumi.Input<List<String>?>? groupIds,
+
   /// A collection of information about the state of the connection between service consumer and provider.
-  final pulumi.Input<PrivateLinkServiceConnectionState> privateLinkServiceConnectionState;
-
-  /// Creates a new [PrivateEndpointConnection].
-  /// [groupIds] Array of group IDs.
-  /// [privateLinkServiceConnectionState] A collection of information about the state of the connection between service consumer and provider.
-  const PrivateEndpointConnection({
-    this.groupIds,
-    required this.privateLinkServiceConnectionState,
-  });
-
+  required final pulumi.Input<PrivateLinkServiceConnectionState>
+  privateLinkServiceConnectionState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'groupIds': ?groupIds,
-      'privateLinkServiceConnectionState': pulumi.Input.mapInputValue<PrivateLinkServiceConnectionState, Map<String, dynamic>>(privateLinkServiceConnectionState, (value) => value.toMap()),
+      'privateLinkServiceConnectionState':
+          pulumi.Input.mapInputValue<
+            PrivateLinkServiceConnectionState,
+            Map<String, dynamic>
+          >(privateLinkServiceConnectionState, (value) => value.toMap()),
     };
   }
 
-  factory PrivateEndpointConnection.fromMap(Map<String, dynamic> map) {
-    return PrivateEndpointConnection(
-      groupIds: (() { final guardedValue = map['groupIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      privateLinkServiceConnectionState: pulumi.Input.fromValue(PrivateLinkServiceConnectionState.fromMap((map['privateLinkServiceConnectionState']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupIds: pulumi.decodeOptionalInput(
+        map['groupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      privateLinkServiceConnectionState: pulumi.decodeObjectInput(
+        map['privateLinkServiceConnectionState'],
+        PrivateLinkServiceConnectionState.fromMap,
+      ),
     );
   }
 }

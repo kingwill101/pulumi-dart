@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'creator_args.dart';
 import 'creator_state.dart';
 
@@ -276,12 +277,16 @@ import 'creator_state.dart';
 class Creator extends pulumi.CustomResource {
   /// The Azure Region where the Azure Maps Creator should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The ID of the Azure Maps Creator. Changing this forces a new resource to be created.
   late final pulumi.Output<String> mapsAccountId;
+
   /// The name of the Azure Maps Creator. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The storage units to be allocated. Integer values from 1 to 100, inclusive.
   late final pulumi.Output<int> storageUnits;
+
   /// A mapping of tags which should be assigned to the Azure Maps Creator.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -294,16 +299,22 @@ class Creator extends pulumi.CustomResource {
     CreatorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:maps/creator:Creator',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:maps/creator:Creator',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     location = registerOutput<String>('location');
     mapsAccountId = registerOutput<String>('mapsAccountId');
     this.name = registerOutput<String>('name');
     storageUnits = registerOutput<int>('storageUnits');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Creator] resource's state with the given [name] and [id].
@@ -325,16 +336,22 @@ class Creator extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:maps/creator:Creator',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:maps/creator:Creator',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     location = registerOutput<String>('location');
     mapsAccountId = registerOutput<String>('mapsAccountId');
     this.name = registerOutput<String>('name');
     storageUnits = registerOutput<int>('storageUnits');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Creator] resource.
@@ -348,8 +365,14 @@ class Creator extends pulumi.CustomResource {
       ) {
     location = registerOutput<String>('location');
     mapsAccountId = registerOutput<String>('mapsAccountId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     storageUnits = registerOutput<int>('storageUnits');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

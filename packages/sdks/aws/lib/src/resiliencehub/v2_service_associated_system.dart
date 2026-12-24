@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2ServiceAssociatedSystem {
+class const V2ServiceAssociatedSystem({
   /// ARN of the system to associate with the service.
-  final pulumi.Input<String> systemArn;
+  required final pulumi.Input<String> systemArn,
+
   /// List of user journey identifiers that associate the system with the service.
-  final pulumi.Input<List<String>?>? userJourneyIds;
-
-  /// Creates a new [V2ServiceAssociatedSystem].
-  /// [systemArn] ARN of the system to associate with the service.
-  /// [userJourneyIds] List of user journey identifiers that associate the system with the service.
-  const V2ServiceAssociatedSystem({
-    required this.systemArn,
-    this.userJourneyIds,
-  });
-
+  final pulumi.Input<List<String>?>? userJourneyIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'systemArn': systemArn,
@@ -23,10 +16,13 @@ class V2ServiceAssociatedSystem {
     };
   }
 
-  factory V2ServiceAssociatedSystem.fromMap(Map<String, dynamic> map) {
-    return V2ServiceAssociatedSystem(
-      systemArn: pulumi.Input.fromValue(map['systemArn'] as String),
-      userJourneyIds: (() { final guardedValue = map['userJourneyIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      systemArn: pulumi.decodeInput(map['systemArn'], pulumi.decodeString),
+      userJourneyIds: pulumi.decodeOptionalInput(
+        map['userJourneyIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

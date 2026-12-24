@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies a metric dimension.
-class MetricDimension {
+class const MetricDimension({
   /// Name of the dimension.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// the dimension operator. Only 'Include' and 'Exclude' are supported
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// list of dimension values.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [MetricDimension].
-  /// [name] Name of the dimension.
-  /// [operator] the dimension operator. Only 'Include' and 'Exclude' are supported
-  /// [values] list of dimension values.
-  const MetricDimension({
-    required this.name,
-    required this.operator,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -29,11 +21,14 @@ class MetricDimension {
     };
   }
 
-  factory MetricDimension.fromMap(Map<String, dynamic> map) {
-    return MetricDimension(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AddonConfigGatewayPluginAddonConfigGatewayPluginConfigApigeeXHybridConfigEnvironmentFilter {
+class const AddonConfigGatewayPluginAddonConfigGatewayPluginConfigApigeeXHybridConfigEnvironmentFilter({
   /// Indicates if this filter should match all environments or only a subset of environments.
-  final pulumi.Input<bool?>? allEnvironments;
+  final pulumi.Input<bool?>? allEnvironments,
+
   /// If provided, only environments in this list are matched.
-  final pulumi.Input<List<String>?>? environments;
-
-  /// Creates a new [AddonConfigGatewayPluginAddonConfigGatewayPluginConfigApigeeXHybridConfigEnvironmentFilter].
-  /// [allEnvironments] Indicates if this filter should match all environments or only a subset of environments.
-  /// [environments] If provided, only environments in this list are matched.
-  const AddonConfigGatewayPluginAddonConfigGatewayPluginConfigApigeeXHybridConfigEnvironmentFilter({
-    this.allEnvironments,
-    this.environments,
-  });
-
+  final pulumi.Input<List<String>?>? environments,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allEnvironments': ?allEnvironments,
@@ -23,10 +16,16 @@ class AddonConfigGatewayPluginAddonConfigGatewayPluginConfigApigeeXHybridConfigE
     };
   }
 
-  factory AddonConfigGatewayPluginAddonConfigGatewayPluginConfigApigeeXHybridConfigEnvironmentFilter.fromMap(Map<String, dynamic> map) {
-    return AddonConfigGatewayPluginAddonConfigGatewayPluginConfigApigeeXHybridConfigEnvironmentFilter(
-      allEnvironments: (() { final guardedValue = map['allEnvironments']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      environments: (() { final guardedValue = map['environments']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allEnvironments: pulumi.decodeOptionalInput(
+        map['allEnvironments'],
+        pulumi.decodeBool,
+      ),
+      environments: pulumi.decodeOptionalInput(
+        map['environments'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

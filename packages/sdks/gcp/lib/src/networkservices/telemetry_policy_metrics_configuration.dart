@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TelemetryPolicyMetricsConfiguration {
+class const TelemetryPolicyMetricsConfiguration({
   /// Indicates whether metrics are enabled or disabled. Set to true to explicitly enable, or false to explicitly disable.
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [TelemetryPolicyMetricsConfiguration].
-  /// [enabled] Indicates whether metrics are enabled or disabled. Set to true to explicitly enable, or false to explicitly disable.
-  const TelemetryPolicyMetricsConfiguration({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory TelemetryPolicyMetricsConfiguration.fromMap(Map<String, dynamic> map) {
-    return TelemetryPolicyMetricsConfiguration(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

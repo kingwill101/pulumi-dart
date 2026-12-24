@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstruction.
 /// {@endtemplate}
 /// {@macro pulumi_datalabeling_v1beta1_get_instruction_args_doc}
-class GetInstructionArgs {
-  final pulumi.Input<String> instructionId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetInstructionArgs].
-  /// [instructionId] Required.
-  /// [project] Optional.
-  const GetInstructionArgs({
-    required this.instructionId,
-    this.project,
-  });
-
+class const GetInstructionArgs({
+  required final pulumi.Input<String> instructionId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instructionId': instructionId,
@@ -25,10 +17,13 @@ class GetInstructionArgs {
     };
   }
 
-  factory GetInstructionArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstructionArgs(
-      instructionId: pulumi.Input.fromValue(map['instructionId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instructionId: pulumi.decodeInput(
+        map['instructionId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

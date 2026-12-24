@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ErrorProtoResponse {
+class const ErrorProtoResponse({
   /// Debugging information. This property is internal to Google and should not be used.
-  final pulumi.Input<String> debugInfo;
+  required final pulumi.Input<String> debugInfo,
+
   /// Specifies where the error occurred, if present.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// A human-readable description of the error.
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// A short error code that summarizes the error.
-  final pulumi.Input<String> reason;
-
-  /// Creates a new [ErrorProtoResponse].
-  /// [debugInfo] Debugging information. This property is internal to Google and should not be used.
-  /// [location] Specifies where the error occurred, if present.
-  /// [message] A human-readable description of the error.
-  /// [reason] A short error code that summarizes the error.
-  const ErrorProtoResponse({
-    required this.debugInfo,
-    required this.location,
-    required this.message,
-    required this.reason,
-  });
-
+  required final pulumi.Input<String> reason,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'debugInfo': debugInfo,
@@ -33,12 +24,12 @@ class ErrorProtoResponse {
     };
   }
 
-  factory ErrorProtoResponse.fromMap(Map<String, dynamic> map) {
-    return ErrorProtoResponse(
-      debugInfo: pulumi.Input.fromValue(map['debugInfo'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      reason: pulumi.Input.fromValue(map['reason'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      debugInfo: pulumi.decodeInput(map['debugInfo'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      reason: pulumi.decodeInput(map['reason'], pulumi.decodeString),
     );
   }
 }

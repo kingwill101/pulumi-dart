@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWindowsWebAppAuthSettingsV2FacebookV2 {
+class const GetWindowsWebAppAuthSettingsV2FacebookV2({
   /// The App ID of the Facebook app used for login.
-  final pulumi.Input<String> appId;
+  required final pulumi.Input<String> appId,
+
   /// The app setting name that contains the `appSecret` value used for Facebook login.
-  final pulumi.Input<String> appSecretSettingName;
+  required final pulumi.Input<String> appSecretSettingName,
+
   /// The version of the Facebook API to be used while logging in.
-  final pulumi.Input<String> graphApiVersion;
+  required final pulumi.Input<String> graphApiVersion,
+
   /// The list of Login scopes that are requested as part of Microsoft Account authentication.
-  final pulumi.Input<List<String>> loginScopes;
-
-  /// Creates a new [GetWindowsWebAppAuthSettingsV2FacebookV2].
-  /// [appId] The App ID of the Facebook app used for login.
-  /// [appSecretSettingName] The app setting name that contains the `appSecret` value used for Facebook login.
-  /// [graphApiVersion] The version of the Facebook API to be used while logging in.
-  /// [loginScopes] The list of Login scopes that are requested as part of Microsoft Account authentication.
-  const GetWindowsWebAppAuthSettingsV2FacebookV2({
-    required this.appId,
-    required this.appSecretSettingName,
-    required this.graphApiVersion,
-    required this.loginScopes,
-  });
-
+  required final pulumi.Input<List<String>> loginScopes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appId': appId,
@@ -33,12 +24,21 @@ class GetWindowsWebAppAuthSettingsV2FacebookV2 {
     };
   }
 
-  factory GetWindowsWebAppAuthSettingsV2FacebookV2.fromMap(Map<String, dynamic> map) {
-    return GetWindowsWebAppAuthSettingsV2FacebookV2(
-      appId: pulumi.Input.fromValue(map['appId'] as String),
-      appSecretSettingName: pulumi.Input.fromValue(map['appSecretSettingName'] as String),
-      graphApiVersion: pulumi.Input.fromValue(map['graphApiVersion'] as String),
-      loginScopes: pulumi.Input.fromValue((map['loginScopes'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appId: pulumi.decodeInput(map['appId'], pulumi.decodeString),
+      appSecretSettingName: pulumi.decodeInput(
+        map['appSecretSettingName'],
+        pulumi.decodeString,
+      ),
+      graphApiVersion: pulumi.decodeInput(
+        map['graphApiVersion'],
+        pulumi.decodeString,
+      ),
+      loginScopes: pulumi.decodeInput(
+        map['loginScopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'record_set_args.dart';
 import 'record_set_routing_policy.dart';
 import 'record_set_state.dart';
@@ -2238,23 +2239,30 @@ class RecordSet extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The name of the zone in which this record set will
   /// reside.
   late final pulumi.Output<String> managedZone;
+
   /// The DNS name this record set will apply to.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The configuration for steering traffic based on query.
   /// Now you can specify either Weighted Round Robin(WRR) type or Geolocation(GEO) type.
   /// Structure is documented below.
   late final pulumi.Output<RecordSetRoutingPolicy?> routingPolicy;
+
   /// The string data for the records in this record set
   /// whose meaning depends on the DNS type. For TXT record, if the string data contains spaces, add surrounding `\"` if you don't want your string to get split on spaces. To specify a single record value longer than 255 characters such as a TXT record for DKIM, add `\" \"` inside the Terraform configuration string (e.g. `"first255characters\" \"morecharacters"`).
   late final pulumi.Output<List<String>?> rrdatas;
+
   /// The time-to-live of this record set (seconds).
   late final pulumi.Output<int?> ttl;
+
   /// The DNS record set type.
   ///
   /// - - -
@@ -2269,17 +2277,27 @@ class RecordSet extends pulumi.CustomResource {
     RecordSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dns/recordSet:RecordSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:dns/recordSet:RecordSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     managedZone = registerOutput<String>('managedZone');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    routingPolicy = registerOutput<RecordSetRoutingPolicy?>('routingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordSetRoutingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rrdatas = registerOutput<List<String>?>('rrdatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    routingPolicy = registerOutput<RecordSetRoutingPolicy?>(
+      'routingPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecordSetRoutingPolicy.fromMap),
+    );
+    rrdatas = registerOutput<List<String>?>(
+      'rrdatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ttl = registerOutput<int?>('ttl');
     type = registerOutput<String>('type');
   }
@@ -2303,17 +2321,27 @@ class RecordSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dns/recordSet:RecordSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:dns/recordSet:RecordSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     managedZone = registerOutput<String>('managedZone');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    routingPolicy = registerOutput<RecordSetRoutingPolicy?>('routingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordSetRoutingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rrdatas = registerOutput<List<String>?>('rrdatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    routingPolicy = registerOutput<RecordSetRoutingPolicy?>(
+      'routingPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecordSetRoutingPolicy.fromMap),
+    );
+    rrdatas = registerOutput<List<String>?>(
+      'rrdatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ttl = registerOutput<int?>('ttl');
     type = registerOutput<String>('type');
   }
@@ -2329,10 +2357,20 @@ class RecordSet extends pulumi.CustomResource {
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     managedZone = registerOutput<String>('managedZone');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    routingPolicy = registerOutput<RecordSetRoutingPolicy?>('routingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RecordSetRoutingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rrdatas = registerOutput<List<String>?>('rrdatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    routingPolicy = registerOutput<RecordSetRoutingPolicy?>(
+      'routingPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RecordSetRoutingPolicy.fromMap),
+    );
+    rrdatas = registerOutput<List<String>?>(
+      'rrdatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     ttl = registerOutput<int?>('ttl');
     type = registerOutput<String>('type');
   }

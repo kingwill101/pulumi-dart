@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Postdeploy contains the postdeploy job configuration information.
-class Postdeploy {
+class const Postdeploy({
   /// Optional. A sequence of Skaffold custom actions to invoke during execution of the postdeploy job.
-  final pulumi.Input<List<String>?>? actions;
-
-  /// Creates a new [Postdeploy].
-  /// [actions] Optional. A sequence of Skaffold custom actions to invoke during execution of the postdeploy job.
-  const Postdeploy({
-    this.actions,
-  });
-
+  final pulumi.Input<List<String>?>? actions,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'actions': ?actions,
-    };
+    return <String, dynamic>{'actions': ?actions};
   }
 
-  factory Postdeploy.fromMap(Map<String, dynamic> map) {
-    return Postdeploy(
-      actions: (() { final guardedValue = map['actions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actions: pulumi.decodeOptionalInput(
+        map['actions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

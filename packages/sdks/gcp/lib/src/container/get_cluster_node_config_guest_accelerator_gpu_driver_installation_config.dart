@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodeConfigGuestAcceleratorGpuDriverInstallationConfig {
+class const GetClusterNodeConfigGuestAcceleratorGpuDriverInstallationConfig({
   /// Mode for how the GPU driver is installed.
-  final pulumi.Input<String> gpuDriverVersion;
-
-  /// Creates a new [GetClusterNodeConfigGuestAcceleratorGpuDriverInstallationConfig].
-  /// [gpuDriverVersion] Mode for how the GPU driver is installed.
-  const GetClusterNodeConfigGuestAcceleratorGpuDriverInstallationConfig({
-    required this.gpuDriverVersion,
-  });
-
+  required final pulumi.Input<String> gpuDriverVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'gpuDriverVersion': gpuDriverVersion,
-    };
+    return <String, dynamic>{'gpuDriverVersion': gpuDriverVersion};
   }
 
-  factory GetClusterNodeConfigGuestAcceleratorGpuDriverInstallationConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodeConfigGuestAcceleratorGpuDriverInstallationConfig(
-      gpuDriverVersion: pulumi.Input.fromValue(map['gpuDriverVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gpuDriverVersion: pulumi.decodeInput(
+        map['gpuDriverVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

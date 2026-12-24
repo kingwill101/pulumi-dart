@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InsightFiltersNetworkDestinationIpv4 {
+class const InsightFiltersNetworkDestinationIpv4({
   /// A finding's CIDR value.
-  final pulumi.Input<String> cidr;
-
-  /// Creates a new [InsightFiltersNetworkDestinationIpv4].
-  /// [cidr] A finding's CIDR value.
-  const InsightFiltersNetworkDestinationIpv4({
-    required this.cidr,
-  });
-
+  required final pulumi.Input<String> cidr,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cidr': cidr,
-    };
+    return <String, dynamic>{'cidr': cidr};
   }
 
-  factory InsightFiltersNetworkDestinationIpv4.fromMap(Map<String, dynamic> map) {
-    return InsightFiltersNetworkDestinationIpv4(
-      cidr: pulumi.Input.fromValue(map['cidr'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(cidr: pulumi.decodeInput(map['cidr'], pulumi.decodeString));
   }
 }

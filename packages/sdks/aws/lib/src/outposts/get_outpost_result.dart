@@ -1,60 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getOutpost.
-class GetOutpostResult {
-  final String? arn;
+class const GetOutpostResult({
+  final String? arn,
+
   /// Availability Zone name.
-  final String? availabilityZone;
+  final String? availabilityZone,
+
   /// Availability Zone identifier.
-  final String? availabilityZoneId;
+  final String? availabilityZoneId,
+
   /// Description of the Outpost.
-  final String? description;
-  final String? id;
+  final String? description,
+  final String? id,
+
   /// Life cycle status.
-  final String? lifecycleStatus;
-  final String? name;
-  final String? ownerId;
-  final String? region;
+  final String? lifecycleStatus,
+  final String? name,
+  final String? ownerId,
+  final String? region,
+
   /// ARN of the site.
-  final String? siteArn;
+  final String? siteArn,
+
   /// ID of the site.
-  final String? siteId;
+  final String? siteId,
+
   /// Hardware type.
-  final String? supportedHardwareType;
+  final String? supportedHardwareType,
+
   /// Outpost tags.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetOutpostResult].
-  /// [arn] Optional.
-  /// [availabilityZone] Availability Zone name.
-  /// [availabilityZoneId] Availability Zone identifier.
-  /// [description] Description of the Outpost.
-  /// [id] Optional.
-  /// [lifecycleStatus] Life cycle status.
-  /// [name] Optional.
-  /// [ownerId] Optional.
-  /// [region] Optional.
-  /// [siteArn] ARN of the site.
-  /// [siteId] ID of the site.
-  /// [supportedHardwareType] Hardware type.
-  /// [tags] Outpost tags.
-  const GetOutpostResult({
-    this.arn,
-    this.availabilityZone,
-    this.availabilityZoneId,
-    this.description,
-    this.id,
-    this.lifecycleStatus,
-    this.name,
-    this.ownerId,
-    this.region,
-    this.siteArn,
-    this.siteId,
-    this.supportedHardwareType,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -73,21 +52,39 @@ class GetOutpostResult {
     };
   }
 
-  factory GetOutpostResult.fromMap(Map<String, dynamic> map) {
-    return GetOutpostResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      availabilityZone: (() { final guardedValue = map['availabilityZone']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      availabilityZoneId: (() { final guardedValue = map['availabilityZoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lifecycleStatus: (() { final guardedValue = map['lifecycleStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ownerId: (() { final guardedValue = map['ownerId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      siteArn: (() { final guardedValue = map['siteArn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      siteId: (() { final guardedValue = map['siteId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      supportedHardwareType: (() { final guardedValue = map['supportedHardwareType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      availabilityZone: pulumi.decodeOptional(
+        map['availabilityZone'],
+        pulumi.decodeString,
+      ),
+      availabilityZoneId: pulumi.decodeOptional(
+        map['availabilityZoneId'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      lifecycleStatus: pulumi.decodeOptional(
+        map['lifecycleStatus'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      ownerId: pulumi.decodeOptional(map['ownerId'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      siteArn: pulumi.decodeOptional(map['siteArn'], pulumi.decodeString),
+      siteId: pulumi.decodeOptional(map['siteId'], pulumi.decodeString),
+      supportedHardwareType: pulumi.decodeOptional(
+        map['supportedHardwareType'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

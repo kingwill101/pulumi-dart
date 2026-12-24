@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ArchiveResource.
 /// {@endtemplate}
 /// {@macro pulumi_index_archive_resource_args_doc}
-class ArchiveResourceArgs {
-  final pulumi.Input<dynamic> value;
-
-  /// Creates a new [ArchiveResourceArgs].
-  /// [value] Required.
-  const ArchiveResourceArgs({
-    required this.value,
-  });
-
+class const ArchiveResourceArgs({
+  required final pulumi.Input<dynamic> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'value': value,
     };
   }
 
-  factory ArchiveResourceArgs.fromMap(Map<String, dynamic> map) {
-    return ArchiveResourceArgs(
-      value: pulumi.Input.fromValue(map['value']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeInput(map['value'], (value) => value),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SecurityPostureConfig defines the flags needed to enable/disable features for the Security Posture API.
-class SecurityPostureConfigResponseGkehubV1beta {
+class const SecurityPostureConfigResponseGkehubV1beta({
   /// Sets which mode to use for Security Posture features.
-  final pulumi.Input<String> mode;
+  required final pulumi.Input<String> mode,
+
   /// Sets which mode to use for vulnerability scanning.
-  final pulumi.Input<String> vulnerabilityMode;
-
-  /// Creates a new [SecurityPostureConfigResponseGkehubV1beta].
-  /// [mode] Sets which mode to use for Security Posture features.
-  /// [vulnerabilityMode] Sets which mode to use for vulnerability scanning.
-  const SecurityPostureConfigResponseGkehubV1beta({
-    required this.mode,
-    required this.vulnerabilityMode,
-  });
-
+  required final pulumi.Input<String> vulnerabilityMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mode': mode,
@@ -24,10 +17,13 @@ class SecurityPostureConfigResponseGkehubV1beta {
     };
   }
 
-  factory SecurityPostureConfigResponseGkehubV1beta.fromMap(Map<String, dynamic> map) {
-    return SecurityPostureConfigResponseGkehubV1beta(
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-      vulnerabilityMode: pulumi.Input.fromValue(map['vulnerabilityMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mode: pulumi.decodeInput(map['mode'], pulumi.decodeString),
+      vulnerabilityMode: pulumi.decodeInput(
+        map['vulnerabilityMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

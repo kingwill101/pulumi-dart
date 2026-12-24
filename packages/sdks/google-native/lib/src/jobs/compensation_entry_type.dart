@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. Compensation type. Default is CompensationUnit.COMPENSATION_TYPE_UNSPECIFIED.
-enum CompensationEntryType implements pulumi.PulumiEnum<String> {
+enum CompensationEntryType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   compensationTypeUnspecified("COMPENSATION_TYPE_UNSPECIFIED"),
   base("BASE"),
   bonus("BONUS"),
@@ -12,16 +13,16 @@ enum CompensationEntryType implements pulumi.PulumiEnum<String> {
   tips("TIPS"),
   otherCompensationType("OTHER_COMPENSATION_TYPE");
 
-  const CompensationEntryType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CompensationEntryType fromValue(String value) {
-    for (final item in CompensationEntryType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CompensationEntryType value: $value');
-  }
+  static CompensationEntryType fromValue(String value) => switch (value) {
+    "COMPENSATION_TYPE_UNSPECIFIED" => .compensationTypeUnspecified,
+    "BASE" => .base,
+    "BONUS" => .bonus,
+    "SIGNING_BONUS" => .signingBonus,
+    "EQUITY" => .equity,
+    "PROFIT_SHARING" => .profitSharing,
+    "COMMISSIONS" => .commissions,
+    "TIPS" => .tips,
+    "OTHER_COMPENSATION_TYPE" => .otherCompensationType,
+    _ => throw ArgumentError('Unknown CompensationEntryType value: $value'),
+  };
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAgentPlatformAgentsAgentOpenAiApiKey {
+class const GetAgentPlatformAgentsAgentOpenAiApiKey({
   /// OpenAI API Key
-  final pulumi.Input<String?>? apiKey;
-
-  /// Creates a new [GetAgentPlatformAgentsAgentOpenAiApiKey].
-  /// [apiKey] OpenAI API Key
-  const GetAgentPlatformAgentsAgentOpenAiApiKey({
-    this.apiKey,
-  });
-
+  final pulumi.Input<String?>? apiKey,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'apiKey': ?apiKey,
-    };
+    return <String, dynamic>{'apiKey': ?apiKey};
   }
 
-  factory GetAgentPlatformAgentsAgentOpenAiApiKey.fromMap(Map<String, dynamic> map) {
-    return GetAgentPlatformAgentsAgentOpenAiApiKey(
-      apiKey: (() { final guardedValue = map['apiKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiKey: pulumi.decodeOptionalInput(map['apiKey'], pulumi.decodeString),
     );
   }
 }

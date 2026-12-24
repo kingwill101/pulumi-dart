@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBrokerSharedResource {
+class const GetBrokerSharedResource({
   /// DNS names through which the broker reaches the shared resource.
-  final pulumi.Input<List<String>> dnsNames;
+  required final pulumi.Input<List<String>> dnsNames,
+
   /// ARN of the shared resource.
-  final pulumi.Input<String> resourceArn;
+  required final pulumi.Input<String> resourceArn,
+
   /// Status of the shared resource.
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Type of the shared resource, either `RESOURCE_SHARE` or `RESOURCE`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetBrokerSharedResource].
-  /// [dnsNames] DNS names through which the broker reaches the shared resource.
-  /// [resourceArn] ARN of the shared resource.
-  /// [status] Status of the shared resource.
-  /// [type] Type of the shared resource, either `RESOURCE_SHARE` or `RESOURCE`.
-  const GetBrokerSharedResource({
-    required this.dnsNames,
-    required this.resourceArn,
-    required this.status,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsNames': dnsNames,
@@ -33,12 +24,15 @@ class GetBrokerSharedResource {
     };
   }
 
-  factory GetBrokerSharedResource.fromMap(Map<String, dynamic> map) {
-    return GetBrokerSharedResource(
-      dnsNames: pulumi.Input.fromValue((map['dnsNames'] as List).cast<String>()),
-      resourceArn: pulumi.Input.fromValue(map['resourceArn'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsNames: pulumi.decodeInput(
+        map['dnsNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      resourceArn: pulumi.decodeInput(map['resourceArn'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

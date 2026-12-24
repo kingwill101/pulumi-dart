@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Load balancer configuration
-class LoadBalancerConfigResponse {
+class const LoadBalancerConfigResponse({
   /// Load balancer type
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Load balancer version
-  final pulumi.Input<String> version;
-
-  /// Creates a new [LoadBalancerConfigResponse].
-  /// [type] Load balancer type
-  /// [version] Load balancer version
-  const LoadBalancerConfigResponse({
-    required this.type,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-      'version': version,
-    };
+    return <String, dynamic>{'type': type, 'version': version};
   }
 
-  factory LoadBalancerConfigResponse.fromMap(Map<String, dynamic> map) {
-    return LoadBalancerConfigResponse(
-      type: pulumi.Input.fromValue(map['type'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

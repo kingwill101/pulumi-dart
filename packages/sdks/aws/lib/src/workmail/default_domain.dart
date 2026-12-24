@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'default_domain_args.dart';
 import 'default_domain_state.dart';
 
@@ -173,8 +174,10 @@ import 'default_domain_state.dart';
 class DefaultDomain extends pulumi.CustomResource {
   /// Mail domain name to set as the default.
   late final pulumi.Output<String> domainName;
+
   /// Identifier of the WorkMail organization. Changing this forces a new resource.
   late final pulumi.Output<String> organizationId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -187,11 +190,11 @@ class DefaultDomain extends pulumi.CustomResource {
     DefaultDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workmail/defaultDomain:DefaultDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:workmail/defaultDomain:DefaultDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     domainName = registerOutput<String>('domainName');
     organizationId = registerOutput<String>('organizationId');
     region = registerOutput<String>('region');
@@ -216,11 +219,11 @@ class DefaultDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workmail/defaultDomain:DefaultDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:workmail/defaultDomain:DefaultDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     domainName = registerOutput<String>('domainName');
     organizationId = registerOutput<String>('organizationId');
     region = registerOutput<String>('region');

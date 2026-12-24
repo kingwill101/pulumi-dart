@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualGatewaySpecListenerTlValidationTrustSd {
-  final pulumi.Input<String> secretName;
-
-  /// Creates a new [GetVirtualGatewaySpecListenerTlValidationTrustSd].
-  /// [secretName] Required.
-  const GetVirtualGatewaySpecListenerTlValidationTrustSd({
-    required this.secretName,
-  });
-
+class const GetVirtualGatewaySpecListenerTlValidationTrustSd({
+  required final pulumi.Input<String> secretName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretName': secretName,
-    };
+    return <String, dynamic>{'secretName': secretName};
   }
 
-  factory GetVirtualGatewaySpecListenerTlValidationTrustSd.fromMap(Map<String, dynamic> map) {
-    return GetVirtualGatewaySpecListenerTlValidationTrustSd(
-      secretName: pulumi.Input.fromValue(map['secretName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretName: pulumi.decodeInput(map['secretName'], pulumi.decodeString),
     );
   }
 }

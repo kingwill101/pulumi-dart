@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configurations for an enum/categorical property.
-class GoogleCloudContentwarehouseV1EnumTypeOptions {
+class const GoogleCloudContentwarehouseV1EnumTypeOptions({
   /// List of possible enum values.
-  final pulumi.Input<List<String>> possibleValues;
+  required final pulumi.Input<List<String>> possibleValues,
+
   /// Make sure the Enum property value provided in the document is in the possile value list during document creation. The validation check runs by default.
-  final pulumi.Input<bool?>? validationCheckDisabled;
-
-  /// Creates a new [GoogleCloudContentwarehouseV1EnumTypeOptions].
-  /// [possibleValues] List of possible enum values.
-  /// [validationCheckDisabled] Make sure the Enum property value provided in the document is in the possile value list during document creation. The validation check runs by default.
-  const GoogleCloudContentwarehouseV1EnumTypeOptions({
-    required this.possibleValues,
-    this.validationCheckDisabled,
-  });
-
+  final pulumi.Input<bool?>? validationCheckDisabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'possibleValues': possibleValues,
@@ -24,10 +17,16 @@ class GoogleCloudContentwarehouseV1EnumTypeOptions {
     };
   }
 
-  factory GoogleCloudContentwarehouseV1EnumTypeOptions.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudContentwarehouseV1EnumTypeOptions(
-      possibleValues: pulumi.Input.fromValue((map['possibleValues'] as List).cast<String>()),
-      validationCheckDisabled: (() { final guardedValue = map['validationCheckDisabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      possibleValues: pulumi.decodeInput(
+        map['possibleValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      validationCheckDisabled: pulumi.decodeOptionalInput(
+        map['validationCheckDisabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

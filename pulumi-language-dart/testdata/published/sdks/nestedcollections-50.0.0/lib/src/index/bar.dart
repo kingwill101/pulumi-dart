@@ -2,24 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Bar {
-  final pulumi.Input<String> prop;
-
-  /// Creates a new [Bar].
-  /// [prop] Required.
-  const Bar({
-    required this.prop,
-  });
-
+class const Bar({
+  required final pulumi.Input<String> prop,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'prop': prop,
     };
   }
 
-  factory Bar.fromMap(Map<String, dynamic> map) {
-    return Bar(
-      prop: pulumi.Input.fromValue(map['prop'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      prop: pulumi.decodeInput(map['prop'], pulumi.decodeString),
     );
   }
 }

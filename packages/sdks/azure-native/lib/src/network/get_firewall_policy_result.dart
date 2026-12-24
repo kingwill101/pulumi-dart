@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dns_settings_response.dart';
 import 'explicit_proxy_response.dart';
 import 'firewall_policy_insights_response.dart';
@@ -14,117 +15,102 @@ import 'managed_service_identity_response.dart';
 import 'sub_resource_response.dart';
 
 /// Result data returned by getFirewallPolicy.
-class GetFirewallPolicyResult {
+class const GetFirewallPolicyResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The parent firewall policy from which rules are inherited.
-  final SubResourceResponse? basePolicy;
+  final SubResourceResponse? basePolicy,
+
   /// List of references to Child Firewall Policies.
-  final List<SubResourceResponse>? childPolicies;
+  final List<SubResourceResponse>? childPolicies,
+
   /// DNS Proxy Settings definition.
-  final DnsSettingsResponse? dnsSettings;
+  final DnsSettingsResponse? dnsSettings,
+
   /// A unique read-only string that changes whenever the resource is updated.
-  final String? etag;
+  final String? etag,
+
   /// Explicit Proxy Settings definition.
-  final ExplicitProxyResponse? explicitProxy;
+  final ExplicitProxyResponse? explicitProxy,
+
   /// List of references to Azure Firewalls that this Firewall Policy is associated with.
-  final List<SubResourceResponse>? firewalls;
+  final List<SubResourceResponse>? firewalls,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// The identity of the firewall policy.
-  final ManagedServiceIdentityResponse? identity;
+  final ManagedServiceIdentityResponse? identity,
+
   /// Insights on Firewall Policy.
-  final FirewallPolicyInsightsResponse? insights;
+  final FirewallPolicyInsightsResponse? insights,
+
   /// The configuration for Intrusion detection.
-  final FirewallPolicyIntrusionDetectionResponse? intrusionDetection;
+  final FirewallPolicyIntrusionDetectionResponse? intrusionDetection,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// The provisioning state of the firewall policy resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// List of references to FirewallPolicyRuleCollectionGroups.
-  final List<SubResourceResponse>? ruleCollectionGroups;
+  final List<SubResourceResponse>? ruleCollectionGroups,
+
   /// A read-only string that represents the size of the FirewallPolicyPropertiesFormat in MB. (ex 0.5MB)
-  final String? size;
+  final String? size,
+
   /// The Firewall Policy SKU.
-  final FirewallPolicySkuResponse? sku;
+  final FirewallPolicySkuResponse? sku,
+
   /// The private IP addresses/IP ranges to which traffic will not be SNAT.
-  final FirewallPolicySNATResponse? snat;
+  final FirewallPolicySNATResponse? snat,
+
   /// SQL Settings definition.
-  final FirewallPolicySQLResponse? sql;
+  final FirewallPolicySQLResponse? sql,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The operation mode for Threat Intelligence.
-  final String? threatIntelMode;
+  final String? threatIntelMode,
+
   /// ThreatIntel Whitelist for Firewall Policy.
-  final FirewallPolicyThreatIntelWhitelistResponse? threatIntelWhitelist;
+  final FirewallPolicyThreatIntelWhitelistResponse? threatIntelWhitelist,
+
   /// TLS Configuration definition.
-  final FirewallPolicyTransportSecurityResponse? transportSecurity;
+  final FirewallPolicyTransportSecurityResponse? transportSecurity,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetFirewallPolicyResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [basePolicy] The parent firewall policy from which rules are inherited.
-  /// [childPolicies] List of references to Child Firewall Policies.
-  /// [dnsSettings] DNS Proxy Settings definition.
-  /// [etag] A unique read-only string that changes whenever the resource is updated.
-  /// [explicitProxy] Explicit Proxy Settings definition.
-  /// [firewalls] List of references to Azure Firewalls that this Firewall Policy is associated with.
-  /// [id] Resource ID.
-  /// [identity] The identity of the firewall policy.
-  /// [insights] Insights on Firewall Policy.
-  /// [intrusionDetection] The configuration for Intrusion detection.
-  /// [location] Resource location.
-  /// [name] Resource name.
-  /// [provisioningState] The provisioning state of the firewall policy resource.
-  /// [ruleCollectionGroups] List of references to FirewallPolicyRuleCollectionGroups.
-  /// [size] A read-only string that represents the size of the FirewallPolicyPropertiesFormat in MB. (ex 0.5MB)
-  /// [sku] The Firewall Policy SKU.
-  /// [snat] The private IP addresses/IP ranges to which traffic will not be SNAT.
-  /// [sql] SQL Settings definition.
-  /// [tags] Resource tags.
-  /// [threatIntelMode] The operation mode for Threat Intelligence.
-  /// [threatIntelWhitelist] ThreatIntel Whitelist for Firewall Policy.
-  /// [transportSecurity] TLS Configuration definition.
-  /// [type] Resource type.
-  const GetFirewallPolicyResult({
-    this.azureApiVersion,
-    this.basePolicy,
-    this.childPolicies,
-    this.dnsSettings,
-    this.etag,
-    this.explicitProxy,
-    this.firewalls,
-    this.id,
-    this.identity,
-    this.insights,
-    this.intrusionDetection,
-    this.location,
-    this.name,
-    this.provisioningState,
-    this.ruleCollectionGroups,
-    this.size,
-    this.sku,
-    this.snat,
-    this.sql,
-    this.tags,
-    this.threatIntelMode,
-    this.threatIntelWhitelist,
-    this.transportSecurity,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
       'basePolicy': ?basePolicy?.toMap(),
-      'childPolicies': ?(() { final guardedValue = childPolicies; if (guardedValue == null) return null; return pulumi.Input.encodeList<SubResourceResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'childPolicies': ?switch (childPolicies) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<SubResourceResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'dnsSettings': ?dnsSettings?.toMap(),
       'etag': ?etag,
       'explicitProxy': ?explicitProxy?.toMap(),
-      'firewalls': ?(() { final guardedValue = firewalls; if (guardedValue == null) return null; return pulumi.Input.encodeList<SubResourceResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'firewalls': ?switch (firewalls) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<SubResourceResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'id': ?id,
       'identity': ?identity?.toMap(),
       'insights': ?insights?.toMap(),
@@ -132,7 +118,14 @@ class GetFirewallPolicyResult {
       'location': ?location,
       'name': ?name,
       'provisioningState': ?provisioningState,
-      'ruleCollectionGroups': ?(() { final guardedValue = ruleCollectionGroups; if (guardedValue == null) return null; return pulumi.Input.encodeList<SubResourceResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'ruleCollectionGroups': ?switch (ruleCollectionGroups) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<SubResourceResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'size': ?size,
       'sku': ?sku?.toMap(),
       'snat': ?snat?.toMap(),
@@ -145,32 +138,86 @@ class GetFirewallPolicyResult {
     };
   }
 
-  factory GetFirewallPolicyResult.fromMap(Map<String, dynamic> map) {
-    return GetFirewallPolicyResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      basePolicy: (() { final guardedValue = map['basePolicy']; if (guardedValue == null) return null; return SubResourceResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      childPolicies: (() { final guardedValue = map['childPolicies']; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      dnsSettings: (() { final guardedValue = map['dnsSettings']; if (guardedValue == null) return null; return DnsSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      explicitProxy: (() { final guardedValue = map['explicitProxy']; if (guardedValue == null) return null; return ExplicitProxyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      firewalls: (() { final guardedValue = map['firewalls']; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      insights: (() { final guardedValue = map['insights']; if (guardedValue == null) return null; return FirewallPolicyInsightsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      intrusionDetection: (() { final guardedValue = map['intrusionDetection']; if (guardedValue == null) return null; return FirewallPolicyIntrusionDetectionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ruleCollectionGroups: (() { final guardedValue = map['ruleCollectionGroups']; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      size: (() { final guardedValue = map['size']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return FirewallPolicySkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      snat: (() { final guardedValue = map['snat']; if (guardedValue == null) return null; return FirewallPolicySNATResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      sql: (() { final guardedValue = map['sql']; if (guardedValue == null) return null; return FirewallPolicySQLResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      threatIntelMode: (() { final guardedValue = map['threatIntelMode']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      threatIntelWhitelist: (() { final guardedValue = map['threatIntelWhitelist']; if (guardedValue == null) return null; return FirewallPolicyThreatIntelWhitelistResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      transportSecurity: (() { final guardedValue = map['transportSecurity']; if (guardedValue == null) return null; return FirewallPolicyTransportSecurityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      basePolicy: pulumi.decodeNullableObject(
+        map['basePolicy'],
+        SubResourceResponse.fromMap,
+      ),
+      childPolicies: pulumi.decodeOptional(
+        map['childPolicies'],
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+      dnsSettings: pulumi.decodeNullableObject(
+        map['dnsSettings'],
+        DnsSettingsResponse.fromMap,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      explicitProxy: pulumi.decodeNullableObject(
+        map['explicitProxy'],
+        ExplicitProxyResponse.fromMap,
+      ),
+      firewalls: pulumi.decodeOptional(
+        map['firewalls'],
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+      insights: pulumi.decodeNullableObject(
+        map['insights'],
+        FirewallPolicyInsightsResponse.fromMap,
+      ),
+      intrusionDetection: pulumi.decodeNullableObject(
+        map['intrusionDetection'],
+        FirewallPolicyIntrusionDetectionResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      ruleCollectionGroups: pulumi.decodeOptional(
+        map['ruleCollectionGroups'],
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+      size: pulumi.decodeOptional(map['size'], pulumi.decodeString),
+      sku: pulumi.decodeNullableObject(
+        map['sku'],
+        FirewallPolicySkuResponse.fromMap,
+      ),
+      snat: pulumi.decodeNullableObject(
+        map['snat'],
+        FirewallPolicySNATResponse.fromMap,
+      ),
+      sql: pulumi.decodeNullableObject(
+        map['sql'],
+        FirewallPolicySQLResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      threatIntelMode: pulumi.decodeOptional(
+        map['threatIntelMode'],
+        pulumi.decodeString,
+      ),
+      threatIntelWhitelist: pulumi.decodeNullableObject(
+        map['threatIntelWhitelist'],
+        FirewallPolicyThreatIntelWhitelistResponse.fromMap,
+      ),
+      transportSecurity: pulumi.decodeNullableObject(
+        map['transportSecurity'],
+        FirewallPolicyTransportSecurityResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

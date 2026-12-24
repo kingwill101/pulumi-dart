@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'preference_set_args.dart';
 import 'preference_set_state.dart';
 import 'preference_set_virtual_machine_preferences.dart';
@@ -796,6 +797,7 @@ import 'preference_set_virtual_machine_preferences.dart';
 class PreferenceSet extends pulumi.CustomResource {
   /// Output only. The timestamp when the preference set was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -803,24 +805,33 @@ class PreferenceSet extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A description of the preference set.
   late final pulumi.Output<String?> description;
+
   /// User-friendly display name. Maximum length is 63 characters.
   late final pulumi.Output<String?> displayName;
+
   /// Part of `parent`. See documentation of `projectsId`.
   late final pulumi.Output<String> location;
+
   /// Output only. Name of the preference set.
   late final pulumi.Output<String> name;
+
   /// Required. User specified ID for the preference set. It will become the last component of the preference set name. The ID must be unique within the project, must conform with RFC-1034, is restricted to lower-cased letters, and has a maximum length of 63 characters. The ID must match the regular expression `a-z?`.
   late final pulumi.Output<String> preferenceSetId;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Output only. The timestamp when the preference set was last updated.
   late final pulumi.Output<String> updateTime;
+
   /// VirtualMachinePreferences enables you to create sets of assumptions, for example, a geographical location and pricing track, for your migrated virtual machines. The set of preferences influence recommendations for migrating virtual machine assets.
   /// Structure is documented below.
-  late final pulumi.Output<PreferenceSetVirtualMachinePreferences?> virtualMachinePreferences;
+  late final pulumi.Output<PreferenceSetVirtualMachinePreferences?>
+  virtualMachinePreferences;
 
   /// Creates a new [PreferenceSet].
   /// [name] The Pulumi resource name.
@@ -831,11 +842,11 @@ class PreferenceSet extends pulumi.CustomResource {
     PreferenceSetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/preferenceSet:PreferenceSet',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:migrationcenter/preferenceSet:PreferenceSet',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -845,7 +856,14 @@ class PreferenceSet extends pulumi.CustomResource {
     preferenceSetId = registerOutput<String>('preferenceSetId');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
-    virtualMachinePreferences = registerOutput<PreferenceSetVirtualMachinePreferences?>('virtualMachinePreferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreferenceSetVirtualMachinePreferences.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualMachinePreferences =
+        registerOutput<PreferenceSetVirtualMachinePreferences?>(
+          'virtualMachinePreferences',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PreferenceSetVirtualMachinePreferences.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [PreferenceSet] resource's state with the given [name] and [id].
@@ -867,11 +885,11 @@ class PreferenceSet extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:migrationcenter/preferenceSet:PreferenceSet',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:migrationcenter/preferenceSet:PreferenceSet',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -881,7 +899,14 @@ class PreferenceSet extends pulumi.CustomResource {
     preferenceSetId = registerOutput<String>('preferenceSetId');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
-    virtualMachinePreferences = registerOutput<PreferenceSetVirtualMachinePreferences?>('virtualMachinePreferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreferenceSetVirtualMachinePreferences.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualMachinePreferences =
+        registerOutput<PreferenceSetVirtualMachinePreferences?>(
+          'virtualMachinePreferences',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PreferenceSetVirtualMachinePreferences.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [PreferenceSet] resource.
@@ -898,10 +923,17 @@ class PreferenceSet extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     preferenceSetId = registerOutput<String>('preferenceSetId');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
-    virtualMachinePreferences = registerOutput<PreferenceSetVirtualMachinePreferences?>('virtualMachinePreferences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PreferenceSetVirtualMachinePreferences.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualMachinePreferences =
+        registerOutput<PreferenceSetVirtualMachinePreferences?>(
+          'virtualMachinePreferences',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            PreferenceSetVirtualMachinePreferences.fromMap,
+          ),
+        );
   }
 }

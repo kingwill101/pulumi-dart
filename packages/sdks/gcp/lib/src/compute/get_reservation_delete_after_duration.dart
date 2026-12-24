@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetReservationDeleteAfterDuration {
+class const GetReservationDeleteAfterDuration({
   /// Number of nanoseconds for the auto-delete duration.
-  final pulumi.Input<int> nanos;
+  required final pulumi.Input<int> nanos,
+
   /// Number of seconds for the auto-delete duration.
-  final pulumi.Input<String> seconds;
-
-  /// Creates a new [GetReservationDeleteAfterDuration].
-  /// [nanos] Number of nanoseconds for the auto-delete duration.
-  /// [seconds] Number of seconds for the auto-delete duration.
-  const GetReservationDeleteAfterDuration({
-    required this.nanos,
-    required this.seconds,
-  });
-
+  required final pulumi.Input<String> seconds,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'nanos': nanos,
-      'seconds': seconds,
-    };
+    return <String, dynamic>{'nanos': nanos, 'seconds': seconds};
   }
 
-  factory GetReservationDeleteAfterDuration.fromMap(Map<String, dynamic> map) {
-    return GetReservationDeleteAfterDuration(
-      nanos: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['nanos'])),
-      seconds: pulumi.Input.fromValue(map['seconds'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nanos: pulumi.decodeInput(map['nanos'], pulumi.decodeInt),
+      seconds: pulumi.decodeInput(map['seconds'], pulumi.decodeString),
     );
   }
 }

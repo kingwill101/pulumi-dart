@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dataset_reference_response.dart';
 import 'flavor_data_response.dart';
 
@@ -8,26 +9,37 @@ import 'flavor_data_response.dart';
 class ModelVersionPropertiesResponse {
   /// Array of dataset references
   final pulumi.Input<List<DatasetReferenceResponse>?>? datasets;
+
   /// The asset description text.
   final pulumi.Input<String?>? description;
+
   /// Mapping of model flavors to their properties.
   final pulumi.Input<Map<String, FlavorDataResponse>?>? flavors;
+
   /// If the name version are system generated (anonymous registration).
   final pulumi.Input<bool?>? isAnonymous;
+
   /// Is the asset archived?
   final pulumi.Input<bool?>? isArchived;
+
   /// Name of the training job which produced this model
   final pulumi.Input<String?>? jobName;
+
   /// The storage format for this entity. Used for NCD.
   final pulumi.Input<String?>? modelType;
+
   /// The URI path to the model contents.
   final pulumi.Input<String?>? modelUri;
+
   /// The asset property dictionary.
   final pulumi.Input<Map<String, String>?>? properties;
+
   /// Provisioning state for the model version.
   final pulumi.Input<String> provisioningState;
+
   /// Stage in the model lifecycle assigned to this model
   final pulumi.Input<String?>? stage;
+
   /// Tag dictionary. Tags can be added, removed, and updated.
   final pulumi.Input<Map<String, String>?>? tags;
 
@@ -44,7 +56,7 @@ class ModelVersionPropertiesResponse {
   /// [provisioningState] Provisioning state for the model version.
   /// [stage] Stage in the model lifecycle assigned to this model
   /// [tags] Tag dictionary. Tags can be added, removed, and updated.
-  ModelVersionPropertiesResponse({
+  new({
     this.datasets,
     this.description,
     this.flavors,
@@ -57,13 +69,36 @@ class ModelVersionPropertiesResponse {
     required this.provisioningState,
     this.stage,
     this.tags,
-  }) : isAnonymous = isAnonymous ?? pulumi.Input.fromValue(false), isArchived = isArchived ?? pulumi.Input.fromValue(false);
+  }) : isAnonymous = isAnonymous ?? pulumi.Input.fromValue(false),
+       isArchived = isArchived ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'datasets': ?pulumi.Input.mapOptionalInputValue<List<DatasetReferenceResponse>, List<Map<String, dynamic>>>(datasets, (value) => pulumi.Input.encodeList<DatasetReferenceResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'datasets':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<DatasetReferenceResponse>,
+            List<Map<String, dynamic>>
+          >(
+            datasets,
+            (value) =>
+                pulumi.Input.encodeList<
+                  DatasetReferenceResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'description': ?description,
-      'flavors': ?pulumi.Input.mapOptionalInputValue<Map<String, FlavorDataResponse>, Map<String, Map<String, dynamic>>>(flavors, (value) => pulumi.Input.encodeMapValues<FlavorDataResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'flavors':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, FlavorDataResponse>,
+            Map<String, Map<String, dynamic>>
+          >(
+            flavors,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  FlavorDataResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'isAnonymous': ?isAnonymous,
       'isArchived': ?isArchived,
       'jobName': ?jobName,
@@ -76,20 +111,51 @@ class ModelVersionPropertiesResponse {
     };
   }
 
-  factory ModelVersionPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ModelVersionPropertiesResponse(
-      datasets: (() { final guardedValue = map['datasets']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DatasetReferenceResponse>(guardedValue, (value) => DatasetReferenceResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      flavors: (() { final guardedValue = map['flavors']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<FlavorDataResponse>(guardedValue, (value) => FlavorDataResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      isAnonymous: (() { final guardedValue = map['isAnonymous']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      isArchived: (() { final guardedValue = map['isArchived']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      jobName: (() { final guardedValue = map['jobName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      modelType: (() { final guardedValue = map['modelType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      modelUri: (() { final guardedValue = map['modelUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      stage: (() { final guardedValue = map['stage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasets: pulumi.decodeOptionalInput(
+        map['datasets'],
+        (value) =>
+            pulumi.decodeObjectList(value, DatasetReferenceResponse.fromMap),
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      flavors: pulumi.decodeOptionalInput(
+        map['flavors'],
+        (value) => pulumi.decodeObjectMap(value, FlavorDataResponse.fromMap),
+      ),
+      isAnonymous: pulumi.decodeOptionalInput(
+        map['isAnonymous'],
+        pulumi.decodeBool,
+      ),
+      isArchived: pulumi.decodeOptionalInput(
+        map['isArchived'],
+        pulumi.decodeBool,
+      ),
+      jobName: pulumi.decodeOptionalInput(map['jobName'], pulumi.decodeString),
+      modelType: pulumi.decodeOptionalInput(
+        map['modelType'],
+        pulumi.decodeString,
+      ),
+      modelUri: pulumi.decodeOptionalInput(
+        map['modelUri'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      stage: pulumi.decodeOptionalInput(map['stage'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

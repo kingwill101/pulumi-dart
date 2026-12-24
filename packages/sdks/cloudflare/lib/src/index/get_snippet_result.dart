@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSnippet.
-class GetSnippetResult {
+class const GetSnippetResult({
   /// Indicates when the snippet was created.
-  final String? createdOn;
+  final String? createdOn,
+
   /// Identify the snippet.
-  final String? id;
+  final String? id,
+
   /// Indicates when the snippet was last modified.
-  final String? modifiedOn;
+  final String? modifiedOn,
+
   /// Identify the snippet.
-  final String? snippetName;
+  final String? snippetName,
+
   /// Use this field to specify the unique ID of the zone.
-  final String? zoneId;
-
-  /// Creates a new [GetSnippetResult].
-  /// [createdOn] Indicates when the snippet was created.
-  /// [id] Identify the snippet.
-  /// [modifiedOn] Indicates when the snippet was last modified.
-  /// [snippetName] Identify the snippet.
-  /// [zoneId] Use this field to specify the unique ID of the zone.
-  const GetSnippetResult({
-    this.createdOn,
-    this.id,
-    this.modifiedOn,
-    this.snippetName,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdOn': ?createdOn,
@@ -38,13 +29,16 @@ class GetSnippetResult {
     };
   }
 
-  factory GetSnippetResult.fromMap(Map<String, dynamic> map) {
-    return GetSnippetResult(
-      createdOn: (() { final guardedValue = map['createdOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      modifiedOn: (() { final guardedValue = map['modifiedOn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      snippetName: (() { final guardedValue = map['snippetName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdOn: pulumi.decodeOptional(map['createdOn'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      modifiedOn: pulumi.decodeOptional(map['modifiedOn'], pulumi.decodeString),
+      snippetName: pulumi.decodeOptional(
+        map['snippetName'],
+        pulumi.decodeString,
+      ),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

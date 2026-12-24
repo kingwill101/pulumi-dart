@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFileSystemProtection {
-  final pulumi.Input<String> replicationOverwrite;
-
-  /// Creates a new [GetFileSystemProtection].
-  /// [replicationOverwrite] Required.
-  const GetFileSystemProtection({
-    required this.replicationOverwrite,
-  });
-
+class const GetFileSystemProtection({
+  required final pulumi.Input<String> replicationOverwrite,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'replicationOverwrite': replicationOverwrite,
-    };
+    return <String, dynamic>{'replicationOverwrite': replicationOverwrite};
   }
 
-  factory GetFileSystemProtection.fromMap(Map<String, dynamic> map) {
-    return GetFileSystemProtection(
-      replicationOverwrite: pulumi.Input.fromValue(map['replicationOverwrite'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      replicationOverwrite: pulumi.decodeInput(
+        map['replicationOverwrite'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

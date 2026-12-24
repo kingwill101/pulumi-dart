@@ -1,41 +1,74 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'space_space_settings_jupyter_lab_app_settings_app_lifecycle_management.dart';
 import 'space_space_settings_jupyter_lab_app_settings_code_repository.dart';
 import 'space_space_settings_jupyter_lab_app_settings_default_resource_spec.dart';
 
-class SpaceSpaceSettingsJupyterLabAppSettings {
+class const SpaceSpaceSettingsJupyterLabAppSettings({
   /// Settings that are used to configure and manage the lifecycle of JupyterLab applications in a space. See `appLifecycleManagement` Block below.
-  final pulumi.Input<SpaceSpaceSettingsJupyterLabAppSettingsAppLifecycleManagement?>? appLifecycleManagement;
+  final pulumi.Input<
+    SpaceSpaceSettingsJupyterLabAppSettingsAppLifecycleManagement?
+  >?
+  appLifecycleManagement,
+
   /// A list of Git repositories that SageMaker AI automatically displays to users for cloning in the JupyterLab application. See `codeRepository` Block below.
-  final pulumi.Input<List<SpaceSpaceSettingsJupyterLabAppSettingsCodeRepository>?>? codeRepositories;
+  final pulumi.Input<
+    List<SpaceSpaceSettingsJupyterLabAppSettingsCodeRepository>?
+  >?
+  codeRepositories,
+
   /// Default instance type and the ARN of the SageMaker AI image created on the instance. See `defaultResourceSpec` Block below.
-  final pulumi.Input<SpaceSpaceSettingsJupyterLabAppSettingsDefaultResourceSpec> defaultResourceSpec;
-
-  /// Creates a new [SpaceSpaceSettingsJupyterLabAppSettings].
-  /// [appLifecycleManagement] Settings that are used to configure and manage the lifecycle of JupyterLab applications in a space. See `appLifecycleManagement` Block below.
-  /// [codeRepositories] A list of Git repositories that SageMaker AI automatically displays to users for cloning in the JupyterLab application. See `codeRepository` Block below.
-  /// [defaultResourceSpec] Default instance type and the ARN of the SageMaker AI image created on the instance. See `defaultResourceSpec` Block below.
-  const SpaceSpaceSettingsJupyterLabAppSettings({
-    this.appLifecycleManagement,
-    this.codeRepositories,
-    required this.defaultResourceSpec,
-  });
-
+  required final pulumi.Input<
+    SpaceSpaceSettingsJupyterLabAppSettingsDefaultResourceSpec
+  >
+  defaultResourceSpec,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'appLifecycleManagement': ?pulumi.Input.mapOptionalInputValue<SpaceSpaceSettingsJupyterLabAppSettingsAppLifecycleManagement, Map<String, dynamic>>(appLifecycleManagement, (value) => value.toMap()),
-      'codeRepositories': ?pulumi.Input.mapOptionalInputValue<List<SpaceSpaceSettingsJupyterLabAppSettingsCodeRepository>, List<Map<String, dynamic>>>(codeRepositories, (value) => pulumi.Input.encodeList<SpaceSpaceSettingsJupyterLabAppSettingsCodeRepository, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'defaultResourceSpec': pulumi.Input.mapInputValue<SpaceSpaceSettingsJupyterLabAppSettingsDefaultResourceSpec, Map<String, dynamic>>(defaultResourceSpec, (value) => value.toMap()),
+      'appLifecycleManagement':
+          ?pulumi.Input.mapOptionalInputValue<
+            SpaceSpaceSettingsJupyterLabAppSettingsAppLifecycleManagement,
+            Map<String, dynamic>
+          >(appLifecycleManagement, (value) => value.toMap()),
+      'codeRepositories':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<SpaceSpaceSettingsJupyterLabAppSettingsCodeRepository>,
+            List<Map<String, dynamic>>
+          >(
+            codeRepositories,
+            (value) =>
+                pulumi.Input.encodeList<
+                  SpaceSpaceSettingsJupyterLabAppSettingsCodeRepository,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'defaultResourceSpec':
+          pulumi.Input.mapInputValue<
+            SpaceSpaceSettingsJupyterLabAppSettingsDefaultResourceSpec,
+            Map<String, dynamic>
+          >(defaultResourceSpec, (value) => value.toMap()),
     };
   }
 
-  factory SpaceSpaceSettingsJupyterLabAppSettings.fromMap(Map<String, dynamic> map) {
-    return SpaceSpaceSettingsJupyterLabAppSettings(
-      appLifecycleManagement: (() { final guardedValue = map['appLifecycleManagement']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SpaceSpaceSettingsJupyterLabAppSettingsAppLifecycleManagement.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      codeRepositories: (() { final guardedValue = map['codeRepositories']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<SpaceSpaceSettingsJupyterLabAppSettingsCodeRepository>(guardedValue, (value) => SpaceSpaceSettingsJupyterLabAppSettingsCodeRepository.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      defaultResourceSpec: pulumi.Input.fromValue(SpaceSpaceSettingsJupyterLabAppSettingsDefaultResourceSpec.fromMap((map['defaultResourceSpec']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appLifecycleManagement: pulumi.decodeOptionalObjectInput(
+        map['appLifecycleManagement'],
+        SpaceSpaceSettingsJupyterLabAppSettingsAppLifecycleManagement.fromMap,
+      ),
+      codeRepositories: pulumi.decodeOptionalInput(
+        map['codeRepositories'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          SpaceSpaceSettingsJupyterLabAppSettingsCodeRepository.fromMap,
+        ),
+      ),
+      defaultResourceSpec: pulumi.decodeObjectInput(
+        map['defaultResourceSpec'],
+        SpaceSpaceSettingsJupyterLabAppSettingsDefaultResourceSpec.fromMap,
+      ),
     );
   }
 }

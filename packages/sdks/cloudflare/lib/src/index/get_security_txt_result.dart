@@ -1,57 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSecurityTxt.
-class GetSecurityTxtResult {
+class const GetSecurityTxtResult({
   /// Link(s) to a page where security researchers are recognised for their reports.
-  final List<String>? acknowledgments;
+  final List<String>? acknowledgments,
+
   /// Canonical URI where the security.txt file is located.
-  final List<String>? canonicals;
+  final List<String>? canonicals,
+
   /// Methods that researchers should use for reporting vulnerabilities. Can be a URI for an email address, phone number, or URL.
-  final List<String>? contacts;
+  final List<String>? contacts,
+
   /// Whether or not to serve the security.txt file in this zone. If false, security.txt requests will pass through to the origin server.
-  final bool? enabled;
+  final bool? enabled,
+
   /// URI(s) pointing to a location where an encryption key that researchers should use for encrypted communications can be retrieved. The key itself must not appear in this field.
-  final List<String>? encryptions;
+  final List<String>? encryptions,
+
   /// RFC3339-formatted date and time string indicating the time that, after which, the contents of the security.txt file should be considered stale. It is recommended that this value is less than a year into the future.
-  final String? expires;
+  final String? expires,
+
   /// Link(s) to any security-related job positions.
-  final List<String>? hirings;
+  final List<String>? hirings,
+
   /// Identifier.
-  final String? id;
+  final String? id,
+
   /// Link(s) to where a vulnerability disclosure policy is located.
-  final List<String>? policies;
+  final List<String>? policies,
+
   /// Comma-separated list of natural languages that are preferred when submitting security reports. Language codes should be as defined in RFC5646.
-  final String? preferredLanguages;
+  final String? preferredLanguages,
+
   /// Identifier.
-  final String? zoneId;
-
-  /// Creates a new [GetSecurityTxtResult].
-  /// [acknowledgments] Link(s) to a page where security researchers are recognised for their reports.
-  /// [canonicals] Canonical URI where the security.txt file is located.
-  /// [contacts] Methods that researchers should use for reporting vulnerabilities. Can be a URI for an email address, phone number, or URL.
-  /// [enabled] Whether or not to serve the security.txt file in this zone. If false, security.txt requests will pass through to the origin server.
-  /// [encryptions] URI(s) pointing to a location where an encryption key that researchers should use for encrypted communications can be retrieved. The key itself must not appear in this field.
-  /// [expires] RFC3339-formatted date and time string indicating the time that, after which, the contents of the security.txt file should be considered stale. It is recommended that this value is less than a year into the future.
-  /// [hirings] Link(s) to any security-related job positions.
-  /// [id] Identifier.
-  /// [policies] Link(s) to where a vulnerability disclosure policy is located.
-  /// [preferredLanguages] Comma-separated list of natural languages that are preferred when submitting security reports. Language codes should be as defined in RFC5646.
-  /// [zoneId] Identifier.
-  const GetSecurityTxtResult({
-    this.acknowledgments,
-    this.canonicals,
-    this.contacts,
-    this.enabled,
-    this.encryptions,
-    this.expires,
-    this.hirings,
-    this.id,
-    this.policies,
-    this.preferredLanguages,
-    this.zoneId,
-  });
-
+  final String? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'acknowledgments': ?acknowledgments,
@@ -68,19 +53,40 @@ class GetSecurityTxtResult {
     };
   }
 
-  factory GetSecurityTxtResult.fromMap(Map<String, dynamic> map) {
-    return GetSecurityTxtResult(
-      acknowledgments: (() { final guardedValue = map['acknowledgments']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      canonicals: (() { final guardedValue = map['canonicals']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      contacts: (() { final guardedValue = map['contacts']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      encryptions: (() { final guardedValue = map['encryptions']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      expires: (() { final guardedValue = map['expires']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      hirings: (() { final guardedValue = map['hirings']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      policies: (() { final guardedValue = map['policies']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      preferredLanguages: (() { final guardedValue = map['preferredLanguages']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acknowledgments: pulumi.decodeOptional(
+        map['acknowledgments'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      canonicals: pulumi.decodeOptional(
+        map['canonicals'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      contacts: pulumi.decodeOptional(
+        map['contacts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      enabled: pulumi.decodeOptional(map['enabled'], pulumi.decodeBool),
+      encryptions: pulumi.decodeOptional(
+        map['encryptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      expires: pulumi.decodeOptional(map['expires'], pulumi.decodeString),
+      hirings: pulumi.decodeOptional(
+        map['hirings'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      policies: pulumi.decodeOptional(
+        map['policies'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      preferredLanguages: pulumi.decodeOptional(
+        map['preferredLanguages'],
+        pulumi.decodeString,
+      ),
+      zoneId: pulumi.decodeOptional(map['zoneId'], pulumi.decodeString),
     );
   }
 }

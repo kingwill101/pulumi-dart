@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The VNet solution for linker
-class VNetSolution {
+class const VNetSolution({
   /// Indicates whether to clean up previous operation when Linker is updating or deleting
-  final pulumi.Input<dynamic>? deleteOrUpdateBehavior;
+  final pulumi.Input<dynamic>? deleteOrUpdateBehavior,
+
   /// Type of VNet solution.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [VNetSolution].
-  /// [deleteOrUpdateBehavior] Indicates whether to clean up previous operation when Linker is updating or deleting
-  /// [type] Type of VNet solution.
-  const VNetSolution({
-    this.deleteOrUpdateBehavior,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deleteOrUpdateBehavior': ?deleteOrUpdateBehavior,
@@ -24,10 +17,13 @@ class VNetSolution {
     };
   }
 
-  factory VNetSolution.fromMap(Map<String, dynamic> map) {
-    return VNetSolution(
-      deleteOrUpdateBehavior: (() { final guardedValue = map['deleteOrUpdateBehavior']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleteOrUpdateBehavior: pulumi.decodeOptionalInput(
+        map['deleteOrUpdateBehavior'],
+        (value) => value,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

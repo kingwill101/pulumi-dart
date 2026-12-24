@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'endpoint_access_args.dart';
 import 'endpoint_access_state.dart';
 import 'endpoint_access_vpc_endpoint.dart';
@@ -135,20 +136,28 @@ import 'endpoint_access_vpc_endpoint.dart';
 class EndpointAccess extends pulumi.CustomResource {
   /// The DNS address of the endpoint.
   late final pulumi.Output<String> address;
+
   /// The cluster identifier of the cluster to access.
   late final pulumi.Output<String> clusterIdentifier;
+
   /// The Redshift-managed VPC endpoint name.
   late final pulumi.Output<String> endpointName;
+
   /// The port number on which the cluster accepts incoming connections.
   late final pulumi.Output<int> port;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The Amazon Web Services account ID of the owner of the cluster. This is only required if the cluster is in another Amazon Web Services account.
   late final pulumi.Output<String> resourceOwner;
+
   /// The subnet group from which Amazon Redshift chooses the subnet to deploy the endpoint.
   late final pulumi.Output<String> subnetGroupName;
+
   /// The connection endpoint for connecting to an Amazon Redshift cluster through the proxy. See details below.
   late final pulumi.Output<List<EndpointAccessVpcEndpoint>> vpcEndpoints;
+
   /// The security group that defines the ports, protocols, and sources for inbound traffic that you are authorizing into your endpoint.
   late final pulumi.Output<List<String>> vpcSecurityGroupIds;
 
@@ -161,11 +170,11 @@ class EndpointAccess extends pulumi.CustomResource {
     EndpointAccessArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/endpointAccess:EndpointAccess',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:redshift/endpointAccess:EndpointAccess',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     address = registerOutput<String>('address');
     clusterIdentifier = registerOutput<String>('clusterIdentifier');
     endpointName = registerOutput<String>('endpointName');
@@ -173,8 +182,21 @@ class EndpointAccess extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     resourceOwner = registerOutput<String>('resourceOwner');
     subnetGroupName = registerOutput<String>('subnetGroupName');
-    vpcEndpoints = registerOutput<List<EndpointAccessVpcEndpoint>>('vpcEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointAccessVpcEndpoint>(guardedValue, (value) => EndpointAccessVpcEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vpcEndpoints = registerOutput<List<EndpointAccessVpcEndpoint>>(
+      'vpcEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EndpointAccessVpcEndpoint.fromMap),
+      ),
+    );
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [EndpointAccess] resource's state with the given [name] and [id].
@@ -196,11 +218,11 @@ class EndpointAccess extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/endpointAccess:EndpointAccess',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:redshift/endpointAccess:EndpointAccess',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     address = registerOutput<String>('address');
     clusterIdentifier = registerOutput<String>('clusterIdentifier');
     endpointName = registerOutput<String>('endpointName');
@@ -208,8 +230,21 @@ class EndpointAccess extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     resourceOwner = registerOutput<String>('resourceOwner');
     subnetGroupName = registerOutput<String>('subnetGroupName');
-    vpcEndpoints = registerOutput<List<EndpointAccessVpcEndpoint>>('vpcEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointAccessVpcEndpoint>(guardedValue, (value) => EndpointAccessVpcEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vpcEndpoints = registerOutput<List<EndpointAccessVpcEndpoint>>(
+      'vpcEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EndpointAccessVpcEndpoint.fromMap),
+      ),
+    );
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [EndpointAccess] resource.
@@ -228,7 +263,20 @@ class EndpointAccess extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     resourceOwner = registerOutput<String>('resourceOwner');
     subnetGroupName = registerOutput<String>('subnetGroupName');
-    vpcEndpoints = registerOutput<List<EndpointAccessVpcEndpoint>>('vpcEndpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<EndpointAccessVpcEndpoint>(guardedValue, (value) => EndpointAccessVpcEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    vpcSecurityGroupIds = registerOutput<List<String>>('vpcSecurityGroupIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    vpcEndpoints = registerOutput<List<EndpointAccessVpcEndpoint>>(
+      'vpcEndpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, EndpointAccessVpcEndpoint.fromMap),
+      ),
+    );
+    vpcSecurityGroupIds = registerOutput<List<String>>(
+      'vpcSecurityGroupIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

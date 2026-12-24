@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_tag_key_args.dart';
 import 'get_tag_key_iam_policy_args.dart';
 import 'get_tag_key_iam_policy_result.dart';
@@ -248,11 +249,13 @@ pulumi.Output<GetTagKeyResult> getTagKeyOutput(
   GetTagKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:tags/getTagKey:getTagKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:tags/getTagKey:getTagKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagKeyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for tagkey
@@ -378,11 +381,13 @@ pulumi.Output<GetTagKeyIamPolicyResult> getTagKeyIamPolicyOutput(
   GetTagKeyIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:tags/getTagKeyIamPolicy:getTagKeyIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagKeyIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:tags/getTagKeyIamPolicy:getTagKeyIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagKeyIamPolicyResult.fromMap);
 }
 
 /// Get tag keys by org or project `parent`.
@@ -607,11 +612,13 @@ pulumi.Output<GetTagKeysResult> getTagKeysOutput(
   GetTagKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:tags/getTagKeys:getTagKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:tags/getTagKeys:getTagKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagKeysResult.fromMap);
 }
 
 /// Get a tag value by `parent` key and `shortName`.
@@ -743,11 +750,13 @@ pulumi.Output<GetTagValueResult> getTagValueOutput(
   GetTagValueArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:tags/getTagValue:getTagValue',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagValueResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:tags/getTagValue:getTagValue',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagValueResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for tagvalue
@@ -873,11 +882,13 @@ pulumi.Output<GetTagValueIamPolicyResult> getTagValueIamPolicyOutput(
   GetTagValueIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:tags/getTagValueIamPolicy:getTagValueIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagValueIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:tags/getTagValueIamPolicy:getTagValueIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagValueIamPolicyResult.fromMap);
 }
 
 /// Get tag values from a `parent` key.
@@ -1002,9 +1013,11 @@ pulumi.Output<GetTagValuesResult> getTagValuesOutput(
   GetTagValuesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:tags/getTagValues:getTagValues',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagValuesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:tags/getTagValues:getTagValues',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagValuesResult.fromMap);
 }

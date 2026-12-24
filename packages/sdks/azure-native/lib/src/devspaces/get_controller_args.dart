@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getController.
 /// {@endtemplate}
 /// {@macro pulumi_devspaces_get_controller_args_doc}
-class GetControllerArgs {
+class const GetControllerArgs({
   /// Name of the resource.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Resource group to which the resource belongs.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetControllerArgs].
-  /// [name] Name of the resource.
-  /// [resourceGroupName] Resource group to which the resource belongs.
-  const GetControllerArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetControllerArgs {
     };
   }
 
-  factory GetControllerArgs.fromMap(Map<String, dynamic> map) {
-    return GetControllerArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

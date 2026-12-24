@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Task Spec
-class TaskSpec {
+class const TaskSpec({
   /// Name of Task
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Task specification
-  final pulumi.Input<dynamic> specification;
+  required final pulumi.Input<dynamic> specification,
+
   /// Target ARM id
-  final pulumi.Input<String?>? targetId;
-
-  /// Creates a new [TaskSpec].
-  /// [name] Name of Task
-  /// [specification] Task specification
-  /// [targetId] Target ARM id
-  const TaskSpec({
-    required this.name,
-    required this.specification,
-    this.targetId,
-  });
-
+  final pulumi.Input<String?>? targetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -29,11 +21,14 @@ class TaskSpec {
     };
   }
 
-  factory TaskSpec.fromMap(Map<String, dynamic> map) {
-    return TaskSpec(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      specification: pulumi.Input.fromValue(map['specification']),
-      targetId: (() { final guardedValue = map['targetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      specification: pulumi.decodeInput(map['specification'], (value) => value),
+      targetId: pulumi.decodeOptionalInput(
+        map['targetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

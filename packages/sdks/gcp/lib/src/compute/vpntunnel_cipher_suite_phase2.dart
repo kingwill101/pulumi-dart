@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VPNTunnelCipherSuitePhase2 {
+class const VPNTunnelCipherSuitePhase2({
   /// Encryption algorithms.
-  final pulumi.Input<List<String>?>? encryptions;
+  final pulumi.Input<List<String>?>? encryptions,
+
   /// Integrity algorithms.
-  final pulumi.Input<List<String>?>? integrities;
+  final pulumi.Input<List<String>?>? integrities,
+
   /// Perfect forward secrecy groups.
-  final pulumi.Input<List<String>?>? pfs;
-
-  /// Creates a new [VPNTunnelCipherSuitePhase2].
-  /// [encryptions] Encryption algorithms.
-  /// [integrities] Integrity algorithms.
-  /// [pfs] Perfect forward secrecy groups.
-  const VPNTunnelCipherSuitePhase2({
-    this.encryptions,
-    this.integrities,
-    this.pfs,
-  });
-
+  final pulumi.Input<List<String>?>? pfs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encryptions': ?encryptions,
@@ -28,11 +20,20 @@ class VPNTunnelCipherSuitePhase2 {
     };
   }
 
-  factory VPNTunnelCipherSuitePhase2.fromMap(Map<String, dynamic> map) {
-    return VPNTunnelCipherSuitePhase2(
-      encryptions: (() { final guardedValue = map['encryptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      integrities: (() { final guardedValue = map['integrities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      pfs: (() { final guardedValue = map['pfs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encryptions: pulumi.decodeOptionalInput(
+        map['encryptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      integrities: pulumi.decodeOptionalInput(
+        map['integrities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      pfs: pulumi.decodeOptionalInput(
+        map['pfs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

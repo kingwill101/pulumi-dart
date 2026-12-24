@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSnapshotPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_get_snapshot_policy_args_doc}
-class GetSnapshotPolicyArgs {
+class const GetSnapshotPolicyArgs({
   /// The name of the NetApp account
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the snapshot policy
-  final pulumi.Input<String> snapshotPolicyName;
-
-  /// Creates a new [GetSnapshotPolicyArgs].
-  /// [accountName] The name of the NetApp account
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [snapshotPolicyName] The name of the snapshot policy
-  const GetSnapshotPolicyArgs({
-    required this.accountName,
-    required this.resourceGroupName,
-    required this.snapshotPolicyName,
-  });
-
+  required final pulumi.Input<String> snapshotPolicyName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,17 @@ class GetSnapshotPolicyArgs {
     };
   }
 
-  factory GetSnapshotPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetSnapshotPolicyArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      snapshotPolicyName: pulumi.Input.fromValue(map['snapshotPolicyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      snapshotPolicyName: pulumi.decodeInput(
+        map['snapshotPolicyName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

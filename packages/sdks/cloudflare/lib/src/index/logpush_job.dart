@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'logpush_job_args.dart';
 import 'logpush_job_output_options.dart';
 import 'logpush_job_state.dart';
@@ -342,45 +343,64 @@ import 'logpush_job_state.dart';
 class LogpushJob extends pulumi.CustomResource {
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
   late final pulumi.Output<String?> accountId;
+
   /// Name of the dataset. A list of supported datasets can be found on the [Developer Docs](https://developers.cloudflare.com/logs/reference/log-fields/).
   /// Available values: "access*requests", "account*abuse*protection*events", "ai*gateway*events", "audit*logs", "audit*logs*v2", "biso*user*actions", "casb*findings", "device*posture*results", "dex*application*tests", "dex*device*state*events", "dlp*forensic*copies", "dns*firewall*logs", "dns*logs", "email*security*alerts", "email*security*post*delivery*events", "firewall*events", "gateway*dns", "gateway*http", "gateway*network", "http*requests", "ipsec*logs", "magic*bgp*logs", "magic*ids*detections", "mcp*portal*logs", "mnm*flow*logs", "nel*reports", "network*analytics*logs", "page*shield*events", "sinkhole*http*logs", "spectrum*events", "ssh*logs", "turnstile*events", "warp*config*changes", "warp*toggle*changes", "websocket*analytics", "workers*trace*events", "zaraz*events", "zero*trust*network_sessions".
   late final pulumi.Output<String> dataset;
+
   /// Uniquely identifies a resource (such as an s3 bucket) where data. will be pushed. Additional configuration parameters supported by the destination may be included.
   late final pulumi.Output<String> destinationConf;
+
   /// Sanitized destination descriptor with credentials removed.
   late final pulumi.Output<String> destinationName;
+
   /// Flag that indicates if the job is enabled.
   late final pulumi.Output<bool> enabled;
+
   /// If not null, the job is currently failing. Failures are usually. repetitive (example: no permissions to write to destination bucket). Only the last failure is recorded. On successful execution of a job the error*message and last*error are set to null.
   late final pulumi.Output<String> errorMessage;
+
   /// The filters to select the events to include and/or remove from your logs. For more information, refer to [Filters](https://developers.cloudflare.com/logs/reference/filters/).
   late final pulumi.Output<String> filter;
+
   /// When true, excludes DDoS attack traffic from logs. This option is supported for the `httpRequests`, `firewallEvents`, and `networkAnalyticsLogs` datasets.
   late final pulumi.Output<bool> filterAttackTraffic;
+
   /// This field is deprecated. Please use `max_upload_*` parameters instead. . The frequency at which Cloudflare sends batches of logs to your destination. Setting frequency to high sends your logs in larger quantities of smaller files. Setting frequency to low sends logs in smaller quantities of larger files.
   /// Available values: "high", "low".
   late final pulumi.Output<String> frequency;
+
   /// The kind parameter (optional) is used to differentiate between Logpush and Edge Log Delivery jobs (when supported by the dataset).
   /// Available values: "", "edge".
   late final pulumi.Output<String> kind;
+
   /// Records the last time for which logs have been successfully pushed. If the last successful push was for logs range 2018-07-23T10:00:00Z to 2018-07-23T10:01:00Z then the value of this field will be 2018-07-23T10:01:00Z. If the job has never run or has just been enabled and hasn't run yet then the field will be empty.
   late final pulumi.Output<String> lastComplete;
+
   /// Records the last time the job failed. If not null, the job is currently. failing. If null, the job has either never failed or has run successfully at least once since last failure. See also the errorMessage field.
   late final pulumi.Output<String> lastError;
+
   /// This field is deprecated. Use `outputOptions` instead. Configuration string. It specifies things like requested fields and timestamp formats. If migrating from the logpull api, copy the url (full url or just the query string) of your call here, and logpush will keep on making this call for you, setting start and end times appropriately.
   late final pulumi.Output<String> logpullOptions;
+
   /// The maximum uncompressed file size of a batch of logs. This setting value must be between `5 MB` and `1 GB`, or `0` to disable it. Note that you cannot set a minimum file size; this means that log files may be much smaller than this batch size.
   late final pulumi.Output<int> maxUploadBytes;
+
   /// The maximum interval in seconds for log batches. This setting must be between 30 and 300 seconds (5 minutes), or `0` to disable it. Note that you cannot specify a minimum interval for log batches; this means that log files may be sent in shorter intervals than this.
   late final pulumi.Output<int> maxUploadIntervalSeconds;
+
   /// The maximum number of log lines per batch. This setting must be between 1000 and 1,000,000 lines, or `0` to disable it. Note that you cannot specify a minimum number of log lines per batch; this means that log files may contain many fewer lines than this.
   late final pulumi.Output<int> maxUploadRecords;
+
   /// Optional human readable job name. Not unique. Cloudflare suggests. that you set this to a meaningful string, like the domain name, to make it easier to identify your job.
   late final pulumi.Output<String> name;
+
   /// The structured replacement for `logpullOptions`. When including this field, the `logpullOption` field will be ignored.
   late final pulumi.Output<LogpushJobOutputOptions?> outputOptions;
+
   /// Ownership challenge token to prove destination ownership.
   late final pulumi.Output<String?> ownershipChallenge;
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
   late final pulumi.Output<String?> zoneId;
 
@@ -393,12 +413,15 @@ class LogpushJob extends pulumi.CustomResource {
     LogpushJobArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/logpushJob:LogpushJob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['destinationConf', 'ownershipChallenge'],
-        ) {
+         'cloudflare:index/logpushJob:LogpushJob',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const [
+           'destinationConf',
+           'ownershipChallenge',
+         ],
+       ) {
     accountId = registerOutput<String?>('accountId');
     dataset = registerOutput<String>('dataset');
     destinationConf = registerOutput<String>('destinationConf', isSecret: true);
@@ -416,8 +439,15 @@ class LogpushJob extends pulumi.CustomResource {
     maxUploadIntervalSeconds = registerOutput<int>('maxUploadIntervalSeconds');
     maxUploadRecords = registerOutput<int>('maxUploadRecords');
     this.name = registerOutput<String>('name');
-    outputOptions = registerOutput<LogpushJobOutputOptions?>('outputOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LogpushJobOutputOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ownershipChallenge = registerOutput<String?>('ownershipChallenge', isSecret: true);
+    outputOptions = registerOutput<LogpushJobOutputOptions?>(
+      'outputOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LogpushJobOutputOptions.fromMap),
+    );
+    ownershipChallenge = registerOutput<String?>(
+      'ownershipChallenge',
+      isSecret: true,
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 
@@ -440,11 +470,11 @@ class LogpushJob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/logpushJob:LogpushJob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/logpushJob:LogpushJob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
     dataset = registerOutput<String>('dataset');
     destinationConf = registerOutput<String>('destinationConf', isSecret: true);
@@ -462,8 +492,15 @@ class LogpushJob extends pulumi.CustomResource {
     maxUploadIntervalSeconds = registerOutput<int>('maxUploadIntervalSeconds');
     maxUploadRecords = registerOutput<int>('maxUploadRecords');
     this.name = registerOutput<String>('name');
-    outputOptions = registerOutput<LogpushJobOutputOptions?>('outputOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LogpushJobOutputOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ownershipChallenge = registerOutput<String?>('ownershipChallenge', isSecret: true);
+    outputOptions = registerOutput<LogpushJobOutputOptions?>(
+      'outputOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LogpushJobOutputOptions.fromMap),
+    );
+    ownershipChallenge = registerOutput<String?>(
+      'ownershipChallenge',
+      isSecret: true,
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 
@@ -474,7 +511,10 @@ class LogpushJob extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['destinationConf', 'ownershipChallenge'],
+        additionalSecretOutputs: const [
+          'destinationConf',
+          'ownershipChallenge',
+        ],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String?>('accountId');
@@ -493,9 +533,16 @@ class LogpushJob extends pulumi.CustomResource {
     maxUploadBytes = registerOutput<int>('maxUploadBytes');
     maxUploadIntervalSeconds = registerOutput<int>('maxUploadIntervalSeconds');
     maxUploadRecords = registerOutput<int>('maxUploadRecords');
-    this.name = registerOutput<String>('name');
-    outputOptions = registerOutput<LogpushJobOutputOptions?>('outputOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LogpushJobOutputOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ownershipChallenge = registerOutput<String?>('ownershipChallenge', isSecret: true);
+    name = registerOutput<String>('name');
+    outputOptions = registerOutput<LogpushJobOutputOptions?>(
+      'outputOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LogpushJobOutputOptions.fromMap),
+    );
+    ownershipChallenge = registerOutput<String?>(
+      'ownershipChallenge',
+      isSecret: true,
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 }

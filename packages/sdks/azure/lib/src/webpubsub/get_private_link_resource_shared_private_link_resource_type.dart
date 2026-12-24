@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPrivateLinkResourceSharedPrivateLinkResourceType {
+class const GetPrivateLinkResourceSharedPrivateLinkResourceType({
   /// The description of the resource type that has been onboarded to private link service.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The  name for the resource that has been onboarded to private link service.
-  final pulumi.Input<String> subresourceName;
-
-  /// Creates a new [GetPrivateLinkResourceSharedPrivateLinkResourceType].
-  /// [description] The description of the resource type that has been onboarded to private link service.
-  /// [subresourceName] The  name for the resource that has been onboarded to private link service.
-  const GetPrivateLinkResourceSharedPrivateLinkResourceType({
-    required this.description,
-    required this.subresourceName,
-  });
-
+  required final pulumi.Input<String> subresourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -23,10 +16,13 @@ class GetPrivateLinkResourceSharedPrivateLinkResourceType {
     };
   }
 
-  factory GetPrivateLinkResourceSharedPrivateLinkResourceType.fromMap(Map<String, dynamic> map) {
-    return GetPrivateLinkResourceSharedPrivateLinkResourceType(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      subresourceName: pulumi.Input.fromValue(map['subresourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      subresourceName: pulumi.decodeInput(
+        map['subresourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessCustomPageWarning {
+class const AccessCustomPageWarning({
   /// Human-readable description of the finding.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// Optional pointer to the part of the template the finding refers to.
-  final pulumi.Input<String?>? ref;
+  final pulumi.Input<String?>? ref,
+
   /// The validation tier that produced the finding (e.g. html, liquid).
-  final pulumi.Input<String?>? tier;
-
-  /// Creates a new [AccessCustomPageWarning].
-  /// [message] Human-readable description of the finding.
-  /// [ref] Optional pointer to the part of the template the finding refers to.
-  /// [tier] The validation tier that produced the finding (e.g. html, liquid).
-  const AccessCustomPageWarning({
-    this.message,
-    this.ref,
-    this.tier,
-  });
-
+  final pulumi.Input<String?>? tier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'message': ?message,
-      'ref': ?ref,
-      'tier': ?tier,
-    };
+    return <String, dynamic>{'message': ?message, 'ref': ?ref, 'tier': ?tier};
   }
 
-  factory AccessCustomPageWarning.fromMap(Map<String, dynamic> map) {
-    return AccessCustomPageWarning(
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ref: (() { final guardedValue = map['ref']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tier: (() { final guardedValue = map['tier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      ref: pulumi.decodeOptionalInput(map['ref'], pulumi.decodeString),
+      tier: pulumi.decodeOptionalInput(map['tier'], pulumi.decodeString),
     );
   }
 }

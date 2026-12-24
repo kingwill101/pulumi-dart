@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DiagnosticResponseDeploymentmanagerV2beta {
+class const DiagnosticResponseDeploymentmanagerV2beta({
   /// JsonPath expression on the resource that if non empty, indicates that this field needs to be extracted as a diagnostic.
-  final pulumi.Input<String> field;
+  required final pulumi.Input<String> field,
+
   /// Level to record this diagnostic.
-  final pulumi.Input<String> level;
-
-  /// Creates a new [DiagnosticResponseDeploymentmanagerV2beta].
-  /// [field] JsonPath expression on the resource that if non empty, indicates that this field needs to be extracted as a diagnostic.
-  /// [level] Level to record this diagnostic.
-  const DiagnosticResponseDeploymentmanagerV2beta({
-    required this.field,
-    required this.level,
-  });
-
+  required final pulumi.Input<String> level,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'field': field,
-      'level': level,
-    };
+    return <String, dynamic>{'field': field, 'level': level};
   }
 
-  factory DiagnosticResponseDeploymentmanagerV2beta.fromMap(Map<String, dynamic> map) {
-    return DiagnosticResponseDeploymentmanagerV2beta(
-      field: pulumi.Input.fromValue(map['field'] as String),
-      level: pulumi.Input.fromValue(map['level'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      field: pulumi.decodeInput(map['field'], pulumi.decodeString),
+      level: pulumi.decodeInput(map['level'], pulumi.decodeString),
     );
   }
 }

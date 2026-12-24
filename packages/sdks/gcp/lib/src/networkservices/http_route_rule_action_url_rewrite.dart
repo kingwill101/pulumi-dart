@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HttpRouteRuleActionUrlRewrite {
+class const HttpRouteRuleActionUrlRewrite({
   /// Prior to forwarding the request to the selected destination, the requests host header is replaced by this value.
-  final pulumi.Input<String?>? hostRewrite;
+  final pulumi.Input<String?>? hostRewrite,
+
   /// Prior to forwarding the request to the selected destination, the matching portion of the requests path is replaced by this value.
-  final pulumi.Input<String?>? pathPrefixRewrite;
-
-  /// Creates a new [HttpRouteRuleActionUrlRewrite].
-  /// [hostRewrite] Prior to forwarding the request to the selected destination, the requests host header is replaced by this value.
-  /// [pathPrefixRewrite] Prior to forwarding the request to the selected destination, the matching portion of the requests path is replaced by this value.
-  const HttpRouteRuleActionUrlRewrite({
-    this.hostRewrite,
-    this.pathPrefixRewrite,
-  });
-
+  final pulumi.Input<String?>? pathPrefixRewrite,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostRewrite': ?hostRewrite,
@@ -23,10 +16,16 @@ class HttpRouteRuleActionUrlRewrite {
     };
   }
 
-  factory HttpRouteRuleActionUrlRewrite.fromMap(Map<String, dynamic> map) {
-    return HttpRouteRuleActionUrlRewrite(
-      hostRewrite: (() { final guardedValue = map['hostRewrite']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pathPrefixRewrite: (() { final guardedValue = map['pathPrefixRewrite']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostRewrite: pulumi.decodeOptionalInput(
+        map['hostRewrite'],
+        pulumi.decodeString,
+      ),
+      pathPrefixRewrite: pulumi.decodeOptionalInput(
+        map['pathPrefixRewrite'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

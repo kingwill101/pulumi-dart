@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiFeatureOnlineStoreFeatureviewFeatureRegistrySourceFeatureGroup {
+class const AiFeatureOnlineStoreFeatureviewFeatureRegistrySourceFeatureGroup({
   /// Identifier of the feature group.
-  final pulumi.Input<String> featureGroupId;
+  required final pulumi.Input<String> featureGroupId,
+
   /// Identifiers of features under the feature group.
-  final pulumi.Input<List<String>> featureIds;
-
-  /// Creates a new [AiFeatureOnlineStoreFeatureviewFeatureRegistrySourceFeatureGroup].
-  /// [featureGroupId] Identifier of the feature group.
-  /// [featureIds] Identifiers of features under the feature group.
-  const AiFeatureOnlineStoreFeatureviewFeatureRegistrySourceFeatureGroup({
-    required this.featureGroupId,
-    required this.featureIds,
-  });
-
+  required final pulumi.Input<List<String>> featureIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'featureGroupId': featureGroupId,
@@ -23,10 +16,16 @@ class AiFeatureOnlineStoreFeatureviewFeatureRegistrySourceFeatureGroup {
     };
   }
 
-  factory AiFeatureOnlineStoreFeatureviewFeatureRegistrySourceFeatureGroup.fromMap(Map<String, dynamic> map) {
-    return AiFeatureOnlineStoreFeatureviewFeatureRegistrySourceFeatureGroup(
-      featureGroupId: pulumi.Input.fromValue(map['featureGroupId'] as String),
-      featureIds: pulumi.Input.fromValue((map['featureIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      featureGroupId: pulumi.decodeInput(
+        map['featureGroupId'],
+        pulumi.decodeString,
+      ),
+      featureIds: pulumi.decodeInput(
+        map['featureIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

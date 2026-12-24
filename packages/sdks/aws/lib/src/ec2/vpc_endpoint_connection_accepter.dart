@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_endpoint_connection_accepter_args.dart';
 import 'vpc_endpoint_connection_accepter_state.dart';
 
@@ -242,10 +243,13 @@ import 'vpc_endpoint_connection_accepter_state.dart';
 class VpcEndpointConnectionAccepter extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// AWS VPC Endpoint ID.
   late final pulumi.Output<String> vpcEndpointId;
+
   /// AWS VPC Endpoint Service ID.
   late final pulumi.Output<String> vpcEndpointServiceId;
+
   /// State of the VPC Endpoint.
   late final pulumi.Output<String> vpcEndpointState;
 
@@ -258,11 +262,11 @@ class VpcEndpointConnectionAccepter extends pulumi.CustomResource {
     VpcEndpointConnectionAccepterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcEndpointConnectionAccepter:VpcEndpointConnectionAccepter',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/vpcEndpointConnectionAccepter:VpcEndpointConnectionAccepter',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
     vpcEndpointId = registerOutput<String>('vpcEndpointId');
     vpcEndpointServiceId = registerOutput<String>('vpcEndpointServiceId');
@@ -288,11 +292,11 @@ class VpcEndpointConnectionAccepter extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcEndpointConnectionAccepter:VpcEndpointConnectionAccepter',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/vpcEndpointConnectionAccepter:VpcEndpointConnectionAccepter',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
     vpcEndpointId = registerOutput<String>('vpcEndpointId');
     vpcEndpointServiceId = registerOutput<String>('vpcEndpointServiceId');

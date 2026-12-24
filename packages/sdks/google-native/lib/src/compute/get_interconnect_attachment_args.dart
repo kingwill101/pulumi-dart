@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInterconnectAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_interconnect_attachment_args_doc}
-class GetInterconnectAttachmentArgs {
-  final pulumi.Input<String> interconnectAttachment;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetInterconnectAttachmentArgs].
-  /// [interconnectAttachment] Required.
-  /// [project] Optional.
-  /// [region] Required.
-  const GetInterconnectAttachmentArgs({
-    required this.interconnectAttachment,
-    this.project,
-    required this.region,
-  });
-
+class const GetInterconnectAttachmentArgs({
+  required final pulumi.Input<String> interconnectAttachment,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'interconnectAttachment': interconnectAttachment,
@@ -29,11 +19,14 @@ class GetInterconnectAttachmentArgs {
     };
   }
 
-  factory GetInterconnectAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetInterconnectAttachmentArgs(
-      interconnectAttachment: pulumi.Input.fromValue(map['interconnectAttachment'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      interconnectAttachment: pulumi.decodeInput(
+        map['interconnectAttachment'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

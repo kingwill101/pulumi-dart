@@ -1,73 +1,112 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zonal_autoshift_configuration_blocking_alarm.dart';
 import 'zonal_autoshift_configuration_outcome_alarm.dart';
 
 /// Input properties used for looking up and filtering ZonalAutoshiftConfiguration resources.
-class ZonalAutoshiftConfigurationState {
+class const ZonalAutoshiftConfigurationState({
   /// List of time windows during which practice runs are allowed, in the format `Day:HH:MM-Day:HH:MM` (e.g., `Mon:09:00-Mon:17:00`). Cannot be used together with `blockedWindows`.
-  final pulumi.Input<List<String>?>? allowedWindows;
+  final pulumi.Input<List<String>?>? allowedWindows,
+
   /// List of dates when practice runs should not be started, in the format `YYYY-MM-DD`.
-  final pulumi.Input<List<String>?>? blockedDates;
+  final pulumi.Input<List<String>?>? blockedDates,
+
   /// List of time windows during which practice runs should not be started, in the format `Day:HH:MM-Day:HH:MM` (e.g., `Mon:00:00-Mon:08:00`). Cannot be used together with `allowedWindows`.
-  final pulumi.Input<List<String>?>? blockedWindows;
+  final pulumi.Input<List<String>?>? blockedWindows,
+
   /// List of CloudWatch alarms that can block practice runs when in alarm state. See `blockingAlarms` below.
-  final pulumi.Input<List<ZonalAutoshiftConfigurationBlockingAlarm>?>? blockingAlarms;
+  final pulumi.Input<List<ZonalAutoshiftConfigurationBlockingAlarm>?>?
+  blockingAlarms,
+
   /// List of CloudWatch alarms monitored during practice runs. See `outcomeAlarms` below.
-  final pulumi.Input<List<ZonalAutoshiftConfigurationOutcomeAlarm>?>? outcomeAlarms;
+  final pulumi.Input<List<ZonalAutoshiftConfigurationOutcomeAlarm>?>?
+  outcomeAlarms,
+
   /// AWS region where the resource is deployed.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The ARN of the managed resource to configure zonal autoshift for (e.g., an Application Load Balancer). Changing this creates a new resource.
-  final pulumi.Input<String?>? resourceArn;
+  final pulumi.Input<String?>? resourceArn,
+
   /// The status of zonal autoshift. Valid values: `ENABLED`, `DISABLED`.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? zonalAutoshiftStatus;
-
-  /// Creates a new [ZonalAutoshiftConfigurationState].
-  /// [allowedWindows] List of time windows during which practice runs are allowed, in the format `Day:HH:MM-Day:HH:MM` (e.g., `Mon:09:00-Mon:17:00`). Cannot be used together with `blockedWindows`.
-  /// [blockedDates] List of dates when practice runs should not be started, in the format `YYYY-MM-DD`.
-  /// [blockedWindows] List of time windows during which practice runs should not be started, in the format `Day:HH:MM-Day:HH:MM` (e.g., `Mon:00:00-Mon:08:00`). Cannot be used together with `allowedWindows`.
-  /// [blockingAlarms] List of CloudWatch alarms that can block practice runs when in alarm state. See `blockingAlarms` below.
-  /// [outcomeAlarms] List of CloudWatch alarms monitored during practice runs. See `outcomeAlarms` below.
-  /// [region] AWS region where the resource is deployed.
-  /// [resourceArn] The ARN of the managed resource to configure zonal autoshift for (e.g., an Application Load Balancer). Changing this creates a new resource.
-  /// [zonalAutoshiftStatus] The status of zonal autoshift. Valid values: `ENABLED`, `DISABLED`.
-  const ZonalAutoshiftConfigurationState({
-    this.allowedWindows,
-    this.blockedDates,
-    this.blockedWindows,
-    this.blockingAlarms,
-    this.outcomeAlarms,
-    this.region,
-    this.resourceArn,
-    this.zonalAutoshiftStatus,
-  });
-
+  final pulumi.Input<String?>? zonalAutoshiftStatus,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedWindows': ?allowedWindows,
       'blockedDates': ?blockedDates,
       'blockedWindows': ?blockedWindows,
-      'blockingAlarms': ?pulumi.Input.mapOptionalInputValue<List<ZonalAutoshiftConfigurationBlockingAlarm>, List<Map<String, dynamic>>>(blockingAlarms, (value) => pulumi.Input.encodeList<ZonalAutoshiftConfigurationBlockingAlarm, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'outcomeAlarms': ?pulumi.Input.mapOptionalInputValue<List<ZonalAutoshiftConfigurationOutcomeAlarm>, List<Map<String, dynamic>>>(outcomeAlarms, (value) => pulumi.Input.encodeList<ZonalAutoshiftConfigurationOutcomeAlarm, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'blockingAlarms':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ZonalAutoshiftConfigurationBlockingAlarm>,
+            List<Map<String, dynamic>>
+          >(
+            blockingAlarms,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ZonalAutoshiftConfigurationBlockingAlarm,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'outcomeAlarms':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ZonalAutoshiftConfigurationOutcomeAlarm>,
+            List<Map<String, dynamic>>
+          >(
+            outcomeAlarms,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ZonalAutoshiftConfigurationOutcomeAlarm,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'region': ?region,
       'resourceArn': ?resourceArn,
       'zonalAutoshiftStatus': ?zonalAutoshiftStatus,
     };
   }
 
-  factory ZonalAutoshiftConfigurationState.fromMap(Map<String, dynamic> map) {
-    return ZonalAutoshiftConfigurationState(
-      allowedWindows: (() { final guardedValue = map['allowedWindows']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      blockedDates: (() { final guardedValue = map['blockedDates']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      blockedWindows: (() { final guardedValue = map['blockedWindows']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      blockingAlarms: (() { final guardedValue = map['blockingAlarms']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ZonalAutoshiftConfigurationBlockingAlarm>(guardedValue, (value) => ZonalAutoshiftConfigurationBlockingAlarm.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      outcomeAlarms: (() { final guardedValue = map['outcomeAlarms']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ZonalAutoshiftConfigurationOutcomeAlarm>(guardedValue, (value) => ZonalAutoshiftConfigurationOutcomeAlarm.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceArn: (() { final guardedValue = map['resourceArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zonalAutoshiftStatus: (() { final guardedValue = map['zonalAutoshiftStatus']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedWindows: pulumi.decodeOptionalInput(
+        map['allowedWindows'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      blockedDates: pulumi.decodeOptionalInput(
+        map['blockedDates'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      blockedWindows: pulumi.decodeOptionalInput(
+        map['blockedWindows'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      blockingAlarms: pulumi.decodeOptionalInput(
+        map['blockingAlarms'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZonalAutoshiftConfigurationBlockingAlarm.fromMap,
+        ),
+      ),
+      outcomeAlarms: pulumi.decodeOptionalInput(
+        map['outcomeAlarms'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZonalAutoshiftConfigurationOutcomeAlarm.fromMap,
+        ),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceArn: pulumi.decodeOptionalInput(
+        map['resourceArn'],
+        pulumi.decodeString,
+      ),
+      zonalAutoshiftStatus: pulumi.decodeOptionalInput(
+        map['zonalAutoshiftStatus'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

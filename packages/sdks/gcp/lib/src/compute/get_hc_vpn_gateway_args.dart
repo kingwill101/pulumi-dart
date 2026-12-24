@@ -6,29 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHcVpnGateway.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_hc_vpn_gateway_get_hc_vpn_gateway_args_doc}
-class GetHcVpnGatewayArgs {
+class const GetHcVpnGatewayArgs({
   /// The name of the forwarding rule.
   ///
   ///
   /// - - -
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The region in which the resource belongs. If it
   /// is not provided, the project region is used.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetHcVpnGatewayArgs].
-  /// [name] The name of the forwarding rule.
-  /// [project] The project in which the resource belongs. If it
-  /// [region] The region in which the resource belongs. If it
-  const GetHcVpnGatewayArgs({
-    required this.name,
-    this.project,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -37,11 +29,11 @@ class GetHcVpnGatewayArgs {
     };
   }
 
-  factory GetHcVpnGatewayArgs.fromMap(Map<String, dynamic> map) {
-    return GetHcVpnGatewayArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dataset_response.dart';
 import 'identity_machine_learning_dataset_response.dart';
 import 'machine_learning_dataset_args.dart';
@@ -257,18 +258,25 @@ import 'sku_machine_learning_dataset_response.dart';
 class MachineLearningDataset extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The identity of the resource.
   late final pulumi.Output<IdentityMachineLearningDatasetResponse?> identity;
+
   /// Specifies the location of the resource.
   late final pulumi.Output<String?> location;
+
   /// Specifies the name of the resource.
   late final pulumi.Output<String> name;
+
   /// Dataset properties
   late final pulumi.Output<DatasetResponse> properties;
+
   /// The sku of the workspace.
   late final pulumi.Output<SkuMachineLearningDatasetResponse?> sku;
+
   /// Contains resource tags defined as key/value pairs.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies the type of the resource.
   late final pulumi.Output<String> type;
 
@@ -281,18 +289,40 @@ class MachineLearningDataset extends pulumi.CustomResource {
     MachineLearningDatasetArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:machinelearningservices:MachineLearningDataset',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:machinelearningservices:MachineLearningDataset',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    identity = registerOutput<IdentityMachineLearningDatasetResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentityMachineLearningDatasetResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<IdentityMachineLearningDatasetResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IdentityMachineLearningDatasetResponse.fromMap,
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    properties = registerOutput<DatasetResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sku = registerOutput<SkuMachineLearningDatasetResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuMachineLearningDatasetResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    properties = registerOutput<DatasetResponse>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatasetResponse.fromMap),
+    );
+    sku = registerOutput<SkuMachineLearningDatasetResponse?>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SkuMachineLearningDatasetResponse.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -306,12 +336,34 @@ class MachineLearningDataset extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    identity = registerOutput<IdentityMachineLearningDatasetResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentityMachineLearningDatasetResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<IdentityMachineLearningDatasetResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        IdentityMachineLearningDatasetResponse.fromMap,
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    properties = registerOutput<DatasetResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DatasetResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sku = registerOutput<SkuMachineLearningDatasetResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuMachineLearningDatasetResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    properties = registerOutput<DatasetResponse>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DatasetResponse.fromMap),
+    );
+    sku = registerOutput<SkuMachineLearningDatasetResponse?>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SkuMachineLearningDatasetResponse.fromMap,
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

@@ -2,31 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessMtlsCertificatesResult {
+class const GetZeroTrustAccessMtlsCertificatesResult({
   /// The hostnames of the applications that will use this certificate.
-  final pulumi.Input<List<String>> associatedHostnames;
-  final pulumi.Input<String> expiresOn;
+  required final pulumi.Input<List<String>> associatedHostnames,
+  required final pulumi.Input<String> expiresOn,
+
   /// The MD5 fingerprint of the certificate.
-  final pulumi.Input<String> fingerprint;
+  required final pulumi.Input<String> fingerprint,
+
   /// The ID of the application that will use this certificate.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The name of the certificate.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetZeroTrustAccessMtlsCertificatesResult].
-  /// [associatedHostnames] The hostnames of the applications that will use this certificate.
-  /// [expiresOn] Required.
-  /// [fingerprint] The MD5 fingerprint of the certificate.
-  /// [id] The ID of the application that will use this certificate.
-  /// [name] The name of the certificate.
-  const GetZeroTrustAccessMtlsCertificatesResult({
-    required this.associatedHostnames,
-    required this.expiresOn,
-    required this.fingerprint,
-    required this.id,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'associatedHostnames': associatedHostnames,
@@ -37,13 +26,16 @@ class GetZeroTrustAccessMtlsCertificatesResult {
     };
   }
 
-  factory GetZeroTrustAccessMtlsCertificatesResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessMtlsCertificatesResult(
-      associatedHostnames: pulumi.Input.fromValue((map['associatedHostnames'] as List).cast<String>()),
-      expiresOn: pulumi.Input.fromValue(map['expiresOn'] as String),
-      fingerprint: pulumi.Input.fromValue(map['fingerprint'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      associatedHostnames: pulumi.decodeInput(
+        map['associatedHostnames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      expiresOn: pulumi.decodeInput(map['expiresOn'], pulumi.decodeString),
+      fingerprint: pulumi.decodeInput(map['fingerprint'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

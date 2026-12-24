@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'capacity_provider_args.dart';
 import 'capacity_provider_auto_scaling_group_provider.dart';
 import 'capacity_provider_managed_instances_provider.dart';
@@ -618,18 +619,27 @@ import 'capacity_provider_state.dart';
 class CapacityProvider extends pulumi.CustomResource {
   /// ARN that identifies the capacity provider.
   late final pulumi.Output<String> arn;
+
   /// Configuration block for the provider for the ECS Auto Scaling group. Detailed below. Exactly one of `autoScalingGroupProvider` or `managedInstancesProvider` must be specified.
-  late final pulumi.Output<CapacityProviderAutoScalingGroupProvider?> autoScalingGroupProvider;
+  late final pulumi.Output<CapacityProviderAutoScalingGroupProvider?>
+  autoScalingGroupProvider;
+
   /// Name of the ECS cluster. Required when using `managedInstancesProvider`. Must not be set when using `autoScalingGroupProvider`.
   late final pulumi.Output<String?> cluster;
+
   /// Configuration block for the managed instances provider. Detailed below. Exactly one of `autoScalingGroupProvider` or `managedInstancesProvider` must be specified.
-  late final pulumi.Output<CapacityProviderManagedInstancesProvider?> managedInstancesProvider;
+  late final pulumi.Output<CapacityProviderManagedInstancesProvider?>
+  managedInstancesProvider;
+
   /// Name of the capacity provider.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -642,19 +652,45 @@ class CapacityProvider extends pulumi.CustomResource {
     CapacityProviderArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ecs/capacityProvider:CapacityProvider',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ecs/capacityProvider:CapacityProvider',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    autoScalingGroupProvider = registerOutput<CapacityProviderAutoScalingGroupProvider?>('autoScalingGroupProvider', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityProviderAutoScalingGroupProvider.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoScalingGroupProvider =
+        registerOutput<CapacityProviderAutoScalingGroupProvider?>(
+          'autoScalingGroupProvider',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CapacityProviderAutoScalingGroupProvider.fromMap,
+          ),
+        );
     cluster = registerOutput<String?>('cluster');
-    managedInstancesProvider = registerOutput<CapacityProviderManagedInstancesProvider?>('managedInstancesProvider', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityProviderManagedInstancesProvider.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedInstancesProvider =
+        registerOutput<CapacityProviderManagedInstancesProvider?>(
+          'managedInstancesProvider',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CapacityProviderManagedInstancesProvider.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [CapacityProvider] resource's state with the given [name] and [id].
@@ -676,19 +712,45 @@ class CapacityProvider extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ecs/capacityProvider:CapacityProvider',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ecs/capacityProvider:CapacityProvider',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    autoScalingGroupProvider = registerOutput<CapacityProviderAutoScalingGroupProvider?>('autoScalingGroupProvider', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityProviderAutoScalingGroupProvider.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoScalingGroupProvider =
+        registerOutput<CapacityProviderAutoScalingGroupProvider?>(
+          'autoScalingGroupProvider',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CapacityProviderAutoScalingGroupProvider.fromMap,
+          ),
+        );
     cluster = registerOutput<String?>('cluster');
-    managedInstancesProvider = registerOutput<CapacityProviderManagedInstancesProvider?>('managedInstancesProvider', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityProviderManagedInstancesProvider.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedInstancesProvider =
+        registerOutput<CapacityProviderManagedInstancesProvider?>(
+          'managedInstancesProvider',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CapacityProviderManagedInstancesProvider.fromMap,
+          ),
+        );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CapacityProvider] resource.
@@ -701,12 +763,38 @@ class CapacityProvider extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    autoScalingGroupProvider = registerOutput<CapacityProviderAutoScalingGroupProvider?>('autoScalingGroupProvider', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityProviderAutoScalingGroupProvider.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    autoScalingGroupProvider =
+        registerOutput<CapacityProviderAutoScalingGroupProvider?>(
+          'autoScalingGroupProvider',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CapacityProviderAutoScalingGroupProvider.fromMap,
+          ),
+        );
     cluster = registerOutput<String?>('cluster');
-    managedInstancesProvider = registerOutput<CapacityProviderManagedInstancesProvider?>('managedInstancesProvider', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityProviderManagedInstancesProvider.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    managedInstancesProvider =
+        registerOutput<CapacityProviderManagedInstancesProvider?>(
+          'managedInstancesProvider',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CapacityProviderManagedInstancesProvider.fromMap,
+          ),
+        );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

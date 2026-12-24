@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppCampaignHook {
+class const AppCampaignHook({
   /// Lambda function name or ARN to be called for delivery. Conflicts with `webUrl`.
-  final pulumi.Input<String?>? lambdaFunctionName;
+  final pulumi.Input<String?>? lambdaFunctionName,
+
   /// What mode Lambda should be invoked in. Valid values for this parameter are `DELIVERY`, `FILTER`.
-  final pulumi.Input<String?>? mode;
+  final pulumi.Input<String?>? mode,
+
   /// Web URL to call for hook. If the URL has authentication specified it will be added as authentication to the request. Conflicts with `lambdaFunctionName`.
-  final pulumi.Input<String?>? webUrl;
-
-  /// Creates a new [AppCampaignHook].
-  /// [lambdaFunctionName] Lambda function name or ARN to be called for delivery. Conflicts with `webUrl`.
-  /// [mode] What mode Lambda should be invoked in. Valid values for this parameter are `DELIVERY`, `FILTER`.
-  /// [webUrl] Web URL to call for hook. If the URL has authentication specified it will be added as authentication to the request. Conflicts with `lambdaFunctionName`.
-  const AppCampaignHook({
-    this.lambdaFunctionName,
-    this.mode,
-    this.webUrl,
-  });
-
+  final pulumi.Input<String?>? webUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'lambdaFunctionName': ?lambdaFunctionName,
@@ -28,11 +20,14 @@ class AppCampaignHook {
     };
   }
 
-  factory AppCampaignHook.fromMap(Map<String, dynamic> map) {
-    return AppCampaignHook(
-      lambdaFunctionName: (() { final guardedValue = map['lambdaFunctionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mode: (() { final guardedValue = map['mode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      webUrl: (() { final guardedValue = map['webUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      lambdaFunctionName: pulumi.decodeOptionalInput(
+        map['lambdaFunctionName'],
+        pulumi.decodeString,
+      ),
+      mode: pulumi.decodeOptionalInput(map['mode'], pulumi.decodeString),
+      webUrl: pulumi.decodeOptionalInput(map['webUrl'], pulumi.decodeString),
     );
   }
 }

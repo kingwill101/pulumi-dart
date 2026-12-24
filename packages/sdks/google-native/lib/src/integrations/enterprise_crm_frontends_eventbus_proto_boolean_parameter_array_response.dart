@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnterpriseCrmFrontendsEventbusProtoBooleanParameterArrayResponse {
-  final pulumi.Input<List<bool>> booleanValues;
-
-  /// Creates a new [EnterpriseCrmFrontendsEventbusProtoBooleanParameterArrayResponse].
-  /// [booleanValues] Required.
-  const EnterpriseCrmFrontendsEventbusProtoBooleanParameterArrayResponse({
-    required this.booleanValues,
-  });
-
+class const EnterpriseCrmFrontendsEventbusProtoBooleanParameterArrayResponse({
+  required final pulumi.Input<List<bool>> booleanValues,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'booleanValues': booleanValues,
-    };
+    return <String, dynamic>{'booleanValues': booleanValues};
   }
 
-  factory EnterpriseCrmFrontendsEventbusProtoBooleanParameterArrayResponse.fromMap(Map<String, dynamic> map) {
-    return EnterpriseCrmFrontendsEventbusProtoBooleanParameterArrayResponse(
-      booleanValues: pulumi.Input.fromValue((map['booleanValues'] as List).cast<bool>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      booleanValues: pulumi.decodeInput(
+        map['booleanValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeBool),
+      ),
     );
   }
 }

@@ -1,98 +1,92 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_runtime_reference_response.dart';
 import 'parameter_specification_response.dart';
 
 /// HBase server linked service.
-class HBaseLinkedServiceResponse {
+class const HBaseLinkedServiceResponse({
   /// Specifies whether to require a CA-issued SSL certificate name to match the host name of the server when connecting over SSL. The default value is false.
-  final pulumi.Input<dynamic>? allowHostNameCNMismatch;
+  final pulumi.Input<dynamic>? allowHostNameCNMismatch,
+
   /// Specifies whether to allow self-signed certificates from the server. The default value is false.
-  final pulumi.Input<dynamic>? allowSelfSignedServerCert;
+  final pulumi.Input<dynamic>? allowSelfSignedServerCert,
+
   /// List of tags that can be used for describing the linked service.
-  final pulumi.Input<List<dynamic>?>? annotations;
+  final pulumi.Input<List<dynamic>?>? annotations,
+
   /// The authentication mechanism to use to connect to the HBase server.
-  final pulumi.Input<String> authenticationType;
+  required final pulumi.Input<String> authenticationType,
+
   /// The integration runtime reference.
-  final pulumi.Input<IntegrationRuntimeReferenceResponse?>? connectVia;
+  final pulumi.Input<IntegrationRuntimeReferenceResponse?>? connectVia,
+
   /// Linked service description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Specifies whether the connections to the server are encrypted using SSL. The default value is false.
-  final pulumi.Input<dynamic>? enableSsl;
+  final pulumi.Input<dynamic>? enableSsl,
+
   /// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  final pulumi.Input<String?>? encryptedCredential;
+  final pulumi.Input<String?>? encryptedCredential,
+
   /// The IP address or host name of the HBase server. (i.e. 192.168.222.160)
-  final pulumi.Input<dynamic> host;
+  required final pulumi.Input<dynamic> host,
+
   /// The partial URL corresponding to the HBase server. (i.e. /gateway/sandbox/hbase/version)
-  final pulumi.Input<dynamic>? httpPath;
+  final pulumi.Input<dynamic>? httpPath,
+
   /// Parameters for linked service.
-  final pulumi.Input<Map<String, ParameterSpecificationResponse>?>? parameters;
+  final pulumi.Input<Map<String, ParameterSpecificationResponse>?>? parameters,
+
   /// The password corresponding to the user name.
-  final pulumi.Input<dynamic>? password;
+  final pulumi.Input<dynamic>? password,
+
   /// The TCP port that the HBase instance uses to listen for client connections. The default value is 9090.
-  final pulumi.Input<dynamic>? port;
+  final pulumi.Input<dynamic>? port,
+
   /// The full path of the .pem file containing trusted CA certificates for verifying the server when connecting over SSL. This property can only be set when using SSL on self-hosted IR. The default value is the cacerts.pem file installed with the IR.
-  final pulumi.Input<dynamic>? trustedCertPath;
+  final pulumi.Input<dynamic>? trustedCertPath,
+
   /// Type of linked service.
   /// Expected value is 'HBase'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The user name used to connect to the HBase instance.
-  final pulumi.Input<dynamic>? username;
+  final pulumi.Input<dynamic>? username,
+
   /// Version of the linked service.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [HBaseLinkedServiceResponse].
-  /// [allowHostNameCNMismatch] Specifies whether to require a CA-issued SSL certificate name to match the host name of the server when connecting over SSL. The default value is false.
-  /// [allowSelfSignedServerCert] Specifies whether to allow self-signed certificates from the server. The default value is false.
-  /// [annotations] List of tags that can be used for describing the linked service.
-  /// [authenticationType] The authentication mechanism to use to connect to the HBase server.
-  /// [connectVia] The integration runtime reference.
-  /// [description] Linked service description.
-  /// [enableSsl] Specifies whether the connections to the server are encrypted using SSL. The default value is false.
-  /// [encryptedCredential] The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  /// [host] The IP address or host name of the HBase server. (i.e. 192.168.222.160)
-  /// [httpPath] The partial URL corresponding to the HBase server. (i.e. /gateway/sandbox/hbase/version)
-  /// [parameters] Parameters for linked service.
-  /// [password] The password corresponding to the user name.
-  /// [port] The TCP port that the HBase instance uses to listen for client connections. The default value is 9090.
-  /// [trustedCertPath] The full path of the .pem file containing trusted CA certificates for verifying the server when connecting over SSL. This property can only be set when using SSL on self-hosted IR. The default value is the cacerts.pem file installed with the IR.
-  /// [type] Type of linked service.
-  /// [username] The user name used to connect to the HBase instance.
-  /// [version] Version of the linked service.
-  const HBaseLinkedServiceResponse({
-    this.allowHostNameCNMismatch,
-    this.allowSelfSignedServerCert,
-    this.annotations,
-    required this.authenticationType,
-    this.connectVia,
-    this.description,
-    this.enableSsl,
-    this.encryptedCredential,
-    required this.host,
-    this.httpPath,
-    this.parameters,
-    this.password,
-    this.port,
-    this.trustedCertPath,
-    required this.type,
-    this.username,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowHostNameCNMismatch': ?allowHostNameCNMismatch,
       'allowSelfSignedServerCert': ?allowSelfSignedServerCert,
       'annotations': ?annotations,
       'authenticationType': authenticationType,
-      'connectVia': ?pulumi.Input.mapOptionalInputValue<IntegrationRuntimeReferenceResponse, Map<String, dynamic>>(connectVia, (value) => value.toMap()),
+      'connectVia':
+          ?pulumi.Input.mapOptionalInputValue<
+            IntegrationRuntimeReferenceResponse,
+            Map<String, dynamic>
+          >(connectVia, (value) => value.toMap()),
       'description': ?description,
       'enableSsl': ?enableSsl,
       'encryptedCredential': ?encryptedCredential,
       'host': host,
       'httpPath': ?httpPath,
-      'parameters': ?pulumi.Input.mapOptionalInputValue<Map<String, ParameterSpecificationResponse>, Map<String, Map<String, dynamic>>>(parameters, (value) => pulumi.Input.encodeMapValues<ParameterSpecificationResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'parameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, ParameterSpecificationResponse>,
+            Map<String, Map<String, dynamic>>
+          >(
+            parameters,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  ParameterSpecificationResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'password': ?password,
       'port': ?port,
       'trustedCertPath': ?trustedCertPath,
@@ -102,25 +96,55 @@ class HBaseLinkedServiceResponse {
     };
   }
 
-  factory HBaseLinkedServiceResponse.fromMap(Map<String, dynamic> map) {
-    return HBaseLinkedServiceResponse(
-      allowHostNameCNMismatch: (() { final guardedValue = map['allowHostNameCNMismatch']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      allowSelfSignedServerCert: (() { final guardedValue = map['allowSelfSignedServerCert']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      authenticationType: pulumi.Input.fromValue(map['authenticationType'] as String),
-      connectVia: (() { final guardedValue = map['connectVia']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IntegrationRuntimeReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enableSsl: (() { final guardedValue = map['enableSsl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      encryptedCredential: (() { final guardedValue = map['encryptedCredential']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      host: pulumi.Input.fromValue(map['host']),
-      httpPath: (() { final guardedValue = map['httpPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ParameterSpecificationResponse>(guardedValue, (value) => ParameterSpecificationResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      trustedCertPath: (() { final guardedValue = map['trustedCertPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowHostNameCNMismatch: pulumi.decodeOptionalInput(
+        map['allowHostNameCNMismatch'],
+        (value) => value,
+      ),
+      allowSelfSignedServerCert: pulumi.decodeOptionalInput(
+        map['allowSelfSignedServerCert'],
+        (value) => value,
+      ),
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      authenticationType: pulumi.decodeInput(
+        map['authenticationType'],
+        pulumi.decodeString,
+      ),
+      connectVia: pulumi.decodeOptionalObjectInput(
+        map['connectVia'],
+        IntegrationRuntimeReferenceResponse.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      enableSsl: pulumi.decodeOptionalInput(map['enableSsl'], (value) => value),
+      encryptedCredential: pulumi.decodeOptionalInput(
+        map['encryptedCredential'],
+        pulumi.decodeString,
+      ),
+      host: pulumi.decodeInput(map['host'], (value) => value),
+      httpPath: pulumi.decodeOptionalInput(map['httpPath'], (value) => value),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => pulumi.decodeObjectMap(
+          value,
+          ParameterSpecificationResponse.fromMap,
+        ),
+      ),
+      password: pulumi.decodeOptionalInput(map['password'], (value) => value),
+      port: pulumi.decodeOptionalInput(map['port'], (value) => value),
+      trustedCertPath: pulumi.decodeOptionalInput(
+        map['trustedCertPath'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      username: pulumi.decodeOptionalInput(map['username'], (value) => value),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

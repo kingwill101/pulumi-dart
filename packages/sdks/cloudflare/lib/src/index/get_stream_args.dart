@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStream.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_stream_get_stream_args_doc}
-class GetStreamArgs {
+class const GetStreamArgs({
   /// The account identifier tag.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// A Cloudflare-generated unique identifier for a media item.
-  final pulumi.Input<String> identifier;
-
-  /// Creates a new [GetStreamArgs].
-  /// [accountId] The account identifier tag.
-  /// [identifier] A Cloudflare-generated unique identifier for a media item.
-  const GetStreamArgs({
-    required this.accountId,
-    required this.identifier,
-  });
-
+  required final pulumi.Input<String> identifier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-      'identifier': identifier,
-    };
+    return <String, dynamic>{'accountId': accountId, 'identifier': identifier};
   }
 
-  factory GetStreamArgs.fromMap(Map<String, dynamic> map) {
-    return GetStreamArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      identifier: pulumi.Input.fromValue(map['identifier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      identifier: pulumi.decodeInput(map['identifier'], pulumi.decodeString),
     );
   }
 }

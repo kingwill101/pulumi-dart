@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnforcedGuardrailConfigurationModelEnforcement {
+class const EnforcedGuardrailConfigurationModelEnforcement({
   /// List of models to exclude from enforcement of the guardrail.
-  final pulumi.Input<List<String>> excludedModels;
+  required final pulumi.Input<List<String>> excludedModels,
+
   /// List of models to enforce the guardrail on. Use `ALL` to enforce on all models.
-  final pulumi.Input<List<String>> includedModels;
-
-  /// Creates a new [EnforcedGuardrailConfigurationModelEnforcement].
-  /// [excludedModels] List of models to exclude from enforcement of the guardrail.
-  /// [includedModels] List of models to enforce the guardrail on. Use `ALL` to enforce on all models.
-  const EnforcedGuardrailConfigurationModelEnforcement({
-    required this.excludedModels,
-    required this.includedModels,
-  });
-
+  required final pulumi.Input<List<String>> includedModels,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'excludedModels': excludedModels,
@@ -23,10 +16,16 @@ class EnforcedGuardrailConfigurationModelEnforcement {
     };
   }
 
-  factory EnforcedGuardrailConfigurationModelEnforcement.fromMap(Map<String, dynamic> map) {
-    return EnforcedGuardrailConfigurationModelEnforcement(
-      excludedModels: pulumi.Input.fromValue((map['excludedModels'] as List).cast<String>()),
-      includedModels: pulumi.Input.fromValue((map['includedModels'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      excludedModels: pulumi.decodeInput(
+        map['excludedModels'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      includedModels: pulumi.decodeInput(
+        map['includedModels'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

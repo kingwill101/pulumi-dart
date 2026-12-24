@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Authorization-related information used by Cloud Audit Logging.
-class AuthorizationLoggingOptionsResponse {
+class const AuthorizationLoggingOptionsResponse({
   /// The type of the permission that was checked.
-  final pulumi.Input<String> permissionType;
-
-  /// Creates a new [AuthorizationLoggingOptionsResponse].
-  /// [permissionType] The type of the permission that was checked.
-  const AuthorizationLoggingOptionsResponse({
-    required this.permissionType,
-  });
-
+  required final pulumi.Input<String> permissionType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'permissionType': permissionType,
-    };
+    return <String, dynamic>{'permissionType': permissionType};
   }
 
-  factory AuthorizationLoggingOptionsResponse.fromMap(Map<String, dynamic> map) {
-    return AuthorizationLoggingOptionsResponse(
-      permissionType: pulumi.Input.fromValue(map['permissionType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      permissionType: pulumi.decodeInput(
+        map['permissionType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

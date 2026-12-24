@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering UserGroupMembership resources.
-class UserGroupMembershipState {
+class const UserGroupMembershipState({
   /// A list of IAM Groups to add the user to
-  final pulumi.Input<List<String>?>? groups;
+  final pulumi.Input<List<String>?>? groups,
+
   /// The name of the IAM User to add to groups
-  final pulumi.Input<String?>? user;
-
-  /// Creates a new [UserGroupMembershipState].
-  /// [groups] A list of IAM Groups to add the user to
-  /// [user] The name of the IAM User to add to groups
-  const UserGroupMembershipState({
-    this.groups,
-    this.user,
-  });
-
+  final pulumi.Input<String?>? user,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groups': ?groups,
-      'user': ?user,
-    };
+    return <String, dynamic>{'groups': ?groups, 'user': ?user};
   }
 
-  factory UserGroupMembershipState.fromMap(Map<String, dynamic> map) {
-    return UserGroupMembershipState(
-      groups: (() { final guardedValue = map['groups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      user: (() { final guardedValue = map['user']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groups: pulumi.decodeOptionalInput(
+        map['groups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      user: pulumi.decodeOptionalInput(map['user'], pulumi.decodeString),
     );
   }
 }

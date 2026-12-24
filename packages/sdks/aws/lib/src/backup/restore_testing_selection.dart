@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'restore_testing_selection_args.dart';
 import 'restore_testing_selection_protected_resource_conditions.dart';
 import 'restore_testing_selection_state.dart';
@@ -333,20 +334,29 @@ import 'restore_testing_selection_state.dart';
 class RestoreTestingSelection extends pulumi.CustomResource {
   /// ARN of the IAM role.
   late final pulumi.Output<String> iamRoleArn;
+
   /// Name of the backup restore testing selection.
   late final pulumi.Output<String> name;
+
   /// ARNs for the protected resources.
   late final pulumi.Output<List<String>> protectedResourceArns;
+
   /// Conditions for the protected resource. See `protectedResourceConditions` below.
-  late final pulumi.Output<RestoreTestingSelectionProtectedResourceConditions?> protectedResourceConditions;
+  late final pulumi.Output<RestoreTestingSelectionProtectedResourceConditions?>
+  protectedResourceConditions;
+
   /// Type of the protected resource.
   late final pulumi.Output<String> protectedResourceType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Override certain restore metadata keys. See the complete list of [restore testing inferred metadata](https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing-inferred-metadata.html) .
   late final pulumi.Output<Map<String, String>> restoreMetadataOverrides;
+
   /// Name of the restore testing plan.
   late final pulumi.Output<String> restoreTestingPlanName;
+
   /// Amount of hours available to run a validation script on the data. Valid range is `0` to `168`. A value of `0` deletes the restored resource as soon as the restore job completes.
   late final pulumi.Output<int> validationWindowHours;
 
@@ -359,18 +369,37 @@ class RestoreTestingSelection extends pulumi.CustomResource {
     RestoreTestingSelectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:backup/restoreTestingSelection:RestoreTestingSelection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:backup/restoreTestingSelection:RestoreTestingSelection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     iamRoleArn = registerOutput<String>('iamRoleArn');
     this.name = registerOutput<String>('name');
-    protectedResourceArns = registerOutput<List<String>>('protectedResourceArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    protectedResourceConditions = registerOutput<RestoreTestingSelectionProtectedResourceConditions?>('protectedResourceConditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RestoreTestingSelectionProtectedResourceConditions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    protectedResourceArns = registerOutput<List<String>>(
+      'protectedResourceArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    protectedResourceConditions =
+        registerOutput<RestoreTestingSelectionProtectedResourceConditions?>(
+          'protectedResourceConditions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RestoreTestingSelectionProtectedResourceConditions.fromMap,
+          ),
+        );
     protectedResourceType = registerOutput<String>('protectedResourceType');
     region = registerOutput<String>('region');
-    restoreMetadataOverrides = registerOutput<Map<String, String>>('restoreMetadataOverrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    restoreMetadataOverrides = registerOutput<Map<String, String>>(
+      'restoreMetadataOverrides',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     restoreTestingPlanName = registerOutput<String>('restoreTestingPlanName');
     validationWindowHours = registerOutput<int>('validationWindowHours');
   }
@@ -394,18 +423,37 @@ class RestoreTestingSelection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:backup/restoreTestingSelection:RestoreTestingSelection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:backup/restoreTestingSelection:RestoreTestingSelection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     iamRoleArn = registerOutput<String>('iamRoleArn');
     this.name = registerOutput<String>('name');
-    protectedResourceArns = registerOutput<List<String>>('protectedResourceArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    protectedResourceConditions = registerOutput<RestoreTestingSelectionProtectedResourceConditions?>('protectedResourceConditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RestoreTestingSelectionProtectedResourceConditions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    protectedResourceArns = registerOutput<List<String>>(
+      'protectedResourceArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    protectedResourceConditions =
+        registerOutput<RestoreTestingSelectionProtectedResourceConditions?>(
+          'protectedResourceConditions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RestoreTestingSelectionProtectedResourceConditions.fromMap,
+          ),
+        );
     protectedResourceType = registerOutput<String>('protectedResourceType');
     region = registerOutput<String>('region');
-    restoreMetadataOverrides = registerOutput<Map<String, String>>('restoreMetadataOverrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    restoreMetadataOverrides = registerOutput<Map<String, String>>(
+      'restoreMetadataOverrides',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     restoreTestingPlanName = registerOutput<String>('restoreTestingPlanName');
     validationWindowHours = registerOutput<int>('validationWindowHours');
   }
@@ -420,12 +468,31 @@ class RestoreTestingSelection extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     iamRoleArn = registerOutput<String>('iamRoleArn');
-    this.name = registerOutput<String>('name');
-    protectedResourceArns = registerOutput<List<String>>('protectedResourceArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    protectedResourceConditions = registerOutput<RestoreTestingSelectionProtectedResourceConditions?>('protectedResourceConditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RestoreTestingSelectionProtectedResourceConditions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    protectedResourceArns = registerOutput<List<String>>(
+      'protectedResourceArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    protectedResourceConditions =
+        registerOutput<RestoreTestingSelectionProtectedResourceConditions?>(
+          'protectedResourceConditions',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RestoreTestingSelectionProtectedResourceConditions.fromMap,
+          ),
+        );
     protectedResourceType = registerOutput<String>('protectedResourceType');
     region = registerOutput<String>('region');
-    restoreMetadataOverrides = registerOutput<Map<String, String>>('restoreMetadataOverrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    restoreMetadataOverrides = registerOutput<Map<String, String>>(
+      'restoreMetadataOverrides',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     restoreTestingPlanName = registerOutput<String>('restoreTestingPlanName');
     validationWindowHours = registerOutput<int>('validationWindowHours');
   }

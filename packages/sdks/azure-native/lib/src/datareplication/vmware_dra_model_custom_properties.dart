@@ -1,41 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'identity_model.dart';
 
 /// VMware DRA model custom properties.
-class VMwareDraModelCustomProperties {
+class const VMwareDraModelCustomProperties({
   /// Gets or sets the BIOS Id of the DRA machine.
-  final pulumi.Input<String> biosId;
+  required final pulumi.Input<String> biosId,
+
   /// Gets or sets the instance type.
   /// Expected value is 'VMware'.
-  final pulumi.Input<String> instanceType;
+  required final pulumi.Input<String> instanceType,
+
   /// Identity model.
-  final pulumi.Input<IdentityModel> marsAuthenticationIdentity;
-
-  /// Creates a new [VMwareDraModelCustomProperties].
-  /// [biosId] Gets or sets the BIOS Id of the DRA machine.
-  /// [instanceType] Gets or sets the instance type.
-  /// [marsAuthenticationIdentity] Identity model.
-  const VMwareDraModelCustomProperties({
-    required this.biosId,
-    required this.instanceType,
-    required this.marsAuthenticationIdentity,
-  });
-
+  required final pulumi.Input<IdentityModel> marsAuthenticationIdentity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'biosId': biosId,
       'instanceType': instanceType,
-      'marsAuthenticationIdentity': pulumi.Input.mapInputValue<IdentityModel, Map<String, dynamic>>(marsAuthenticationIdentity, (value) => value.toMap()),
+      'marsAuthenticationIdentity':
+          pulumi.Input.mapInputValue<IdentityModel, Map<String, dynamic>>(
+            marsAuthenticationIdentity,
+            (value) => value.toMap(),
+          ),
     };
   }
 
-  factory VMwareDraModelCustomProperties.fromMap(Map<String, dynamic> map) {
-    return VMwareDraModelCustomProperties(
-      biosId: pulumi.Input.fromValue(map['biosId'] as String),
-      instanceType: pulumi.Input.fromValue(map['instanceType'] as String),
-      marsAuthenticationIdentity: pulumi.Input.fromValue(IdentityModel.fromMap((map['marsAuthenticationIdentity']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      biosId: pulumi.decodeInput(map['biosId'], pulumi.decodeString),
+      instanceType: pulumi.decodeInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      marsAuthenticationIdentity: pulumi.decodeObjectInput(
+        map['marsAuthenticationIdentity'],
+        IdentityModel.fromMap,
+      ),
     );
   }
 }

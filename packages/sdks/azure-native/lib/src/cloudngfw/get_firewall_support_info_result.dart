@@ -1,61 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getFirewallSupportInfo.
-class GetFirewallSupportInfoResult {
+class const GetFirewallSupportInfoResult({
   /// Support account associated with given resource
-  final String? accountId;
+  final String? accountId,
+
   /// account registered in Customer Support Portal
-  final String? accountRegistered;
+  final String? accountRegistered,
+
   /// Product usage is in free trial period
-  final String? freeTrial;
+  final String? freeTrial,
+
   /// Free trial credit remaining
-  final int? freeTrialCreditLeft;
+  final int? freeTrialCreditLeft,
+
   /// Free trial days remaining
-  final int? freeTrialDaysLeft;
+  final int? freeTrialDaysLeft,
+
   /// URL for paloaltonetworks live community
-  final String? helpURL;
+  final String? helpURL,
+
   /// product Serial associated with given resource
-  final String? productSerial;
+  final String? productSerial,
+
   /// product SKU associated with given resource
-  final String? productSku;
+  final String? productSku,
+
   /// URL for registering product in paloaltonetworks Customer Service Portal
-  final String? registerURL;
+  final String? registerURL,
+
   /// URL for paloaltonetworks Customer Service Portal
-  final String? supportURL;
+  final String? supportURL,
+
   /// user domain is supported in Customer Support Portal
-  final String? userDomainSupported;
+  final String? userDomainSupported,
+
   /// user registered in Customer Support Portal
-  final String? userRegistered;
-
-  /// Creates a new [GetFirewallSupportInfoResult].
-  /// [accountId] Support account associated with given resource
-  /// [accountRegistered] account registered in Customer Support Portal
-  /// [freeTrial] Product usage is in free trial period
-  /// [freeTrialCreditLeft] Free trial credit remaining
-  /// [freeTrialDaysLeft] Free trial days remaining
-  /// [helpURL] URL for paloaltonetworks live community
-  /// [productSerial] product Serial associated with given resource
-  /// [productSku] product SKU associated with given resource
-  /// [registerURL] URL for registering product in paloaltonetworks Customer Service Portal
-  /// [supportURL] URL for paloaltonetworks Customer Service Portal
-  /// [userDomainSupported] user domain is supported in Customer Support Portal
-  /// [userRegistered] user registered in Customer Support Portal
-  const GetFirewallSupportInfoResult({
-    this.accountId,
-    this.accountRegistered,
-    this.freeTrial,
-    this.freeTrialCreditLeft,
-    this.freeTrialDaysLeft,
-    this.helpURL,
-    this.productSerial,
-    this.productSku,
-    this.registerURL,
-    this.supportURL,
-    this.userDomainSupported,
-    this.userRegistered,
-  });
-
+  final String? userRegistered,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -73,20 +57,41 @@ class GetFirewallSupportInfoResult {
     };
   }
 
-  factory GetFirewallSupportInfoResult.fromMap(Map<String, dynamic> map) {
-    return GetFirewallSupportInfoResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      accountRegistered: (() { final guardedValue = map['accountRegistered']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      freeTrial: (() { final guardedValue = map['freeTrial']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      freeTrialCreditLeft: (() { final guardedValue = map['freeTrialCreditLeft']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      freeTrialDaysLeft: (() { final guardedValue = map['freeTrialDaysLeft']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      helpURL: (() { final guardedValue = map['helpURL']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      productSerial: (() { final guardedValue = map['productSerial']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      productSku: (() { final guardedValue = map['productSku']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      registerURL: (() { final guardedValue = map['registerURL']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      supportURL: (() { final guardedValue = map['supportURL']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userDomainSupported: (() { final guardedValue = map['userDomainSupported']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userRegistered: (() { final guardedValue = map['userRegistered']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      accountRegistered: pulumi.decodeOptional(
+        map['accountRegistered'],
+        pulumi.decodeString,
+      ),
+      freeTrial: pulumi.decodeOptional(map['freeTrial'], pulumi.decodeString),
+      freeTrialCreditLeft: pulumi.decodeOptional(
+        map['freeTrialCreditLeft'],
+        pulumi.decodeInt,
+      ),
+      freeTrialDaysLeft: pulumi.decodeOptional(
+        map['freeTrialDaysLeft'],
+        pulumi.decodeInt,
+      ),
+      helpURL: pulumi.decodeOptional(map['helpURL'], pulumi.decodeString),
+      productSerial: pulumi.decodeOptional(
+        map['productSerial'],
+        pulumi.decodeString,
+      ),
+      productSku: pulumi.decodeOptional(map['productSku'], pulumi.decodeString),
+      registerURL: pulumi.decodeOptional(
+        map['registerURL'],
+        pulumi.decodeString,
+      ),
+      supportURL: pulumi.decodeOptional(map['supportURL'], pulumi.decodeString),
+      userDomainSupported: pulumi.decodeOptional(
+        map['userDomainSupported'],
+        pulumi.decodeString,
+      ),
+      userRegistered: pulumi.decodeOptional(
+        map['userRegistered'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

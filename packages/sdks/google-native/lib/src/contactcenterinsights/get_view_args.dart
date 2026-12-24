@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getView.
 /// {@endtemplate}
 /// {@macro pulumi_contactcenterinsights_v1_get_view_args_doc}
-class GetViewArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> viewId;
-
-  /// Creates a new [GetViewArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [viewId] Required.
-  const GetViewArgs({
-    required this.location,
-    this.project,
-    required this.viewId,
-  });
-
+class const GetViewArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> viewId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetViewArgs {
     };
   }
 
-  factory GetViewArgs.fromMap(Map<String, dynamic> map) {
-    return GetViewArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      viewId: pulumi.Input.fromValue(map['viewId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      viewId: pulumi.decodeInput(map['viewId'], pulumi.decodeString),
     );
   }
 }

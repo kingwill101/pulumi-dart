@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetThemeConfigurationSheetTileLayoutMargin {
+class const GetThemeConfigurationSheetTileLayoutMargin({
   /// Whether to display sheet margins.
-  final pulumi.Input<bool> show;
-
-  /// Creates a new [GetThemeConfigurationSheetTileLayoutMargin].
-  /// [show] Whether to display sheet margins.
-  const GetThemeConfigurationSheetTileLayoutMargin({
-    required this.show,
-  });
-
+  required final pulumi.Input<bool> show,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'show': show,
-    };
+    return <String, dynamic>{'show': show};
   }
 
-  factory GetThemeConfigurationSheetTileLayoutMargin.fromMap(Map<String, dynamic> map) {
-    return GetThemeConfigurationSheetTileLayoutMargin(
-      show: pulumi.Input.fromValue(map['show'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(show: pulumi.decodeInput(map['show'], pulumi.decodeBool));
   }
 }

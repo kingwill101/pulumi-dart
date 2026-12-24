@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetImageVersionHookMicrovmHook {
+class const GetImageVersionHookMicrovmHook({
   /// Whether the resume hook is `ENABLED` or `DISABLED`.
-  final pulumi.Input<String> resume;
+  required final pulumi.Input<String> resume,
+
   /// Maximum time in seconds for the resume hook to complete.
-  final pulumi.Input<int> resumeTimeoutInSeconds;
+  required final pulumi.Input<int> resumeTimeoutInSeconds,
+
   /// Whether the run hook is `ENABLED` or `DISABLED`.
-  final pulumi.Input<String> run;
+  required final pulumi.Input<String> run,
+
   /// Maximum time in seconds for the run hook to complete.
-  final pulumi.Input<int> runTimeoutInSeconds;
+  required final pulumi.Input<int> runTimeoutInSeconds,
+
   /// Whether the suspend hook is `ENABLED` or `DISABLED`.
-  final pulumi.Input<String> suspend;
+  required final pulumi.Input<String> suspend,
+
   /// Maximum time in seconds for the suspend hook to complete.
-  final pulumi.Input<int> suspendTimeoutInSeconds;
+  required final pulumi.Input<int> suspendTimeoutInSeconds,
+
   /// Whether the terminate hook is `ENABLED` or `DISABLED`.
-  final pulumi.Input<String> terminate;
+  required final pulumi.Input<String> terminate,
+
   /// Maximum time in seconds for the terminate hook to complete.
-  final pulumi.Input<int> terminateTimeoutInSeconds;
-
-  /// Creates a new [GetImageVersionHookMicrovmHook].
-  /// [resume] Whether the resume hook is `ENABLED` or `DISABLED`.
-  /// [resumeTimeoutInSeconds] Maximum time in seconds for the resume hook to complete.
-  /// [run] Whether the run hook is `ENABLED` or `DISABLED`.
-  /// [runTimeoutInSeconds] Maximum time in seconds for the run hook to complete.
-  /// [suspend] Whether the suspend hook is `ENABLED` or `DISABLED`.
-  /// [suspendTimeoutInSeconds] Maximum time in seconds for the suspend hook to complete.
-  /// [terminate] Whether the terminate hook is `ENABLED` or `DISABLED`.
-  /// [terminateTimeoutInSeconds] Maximum time in seconds for the terminate hook to complete.
-  const GetImageVersionHookMicrovmHook({
-    required this.resume,
-    required this.resumeTimeoutInSeconds,
-    required this.run,
-    required this.runTimeoutInSeconds,
-    required this.suspend,
-    required this.suspendTimeoutInSeconds,
-    required this.terminate,
-    required this.terminateTimeoutInSeconds,
-  });
-
+  required final pulumi.Input<int> terminateTimeoutInSeconds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resume': resume,
@@ -53,16 +40,28 @@ class GetImageVersionHookMicrovmHook {
     };
   }
 
-  factory GetImageVersionHookMicrovmHook.fromMap(Map<String, dynamic> map) {
-    return GetImageVersionHookMicrovmHook(
-      resume: pulumi.Input.fromValue(map['resume'] as String),
-      resumeTimeoutInSeconds: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['resumeTimeoutInSeconds'])),
-      run: pulumi.Input.fromValue(map['run'] as String),
-      runTimeoutInSeconds: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['runTimeoutInSeconds'])),
-      suspend: pulumi.Input.fromValue(map['suspend'] as String),
-      suspendTimeoutInSeconds: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['suspendTimeoutInSeconds'])),
-      terminate: pulumi.Input.fromValue(map['terminate'] as String),
-      terminateTimeoutInSeconds: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['terminateTimeoutInSeconds'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resume: pulumi.decodeInput(map['resume'], pulumi.decodeString),
+      resumeTimeoutInSeconds: pulumi.decodeInput(
+        map['resumeTimeoutInSeconds'],
+        pulumi.decodeInt,
+      ),
+      run: pulumi.decodeInput(map['run'], pulumi.decodeString),
+      runTimeoutInSeconds: pulumi.decodeInput(
+        map['runTimeoutInSeconds'],
+        pulumi.decodeInt,
+      ),
+      suspend: pulumi.decodeInput(map['suspend'], pulumi.decodeString),
+      suspendTimeoutInSeconds: pulumi.decodeInput(
+        map['suspendTimeoutInSeconds'],
+        pulumi.decodeInt,
+      ),
+      terminate: pulumi.decodeInput(map['terminate'], pulumi.decodeString),
+      terminateTimeoutInSeconds: pulumi.decodeInput(
+        map['terminateTimeoutInSeconds'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

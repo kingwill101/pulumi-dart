@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAvsAssessmentsV2Operation.
 /// {@endtemplate}
 /// {@macro pulumi_migrate_get_avs_assessments_v2_operation_args_doc}
-class GetAvsAssessmentsV2OperationArgs {
+class const GetAvsAssessmentsV2OperationArgs({
   /// AVS Assessment ARM name
-  final pulumi.Input<String> assessmentName;
+  required final pulumi.Input<String> assessmentName,
+
   /// Assessment Project Name
-  final pulumi.Input<String> projectName;
+  required final pulumi.Input<String> projectName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAvsAssessmentsV2OperationArgs].
-  /// [assessmentName] AVS Assessment ARM name
-  /// [projectName] Assessment Project Name
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAvsAssessmentsV2OperationArgs({
-    required this.assessmentName,
-    required this.projectName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assessmentName': assessmentName,
@@ -32,11 +24,17 @@ class GetAvsAssessmentsV2OperationArgs {
     };
   }
 
-  factory GetAvsAssessmentsV2OperationArgs.fromMap(Map<String, dynamic> map) {
-    return GetAvsAssessmentsV2OperationArgs(
-      assessmentName: pulumi.Input.fromValue(map['assessmentName'] as String),
-      projectName: pulumi.Input.fromValue(map['projectName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assessmentName: pulumi.decodeInput(
+        map['assessmentName'],
+        pulumi.decodeString,
+      ),
+      projectName: pulumi.decodeInput(map['projectName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

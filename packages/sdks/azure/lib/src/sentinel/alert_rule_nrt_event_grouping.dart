@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AlertRuleNrtEventGrouping {
+class const AlertRuleNrtEventGrouping({
   /// The aggregation type of grouping the events. Possible values are `AlertPerResult` and `SingleAlert`.
-  final pulumi.Input<String> aggregationMethod;
-
-  /// Creates a new [AlertRuleNrtEventGrouping].
-  /// [aggregationMethod] The aggregation type of grouping the events. Possible values are `AlertPerResult` and `SingleAlert`.
-  const AlertRuleNrtEventGrouping({
-    required this.aggregationMethod,
-  });
-
+  required final pulumi.Input<String> aggregationMethod,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'aggregationMethod': aggregationMethod,
-    };
+    return <String, dynamic>{'aggregationMethod': aggregationMethod};
   }
 
-  factory AlertRuleNrtEventGrouping.fromMap(Map<String, dynamic> map) {
-    return AlertRuleNrtEventGrouping(
-      aggregationMethod: pulumi.Input.fromValue(map['aggregationMethod'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aggregationMethod: pulumi.decodeInput(
+        map['aggregationMethod'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

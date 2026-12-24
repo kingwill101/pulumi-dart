@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Target aggregate function.
-enum TargetAggregationFunction implements pulumi.PulumiEnum<String> {
+enum TargetAggregationFunction(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("None"),
   sum("Sum"),
   max("Max"),
   min("Min"),
   mean("Mean");
 
-  const TargetAggregationFunction(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TargetAggregationFunction fromValue(String value) {
-    for (final item in TargetAggregationFunction.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TargetAggregationFunction value: $value');
-  }
+  static TargetAggregationFunction fromValue(String value) => switch (value) {
+    "None" => .none,
+    "Sum" => .sum,
+    "Max" => .max,
+    "Min" => .min,
+    "Mean" => .mean,
+    _ => throw ArgumentError('Unknown TargetAggregationFunction value: $value'),
+  };
 }

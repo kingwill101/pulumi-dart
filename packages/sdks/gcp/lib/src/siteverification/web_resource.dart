@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'web_resource_args.dart';
 import 'web_resource_site.dart';
 import 'web_resource_state.dart';
@@ -312,16 +313,20 @@ class WebResource extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The email addresses of all direct, verified owners of this exact property. Indirect owners —
   /// for example verified owners of the containing domain—are not included in this list.
   late final pulumi.Output<List<String>> owners;
+
   /// Container for the address and type of a site for which a verification token will be verified.
   /// Structure is documented below.
   late final pulumi.Output<WebResourceSite> site;
+
   /// The verification method for the Site Verification system to use to verify
   /// this site or domain.
   /// Possible values are: `ANALYTICS`, `DNS_CNAME`, `DNS_TXT`, `FILE`, `META`, `TAG_MANAGER`.
   late final pulumi.Output<String> verificationMethod;
+
   /// The string used to identify this web resource.
   late final pulumi.Output<String> webResourceId;
 
@@ -334,14 +339,24 @@ class WebResource extends pulumi.CustomResource {
     WebResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:siteverification/webResource:WebResource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:siteverification/webResource:WebResource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    owners = registerOutput<List<String>>('owners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    site = registerOutput<WebResourceSite>('site', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebResourceSite.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    owners = registerOutput<List<String>>(
+      'owners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    site = registerOutput<WebResourceSite>(
+      'site',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebResourceSite.fromMap),
+    );
     verificationMethod = registerOutput<String>('verificationMethod');
     webResourceId = registerOutput<String>('webResourceId');
   }
@@ -365,14 +380,24 @@ class WebResource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:siteverification/webResource:WebResource',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:siteverification/webResource:WebResource',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    owners = registerOutput<List<String>>('owners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    site = registerOutput<WebResourceSite>('site', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebResourceSite.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    owners = registerOutput<List<String>>(
+      'owners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    site = registerOutput<WebResourceSite>(
+      'site',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebResourceSite.fromMap),
+    );
     verificationMethod = registerOutput<String>('verificationMethod');
     webResourceId = registerOutput<String>('webResourceId');
   }
@@ -387,8 +412,18 @@ class WebResource extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    owners = registerOutput<List<String>>('owners', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    site = registerOutput<WebResourceSite>('site', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WebResourceSite.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    owners = registerOutput<List<String>>(
+      'owners',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    site = registerOutput<WebResourceSite>(
+      'site',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WebResourceSite.fromMap),
+    );
     verificationMethod = registerOutput<String>('verificationMethod');
     webResourceId = registerOutput<String>('webResourceId');
   }

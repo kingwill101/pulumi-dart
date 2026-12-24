@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ReservedInstanceRecurringCharge {
+class const ReservedInstanceRecurringCharge({
   /// Amount of the recurring charge.
-  final pulumi.Input<int?>? recurringChargeAmount;
+  final pulumi.Input<int?>? recurringChargeAmount,
+
   /// Frequency of the recurring charge.
-  final pulumi.Input<String?>? recurringChargeFrequency;
-
-  /// Creates a new [ReservedInstanceRecurringCharge].
-  /// [recurringChargeAmount] Amount of the recurring charge.
-  /// [recurringChargeFrequency] Frequency of the recurring charge.
-  const ReservedInstanceRecurringCharge({
-    this.recurringChargeAmount,
-    this.recurringChargeFrequency,
-  });
-
+  final pulumi.Input<String?>? recurringChargeFrequency,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'recurringChargeAmount': ?recurringChargeAmount,
@@ -23,10 +16,16 @@ class ReservedInstanceRecurringCharge {
     };
   }
 
-  factory ReservedInstanceRecurringCharge.fromMap(Map<String, dynamic> map) {
-    return ReservedInstanceRecurringCharge(
-      recurringChargeAmount: (() { final guardedValue = map['recurringChargeAmount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      recurringChargeFrequency: (() { final guardedValue = map['recurringChargeFrequency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      recurringChargeAmount: pulumi.decodeOptionalInput(
+        map['recurringChargeAmount'],
+        pulumi.decodeInt,
+      ),
+      recurringChargeFrequency: pulumi.decodeOptionalInput(
+        map['recurringChargeFrequency'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

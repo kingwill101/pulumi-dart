@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCustomConstraint.
 /// {@endtemplate}
 /// {@macro pulumi_orgpolicy_v2_get_custom_constraint_args_doc}
-class GetCustomConstraintArgs {
-  final pulumi.Input<String> customConstraintId;
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetCustomConstraintArgs].
-  /// [customConstraintId] Required.
-  /// [organizationId] Required.
-  const GetCustomConstraintArgs({
-    required this.customConstraintId,
-    required this.organizationId,
-  });
-
+class const GetCustomConstraintArgs({
+  required final pulumi.Input<String> customConstraintId,
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customConstraintId': customConstraintId,
@@ -25,10 +17,16 @@ class GetCustomConstraintArgs {
     };
   }
 
-  factory GetCustomConstraintArgs.fromMap(Map<String, dynamic> map) {
-    return GetCustomConstraintArgs(
-      customConstraintId: pulumi.Input.fromValue(map['customConstraintId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customConstraintId: pulumi.decodeInput(
+        map['customConstraintId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

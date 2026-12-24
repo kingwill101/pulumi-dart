@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LogTransformerTransformerConfigDateTimeConverter {
+class const LogTransformerTransformerConfigDateTimeConverter({
   /// Specifies the locale of the source field. Defaults to `locale.ROOT`.
-  final pulumi.Input<String?>? locale;
+  final pulumi.Input<String?>? locale,
+
   /// Specifies the list of patterns to match against the `source` field.
-  final pulumi.Input<List<String>> matchPatterns;
+  required final pulumi.Input<List<String>> matchPatterns,
+
   /// Specifies the key to apply the date conversion to.
-  final pulumi.Input<String> source;
+  required final pulumi.Input<String> source,
+
   /// Specifies the time zone of the source field. Defaults to `UTC`.
-  final pulumi.Input<String?>? sourceTimezone;
+  final pulumi.Input<String?>? sourceTimezone,
+
   /// Specifies the JSON field to store the result in.
-  final pulumi.Input<String> target;
+  required final pulumi.Input<String> target,
+
   /// Specifies the datetime format to use for the converted data in the target field. Defaults to `yyyy-MM-dd'T'HH:mm:ss.SSS'Z`.
-  final pulumi.Input<String?>? targetFormat;
+  final pulumi.Input<String?>? targetFormat,
+
   /// Specifies the time zone of the target field. Defaults to `UTC`.
-  final pulumi.Input<String?>? targetTimezone;
-
-  /// Creates a new [LogTransformerTransformerConfigDateTimeConverter].
-  /// [locale] Specifies the locale of the source field. Defaults to `locale.ROOT`.
-  /// [matchPatterns] Specifies the list of patterns to match against the `source` field.
-  /// [source] Specifies the key to apply the date conversion to.
-  /// [sourceTimezone] Specifies the time zone of the source field. Defaults to `UTC`.
-  /// [target] Specifies the JSON field to store the result in.
-  /// [targetFormat] Specifies the datetime format to use for the converted data in the target field. Defaults to `yyyy-MM-dd'T'HH:mm:ss.SSS'Z`.
-  /// [targetTimezone] Specifies the time zone of the target field. Defaults to `UTC`.
-  const LogTransformerTransformerConfigDateTimeConverter({
-    this.locale,
-    required this.matchPatterns,
-    required this.source,
-    this.sourceTimezone,
-    required this.target,
-    this.targetFormat,
-    this.targetTimezone,
-  });
-
+  final pulumi.Input<String?>? targetTimezone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'locale': ?locale,
@@ -48,15 +36,27 @@ class LogTransformerTransformerConfigDateTimeConverter {
     };
   }
 
-  factory LogTransformerTransformerConfigDateTimeConverter.fromMap(Map<String, dynamic> map) {
-    return LogTransformerTransformerConfigDateTimeConverter(
-      locale: (() { final guardedValue = map['locale']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      matchPatterns: pulumi.Input.fromValue((map['matchPatterns'] as List).cast<String>()),
-      source: pulumi.Input.fromValue(map['source'] as String),
-      sourceTimezone: (() { final guardedValue = map['sourceTimezone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      target: pulumi.Input.fromValue(map['target'] as String),
-      targetFormat: (() { final guardedValue = map['targetFormat']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      targetTimezone: (() { final guardedValue = map['targetTimezone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      locale: pulumi.decodeOptionalInput(map['locale'], pulumi.decodeString),
+      matchPatterns: pulumi.decodeInput(
+        map['matchPatterns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      source: pulumi.decodeInput(map['source'], pulumi.decodeString),
+      sourceTimezone: pulumi.decodeOptionalInput(
+        map['sourceTimezone'],
+        pulumi.decodeString,
+      ),
+      target: pulumi.decodeInput(map['target'], pulumi.decodeString),
+      targetFormat: pulumi.decodeOptionalInput(
+        map['targetFormat'],
+        pulumi.decodeString,
+      ),
+      targetTimezone: pulumi.decodeOptionalInput(
+        map['targetTimezone'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

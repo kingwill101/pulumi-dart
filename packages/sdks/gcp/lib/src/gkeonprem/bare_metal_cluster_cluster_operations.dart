@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BareMetalClusterClusterOperations {
+class const BareMetalClusterClusterOperations({
   /// Whether collection of application logs/metrics should be enabled (in addition to system logs/metrics).
-  final pulumi.Input<bool?>? enableApplicationLogs;
-
-  /// Creates a new [BareMetalClusterClusterOperations].
-  /// [enableApplicationLogs] Whether collection of application logs/metrics should be enabled (in addition to system logs/metrics).
-  const BareMetalClusterClusterOperations({
-    this.enableApplicationLogs,
-  });
-
+  final pulumi.Input<bool?>? enableApplicationLogs,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enableApplicationLogs': ?enableApplicationLogs,
-    };
+    return <String, dynamic>{'enableApplicationLogs': ?enableApplicationLogs};
   }
 
-  factory BareMetalClusterClusterOperations.fromMap(Map<String, dynamic> map) {
-    return BareMetalClusterClusterOperations(
-      enableApplicationLogs: (() { final guardedValue = map['enableApplicationLogs']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableApplicationLogs: pulumi.decodeOptionalInput(
+        map['enableApplicationLogs'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

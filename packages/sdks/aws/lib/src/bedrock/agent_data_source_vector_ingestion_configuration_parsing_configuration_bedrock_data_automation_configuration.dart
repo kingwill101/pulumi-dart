@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentDataSourceVectorIngestionConfigurationParsingConfigurationBedrockDataAutomationConfiguration {
+class const AgentDataSourceVectorIngestionConfigurationParsingConfigurationBedrockDataAutomationConfiguration({
   /// Whether to enable parsing of multimodal data, including both text and images. Valid value: `MULTIMODAL`.
-  final pulumi.Input<String?>? parsingModality;
-
-  /// Creates a new [AgentDataSourceVectorIngestionConfigurationParsingConfigurationBedrockDataAutomationConfiguration].
-  /// [parsingModality] Whether to enable parsing of multimodal data, including both text and images. Valid value: `MULTIMODAL`.
-  const AgentDataSourceVectorIngestionConfigurationParsingConfigurationBedrockDataAutomationConfiguration({
-    this.parsingModality,
-  });
-
+  final pulumi.Input<String?>? parsingModality,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'parsingModality': ?parsingModality,
-    };
+    return <String, dynamic>{'parsingModality': ?parsingModality};
   }
 
-  factory AgentDataSourceVectorIngestionConfigurationParsingConfigurationBedrockDataAutomationConfiguration.fromMap(Map<String, dynamic> map) {
-    return AgentDataSourceVectorIngestionConfigurationParsingConfigurationBedrockDataAutomationConfiguration(
-      parsingModality: (() { final guardedValue = map['parsingModality']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parsingModality: pulumi.decodeOptionalInput(
+        map['parsingModality'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

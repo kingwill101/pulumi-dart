@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineVariable {
+class const PipelineVariable({
   /// The default value of a pipeline-level variable.
-  final pulumi.Input<String?>? defaultValue;
+  final pulumi.Input<String?>? defaultValue,
+
   /// The description of a pipeline-level variable.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The name of a pipeline-level variable.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [PipelineVariable].
-  /// [defaultValue] The default value of a pipeline-level variable.
-  /// [description] The description of a pipeline-level variable.
-  /// [name] The name of a pipeline-level variable.
-  const PipelineVariable({
-    this.defaultValue,
-    this.description,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultValue': ?defaultValue,
@@ -28,11 +20,17 @@ class PipelineVariable {
     };
   }
 
-  factory PipelineVariable.fromMap(Map<String, dynamic> map) {
-    return PipelineVariable(
-      defaultValue: (() { final guardedValue = map['defaultValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultValue: pulumi.decodeOptionalInput(
+        map['defaultValue'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

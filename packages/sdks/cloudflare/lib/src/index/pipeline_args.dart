@@ -6,37 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Pipeline.
 /// {@endtemplate}
 /// {@macro pulumi_index_pipeline_pipeline_args_doc}
-class PipelineArgs {
+class const PipelineArgs({
   /// Specifies the public ID of the account.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Specifies the name of the Pipeline.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies SQL for the Pipeline processing flow.
-  final pulumi.Input<String> sql;
-
-  /// Creates a new [PipelineArgs].
-  /// [accountId] Specifies the public ID of the account.
-  /// [name] Specifies the name of the Pipeline.
-  /// [sql] Specifies SQL for the Pipeline processing flow.
-  const PipelineArgs({
-    required this.accountId,
-    required this.name,
-    required this.sql,
-  });
-
+  required final pulumi.Input<String> sql,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-      'name': name,
-      'sql': sql,
-    };
+    return <String, dynamic>{'accountId': accountId, 'name': name, 'sql': sql};
   }
 
-  factory PipelineArgs.fromMap(Map<String, dynamic> map) {
-    return PipelineArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      sql: pulumi.Input.fromValue(map['sql'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      sql: pulumi.decodeInput(map['sql'], pulumi.decodeString),
     );
   }
 }

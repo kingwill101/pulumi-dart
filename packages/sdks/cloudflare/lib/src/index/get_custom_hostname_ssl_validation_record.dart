@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCustomHostnameSslValidationRecord {
+class const GetCustomHostnameSslValidationRecord({
   /// The CNAME record hostname for DCV delegation.
-  final pulumi.Input<String> cname;
+  required final pulumi.Input<String> cname,
+
   /// The CNAME record target value for DCV delegation.
-  final pulumi.Input<String> cnameTarget;
+  required final pulumi.Input<String> cnameTarget,
+
   /// The set of email addresses that the certificate authority (CA) will use to complete domain validation.
-  final pulumi.Input<List<String>> emails;
+  required final pulumi.Input<List<String>> emails,
+
   /// The content that the certificate authority (CA) will expect to find at the httpUrl during the domain validation.
-  final pulumi.Input<String> httpBody;
+  required final pulumi.Input<String> httpBody,
+
   /// The url that will be checked during domain validation.
-  final pulumi.Input<String> httpUrl;
+  required final pulumi.Input<String> httpUrl,
+
   /// Status of the validation record.
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// The hostname that the certificate authority (CA) will check for a TXT record during domain validation .
-  final pulumi.Input<String> txtName;
+  required final pulumi.Input<String> txtName,
+
   /// The TXT record that the certificate authority (CA) will check during domain validation.
-  final pulumi.Input<String> txtValue;
-
-  /// Creates a new [GetCustomHostnameSslValidationRecord].
-  /// [cname] The CNAME record hostname for DCV delegation.
-  /// [cnameTarget] The CNAME record target value for DCV delegation.
-  /// [emails] The set of email addresses that the certificate authority (CA) will use to complete domain validation.
-  /// [httpBody] The content that the certificate authority (CA) will expect to find at the httpUrl during the domain validation.
-  /// [httpUrl] The url that will be checked during domain validation.
-  /// [status] Status of the validation record.
-  /// [txtName] The hostname that the certificate authority (CA) will check for a TXT record during domain validation .
-  /// [txtValue] The TXT record that the certificate authority (CA) will check during domain validation.
-  const GetCustomHostnameSslValidationRecord({
-    required this.cname,
-    required this.cnameTarget,
-    required this.emails,
-    required this.httpBody,
-    required this.httpUrl,
-    required this.status,
-    required this.txtName,
-    required this.txtValue,
-  });
-
+  required final pulumi.Input<String> txtValue,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cname': cname,
@@ -53,16 +40,19 @@ class GetCustomHostnameSslValidationRecord {
     };
   }
 
-  factory GetCustomHostnameSslValidationRecord.fromMap(Map<String, dynamic> map) {
-    return GetCustomHostnameSslValidationRecord(
-      cname: pulumi.Input.fromValue(map['cname'] as String),
-      cnameTarget: pulumi.Input.fromValue(map['cnameTarget'] as String),
-      emails: pulumi.Input.fromValue((map['emails'] as List).cast<String>()),
-      httpBody: pulumi.Input.fromValue(map['httpBody'] as String),
-      httpUrl: pulumi.Input.fromValue(map['httpUrl'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      txtName: pulumi.Input.fromValue(map['txtName'] as String),
-      txtValue: pulumi.Input.fromValue(map['txtValue'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cname: pulumi.decodeInput(map['cname'], pulumi.decodeString),
+      cnameTarget: pulumi.decodeInput(map['cnameTarget'], pulumi.decodeString),
+      emails: pulumi.decodeInput(
+        map['emails'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      httpBody: pulumi.decodeInput(map['httpBody'], pulumi.decodeString),
+      httpUrl: pulumi.decodeInput(map['httpUrl'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      txtName: pulumi.decodeInput(map['txtName'], pulumi.decodeString),
+      txtValue: pulumi.decodeInput(map['txtValue'], pulumi.decodeString),
     );
   }
 }

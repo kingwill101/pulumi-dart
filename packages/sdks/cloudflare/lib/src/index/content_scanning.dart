@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'content_scanning_args.dart';
 import 'content_scanning_state.dart';
 
@@ -129,9 +130,11 @@ import 'content_scanning_state.dart';
 class ContentScanning extends pulumi.CustomResource {
   /// Defines the last modification date (ISO 8601) of the Content Scanning status.
   late final pulumi.Output<String> modified;
+
   /// The status value for Content Scanning.
   /// Available values: "enabled", "disabled".
   late final pulumi.Output<String> value;
+
   /// Defines an identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -144,11 +147,11 @@ class ContentScanning extends pulumi.CustomResource {
     ContentScanningArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/contentScanning:ContentScanning',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/contentScanning:ContentScanning',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     modified = registerOutput<String>('modified');
     value = registerOutput<String>('value');
     zoneId = registerOutput<String>('zoneId');
@@ -173,11 +176,11 @@ class ContentScanning extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/contentScanning:ContentScanning',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/contentScanning:ContentScanning',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     modified = registerOutput<String>('modified');
     value = registerOutput<String>('value');
     zoneId = registerOutput<String>('zoneId');

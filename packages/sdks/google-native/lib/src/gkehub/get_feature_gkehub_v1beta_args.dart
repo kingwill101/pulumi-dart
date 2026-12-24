@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFeature.
 /// {@endtemplate}
 /// {@macro pulumi_gkehub_v1beta_get_feature_gkehub_v1beta_args_doc}
-class GetFeatureGkehubV1betaArgs {
-  final pulumi.Input<String> featureId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetFeatureGkehubV1betaArgs].
-  /// [featureId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetFeatureGkehubV1betaArgs({
-    required this.featureId,
-    required this.location,
-    this.project,
-  });
-
+class const GetFeatureGkehubV1betaArgs({
+  required final pulumi.Input<String> featureId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'featureId': featureId,
@@ -29,11 +19,11 @@ class GetFeatureGkehubV1betaArgs {
     };
   }
 
-  factory GetFeatureGkehubV1betaArgs.fromMap(Map<String, dynamic> map) {
-    return GetFeatureGkehubV1betaArgs(
-      featureId: pulumi.Input.fromValue(map['featureId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      featureId: pulumi.decodeInput(map['featureId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

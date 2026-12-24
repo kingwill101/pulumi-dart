@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_group_vpc_association_args.dart';
 import 'security_group_vpc_association_state.dart';
 import 'security_group_vpc_association_timeouts.dart';
@@ -141,11 +142,14 @@ import 'security_group_vpc_association_timeouts.dart';
 class SecurityGroupVpcAssociation extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the security group.
   late final pulumi.Output<String> securityGroupId;
+
   /// State of the VPC association. See the [AWS documentation](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_SecurityGroupVpcAssociation.html) for possible values.
   late final pulumi.Output<String> state;
   late final pulumi.Output<SecurityGroupVpcAssociationTimeouts?> timeouts;
+
   /// ID of the VPC to make the association with.
   late final pulumi.Output<String> vpcId;
 
@@ -158,15 +162,21 @@ class SecurityGroupVpcAssociation extends pulumi.CustomResource {
     SecurityGroupVpcAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpc/securityGroupVpcAssociation:SecurityGroupVpcAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:vpc/securityGroupVpcAssociation:SecurityGroupVpcAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
     securityGroupId = registerOutput<String>('securityGroupId');
     state = registerOutput<String>('state');
-    timeouts = registerOutput<SecurityGroupVpcAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityGroupVpcAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<SecurityGroupVpcAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityGroupVpcAssociationTimeouts.fromMap,
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -189,15 +199,21 @@ class SecurityGroupVpcAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpc/securityGroupVpcAssociation:SecurityGroupVpcAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:vpc/securityGroupVpcAssociation:SecurityGroupVpcAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
     securityGroupId = registerOutput<String>('securityGroupId');
     this.state = registerOutput<String>('state');
-    timeouts = registerOutput<SecurityGroupVpcAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityGroupVpcAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<SecurityGroupVpcAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityGroupVpcAssociationTimeouts.fromMap,
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -213,7 +229,13 @@ class SecurityGroupVpcAssociation extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     securityGroupId = registerOutput<String>('securityGroupId');
     state = registerOutput<String>('state');
-    timeouts = registerOutput<SecurityGroupVpcAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SecurityGroupVpcAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<SecurityGroupVpcAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SecurityGroupVpcAssociationTimeouts.fromMap,
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 }

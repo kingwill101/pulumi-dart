@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource provider service.
-class ResourceProviderService {
+class const ResourceProviderService({
   /// The service name.
-  final pulumi.Input<String?>? serviceName;
+  final pulumi.Input<String?>? serviceName,
+
   /// The status.
-  final pulumi.Input<dynamic>? status;
-
-  /// Creates a new [ResourceProviderService].
-  /// [serviceName] The service name.
-  /// [status] The status.
-  const ResourceProviderService({
-    this.serviceName,
-    this.status,
-  });
-
+  final pulumi.Input<dynamic>? status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serviceName': ?serviceName,
-      'status': ?status,
-    };
+    return <String, dynamic>{'serviceName': ?serviceName, 'status': ?status};
   }
 
-  factory ResourceProviderService.fromMap(Map<String, dynamic> map) {
-    return ResourceProviderService(
-      serviceName: (() { final guardedValue = map['serviceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceName: pulumi.decodeOptionalInput(
+        map['serviceName'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], (value) => value),
     );
   }
 }

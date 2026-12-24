@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'plan_args.dart';
 import 'plan_stage.dart';
 import 'plan_state.dart';
@@ -708,8 +709,10 @@ import 'plan_state.dart';
 class Plan extends pulumi.CustomResource {
   /// The ARN of the contact or escalation plan.
   late final pulumi.Output<String> contactId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// One or more configuration blocks for specifying a list of stages that the escalation plan or engagement plan uses to engage contacts and contact methods. See Stage below for more details.
   late final pulumi.Output<List<PlanStage>> stages;
 
@@ -717,19 +720,22 @@ class Plan extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Plan]. {@macro pulumi_ssmcontacts_plan_plan_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Plan(
-    String name, {
-    PlanArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:ssmcontacts/plan:Plan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Plan(String name, {PlanArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:ssmcontacts/plan:Plan',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     contactId = registerOutput<String>('contactId');
     region = registerOutput<String>('region');
-    stages = registerOutput<List<PlanStage>>('stages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanStage>(guardedValue, (value) => PlanStage.fromMap((value as Map).cast<String, dynamic>())); });
+    stages = registerOutput<List<PlanStage>>(
+      'stages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PlanStage.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Plan] resource's state with the given [name] and [id].
@@ -751,14 +757,20 @@ class Plan extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssmcontacts/plan:Plan',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ssmcontacts/plan:Plan',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     contactId = registerOutput<String>('contactId');
     region = registerOutput<String>('region');
-    stages = registerOutput<List<PlanStage>>('stages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanStage>(guardedValue, (value) => PlanStage.fromMap((value as Map).cast<String, dynamic>())); });
+    stages = registerOutput<List<PlanStage>>(
+      'stages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PlanStage.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Plan] resource.
@@ -772,6 +784,12 @@ class Plan extends pulumi.CustomResource {
       ) {
     contactId = registerOutput<String>('contactId');
     region = registerOutput<String>('region');
-    stages = registerOutput<List<PlanStage>>('stages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PlanStage>(guardedValue, (value) => PlanStage.fromMap((value as Map).cast<String, dynamic>())); });
+    stages = registerOutput<List<PlanStage>>(
+      'stages',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PlanStage.fromMap),
+      ),
+    );
   }
 }

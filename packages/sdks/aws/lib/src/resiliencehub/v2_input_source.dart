@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2_input_source_args.dart';
 import 'v2_input_source_resource_configuration.dart';
 import 'v2_input_source_state.dart';
@@ -681,10 +682,14 @@ import 'v2_input_source_state.dart';
 class V2InputSource extends pulumi.CustomResource {
   /// Unique identifier of the input source.
   late final pulumi.Output<String> inputSourceId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Resource configuration for an input source. See `resourceConfiguration` Block below.
-  late final pulumi.Output<V2InputSourceResourceConfiguration> resourceConfiguration;
+  late final pulumi.Output<V2InputSourceResourceConfiguration>
+  resourceConfiguration;
+
   /// ARN of the service this input source belongs to.
   ///
   /// The following arguments are optional:
@@ -699,14 +704,20 @@ class V2InputSource extends pulumi.CustomResource {
     V2InputSourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:resiliencehub/v2InputSource:V2InputSource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:resiliencehub/v2InputSource:V2InputSource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     inputSourceId = registerOutput<String>('inputSourceId');
     region = registerOutput<String>('region');
-    resourceConfiguration = registerOutput<V2InputSourceResourceConfiguration>('resourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2InputSourceResourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceConfiguration = registerOutput<V2InputSourceResourceConfiguration>(
+      'resourceConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        V2InputSourceResourceConfiguration.fromMap,
+      ),
+    );
     serviceArn = registerOutput<String>('serviceArn');
   }
 
@@ -729,14 +740,20 @@ class V2InputSource extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:resiliencehub/v2InputSource:V2InputSource',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:resiliencehub/v2InputSource:V2InputSource',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     inputSourceId = registerOutput<String>('inputSourceId');
     region = registerOutput<String>('region');
-    resourceConfiguration = registerOutput<V2InputSourceResourceConfiguration>('resourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2InputSourceResourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceConfiguration = registerOutput<V2InputSourceResourceConfiguration>(
+      'resourceConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        V2InputSourceResourceConfiguration.fromMap,
+      ),
+    );
     serviceArn = registerOutput<String>('serviceArn');
   }
 
@@ -751,7 +768,13 @@ class V2InputSource extends pulumi.CustomResource {
       ) {
     inputSourceId = registerOutput<String>('inputSourceId');
     region = registerOutput<String>('region');
-    resourceConfiguration = registerOutput<V2InputSourceResourceConfiguration>('resourceConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return V2InputSourceResourceConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    resourceConfiguration = registerOutput<V2InputSourceResourceConfiguration>(
+      'resourceConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        V2InputSourceResourceConfiguration.fromMap,
+      ),
+    );
     serviceArn = registerOutput<String>('serviceArn');
   }
 }

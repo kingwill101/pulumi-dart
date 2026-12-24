@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Purview Configuration
-class PurviewConfigurationResponse {
+class const PurviewConfigurationResponse({
   /// Purview Resource ID
-  final pulumi.Input<String?>? purviewResourceId;
-
-  /// Creates a new [PurviewConfigurationResponse].
-  /// [purviewResourceId] Purview Resource ID
-  const PurviewConfigurationResponse({
-    this.purviewResourceId,
-  });
-
+  final pulumi.Input<String?>? purviewResourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'purviewResourceId': ?purviewResourceId,
-    };
+    return <String, dynamic>{'purviewResourceId': ?purviewResourceId};
   }
 
-  factory PurviewConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return PurviewConfigurationResponse(
-      purviewResourceId: (() { final guardedValue = map['purviewResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      purviewResourceId: pulumi.decodeOptionalInput(
+        map['purviewResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

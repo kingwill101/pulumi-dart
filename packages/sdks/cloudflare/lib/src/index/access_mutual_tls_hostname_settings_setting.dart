@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessMutualTlsHostnameSettingsSetting {
+class const AccessMutualTlsHostnameSettingsSetting({
   /// Request client certificates for this hostname in China. Can only be set to true if this zone is china network enabled.
-  final pulumi.Input<bool> chinaNetwork;
+  required final pulumi.Input<bool> chinaNetwork,
+
   /// Client Certificate Forwarding is a feature that takes the client cert provided by the eyeball to the edge, and forwards it to the origin as a HTTP header to allow logging on the origin.
-  final pulumi.Input<bool> clientCertificateForwarding;
+  required final pulumi.Input<bool> clientCertificateForwarding,
+
   /// The hostname that these settings apply to.
-  final pulumi.Input<String> hostname;
-
-  /// Creates a new [AccessMutualTlsHostnameSettingsSetting].
-  /// [chinaNetwork] Request client certificates for this hostname in China. Can only be set to true if this zone is china network enabled.
-  /// [clientCertificateForwarding] Client Certificate Forwarding is a feature that takes the client cert provided by the eyeball to the edge, and forwards it to the origin as a HTTP header to allow logging on the origin.
-  /// [hostname] The hostname that these settings apply to.
-  const AccessMutualTlsHostnameSettingsSetting({
-    required this.chinaNetwork,
-    required this.clientCertificateForwarding,
-    required this.hostname,
-  });
-
+  required final pulumi.Input<String> hostname,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'chinaNetwork': chinaNetwork,
@@ -28,11 +20,14 @@ class AccessMutualTlsHostnameSettingsSetting {
     };
   }
 
-  factory AccessMutualTlsHostnameSettingsSetting.fromMap(Map<String, dynamic> map) {
-    return AccessMutualTlsHostnameSettingsSetting(
-      chinaNetwork: pulumi.Input.fromValue(map['chinaNetwork'] as bool),
-      clientCertificateForwarding: pulumi.Input.fromValue(map['clientCertificateForwarding'] as bool),
-      hostname: pulumi.Input.fromValue(map['hostname'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      chinaNetwork: pulumi.decodeInput(map['chinaNetwork'], pulumi.decodeBool),
+      clientCertificateForwarding: pulumi.decodeInput(
+        map['clientCertificateForwarding'],
+        pulumi.decodeBool,
+      ),
+      hostname: pulumi.decodeInput(map['hostname'], pulumi.decodeString),
     );
   }
 }

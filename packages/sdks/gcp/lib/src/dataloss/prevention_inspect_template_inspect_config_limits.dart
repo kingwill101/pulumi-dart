@@ -1,40 +1,62 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'prevention_inspect_template_inspect_config_limits_max_findings_per_info_type.dart';
 
-class PreventionInspectTemplateInspectConfigLimits {
+class const PreventionInspectTemplateInspectConfigLimits({
   /// Configuration of findings limit given for specified infoTypes.
   /// Structure is documented below.
-  final pulumi.Input<List<PreventionInspectTemplateInspectConfigLimitsMaxFindingsPerInfoType>?>? maxFindingsPerInfoTypes;
+  final pulumi.Input<
+    List<PreventionInspectTemplateInspectConfigLimitsMaxFindingsPerInfoType>?
+  >?
+  maxFindingsPerInfoTypes,
+
   /// Max number of findings that will be returned for each item scanned. The maximum returned is 2000.
-  final pulumi.Input<int> maxFindingsPerItem;
+  required final pulumi.Input<int> maxFindingsPerItem,
+
   /// Max number of findings that will be returned per request/job. The maximum returned is 2000.
-  final pulumi.Input<int> maxFindingsPerRequest;
-
-  /// Creates a new [PreventionInspectTemplateInspectConfigLimits].
-  /// [maxFindingsPerInfoTypes] Configuration of findings limit given for specified infoTypes.
-  /// [maxFindingsPerItem] Max number of findings that will be returned for each item scanned. The maximum returned is 2000.
-  /// [maxFindingsPerRequest] Max number of findings that will be returned per request/job. The maximum returned is 2000.
-  const PreventionInspectTemplateInspectConfigLimits({
-    this.maxFindingsPerInfoTypes,
-    required this.maxFindingsPerItem,
-    required this.maxFindingsPerRequest,
-  });
-
+  required final pulumi.Input<int> maxFindingsPerRequest,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'maxFindingsPerInfoTypes': ?pulumi.Input.mapOptionalInputValue<List<PreventionInspectTemplateInspectConfigLimitsMaxFindingsPerInfoType>, List<Map<String, dynamic>>>(maxFindingsPerInfoTypes, (value) => pulumi.Input.encodeList<PreventionInspectTemplateInspectConfigLimitsMaxFindingsPerInfoType, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'maxFindingsPerInfoTypes':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              PreventionInspectTemplateInspectConfigLimitsMaxFindingsPerInfoType
+            >,
+            List<Map<String, dynamic>>
+          >(
+            maxFindingsPerInfoTypes,
+            (value) =>
+                pulumi.Input.encodeList<
+                  PreventionInspectTemplateInspectConfigLimitsMaxFindingsPerInfoType,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'maxFindingsPerItem': maxFindingsPerItem,
       'maxFindingsPerRequest': maxFindingsPerRequest,
     };
   }
 
-  factory PreventionInspectTemplateInspectConfigLimits.fromMap(Map<String, dynamic> map) {
-    return PreventionInspectTemplateInspectConfigLimits(
-      maxFindingsPerInfoTypes: (() { final guardedValue = map['maxFindingsPerInfoTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<PreventionInspectTemplateInspectConfigLimitsMaxFindingsPerInfoType>(guardedValue, (value) => PreventionInspectTemplateInspectConfigLimitsMaxFindingsPerInfoType.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      maxFindingsPerItem: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxFindingsPerItem'])),
-      maxFindingsPerRequest: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxFindingsPerRequest'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxFindingsPerInfoTypes: pulumi.decodeOptionalInput(
+        map['maxFindingsPerInfoTypes'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          PreventionInspectTemplateInspectConfigLimitsMaxFindingsPerInfoType
+              .fromMap,
+        ),
+      ),
+      maxFindingsPerItem: pulumi.decodeInput(
+        map['maxFindingsPerItem'],
+        pulumi.decodeInt,
+      ),
+      maxFindingsPerRequest: pulumi.decodeInput(
+        map['maxFindingsPerRequest'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

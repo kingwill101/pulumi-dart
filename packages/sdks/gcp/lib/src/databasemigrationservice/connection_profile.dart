@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection_profile_alloydb.dart';
 import 'connection_profile_args.dart';
 import 'connection_profile_cloudsql.dart';
@@ -3699,15 +3700,20 @@ class ConnectionProfile extends pulumi.CustomResource {
   /// Specifies required connection parameters, and the parameters required to create an AlloyDB destination cluster.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionProfileAlloydb?> alloydb;
+
   /// Specifies required connection parameters, and, optionally, the parameters required to create a Cloud SQL destination database instance.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionProfileCloudsql?> cloudsql;
+
   /// The ID of the connection profile.
   late final pulumi.Output<String> connectionProfileId;
+
   /// Output only. The timestamp when the resource was created. A timestamp in RFC3339 UTC 'Zulu' format, accurate to nanoseconds. Example: '2014-10-02T15:01:23.045123456Z'.
   late final pulumi.Output<String> createTime;
+
   /// The database provider.
   late final pulumi.Output<String> dbprovider;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -3715,40 +3721,53 @@ class ConnectionProfile extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The connection profile display name.
   late final pulumi.Output<String?> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Output only. The error details in case of state FAILED.
   /// Structure is documented below.
   late final pulumi.Output<List<ConnectionProfileError>> errors;
+
   /// The resource labels for connection profile to use to annotate any related underlying resources such as Compute Engine VMs.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location where the connection profile should reside.
   late final pulumi.Output<String?> location;
+
   /// Specifies connection parameters required specifically for MySQL databases.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionProfileMysql?> mysql;
+
   /// The name of this connection profile resource in the form of projects/{project}/locations/{location}/connectionProfiles/{connectionProfile}.
   late final pulumi.Output<String> name;
+
   /// Specifies connection parameters required specifically for Oracle databases.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionProfileOracle?> oracle;
+
   /// Specifies connection parameters required specifically for PostgreSQL databases.
   /// Structure is documented below.
   late final pulumi.Output<ConnectionProfilePostgresql?> postgresql;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The connection profile role.
   /// Possible values are: `SOURCE`, `DESTINATION`.
   late final pulumi.Output<String> role;
+
   /// The current connection profile state.
   late final pulumi.Output<String> state;
 
@@ -3761,29 +3780,76 @@ class ConnectionProfile extends pulumi.CustomResource {
     ConnectionProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:databasemigrationservice/connectionProfile:ConnectionProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    alloydb = registerOutput<ConnectionProfileAlloydb?>('alloydb', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionProfileAlloydb.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudsql = registerOutput<ConnectionProfileCloudsql?>('cloudsql', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionProfileCloudsql.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:databasemigrationservice/connectionProfile:ConnectionProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    alloydb = registerOutput<ConnectionProfileAlloydb?>(
+      'alloydb',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionProfileAlloydb.fromMap),
+    );
+    cloudsql = registerOutput<ConnectionProfileCloudsql?>(
+      'cloudsql',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionProfileCloudsql.fromMap),
+    );
     connectionProfileId = registerOutput<String>('connectionProfileId');
     createTime = registerOutput<String>('createTime');
     dbprovider = registerOutput<String>('dbprovider');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<ConnectionProfileError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionProfileError>(guardedValue, (value) => ConnectionProfileError.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<ConnectionProfileError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConnectionProfileError.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    mysql = registerOutput<ConnectionProfileMysql?>('mysql', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionProfileMysql.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mysql = registerOutput<ConnectionProfileMysql?>(
+      'mysql',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionProfileMysql.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    oracle = registerOutput<ConnectionProfileOracle?>('oracle', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionProfileOracle.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    postgresql = registerOutput<ConnectionProfilePostgresql?>('postgresql', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionProfilePostgresql.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    oracle = registerOutput<ConnectionProfileOracle?>(
+      'oracle',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionProfileOracle.fromMap),
+    );
+    postgresql = registerOutput<ConnectionProfilePostgresql?>(
+      'postgresql',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionProfilePostgresql.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     role = registerOutput<String>('role');
     state = registerOutput<String>('state');
   }
@@ -3807,28 +3873,75 @@ class ConnectionProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:databasemigrationservice/connectionProfile:ConnectionProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    alloydb = registerOutput<ConnectionProfileAlloydb?>('alloydb', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionProfileAlloydb.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudsql = registerOutput<ConnectionProfileCloudsql?>('cloudsql', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionProfileCloudsql.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:databasemigrationservice/connectionProfile:ConnectionProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    alloydb = registerOutput<ConnectionProfileAlloydb?>(
+      'alloydb',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionProfileAlloydb.fromMap),
+    );
+    cloudsql = registerOutput<ConnectionProfileCloudsql?>(
+      'cloudsql',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionProfileCloudsql.fromMap),
+    );
     connectionProfileId = registerOutput<String>('connectionProfileId');
     createTime = registerOutput<String>('createTime');
     dbprovider = registerOutput<String>('dbprovider');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<ConnectionProfileError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionProfileError>(guardedValue, (value) => ConnectionProfileError.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<ConnectionProfileError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConnectionProfileError.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    mysql = registerOutput<ConnectionProfileMysql?>('mysql', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionProfileMysql.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mysql = registerOutput<ConnectionProfileMysql?>(
+      'mysql',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionProfileMysql.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    oracle = registerOutput<ConnectionProfileOracle?>('oracle', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionProfileOracle.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    postgresql = registerOutput<ConnectionProfilePostgresql?>('postgresql', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionProfilePostgresql.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    oracle = registerOutput<ConnectionProfileOracle?>(
+      'oracle',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionProfileOracle.fromMap),
+    );
+    postgresql = registerOutput<ConnectionProfilePostgresql?>(
+      'postgresql',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionProfilePostgresql.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     role = registerOutput<String>('role');
     this.state = registerOutput<String>('state');
   }
@@ -3840,26 +3953,73 @@ class ConnectionProfile extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    alloydb = registerOutput<ConnectionProfileAlloydb?>('alloydb', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionProfileAlloydb.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cloudsql = registerOutput<ConnectionProfileCloudsql?>('cloudsql', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionProfileCloudsql.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    alloydb = registerOutput<ConnectionProfileAlloydb?>(
+      'alloydb',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionProfileAlloydb.fromMap),
+    );
+    cloudsql = registerOutput<ConnectionProfileCloudsql?>(
+      'cloudsql',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionProfileCloudsql.fromMap),
+    );
     connectionProfileId = registerOutput<String>('connectionProfileId');
     createTime = registerOutput<String>('createTime');
     dbprovider = registerOutput<String>('dbprovider');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<ConnectionProfileError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectionProfileError>(guardedValue, (value) => ConnectionProfileError.fromMap((value as Map).cast<String, dynamic>())); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<ConnectionProfileError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConnectionProfileError.fromMap),
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    mysql = registerOutput<ConnectionProfileMysql?>('mysql', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionProfileMysql.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    oracle = registerOutput<ConnectionProfileOracle?>('oracle', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionProfileOracle.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    postgresql = registerOutput<ConnectionProfilePostgresql?>('postgresql', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionProfilePostgresql.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mysql = registerOutput<ConnectionProfileMysql?>(
+      'mysql',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionProfileMysql.fromMap),
+    );
+    name = registerOutput<String>('name');
+    oracle = registerOutput<ConnectionProfileOracle?>(
+      'oracle',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionProfileOracle.fromMap),
+    );
+    postgresql = registerOutput<ConnectionProfilePostgresql?>(
+      'postgresql',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectionProfilePostgresql.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     role = registerOutput<String>('role');
     state = registerOutput<String>('state');
   }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional field to record suppression reason for automatic shortfall.
-class AutomaticShortfallSuppressReasonResponse {
+class const AutomaticShortfallSuppressReasonResponse({
   /// Code for the suppression reason.
-  final pulumi.Input<String?>? code;
+  final pulumi.Input<String?>? code,
+
   /// Message for suppression reason.
-  final pulumi.Input<String?>? message;
-
-  /// Creates a new [AutomaticShortfallSuppressReasonResponse].
-  /// [code] Code for the suppression reason.
-  /// [message] Message for suppression reason.
-  const AutomaticShortfallSuppressReasonResponse({
-    this.code,
-    this.message,
-  });
-
+  final pulumi.Input<String?>? message,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'code': ?code,
-      'message': ?message,
-    };
+    return <String, dynamic>{'code': ?code, 'message': ?message};
   }
 
-  factory AutomaticShortfallSuppressReasonResponse.fromMap(Map<String, dynamic> map) {
-    return AutomaticShortfallSuppressReasonResponse(
-      code: (() { final guardedValue = map['code']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeOptionalInput(map['code'], pulumi.decodeString),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
     );
   }
 }

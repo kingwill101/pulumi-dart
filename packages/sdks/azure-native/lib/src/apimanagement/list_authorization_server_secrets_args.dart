@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listAuthorizationServerSecrets.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_list_authorization_server_secrets_args_doc}
-class ListAuthorizationServerSecretsArgs {
+class const ListAuthorizationServerSecretsArgs({
   /// Identifier of the authorization server.
-  final pulumi.Input<String> authsid;
+  required final pulumi.Input<String> authsid,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [ListAuthorizationServerSecretsArgs].
-  /// [authsid] Identifier of the authorization server.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  const ListAuthorizationServerSecretsArgs({
-    required this.authsid,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authsid': authsid,
@@ -32,11 +24,14 @@ class ListAuthorizationServerSecretsArgs {
     };
   }
 
-  factory ListAuthorizationServerSecretsArgs.fromMap(Map<String, dynamic> map) {
-    return ListAuthorizationServerSecretsArgs(
-      authsid: pulumi.Input.fromValue(map['authsid'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authsid: pulumi.decodeInput(map['authsid'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_access_ai_controls_mcp_server_args.dart';
 import 'zero_trust_access_ai_controls_mcp_server_auth_config_summary.dart';
 import 'zero_trust_access_ai_controls_mcp_server_error_details.dart';
@@ -302,47 +303,68 @@ import 'zero_trust_access_ai_controls_mcp_server_updated_tool.dart';
 /// ```
 class ZeroTrustAccessAiControlsMcpServer extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// Safe subset of auth*credentials surfaced to the dashboard. Includes auth*mode (dcr|manual), has*client*secret, client*secret*version, and the OAuth endpoints + client*id for manual servers. Never includes the secret value.
-  late final pulumi.Output<ZeroTrustAccessAiControlsMcpServerAuthConfigSummary> authConfigSummary;
+  late final pulumi.Output<ZeroTrustAccessAiControlsMcpServerAuthConfigSummary>
+  authConfigSummary;
+
   /// Credential configuration for the upstream MCP server. For auth*type "bearer", either a raw token string (e.g. "sk-abc123"), which is wrapped server-side as `Authorization: Bearer &lt;token&gt;`, or a JSON-encoded object of the form `{"headers":{"Header-Name":"value",...}}` for custom or multiple static headers (e.g. Cloudflare Access service tokens: `{"headers":{"cf-access-client-id":"...","cf-access-client-secret":"..."}}`). For auth*type "oauth" with a pre-registered client, send a JSON-encoded object containing `auth_mode:"manual"`, `config.authorization_endpoint`, `config.token_endpoint`, and `registration_info.client_id`. Also provide `registration_info.redirect_uris` unless `isSharedOauthCallbackEnabled` is true. Optional fields include `config.issuer`, `config.revocation_endpoint`, `registration_info.scope`, and `registration_info.token_endpoint_auth_method`. Send the client secret in the separate `clientSecret` field. Omit `authCredentials` on update to preserve the existing configuration.
   late final pulumi.Output<String?> authCredentials;
+
   /// Authentication method used to connect to the upstream MCP server.
   /// Available values: "oauth", "bearer", "unauthenticated".
   late final pulumi.Output<String> authType;
+
   /// Whether administrative authentication is required before capabilities can be synced. Manual OAuth is user-managed and has no administrative authentication flow.
   /// Available values: "notRequired", "required", "connected", "stale", "manual".
   late final pulumi.Output<String> authenticationStatus;
+
   /// Provides 'client*secret' for a pre-registered OAuth client. This field is accepted on create or update only when 'auth*credentials.auth*mode' is 'manual'. It is required when creating an MCP server with manual OAuth credentials or changing an existing server to use manual OAuth credentials. Omit 'client*secret' on update to preserve the existing secret. Provide a new 'client_secret' to rotate the secret. The secret is never returned by read, create, or update requests.
   late final pulumi.Output<String?> clientSecret;
   late final pulumi.Output<String> createdAt;
   late final pulumi.Output<String> createdBy;
+
   /// Optional description of the MCP server.
   late final pulumi.Output<String?> description;
   late final pulumi.Output<String> error;
-  late final pulumi.Output<ZeroTrustAccessAiControlsMcpServerErrorDetails> errorDetails;
+  late final pulumi.Output<ZeroTrustAccessAiControlsMcpServerErrorDetails>
+  errorDetails;
+
   /// URL of the upstream MCP endpoint.
   late final pulumi.Output<String> hostname;
+
   /// When true, per-user authorization uses the shared Cloudflare callback URL as the 'redirect*uri' instead of the portal callback URL. The default is false. Set 'is*shared*oauth*callback_enabled' to true to enable the shared Cloudflare callback URL for this MCP server.
   late final pulumi.Output<bool> isSharedOauthCallbackEnabled;
   late final pulumi.Output<String> lastSuccessfulSync;
   late final pulumi.Output<String> lastSynced;
   late final pulumi.Output<String> modifiedAt;
   late final pulumi.Output<String> modifiedBy;
+
   /// Display name for the MCP server.
   late final pulumi.Output<String> name;
   late final pulumi.Output<List<Map<String, String>>> prompts;
+
   /// Timestamp of the most recent successful admin OAuth registration.
   late final pulumi.Output<String> registeredAt;
+
   /// Route outbound traffic to this MCP server through Zero Trust Secure Web Gateway.
   late final pulumi.Output<bool> secureWebGateway;
+
   /// Current sync state of the server
   /// Available values: "waiting", "ready", "stale", "error".
   late final pulumi.Output<String> status;
   late final pulumi.Output<List<Map<String, String>>> tools;
+
   /// Server-wide prompt capability overrides.
-  late final pulumi.Output<List<ZeroTrustAccessAiControlsMcpServerUpdatedPrompt>?> updatedPrompts;
+  late final pulumi.Output<
+    List<ZeroTrustAccessAiControlsMcpServerUpdatedPrompt>?
+  >
+  updatedPrompts;
+
   /// Server-wide tool capability overrides.
-  late final pulumi.Output<List<ZeroTrustAccessAiControlsMcpServerUpdatedTool>?> updatedTools;
+  late final pulumi.Output<List<ZeroTrustAccessAiControlsMcpServerUpdatedTool>?>
+  updatedTools;
+
   /// Unique identifier for the MCP server.
   late final pulumi.Output<String> zeroTrustAccessAiControlsMcpServerId;
 
@@ -355,15 +377,25 @@ class ZeroTrustAccessAiControlsMcpServer extends pulumi.CustomResource {
     ZeroTrustAccessAiControlsMcpServerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessAiControlsMcpServer:ZeroTrustAccessAiControlsMcpServer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['authCredentials', 'clientSecret'],
-        ) {
+         'cloudflare:index/zeroTrustAccessAiControlsMcpServer:ZeroTrustAccessAiControlsMcpServer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['authCredentials', 'clientSecret'],
+       ) {
     accountId = registerOutput<String>('accountId');
-    authConfigSummary = registerOutput<ZeroTrustAccessAiControlsMcpServerAuthConfigSummary>('authConfigSummary', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessAiControlsMcpServerAuthConfigSummary.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authCredentials = registerOutput<String?>('authCredentials', isSecret: true);
+    authConfigSummary =
+        registerOutput<ZeroTrustAccessAiControlsMcpServerAuthConfigSummary>(
+          'authConfigSummary',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustAccessAiControlsMcpServerAuthConfigSummary.fromMap,
+          ),
+        );
+    authCredentials = registerOutput<String?>(
+      'authCredentials',
+      isSecret: true,
+    );
     authType = registerOutput<String>('authType');
     authenticationStatus = registerOutput<String>('authenticationStatus');
     clientSecret = registerOutput<String?>('clientSecret', isSecret: true);
@@ -371,22 +403,71 @@ class ZeroTrustAccessAiControlsMcpServer extends pulumi.CustomResource {
     createdBy = registerOutput<String>('createdBy');
     description = registerOutput<String?>('description');
     error = registerOutput<String>('error');
-    errorDetails = registerOutput<ZeroTrustAccessAiControlsMcpServerErrorDetails>('errorDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessAiControlsMcpServerErrorDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    errorDetails =
+        registerOutput<ZeroTrustAccessAiControlsMcpServerErrorDetails>(
+          'errorDetails',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustAccessAiControlsMcpServerErrorDetails.fromMap,
+          ),
+        );
     hostname = registerOutput<String>('hostname');
-    isSharedOauthCallbackEnabled = registerOutput<bool>('isSharedOauthCallbackEnabled');
+    isSharedOauthCallbackEnabled = registerOutput<bool>(
+      'isSharedOauthCallbackEnabled',
+    );
     lastSuccessfulSync = registerOutput<String>('lastSuccessfulSync');
     lastSynced = registerOutput<String>('lastSynced');
     modifiedAt = registerOutput<String>('modifiedAt');
     modifiedBy = registerOutput<String>('modifiedBy');
     this.name = registerOutput<String>('name');
-    prompts = registerOutput<List<Map<String, String>>>('prompts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
+    prompts = registerOutput<List<Map<String, String>>>(
+      'prompts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
     registeredAt = registerOutput<String>('registeredAt');
     secureWebGateway = registerOutput<bool>('secureWebGateway');
     status = registerOutput<String>('status');
-    tools = registerOutput<List<Map<String, String>>>('tools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
-    updatedPrompts = registerOutput<List<ZeroTrustAccessAiControlsMcpServerUpdatedPrompt>?>('updatedPrompts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessAiControlsMcpServerUpdatedPrompt>(guardedValue, (value) => ZeroTrustAccessAiControlsMcpServerUpdatedPrompt.fromMap((value as Map).cast<String, dynamic>())); });
-    updatedTools = registerOutput<List<ZeroTrustAccessAiControlsMcpServerUpdatedTool>?>('updatedTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessAiControlsMcpServerUpdatedTool>(guardedValue, (value) => ZeroTrustAccessAiControlsMcpServerUpdatedTool.fromMap((value as Map).cast<String, dynamic>())); });
-    zeroTrustAccessAiControlsMcpServerId = registerOutput<String>('zeroTrustAccessAiControlsMcpServerId');
+    tools = registerOutput<List<Map<String, String>>>(
+      'tools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
+    updatedPrompts =
+        registerOutput<List<ZeroTrustAccessAiControlsMcpServerUpdatedPrompt>?>(
+          'updatedPrompts',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustAccessAiControlsMcpServerUpdatedPrompt.fromMap,
+            ),
+          ),
+        );
+    updatedTools =
+        registerOutput<List<ZeroTrustAccessAiControlsMcpServerUpdatedTool>?>(
+          'updatedTools',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustAccessAiControlsMcpServerUpdatedTool.fromMap,
+            ),
+          ),
+        );
+    zeroTrustAccessAiControlsMcpServerId = registerOutput<String>(
+      'zeroTrustAccessAiControlsMcpServerId',
+    );
   }
 
   /// Gets an existing [ZeroTrustAccessAiControlsMcpServer] resource's state with the given [name] and [id].
@@ -408,14 +489,24 @@ class ZeroTrustAccessAiControlsMcpServer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustAccessAiControlsMcpServer:ZeroTrustAccessAiControlsMcpServer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustAccessAiControlsMcpServer:ZeroTrustAccessAiControlsMcpServer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    authConfigSummary = registerOutput<ZeroTrustAccessAiControlsMcpServerAuthConfigSummary>('authConfigSummary', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessAiControlsMcpServerAuthConfigSummary.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authCredentials = registerOutput<String?>('authCredentials', isSecret: true);
+    authConfigSummary =
+        registerOutput<ZeroTrustAccessAiControlsMcpServerAuthConfigSummary>(
+          'authConfigSummary',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustAccessAiControlsMcpServerAuthConfigSummary.fromMap,
+          ),
+        );
+    authCredentials = registerOutput<String?>(
+      'authCredentials',
+      isSecret: true,
+    );
     authType = registerOutput<String>('authType');
     authenticationStatus = registerOutput<String>('authenticationStatus');
     clientSecret = registerOutput<String?>('clientSecret', isSecret: true);
@@ -423,22 +514,71 @@ class ZeroTrustAccessAiControlsMcpServer extends pulumi.CustomResource {
     createdBy = registerOutput<String>('createdBy');
     description = registerOutput<String?>('description');
     error = registerOutput<String>('error');
-    errorDetails = registerOutput<ZeroTrustAccessAiControlsMcpServerErrorDetails>('errorDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessAiControlsMcpServerErrorDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    errorDetails =
+        registerOutput<ZeroTrustAccessAiControlsMcpServerErrorDetails>(
+          'errorDetails',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustAccessAiControlsMcpServerErrorDetails.fromMap,
+          ),
+        );
     hostname = registerOutput<String>('hostname');
-    isSharedOauthCallbackEnabled = registerOutput<bool>('isSharedOauthCallbackEnabled');
+    isSharedOauthCallbackEnabled = registerOutput<bool>(
+      'isSharedOauthCallbackEnabled',
+    );
     lastSuccessfulSync = registerOutput<String>('lastSuccessfulSync');
     lastSynced = registerOutput<String>('lastSynced');
     modifiedAt = registerOutput<String>('modifiedAt');
     modifiedBy = registerOutput<String>('modifiedBy');
     this.name = registerOutput<String>('name');
-    prompts = registerOutput<List<Map<String, String>>>('prompts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
+    prompts = registerOutput<List<Map<String, String>>>(
+      'prompts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
     registeredAt = registerOutput<String>('registeredAt');
     secureWebGateway = registerOutput<bool>('secureWebGateway');
     status = registerOutput<String>('status');
-    tools = registerOutput<List<Map<String, String>>>('tools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
-    updatedPrompts = registerOutput<List<ZeroTrustAccessAiControlsMcpServerUpdatedPrompt>?>('updatedPrompts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessAiControlsMcpServerUpdatedPrompt>(guardedValue, (value) => ZeroTrustAccessAiControlsMcpServerUpdatedPrompt.fromMap((value as Map).cast<String, dynamic>())); });
-    updatedTools = registerOutput<List<ZeroTrustAccessAiControlsMcpServerUpdatedTool>?>('updatedTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessAiControlsMcpServerUpdatedTool>(guardedValue, (value) => ZeroTrustAccessAiControlsMcpServerUpdatedTool.fromMap((value as Map).cast<String, dynamic>())); });
-    zeroTrustAccessAiControlsMcpServerId = registerOutput<String>('zeroTrustAccessAiControlsMcpServerId');
+    tools = registerOutput<List<Map<String, String>>>(
+      'tools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
+    updatedPrompts =
+        registerOutput<List<ZeroTrustAccessAiControlsMcpServerUpdatedPrompt>?>(
+          'updatedPrompts',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustAccessAiControlsMcpServerUpdatedPrompt.fromMap,
+            ),
+          ),
+        );
+    updatedTools =
+        registerOutput<List<ZeroTrustAccessAiControlsMcpServerUpdatedTool>?>(
+          'updatedTools',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustAccessAiControlsMcpServerUpdatedTool.fromMap,
+            ),
+          ),
+        );
+    zeroTrustAccessAiControlsMcpServerId = registerOutput<String>(
+      'zeroTrustAccessAiControlsMcpServerId',
+    );
   }
 
   /// Creates a typed reference to an existing [ZeroTrustAccessAiControlsMcpServer] resource.
@@ -448,12 +588,22 @@ class ZeroTrustAccessAiControlsMcpServer extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['authCredentials', 'clientSecret'],
+        additionalSecretOutputs: const ['authCredentials', 'clientSecret'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    authConfigSummary = registerOutput<ZeroTrustAccessAiControlsMcpServerAuthConfigSummary>('authConfigSummary', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessAiControlsMcpServerAuthConfigSummary.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authCredentials = registerOutput<String?>('authCredentials', isSecret: true);
+    authConfigSummary =
+        registerOutput<ZeroTrustAccessAiControlsMcpServerAuthConfigSummary>(
+          'authConfigSummary',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustAccessAiControlsMcpServerAuthConfigSummary.fromMap,
+          ),
+        );
+    authCredentials = registerOutput<String?>(
+      'authCredentials',
+      isSecret: true,
+    );
     authType = registerOutput<String>('authType');
     authenticationStatus = registerOutput<String>('authenticationStatus');
     clientSecret = registerOutput<String?>('clientSecret', isSecret: true);
@@ -461,21 +611,70 @@ class ZeroTrustAccessAiControlsMcpServer extends pulumi.CustomResource {
     createdBy = registerOutput<String>('createdBy');
     description = registerOutput<String?>('description');
     error = registerOutput<String>('error');
-    errorDetails = registerOutput<ZeroTrustAccessAiControlsMcpServerErrorDetails>('errorDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ZeroTrustAccessAiControlsMcpServerErrorDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    errorDetails =
+        registerOutput<ZeroTrustAccessAiControlsMcpServerErrorDetails>(
+          'errorDetails',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ZeroTrustAccessAiControlsMcpServerErrorDetails.fromMap,
+          ),
+        );
     hostname = registerOutput<String>('hostname');
-    isSharedOauthCallbackEnabled = registerOutput<bool>('isSharedOauthCallbackEnabled');
+    isSharedOauthCallbackEnabled = registerOutput<bool>(
+      'isSharedOauthCallbackEnabled',
+    );
     lastSuccessfulSync = registerOutput<String>('lastSuccessfulSync');
     lastSynced = registerOutput<String>('lastSynced');
     modifiedAt = registerOutput<String>('modifiedAt');
     modifiedBy = registerOutput<String>('modifiedBy');
-    this.name = registerOutput<String>('name');
-    prompts = registerOutput<List<Map<String, String>>>('prompts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
+    name = registerOutput<String>('name');
+    prompts = registerOutput<List<Map<String, String>>>(
+      'prompts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
     registeredAt = registerOutput<String>('registeredAt');
     secureWebGateway = registerOutput<bool>('secureWebGateway');
     status = registerOutput<String>('status');
-    tools = registerOutput<List<Map<String, String>>>('tools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<Map<String, String>>(guardedValue, (value) => (value as Map).cast<String, String>()); });
-    updatedPrompts = registerOutput<List<ZeroTrustAccessAiControlsMcpServerUpdatedPrompt>?>('updatedPrompts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessAiControlsMcpServerUpdatedPrompt>(guardedValue, (value) => ZeroTrustAccessAiControlsMcpServerUpdatedPrompt.fromMap((value as Map).cast<String, dynamic>())); });
-    updatedTools = registerOutput<List<ZeroTrustAccessAiControlsMcpServerUpdatedTool>?>('updatedTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustAccessAiControlsMcpServerUpdatedTool>(guardedValue, (value) => ZeroTrustAccessAiControlsMcpServerUpdatedTool.fromMap((value as Map).cast<String, dynamic>())); });
-    zeroTrustAccessAiControlsMcpServerId = registerOutput<String>('zeroTrustAccessAiControlsMcpServerId');
+    tools = registerOutput<List<Map<String, String>>>(
+      'tools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeMap(value, pulumi.decodeString),
+        ),
+      ),
+    );
+    updatedPrompts =
+        registerOutput<List<ZeroTrustAccessAiControlsMcpServerUpdatedPrompt>?>(
+          'updatedPrompts',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustAccessAiControlsMcpServerUpdatedPrompt.fromMap,
+            ),
+          ),
+        );
+    updatedTools =
+        registerOutput<List<ZeroTrustAccessAiControlsMcpServerUpdatedTool>?>(
+          'updatedTools',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ZeroTrustAccessAiControlsMcpServerUpdatedTool.fromMap,
+            ),
+          ),
+        );
+    zeroTrustAccessAiControlsMcpServerId = registerOutput<String>(
+      'zeroTrustAccessAiControlsMcpServerId',
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'mongo_user_definition_args.dart';
 import 'mongo_user_definition_state.dart';
 
@@ -398,12 +399,15 @@ import 'mongo_user_definition_state.dart';
 class MongoUserDefinition extends pulumi.CustomResource {
   /// The resource ID of the Mongo DB. Changing this forces a new resource to be created.
   late final pulumi.Output<String> cosmosMongoDatabaseId;
+
   /// A list of Mongo Roles that are inherited to the Mongo User Definition.
   ///
   /// &gt; **Note:** The role that needs to be inherited should exist in the Mongo DB of `cosmosMongoDatabaseId`.
   late final pulumi.Output<List<String>?> inheritedRoleNames;
+
   /// The password for the Mongo User Definition.
   late final pulumi.Output<String> password;
+
   /// The username for the Mongo User Definition. Changing this forces a new resource to be created.
   late final pulumi.Output<String> username;
 
@@ -416,14 +420,20 @@ class MongoUserDefinition extends pulumi.CustomResource {
     MongoUserDefinitionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cosmosdb/mongoUserDefinition:MongoUserDefinition',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
+         'azure:cosmosdb/mongoUserDefinition:MongoUserDefinition',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
     cosmosMongoDatabaseId = registerOutput<String>('cosmosMongoDatabaseId');
-    inheritedRoleNames = registerOutput<List<String>?>('inheritedRoleNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    inheritedRoleNames = registerOutput<List<String>?>(
+      'inheritedRoleNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     password = registerOutput<String>('password', isSecret: true);
     username = registerOutput<String>('username');
   }
@@ -447,13 +457,19 @@ class MongoUserDefinition extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cosmosdb/mongoUserDefinition:MongoUserDefinition',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:cosmosdb/mongoUserDefinition:MongoUserDefinition',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cosmosMongoDatabaseId = registerOutput<String>('cosmosMongoDatabaseId');
-    inheritedRoleNames = registerOutput<List<String>?>('inheritedRoleNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    inheritedRoleNames = registerOutput<List<String>?>(
+      'inheritedRoleNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     password = registerOutput<String>('password', isSecret: true);
     username = registerOutput<String>('username');
   }
@@ -465,11 +481,17 @@ class MongoUserDefinition extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
     cosmosMongoDatabaseId = registerOutput<String>('cosmosMongoDatabaseId');
-    inheritedRoleNames = registerOutput<List<String>?>('inheritedRoleNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    inheritedRoleNames = registerOutput<List<String>?>(
+      'inheritedRoleNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     password = registerOutput<String>('password', isSecret: true);
     username = registerOutput<String>('username');
   }

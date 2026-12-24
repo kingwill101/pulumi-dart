@@ -3,23 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes an automation rule condition on array properties.
-class AutomationRulePropertyArrayValuesConditionResponse {
+class const AutomationRulePropertyArrayValuesConditionResponse({
   /// Describes an array condition evaluation type.
-  final pulumi.Input<String?>? arrayConditionType;
+  final pulumi.Input<String?>? arrayConditionType,
+
   /// Describes an array condition evaluated array type.
-  final pulumi.Input<String?>? arrayType;
-  final pulumi.Input<List<dynamic>?>? itemConditions;
-
-  /// Creates a new [AutomationRulePropertyArrayValuesConditionResponse].
-  /// [arrayConditionType] Describes an array condition evaluation type.
-  /// [arrayType] Describes an array condition evaluated array type.
-  /// [itemConditions] Optional.
-  const AutomationRulePropertyArrayValuesConditionResponse({
-    this.arrayConditionType,
-    this.arrayType,
-    this.itemConditions,
-  });
-
+  final pulumi.Input<String?>? arrayType,
+  final pulumi.Input<List<dynamic>?>? itemConditions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arrayConditionType': ?arrayConditionType,
@@ -28,11 +19,20 @@ class AutomationRulePropertyArrayValuesConditionResponse {
     };
   }
 
-  factory AutomationRulePropertyArrayValuesConditionResponse.fromMap(Map<String, dynamic> map) {
-    return AutomationRulePropertyArrayValuesConditionResponse(
-      arrayConditionType: (() { final guardedValue = map['arrayConditionType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      arrayType: (() { final guardedValue = map['arrayType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      itemConditions: (() { final guardedValue = map['itemConditions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arrayConditionType: pulumi.decodeOptionalInput(
+        map['arrayConditionType'],
+        pulumi.decodeString,
+      ),
+      arrayType: pulumi.decodeOptionalInput(
+        map['arrayType'],
+        pulumi.decodeString,
+      ),
+      itemConditions: pulumi.decodeOptionalInput(
+        map['itemConditions'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

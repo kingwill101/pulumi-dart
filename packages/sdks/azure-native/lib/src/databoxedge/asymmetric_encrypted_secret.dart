@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represent the secrets intended for encryption with asymmetric key pair.
-class AsymmetricEncryptedSecret {
+class const AsymmetricEncryptedSecret({
   /// The algorithm used to encrypt "Value".
-  final pulumi.Input<dynamic> encryptionAlgorithm;
+  required final pulumi.Input<dynamic> encryptionAlgorithm,
+
   /// Thumbprint certificate used to encrypt \"Value\". If the value is unencrypted, it will be null.
-  final pulumi.Input<String?>? encryptionCertThumbprint;
+  final pulumi.Input<String?>? encryptionCertThumbprint,
+
   /// The value of the secret.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [AsymmetricEncryptedSecret].
-  /// [encryptionAlgorithm] The algorithm used to encrypt "Value".
-  /// [encryptionCertThumbprint] Thumbprint certificate used to encrypt \"Value\". If the value is unencrypted, it will be null.
-  /// [value] The value of the secret.
-  const AsymmetricEncryptedSecret({
-    required this.encryptionAlgorithm,
-    this.encryptionCertThumbprint,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encryptionAlgorithm': encryptionAlgorithm,
@@ -29,11 +21,17 @@ class AsymmetricEncryptedSecret {
     };
   }
 
-  factory AsymmetricEncryptedSecret.fromMap(Map<String, dynamic> map) {
-    return AsymmetricEncryptedSecret(
-      encryptionAlgorithm: pulumi.Input.fromValue(map['encryptionAlgorithm']),
-      encryptionCertThumbprint: (() { final guardedValue = map['encryptionCertThumbprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encryptionAlgorithm: pulumi.decodeInput(
+        map['encryptionAlgorithm'],
+        (value) => value,
+      ),
+      encryptionCertThumbprint: pulumi.decodeOptionalInput(
+        map['encryptionCertThumbprint'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

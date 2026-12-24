@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppSpecVpc {
+class const AppSpecVpc({
   /// The ID of the VPC.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [AppSpecVpc].
-  /// [id] The ID of the VPC.
-  const AppSpecVpc({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory AppSpecVpc.fromMap(Map<String, dynamic> map) {
-    return AppSpecVpc(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

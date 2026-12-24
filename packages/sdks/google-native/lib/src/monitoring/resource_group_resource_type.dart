@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The resource type of the group members.
-enum ResourceGroupResourceType implements pulumi.PulumiEnum<String> {
+enum ResourceGroupResourceType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   resourceTypeUnspecified("RESOURCE_TYPE_UNSPECIFIED"),
   instance("INSTANCE"),
   awsElbLoadBalancer("AWS_ELB_LOAD_BALANCER");
 
-  const ResourceGroupResourceType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ResourceGroupResourceType fromValue(String value) {
-    for (final item in ResourceGroupResourceType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ResourceGroupResourceType value: $value');
-  }
+  static ResourceGroupResourceType fromValue(String value) => switch (value) {
+    "RESOURCE_TYPE_UNSPECIFIED" => .resourceTypeUnspecified,
+    "INSTANCE" => .instance,
+    "AWS_ELB_LOAD_BALANCER" => .awsElbLoadBalancer,
+    _ => throw ArgumentError('Unknown ResourceGroupResourceType value: $value'),
+  };
 }

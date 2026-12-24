@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLocationZoneMapping {
+class const GetLocationZoneMapping({
   /// The logical zone id for the availability zone
-  final pulumi.Input<String> logicalZone;
+  required final pulumi.Input<String> logicalZone,
+
   /// The fully qualified physical zone id of availability zone to which logical zone id is mapped to
-  final pulumi.Input<String> physicalZone;
-
-  /// Creates a new [GetLocationZoneMapping].
-  /// [logicalZone] The logical zone id for the availability zone
-  /// [physicalZone] The fully qualified physical zone id of availability zone to which logical zone id is mapped to
-  const GetLocationZoneMapping({
-    required this.logicalZone,
-    required this.physicalZone,
-  });
-
+  required final pulumi.Input<String> physicalZone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logicalZone': logicalZone,
@@ -23,10 +16,13 @@ class GetLocationZoneMapping {
     };
   }
 
-  factory GetLocationZoneMapping.fromMap(Map<String, dynamic> map) {
-    return GetLocationZoneMapping(
-      logicalZone: pulumi.Input.fromValue(map['logicalZone'] as String),
-      physicalZone: pulumi.Input.fromValue(map['physicalZone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logicalZone: pulumi.decodeInput(map['logicalZone'], pulumi.decodeString),
+      physicalZone: pulumi.decodeInput(
+        map['physicalZone'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

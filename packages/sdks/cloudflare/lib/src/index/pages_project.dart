@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pages_project_args.dart';
 import 'pages_project_build_config.dart';
 import 'pages_project_build_image_auto_upgrade.dart';
@@ -1517,36 +1518,53 @@ import 'pages_project_state.dart';
 class PagesProject extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Configs for the project build process.
   late final pulumi.Output<PagesProjectBuildConfig> buildConfig;
+
   /// Present when the project is set to a retired build image major version and its builds have been moved to a newer one. `buildImageMajorVersion` in `deploymentConfigs` then reports the version the builds run on.
-  late final pulumi.Output<PagesProjectBuildImageAutoUpgrade> buildImageAutoUpgrade;
+  late final pulumi.Output<PagesProjectBuildImageAutoUpgrade>
+  buildImageAutoUpgrade;
+
   /// Most recent production deployment of the project.
   late final pulumi.Output<PagesProjectCanonicalDeployment> canonicalDeployment;
+
   /// When the project was created.
   late final pulumi.Output<String> createdOn;
+
   /// Configs for deployments in a project.
   late final pulumi.Output<PagesProjectDeploymentConfigs> deploymentConfigs;
+
   /// A list of associated custom domains for the project.
   late final pulumi.Output<List<String>> domains;
+
   /// Framework the project is using.
   late final pulumi.Output<String> framework;
+
   /// Version of the framework the project is using.
   late final pulumi.Output<String> frameworkVersion;
+
   /// Most recent deployment of the project.
   late final pulumi.Output<PagesProjectLatestDeployment> latestDeployment;
+
   /// Name for the Pages project. Must begin with a lowercase letter or digit and contain only lowercase letters, digits, and hyphens.
   late final pulumi.Output<String> name;
+
   /// Name of the preview script.
   late final pulumi.Output<String> previewScriptName;
+
   /// Production branch of the project. Used to identify production deployments.
   late final pulumi.Output<String> productionBranch;
+
   /// Name of the production script.
   late final pulumi.Output<String> productionScriptName;
+
   /// Configs for the project source control.
   late final pulumi.Output<PagesProjectSource?> source;
+
   /// The Cloudflare subdomain associated with the project.
   late final pulumi.Output<String> subdomain;
+
   /// Whether the project uses functions.
   late final pulumi.Output<bool> usesFunctions;
 
@@ -1559,26 +1577,64 @@ class PagesProject extends pulumi.CustomResource {
     PagesProjectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/pagesProject:PagesProject',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/pagesProject:PagesProject',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    buildConfig = registerOutput<PagesProjectBuildConfig>('buildConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectBuildConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    buildImageAutoUpgrade = registerOutput<PagesProjectBuildImageAutoUpgrade>('buildImageAutoUpgrade', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectBuildImageAutoUpgrade.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    canonicalDeployment = registerOutput<PagesProjectCanonicalDeployment>('canonicalDeployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectCanonicalDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    buildConfig = registerOutput<PagesProjectBuildConfig>(
+      'buildConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PagesProjectBuildConfig.fromMap),
+    );
+    buildImageAutoUpgrade = registerOutput<PagesProjectBuildImageAutoUpgrade>(
+      'buildImageAutoUpgrade',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PagesProjectBuildImageAutoUpgrade.fromMap,
+      ),
+    );
+    canonicalDeployment = registerOutput<PagesProjectCanonicalDeployment>(
+      'canonicalDeployment',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PagesProjectCanonicalDeployment.fromMap,
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
-    deploymentConfigs = registerOutput<PagesProjectDeploymentConfigs>('deploymentConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectDeploymentConfigs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    domains = registerOutput<List<String>>('domains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    deploymentConfigs = registerOutput<PagesProjectDeploymentConfigs>(
+      'deploymentConfigs',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PagesProjectDeploymentConfigs.fromMap,
+      ),
+    );
+    domains = registerOutput<List<String>>(
+      'domains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     framework = registerOutput<String>('framework');
     frameworkVersion = registerOutput<String>('frameworkVersion');
-    latestDeployment = registerOutput<PagesProjectLatestDeployment>('latestDeployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectLatestDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    latestDeployment = registerOutput<PagesProjectLatestDeployment>(
+      'latestDeployment',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PagesProjectLatestDeployment.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     previewScriptName = registerOutput<String>('previewScriptName');
     productionBranch = registerOutput<String>('productionBranch');
     productionScriptName = registerOutput<String>('productionScriptName');
-    source = registerOutput<PagesProjectSource?>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<PagesProjectSource?>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PagesProjectSource.fromMap),
+    );
     subdomain = registerOutput<String>('subdomain');
     usesFunctions = registerOutput<bool>('usesFunctions');
   }
@@ -1602,26 +1658,64 @@ class PagesProject extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/pagesProject:PagesProject',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/pagesProject:PagesProject',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    buildConfig = registerOutput<PagesProjectBuildConfig>('buildConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectBuildConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    buildImageAutoUpgrade = registerOutput<PagesProjectBuildImageAutoUpgrade>('buildImageAutoUpgrade', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectBuildImageAutoUpgrade.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    canonicalDeployment = registerOutput<PagesProjectCanonicalDeployment>('canonicalDeployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectCanonicalDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    buildConfig = registerOutput<PagesProjectBuildConfig>(
+      'buildConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PagesProjectBuildConfig.fromMap),
+    );
+    buildImageAutoUpgrade = registerOutput<PagesProjectBuildImageAutoUpgrade>(
+      'buildImageAutoUpgrade',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PagesProjectBuildImageAutoUpgrade.fromMap,
+      ),
+    );
+    canonicalDeployment = registerOutput<PagesProjectCanonicalDeployment>(
+      'canonicalDeployment',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PagesProjectCanonicalDeployment.fromMap,
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
-    deploymentConfigs = registerOutput<PagesProjectDeploymentConfigs>('deploymentConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectDeploymentConfigs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    domains = registerOutput<List<String>>('domains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    deploymentConfigs = registerOutput<PagesProjectDeploymentConfigs>(
+      'deploymentConfigs',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PagesProjectDeploymentConfigs.fromMap,
+      ),
+    );
+    domains = registerOutput<List<String>>(
+      'domains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     framework = registerOutput<String>('framework');
     frameworkVersion = registerOutput<String>('frameworkVersion');
-    latestDeployment = registerOutput<PagesProjectLatestDeployment>('latestDeployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectLatestDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    latestDeployment = registerOutput<PagesProjectLatestDeployment>(
+      'latestDeployment',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PagesProjectLatestDeployment.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     previewScriptName = registerOutput<String>('previewScriptName');
     productionBranch = registerOutput<String>('productionBranch');
     productionScriptName = registerOutput<String>('productionScriptName');
-    source = registerOutput<PagesProjectSource?>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<PagesProjectSource?>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PagesProjectSource.fromMap),
+    );
     subdomain = registerOutput<String>('subdomain');
     usesFunctions = registerOutput<bool>('usesFunctions');
   }
@@ -1636,20 +1730,58 @@ class PagesProject extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    buildConfig = registerOutput<PagesProjectBuildConfig>('buildConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectBuildConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    buildImageAutoUpgrade = registerOutput<PagesProjectBuildImageAutoUpgrade>('buildImageAutoUpgrade', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectBuildImageAutoUpgrade.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    canonicalDeployment = registerOutput<PagesProjectCanonicalDeployment>('canonicalDeployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectCanonicalDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    buildConfig = registerOutput<PagesProjectBuildConfig>(
+      'buildConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PagesProjectBuildConfig.fromMap),
+    );
+    buildImageAutoUpgrade = registerOutput<PagesProjectBuildImageAutoUpgrade>(
+      'buildImageAutoUpgrade',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PagesProjectBuildImageAutoUpgrade.fromMap,
+      ),
+    );
+    canonicalDeployment = registerOutput<PagesProjectCanonicalDeployment>(
+      'canonicalDeployment',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PagesProjectCanonicalDeployment.fromMap,
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
-    deploymentConfigs = registerOutput<PagesProjectDeploymentConfigs>('deploymentConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectDeploymentConfigs.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    domains = registerOutput<List<String>>('domains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    deploymentConfigs = registerOutput<PagesProjectDeploymentConfigs>(
+      'deploymentConfigs',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PagesProjectDeploymentConfigs.fromMap,
+      ),
+    );
+    domains = registerOutput<List<String>>(
+      'domains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     framework = registerOutput<String>('framework');
     frameworkVersion = registerOutput<String>('frameworkVersion');
-    latestDeployment = registerOutput<PagesProjectLatestDeployment>('latestDeployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectLatestDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    latestDeployment = registerOutput<PagesProjectLatestDeployment>(
+      'latestDeployment',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PagesProjectLatestDeployment.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     previewScriptName = registerOutput<String>('previewScriptName');
     productionBranch = registerOutput<String>('productionBranch');
     productionScriptName = registerOutput<String>('productionScriptName');
-    source = registerOutput<PagesProjectSource?>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PagesProjectSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<PagesProjectSource?>(
+      'source',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PagesProjectSource.fromMap),
+    );
     subdomain = registerOutput<String>('subdomain');
     usesFunctions = registerOutput<bool>('usesFunctions');
   }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The set of data plane operations permitted through this Role Definition.
-class PermissionSqlResourceSqlRoleDefinitionResponse {
+class const PermissionSqlResourceSqlRoleDefinitionResponse({
   /// An array of data actions that are allowed.
-  final pulumi.Input<List<String>?>? dataActions;
+  final pulumi.Input<List<String>?>? dataActions,
+
   /// An array of data actions that are denied.
-  final pulumi.Input<List<String>?>? notDataActions;
-
-  /// Creates a new [PermissionSqlResourceSqlRoleDefinitionResponse].
-  /// [dataActions] An array of data actions that are allowed.
-  /// [notDataActions] An array of data actions that are denied.
-  const PermissionSqlResourceSqlRoleDefinitionResponse({
-    this.dataActions,
-    this.notDataActions,
-  });
-
+  final pulumi.Input<List<String>?>? notDataActions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataActions': ?dataActions,
@@ -24,10 +17,16 @@ class PermissionSqlResourceSqlRoleDefinitionResponse {
     };
   }
 
-  factory PermissionSqlResourceSqlRoleDefinitionResponse.fromMap(Map<String, dynamic> map) {
-    return PermissionSqlResourceSqlRoleDefinitionResponse(
-      dataActions: (() { final guardedValue = map['dataActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      notDataActions: (() { final guardedValue = map['notDataActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataActions: pulumi.decodeOptionalInput(
+        map['dataActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      notDataActions: pulumi.decodeOptionalInput(
+        map['notDataActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMachineRunCommand.
 /// {@endtemplate}
 /// {@macro pulumi_hybridcompute_get_machine_run_command_args_doc}
-class GetMachineRunCommandArgs {
+class const GetMachineRunCommandArgs({
   /// The name of the hybrid machine.
-  final pulumi.Input<String> machineName;
+  required final pulumi.Input<String> machineName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the run command.
-  final pulumi.Input<String> runCommandName;
-
-  /// Creates a new [GetMachineRunCommandArgs].
-  /// [machineName] The name of the hybrid machine.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [runCommandName] The name of the run command.
-  const GetMachineRunCommandArgs({
-    required this.machineName,
-    required this.resourceGroupName,
-    required this.runCommandName,
-  });
-
+  required final pulumi.Input<String> runCommandName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'machineName': machineName,
@@ -32,11 +24,17 @@ class GetMachineRunCommandArgs {
     };
   }
 
-  factory GetMachineRunCommandArgs.fromMap(Map<String, dynamic> map) {
-    return GetMachineRunCommandArgs(
-      machineName: pulumi.Input.fromValue(map['machineName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      runCommandName: pulumi.Input.fromValue(map['runCommandName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      machineName: pulumi.decodeInput(map['machineName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      runCommandName: pulumi.decodeInput(
+        map['runCommandName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

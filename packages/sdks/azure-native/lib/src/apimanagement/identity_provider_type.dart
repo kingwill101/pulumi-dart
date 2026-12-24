@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Identity Provider Type identifier.
-enum IdentityProviderType implements pulumi.PulumiEnum<String> {
+enum IdentityProviderType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueFacebook("facebook"),
   valueGoogle("google"),
   valueMicrosoft("microsoft"),
@@ -9,16 +10,13 @@ enum IdentityProviderType implements pulumi.PulumiEnum<String> {
   valueAad("aad"),
   valueAadB2C("aadB2C");
 
-  const IdentityProviderType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IdentityProviderType fromValue(String value) {
-    for (final item in IdentityProviderType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IdentityProviderType value: $value');
-  }
+  static IdentityProviderType fromValue(String value) => switch (value) {
+    "facebook" => .valueFacebook,
+    "google" => .valueGoogle,
+    "microsoft" => .valueMicrosoft,
+    "twitter" => .valueTwitter,
+    "aad" => .valueAad,
+    "aadB2C" => .valueAadB2C,
+    _ => throw ArgumentError('Unknown IdentityProviderType value: $value'),
+  };
 }

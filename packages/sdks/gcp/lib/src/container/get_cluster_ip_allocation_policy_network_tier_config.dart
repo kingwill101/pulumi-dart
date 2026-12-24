@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterIpAllocationPolicyNetworkTierConfig {
+class const GetClusterIpAllocationPolicyNetworkTierConfig({
   /// Network tier configuration.
-  final pulumi.Input<String> networkTier;
-
-  /// Creates a new [GetClusterIpAllocationPolicyNetworkTierConfig].
-  /// [networkTier] Network tier configuration.
-  const GetClusterIpAllocationPolicyNetworkTierConfig({
-    required this.networkTier,
-  });
-
+  required final pulumi.Input<String> networkTier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'networkTier': networkTier,
-    };
+    return <String, dynamic>{'networkTier': networkTier};
   }
 
-  factory GetClusterIpAllocationPolicyNetworkTierConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterIpAllocationPolicyNetworkTierConfig(
-      networkTier: pulumi.Input.fromValue(map['networkTier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkTier: pulumi.decodeInput(map['networkTier'], pulumi.decodeString),
     );
   }
 }

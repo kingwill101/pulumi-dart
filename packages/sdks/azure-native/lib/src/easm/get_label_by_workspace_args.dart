@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLabelByWorkspace.
 /// {@endtemplate}
 /// {@macro pulumi_easm_get_label_by_workspace_args_doc}
-class GetLabelByWorkspaceArgs {
+class const GetLabelByWorkspaceArgs({
   /// The name of the Label.
-  final pulumi.Input<String> labelName;
+  required final pulumi.Input<String> labelName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [GetLabelByWorkspaceArgs].
-  /// [labelName] The name of the Label.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [workspaceName] The name of the Workspace.
-  const GetLabelByWorkspaceArgs({
-    required this.labelName,
-    required this.resourceGroupName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'labelName': labelName,
@@ -32,11 +24,17 @@ class GetLabelByWorkspaceArgs {
     };
   }
 
-  factory GetLabelByWorkspaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetLabelByWorkspaceArgs(
-      labelName: pulumi.Input.fromValue(map['labelName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      labelName: pulumi.decodeInput(map['labelName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

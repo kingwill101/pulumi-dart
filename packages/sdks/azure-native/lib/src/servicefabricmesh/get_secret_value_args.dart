@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSecretValue.
 /// {@endtemplate}
 /// {@macro pulumi_servicefabricmesh_get_secret_value_args_doc}
-class GetSecretValueArgs {
+class const GetSecretValueArgs({
   /// Azure resource group name
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the secret resource.
-  final pulumi.Input<String> secretResourceName;
+  required final pulumi.Input<String> secretResourceName,
+
   /// The name of the secret resource value which is typically the version identifier for the value.
-  final pulumi.Input<String> secretValueResourceName;
-
-  /// Creates a new [GetSecretValueArgs].
-  /// [resourceGroupName] Azure resource group name
-  /// [secretResourceName] The name of the secret resource.
-  /// [secretValueResourceName] The name of the secret resource value which is typically the version identifier for the value.
-  const GetSecretValueArgs({
-    required this.resourceGroupName,
-    required this.secretResourceName,
-    required this.secretValueResourceName,
-  });
-
+  required final pulumi.Input<String> secretValueResourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,20 @@ class GetSecretValueArgs {
     };
   }
 
-  factory GetSecretValueArgs.fromMap(Map<String, dynamic> map) {
-    return GetSecretValueArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      secretResourceName: pulumi.Input.fromValue(map['secretResourceName'] as String),
-      secretValueResourceName: pulumi.Input.fromValue(map['secretValueResourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      secretResourceName: pulumi.decodeInput(
+        map['secretResourceName'],
+        pulumi.decodeString,
+      ),
+      secretValueResourceName: pulumi.decodeInput(
+        map['secretValueResourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'variable_args.dart';
 import 'variable_state.dart';
 
@@ -383,21 +384,27 @@ class Variable extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The name of the variable to manage. Note that variable
   /// names can be hierarchical using slashes (e.g. "prod-variables/hostname").
   late final pulumi.Output<String> name;
+
   /// The name of the RuntimeConfig resource containing this
   /// variable.
   late final pulumi.Output<String> parent;
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The string content to associate with the variable. Exactly one of `text` or `value` must be specified. Must be a valid UTF-8 string and less than 4096 bytes in length.
   late final pulumi.Output<String?> text;
+
   /// (Computed) The timestamp in RFC3339 UTC "Zulu" format,
   /// accurate to nanoseconds, representing when the variable was last updated.
   /// Example: "2016-10-09T12:33:37.578138407Z".
   late final pulumi.Output<String> updateTime;
+
   /// The base64-encoded binary content to associate with the variable. Exactly one of `text` or `value` must be specified. Must be base64 encoded and less than 4096 bytes in length.
   ///
   /// - - -
@@ -412,12 +419,12 @@ class Variable extends pulumi.CustomResource {
     VariableArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:runtimeconfig/variable:Variable',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['text', 'value'],
-        ) {
+         'gcp:runtimeconfig/variable:Variable',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['text', 'value'],
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
@@ -446,11 +453,11 @@ class Variable extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:runtimeconfig/variable:Variable',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:runtimeconfig/variable:Variable',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
@@ -467,11 +474,11 @@ class Variable extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['text', 'value'],
+        additionalSecretOutputs: const ['text', 'value'],
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     project = registerOutput<String>('project');
     text = registerOutput<String?>('text', isSecret: true);

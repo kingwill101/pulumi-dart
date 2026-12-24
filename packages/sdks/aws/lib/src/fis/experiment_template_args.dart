@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'experiment_template_action.dart';
 import 'experiment_template_experiment_options.dart';
 import 'experiment_template_experiment_report_configuration.dart';
@@ -12,81 +13,139 @@ import 'experiment_template_target.dart';
 /// The set of arguments for ExperimentTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_fis_experiment_template_experiment_template_args_doc}
-class ExperimentTemplateArgs {
+class const ExperimentTemplateArgs({
   /// Action to be performed during an experiment. See below.
-  final pulumi.Input<List<ExperimentTemplateAction>> actions;
+  required final pulumi.Input<List<ExperimentTemplateAction>> actions,
+
   /// Description for the experiment template.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Experiment options for the experiment template. See experimentOptions below for more details!
-  final pulumi.Input<ExperimentTemplateExperimentOptions?>? experimentOptions;
+  final pulumi.Input<ExperimentTemplateExperimentOptions?>? experimentOptions,
+
   /// Configuration for [experiment reporting](https://docs.aws.amazon.com/fis/latest/userguide/experiment-report-configuration.html). See below.
-  final pulumi.Input<ExperimentTemplateExperimentReportConfiguration?>? experimentReportConfiguration;
+  final pulumi.Input<ExperimentTemplateExperimentReportConfiguration?>?
+  experimentReportConfiguration,
+
   /// Configuration for experiment logging. See below.
-  final pulumi.Input<ExperimentTemplateLogConfiguration?>? logConfiguration;
+  final pulumi.Input<ExperimentTemplateLogConfiguration?>? logConfiguration,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ARN of an IAM role that grants the AWS FIS service permission to perform service actions on your behalf.
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// When an ongoing experiment should be stopped. See below.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<List<ExperimentTemplateStopCondition>> stopConditions;
+  required final pulumi.Input<List<ExperimentTemplateStopCondition>>
+  stopConditions,
+
   /// Key-value mapping of tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Target of an action. See below.
-  final pulumi.Input<List<ExperimentTemplateTarget>?>? targets;
-
-  /// Creates a new [ExperimentTemplateArgs].
-  /// [actions] Action to be performed during an experiment. See below.
-  /// [description] Description for the experiment template.
-  /// [experimentOptions] Experiment options for the experiment template. See experimentOptions below for more details!
-  /// [experimentReportConfiguration] Configuration for [experiment reporting](https://docs.aws.amazon.com/fis/latest/userguide/experiment-report-configuration.html). See below.
-  /// [logConfiguration] Configuration for experiment logging. See below.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [roleArn] ARN of an IAM role that grants the AWS FIS service permission to perform service actions on your behalf.
-  /// [stopConditions] When an ongoing experiment should be stopped. See below.
-  /// [tags] Key-value mapping of tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [targets] Target of an action. See below.
-  const ExperimentTemplateArgs({
-    required this.actions,
-    required this.description,
-    this.experimentOptions,
-    this.experimentReportConfiguration,
-    this.logConfiguration,
-    this.region,
-    required this.roleArn,
-    required this.stopConditions,
-    this.tags,
-    this.targets,
-  });
-
+  final pulumi.Input<List<ExperimentTemplateTarget>?>? targets,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'actions': pulumi.Input.mapInputValue<List<ExperimentTemplateAction>, List<Map<String, dynamic>>>(actions, (value) => pulumi.Input.encodeList<ExperimentTemplateAction, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'actions':
+          pulumi.Input.mapInputValue<
+            List<ExperimentTemplateAction>,
+            List<Map<String, dynamic>>
+          >(
+            actions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ExperimentTemplateAction,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'description': description,
-      'experimentOptions': ?pulumi.Input.mapOptionalInputValue<ExperimentTemplateExperimentOptions, Map<String, dynamic>>(experimentOptions, (value) => value.toMap()),
-      'experimentReportConfiguration': ?pulumi.Input.mapOptionalInputValue<ExperimentTemplateExperimentReportConfiguration, Map<String, dynamic>>(experimentReportConfiguration, (value) => value.toMap()),
-      'logConfiguration': ?pulumi.Input.mapOptionalInputValue<ExperimentTemplateLogConfiguration, Map<String, dynamic>>(logConfiguration, (value) => value.toMap()),
+      'experimentOptions':
+          ?pulumi.Input.mapOptionalInputValue<
+            ExperimentTemplateExperimentOptions,
+            Map<String, dynamic>
+          >(experimentOptions, (value) => value.toMap()),
+      'experimentReportConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            ExperimentTemplateExperimentReportConfiguration,
+            Map<String, dynamic>
+          >(experimentReportConfiguration, (value) => value.toMap()),
+      'logConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            ExperimentTemplateLogConfiguration,
+            Map<String, dynamic>
+          >(logConfiguration, (value) => value.toMap()),
       'region': ?region,
       'roleArn': roleArn,
-      'stopConditions': pulumi.Input.mapInputValue<List<ExperimentTemplateStopCondition>, List<Map<String, dynamic>>>(stopConditions, (value) => pulumi.Input.encodeList<ExperimentTemplateStopCondition, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'stopConditions':
+          pulumi.Input.mapInputValue<
+            List<ExperimentTemplateStopCondition>,
+            List<Map<String, dynamic>>
+          >(
+            stopConditions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ExperimentTemplateStopCondition,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'tags': ?tags,
-      'targets': ?pulumi.Input.mapOptionalInputValue<List<ExperimentTemplateTarget>, List<Map<String, dynamic>>>(targets, (value) => pulumi.Input.encodeList<ExperimentTemplateTarget, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'targets':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<ExperimentTemplateTarget>,
+            List<Map<String, dynamic>>
+          >(
+            targets,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ExperimentTemplateTarget,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory ExperimentTemplateArgs.fromMap(Map<String, dynamic> map) {
-    return ExperimentTemplateArgs(
-      actions: pulumi.Input.fromValue(pulumi.Input.decodeList<ExperimentTemplateAction>(map['actions']!, (value) => ExperimentTemplateAction.fromMap((value as Map).cast<String, dynamic>()))),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      experimentOptions: (() { final guardedValue = map['experimentOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ExperimentTemplateExperimentOptions.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      experimentReportConfiguration: (() { final guardedValue = map['experimentReportConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ExperimentTemplateExperimentReportConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      logConfiguration: (() { final guardedValue = map['logConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ExperimentTemplateLogConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      stopConditions: pulumi.Input.fromValue(pulumi.Input.decodeList<ExperimentTemplateStopCondition>(map['stopConditions']!, (value) => ExperimentTemplateStopCondition.fromMap((value as Map).cast<String, dynamic>()))),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      targets: (() { final guardedValue = map['targets']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<ExperimentTemplateTarget>(guardedValue, (value) => ExperimentTemplateTarget.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actions: pulumi.decodeInput(
+        map['actions'],
+        (value) =>
+            pulumi.decodeObjectList(value, ExperimentTemplateAction.fromMap),
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      experimentOptions: pulumi.decodeOptionalObjectInput(
+        map['experimentOptions'],
+        ExperimentTemplateExperimentOptions.fromMap,
+      ),
+      experimentReportConfiguration: pulumi.decodeOptionalObjectInput(
+        map['experimentReportConfiguration'],
+        ExperimentTemplateExperimentReportConfiguration.fromMap,
+      ),
+      logConfiguration: pulumi.decodeOptionalObjectInput(
+        map['logConfiguration'],
+        ExperimentTemplateLogConfiguration.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      stopConditions: pulumi.decodeInput(
+        map['stopConditions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ExperimentTemplateStopCondition.fromMap,
+        ),
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      targets: pulumi.decodeOptionalInput(
+        map['targets'],
+        (value) =>
+            pulumi.decodeObjectList(value, ExperimentTemplateTarget.fromMap),
+      ),
     );
   }
 }

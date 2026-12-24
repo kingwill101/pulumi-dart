@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getActionGroup.
 /// {@endtemplate}
 /// {@macro pulumi_monitor_get_action_group_args_doc}
-class GetActionGroupArgs {
+class const GetActionGroupArgs({
   /// The name of the action group.
-  final pulumi.Input<String> actionGroupName;
+  required final pulumi.Input<String> actionGroupName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetActionGroupArgs].
-  /// [actionGroupName] The name of the action group.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetActionGroupArgs({
-    required this.actionGroupName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionGroupName': actionGroupName,
@@ -27,10 +20,16 @@ class GetActionGroupArgs {
     };
   }
 
-  factory GetActionGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetActionGroupArgs(
-      actionGroupName: pulumi.Input.fromValue(map['actionGroupName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionGroupName: pulumi.decodeInput(
+        map['actionGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listWorkspaceCollectionAccessKeys.
 /// {@endtemplate}
 /// {@macro pulumi_powerbi_list_workspace_collection_access_keys_args_doc}
-class ListWorkspaceCollectionAccessKeysArgs {
+class const ListWorkspaceCollectionAccessKeysArgs({
   /// Azure resource group
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Power BI Embedded Workspace Collection name
-  final pulumi.Input<String> workspaceCollectionName;
-
-  /// Creates a new [ListWorkspaceCollectionAccessKeysArgs].
-  /// [resourceGroupName] Azure resource group
-  /// [workspaceCollectionName] Power BI Embedded Workspace Collection name
-  const ListWorkspaceCollectionAccessKeysArgs({
-    required this.resourceGroupName,
-    required this.workspaceCollectionName,
-  });
-
+  required final pulumi.Input<String> workspaceCollectionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class ListWorkspaceCollectionAccessKeysArgs {
     };
   }
 
-  factory ListWorkspaceCollectionAccessKeysArgs.fromMap(Map<String, dynamic> map) {
-    return ListWorkspaceCollectionAccessKeysArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      workspaceCollectionName: pulumi.Input.fromValue(map['workspaceCollectionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      workspaceCollectionName: pulumi.decodeInput(
+        map['workspaceCollectionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

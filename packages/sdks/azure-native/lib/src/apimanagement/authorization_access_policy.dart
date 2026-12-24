@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'authorization_access_policy_args.dart';
 
 /// Authorization access policy contract.
@@ -195,14 +196,19 @@ import 'authorization_access_policy_args.dart';
 class AuthorizationAccessPolicy extends pulumi.CustomResource {
   /// The allowed Azure Active Directory Application IDs
   late final pulumi.Output<List<String>?> appIds;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The Object Id
   late final pulumi.Output<String?> objectId;
+
   /// The Tenant Id
   late final pulumi.Output<String?> tenantId;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -215,12 +221,18 @@ class AuthorizationAccessPolicy extends pulumi.CustomResource {
     AuthorizationAccessPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:apimanagement:AuthorizationAccessPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    appIds = registerOutput<List<String>?>('appIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure-native:apimanagement:AuthorizationAccessPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    appIds = registerOutput<List<String>?>(
+      'appIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
     objectId = registerOutput<String?>('objectId');
@@ -237,9 +249,15 @@ class AuthorizationAccessPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    appIds = registerOutput<List<String>?>('appIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    appIds = registerOutput<List<String>?>(
+      'appIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     objectId = registerOutput<String?>('objectId');
     tenantId = registerOutput<String?>('tenantId');
     type = registerOutput<String>('type');

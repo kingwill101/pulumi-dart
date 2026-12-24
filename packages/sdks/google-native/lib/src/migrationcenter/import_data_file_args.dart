@@ -1,51 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'import_data_file_format.dart';
 
 /// {@template pulumi_migrationcenter_v1_import_data_file_args_doc}
 /// The set of arguments for ImportDataFile.
 /// {@endtemplate}
 /// {@macro pulumi_migrationcenter_v1_import_data_file_args_doc}
-class ImportDataFileArgs {
+class const ImportDataFileArgs({
   /// User-friendly display name. Maximum length is 63 characters.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The payload format.
-  final pulumi.Input<ImportDataFileFormat> format;
+  required final pulumi.Input<ImportDataFileFormat> format,
+
   /// Required. The ID of the new data file.
-  final pulumi.Input<String> importDataFileId;
-  final pulumi.Input<String> importJobId;
-  final pulumi.Input<String?>? location;
-  final pulumi.Input<String?>? project;
+  required final pulumi.Input<String> importDataFileId,
+  required final pulumi.Input<String> importJobId,
+  final pulumi.Input<String?>? location,
+  final pulumi.Input<String?>? project,
+
   /// Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
-  final pulumi.Input<String?>? requestId;
+  final pulumi.Input<String?>? requestId,
+
   /// Information about a file that is uploaded to a storage service.
-  final pulumi.Input<Map<String, dynamic>?>? uploadFileInfo;
-
-  /// Creates a new [ImportDataFileArgs].
-  /// [displayName] User-friendly display name. Maximum length is 63 characters.
-  /// [format] The payload format.
-  /// [importDataFileId] Required. The ID of the new data file.
-  /// [importJobId] Required.
-  /// [location] Optional.
-  /// [project] Optional.
-  /// [requestId] Optional. An optional request ID to identify requests. Specify a unique request ID so that if you must retry your request, the server will know to ignore the request if it has already been completed. The server will guarantee that for at least 60 minutes since the first request. For example, consider a situation where you make an initial request and the request times out. If you make the request again with the same request ID, the server can check if original operation with the same request ID was received, and if so, will ignore the second request. This prevents clients from accidentally creating duplicate commitments. The request ID must be a valid UUID with the exception that zero UUID is not supported (00000000-0000-0000-0000-000000000000).
-  /// [uploadFileInfo] Information about a file that is uploaded to a storage service.
-  const ImportDataFileArgs({
-    this.displayName,
-    required this.format,
-    required this.importDataFileId,
-    required this.importJobId,
-    this.location,
-    this.project,
-    this.requestId,
-    this.uploadFileInfo,
-  });
-
+  final pulumi.Input<Map<String, dynamic>?>? uploadFileInfo,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
-      'format': pulumi.Input.mapInputValue<ImportDataFileFormat, String>(format, (value) => value.wireValue),
+      'format': pulumi.Input.mapInputValue<ImportDataFileFormat, String>(
+        format,
+        (value) => value.wireValue,
+      ),
       'importDataFileId': importDataFileId,
       'importJobId': importJobId,
       'location': ?location,
@@ -55,16 +43,34 @@ class ImportDataFileArgs {
     };
   }
 
-  factory ImportDataFileArgs.fromMap(Map<String, dynamic> map) {
-    return ImportDataFileArgs(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      format: pulumi.Input.fromValue(ImportDataFileFormat.fromValue(map['format']! as String)),
-      importDataFileId: pulumi.Input.fromValue(map['importDataFileId'] as String),
-      importJobId: pulumi.Input.fromValue(map['importJobId'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      requestId: (() { final guardedValue = map['requestId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uploadFileInfo: (() { final guardedValue = map['uploadFileInfo']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      format: pulumi.decodeEnumInput(
+        map['format'],
+        ImportDataFileFormat.fromValue,
+      ),
+      importDataFileId: pulumi.decodeInput(
+        map['importDataFileId'],
+        pulumi.decodeString,
+      ),
+      importJobId: pulumi.decodeInput(map['importJobId'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      requestId: pulumi.decodeOptionalInput(
+        map['requestId'],
+        pulumi.decodeString,
+      ),
+      uploadFileInfo: pulumi.decodeOptionalInput(
+        map['uploadFileInfo'],
+        (value) => (value as Map).cast<String, dynamic>(),
+      ),
     );
   }
 }

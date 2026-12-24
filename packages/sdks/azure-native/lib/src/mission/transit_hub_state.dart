@@ -1,23 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The state of the transitHub.
-enum TransitHubState implements pulumi.PulumiEnum<String> {
+enum TransitHubState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   pendingApproval("PendingApproval"),
   approved("Approved"),
   pendingUpdate("PendingUpdate"),
   active("Active"),
   failed("Failed");
 
-  const TransitHubState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TransitHubState fromValue(String value) {
-    for (final item in TransitHubState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TransitHubState value: $value');
-  }
+  static TransitHubState fromValue(String value) => switch (value) {
+    "PendingApproval" => .pendingApproval,
+    "Approved" => .approved,
+    "PendingUpdate" => .pendingUpdate,
+    "Active" => .active,
+    "Failed" => .failed,
+    _ => throw ArgumentError('Unknown TransitHubState value: $value'),
+  };
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_share_consumer_association_args.dart';
 import 'data_share_consumer_association_state.dart';
 
@@ -242,20 +243,27 @@ import 'data_share_consumer_association_state.dart';
 class DataShareConsumerAssociation extends pulumi.CustomResource {
   /// Whether to allow write operations for a datashare.
   late final pulumi.Output<bool?> allowWrites;
+
   /// Whether the datashare is associated with the entire account. Conflicts with `consumerArn` and `consumerRegion`.
   late final pulumi.Output<bool?> associateEntireAccount;
+
   /// ARN of the consumer that is associated with the datashare. Conflicts with `associateEntireAccount` and `consumerRegion`.
   late final pulumi.Output<String?> consumerArn;
+
   /// From a datashare consumer account, associates a datashare with all existing and future namespaces in the specified AWS Region. Conflicts with `associateEntireAccount` and `consumerArn`.
   late final pulumi.Output<String?> consumerRegion;
+
   /// ARN of the datashare that the consumer is to use with the account or the namespace.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> dataShareArn;
+
   /// Identifier of a datashare to show its managing entity.
   late final pulumi.Output<String> managedBy;
+
   /// ARN of the producer.
   late final pulumi.Output<String> producerArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -268,11 +276,11 @@ class DataShareConsumerAssociation extends pulumi.CustomResource {
     DataShareConsumerAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/dataShareConsumerAssociation:DataShareConsumerAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:redshift/dataShareConsumerAssociation:DataShareConsumerAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     allowWrites = registerOutput<bool?>('allowWrites');
     associateEntireAccount = registerOutput<bool?>('associateEntireAccount');
     consumerArn = registerOutput<String?>('consumerArn');
@@ -302,11 +310,11 @@ class DataShareConsumerAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/dataShareConsumerAssociation:DataShareConsumerAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:redshift/dataShareConsumerAssociation:DataShareConsumerAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowWrites = registerOutput<bool?>('allowWrites');
     associateEntireAccount = registerOutput<bool?>('associateEntireAccount');
     consumerArn = registerOutput<String?>('consumerArn');

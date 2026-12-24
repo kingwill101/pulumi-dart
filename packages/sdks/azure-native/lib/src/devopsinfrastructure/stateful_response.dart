@@ -3,33 +3,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Stateful profile meaning that the machines will be returned to the pool after running a job.
-class StatefulResponse {
+class const StatefulResponse({
   /// How long should the machine be kept around after it ran a workload when there are no stand-by agents. The maximum is one week.
-  final pulumi.Input<String?>? gracePeriodTimeSpan;
+  final pulumi.Input<String?>? gracePeriodTimeSpan,
+
   /// Discriminator property for AgentProfile.
   /// Expected value is 'Stateful'.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// How long should stateful machines be kept around. The maximum is one week.
-  final pulumi.Input<String?>? maxAgentLifetime;
+  final pulumi.Input<String?>? maxAgentLifetime,
+
   /// Defines pool buffer/stand-by agents.
-  final pulumi.Input<dynamic>? resourcePredictions;
+  final pulumi.Input<dynamic>? resourcePredictions,
+
   /// Defines how the pool buffer/stand-by agents is provided.
-  final pulumi.Input<dynamic>? resourcePredictionsProfile;
-
-  /// Creates a new [StatefulResponse].
-  /// [gracePeriodTimeSpan] How long should the machine be kept around after it ran a workload when there are no stand-by agents. The maximum is one week.
-  /// [kind] Discriminator property for AgentProfile.
-  /// [maxAgentLifetime] How long should stateful machines be kept around. The maximum is one week.
-  /// [resourcePredictions] Defines pool buffer/stand-by agents.
-  /// [resourcePredictionsProfile] Defines how the pool buffer/stand-by agents is provided.
-  const StatefulResponse({
-    this.gracePeriodTimeSpan,
-    required this.kind,
-    this.maxAgentLifetime,
-    this.resourcePredictions,
-    this.resourcePredictionsProfile,
-  });
-
+  final pulumi.Input<dynamic>? resourcePredictionsProfile,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gracePeriodTimeSpan': ?gracePeriodTimeSpan,
@@ -40,13 +30,25 @@ class StatefulResponse {
     };
   }
 
-  factory StatefulResponse.fromMap(Map<String, dynamic> map) {
-    return StatefulResponse(
-      gracePeriodTimeSpan: (() { final guardedValue = map['gracePeriodTimeSpan']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      maxAgentLifetime: (() { final guardedValue = map['maxAgentLifetime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourcePredictions: (() { final guardedValue = map['resourcePredictions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourcePredictionsProfile: (() { final guardedValue = map['resourcePredictionsProfile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gracePeriodTimeSpan: pulumi.decodeOptionalInput(
+        map['gracePeriodTimeSpan'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      maxAgentLifetime: pulumi.decodeOptionalInput(
+        map['maxAgentLifetime'],
+        pulumi.decodeString,
+      ),
+      resourcePredictions: pulumi.decodeOptionalInput(
+        map['resourcePredictions'],
+        (value) => value,
+      ),
+      resourcePredictionsProfile: pulumi.decodeOptionalInput(
+        map['resourcePredictionsProfile'],
+        (value) => value,
+      ),
     );
   }
 }

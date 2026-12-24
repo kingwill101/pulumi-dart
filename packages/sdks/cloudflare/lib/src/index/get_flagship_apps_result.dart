@@ -2,28 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFlagshipAppsResult {
-  final pulumi.Input<String> createdAt;
-  final pulumi.Input<String> id;
-  final pulumi.Input<String> name;
-  final pulumi.Input<String> updatedAt;
+class const GetFlagshipAppsResult({
+  required final pulumi.Input<String> createdAt,
+  required final pulumi.Input<String> id,
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<String> updatedAt,
+
   /// Email of the actor who last modified the app, or `edge-gateway` for gateway-authenticated changes.
-  final pulumi.Input<String> updatedBy;
-
-  /// Creates a new [GetFlagshipAppsResult].
-  /// [createdAt] Required.
-  /// [id] Required.
-  /// [name] Required.
-  /// [updatedAt] Required.
-  /// [updatedBy] Email of the actor who last modified the app, or `edge-gateway` for gateway-authenticated changes.
-  const GetFlagshipAppsResult({
-    required this.createdAt,
-    required this.id,
-    required this.name,
-    required this.updatedAt,
-    required this.updatedBy,
-  });
-
+  required final pulumi.Input<String> updatedBy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': createdAt,
@@ -34,13 +21,13 @@ class GetFlagshipAppsResult {
     };
   }
 
-  factory GetFlagshipAppsResult.fromMap(Map<String, dynamic> map) {
-    return GetFlagshipAppsResult(
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
-      updatedBy: pulumi.Input.fromValue(map['updatedBy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
+      updatedBy: pulumi.decodeInput(map['updatedBy'], pulumi.decodeString),
     );
   }
 }

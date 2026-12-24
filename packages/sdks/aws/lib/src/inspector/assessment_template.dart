@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'assessment_template_args.dart';
 import 'assessment_template_event_subscription.dart';
 import 'assessment_template_state.dart';
@@ -212,20 +213,29 @@ import 'assessment_template_state.dart';
 class AssessmentTemplate extends pulumi.CustomResource {
   /// The template assessment ARN.
   late final pulumi.Output<String> arn;
+
   /// The duration of the inspector run.
   late final pulumi.Output<int> duration;
+
   /// A block that enables sending notifications about a specified assessment template event to a designated SNS topic. See Event Subscriptions for details.
-  late final pulumi.Output<List<AssessmentTemplateEventSubscription>?> eventSubscriptions;
+  late final pulumi.Output<List<AssessmentTemplateEventSubscription>?>
+  eventSubscriptions;
+
   /// The name of the assessment template.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The rules to be used during the run.
   late final pulumi.Output<List<String>> rulesPackageArns;
+
   /// Key-value map of tags for the Inspector assessment template. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The assessment target ARN to attach the template to.
   late final pulumi.Output<String> targetArn;
 
@@ -238,19 +248,47 @@ class AssessmentTemplate extends pulumi.CustomResource {
     AssessmentTemplateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:inspector/assessmentTemplate:AssessmentTemplate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:inspector/assessmentTemplate:AssessmentTemplate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     duration = registerOutput<int>('duration');
-    eventSubscriptions = registerOutput<List<AssessmentTemplateEventSubscription>?>('eventSubscriptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssessmentTemplateEventSubscription>(guardedValue, (value) => AssessmentTemplateEventSubscription.fromMap((value as Map).cast<String, dynamic>())); });
+    eventSubscriptions =
+        registerOutput<List<AssessmentTemplateEventSubscription>?>(
+          'eventSubscriptions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AssessmentTemplateEventSubscription.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    rulesPackageArns = registerOutput<List<String>>('rulesPackageArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rulesPackageArns = registerOutput<List<String>>(
+      'rulesPackageArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetArn = registerOutput<String>('targetArn');
   }
 
@@ -273,19 +311,47 @@ class AssessmentTemplate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:inspector/assessmentTemplate:AssessmentTemplate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:inspector/assessmentTemplate:AssessmentTemplate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     duration = registerOutput<int>('duration');
-    eventSubscriptions = registerOutput<List<AssessmentTemplateEventSubscription>?>('eventSubscriptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssessmentTemplateEventSubscription>(guardedValue, (value) => AssessmentTemplateEventSubscription.fromMap((value as Map).cast<String, dynamic>())); });
+    eventSubscriptions =
+        registerOutput<List<AssessmentTemplateEventSubscription>?>(
+          'eventSubscriptions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AssessmentTemplateEventSubscription.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    rulesPackageArns = registerOutput<List<String>>('rulesPackageArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rulesPackageArns = registerOutput<List<String>>(
+      'rulesPackageArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetArn = registerOutput<String>('targetArn');
   }
 
@@ -300,12 +366,40 @@ class AssessmentTemplate extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     duration = registerOutput<int>('duration');
-    eventSubscriptions = registerOutput<List<AssessmentTemplateEventSubscription>?>('eventSubscriptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssessmentTemplateEventSubscription>(guardedValue, (value) => AssessmentTemplateEventSubscription.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    eventSubscriptions =
+        registerOutput<List<AssessmentTemplateEventSubscription>?>(
+          'eventSubscriptions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AssessmentTemplateEventSubscription.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    rulesPackageArns = registerOutput<List<String>>('rulesPackageArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rulesPackageArns = registerOutput<List<String>>(
+      'rulesPackageArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetArn = registerOutput<String>('targetArn');
   }
 }

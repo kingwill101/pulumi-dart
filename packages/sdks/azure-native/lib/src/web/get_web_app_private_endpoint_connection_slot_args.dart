@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWebAppPrivateEndpointConnectionSlot.
 /// {@endtemplate}
 /// {@macro pulumi_web_get_web_app_private_endpoint_connection_slot_args_doc}
-class GetWebAppPrivateEndpointConnectionSlotArgs {
+class const GetWebAppPrivateEndpointConnectionSlotArgs({
   /// Name of the site.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Name of the private endpoint connection.
-  final pulumi.Input<String> privateEndpointConnectionName;
+  required final pulumi.Input<String> privateEndpointConnectionName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the site deployment slot.
-  final pulumi.Input<String> slot;
-
-  /// Creates a new [GetWebAppPrivateEndpointConnectionSlotArgs].
-  /// [name] Name of the site.
-  /// [privateEndpointConnectionName] Name of the private endpoint connection.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [slot] Name of the site deployment slot.
-  const GetWebAppPrivateEndpointConnectionSlotArgs({
-    required this.name,
-    required this.privateEndpointConnectionName,
-    required this.resourceGroupName,
-    required this.slot,
-  });
-
+  required final pulumi.Input<String> slot,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -37,12 +28,18 @@ class GetWebAppPrivateEndpointConnectionSlotArgs {
     };
   }
 
-  factory GetWebAppPrivateEndpointConnectionSlotArgs.fromMap(Map<String, dynamic> map) {
-    return GetWebAppPrivateEndpointConnectionSlotArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      privateEndpointConnectionName: pulumi.Input.fromValue(map['privateEndpointConnectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      slot: pulumi.Input.fromValue(map['slot'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      privateEndpointConnectionName: pulumi.decodeInput(
+        map['privateEndpointConnectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      slot: pulumi.decodeInput(map['slot'], pulumi.decodeString),
     );
   }
 }

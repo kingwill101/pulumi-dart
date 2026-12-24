@@ -3,26 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The name of the domain that should used for placement as per this policy.
-class ServicePlacementNonPartiallyPlaceServicePolicy {
+class const ServicePlacementNonPartiallyPlaceServicePolicy({
   /// The type of placement policy for a service fabric service. Following are the possible values.
   /// Expected value is 'NonPartiallyPlaceService'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ServicePlacementNonPartiallyPlaceServicePolicy].
-  /// [type] The type of placement policy for a service fabric service. Following are the possible values.
-  const ServicePlacementNonPartiallyPlaceServicePolicy({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory ServicePlacementNonPartiallyPlaceServicePolicy.fromMap(Map<String, dynamic> map) {
-    return ServicePlacementNonPartiallyPlaceServicePolicy(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

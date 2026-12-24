@@ -1,83 +1,80 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'integration_runtime_reference_response.dart';
 import 'parameter_specification_response.dart';
 
 /// Hubspot Service linked service.
-class HubspotLinkedServiceResponse {
+class const HubspotLinkedServiceResponse({
   /// The access token obtained when initially authenticating your OAuth integration.
-  final pulumi.Input<dynamic>? accessToken;
+  final pulumi.Input<dynamic>? accessToken,
+
   /// List of tags that can be used for describing the linked service.
-  final pulumi.Input<List<dynamic>?>? annotations;
+  final pulumi.Input<List<dynamic>?>? annotations,
+
   /// The client ID associated with your Hubspot application.
-  final pulumi.Input<dynamic> clientId;
+  required final pulumi.Input<dynamic> clientId,
+
   /// The client secret associated with your Hubspot application.
-  final pulumi.Input<dynamic>? clientSecret;
+  final pulumi.Input<dynamic>? clientSecret,
+
   /// The integration runtime reference.
-  final pulumi.Input<IntegrationRuntimeReferenceResponse?>? connectVia;
+  final pulumi.Input<IntegrationRuntimeReferenceResponse?>? connectVia,
+
   /// Linked service description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  final pulumi.Input<String?>? encryptedCredential;
+  final pulumi.Input<String?>? encryptedCredential,
+
   /// Parameters for linked service.
-  final pulumi.Input<Map<String, ParameterSpecificationResponse>?>? parameters;
+  final pulumi.Input<Map<String, ParameterSpecificationResponse>?>? parameters,
+
   /// The refresh token obtained when initially authenticating your OAuth integration.
-  final pulumi.Input<dynamic>? refreshToken;
+  final pulumi.Input<dynamic>? refreshToken,
+
   /// Type of linked service.
   /// Expected value is 'Hubspot'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
-  final pulumi.Input<dynamic>? useEncryptedEndpoints;
+  final pulumi.Input<dynamic>? useEncryptedEndpoints,
+
   /// Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
-  final pulumi.Input<dynamic>? useHostVerification;
+  final pulumi.Input<dynamic>? useHostVerification,
+
   /// Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
-  final pulumi.Input<dynamic>? usePeerVerification;
+  final pulumi.Input<dynamic>? usePeerVerification,
+
   /// Version of the linked service.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [HubspotLinkedServiceResponse].
-  /// [accessToken] The access token obtained when initially authenticating your OAuth integration.
-  /// [annotations] List of tags that can be used for describing the linked service.
-  /// [clientId] The client ID associated with your Hubspot application.
-  /// [clientSecret] The client secret associated with your Hubspot application.
-  /// [connectVia] The integration runtime reference.
-  /// [description] Linked service description.
-  /// [encryptedCredential] The encrypted credential used for authentication. Credentials are encrypted using the integration runtime credential manager. Type: string.
-  /// [parameters] Parameters for linked service.
-  /// [refreshToken] The refresh token obtained when initially authenticating your OAuth integration.
-  /// [type] Type of linked service.
-  /// [useEncryptedEndpoints] Specifies whether the data source endpoints are encrypted using HTTPS. The default value is true.
-  /// [useHostVerification] Specifies whether to require the host name in the server's certificate to match the host name of the server when connecting over SSL. The default value is true.
-  /// [usePeerVerification] Specifies whether to verify the identity of the server when connecting over SSL. The default value is true.
-  /// [version] Version of the linked service.
-  const HubspotLinkedServiceResponse({
-    this.accessToken,
-    this.annotations,
-    required this.clientId,
-    this.clientSecret,
-    this.connectVia,
-    this.description,
-    this.encryptedCredential,
-    this.parameters,
-    this.refreshToken,
-    required this.type,
-    this.useEncryptedEndpoints,
-    this.useHostVerification,
-    this.usePeerVerification,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessToken': ?accessToken,
       'annotations': ?annotations,
       'clientId': clientId,
       'clientSecret': ?clientSecret,
-      'connectVia': ?pulumi.Input.mapOptionalInputValue<IntegrationRuntimeReferenceResponse, Map<String, dynamic>>(connectVia, (value) => value.toMap()),
+      'connectVia':
+          ?pulumi.Input.mapOptionalInputValue<
+            IntegrationRuntimeReferenceResponse,
+            Map<String, dynamic>
+          >(connectVia, (value) => value.toMap()),
       'description': ?description,
       'encryptedCredential': ?encryptedCredential,
-      'parameters': ?pulumi.Input.mapOptionalInputValue<Map<String, ParameterSpecificationResponse>, Map<String, Map<String, dynamic>>>(parameters, (value) => pulumi.Input.encodeMapValues<ParameterSpecificationResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'parameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, ParameterSpecificationResponse>,
+            Map<String, Map<String, dynamic>>
+          >(
+            parameters,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  ParameterSpecificationResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'refreshToken': ?refreshToken,
       'type': type,
       'useEncryptedEndpoints': ?useEncryptedEndpoints,
@@ -87,22 +84,58 @@ class HubspotLinkedServiceResponse {
     };
   }
 
-  factory HubspotLinkedServiceResponse.fromMap(Map<String, dynamic> map) {
-    return HubspotLinkedServiceResponse(
-      accessToken: (() { final guardedValue = map['accessToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      clientId: pulumi.Input.fromValue(map['clientId']),
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      connectVia: (() { final guardedValue = map['connectVia']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IntegrationRuntimeReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      encryptedCredential: (() { final guardedValue = map['encryptedCredential']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ParameterSpecificationResponse>(guardedValue, (value) => ParameterSpecificationResponse.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      refreshToken: (() { final guardedValue = map['refreshToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      useEncryptedEndpoints: (() { final guardedValue = map['useEncryptedEndpoints']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      useHostVerification: (() { final guardedValue = map['useHostVerification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      usePeerVerification: (() { final guardedValue = map['usePeerVerification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessToken: pulumi.decodeOptionalInput(
+        map['accessToken'],
+        (value) => value,
+      ),
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      clientId: pulumi.decodeInput(map['clientId'], (value) => value),
+      clientSecret: pulumi.decodeOptionalInput(
+        map['clientSecret'],
+        (value) => value,
+      ),
+      connectVia: pulumi.decodeOptionalObjectInput(
+        map['connectVia'],
+        IntegrationRuntimeReferenceResponse.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      encryptedCredential: pulumi.decodeOptionalInput(
+        map['encryptedCredential'],
+        pulumi.decodeString,
+      ),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => pulumi.decodeObjectMap(
+          value,
+          ParameterSpecificationResponse.fromMap,
+        ),
+      ),
+      refreshToken: pulumi.decodeOptionalInput(
+        map['refreshToken'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      useEncryptedEndpoints: pulumi.decodeOptionalInput(
+        map['useEncryptedEndpoints'],
+        (value) => value,
+      ),
+      useHostVerification: pulumi.decodeOptionalInput(
+        map['useHostVerification'],
+        (value) => value,
+      ),
+      usePeerVerification: pulumi.decodeOptionalInput(
+        map['usePeerVerification'],
+        (value) => value,
+      ),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

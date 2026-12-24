@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_ipam_organization_admin_account_args.dart';
 import 'vpc_ipam_organization_admin_account_state.dart';
 
@@ -142,10 +143,13 @@ class VpcIpamOrganizationAdminAccount extends pulumi.CustomResource {
   /// Organizations ARN for the delegate account.
   late final pulumi.Output<String> arn;
   late final pulumi.Output<String> delegatedAdminAccountId;
+
   /// Organizations email for the delegate account.
   late final pulumi.Output<String> email;
+
   /// Organizations name for the delegate account.
   late final pulumi.Output<String> name;
+
   /// AWS service principal.
   late final pulumi.Output<String> servicePrincipal;
 
@@ -158,11 +162,11 @@ class VpcIpamOrganizationAdminAccount extends pulumi.CustomResource {
     VpcIpamOrganizationAdminAccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcIpamOrganizationAdminAccount:VpcIpamOrganizationAdminAccount',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/vpcIpamOrganizationAdminAccount:VpcIpamOrganizationAdminAccount',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     delegatedAdminAccountId = registerOutput<String>('delegatedAdminAccountId');
     email = registerOutput<String>('email');
@@ -189,11 +193,11 @@ class VpcIpamOrganizationAdminAccount extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/vpcIpamOrganizationAdminAccount:VpcIpamOrganizationAdminAccount',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/vpcIpamOrganizationAdminAccount:VpcIpamOrganizationAdminAccount',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     delegatedAdminAccountId = registerOutput<String>('delegatedAdminAccountId');
     email = registerOutput<String>('email');
@@ -213,7 +217,7 @@ class VpcIpamOrganizationAdminAccount extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     delegatedAdminAccountId = registerOutput<String>('delegatedAdminAccountId');
     email = registerOutput<String>('email');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     servicePrincipal = registerOutput<String>('servicePrincipal');
   }
 }

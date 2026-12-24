@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'route_args.dart';
 import 'route_igw_firewall.dart';
 import 'route_state.dart';
@@ -365,48 +366,68 @@ import 'route_state.dart';
 class Route extends pulumi.CustomResource {
   /// Identifier of a carrier gateway. This attribute can only be used when the VPC contains a subnet which is associated with a Wavelength Zone.
   late final pulumi.Output<String?> carrierGatewayId;
+
   /// ARN of a core network.
   late final pulumi.Output<String?> coreNetworkArn;
+
   /// The destination CIDR block.
   late final pulumi.Output<String?> destinationCidrBlock;
+
   /// The destination IPv6 CIDR block.
   late final pulumi.Output<String?> destinationIpv6CidrBlock;
+
   /// The ID of a managed prefix list destination.
   ///
   /// One of the following target arguments must be supplied:
   late final pulumi.Output<String?> destinationPrefixListId;
+
   /// Identifier of a VPC Egress Only Internet Gateway.
   late final pulumi.Output<String?> egressOnlyGatewayId;
+
   /// Identifier of a VPC internet gateway or a virtual private gateway. Specify `local` when updating a previously imported local route.
   late final pulumi.Output<String?> gatewayId;
+
   /// Automated Internet Firewall that inspects traffic for the route. Only set for routes that target an internet gateway or egress-only internet gateway in a VPC that has a firewall. The route target stays the gateway.
   late final pulumi.Output<List<RouteIgwFirewall>> igwFirewalls;
+
   /// Identifier of an EC2 instance.
   late final pulumi.Output<String> instanceId;
+
   /// The AWS account ID of the owner of the EC2 instance.
   late final pulumi.Output<String> instanceOwnerId;
+
   /// Identifier of a Outpost local gateway.
   late final pulumi.Output<String?> localGatewayId;
+
   /// Identifier of a VPC NAT gateway.
   late final pulumi.Output<String?> natGatewayId;
+
   /// Identifier of an EC2 network interface.
   late final pulumi.Output<String> networkInterfaceId;
+
   /// ARN of an ODB network.
   late final pulumi.Output<String?> odbNetworkArn;
+
   /// How the route was created - `CreateRouteTable`, `CreateRoute` or `EnableVgwRoutePropagation`.
   late final pulumi.Output<String> origin;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The ID of the routing table.
   ///
   /// One of the following destination arguments must be supplied:
   late final pulumi.Output<String> routeTableId;
+
   /// The state of the route - `active` or `blackhole`.
   late final pulumi.Output<String> state;
+
   /// Identifier of an EC2 Transit Gateway.
   late final pulumi.Output<String?> transitGatewayId;
+
   /// Identifier of a VPC Endpoint.
   late final pulumi.Output<String?> vpcEndpointId;
+
   /// Identifier of a VPC peering connection.
   ///
   /// Note that the default route, mapping the VPC's CIDR block to "local", is created implicitly and cannot be specified.
@@ -416,24 +437,31 @@ class Route extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Route]. {@macro pulumi_ec2_route_route_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Route(
-    String name, {
-    RouteArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:ec2/route:Route',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Route(String name, {RouteArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:ec2/route:Route',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     carrierGatewayId = registerOutput<String?>('carrierGatewayId');
     coreNetworkArn = registerOutput<String?>('coreNetworkArn');
     destinationCidrBlock = registerOutput<String?>('destinationCidrBlock');
-    destinationIpv6CidrBlock = registerOutput<String?>('destinationIpv6CidrBlock');
-    destinationPrefixListId = registerOutput<String?>('destinationPrefixListId');
+    destinationIpv6CidrBlock = registerOutput<String?>(
+      'destinationIpv6CidrBlock',
+    );
+    destinationPrefixListId = registerOutput<String?>(
+      'destinationPrefixListId',
+    );
     egressOnlyGatewayId = registerOutput<String?>('egressOnlyGatewayId');
     gatewayId = registerOutput<String?>('gatewayId');
-    igwFirewalls = registerOutput<List<RouteIgwFirewall>>('igwFirewalls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouteIgwFirewall>(guardedValue, (value) => RouteIgwFirewall.fromMap((value as Map).cast<String, dynamic>())); });
+    igwFirewalls = registerOutput<List<RouteIgwFirewall>>(
+      'igwFirewalls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RouteIgwFirewall.fromMap),
+      ),
+    );
     instanceId = registerOutput<String>('instanceId');
     instanceOwnerId = registerOutput<String>('instanceOwnerId');
     localGatewayId = registerOutput<String?>('localGatewayId');
@@ -468,19 +496,29 @@ class Route extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/route:Route',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/route:Route',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     carrierGatewayId = registerOutput<String?>('carrierGatewayId');
     coreNetworkArn = registerOutput<String?>('coreNetworkArn');
     destinationCidrBlock = registerOutput<String?>('destinationCidrBlock');
-    destinationIpv6CidrBlock = registerOutput<String?>('destinationIpv6CidrBlock');
-    destinationPrefixListId = registerOutput<String?>('destinationPrefixListId');
+    destinationIpv6CidrBlock = registerOutput<String?>(
+      'destinationIpv6CidrBlock',
+    );
+    destinationPrefixListId = registerOutput<String?>(
+      'destinationPrefixListId',
+    );
     egressOnlyGatewayId = registerOutput<String?>('egressOnlyGatewayId');
     gatewayId = registerOutput<String?>('gatewayId');
-    igwFirewalls = registerOutput<List<RouteIgwFirewall>>('igwFirewalls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouteIgwFirewall>(guardedValue, (value) => RouteIgwFirewall.fromMap((value as Map).cast<String, dynamic>())); });
+    igwFirewalls = registerOutput<List<RouteIgwFirewall>>(
+      'igwFirewalls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RouteIgwFirewall.fromMap),
+      ),
+    );
     instanceId = registerOutput<String>('instanceId');
     instanceOwnerId = registerOutput<String>('instanceOwnerId');
     localGatewayId = registerOutput<String?>('localGatewayId');
@@ -508,11 +546,21 @@ class Route extends pulumi.CustomResource {
     carrierGatewayId = registerOutput<String?>('carrierGatewayId');
     coreNetworkArn = registerOutput<String?>('coreNetworkArn');
     destinationCidrBlock = registerOutput<String?>('destinationCidrBlock');
-    destinationIpv6CidrBlock = registerOutput<String?>('destinationIpv6CidrBlock');
-    destinationPrefixListId = registerOutput<String?>('destinationPrefixListId');
+    destinationIpv6CidrBlock = registerOutput<String?>(
+      'destinationIpv6CidrBlock',
+    );
+    destinationPrefixListId = registerOutput<String?>(
+      'destinationPrefixListId',
+    );
     egressOnlyGatewayId = registerOutput<String?>('egressOnlyGatewayId');
     gatewayId = registerOutput<String?>('gatewayId');
-    igwFirewalls = registerOutput<List<RouteIgwFirewall>>('igwFirewalls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RouteIgwFirewall>(guardedValue, (value) => RouteIgwFirewall.fromMap((value as Map).cast<String, dynamic>())); });
+    igwFirewalls = registerOutput<List<RouteIgwFirewall>>(
+      'igwFirewalls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RouteIgwFirewall.fromMap),
+      ),
+    );
     instanceId = registerOutput<String>('instanceId');
     instanceOwnerId = registerOutput<String>('instanceOwnerId');
     localGatewayId = registerOutput<String?>('localGatewayId');

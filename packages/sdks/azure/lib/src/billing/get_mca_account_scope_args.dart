@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMcaAccountScope.
 /// {@endtemplate}
 /// {@macro pulumi_billing_get_mca_account_scope_get_mca_account_scope_args_doc}
-class GetMcaAccountScopeArgs {
+class const GetMcaAccountScopeArgs({
   /// The Billing Account Name of the MCA account.
-  final pulumi.Input<String> billingAccountName;
+  required final pulumi.Input<String> billingAccountName,
+
   /// The Billing Profile Name in the above Billing Account.
-  final pulumi.Input<String> billingProfileName;
+  required final pulumi.Input<String> billingProfileName,
+
   /// The Invoice Section Name in the above Billing Profile.
-  final pulumi.Input<String> invoiceSectionName;
-
-  /// Creates a new [GetMcaAccountScopeArgs].
-  /// [billingAccountName] The Billing Account Name of the MCA account.
-  /// [billingProfileName] The Billing Profile Name in the above Billing Account.
-  /// [invoiceSectionName] The Invoice Section Name in the above Billing Profile.
-  const GetMcaAccountScopeArgs({
-    required this.billingAccountName,
-    required this.billingProfileName,
-    required this.invoiceSectionName,
-  });
-
+  required final pulumi.Input<String> invoiceSectionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountName': billingAccountName,
@@ -32,11 +24,20 @@ class GetMcaAccountScopeArgs {
     };
   }
 
-  factory GetMcaAccountScopeArgs.fromMap(Map<String, dynamic> map) {
-    return GetMcaAccountScopeArgs(
-      billingAccountName: pulumi.Input.fromValue(map['billingAccountName'] as String),
-      billingProfileName: pulumi.Input.fromValue(map['billingProfileName'] as String),
-      invoiceSectionName: pulumi.Input.fromValue(map['invoiceSectionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountName: pulumi.decodeInput(
+        map['billingAccountName'],
+        pulumi.decodeString,
+      ),
+      billingProfileName: pulumi.decodeInput(
+        map['billingProfileName'],
+        pulumi.decodeString,
+      ),
+      invoiceSectionName: pulumi.decodeInput(
+        map['invoiceSectionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

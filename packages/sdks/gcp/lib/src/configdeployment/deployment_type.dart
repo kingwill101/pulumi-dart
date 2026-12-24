@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'deployment_args.dart';
 import 'deployment_state.dart';
 import 'deployment_terraform_blueprint.dart';
@@ -271,8 +272,10 @@ class DeploymentType extends pulumi.CustomResource {
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// Location for Cloud Build logs and artifacts.
   late final pulumi.Output<String> artifactsGcsBucket;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -280,42 +283,58 @@ class DeploymentType extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// If true, deletes the deployment and its nested resources.
   late final pulumi.Output<bool?> forceDestroy;
+
   /// If true, attempts to automatically import resources on 409 conflict.
   late final pulumi.Output<bool?> importExistingResources;
+
   /// Optional. User-defined metadata for the deployment.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Output only. Revision name most recently applied.
   late final pulumi.Output<String> latestRevision;
+
   /// The location for the resource
   late final pulumi.Output<String> location;
+
   /// The user-specified ID of the deployment.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Controls quota checks.
   /// Possible values are: `ENABLED`, `ENFORCED`.
   late final pulumi.Output<String?> quotaValidation;
+
   /// Required. User-specified Service Account (SA) credentials to be used when actuating resources.
   late final pulumi.Output<String> serviceAccount;
+
   /// Output only. Current state of the deployment.
   late final pulumi.Output<String> state;
+
   /// A bundle of HCL files in a GCS bucket or Git repo.
   /// Structure is documented below.
   late final pulumi.Output<DeploymentTerraformBlueprint> terraformBlueprint;
+
   /// Optional constraint on the Terraform version.
   late final pulumi.Output<String?> tfVersionConstraint;
+
   /// Custom Cloud Build worker pool resource name.
   late final pulumi.Output<String?> workerPool;
 
@@ -328,29 +347,67 @@ class DeploymentType extends pulumi.CustomResource {
     DeploymentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:configdeployment/deployment:Deployment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:configdeployment/deployment:Deployment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     artifactsGcsBucket = registerOutput<String>('artifactsGcsBucket');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     forceDestroy = registerOutput<bool?>('forceDestroy');
     importExistingResources = registerOutput<bool?>('importExistingResources');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     latestRevision = registerOutput<String>('latestRevision');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     quotaValidation = registerOutput<String?>('quotaValidation');
     serviceAccount = registerOutput<String>('serviceAccount');
     state = registerOutput<String>('state');
-    terraformBlueprint = registerOutput<DeploymentTerraformBlueprint>('terraformBlueprint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentTerraformBlueprint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    terraformBlueprint = registerOutput<DeploymentTerraformBlueprint>(
+      'terraformBlueprint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentTerraformBlueprint.fromMap,
+      ),
+    );
     tfVersionConstraint = registerOutput<String?>('tfVersionConstraint');
     workerPool = registerOutput<String?>('workerPool');
   }
@@ -374,28 +431,66 @@ class DeploymentType extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:configdeployment/deployment:Deployment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:configdeployment/deployment:Deployment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     artifactsGcsBucket = registerOutput<String>('artifactsGcsBucket');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     forceDestroy = registerOutput<bool?>('forceDestroy');
     importExistingResources = registerOutput<bool?>('importExistingResources');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     latestRevision = registerOutput<String>('latestRevision');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     quotaValidation = registerOutput<String?>('quotaValidation');
     serviceAccount = registerOutput<String>('serviceAccount');
     this.state = registerOutput<String>('state');
-    terraformBlueprint = registerOutput<DeploymentTerraformBlueprint>('terraformBlueprint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentTerraformBlueprint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    terraformBlueprint = registerOutput<DeploymentTerraformBlueprint>(
+      'terraformBlueprint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentTerraformBlueprint.fromMap,
+      ),
+    );
     tfVersionConstraint = registerOutput<String?>('tfVersionConstraint');
     workerPool = registerOutput<String?>('workerPool');
   }
@@ -407,26 +502,64 @@ class DeploymentType extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     artifactsGcsBucket = registerOutput<String>('artifactsGcsBucket');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     forceDestroy = registerOutput<bool?>('forceDestroy');
     importExistingResources = registerOutput<bool?>('importExistingResources');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     latestRevision = registerOutput<String>('latestRevision');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     quotaValidation = registerOutput<String?>('quotaValidation');
     serviceAccount = registerOutput<String>('serviceAccount');
     state = registerOutput<String>('state');
-    terraformBlueprint = registerOutput<DeploymentTerraformBlueprint>('terraformBlueprint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DeploymentTerraformBlueprint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    terraformBlueprint = registerOutput<DeploymentTerraformBlueprint>(
+      'terraformBlueprint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DeploymentTerraformBlueprint.fromMap,
+      ),
+    );
     tfVersionConstraint = registerOutput<String?>('tfVersionConstraint');
     workerPool = registerOutput<String?>('workerPool');
   }

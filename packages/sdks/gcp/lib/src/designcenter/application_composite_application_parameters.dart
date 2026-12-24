@@ -2,29 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationCompositeApplicationParameters {
+class const ApplicationCompositeApplicationParameters({
   /// A map from a component URI to the service account that deploys the
   /// component. Keys use the format
   /// `projects/{project}/locations/{location}/spaces/{space}/applicationTemplates/{application_template}/components/{component}`
   /// and values use the format
   /// `projects/{project}/serviceAccounts/{email_address}`.
-  final pulumi.Input<Map<String, String>?>? serviceAccountMap;
-
-  /// Creates a new [ApplicationCompositeApplicationParameters].
-  /// [serviceAccountMap] A map from a component URI to the service account that deploys the
-  const ApplicationCompositeApplicationParameters({
-    this.serviceAccountMap,
-  });
-
+  final pulumi.Input<Map<String, String>?>? serviceAccountMap,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'serviceAccountMap': ?serviceAccountMap,
-    };
+    return <String, dynamic>{'serviceAccountMap': ?serviceAccountMap};
   }
 
-  factory ApplicationCompositeApplicationParameters.fromMap(Map<String, dynamic> map) {
-    return ApplicationCompositeApplicationParameters(
-      serviceAccountMap: (() { final guardedValue = map['serviceAccountMap']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      serviceAccountMap: pulumi.decodeOptionalInput(
+        map['serviceAccountMap'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

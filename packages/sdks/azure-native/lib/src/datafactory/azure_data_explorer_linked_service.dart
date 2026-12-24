@@ -1,75 +1,78 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'credential_reference.dart';
 import 'integration_runtime_reference.dart';
 import 'parameter_specification.dart';
 
 /// Azure Data Explorer (Kusto) linked service.
-class AzureDataExplorerLinkedService {
+class const AzureDataExplorerLinkedService({
   /// List of tags that can be used for describing the linked service.
-  final pulumi.Input<List<dynamic>?>? annotations;
+  final pulumi.Input<List<dynamic>?>? annotations,
+
   /// The integration runtime reference.
-  final pulumi.Input<IntegrationRuntimeReference?>? connectVia;
+  final pulumi.Input<IntegrationRuntimeReference?>? connectVia,
+
   /// The credential reference containing authentication information.
-  final pulumi.Input<CredentialReference?>? credential;
+  final pulumi.Input<CredentialReference?>? credential,
+
   /// Database name for connection. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic> database;
+  required final pulumi.Input<dynamic> database,
+
   /// Linked service description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The endpoint of Azure Data Explorer (the engine's endpoint). URL will be in the format https://&lt;clusterName&gt;.&lt;regionName&gt;.kusto.windows.net. Type: string (or Expression with resultType string)
-  final pulumi.Input<dynamic> endpoint;
+  required final pulumi.Input<dynamic> endpoint,
+
   /// Parameters for linked service.
-  final pulumi.Input<Map<String, ParameterSpecification>?>? parameters;
+  final pulumi.Input<Map<String, ParameterSpecification>?>? parameters,
+
   /// The ID of the service principal used to authenticate against Azure Data Explorer. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? servicePrincipalId;
+  final pulumi.Input<dynamic>? servicePrincipalId,
+
   /// The key of the service principal used to authenticate against Kusto.
-  final pulumi.Input<dynamic>? servicePrincipalKey;
+  final pulumi.Input<dynamic>? servicePrincipalKey,
+
   /// The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? tenant;
+  final pulumi.Input<dynamic>? tenant,
+
   /// Type of linked service.
   /// Expected value is 'AzureDataExplorer'.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// Version of the linked service.
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [AzureDataExplorerLinkedService].
-  /// [annotations] List of tags that can be used for describing the linked service.
-  /// [connectVia] The integration runtime reference.
-  /// [credential] The credential reference containing authentication information.
-  /// [database] Database name for connection. Type: string (or Expression with resultType string).
-  /// [description] Linked service description.
-  /// [endpoint] The endpoint of Azure Data Explorer (the engine's endpoint). URL will be in the format https://&lt;clusterName&gt;.&lt;regionName&gt;.kusto.windows.net. Type: string (or Expression with resultType string)
-  /// [parameters] Parameters for linked service.
-  /// [servicePrincipalId] The ID of the service principal used to authenticate against Azure Data Explorer. Type: string (or Expression with resultType string).
-  /// [servicePrincipalKey] The key of the service principal used to authenticate against Kusto.
-  /// [tenant] The name or ID of the tenant to which the service principal belongs. Type: string (or Expression with resultType string).
-  /// [type] Type of linked service.
-  /// [version] Version of the linked service.
-  const AzureDataExplorerLinkedService({
-    this.annotations,
-    this.connectVia,
-    this.credential,
-    required this.database,
-    this.description,
-    required this.endpoint,
-    this.parameters,
-    this.servicePrincipalId,
-    this.servicePrincipalKey,
-    this.tenant,
-    required this.type,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'annotations': ?annotations,
-      'connectVia': ?pulumi.Input.mapOptionalInputValue<IntegrationRuntimeReference, Map<String, dynamic>>(connectVia, (value) => value.toMap()),
-      'credential': ?pulumi.Input.mapOptionalInputValue<CredentialReference, Map<String, dynamic>>(credential, (value) => value.toMap()),
+      'connectVia':
+          ?pulumi.Input.mapOptionalInputValue<
+            IntegrationRuntimeReference,
+            Map<String, dynamic>
+          >(connectVia, (value) => value.toMap()),
+      'credential':
+          ?pulumi.Input.mapOptionalInputValue<
+            CredentialReference,
+            Map<String, dynamic>
+          >(credential, (value) => value.toMap()),
       'database': database,
       'description': ?description,
       'endpoint': endpoint,
-      'parameters': ?pulumi.Input.mapOptionalInputValue<Map<String, ParameterSpecification>, Map<String, Map<String, dynamic>>>(parameters, (value) => pulumi.Input.encodeMapValues<ParameterSpecification, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'parameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, ParameterSpecification>,
+            Map<String, Map<String, dynamic>>
+          >(
+            parameters,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  ParameterSpecification,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'servicePrincipalId': ?servicePrincipalId,
       'servicePrincipalKey': ?servicePrincipalKey,
       'tenant': ?tenant,
@@ -78,20 +81,42 @@ class AzureDataExplorerLinkedService {
     };
   }
 
-  factory AzureDataExplorerLinkedService.fromMap(Map<String, dynamic> map) {
-    return AzureDataExplorerLinkedService(
-      annotations: (() { final guardedValue = map['annotations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      connectVia: (() { final guardedValue = map['connectVia']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IntegrationRuntimeReference.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      credential: (() { final guardedValue = map['credential']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CredentialReference.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      database: pulumi.Input.fromValue(map['database']),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpoint: pulumi.Input.fromValue(map['endpoint']),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<ParameterSpecification>(guardedValue, (value) => ParameterSpecification.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      servicePrincipalId: (() { final guardedValue = map['servicePrincipalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      servicePrincipalKey: (() { final guardedValue = map['servicePrincipalKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tenant: (() { final guardedValue = map['tenant']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeOptionalInput(
+        map['annotations'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      connectVia: pulumi.decodeOptionalObjectInput(
+        map['connectVia'],
+        IntegrationRuntimeReference.fromMap,
+      ),
+      credential: pulumi.decodeOptionalObjectInput(
+        map['credential'],
+        CredentialReference.fromMap,
+      ),
+      database: pulumi.decodeInput(map['database'], (value) => value),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      endpoint: pulumi.decodeInput(map['endpoint'], (value) => value),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) =>
+            pulumi.decodeObjectMap(value, ParameterSpecification.fromMap),
+      ),
+      servicePrincipalId: pulumi.decodeOptionalInput(
+        map['servicePrincipalId'],
+        (value) => value,
+      ),
+      servicePrincipalKey: pulumi.decodeOptionalInput(
+        map['servicePrincipalKey'],
+        (value) => value,
+      ),
+      tenant: pulumi.decodeOptionalInput(map['tenant'], (value) => value),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

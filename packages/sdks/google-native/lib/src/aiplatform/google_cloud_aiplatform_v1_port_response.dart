@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a network port in a container.
-class GoogleCloudAiplatformV1PortResponse {
+class const GoogleCloudAiplatformV1PortResponse({
   /// The number of the port to expose on the pod's IP address. Must be a valid port number, between 1 and 65535 inclusive.
-  final pulumi.Input<int> containerPort;
-
-  /// Creates a new [GoogleCloudAiplatformV1PortResponse].
-  /// [containerPort] The number of the port to expose on the pod's IP address. Must be a valid port number, between 1 and 65535 inclusive.
-  const GoogleCloudAiplatformV1PortResponse({
-    required this.containerPort,
-  });
-
+  required final pulumi.Input<int> containerPort,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'containerPort': containerPort,
-    };
+    return <String, dynamic>{'containerPort': containerPort};
   }
 
-  factory GoogleCloudAiplatformV1PortResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1PortResponse(
-      containerPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['containerPort'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerPort: pulumi.decodeInput(map['containerPort'], pulumi.decodeInt),
     );
   }
 }

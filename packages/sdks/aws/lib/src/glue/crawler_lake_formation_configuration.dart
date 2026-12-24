@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CrawlerLakeFormationConfiguration {
+class const CrawlerLakeFormationConfiguration({
   /// Required for cross account crawls. For same account crawls as the target data, this can omitted.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Whether to use Lake Formation credentials for the crawler instead of the IAM role credentials.
-  final pulumi.Input<bool?>? useLakeFormationCredentials;
-
-  /// Creates a new [CrawlerLakeFormationConfiguration].
-  /// [accountId] Required for cross account crawls. For same account crawls as the target data, this can omitted.
-  /// [useLakeFormationCredentials] Whether to use Lake Formation credentials for the crawler instead of the IAM role credentials.
-  const CrawlerLakeFormationConfiguration({
-    this.accountId,
-    this.useLakeFormationCredentials,
-  });
-
+  final pulumi.Input<bool?>? useLakeFormationCredentials,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -23,10 +16,16 @@ class CrawlerLakeFormationConfiguration {
     };
   }
 
-  factory CrawlerLakeFormationConfiguration.fromMap(Map<String, dynamic> map) {
-    return CrawlerLakeFormationConfiguration(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      useLakeFormationCredentials: (() { final guardedValue = map['useLakeFormationCredentials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      useLakeFormationCredentials: pulumi.decodeOptionalInput(
+        map['useLakeFormationCredentials'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

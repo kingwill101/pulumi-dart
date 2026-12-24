@@ -1,65 +1,82 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_store.dart';
 import 'dapr_properties.dart';
 
 /// The configuration information, used to generate configurations or save to applications
-class ConfigurationInfo {
+class const ConfigurationInfo({
   /// Optional, indicate whether to apply configurations on source application. If enable, generate configurations and applied to the source application. Default is enable. If optOut, no configuration change will be made on source.
-  final pulumi.Input<dynamic>? action;
+  final pulumi.Input<dynamic>? action,
+
   /// A dictionary of additional configurations to be added. Service will auto generate a set of basic configurations and this property is to full fill more customized configurations
-  final pulumi.Input<Map<String, String>?>? additionalConfigurations;
+  final pulumi.Input<Map<String, String>?>? additionalConfigurations,
+
   /// A dictionary of additional properties to be added in the end of connection string.
-  final pulumi.Input<Map<String, String>?>? additionalConnectionStringProperties;
+  final pulumi.Input<Map<String, String>?>?
+  additionalConnectionStringProperties,
+
   /// An option to store configuration into different place
-  final pulumi.Input<ConfigurationStore?>? configurationStore;
+  final pulumi.Input<ConfigurationStore?>? configurationStore,
+
   /// Optional. A dictionary of default key name and customized key name mapping. If not specified, default key name will be used for generate configurations
-  final pulumi.Input<Map<String, String>?>? customizedKeys;
+  final pulumi.Input<Map<String, String>?>? customizedKeys,
+
   /// Indicates some additional properties for dapr client type
-  final pulumi.Input<DaprProperties?>? daprProperties;
+  final pulumi.Input<DaprProperties?>? daprProperties,
+
   /// Indicates whether to clean up previous operation when Linker is updating or deleting
-  final pulumi.Input<dynamic>? deleteOrUpdateBehavior;
-
-  /// Creates a new [ConfigurationInfo].
-  /// [action] Optional, indicate whether to apply configurations on source application. If enable, generate configurations and applied to the source application. Default is enable. If optOut, no configuration change will be made on source.
-  /// [additionalConfigurations] A dictionary of additional configurations to be added. Service will auto generate a set of basic configurations and this property is to full fill more customized configurations
-  /// [additionalConnectionStringProperties] A dictionary of additional properties to be added in the end of connection string.
-  /// [configurationStore] An option to store configuration into different place
-  /// [customizedKeys] Optional. A dictionary of default key name and customized key name mapping. If not specified, default key name will be used for generate configurations
-  /// [daprProperties] Indicates some additional properties for dapr client type
-  /// [deleteOrUpdateBehavior] Indicates whether to clean up previous operation when Linker is updating or deleting
-  const ConfigurationInfo({
-    this.action,
-    this.additionalConfigurations,
-    this.additionalConnectionStringProperties,
-    this.configurationStore,
-    this.customizedKeys,
-    this.daprProperties,
-    this.deleteOrUpdateBehavior,
-  });
-
+  final pulumi.Input<dynamic>? deleteOrUpdateBehavior,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action,
       'additionalConfigurations': ?additionalConfigurations,
-      'additionalConnectionStringProperties': ?additionalConnectionStringProperties,
-      'configurationStore': ?pulumi.Input.mapOptionalInputValue<ConfigurationStore, Map<String, dynamic>>(configurationStore, (value) => value.toMap()),
+      'additionalConnectionStringProperties':
+          ?additionalConnectionStringProperties,
+      'configurationStore':
+          ?pulumi.Input.mapOptionalInputValue<
+            ConfigurationStore,
+            Map<String, dynamic>
+          >(configurationStore, (value) => value.toMap()),
       'customizedKeys': ?customizedKeys,
-      'daprProperties': ?pulumi.Input.mapOptionalInputValue<DaprProperties, Map<String, dynamic>>(daprProperties, (value) => value.toMap()),
+      'daprProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            DaprProperties,
+            Map<String, dynamic>
+          >(daprProperties, (value) => value.toMap()),
       'deleteOrUpdateBehavior': ?deleteOrUpdateBehavior,
     };
   }
 
-  factory ConfigurationInfo.fromMap(Map<String, dynamic> map) {
-    return ConfigurationInfo(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      additionalConfigurations: (() { final guardedValue = map['additionalConfigurations']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      additionalConnectionStringProperties: (() { final guardedValue = map['additionalConnectionStringProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      configurationStore: (() { final guardedValue = map['configurationStore']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ConfigurationStore.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      customizedKeys: (() { final guardedValue = map['customizedKeys']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      daprProperties: (() { final guardedValue = map['daprProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DaprProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      deleteOrUpdateBehavior: (() { final guardedValue = map['deleteOrUpdateBehavior']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], (value) => value),
+      additionalConfigurations: pulumi.decodeOptionalInput(
+        map['additionalConfigurations'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      additionalConnectionStringProperties: pulumi.decodeOptionalInput(
+        map['additionalConnectionStringProperties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      configurationStore: pulumi.decodeOptionalObjectInput(
+        map['configurationStore'],
+        ConfigurationStore.fromMap,
+      ),
+      customizedKeys: pulumi.decodeOptionalInput(
+        map['customizedKeys'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      daprProperties: pulumi.decodeOptionalObjectInput(
+        map['daprProperties'],
+        DaprProperties.fromMap,
+      ),
+      deleteOrUpdateBehavior: pulumi.decodeOptionalInput(
+        map['deleteOrUpdateBehavior'],
+        (value) => value,
+      ),
     );
   }
 }

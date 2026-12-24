@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetStreamLiveInputWebRtc {
+class const GetStreamLiveInputWebRtc({
   /// The WebRTC URL you provide to the broadcaster, which they stream live video to.
-  final pulumi.Input<String> url;
-
-  /// Creates a new [GetStreamLiveInputWebRtc].
-  /// [url] The WebRTC URL you provide to the broadcaster, which they stream live video to.
-  const GetStreamLiveInputWebRtc({
-    required this.url,
-  });
-
+  required final pulumi.Input<String> url,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'url': url,
-    };
+    return <String, dynamic>{'url': url};
   }
 
-  factory GetStreamLiveInputWebRtc.fromMap(Map<String, dynamic> map) {
-    return GetStreamLiveInputWebRtc(
-      url: pulumi.Input.fromValue(map['url'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(url: pulumi.decodeInput(map['url'], pulumi.decodeString));
   }
 }

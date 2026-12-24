@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'container_policy_args.dart';
 import 'container_policy_state.dart';
 
@@ -373,8 +374,10 @@ import 'container_policy_state.dart';
 class ContainerPolicy extends pulumi.CustomResource {
   /// Name of the container.
   late final pulumi.Output<String> containerName;
+
   /// Contents of the policy. For more information about building AWS IAM policy documents with Terraform, see the AWS IAM Policy Document Guide.
   late final pulumi.Output<String> policy;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -387,11 +390,11 @@ class ContainerPolicy extends pulumi.CustomResource {
     ContainerPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:mediastore/containerPolicy:ContainerPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:mediastore/containerPolicy:ContainerPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     containerName = registerOutput<String>('containerName');
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');
@@ -416,11 +419,11 @@ class ContainerPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:mediastore/containerPolicy:ContainerPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:mediastore/containerPolicy:ContainerPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     containerName = registerOutput<String>('containerName');
     policy = registerOutput<String>('policy');
     region = registerOutput<String>('region');

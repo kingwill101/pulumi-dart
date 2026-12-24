@@ -1,34 +1,41 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'shared_access_signature_authorization_rule_response.dart';
 
 /// Result data returned by listIotHubResourceKeys.
-class ListIotHubResourceKeysResult {
+class const ListIotHubResourceKeysResult({
   /// The next link.
-  final String? nextLink;
+  final String? nextLink,
+
   /// The list of shared access policies.
-  final List<SharedAccessSignatureAuthorizationRuleResponse>? value;
-
-  /// Creates a new [ListIotHubResourceKeysResult].
-  /// [nextLink] The next link.
-  /// [value] The list of shared access policies.
-  const ListIotHubResourceKeysResult({
-    this.nextLink,
-    this.value,
-  });
-
+  final List<SharedAccessSignatureAuthorizationRuleResponse>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'nextLink': ?nextLink,
-      'value': ?(() { final guardedValue = value; if (guardedValue == null) return null; return pulumi.Input.encodeList<SharedAccessSignatureAuthorizationRuleResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'value': ?switch (value) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            SharedAccessSignatureAuthorizationRuleResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
     };
   }
 
-  factory ListIotHubResourceKeysResult.fromMap(Map<String, dynamic> map) {
-    return ListIotHubResourceKeysResult(
-      nextLink: (() { final guardedValue = map['nextLink']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.decodeList<SharedAccessSignatureAuthorizationRuleResponse>(guardedValue, (value) => SharedAccessSignatureAuthorizationRuleResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nextLink: pulumi.decodeOptional(map['nextLink'], pulumi.decodeString),
+      value: pulumi.decodeOptional(
+        map['value'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          SharedAccessSignatureAuthorizationRuleResponse.fromMap,
+        ),
+      ),
     );
   }
 }

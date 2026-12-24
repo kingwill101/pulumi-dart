@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connect_peer_args.dart';
 import 'connect_peer_bgp_options.dart';
 import 'connect_peer_configuration.dart';
@@ -848,34 +849,48 @@ import 'connect_peer_state.dart';
 class ConnectPeer extends pulumi.CustomResource {
   /// ARN of the Connect peer.
   late final pulumi.Output<String> arn;
+
   /// Connect peer BGP options. See bgpOptions for more information.
   late final pulumi.Output<ConnectPeerBgpOptions> bgpOptions;
+
   /// Configuration of the Connect peer. See `configuration` Block for details.
   late final pulumi.Output<List<ConnectPeerConfiguration>> configurations;
+
   /// ID of the connection attachment.
   late final pulumi.Output<String> connectAttachmentId;
+
   /// ID of the Connect peer.
   late final pulumi.Output<String> connectPeerId;
+
   /// Connect peer core network address.
   late final pulumi.Output<String?> coreNetworkAddress;
+
   /// ID of a core network.
   late final pulumi.Output<String> coreNetworkId;
+
   /// Timestamp when the Connect peer was created.
   late final pulumi.Output<String> createdAt;
+
   /// Region where the peer is located.
   late final pulumi.Output<String> edgeLocation;
+
   /// Inside IP addresses used for BGP peering. Required when the Connect attachment protocol is `GRE`. See `aws.networkmanager.ConnectAttachment` for details.
   late final pulumi.Output<List<String>?> insideCidrBlocks;
+
   /// Connect peer address.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> peerAddress;
+
   /// State of the Connect peer.
   late final pulumi.Output<String> state;
+
   /// Subnet ARN for the Connect peer. Required when the Connect attachment protocol is `NO_ENCAP`. See `aws.networkmanager.ConnectAttachment` for details.
   late final pulumi.Output<String?> subnetArn;
+
   /// Key-value tags for the attachment. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -888,26 +903,55 @@ class ConnectPeer extends pulumi.CustomResource {
     ConnectPeerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/connectPeer:ConnectPeer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:networkmanager/connectPeer:ConnectPeer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    bgpOptions = registerOutput<ConnectPeerBgpOptions>('bgpOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectPeerBgpOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    configurations = registerOutput<List<ConnectPeerConfiguration>>('configurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectPeerConfiguration>(guardedValue, (value) => ConnectPeerConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    bgpOptions = registerOutput<ConnectPeerBgpOptions>(
+      'bgpOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectPeerBgpOptions.fromMap),
+    );
+    configurations = registerOutput<List<ConnectPeerConfiguration>>(
+      'configurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConnectPeerConfiguration.fromMap),
+      ),
+    );
     connectAttachmentId = registerOutput<String>('connectAttachmentId');
     connectPeerId = registerOutput<String>('connectPeerId');
     coreNetworkAddress = registerOutput<String?>('coreNetworkAddress');
     coreNetworkId = registerOutput<String>('coreNetworkId');
     createdAt = registerOutput<String>('createdAt');
     edgeLocation = registerOutput<String>('edgeLocation');
-    insideCidrBlocks = registerOutput<List<String>?>('insideCidrBlocks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    insideCidrBlocks = registerOutput<List<String>?>(
+      'insideCidrBlocks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     peerAddress = registerOutput<String>('peerAddress');
     state = registerOutput<String>('state');
     subnetArn = registerOutput<String?>('subnetArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ConnectPeer] resource's state with the given [name] and [id].
@@ -929,26 +973,55 @@ class ConnectPeer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/connectPeer:ConnectPeer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkmanager/connectPeer:ConnectPeer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    bgpOptions = registerOutput<ConnectPeerBgpOptions>('bgpOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectPeerBgpOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    configurations = registerOutput<List<ConnectPeerConfiguration>>('configurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectPeerConfiguration>(guardedValue, (value) => ConnectPeerConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    bgpOptions = registerOutput<ConnectPeerBgpOptions>(
+      'bgpOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectPeerBgpOptions.fromMap),
+    );
+    configurations = registerOutput<List<ConnectPeerConfiguration>>(
+      'configurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConnectPeerConfiguration.fromMap),
+      ),
+    );
     connectAttachmentId = registerOutput<String>('connectAttachmentId');
     connectPeerId = registerOutput<String>('connectPeerId');
     coreNetworkAddress = registerOutput<String?>('coreNetworkAddress');
     coreNetworkId = registerOutput<String>('coreNetworkId');
     createdAt = registerOutput<String>('createdAt');
     edgeLocation = registerOutput<String>('edgeLocation');
-    insideCidrBlocks = registerOutput<List<String>?>('insideCidrBlocks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    insideCidrBlocks = registerOutput<List<String>?>(
+      'insideCidrBlocks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     peerAddress = registerOutput<String>('peerAddress');
     this.state = registerOutput<String>('state');
     subnetArn = registerOutput<String?>('subnetArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ConnectPeer] resource.
@@ -961,19 +1034,48 @@ class ConnectPeer extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    bgpOptions = registerOutput<ConnectPeerBgpOptions>('bgpOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectPeerBgpOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    configurations = registerOutput<List<ConnectPeerConfiguration>>('configurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ConnectPeerConfiguration>(guardedValue, (value) => ConnectPeerConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    bgpOptions = registerOutput<ConnectPeerBgpOptions>(
+      'bgpOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ConnectPeerBgpOptions.fromMap),
+    );
+    configurations = registerOutput<List<ConnectPeerConfiguration>>(
+      'configurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ConnectPeerConfiguration.fromMap),
+      ),
+    );
     connectAttachmentId = registerOutput<String>('connectAttachmentId');
     connectPeerId = registerOutput<String>('connectPeerId');
     coreNetworkAddress = registerOutput<String?>('coreNetworkAddress');
     coreNetworkId = registerOutput<String>('coreNetworkId');
     createdAt = registerOutput<String>('createdAt');
     edgeLocation = registerOutput<String>('edgeLocation');
-    insideCidrBlocks = registerOutput<List<String>?>('insideCidrBlocks', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    insideCidrBlocks = registerOutput<List<String>?>(
+      'insideCidrBlocks',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     peerAddress = registerOutput<String>('peerAddress');
     state = registerOutput<String>('state');
     subnetArn = registerOutput<String?>('subnetArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

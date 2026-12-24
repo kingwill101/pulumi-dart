@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkflowTemplatePlacementManagedClusterConfigGceClusterConfigShieldedInstanceConfig {
+class const WorkflowTemplatePlacementManagedClusterConfigGceClusterConfigShieldedInstanceConfig({
   /// Defines whether instances have [Integrity Monitoring](https://docs.cloud.google.com/compute/shielded-vm/docs/shielded-vm#integrity-monitoring) enabled.
-  final pulumi.Input<bool?>? enableIntegrityMonitoring;
+  final pulumi.Input<bool?>? enableIntegrityMonitoring,
+
   /// Defines whether instances have [Secure Boot](https://docs.cloud.google.com/compute/shielded-vm/docs/shielded-vm#secure-boot) enabled.
-  final pulumi.Input<bool?>? enableSecureBoot;
+  final pulumi.Input<bool?>? enableSecureBoot,
+
   /// Defines whether instances have the [vTPM](https://docs.cloud.google.com/compute/shielded-vm/docs/shielded-vm#vtpm) enabled.
-  final pulumi.Input<bool?>? enableVtpm;
-
-  /// Creates a new [WorkflowTemplatePlacementManagedClusterConfigGceClusterConfigShieldedInstanceConfig].
-  /// [enableIntegrityMonitoring] Defines whether instances have [Integrity Monitoring](https://docs.cloud.google.com/compute/shielded-vm/docs/shielded-vm#integrity-monitoring) enabled.
-  /// [enableSecureBoot] Defines whether instances have [Secure Boot](https://docs.cloud.google.com/compute/shielded-vm/docs/shielded-vm#secure-boot) enabled.
-  /// [enableVtpm] Defines whether instances have the [vTPM](https://docs.cloud.google.com/compute/shielded-vm/docs/shielded-vm#vtpm) enabled.
-  const WorkflowTemplatePlacementManagedClusterConfigGceClusterConfigShieldedInstanceConfig({
-    this.enableIntegrityMonitoring,
-    this.enableSecureBoot,
-    this.enableVtpm,
-  });
-
+  final pulumi.Input<bool?>? enableVtpm,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableIntegrityMonitoring': ?enableIntegrityMonitoring,
@@ -28,11 +20,20 @@ class WorkflowTemplatePlacementManagedClusterConfigGceClusterConfigShieldedInsta
     };
   }
 
-  factory WorkflowTemplatePlacementManagedClusterConfigGceClusterConfigShieldedInstanceConfig.fromMap(Map<String, dynamic> map) {
-    return WorkflowTemplatePlacementManagedClusterConfigGceClusterConfigShieldedInstanceConfig(
-      enableIntegrityMonitoring: (() { final guardedValue = map['enableIntegrityMonitoring']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableSecureBoot: (() { final guardedValue = map['enableSecureBoot']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      enableVtpm: (() { final guardedValue = map['enableVtpm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableIntegrityMonitoring: pulumi.decodeOptionalInput(
+        map['enableIntegrityMonitoring'],
+        pulumi.decodeBool,
+      ),
+      enableSecureBoot: pulumi.decodeOptionalInput(
+        map['enableSecureBoot'],
+        pulumi.decodeBool,
+      ),
+      enableVtpm: pulumi.decodeOptionalInput(
+        map['enableVtpm'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

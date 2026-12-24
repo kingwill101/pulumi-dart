@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for listVpnServerConfigurationRadiusSecrets.
 /// {@endtemplate}
 /// {@macro pulumi_network_list_vpn_server_configuration_radius_secrets_args_doc}
-class ListVpnServerConfigurationRadiusSecretsArgs {
+class const ListVpnServerConfigurationRadiusSecretsArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the VpnServerConfiguration.
-  final pulumi.Input<String> vpnServerConfigurationName;
-
-  /// Creates a new [ListVpnServerConfigurationRadiusSecretsArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [vpnServerConfigurationName] The name of the VpnServerConfiguration.
-  const ListVpnServerConfigurationRadiusSecretsArgs({
-    required this.resourceGroupName,
-    required this.vpnServerConfigurationName,
-  });
-
+  required final pulumi.Input<String> vpnServerConfigurationName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class ListVpnServerConfigurationRadiusSecretsArgs {
     };
   }
 
-  factory ListVpnServerConfigurationRadiusSecretsArgs.fromMap(Map<String, dynamic> map) {
-    return ListVpnServerConfigurationRadiusSecretsArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vpnServerConfigurationName: pulumi.Input.fromValue(map['vpnServerConfigurationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vpnServerConfigurationName: pulumi.decodeInput(
+        map['vpnServerConfigurationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'crypto_key_args.dart';
 import 'crypto_key_key_access_justifications_policy.dart';
 import 'crypto_key_primary.dart';
@@ -384,6 +385,7 @@ class CryptoKey extends pulumi.CustomResource {
   /// The resource name of the backend environment associated with all CryptoKeyVersions within this CryptoKey.
   /// The resource name is in the format "projects/*/locations/*/ekmConnections/*" and only applies to "EXTERNAL_VPC" keys.
   late final pulumi.Output<String> cryptoKeyBackend;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -391,13 +393,17 @@ class CryptoKey extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The period of time that versions of this key spend in the DESTROY_SCHEDULED state before transitioning to DESTROYED.
   /// If not specified at creation time, the default duration is 30 days.
   late final pulumi.Output<String> destroyScheduledDuration;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Whether this key may contain imported versions only.
   late final pulumi.Output<bool> importOnly;
+
   /// (Optional, Beta)
   /// The policy used for Key Access Justifications Policy Enforcement. If this
   /// field is present and this key is enrolled in Key Access Justifications
@@ -408,39 +414,49 @@ class CryptoKey extends pulumi.CustomResource {
   /// By default, this field is absent, and all justification codes are allowed.
   /// This field is currently in beta and is subject to change.
   /// Structure is documented below.
-  late final pulumi.Output<CryptoKeyKeyAccessJustificationsPolicy> keyAccessJustificationsPolicy;
+  late final pulumi.Output<CryptoKeyKeyAccessJustificationsPolicy>
+  keyAccessJustificationsPolicy;
+
   /// The KeyRing that this key belongs to.
   /// Format: `'projects/{{project}}/locations/{{location}}/keyRings/{{keyRing}}'`.
   late final pulumi.Output<String> keyRing;
+
   /// Labels with user-defined metadata to apply to this resource.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The resource name for the CryptoKey.
   late final pulumi.Output<String> name;
+
   /// A copy of the primary CryptoKeyVersion that will be used by cryptoKeys.encrypt when this CryptoKey is given in EncryptRequest.name.
   /// Keys with purpose ENCRYPT_DECRYPT may have a primary. For other keys, this field will be unset.
   /// Structure is documented below.
   late final pulumi.Output<List<CryptoKeyPrimary>> primaries;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The immutable purpose of this CryptoKey. See the
   /// [purpose reference](https://cloud.google.com/kms/docs/reference/rest/v1/projects.locations.keyRings.cryptoKeys#CryptoKeyPurpose)
   /// for possible inputs.
   /// Default value is "ENCRYPT_DECRYPT".
   late final pulumi.Output<String?> purpose;
+
   /// Every time this period passes, generate a new CryptoKeyVersion and set it as the primary.
   /// The first rotation will take place after the specified period. The rotation period has
   /// the format of a decimal number with up to 9 fractional digits, followed by the
   /// letter `s` (seconds). It must be greater than a day (ie, 86400).
   late final pulumi.Output<String?> rotationPeriod;
+
   /// If set to true, the request will create a CryptoKey without any CryptoKeyVersions.
   /// You must use the `gcp.kms.CryptoKeyVersion` resource to create a new CryptoKeyVersion
   /// or `gcp.kms.KeyRingImportJob` resource to import the CryptoKeyVersion.
   /// This field is only applicable during initial CryptoKey creation.
   late final pulumi.Output<bool?> skipInitialVersionCreation;
+
   /// A template describing settings for new crypto key versions.
   /// Structure is documented below.
   late final pulumi.Output<CryptoKeyVersionTemplate> versionTemplate;
@@ -454,27 +470,68 @@ class CryptoKey extends pulumi.CustomResource {
     CryptoKeyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:kms/cryptoKey:CryptoKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:kms/cryptoKey:CryptoKey',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     cryptoKeyBackend = registerOutput<String>('cryptoKeyBackend');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    destroyScheduledDuration = registerOutput<String>('destroyScheduledDuration');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    destroyScheduledDuration = registerOutput<String>(
+      'destroyScheduledDuration',
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     importOnly = registerOutput<bool>('importOnly');
-    keyAccessJustificationsPolicy = registerOutput<CryptoKeyKeyAccessJustificationsPolicy>('keyAccessJustificationsPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CryptoKeyKeyAccessJustificationsPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyAccessJustificationsPolicy =
+        registerOutput<CryptoKeyKeyAccessJustificationsPolicy>(
+          'keyAccessJustificationsPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CryptoKeyKeyAccessJustificationsPolicy.fromMap,
+          ),
+        );
     keyRing = registerOutput<String>('keyRing');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    primaries = registerOutput<List<CryptoKeyPrimary>>('primaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CryptoKeyPrimary>(guardedValue, (value) => CryptoKeyPrimary.fromMap((value as Map).cast<String, dynamic>())); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    primaries = registerOutput<List<CryptoKeyPrimary>>(
+      'primaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CryptoKeyPrimary.fromMap),
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     purpose = registerOutput<String?>('purpose');
     rotationPeriod = registerOutput<String?>('rotationPeriod');
-    skipInitialVersionCreation = registerOutput<bool?>('skipInitialVersionCreation');
-    versionTemplate = registerOutput<CryptoKeyVersionTemplate>('versionTemplate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CryptoKeyVersionTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    skipInitialVersionCreation = registerOutput<bool?>(
+      'skipInitialVersionCreation',
+    );
+    versionTemplate = registerOutput<CryptoKeyVersionTemplate>(
+      'versionTemplate',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CryptoKeyVersionTemplate.fromMap),
+    );
   }
 
   /// Gets an existing [CryptoKey] resource's state with the given [name] and [id].
@@ -496,26 +553,67 @@ class CryptoKey extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:kms/cryptoKey:CryptoKey',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:kms/cryptoKey:CryptoKey',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cryptoKeyBackend = registerOutput<String>('cryptoKeyBackend');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    destroyScheduledDuration = registerOutput<String>('destroyScheduledDuration');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    destroyScheduledDuration = registerOutput<String>(
+      'destroyScheduledDuration',
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     importOnly = registerOutput<bool>('importOnly');
-    keyAccessJustificationsPolicy = registerOutput<CryptoKeyKeyAccessJustificationsPolicy>('keyAccessJustificationsPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CryptoKeyKeyAccessJustificationsPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyAccessJustificationsPolicy =
+        registerOutput<CryptoKeyKeyAccessJustificationsPolicy>(
+          'keyAccessJustificationsPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CryptoKeyKeyAccessJustificationsPolicy.fromMap,
+          ),
+        );
     keyRing = registerOutput<String>('keyRing');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    primaries = registerOutput<List<CryptoKeyPrimary>>('primaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CryptoKeyPrimary>(guardedValue, (value) => CryptoKeyPrimary.fromMap((value as Map).cast<String, dynamic>())); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    primaries = registerOutput<List<CryptoKeyPrimary>>(
+      'primaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CryptoKeyPrimary.fromMap),
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     purpose = registerOutput<String?>('purpose');
     rotationPeriod = registerOutput<String?>('rotationPeriod');
-    skipInitialVersionCreation = registerOutput<bool?>('skipInitialVersionCreation');
-    versionTemplate = registerOutput<CryptoKeyVersionTemplate>('versionTemplate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CryptoKeyVersionTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    skipInitialVersionCreation = registerOutput<bool?>(
+      'skipInitialVersionCreation',
+    );
+    versionTemplate = registerOutput<CryptoKeyVersionTemplate>(
+      'versionTemplate',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CryptoKeyVersionTemplate.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [CryptoKey] resource.
@@ -525,23 +623,64 @@ class CryptoKey extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     cryptoKeyBackend = registerOutput<String>('cryptoKeyBackend');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    destroyScheduledDuration = registerOutput<String>('destroyScheduledDuration');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    destroyScheduledDuration = registerOutput<String>(
+      'destroyScheduledDuration',
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     importOnly = registerOutput<bool>('importOnly');
-    keyAccessJustificationsPolicy = registerOutput<CryptoKeyKeyAccessJustificationsPolicy>('keyAccessJustificationsPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CryptoKeyKeyAccessJustificationsPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    keyAccessJustificationsPolicy =
+        registerOutput<CryptoKeyKeyAccessJustificationsPolicy>(
+          'keyAccessJustificationsPolicy',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CryptoKeyKeyAccessJustificationsPolicy.fromMap,
+          ),
+        );
     keyRing = registerOutput<String>('keyRing');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
-    primaries = registerOutput<List<CryptoKeyPrimary>>('primaries', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CryptoKeyPrimary>(guardedValue, (value) => CryptoKeyPrimary.fromMap((value as Map).cast<String, dynamic>())); });
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    primaries = registerOutput<List<CryptoKeyPrimary>>(
+      'primaries',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, CryptoKeyPrimary.fromMap),
+      ),
+    );
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     purpose = registerOutput<String?>('purpose');
     rotationPeriod = registerOutput<String?>('rotationPeriod');
-    skipInitialVersionCreation = registerOutput<bool?>('skipInitialVersionCreation');
-    versionTemplate = registerOutput<CryptoKeyVersionTemplate>('versionTemplate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CryptoKeyVersionTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    skipInitialVersionCreation = registerOutput<bool?>(
+      'skipInitialVersionCreation',
+    );
+    versionTemplate = registerOutput<CryptoKeyVersionTemplate>(
+      'versionTemplate',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CryptoKeyVersionTemplate.fromMap),
+    );
   }
 }

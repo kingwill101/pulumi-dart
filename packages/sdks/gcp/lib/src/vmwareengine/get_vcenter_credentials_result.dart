@@ -1,28 +1,19 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getVcenterCredentials.
-class GetVcenterCredentialsResult {
+class const GetVcenterCredentialsResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? parent;
+  final String? id,
+  final String? parent,
+
   /// The password of the Vcenter Credential.
-  final String? password;
+  final String? password,
+
   /// The username of the Vcenter Credential.
-  final String? username;
-
-  /// Creates a new [GetVcenterCredentialsResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [parent] Optional.
-  /// [password] The password of the Vcenter Credential.
-  /// [username] The username of the Vcenter Credential.
-  const GetVcenterCredentialsResult({
-    this.id,
-    this.parent,
-    this.password,
-    this.username,
-  });
-
+  final String? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -32,12 +23,12 @@ class GetVcenterCredentialsResult {
     };
   }
 
-  factory GetVcenterCredentialsResult.fromMap(Map<String, dynamic> map) {
-    return GetVcenterCredentialsResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      parent: (() { final guardedValue = map['parent']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      parent: pulumi.decodeOptional(map['parent'], pulumi.decodeString),
+      password: pulumi.decodeOptional(map['password'], pulumi.decodeString),
+      username: pulumi.decodeOptional(map['username'], pulumi.decodeString),
     );
   }
 }

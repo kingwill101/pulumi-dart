@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceGroupManagerInstanceFlexibilityPolicyResponseComputeBeta {
+class const InstanceGroupManagerInstanceFlexibilityPolicyResponseComputeBeta({
   /// Named instance selections configuring properties that the group will use when creating new VMs.
-  final pulumi.Input<Map<String, String>> instanceSelectionLists;
-
-  /// Creates a new [InstanceGroupManagerInstanceFlexibilityPolicyResponseComputeBeta].
-  /// [instanceSelectionLists] Named instance selections configuring properties that the group will use when creating new VMs.
-  const InstanceGroupManagerInstanceFlexibilityPolicyResponseComputeBeta({
-    required this.instanceSelectionLists,
-  });
-
+  required final pulumi.Input<Map<String, String>> instanceSelectionLists,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'instanceSelectionLists': instanceSelectionLists,
-    };
+    return <String, dynamic>{'instanceSelectionLists': instanceSelectionLists};
   }
 
-  factory InstanceGroupManagerInstanceFlexibilityPolicyResponseComputeBeta.fromMap(Map<String, dynamic> map) {
-    return InstanceGroupManagerInstanceFlexibilityPolicyResponseComputeBeta(
-      instanceSelectionLists: pulumi.Input.fromValue((map['instanceSelectionLists'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceSelectionLists: pulumi.decodeInput(
+        map['instanceSelectionLists'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BackendServiceUsedByResponseComputeBeta {
-  final pulumi.Input<String> reference;
-
-  /// Creates a new [BackendServiceUsedByResponseComputeBeta].
-  /// [reference] Required.
-  const BackendServiceUsedByResponseComputeBeta({
-    required this.reference,
-  });
-
+class const BackendServiceUsedByResponseComputeBeta({
+  required final pulumi.Input<String> reference,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'reference': reference,
-    };
+    return <String, dynamic>{'reference': reference};
   }
 
-  factory BackendServiceUsedByResponseComputeBeta.fromMap(Map<String, dynamic> map) {
-    return BackendServiceUsedByResponseComputeBeta(
-      reference: pulumi.Input.fromValue(map['reference'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      reference: pulumi.decodeInput(map['reference'], pulumi.decodeString),
     );
   }
 }

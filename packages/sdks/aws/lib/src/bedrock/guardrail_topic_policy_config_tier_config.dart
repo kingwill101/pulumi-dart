@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GuardrailTopicPolicyConfigTierConfig {
+class const GuardrailTopicPolicyConfigTierConfig({
   /// Name of the topic policy tier. Valid values: `CLASSIC`, `STANDARD`. `STANDARD` requires `crossRegionConfig`.
-  final pulumi.Input<String> tierName;
-
-  /// Creates a new [GuardrailTopicPolicyConfigTierConfig].
-  /// [tierName] Name of the topic policy tier. Valid values: `CLASSIC`, `STANDARD`. `STANDARD` requires `crossRegionConfig`.
-  const GuardrailTopicPolicyConfigTierConfig({
-    required this.tierName,
-  });
-
+  required final pulumi.Input<String> tierName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tierName': tierName,
-    };
+    return <String, dynamic>{'tierName': tierName};
   }
 
-  factory GuardrailTopicPolicyConfigTierConfig.fromMap(Map<String, dynamic> map) {
-    return GuardrailTopicPolicyConfigTierConfig(
-      tierName: pulumi.Input.fromValue(map['tierName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tierName: pulumi.decodeInput(map['tierName'], pulumi.decodeString),
     );
   }
 }

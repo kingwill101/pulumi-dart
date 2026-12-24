@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppTemplateContainerStartupProbeHeader {
+class const AppTemplateContainerStartupProbeHeader({
   /// The HTTP Header Name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The HTTP Header value.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [AppTemplateContainerStartupProbeHeader].
-  /// [name] The HTTP Header Name.
-  /// [value] The HTTP Header value.
-  const AppTemplateContainerStartupProbeHeader({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory AppTemplateContainerStartupProbeHeader.fromMap(Map<String, dynamic> map) {
-    return AppTemplateContainerStartupProbeHeader(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

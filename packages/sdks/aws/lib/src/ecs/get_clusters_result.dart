@@ -1,31 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getClusters.
-class GetClustersResult {
+class const GetClustersResult({
   /// List of ECS cluster ARNs associated with the account.
-  final List<String>? clusterArns;
-  final String? region;
-
-  /// Creates a new [GetClustersResult].
-  /// [clusterArns] List of ECS cluster ARNs associated with the account.
-  /// [region] Optional.
-  const GetClustersResult({
-    this.clusterArns,
-    this.region,
-  });
-
+  final List<String>? clusterArns,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'clusterArns': ?clusterArns,
-      'region': ?region,
-    };
+    return <String, dynamic>{'clusterArns': ?clusterArns, 'region': ?region};
   }
 
-  factory GetClustersResult.fromMap(Map<String, dynamic> map) {
-    return GetClustersResult(
-      clusterArns: (() { final guardedValue = map['clusterArns']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterArns: pulumi.decodeOptional(
+        map['clusterArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

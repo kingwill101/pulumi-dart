@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for GlobalSchema.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_global_schema_global_schema_args_doc}
-class GlobalSchemaArgs {
+class const GlobalSchemaArgs({
   /// The Name of the API Management Service where the API exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String> apiManagementName;
+  required final pulumi.Input<String> apiManagementName,
+
   /// The description of the schema.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The Name of the Resource Group in which the API Management Service exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// A unique identifier for this Schema. Changing this forces a new resource to be created.
-  final pulumi.Input<String> schemaId;
+  required final pulumi.Input<String> schemaId,
+
   /// The content type of the Schema. Possible values are `xml` and `json`.
-  final pulumi.Input<String> type;
+  required final pulumi.Input<String> type,
+
   /// The string defining the document representing the Schema.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GlobalSchemaArgs].
-  /// [apiManagementName] The Name of the API Management Service where the API exists. Changing this forces a new resource to be created.
-  /// [description] The description of the schema.
-  /// [resourceGroupName] The Name of the Resource Group in which the API Management Service exists. Changing this forces a new resource to be created.
-  /// [schemaId] A unique identifier for this Schema. Changing this forces a new resource to be created.
-  /// [type] The content type of the Schema. Possible values are `xml` and `json`.
-  /// [value] The string defining the document representing the Schema.
-  const GlobalSchemaArgs({
-    required this.apiManagementName,
-    this.description,
-    required this.resourceGroupName,
-    required this.schemaId,
-    required this.type,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiManagementName': apiManagementName,
@@ -47,14 +36,23 @@ class GlobalSchemaArgs {
     };
   }
 
-  factory GlobalSchemaArgs.fromMap(Map<String, dynamic> map) {
-    return GlobalSchemaArgs(
-      apiManagementName: pulumi.Input.fromValue(map['apiManagementName'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schemaId: pulumi.Input.fromValue(map['schemaId'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiManagementName: pulumi.decodeInput(
+        map['apiManagementName'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaId: pulumi.decodeInput(map['schemaId'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

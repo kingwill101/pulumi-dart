@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfig.
 /// {@endtemplate}
 /// {@macro pulumi_datalineage_get_config_get_config_args_doc}
-class GetConfigArgs {
+class const GetConfigArgs({
   /// The region of the data lineage configuration for integration.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Parent scope for the config.
   /// Format: projects/{project-id|project-number} or folders/{folder-number} or organizations/{organization-number}.
-  final pulumi.Input<String> parent;
-
-  /// Creates a new [GetConfigArgs].
-  /// [location] The region of the data lineage configuration for integration.
-  /// [parent] Parent scope for the config.
-  const GetConfigArgs({
-    required this.location,
-    required this.parent,
-  });
-
+  required final pulumi.Input<String> parent,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-      'parent': parent,
-    };
+    return <String, dynamic>{'location': location, 'parent': parent};
   }
 
-  factory GetConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      parent: pulumi.Input.fromValue(map['parent'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      parent: pulumi.decodeInput(map['parent'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'worker_script_annotations.dart';
 import 'worker_script_args.dart';
 import 'worker_script_assets.dart';
@@ -1144,87 +1145,127 @@ import 'worker_script_tail_consumer.dart';
 class WorkerScript extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Annotations for the version created by this upload.
   late final pulumi.Output<WorkerScriptAnnotations> annotations;
+
   /// Configuration for assets within a Worker.
   late final pulumi.Output<WorkerScriptAssets?> assets;
+
   /// List of bindings attached to a Worker. You can find more about bindings on our docs: https://developers.cloudflare.com/workers/configuration/multipart-upload-metadata/#bindings.
   late final pulumi.Output<List<WorkerScriptBinding>> bindings;
+
   /// When set to "strict", the upload will fail with error 10057 if any `inherit` type bindings cannot be resolved against the latest uploaded version of the Worker, which may not be the deployed version. Without this, unresolvable inherit bindings are silently dropped.
   /// Available values: "strict".
   late final pulumi.Output<String?> bindingsInherit;
+
   /// Name of the uploaded file that contains the script (e.g. the file adding a listener to the `fetch` event). Indicates a `service worker syntax` Worker.
   late final pulumi.Output<String> bodyPart;
+
   /// Global CacheW configuration for the Worker. When caching is on,
   /// the platform provisions a `cloudflare.app` zone for the Worker.
   /// A `type: worker` entry in the `exports` map can override this
   /// value for a single entrypoint.
   late final pulumi.Output<WorkerScriptCacheOptions?> cacheOptions;
+
   /// Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies.
   late final pulumi.Output<WorkerScriptCodeUpdateStrategy?> codeUpdateStrategy;
+
   /// Date indicating targeted support in the Workers runtime. Backwards incompatible fixes to the runtime following this date will not affect this Worker.
   late final pulumi.Output<String> compatibilityDate;
+
   /// Flags that enable or disable certain features in the Workers runtime. Used to enable upcoming features or opt in or out of specific changes not included in a `compatibilityDate`.
   late final pulumi.Output<List<String>> compatibilityFlags;
+
   /// Module or Service Worker contents of the Worker. Conflicts with `contentFile`.
   late final pulumi.Output<String?> content;
+
   /// Path to a file containing the Module or Service Worker contents of the Worker. Conflicts with `content`. Must be paired with `contentSha256`.
   late final pulumi.Output<String?> contentFile;
+
   /// SHA-256 hash of the Worker contents. Used to trigger updates when source code changes. Must be provided when `contentFile` is specified.
   late final pulumi.Output<String?> contentSha256;
+
   /// Content-Type of the Worker. Required if uploading a non-JavaScript Worker (e.g. "text/x-python").
   late final pulumi.Output<String?> contentType;
+
   /// When the script was created.
   late final pulumi.Output<String> createdOn;
+
   /// Hashed script content, can be used in a If-None-Match header when updating.
   late final pulumi.Output<String> etag;
+
   /// Per-entrypoint export configuration. Keys are the export names; values describe the entrypoint's kind and per-entrypoint cache behavior.
   late final pulumi.Output<Map<String, WorkerScriptExports>?> exports;
+
   /// Additional modules and data files to include in the multipart Worker upload. Map keys are multipart part names referenced by binding `part` values and module imports.
   late final pulumi.Output<Map<String, WorkerScriptFiles>?> files;
+
   /// If true, delete the Worker even when other Workers still reference it. Service bindings in those Workers may be left broken. Durable Object namespaces implemented by the deleted Worker are deleted even if other Workers reference them.
   late final pulumi.Output<bool?> force;
+
   /// The names of handlers exported as part of the default export.
   late final pulumi.Output<List<String>> handlers;
+
   /// Whether a Worker contains assets.
   late final pulumi.Output<bool> hasAssets;
+
   /// Whether a Worker contains modules.
   late final pulumi.Output<bool> hasModules;
+
   /// Retain assets which exist for a previously uploaded Worker version; used in lieu of providing a completion token. An explicit `assets` upload takes precedence over `keepAssets`.
   late final pulumi.Output<bool?> keepAssets;
+
   /// List of binding types to keep from previous_upload.
   late final pulumi.Output<List<String>?> keepBindings;
+
   /// The client most recently used to deploy this Worker.
   late final pulumi.Output<String> lastDeployedFrom;
+
   /// Limits to apply for this Worker.
   late final pulumi.Output<WorkerScriptLimits?> limits;
+
   /// Whether Logpush is turned on for the Worker.
   late final pulumi.Output<bool> logpush;
+
   /// Name of the uploaded file that contains the main module (e.g. the file exporting a `fetch` handler). Indicates a `module syntax` Worker.
   late final pulumi.Output<String?> mainModule;
+
   /// The tag of the Durable Object migration that was most recently applied for this Worker.
   late final pulumi.Output<String> migrationTag;
+
   /// Migrations to apply for Durable Objects associated with this Worker.
   late final pulumi.Output<WorkerScriptMigrations?> migrations;
+
   /// When the script was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// Named exports, such as Durable Object class implementations and named entrypoints.
   late final pulumi.Output<List<WorkerScriptNamedHandler>> namedHandlers;
+
   /// Observability settings for the Worker.
   late final pulumi.Output<WorkerScriptObservability?> observability;
+
   /// The list of npm packages that were installed and used when this Worker was built.
-  late final pulumi.Output<List<WorkerScriptPackageDependency>?> packageDependencies;
+  late final pulumi.Output<List<WorkerScriptPackageDependency>?>
+  packageDependencies;
+
   /// Configuration for [Smart Placement](https://developers.cloudflare.com/workers/configuration/smart-placement). Specify mode='smart' for Smart Placement, or mode='targeted' with one target for targeted placement. The top-level region, hostname and host are not supported.
   late final pulumi.Output<WorkerScriptPlacement> placement;
+
   /// Available values: "smart", "targeted".
   late final pulumi.Output<String> placementMode;
+
   /// Available values: "SUCCESS", "UNSUPPORTED*APPLICATION", "INSUFFICIENT*INVOCATIONS".
   late final pulumi.Output<String> placementStatus;
+
   /// Name of the script, used in URLs and route configuration.
   late final pulumi.Output<String> scriptName;
   late final pulumi.Output<int> startupTimeMs;
+
   /// List of Workers that will consume logs from the attached Worker.
   late final pulumi.Output<List<WorkerScriptTailConsumer>> tailConsumers;
+
   /// Usage model for the Worker invocations.
   /// Available values: "standard", "bundled", "unbound".
   late final pulumi.Output<String> usageModel;
@@ -1238,51 +1279,144 @@ class WorkerScript extends pulumi.CustomResource {
     WorkerScriptArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workerScript:WorkerScript',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/workerScript:WorkerScript',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    annotations = registerOutput<WorkerScriptAnnotations>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptAnnotations.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    assets = registerOutput<WorkerScriptAssets?>('assets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptAssets.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bindings = registerOutput<List<WorkerScriptBinding>>('bindings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerScriptBinding>(guardedValue, (value) => WorkerScriptBinding.fromMap((value as Map).cast<String, dynamic>())); });
+    annotations = registerOutput<WorkerScriptAnnotations>(
+      'annotations',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptAnnotations.fromMap),
+    );
+    assets = registerOutput<WorkerScriptAssets?>(
+      'assets',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptAssets.fromMap),
+    );
+    bindings = registerOutput<List<WorkerScriptBinding>>(
+      'bindings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WorkerScriptBinding.fromMap),
+      ),
+    );
     bindingsInherit = registerOutput<String?>('bindingsInherit');
     bodyPart = registerOutput<String>('bodyPart');
-    cacheOptions = registerOutput<WorkerScriptCacheOptions?>('cacheOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptCacheOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    codeUpdateStrategy = registerOutput<WorkerScriptCodeUpdateStrategy?>('codeUpdateStrategy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptCodeUpdateStrategy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cacheOptions = registerOutput<WorkerScriptCacheOptions?>(
+      'cacheOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptCacheOptions.fromMap),
+    );
+    codeUpdateStrategy = registerOutput<WorkerScriptCodeUpdateStrategy?>(
+      'codeUpdateStrategy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkerScriptCodeUpdateStrategy.fromMap,
+      ),
+    );
     compatibilityDate = registerOutput<String>('compatibilityDate');
-    compatibilityFlags = registerOutput<List<String>>('compatibilityFlags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    compatibilityFlags = registerOutput<List<String>>(
+      'compatibilityFlags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     content = registerOutput<String?>('content');
     contentFile = registerOutput<String?>('contentFile');
     contentSha256 = registerOutput<String?>('contentSha256');
     contentType = registerOutput<String?>('contentType');
     createdOn = registerOutput<String>('createdOn');
     etag = registerOutput<String>('etag');
-    exports = registerOutput<Map<String, WorkerScriptExports>?>('exports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<WorkerScriptExports>(guardedValue, (value) => WorkerScriptExports.fromMap((value as Map).cast<String, dynamic>())); });
-    files = registerOutput<Map<String, WorkerScriptFiles>?>('files', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<WorkerScriptFiles>(guardedValue, (value) => WorkerScriptFiles.fromMap((value as Map).cast<String, dynamic>())); });
+    exports = registerOutput<Map<String, WorkerScriptExports>?>(
+      'exports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(value, WorkerScriptExports.fromMap),
+      ),
+    );
+    files = registerOutput<Map<String, WorkerScriptFiles>?>(
+      'files',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(value, WorkerScriptFiles.fromMap),
+      ),
+    );
     force = registerOutput<bool?>('force');
-    handlers = registerOutput<List<String>>('handlers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    handlers = registerOutput<List<String>>(
+      'handlers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     hasAssets = registerOutput<bool>('hasAssets');
     hasModules = registerOutput<bool>('hasModules');
     keepAssets = registerOutput<bool?>('keepAssets');
-    keepBindings = registerOutput<List<String>?>('keepBindings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    keepBindings = registerOutput<List<String>?>(
+      'keepBindings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     lastDeployedFrom = registerOutput<String>('lastDeployedFrom');
-    limits = registerOutput<WorkerScriptLimits?>('limits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptLimits.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    limits = registerOutput<WorkerScriptLimits?>(
+      'limits',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptLimits.fromMap),
+    );
     logpush = registerOutput<bool>('logpush');
     mainModule = registerOutput<String?>('mainModule');
     migrationTag = registerOutput<String>('migrationTag');
-    migrations = registerOutput<WorkerScriptMigrations?>('migrations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptMigrations.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    migrations = registerOutput<WorkerScriptMigrations?>(
+      'migrations',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptMigrations.fromMap),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
-    namedHandlers = registerOutput<List<WorkerScriptNamedHandler>>('namedHandlers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerScriptNamedHandler>(guardedValue, (value) => WorkerScriptNamedHandler.fromMap((value as Map).cast<String, dynamic>())); });
-    observability = registerOutput<WorkerScriptObservability?>('observability', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptObservability.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    packageDependencies = registerOutput<List<WorkerScriptPackageDependency>?>('packageDependencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerScriptPackageDependency>(guardedValue, (value) => WorkerScriptPackageDependency.fromMap((value as Map).cast<String, dynamic>())); });
-    placement = registerOutput<WorkerScriptPlacement>('placement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptPlacement.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    namedHandlers = registerOutput<List<WorkerScriptNamedHandler>>(
+      'namedHandlers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerScriptNamedHandler.fromMap),
+      ),
+    );
+    observability = registerOutput<WorkerScriptObservability?>(
+      'observability',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptObservability.fromMap),
+    );
+    packageDependencies = registerOutput<List<WorkerScriptPackageDependency>?>(
+      'packageDependencies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkerScriptPackageDependency.fromMap,
+        ),
+      ),
+    );
+    placement = registerOutput<WorkerScriptPlacement>(
+      'placement',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptPlacement.fromMap),
+    );
     placementMode = registerOutput<String>('placementMode');
     placementStatus = registerOutput<String>('placementStatus');
     scriptName = registerOutput<String>('scriptName');
     startupTimeMs = registerOutput<int>('startupTimeMs');
-    tailConsumers = registerOutput<List<WorkerScriptTailConsumer>>('tailConsumers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerScriptTailConsumer>(guardedValue, (value) => WorkerScriptTailConsumer.fromMap((value as Map).cast<String, dynamic>())); });
+    tailConsumers = registerOutput<List<WorkerScriptTailConsumer>>(
+      'tailConsumers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerScriptTailConsumer.fromMap),
+      ),
+    );
     usageModel = registerOutput<String>('usageModel');
   }
 
@@ -1305,51 +1439,144 @@ class WorkerScript extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/workerScript:WorkerScript',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/workerScript:WorkerScript',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    annotations = registerOutput<WorkerScriptAnnotations>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptAnnotations.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    assets = registerOutput<WorkerScriptAssets?>('assets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptAssets.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bindings = registerOutput<List<WorkerScriptBinding>>('bindings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerScriptBinding>(guardedValue, (value) => WorkerScriptBinding.fromMap((value as Map).cast<String, dynamic>())); });
+    annotations = registerOutput<WorkerScriptAnnotations>(
+      'annotations',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptAnnotations.fromMap),
+    );
+    assets = registerOutput<WorkerScriptAssets?>(
+      'assets',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptAssets.fromMap),
+    );
+    bindings = registerOutput<List<WorkerScriptBinding>>(
+      'bindings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WorkerScriptBinding.fromMap),
+      ),
+    );
     bindingsInherit = registerOutput<String?>('bindingsInherit');
     bodyPart = registerOutput<String>('bodyPart');
-    cacheOptions = registerOutput<WorkerScriptCacheOptions?>('cacheOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptCacheOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    codeUpdateStrategy = registerOutput<WorkerScriptCodeUpdateStrategy?>('codeUpdateStrategy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptCodeUpdateStrategy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cacheOptions = registerOutput<WorkerScriptCacheOptions?>(
+      'cacheOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptCacheOptions.fromMap),
+    );
+    codeUpdateStrategy = registerOutput<WorkerScriptCodeUpdateStrategy?>(
+      'codeUpdateStrategy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkerScriptCodeUpdateStrategy.fromMap,
+      ),
+    );
     compatibilityDate = registerOutput<String>('compatibilityDate');
-    compatibilityFlags = registerOutput<List<String>>('compatibilityFlags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    compatibilityFlags = registerOutput<List<String>>(
+      'compatibilityFlags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     content = registerOutput<String?>('content');
     contentFile = registerOutput<String?>('contentFile');
     contentSha256 = registerOutput<String?>('contentSha256');
     contentType = registerOutput<String?>('contentType');
     createdOn = registerOutput<String>('createdOn');
     etag = registerOutput<String>('etag');
-    exports = registerOutput<Map<String, WorkerScriptExports>?>('exports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<WorkerScriptExports>(guardedValue, (value) => WorkerScriptExports.fromMap((value as Map).cast<String, dynamic>())); });
-    files = registerOutput<Map<String, WorkerScriptFiles>?>('files', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<WorkerScriptFiles>(guardedValue, (value) => WorkerScriptFiles.fromMap((value as Map).cast<String, dynamic>())); });
+    exports = registerOutput<Map<String, WorkerScriptExports>?>(
+      'exports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(value, WorkerScriptExports.fromMap),
+      ),
+    );
+    files = registerOutput<Map<String, WorkerScriptFiles>?>(
+      'files',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(value, WorkerScriptFiles.fromMap),
+      ),
+    );
     force = registerOutput<bool?>('force');
-    handlers = registerOutput<List<String>>('handlers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    handlers = registerOutput<List<String>>(
+      'handlers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     hasAssets = registerOutput<bool>('hasAssets');
     hasModules = registerOutput<bool>('hasModules');
     keepAssets = registerOutput<bool?>('keepAssets');
-    keepBindings = registerOutput<List<String>?>('keepBindings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    keepBindings = registerOutput<List<String>?>(
+      'keepBindings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     lastDeployedFrom = registerOutput<String>('lastDeployedFrom');
-    limits = registerOutput<WorkerScriptLimits?>('limits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptLimits.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    limits = registerOutput<WorkerScriptLimits?>(
+      'limits',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptLimits.fromMap),
+    );
     logpush = registerOutput<bool>('logpush');
     mainModule = registerOutput<String?>('mainModule');
     migrationTag = registerOutput<String>('migrationTag');
-    migrations = registerOutput<WorkerScriptMigrations?>('migrations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptMigrations.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    migrations = registerOutput<WorkerScriptMigrations?>(
+      'migrations',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptMigrations.fromMap),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
-    namedHandlers = registerOutput<List<WorkerScriptNamedHandler>>('namedHandlers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerScriptNamedHandler>(guardedValue, (value) => WorkerScriptNamedHandler.fromMap((value as Map).cast<String, dynamic>())); });
-    observability = registerOutput<WorkerScriptObservability?>('observability', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptObservability.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    packageDependencies = registerOutput<List<WorkerScriptPackageDependency>?>('packageDependencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerScriptPackageDependency>(guardedValue, (value) => WorkerScriptPackageDependency.fromMap((value as Map).cast<String, dynamic>())); });
-    placement = registerOutput<WorkerScriptPlacement>('placement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptPlacement.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    namedHandlers = registerOutput<List<WorkerScriptNamedHandler>>(
+      'namedHandlers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerScriptNamedHandler.fromMap),
+      ),
+    );
+    observability = registerOutput<WorkerScriptObservability?>(
+      'observability',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptObservability.fromMap),
+    );
+    packageDependencies = registerOutput<List<WorkerScriptPackageDependency>?>(
+      'packageDependencies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkerScriptPackageDependency.fromMap,
+        ),
+      ),
+    );
+    placement = registerOutput<WorkerScriptPlacement>(
+      'placement',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptPlacement.fromMap),
+    );
     placementMode = registerOutput<String>('placementMode');
     placementStatus = registerOutput<String>('placementStatus');
     scriptName = registerOutput<String>('scriptName');
     startupTimeMs = registerOutput<int>('startupTimeMs');
-    tailConsumers = registerOutput<List<WorkerScriptTailConsumer>>('tailConsumers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerScriptTailConsumer>(guardedValue, (value) => WorkerScriptTailConsumer.fromMap((value as Map).cast<String, dynamic>())); });
+    tailConsumers = registerOutput<List<WorkerScriptTailConsumer>>(
+      'tailConsumers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerScriptTailConsumer.fromMap),
+      ),
+    );
     usageModel = registerOutput<String>('usageModel');
   }
 
@@ -1363,45 +1590,138 @@ class WorkerScript extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    annotations = registerOutput<WorkerScriptAnnotations>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptAnnotations.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    assets = registerOutput<WorkerScriptAssets?>('assets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptAssets.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bindings = registerOutput<List<WorkerScriptBinding>>('bindings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerScriptBinding>(guardedValue, (value) => WorkerScriptBinding.fromMap((value as Map).cast<String, dynamic>())); });
+    annotations = registerOutput<WorkerScriptAnnotations>(
+      'annotations',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptAnnotations.fromMap),
+    );
+    assets = registerOutput<WorkerScriptAssets?>(
+      'assets',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptAssets.fromMap),
+    );
+    bindings = registerOutput<List<WorkerScriptBinding>>(
+      'bindings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WorkerScriptBinding.fromMap),
+      ),
+    );
     bindingsInherit = registerOutput<String?>('bindingsInherit');
     bodyPart = registerOutput<String>('bodyPart');
-    cacheOptions = registerOutput<WorkerScriptCacheOptions?>('cacheOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptCacheOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    codeUpdateStrategy = registerOutput<WorkerScriptCodeUpdateStrategy?>('codeUpdateStrategy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptCodeUpdateStrategy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cacheOptions = registerOutput<WorkerScriptCacheOptions?>(
+      'cacheOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptCacheOptions.fromMap),
+    );
+    codeUpdateStrategy = registerOutput<WorkerScriptCodeUpdateStrategy?>(
+      'codeUpdateStrategy',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkerScriptCodeUpdateStrategy.fromMap,
+      ),
+    );
     compatibilityDate = registerOutput<String>('compatibilityDate');
-    compatibilityFlags = registerOutput<List<String>>('compatibilityFlags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    compatibilityFlags = registerOutput<List<String>>(
+      'compatibilityFlags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     content = registerOutput<String?>('content');
     contentFile = registerOutput<String?>('contentFile');
     contentSha256 = registerOutput<String?>('contentSha256');
     contentType = registerOutput<String?>('contentType');
     createdOn = registerOutput<String>('createdOn');
     etag = registerOutput<String>('etag');
-    exports = registerOutput<Map<String, WorkerScriptExports>?>('exports', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<WorkerScriptExports>(guardedValue, (value) => WorkerScriptExports.fromMap((value as Map).cast<String, dynamic>())); });
-    files = registerOutput<Map<String, WorkerScriptFiles>?>('files', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<WorkerScriptFiles>(guardedValue, (value) => WorkerScriptFiles.fromMap((value as Map).cast<String, dynamic>())); });
+    exports = registerOutput<Map<String, WorkerScriptExports>?>(
+      'exports',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(value, WorkerScriptExports.fromMap),
+      ),
+    );
+    files = registerOutput<Map<String, WorkerScriptFiles>?>(
+      'files',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectMap(value, WorkerScriptFiles.fromMap),
+      ),
+    );
     force = registerOutput<bool?>('force');
-    handlers = registerOutput<List<String>>('handlers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    handlers = registerOutput<List<String>>(
+      'handlers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     hasAssets = registerOutput<bool>('hasAssets');
     hasModules = registerOutput<bool>('hasModules');
     keepAssets = registerOutput<bool?>('keepAssets');
-    keepBindings = registerOutput<List<String>?>('keepBindings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    keepBindings = registerOutput<List<String>?>(
+      'keepBindings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     lastDeployedFrom = registerOutput<String>('lastDeployedFrom');
-    limits = registerOutput<WorkerScriptLimits?>('limits', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptLimits.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    limits = registerOutput<WorkerScriptLimits?>(
+      'limits',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptLimits.fromMap),
+    );
     logpush = registerOutput<bool>('logpush');
     mainModule = registerOutput<String?>('mainModule');
     migrationTag = registerOutput<String>('migrationTag');
-    migrations = registerOutput<WorkerScriptMigrations?>('migrations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptMigrations.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    migrations = registerOutput<WorkerScriptMigrations?>(
+      'migrations',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptMigrations.fromMap),
+    );
     modifiedOn = registerOutput<String>('modifiedOn');
-    namedHandlers = registerOutput<List<WorkerScriptNamedHandler>>('namedHandlers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerScriptNamedHandler>(guardedValue, (value) => WorkerScriptNamedHandler.fromMap((value as Map).cast<String, dynamic>())); });
-    observability = registerOutput<WorkerScriptObservability?>('observability', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptObservability.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    packageDependencies = registerOutput<List<WorkerScriptPackageDependency>?>('packageDependencies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerScriptPackageDependency>(guardedValue, (value) => WorkerScriptPackageDependency.fromMap((value as Map).cast<String, dynamic>())); });
-    placement = registerOutput<WorkerScriptPlacement>('placement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkerScriptPlacement.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    namedHandlers = registerOutput<List<WorkerScriptNamedHandler>>(
+      'namedHandlers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerScriptNamedHandler.fromMap),
+      ),
+    );
+    observability = registerOutput<WorkerScriptObservability?>(
+      'observability',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptObservability.fromMap),
+    );
+    packageDependencies = registerOutput<List<WorkerScriptPackageDependency>?>(
+      'packageDependencies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          WorkerScriptPackageDependency.fromMap,
+        ),
+      ),
+    );
+    placement = registerOutput<WorkerScriptPlacement>(
+      'placement',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, WorkerScriptPlacement.fromMap),
+    );
     placementMode = registerOutput<String>('placementMode');
     placementStatus = registerOutput<String>('placementStatus');
     scriptName = registerOutput<String>('scriptName');
     startupTimeMs = registerOutput<int>('startupTimeMs');
-    tailConsumers = registerOutput<List<WorkerScriptTailConsumer>>('tailConsumers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkerScriptTailConsumer>(guardedValue, (value) => WorkerScriptTailConsumer.fromMap((value as Map).cast<String, dynamic>())); });
+    tailConsumers = registerOutput<List<WorkerScriptTailConsumer>>(
+      'tailConsumers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, WorkerScriptTailConsumer.fromMap),
+      ),
+    );
     usageModel = registerOutput<String>('usageModel');
   }
 }

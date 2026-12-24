@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'inbound_saml_config_args.dart';
 import 'inbound_saml_config_idp_config.dart';
 import 'inbound_saml_config_sp_config.dart';
@@ -273,20 +274,26 @@ class InboundSamlConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Human friendly display name.
   late final pulumi.Output<String> displayName;
+
   /// If this config allows users to sign in with the provider.
   late final pulumi.Output<bool?> enabled;
+
   /// SAML IdP configuration when the project acts as the relying party
   /// Structure is documented below.
   late final pulumi.Output<InboundSamlConfigIdpConfig> idpConfig;
+
   /// The name of the InboundSamlConfig resource. Must start with 'saml.' and can only have alphanumeric characters,
   /// hyphens, underscores or periods. The part after 'saml.' must also start with a lowercase letter, end with an
   /// alphanumeric character, and have at least 2 characters.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// SAML SP (Service Provider) configuration when the project acts as the relying party to receive
   /// and accept an authentication assertion issued by a SAML identity provider.
   /// Structure is documented below.
@@ -301,18 +308,26 @@ class InboundSamlConfig extends pulumi.CustomResource {
     InboundSamlConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:identityplatform/inboundSamlConfig:InboundSamlConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:identityplatform/inboundSamlConfig:InboundSamlConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     enabled = registerOutput<bool?>('enabled');
-    idpConfig = registerOutput<InboundSamlConfigIdpConfig>('idpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InboundSamlConfigIdpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    idpConfig = registerOutput<InboundSamlConfigIdpConfig>(
+      'idpConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InboundSamlConfigIdpConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    spConfig = registerOutput<InboundSamlConfigSpConfig>('spConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InboundSamlConfigSpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    spConfig = registerOutput<InboundSamlConfigSpConfig>(
+      'spConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InboundSamlConfigSpConfig.fromMap),
+    );
   }
 
   /// Gets an existing [InboundSamlConfig] resource's state with the given [name] and [id].
@@ -334,18 +349,26 @@ class InboundSamlConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:identityplatform/inboundSamlConfig:InboundSamlConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:identityplatform/inboundSamlConfig:InboundSamlConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     enabled = registerOutput<bool?>('enabled');
-    idpConfig = registerOutput<InboundSamlConfigIdpConfig>('idpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InboundSamlConfigIdpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    idpConfig = registerOutput<InboundSamlConfigIdpConfig>(
+      'idpConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InboundSamlConfigIdpConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    spConfig = registerOutput<InboundSamlConfigSpConfig>('spConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InboundSamlConfigSpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    spConfig = registerOutput<InboundSamlConfigSpConfig>(
+      'spConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InboundSamlConfigSpConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [InboundSamlConfig] resource.
@@ -360,9 +383,17 @@ class InboundSamlConfig extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     enabled = registerOutput<bool?>('enabled');
-    idpConfig = registerOutput<InboundSamlConfigIdpConfig>('idpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InboundSamlConfigIdpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    idpConfig = registerOutput<InboundSamlConfigIdpConfig>(
+      'idpConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InboundSamlConfigIdpConfig.fromMap),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    spConfig = registerOutput<InboundSamlConfigSpConfig>('spConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InboundSamlConfigSpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    spConfig = registerOutput<InboundSamlConfigSpConfig>(
+      'spConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, InboundSamlConfigSpConfig.fromMap),
+    );
   }
 }

@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SparkConfig Properties for a Big Data pool powered by Apache Spark
-class SparkConfigPropertiesResponse {
+class const SparkConfigPropertiesResponse({
   /// The type of the spark config properties file.
-  final pulumi.Input<String?>? configurationType;
+  final pulumi.Input<String?>? configurationType,
+
   /// The spark config properties.
-  final pulumi.Input<String?>? content;
+  final pulumi.Input<String?>? content,
+
   /// The filename of the spark config properties file.
-  final pulumi.Input<String?>? filename;
+  final pulumi.Input<String?>? filename,
+
   /// The last update time of the spark config properties file.
-  final pulumi.Input<String> time;
-
-  /// Creates a new [SparkConfigPropertiesResponse].
-  /// [configurationType] The type of the spark config properties file.
-  /// [content] The spark config properties.
-  /// [filename] The filename of the spark config properties file.
-  /// [time] The last update time of the spark config properties file.
-  const SparkConfigPropertiesResponse({
-    this.configurationType,
-    this.content,
-    this.filename,
-    required this.time,
-  });
-
+  required final pulumi.Input<String> time,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationType': ?configurationType,
@@ -34,12 +25,18 @@ class SparkConfigPropertiesResponse {
     };
   }
 
-  factory SparkConfigPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SparkConfigPropertiesResponse(
-      configurationType: (() { final guardedValue = map['configurationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      content: (() { final guardedValue = map['content']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filename: (() { final guardedValue = map['filename']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      time: pulumi.Input.fromValue(map['time'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationType: pulumi.decodeOptionalInput(
+        map['configurationType'],
+        pulumi.decodeString,
+      ),
+      content: pulumi.decodeOptionalInput(map['content'], pulumi.decodeString),
+      filename: pulumi.decodeOptionalInput(
+        map['filename'],
+        pulumi.decodeString,
+      ),
+      time: pulumi.decodeInput(map['time'], pulumi.decodeString),
     );
   }
 }

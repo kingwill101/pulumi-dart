@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EvaluationGoldenTurnStepUserInputEvent {
+class const EvaluationGoldenTurnStepUserInputEvent({
   /// Event name.
-  final pulumi.Input<String> event;
-
-  /// Creates a new [EvaluationGoldenTurnStepUserInputEvent].
-  /// [event] Event name.
-  const EvaluationGoldenTurnStepUserInputEvent({
-    required this.event,
-  });
-
+  required final pulumi.Input<String> event,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'event': event,
-    };
+    return <String, dynamic>{'event': event};
   }
 
-  factory EvaluationGoldenTurnStepUserInputEvent.fromMap(Map<String, dynamic> map) {
-    return EvaluationGoldenTurnStepUserInputEvent(
-      event: pulumi.Input.fromValue(map['event'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(event: pulumi.decodeInput(map['event'], pulumi.decodeString));
   }
 }

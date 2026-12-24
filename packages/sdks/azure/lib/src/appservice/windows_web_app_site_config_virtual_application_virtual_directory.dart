@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory {
+class const WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory({
   /// The physical path for the Virtual Application.
-  final pulumi.Input<String?>? physicalPath;
+  final pulumi.Input<String?>? physicalPath,
+
   /// The Virtual Path for the Virtual Application.
-  final pulumi.Input<String?>? virtualPath;
-
-  /// Creates a new [WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory].
-  /// [physicalPath] The physical path for the Virtual Application.
-  /// [virtualPath] The Virtual Path for the Virtual Application.
-  const WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory({
-    this.physicalPath,
-    this.virtualPath,
-  });
-
+  final pulumi.Input<String?>? virtualPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'physicalPath': ?physicalPath,
@@ -23,10 +16,16 @@ class WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory {
     };
   }
 
-  factory WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory.fromMap(Map<String, dynamic> map) {
-    return WindowsWebAppSiteConfigVirtualApplicationVirtualDirectory(
-      physicalPath: (() { final guardedValue = map['physicalPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      virtualPath: (() { final guardedValue = map['virtualPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      physicalPath: pulumi.decodeOptionalInput(
+        map['physicalPath'],
+        pulumi.decodeString,
+      ),
+      virtualPath: pulumi.decodeOptionalInput(
+        map['virtualPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

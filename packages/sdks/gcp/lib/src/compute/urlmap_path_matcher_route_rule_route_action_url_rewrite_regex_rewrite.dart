@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class URLMapPathMatcherRouteRuleRouteActionUrlRewriteRegexRewrite {
+class const URLMapPathMatcherRouteRuleRouteActionUrlRewriteRegexRewrite({
   /// The regular expression used to match against the URL path.
   /// It uses RE2 syntax with the following constraints:
   /// * Any single character operators are allowed.
@@ -13,20 +13,13 @@ class URLMapPathMatcherRouteRuleRouteActionUrlRewriteRegexRewrite {
   /// repetitions, ranges, and repetitions of ranges.
   /// * Ranges may only contain character ranges, digit ranges, and
   /// symbols allowed for ranges.
-  final pulumi.Input<String> pathPattern;
+  required final pulumi.Input<String> pathPattern,
+
   /// The substitution used to rewrite the parts of the URL path
   /// matched by pathPattern. May reference capture groups from
   /// pathPattern.
-  final pulumi.Input<String> pathSubstitution;
-
-  /// Creates a new [URLMapPathMatcherRouteRuleRouteActionUrlRewriteRegexRewrite].
-  /// [pathPattern] The regular expression used to match against the URL path.
-  /// [pathSubstitution] The substitution used to rewrite the parts of the URL path
-  const URLMapPathMatcherRouteRuleRouteActionUrlRewriteRegexRewrite({
-    required this.pathPattern,
-    required this.pathSubstitution,
-  });
-
+  required final pulumi.Input<String> pathSubstitution,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'pathPattern': pathPattern,
@@ -34,10 +27,13 @@ class URLMapPathMatcherRouteRuleRouteActionUrlRewriteRegexRewrite {
     };
   }
 
-  factory URLMapPathMatcherRouteRuleRouteActionUrlRewriteRegexRewrite.fromMap(Map<String, dynamic> map) {
-    return URLMapPathMatcherRouteRuleRouteActionUrlRewriteRegexRewrite(
-      pathPattern: pulumi.Input.fromValue(map['pathPattern'] as String),
-      pathSubstitution: pulumi.Input.fromValue(map['pathSubstitution'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pathPattern: pulumi.decodeInput(map['pathPattern'], pulumi.decodeString),
+      pathSubstitution: pulumi.decodeInput(
+        map['pathSubstitution'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAFDCustomDomain.
 /// {@endtemplate}
 /// {@macro pulumi_cdn_get_afdcustom_domain_args_doc}
-class GetAFDCustomDomainArgs {
+class const GetAFDCustomDomainArgs({
   /// Name of the domain under the profile which is unique globally.
-  final pulumi.Input<String> customDomainName;
+  required final pulumi.Input<String> customDomainName,
+
   /// Name of the Azure Front Door Standard or Azure Front Door Premium or CDN profile which is unique within the resource group.
-  final pulumi.Input<String> profileName;
+  required final pulumi.Input<String> profileName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAFDCustomDomainArgs].
-  /// [customDomainName] Name of the domain under the profile which is unique globally.
-  /// [profileName] Name of the Azure Front Door Standard or Azure Front Door Premium or CDN profile which is unique within the resource group.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAFDCustomDomainArgs({
-    required this.customDomainName,
-    required this.profileName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customDomainName': customDomainName,
@@ -32,11 +24,17 @@ class GetAFDCustomDomainArgs {
     };
   }
 
-  factory GetAFDCustomDomainArgs.fromMap(Map<String, dynamic> map) {
-    return GetAFDCustomDomainArgs(
-      customDomainName: pulumi.Input.fromValue(map['customDomainName'] as String),
-      profileName: pulumi.Input.fromValue(map['profileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customDomainName: pulumi.decodeInput(
+        map['customDomainName'],
+        pulumi.decodeString,
+      ),
+      profileName: pulumi.decodeInput(map['profileName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

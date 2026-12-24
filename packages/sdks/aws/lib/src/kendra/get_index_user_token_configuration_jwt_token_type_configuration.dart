@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetIndexUserTokenConfigurationJwtTokenTypeConfiguration {
+class const GetIndexUserTokenConfigurationJwtTokenTypeConfiguration({
   /// Regular expression that identifies the claim.
-  final pulumi.Input<String> claimRegex;
+  required final pulumi.Input<String> claimRegex,
+
   /// Group attribute field.
-  final pulumi.Input<String> groupAttributeField;
+  required final pulumi.Input<String> groupAttributeField,
+
   /// Issuer of the token.
-  final pulumi.Input<String> issuer;
+  required final pulumi.Input<String> issuer,
+
   /// Location of the key. Valid values are `URL` or `SECRET_MANAGER`.
-  final pulumi.Input<String> keyLocation;
+  required final pulumi.Input<String> keyLocation,
+
   /// ARN of the secret.
-  final pulumi.Input<String> secretsManagerArn;
+  required final pulumi.Input<String> secretsManagerArn,
+
   /// Signing key URL.
-  final pulumi.Input<String> url;
+  required final pulumi.Input<String> url,
+
   /// User name attribute field.
-  final pulumi.Input<String> userNameAttributeField;
-
-  /// Creates a new [GetIndexUserTokenConfigurationJwtTokenTypeConfiguration].
-  /// [claimRegex] Regular expression that identifies the claim.
-  /// [groupAttributeField] Group attribute field.
-  /// [issuer] Issuer of the token.
-  /// [keyLocation] Location of the key. Valid values are `URL` or `SECRET_MANAGER`.
-  /// [secretsManagerArn] ARN of the secret.
-  /// [url] Signing key URL.
-  /// [userNameAttributeField] User name attribute field.
-  const GetIndexUserTokenConfigurationJwtTokenTypeConfiguration({
-    required this.claimRegex,
-    required this.groupAttributeField,
-    required this.issuer,
-    required this.keyLocation,
-    required this.secretsManagerArn,
-    required this.url,
-    required this.userNameAttributeField,
-  });
-
+  required final pulumi.Input<String> userNameAttributeField,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'claimRegex': claimRegex,
@@ -48,15 +36,24 @@ class GetIndexUserTokenConfigurationJwtTokenTypeConfiguration {
     };
   }
 
-  factory GetIndexUserTokenConfigurationJwtTokenTypeConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetIndexUserTokenConfigurationJwtTokenTypeConfiguration(
-      claimRegex: pulumi.Input.fromValue(map['claimRegex'] as String),
-      groupAttributeField: pulumi.Input.fromValue(map['groupAttributeField'] as String),
-      issuer: pulumi.Input.fromValue(map['issuer'] as String),
-      keyLocation: pulumi.Input.fromValue(map['keyLocation'] as String),
-      secretsManagerArn: pulumi.Input.fromValue(map['secretsManagerArn'] as String),
-      url: pulumi.Input.fromValue(map['url'] as String),
-      userNameAttributeField: pulumi.Input.fromValue(map['userNameAttributeField'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      claimRegex: pulumi.decodeInput(map['claimRegex'], pulumi.decodeString),
+      groupAttributeField: pulumi.decodeInput(
+        map['groupAttributeField'],
+        pulumi.decodeString,
+      ),
+      issuer: pulumi.decodeInput(map['issuer'], pulumi.decodeString),
+      keyLocation: pulumi.decodeInput(map['keyLocation'], pulumi.decodeString),
+      secretsManagerArn: pulumi.decodeInput(
+        map['secretsManagerArn'],
+        pulumi.decodeString,
+      ),
+      url: pulumi.decodeInput(map['url'], pulumi.decodeString),
+      userNameAttributeField: pulumi.decodeInput(
+        map['userNameAttributeField'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobDefinitionRetryStrategyEvaluateOnExit {
+class const JobDefinitionRetryStrategyEvaluateOnExit({
   /// Action to take if all of the specified conditions are met. The values are not case sensitive. Valid values: `retry`, `exit`.
-  final pulumi.Input<String> action;
+  required final pulumi.Input<String> action,
+
   /// Glob pattern to match against the decimal representation of the exit code returned for a job.
-  final pulumi.Input<String?>? onExitCode;
+  final pulumi.Input<String?>? onExitCode,
+
   /// Glob pattern to match against the reason returned for a job.
-  final pulumi.Input<String?>? onReason;
+  final pulumi.Input<String?>? onReason,
+
   /// Glob pattern to match against the status reason returned for a job.
-  final pulumi.Input<String?>? onStatusReason;
-
-  /// Creates a new [JobDefinitionRetryStrategyEvaluateOnExit].
-  /// [action] Action to take if all of the specified conditions are met. The values are not case sensitive. Valid values: `retry`, `exit`.
-  /// [onExitCode] Glob pattern to match against the decimal representation of the exit code returned for a job.
-  /// [onReason] Glob pattern to match against the reason returned for a job.
-  /// [onStatusReason] Glob pattern to match against the status reason returned for a job.
-  const JobDefinitionRetryStrategyEvaluateOnExit({
-    required this.action,
-    this.onExitCode,
-    this.onReason,
-    this.onStatusReason,
-  });
-
+  final pulumi.Input<String?>? onStatusReason,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': action,
@@ -33,12 +24,21 @@ class JobDefinitionRetryStrategyEvaluateOnExit {
     };
   }
 
-  factory JobDefinitionRetryStrategyEvaluateOnExit.fromMap(Map<String, dynamic> map) {
-    return JobDefinitionRetryStrategyEvaluateOnExit(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      onExitCode: (() { final guardedValue = map['onExitCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      onReason: (() { final guardedValue = map['onReason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      onStatusReason: (() { final guardedValue = map['onStatusReason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      onExitCode: pulumi.decodeOptionalInput(
+        map['onExitCode'],
+        pulumi.decodeString,
+      ),
+      onReason: pulumi.decodeOptionalInput(
+        map['onReason'],
+        pulumi.decodeString,
+      ),
+      onStatusReason: pulumi.decodeOptionalInput(
+        map['onStatusReason'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

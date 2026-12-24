@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PredictionDriftMonitoringSignal {
+class const PredictionDriftMonitoringSignal({
   /// A dictionary that maps feature names to their respective data types.
-  final pulumi.Input<Map<String, dynamic>?>? featureDataTypeOverride;
+  final pulumi.Input<Map<String, dynamic>?>? featureDataTypeOverride,
+
   /// [Required] A list of metrics to calculate and their associated thresholds.
-  final pulumi.Input<List<dynamic>> metricThresholds;
+  required final pulumi.Input<List<dynamic>> metricThresholds,
+
   /// The current notification mode for this signal.
-  final pulumi.Input<List<dynamic>?>? notificationTypes;
+  final pulumi.Input<List<dynamic>?>? notificationTypes,
+
   /// [Required] The data which drift will be calculated for.
-  final pulumi.Input<dynamic> productionData;
+  required final pulumi.Input<dynamic> productionData,
+
   /// Property dictionary. Properties can be added, but not removed or altered.
-  final pulumi.Input<Map<String, String>?>? properties;
+  final pulumi.Input<Map<String, String>?>? properties,
+
   /// [Required] The data to calculate drift against.
-  final pulumi.Input<dynamic> referenceData;
+  required final pulumi.Input<dynamic> referenceData,
+
   /// Expected value is 'PredictionDrift'.
-  final pulumi.Input<String> signalType;
-
-  /// Creates a new [PredictionDriftMonitoringSignal].
-  /// [featureDataTypeOverride] A dictionary that maps feature names to their respective data types.
-  /// [metricThresholds] [Required] A list of metrics to calculate and their associated thresholds.
-  /// [notificationTypes] The current notification mode for this signal.
-  /// [productionData] [Required] The data which drift will be calculated for.
-  /// [properties] Property dictionary. Properties can be added, but not removed or altered.
-  /// [referenceData] [Required] The data to calculate drift against.
-  /// [signalType] Expected value is 'PredictionDrift'.
-  const PredictionDriftMonitoringSignal({
-    this.featureDataTypeOverride,
-    required this.metricThresholds,
-    this.notificationTypes,
-    required this.productionData,
-    this.properties,
-    required this.referenceData,
-    required this.signalType,
-  });
-
+  required final pulumi.Input<String> signalType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'featureDataTypeOverride': ?featureDataTypeOverride,
@@ -48,15 +36,30 @@ class PredictionDriftMonitoringSignal {
     };
   }
 
-  factory PredictionDriftMonitoringSignal.fromMap(Map<String, dynamic> map) {
-    return PredictionDriftMonitoringSignal(
-      featureDataTypeOverride: (() { final guardedValue = map['featureDataTypeOverride']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      metricThresholds: pulumi.Input.fromValue((map['metricThresholds'] as List).cast<dynamic>()),
-      notificationTypes: (() { final guardedValue = map['notificationTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      productionData: pulumi.Input.fromValue(map['productionData']),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      referenceData: pulumi.Input.fromValue(map['referenceData']),
-      signalType: pulumi.Input.fromValue(map['signalType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      featureDataTypeOverride: pulumi.decodeOptionalInput(
+        map['featureDataTypeOverride'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+      metricThresholds: pulumi.decodeInput(
+        map['metricThresholds'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      notificationTypes: pulumi.decodeOptionalInput(
+        map['notificationTypes'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      productionData: pulumi.decodeInput(
+        map['productionData'],
+        (value) => value,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      referenceData: pulumi.decodeInput(map['referenceData'], (value) => value),
+      signalType: pulumi.decodeInput(map['signalType'], pulumi.decodeString),
     );
   }
 }

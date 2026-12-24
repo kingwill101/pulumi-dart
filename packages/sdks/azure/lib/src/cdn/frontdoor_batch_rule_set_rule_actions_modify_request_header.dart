@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FrontdoorBatchRuleSetRuleActionsModifyRequestHeader {
+class const FrontdoorBatchRuleSetRuleActionsModifyRequestHeader({
   /// The name of the header to modify.
-  final pulumi.Input<String> headerName;
+  required final pulumi.Input<String> headerName,
+
   /// The value to append or overwrite.
   ///
   /// &gt; **Note:** `headerValue` is required when `operator` is set to `Append` or `Overwrite`, and must not be set when `operator` is set to `Delete`.
-  final pulumi.Input<String?>? headerValue;
+  final pulumi.Input<String?>? headerValue,
+
   /// The action to take on `headerName`. Possible values are `Append`, `Overwrite`, and `Delete`.
-  final pulumi.Input<String> operator;
-
-  /// Creates a new [FrontdoorBatchRuleSetRuleActionsModifyRequestHeader].
-  /// [headerName] The name of the header to modify.
-  /// [headerValue] The value to append or overwrite.
-  /// [operator] The action to take on `headerName`. Possible values are `Append`, `Overwrite`, and `Delete`.
-  const FrontdoorBatchRuleSetRuleActionsModifyRequestHeader({
-    required this.headerName,
-    this.headerValue,
-    required this.operator,
-  });
-
+  required final pulumi.Input<String> operator,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headerName': headerName,
@@ -30,11 +22,14 @@ class FrontdoorBatchRuleSetRuleActionsModifyRequestHeader {
     };
   }
 
-  factory FrontdoorBatchRuleSetRuleActionsModifyRequestHeader.fromMap(Map<String, dynamic> map) {
-    return FrontdoorBatchRuleSetRuleActionsModifyRequestHeader(
-      headerName: pulumi.Input.fromValue(map['headerName'] as String),
-      headerValue: (() { final guardedValue = map['headerValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headerName: pulumi.decodeInput(map['headerName'], pulumi.decodeString),
+      headerValue: pulumi.decodeOptionalInput(
+        map['headerValue'],
+        pulumi.decodeString,
+      ),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
     );
   }
 }

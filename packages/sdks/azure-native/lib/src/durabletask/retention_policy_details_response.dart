@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of a retention policy
-class RetentionPolicyDetailsResponse {
+class const RetentionPolicyDetailsResponse({
   /// The orchestration state to which this policy applies. If omitted, the policy applies to all purgeable orchestration states.
-  final pulumi.Input<String?>? orchestrationState;
+  final pulumi.Input<String?>? orchestrationState,
+
   /// The retention period in days after which the orchestration will be purged automatically
-  final pulumi.Input<int> retentionPeriodInDays;
-
-  /// Creates a new [RetentionPolicyDetailsResponse].
-  /// [orchestrationState] The orchestration state to which this policy applies. If omitted, the policy applies to all purgeable orchestration states.
-  /// [retentionPeriodInDays] The retention period in days after which the orchestration will be purged automatically
-  const RetentionPolicyDetailsResponse({
-    this.orchestrationState,
-    required this.retentionPeriodInDays,
-  });
-
+  required final pulumi.Input<int> retentionPeriodInDays,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'orchestrationState': ?orchestrationState,
@@ -24,10 +17,16 @@ class RetentionPolicyDetailsResponse {
     };
   }
 
-  factory RetentionPolicyDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return RetentionPolicyDetailsResponse(
-      orchestrationState: (() { final guardedValue = map['orchestrationState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      retentionPeriodInDays: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['retentionPeriodInDays'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      orchestrationState: pulumi.decodeOptionalInput(
+        map['orchestrationState'],
+        pulumi.decodeString,
+      ),
+      retentionPeriodInDays: pulumi.decodeInput(
+        map['retentionPeriodInDays'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

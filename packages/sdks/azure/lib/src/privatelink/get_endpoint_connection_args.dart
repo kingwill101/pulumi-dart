@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEndpointConnection.
 /// {@endtemplate}
 /// {@macro pulumi_privatelink_get_endpoint_connection_get_endpoint_connection_args_doc}
-class GetEndpointConnectionArgs {
+class const GetEndpointConnectionArgs({
   /// Specifies the Name of the private endpoint.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Specifies the Name of the Resource Group within which the private endpoint exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetEndpointConnectionArgs].
-  /// [name] Specifies the Name of the private endpoint.
-  /// [resourceGroupName] Specifies the Name of the Resource Group within which the private endpoint exists.
-  const GetEndpointConnectionArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetEndpointConnectionArgs {
     };
   }
 
-  factory GetEndpointConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetEndpointConnectionArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

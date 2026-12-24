@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Data source used when creating the volume.
-class SourceCreationData {
+class const SourceCreationData({
   /// This enumerates the possible sources of a volume creation.
-  final pulumi.Input<dynamic>? createSource;
+  final pulumi.Input<dynamic>? createSource,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final pulumi.Input<String?>? sourceId;
-
-  /// Creates a new [SourceCreationData].
-  /// [createSource] This enumerates the possible sources of a volume creation.
-  /// [sourceId] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  const SourceCreationData({
-    this.createSource,
-    this.sourceId,
-  });
-
+  final pulumi.Input<String?>? sourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createSource': ?createSource,
@@ -24,10 +17,16 @@ class SourceCreationData {
     };
   }
 
-  factory SourceCreationData.fromMap(Map<String, dynamic> map) {
-    return SourceCreationData(
-      createSource: (() { final guardedValue = map['createSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      sourceId: (() { final guardedValue = map['sourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createSource: pulumi.decodeOptionalInput(
+        map['createSource'],
+        (value) => value,
+      ),
+      sourceId: pulumi.decodeOptionalInput(
+        map['sourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

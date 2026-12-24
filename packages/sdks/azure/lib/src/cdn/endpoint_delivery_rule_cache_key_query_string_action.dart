@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EndpointDeliveryRuleCacheKeyQueryStringAction {
+class const EndpointDeliveryRuleCacheKeyQueryStringAction({
   /// The behavior of the cache key for query strings. Valid values are `Exclude`, `ExcludeAll`, `Include` and `IncludeAll`.
-  final pulumi.Input<String> behavior;
+  required final pulumi.Input<String> behavior,
+
   /// Comma separated list of parameter values.
-  final pulumi.Input<String?>? parameters;
-
-  /// Creates a new [EndpointDeliveryRuleCacheKeyQueryStringAction].
-  /// [behavior] The behavior of the cache key for query strings. Valid values are `Exclude`, `ExcludeAll`, `Include` and `IncludeAll`.
-  /// [parameters] Comma separated list of parameter values.
-  const EndpointDeliveryRuleCacheKeyQueryStringAction({
-    required this.behavior,
-    this.parameters,
-  });
-
+  final pulumi.Input<String?>? parameters,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'behavior': behavior,
-      'parameters': ?parameters,
-    };
+    return <String, dynamic>{'behavior': behavior, 'parameters': ?parameters};
   }
 
-  factory EndpointDeliveryRuleCacheKeyQueryStringAction.fromMap(Map<String, dynamic> map) {
-    return EndpointDeliveryRuleCacheKeyQueryStringAction(
-      behavior: pulumi.Input.fromValue(map['behavior'] as String),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      behavior: pulumi.decodeInput(map['behavior'], pulumi.decodeString),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

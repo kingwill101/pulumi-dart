@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Node Affinity: the configuration of desired nodes onto which this Instance could be scheduled. Based on https://cloud.google.com/compute/docs/reference/rest/v1/instances/setScheduling
-class SchedulingNodeAffinityResponse {
+class const SchedulingNodeAffinityResponse({
   /// The label key of Node resource to reference.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// The operator to use for the node resources specified in the `values` parameter.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// Corresponds to the label values of Node resource.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [SchedulingNodeAffinityResponse].
-  /// [key] The label key of Node resource to reference.
-  /// [operator] The operator to use for the node resources specified in the `values` parameter.
-  /// [values] Corresponds to the label values of Node resource.
-  const SchedulingNodeAffinityResponse({
-    required this.key,
-    required this.operator,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': key,
@@ -29,11 +21,14 @@ class SchedulingNodeAffinityResponse {
     };
   }
 
-  factory SchedulingNodeAffinityResponse.fromMap(Map<String, dynamic> map) {
-    return SchedulingNodeAffinityResponse(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

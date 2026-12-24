@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum SSEType implements pulumi.PulumiEnum<String> {
+enum SSEType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("none"),
   sseEbs("sse-ebs"),
   sseKms("sse-kms");
 
-  const SSEType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SSEType fromValue(String value) {
-    for (final item in SSEType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SSEType value: $value');
-  }
+  static SSEType fromValue(String value) => switch (value) {
+    "none" => .none,
+    "sse-ebs" => .sseEbs,
+    "sse-kms" => .sseKms,
+    _ => throw ArgumentError('Unknown SSEType value: $value'),
+  };
 }

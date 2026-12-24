@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum ResourceRecordSetFailover implements pulumi.PulumiEnum<String> {
+enum ResourceRecordSetFailover(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   pRIMARY("PRIMARY"),
   sECONDARY("SECONDARY");
 
-  const ResourceRecordSetFailover(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ResourceRecordSetFailover fromValue(String value) {
-    for (final item in ResourceRecordSetFailover.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ResourceRecordSetFailover value: $value');
-  }
+  static ResourceRecordSetFailover fromValue(String value) => switch (value) {
+    "PRIMARY" => .pRIMARY,
+    "SECONDARY" => .sECONDARY,
+    _ => throw ArgumentError('Unknown ResourceRecordSetFailover value: $value'),
+  };
 }

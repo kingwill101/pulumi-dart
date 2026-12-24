@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_request_payment_configuration_v2_args.dart';
 import 'bucket_request_payment_configuration_v2_state.dart';
 
@@ -142,10 +143,13 @@ import 'bucket_request_payment_configuration_v2_state.dart';
 class BucketRequestPaymentConfigurationV2 extends pulumi.CustomResource {
   /// Name of the bucket.
   late final pulumi.Output<String> bucket;
+
   /// Account ID of the expected bucket owner.
   late final pulumi.Output<String?> expectedBucketOwner;
+
   /// Who pays for the download and request fees. Valid values: `BucketOwner`, `Requester`.
   late final pulumi.Output<String> payer;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -158,11 +162,11 @@ class BucketRequestPaymentConfigurationV2 extends pulumi.CustomResource {
     BucketRequestPaymentConfigurationV2Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketRequestPaymentConfigurationV2:BucketRequestPaymentConfigurationV2',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3/bucketRequestPaymentConfigurationV2:BucketRequestPaymentConfigurationV2',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     bucket = registerOutput<String>('bucket');
     expectedBucketOwner = registerOutput<String?>('expectedBucketOwner');
     payer = registerOutput<String>('payer');
@@ -188,11 +192,11 @@ class BucketRequestPaymentConfigurationV2 extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketRequestPaymentConfigurationV2:BucketRequestPaymentConfigurationV2',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/bucketRequestPaymentConfigurationV2:BucketRequestPaymentConfigurationV2',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
     expectedBucketOwner = registerOutput<String?>('expectedBucketOwner');
     payer = registerOutput<String>('payer');

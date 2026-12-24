@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTable.
 /// {@endtemplate}
 /// {@macro pulumi_bigtableadmin_v2_get_table_args_doc}
-class GetTableArgs {
-  final pulumi.Input<String> instanceId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> tableId;
-  final pulumi.Input<String?>? view;
-
-  /// Creates a new [GetTableArgs].
-  /// [instanceId] Required.
-  /// [project] Optional.
-  /// [tableId] Required.
-  /// [view] Optional.
-  const GetTableArgs({
-    required this.instanceId,
-    this.project,
-    required this.tableId,
-    this.view,
-  });
-
+class const GetTableArgs({
+  required final pulumi.Input<String> instanceId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> tableId,
+  final pulumi.Input<String?>? view,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceId': instanceId,
@@ -33,12 +21,12 @@ class GetTableArgs {
     };
   }
 
-  factory GetTableArgs.fromMap(Map<String, dynamic> map) {
-    return GetTableArgs(
-      instanceId: pulumi.Input.fromValue(map['instanceId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tableId: pulumi.Input.fromValue(map['tableId'] as String),
-      view: (() { final guardedValue = map['view']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceId: pulumi.decodeInput(map['instanceId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      tableId: pulumi.decodeInput(map['tableId'], pulumi.decodeString),
+      view: pulumi.decodeOptionalInput(map['view'], pulumi.decodeString),
     );
   }
 }

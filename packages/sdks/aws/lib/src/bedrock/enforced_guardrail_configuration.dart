@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'enforced_guardrail_configuration_args.dart';
 import 'enforced_guardrail_configuration_model_enforcement.dart';
 import 'enforced_guardrail_configuration_selective_content_guarding.dart';
@@ -845,22 +846,33 @@ import 'enforced_guardrail_configuration_state.dart';
 class EnforcedGuardrailConfiguration extends pulumi.CustomResource {
   /// Unique ID for the account enforced configuration.
   late final pulumi.Output<String> configId;
+
   /// Guardrail ARN.
   late final pulumi.Output<String> guardrailArn;
+
   /// Unique ID of the guardrail.
   late final pulumi.Output<String> guardrailId;
+
   /// Numerical guardrail version. Must be a published version number (e.g., `1`, `2`). `DRAFT` is not supported.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> guardrailVersion;
+
   /// Model-specific information for the enforced guardrail configuration. If not present, the configuration is enforced on all models. See `modelEnforcement` Block below.
-  late final pulumi.Output<EnforcedGuardrailConfigurationModelEnforcement?> modelEnforcement;
+  late final pulumi.Output<EnforcedGuardrailConfigurationModelEnforcement?>
+  modelEnforcement;
+
   /// Configuration owner type. Value: `ACCOUNT`.
   late final pulumi.Output<String> owner;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Selective content guarding controls for enforced guardrails. See `selectiveContentGuarding` Block below.
-  late final pulumi.Output<EnforcedGuardrailConfigurationSelectiveContentGuarding?> selectiveContentGuarding;
+  late final pulumi.Output<
+    EnforcedGuardrailConfigurationSelectiveContentGuarding?
+  >
+  selectiveContentGuarding;
 
   /// Creates a new [EnforcedGuardrailConfiguration].
   /// [name] The Pulumi resource name.
@@ -871,19 +883,33 @@ class EnforcedGuardrailConfiguration extends pulumi.CustomResource {
     EnforcedGuardrailConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/enforcedGuardrailConfiguration:EnforcedGuardrailConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:bedrock/enforcedGuardrailConfiguration:EnforcedGuardrailConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     configId = registerOutput<String>('configId');
     guardrailArn = registerOutput<String>('guardrailArn');
     guardrailId = registerOutput<String>('guardrailId');
     guardrailVersion = registerOutput<String>('guardrailVersion');
-    modelEnforcement = registerOutput<EnforcedGuardrailConfigurationModelEnforcement?>('modelEnforcement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnforcedGuardrailConfigurationModelEnforcement.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    modelEnforcement =
+        registerOutput<EnforcedGuardrailConfigurationModelEnforcement?>(
+          'modelEnforcement',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EnforcedGuardrailConfigurationModelEnforcement.fromMap,
+          ),
+        );
     owner = registerOutput<String>('owner');
     region = registerOutput<String>('region');
-    selectiveContentGuarding = registerOutput<EnforcedGuardrailConfigurationSelectiveContentGuarding?>('selectiveContentGuarding', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnforcedGuardrailConfigurationSelectiveContentGuarding.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    selectiveContentGuarding =
+        registerOutput<EnforcedGuardrailConfigurationSelectiveContentGuarding?>(
+          'selectiveContentGuarding',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EnforcedGuardrailConfigurationSelectiveContentGuarding.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [EnforcedGuardrailConfiguration] resource's state with the given [name] and [id].
@@ -905,19 +931,33 @@ class EnforcedGuardrailConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:bedrock/enforcedGuardrailConfiguration:EnforcedGuardrailConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:bedrock/enforcedGuardrailConfiguration:EnforcedGuardrailConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     configId = registerOutput<String>('configId');
     guardrailArn = registerOutput<String>('guardrailArn');
     guardrailId = registerOutput<String>('guardrailId');
     guardrailVersion = registerOutput<String>('guardrailVersion');
-    modelEnforcement = registerOutput<EnforcedGuardrailConfigurationModelEnforcement?>('modelEnforcement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnforcedGuardrailConfigurationModelEnforcement.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    modelEnforcement =
+        registerOutput<EnforcedGuardrailConfigurationModelEnforcement?>(
+          'modelEnforcement',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EnforcedGuardrailConfigurationModelEnforcement.fromMap,
+          ),
+        );
     owner = registerOutput<String>('owner');
     region = registerOutput<String>('region');
-    selectiveContentGuarding = registerOutput<EnforcedGuardrailConfigurationSelectiveContentGuarding?>('selectiveContentGuarding', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnforcedGuardrailConfigurationSelectiveContentGuarding.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    selectiveContentGuarding =
+        registerOutput<EnforcedGuardrailConfigurationSelectiveContentGuarding?>(
+          'selectiveContentGuarding',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EnforcedGuardrailConfigurationSelectiveContentGuarding.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [EnforcedGuardrailConfiguration] resource.
@@ -933,9 +973,23 @@ class EnforcedGuardrailConfiguration extends pulumi.CustomResource {
     guardrailArn = registerOutput<String>('guardrailArn');
     guardrailId = registerOutput<String>('guardrailId');
     guardrailVersion = registerOutput<String>('guardrailVersion');
-    modelEnforcement = registerOutput<EnforcedGuardrailConfigurationModelEnforcement?>('modelEnforcement', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnforcedGuardrailConfigurationModelEnforcement.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    modelEnforcement =
+        registerOutput<EnforcedGuardrailConfigurationModelEnforcement?>(
+          'modelEnforcement',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EnforcedGuardrailConfigurationModelEnforcement.fromMap,
+          ),
+        );
     owner = registerOutput<String>('owner');
     region = registerOutput<String>('region');
-    selectiveContentGuarding = registerOutput<EnforcedGuardrailConfigurationSelectiveContentGuarding?>('selectiveContentGuarding', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnforcedGuardrailConfigurationSelectiveContentGuarding.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    selectiveContentGuarding =
+        registerOutput<EnforcedGuardrailConfigurationSelectiveContentGuarding?>(
+          'selectiveContentGuarding',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EnforcedGuardrailConfigurationSelectiveContentGuarding.fromMap,
+          ),
+        );
   }
 }

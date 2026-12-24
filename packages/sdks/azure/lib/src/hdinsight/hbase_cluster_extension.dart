@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HBaseClusterExtension {
+class const HBaseClusterExtension({
   /// The workspace ID of the log analytics extension.
-  final pulumi.Input<String> logAnalyticsWorkspaceId;
+  required final pulumi.Input<String> logAnalyticsWorkspaceId,
+
   /// The workspace key of the log analytics extension.
-  final pulumi.Input<String> primaryKey;
-
-  /// Creates a new [HBaseClusterExtension].
-  /// [logAnalyticsWorkspaceId] The workspace ID of the log analytics extension.
-  /// [primaryKey] The workspace key of the log analytics extension.
-  const HBaseClusterExtension({
-    required this.logAnalyticsWorkspaceId,
-    required this.primaryKey,
-  });
-
+  required final pulumi.Input<String> primaryKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'logAnalyticsWorkspaceId': logAnalyticsWorkspaceId,
@@ -23,10 +16,13 @@ class HBaseClusterExtension {
     };
   }
 
-  factory HBaseClusterExtension.fromMap(Map<String, dynamic> map) {
-    return HBaseClusterExtension(
-      logAnalyticsWorkspaceId: pulumi.Input.fromValue(map['logAnalyticsWorkspaceId'] as String),
-      primaryKey: pulumi.Input.fromValue(map['primaryKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      logAnalyticsWorkspaceId: pulumi.decodeInput(
+        map['logAnalyticsWorkspaceId'],
+        pulumi.decodeString,
+      ),
+      primaryKey: pulumi.decodeInput(map['primaryKey'], pulumi.decodeString),
     );
   }
 }

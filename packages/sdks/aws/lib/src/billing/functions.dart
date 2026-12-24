@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_views_args.dart';
 import 'get_views_result.dart';
 
@@ -207,9 +208,11 @@ pulumi.Output<GetViewsResult> getViewsOutput(
   GetViewsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:billing/getViews:getViews',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetViewsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:billing/getViews:getViews',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetViewsResult.fromMap);
 }

@@ -1,39 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_devices_interface_source_vhost_user_chardev_file_sec_label.dart';
 
-class DomainDevicesInterfaceSourceVhostUserChardevFile {
+class const DomainDevicesInterfaceSourceVhostUserChardevFile({
   /// Specifies if data should be appended to the file used as a source.
-  final pulumi.Input<String?>? append;
+  final pulumi.Input<String?>? append,
+
   /// Sets the file path for the RNG source in the EGD backend.
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// Configures security label settings for the file source in the EGD backend.
-  final pulumi.Input<List<DomainDevicesInterfaceSourceVhostUserChardevFileSecLabel>?>? secLabels;
-
-  /// Creates a new [DomainDevicesInterfaceSourceVhostUserChardevFile].
-  /// [append] Specifies if data should be appended to the file used as a source.
-  /// [path] Sets the file path for the RNG source in the EGD backend.
-  /// [secLabels] Configures security label settings for the file source in the EGD backend.
-  const DomainDevicesInterfaceSourceVhostUserChardevFile({
-    this.append,
-    required this.path,
-    this.secLabels,
-  });
-
+  final pulumi.Input<
+    List<DomainDevicesInterfaceSourceVhostUserChardevFileSecLabel>?
+  >?
+  secLabels,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'append': ?append,
       'path': path,
-      'secLabels': ?pulumi.Input.mapOptionalInputValue<List<DomainDevicesInterfaceSourceVhostUserChardevFileSecLabel>, List<Map<String, dynamic>>>(secLabels, (value) => pulumi.Input.encodeList<DomainDevicesInterfaceSourceVhostUserChardevFileSecLabel, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'secLabels':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<DomainDevicesInterfaceSourceVhostUserChardevFileSecLabel>,
+            List<Map<String, dynamic>>
+          >(
+            secLabels,
+            (value) =>
+                pulumi.Input.encodeList<
+                  DomainDevicesInterfaceSourceVhostUserChardevFileSecLabel,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory DomainDevicesInterfaceSourceVhostUserChardevFile.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesInterfaceSourceVhostUserChardevFile(
-      append: (() { final guardedValue = map['append']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      path: pulumi.Input.fromValue(map['path'] as String),
-      secLabels: (() { final guardedValue = map['secLabels']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DomainDevicesInterfaceSourceVhostUserChardevFileSecLabel>(guardedValue, (value) => DomainDevicesInterfaceSourceVhostUserChardevFileSecLabel.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      append: pulumi.decodeOptionalInput(map['append'], pulumi.decodeString),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      secLabels: pulumi.decodeOptionalInput(
+        map['secLabels'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          DomainDevicesInterfaceSourceVhostUserChardevFileSecLabel.fromMap,
+        ),
+      ),
     );
   }
 }

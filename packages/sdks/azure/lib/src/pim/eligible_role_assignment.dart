@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'eligible_role_assignment_args.dart';
 import 'eligible_role_assignment_schedule.dart';
 import 'eligible_role_assignment_state.dart';
@@ -636,22 +637,30 @@ import 'eligible_role_assignment_ticket.dart';
 class EligibleRoleAssignment extends pulumi.CustomResource {
   /// The condition that limits the resources that the role can be assigned to. See the [official conditions documentation](https://learn.microsoft.com/en-us/azure/role-based-access-control/conditions-overview#what-are-role-assignment-conditions) for details. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> condition;
+
   /// The version of the condition. Supported values include `2.0`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** `conditionVersion` is required when specifying `condition` and vice versa.
   late final pulumi.Output<String?> conditionVersion;
+
   /// The justification of the role assignment. Changing this forces a new resource to be created.
   late final pulumi.Output<String> justification;
+
   /// Object ID of the principal for this eligible role assignment. Changing this forces a new resource to be created.
   late final pulumi.Output<String> principalId;
+
   /// Type of principal to which the role will be assigned.
   late final pulumi.Output<String> principalType;
+
   /// The role definition ID for this eligible role assignment. Changing this forces a new resource to be created.
   late final pulumi.Output<String> roleDefinitionId;
+
   /// A `schedule` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<EligibleRoleAssignmentSchedule> schedule;
+
   /// The scope for this eligible role assignment, should be a valid resource ID. Changing this forces a new resource to be created.
   late final pulumi.Output<String> scope;
+
   /// A `ticket` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<EligibleRoleAssignmentTicket> ticket;
 
@@ -664,20 +673,32 @@ class EligibleRoleAssignment extends pulumi.CustomResource {
     EligibleRoleAssignmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:pim/eligibleRoleAssignment:EligibleRoleAssignment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:pim/eligibleRoleAssignment:EligibleRoleAssignment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     condition = registerOutput<String?>('condition');
     conditionVersion = registerOutput<String?>('conditionVersion');
     justification = registerOutput<String>('justification');
     principalId = registerOutput<String>('principalId');
     principalType = registerOutput<String>('principalType');
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
-    schedule = registerOutput<EligibleRoleAssignmentSchedule>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EligibleRoleAssignmentSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedule = registerOutput<EligibleRoleAssignmentSchedule>(
+      'schedule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EligibleRoleAssignmentSchedule.fromMap,
+      ),
+    );
     scope = registerOutput<String>('scope');
-    ticket = registerOutput<EligibleRoleAssignmentTicket>('ticket', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EligibleRoleAssignmentTicket.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ticket = registerOutput<EligibleRoleAssignmentTicket>(
+      'ticket',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EligibleRoleAssignmentTicket.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [EligibleRoleAssignment] resource's state with the given [name] and [id].
@@ -699,20 +720,32 @@ class EligibleRoleAssignment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:pim/eligibleRoleAssignment:EligibleRoleAssignment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:pim/eligibleRoleAssignment:EligibleRoleAssignment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     condition = registerOutput<String?>('condition');
     conditionVersion = registerOutput<String?>('conditionVersion');
     justification = registerOutput<String>('justification');
     principalId = registerOutput<String>('principalId');
     principalType = registerOutput<String>('principalType');
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
-    schedule = registerOutput<EligibleRoleAssignmentSchedule>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EligibleRoleAssignmentSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedule = registerOutput<EligibleRoleAssignmentSchedule>(
+      'schedule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EligibleRoleAssignmentSchedule.fromMap,
+      ),
+    );
     scope = registerOutput<String>('scope');
-    ticket = registerOutput<EligibleRoleAssignmentTicket>('ticket', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EligibleRoleAssignmentTicket.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ticket = registerOutput<EligibleRoleAssignmentTicket>(
+      'ticket',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EligibleRoleAssignmentTicket.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [EligibleRoleAssignment] resource.
@@ -730,8 +763,20 @@ class EligibleRoleAssignment extends pulumi.CustomResource {
     principalId = registerOutput<String>('principalId');
     principalType = registerOutput<String>('principalType');
     roleDefinitionId = registerOutput<String>('roleDefinitionId');
-    schedule = registerOutput<EligibleRoleAssignmentSchedule>('schedule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EligibleRoleAssignmentSchedule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schedule = registerOutput<EligibleRoleAssignmentSchedule>(
+      'schedule',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EligibleRoleAssignmentSchedule.fromMap,
+      ),
+    );
     scope = registerOutput<String>('scope');
-    ticket = registerOutput<EligibleRoleAssignmentTicket>('ticket', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EligibleRoleAssignmentTicket.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ticket = registerOutput<EligibleRoleAssignmentTicket>(
+      'ticket',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EligibleRoleAssignmentTicket.fromMap,
+      ),
+    );
   }
 }

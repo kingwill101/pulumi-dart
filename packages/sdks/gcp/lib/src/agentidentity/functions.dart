@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_auth_provider_iam_policy_args.dart';
 import 'get_auth_provider_iam_policy_result.dart';
 
@@ -139,9 +140,11 @@ pulumi.Output<GetAuthProviderIamPolicyResult> getAuthProviderIamPolicyOutput(
   GetAuthProviderIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:agentidentity/getAuthProviderIamPolicy:getAuthProviderIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAuthProviderIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:agentidentity/getAuthProviderIamPolicy:getAuthProviderIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAuthProviderIamPolicyResult.fromMap);
 }

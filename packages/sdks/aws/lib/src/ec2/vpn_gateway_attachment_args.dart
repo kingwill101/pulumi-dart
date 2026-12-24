@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VpnGatewayAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_vpn_gateway_attachment_vpn_gateway_attachment_args_doc}
-class VpnGatewayAttachmentArgs {
+class const VpnGatewayAttachmentArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the VPC.
-  final pulumi.Input<String> vpcId;
+  required final pulumi.Input<String> vpcId,
+
   /// ID of the Virtual Private Gateway.
-  final pulumi.Input<String> vpnGatewayId;
-
-  /// Creates a new [VpnGatewayAttachmentArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [vpcId] ID of the VPC.
-  /// [vpnGatewayId] ID of the Virtual Private Gateway.
-  const VpnGatewayAttachmentArgs({
-    this.region,
-    required this.vpcId,
-    required this.vpnGatewayId,
-  });
-
+  required final pulumi.Input<String> vpnGatewayId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -32,11 +24,14 @@ class VpnGatewayAttachmentArgs {
     };
   }
 
-  factory VpnGatewayAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return VpnGatewayAttachmentArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcId: pulumi.Input.fromValue(map['vpcId'] as String),
-      vpnGatewayId: pulumi.Input.fromValue(map['vpnGatewayId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      vpcId: pulumi.decodeInput(map['vpcId'], pulumi.decodeString),
+      vpnGatewayId: pulumi.decodeInput(
+        map['vpnGatewayId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

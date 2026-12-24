@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Data type to show in view.
-enum PivotTypeType implements pulumi.PulumiEnum<String> {
+enum PivotTypeType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDimension("Dimension"),
   valueTagKey("TagKey");
 
-  const PivotTypeType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PivotTypeType fromValue(String value) {
-    for (final item in PivotTypeType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PivotTypeType value: $value');
-  }
+  static PivotTypeType fromValue(String value) => switch (value) {
+    "Dimension" => .valueDimension,
+    "TagKey" => .valueTagKey,
+    _ => throw ArgumentError('Unknown PivotTypeType value: $value'),
+  };
 }

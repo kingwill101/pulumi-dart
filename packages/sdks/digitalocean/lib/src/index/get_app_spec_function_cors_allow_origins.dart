@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAppSpecFunctionCorsAllowOrigins {
+class const GetAppSpecFunctionCorsAllowOrigins({
   /// The `Access-Control-Allow-Origin` header will be set to the client's origin only if the client's origin exactly matches the value you provide.
-  final pulumi.Input<String?>? exact;
+  final pulumi.Input<String?>? exact,
+
   /// The `Access-Control-Allow-Origin` header will be set to the client's origin if the beginning of the client's origin matches the value you provide.
-  final pulumi.Input<String?>? prefix;
+  final pulumi.Input<String?>? prefix,
+
   /// The `Access-Control-Allow-Origin` header will be set to the client's origin if the client’s origin matches the regex you provide, in [RE2 style syntax](https://github.com/google/re2/wiki/Syntax).
-  final pulumi.Input<String?>? regex;
-
-  /// Creates a new [GetAppSpecFunctionCorsAllowOrigins].
-  /// [exact] The `Access-Control-Allow-Origin` header will be set to the client's origin only if the client's origin exactly matches the value you provide.
-  /// [prefix] The `Access-Control-Allow-Origin` header will be set to the client's origin if the beginning of the client's origin matches the value you provide.
-  /// [regex] The `Access-Control-Allow-Origin` header will be set to the client's origin if the client’s origin matches the regex you provide, in [RE2 style syntax](https://github.com/google/re2/wiki/Syntax).
-  const GetAppSpecFunctionCorsAllowOrigins({
-    this.exact,
-    this.prefix,
-    this.regex,
-  });
-
+  final pulumi.Input<String?>? regex,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'exact': ?exact,
@@ -28,11 +20,11 @@ class GetAppSpecFunctionCorsAllowOrigins {
     };
   }
 
-  factory GetAppSpecFunctionCorsAllowOrigins.fromMap(Map<String, dynamic> map) {
-    return GetAppSpecFunctionCorsAllowOrigins(
-      exact: (() { final guardedValue = map['exact']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      regex: (() { final guardedValue = map['regex']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exact: pulumi.decodeOptionalInput(map['exact'], pulumi.decodeString),
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeString),
+      regex: pulumi.decodeOptionalInput(map['regex'], pulumi.decodeString),
     );
   }
 }

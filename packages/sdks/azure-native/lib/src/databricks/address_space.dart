@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AddressSpace contains an array of IP address ranges that can be used by subnets of the virtual network.
-class AddressSpace {
+class const AddressSpace({
   /// A list of address blocks reserved for this virtual network in CIDR notation.
-  final pulumi.Input<List<String>?>? addressPrefixes;
-
-  /// Creates a new [AddressSpace].
-  /// [addressPrefixes] A list of address blocks reserved for this virtual network in CIDR notation.
-  const AddressSpace({
-    this.addressPrefixes,
-  });
-
+  final pulumi.Input<List<String>?>? addressPrefixes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'addressPrefixes': ?addressPrefixes,
-    };
+    return <String, dynamic>{'addressPrefixes': ?addressPrefixes};
   }
 
-  factory AddressSpace.fromMap(Map<String, dynamic> map) {
-    return AddressSpace(
-      addressPrefixes: (() { final guardedValue = map['addressPrefixes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefixes: pulumi.decodeOptionalInput(
+        map['addressPrefixes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

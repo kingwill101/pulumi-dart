@@ -1,52 +1,44 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'aws_macie2_job_summary_properties.dart';
 
 /// Definition of Macie2JobSummary
-class Macie2JobSummaryProperties {
+class const Macie2JobSummaryProperties({
   /// Amazon Resource Name (ARN)
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// AWS Account ID
-  final pulumi.Input<String?>? awsAccountId;
+  final pulumi.Input<String?>? awsAccountId,
+
   /// AWS Properties
-  final pulumi.Input<AwsMacie2JobSummaryProperties?>? awsProperties;
+  final pulumi.Input<AwsMacie2JobSummaryProperties?>? awsProperties,
+
   /// AWS Region
-  final pulumi.Input<String?>? awsRegion;
+  final pulumi.Input<String?>? awsRegion,
+
   /// AWS Source Schema
-  final pulumi.Input<String?>? awsSourceSchema;
+  final pulumi.Input<String?>? awsSourceSchema,
+
   /// AWS Tags
-  final pulumi.Input<Map<String, String>?>? awsTags;
+  final pulumi.Input<Map<String, String>?>? awsTags,
+
   /// Public Cloud Connectors Resource ID
-  final pulumi.Input<String?>? publicCloudConnectorsResourceId;
+  final pulumi.Input<String?>? publicCloudConnectorsResourceId,
+
   /// Public Cloud Resource Name
-  final pulumi.Input<String?>? publicCloudResourceName;
-
-  /// Creates a new [Macie2JobSummaryProperties].
-  /// [arn] Amazon Resource Name (ARN)
-  /// [awsAccountId] AWS Account ID
-  /// [awsProperties] AWS Properties
-  /// [awsRegion] AWS Region
-  /// [awsSourceSchema] AWS Source Schema
-  /// [awsTags] AWS Tags
-  /// [publicCloudConnectorsResourceId] Public Cloud Connectors Resource ID
-  /// [publicCloudResourceName] Public Cloud Resource Name
-  const Macie2JobSummaryProperties({
-    this.arn,
-    this.awsAccountId,
-    this.awsProperties,
-    this.awsRegion,
-    this.awsSourceSchema,
-    this.awsTags,
-    this.publicCloudConnectorsResourceId,
-    this.publicCloudResourceName,
-  });
-
+  final pulumi.Input<String?>? publicCloudResourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
       'awsAccountId': ?awsAccountId,
-      'awsProperties': ?pulumi.Input.mapOptionalInputValue<AwsMacie2JobSummaryProperties, Map<String, dynamic>>(awsProperties, (value) => value.toMap()),
+      'awsProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            AwsMacie2JobSummaryProperties,
+            Map<String, dynamic>
+          >(awsProperties, (value) => value.toMap()),
       'awsRegion': ?awsRegion,
       'awsSourceSchema': ?awsSourceSchema,
       'awsTags': ?awsTags,
@@ -55,16 +47,37 @@ class Macie2JobSummaryProperties {
     };
   }
 
-  factory Macie2JobSummaryProperties.fromMap(Map<String, dynamic> map) {
-    return Macie2JobSummaryProperties(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      awsAccountId: (() { final guardedValue = map['awsAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      awsProperties: (() { final guardedValue = map['awsProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AwsMacie2JobSummaryProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      awsRegion: (() { final guardedValue = map['awsRegion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      awsSourceSchema: (() { final guardedValue = map['awsSourceSchema']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      awsTags: (() { final guardedValue = map['awsTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      publicCloudConnectorsResourceId: (() { final guardedValue = map['publicCloudConnectorsResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicCloudResourceName: (() { final guardedValue = map['publicCloudResourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      awsAccountId: pulumi.decodeOptionalInput(
+        map['awsAccountId'],
+        pulumi.decodeString,
+      ),
+      awsProperties: pulumi.decodeOptionalObjectInput(
+        map['awsProperties'],
+        AwsMacie2JobSummaryProperties.fromMap,
+      ),
+      awsRegion: pulumi.decodeOptionalInput(
+        map['awsRegion'],
+        pulumi.decodeString,
+      ),
+      awsSourceSchema: pulumi.decodeOptionalInput(
+        map['awsSourceSchema'],
+        pulumi.decodeString,
+      ),
+      awsTags: pulumi.decodeOptionalInput(
+        map['awsTags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      publicCloudConnectorsResourceId: pulumi.decodeOptionalInput(
+        map['publicCloudConnectorsResourceId'],
+        pulumi.decodeString,
+      ),
+      publicCloudResourceName: pulumi.decodeOptionalInput(
+        map['publicCloudResourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

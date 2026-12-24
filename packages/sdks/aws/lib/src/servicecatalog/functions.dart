@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_appregistry_application_args.dart';
 import 'get_appregistry_application_result.dart';
 import 'get_appregistry_attribute_group_args.dart';
@@ -142,11 +143,13 @@ pulumi.Output<GetAppregistryApplicationResult> getAppregistryApplicationOutput(
   GetAppregistryApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:servicecatalog/getAppregistryApplication:getAppregistryApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppregistryApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:servicecatalog/getAppregistryApplication:getAppregistryApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppregistryApplicationResult.fromMap);
 }
 
 /// Data source for managing an AWS Service Catalog AppRegistry Attribute Group.
@@ -269,15 +272,18 @@ Future<GetAppregistryAttributeGroupResult> getAppregistryAttributeGroup(
   return GetAppregistryAttributeGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetAppregistryAttributeGroupResult> getAppregistryAttributeGroupOutput(
+pulumi.Output<GetAppregistryAttributeGroupResult>
+getAppregistryAttributeGroupOutput(
   GetAppregistryAttributeGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:servicecatalog/getAppregistryAttributeGroup:getAppregistryAttributeGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppregistryAttributeGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:servicecatalog/getAppregistryAttributeGroup:getAppregistryAttributeGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppregistryAttributeGroupResult.fromMap);
 }
 
 /// Data source for managing AWS Service Catalog AppRegistry Attribute Group Associations.
@@ -387,7 +393,8 @@ pulumi.Output<GetAppregistryAttributeGroupResult> getAppregistryAttributeGroupOu
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_servicecatalog_get_appregistry_attribute_group_associations_get_appregistry_attribute_group_associations_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetAppregistryAttributeGroupAssociationsResult> getAppregistryAttributeGroupAssociations(
+Future<GetAppregistryAttributeGroupAssociationsResult>
+getAppregistryAttributeGroupAssociations(
   GetAppregistryAttributeGroupAssociationsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -400,15 +407,18 @@ Future<GetAppregistryAttributeGroupAssociationsResult> getAppregistryAttributeGr
   return GetAppregistryAttributeGroupAssociationsResult.fromMap(result);
 }
 
-pulumi.Output<GetAppregistryAttributeGroupAssociationsResult> getAppregistryAttributeGroupAssociationsOutput(
+pulumi.Output<GetAppregistryAttributeGroupAssociationsResult>
+getAppregistryAttributeGroupAssociationsOutput(
   GetAppregistryAttributeGroupAssociationsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:servicecatalog/getAppregistryAttributeGroupAssociations:getAppregistryAttributeGroupAssociations',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppregistryAttributeGroupAssociationsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:servicecatalog/getAppregistryAttributeGroupAssociations:getAppregistryAttributeGroupAssociations',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppregistryAttributeGroupAssociationsResult.fromMap);
 }
 
 /// Provides information on a Service Catalog Constraint.
@@ -542,11 +552,13 @@ pulumi.Output<GetConstraintResult> getConstraintOutput(
   GetConstraintArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:servicecatalog/getConstraint:getConstraint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConstraintResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:servicecatalog/getConstraint:getConstraint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConstraintResult.fromMap);
 }
 
 /// Lists the paths to the specified product. A path is how the user has access to a specified product, and is necessary when provisioning a product. A path also determines the constraints put on the product.
@@ -673,11 +685,13 @@ pulumi.Output<GetLaunchPathsResult> getLaunchPathsOutput(
   GetLaunchPathsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:servicecatalog/getLaunchPaths:getLaunchPaths',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLaunchPathsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:servicecatalog/getLaunchPaths:getLaunchPaths',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLaunchPathsResult.fromMap);
 }
 
 /// Provides information for a Service Catalog Portfolio.
@@ -802,11 +816,13 @@ pulumi.Output<GetPortfolioResult> getPortfolioOutput(
   GetPortfolioArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:servicecatalog/getPortfolio:getPortfolio',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPortfolioResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:servicecatalog/getPortfolio:getPortfolio',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPortfolioResult.fromMap);
 }
 
 /// Provides information on Service Catalog Portfolio Constraints.
@@ -933,11 +949,13 @@ pulumi.Output<GetPortfolioConstraintsResult> getPortfolioConstraintsOutput(
   GetPortfolioConstraintsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:servicecatalog/getPortfolioConstraints:getPortfolioConstraints',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPortfolioConstraintsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:servicecatalog/getPortfolioConstraints:getPortfolioConstraints',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPortfolioConstraintsResult.fromMap);
 }
 
 /// Use this data source to retrieve information about a Service Catalog product.
@@ -1066,11 +1084,13 @@ pulumi.Output<GetProductResult> getProductOutput(
   GetProductArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:servicecatalog/getProduct:getProduct',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProductResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:servicecatalog/getProduct:getProduct',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProductResult.fromMap);
 }
 
 /// Lists the provisioning artifacts for the specified product.
@@ -1197,9 +1217,11 @@ pulumi.Output<GetProvisioningArtifactsResult> getProvisioningArtifactsOutput(
   GetProvisioningArtifactsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:servicecatalog/getProvisioningArtifacts:getProvisioningArtifacts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProvisioningArtifactsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:servicecatalog/getProvisioningArtifacts:getProvisioningArtifacts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProvisioningArtifactsResult.fromMap);
 }

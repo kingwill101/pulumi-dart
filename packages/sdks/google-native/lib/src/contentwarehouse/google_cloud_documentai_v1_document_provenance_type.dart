@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of provenance operation.
-enum GoogleCloudDocumentaiV1DocumentProvenanceType implements pulumi.PulumiEnum<String> {
+enum GoogleCloudDocumentaiV1DocumentProvenanceType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   operationTypeUnspecified("OPERATION_TYPE_UNSPECIFIED"),
   add("ADD"),
   remove("REMOVE"),
@@ -11,16 +13,19 @@ enum GoogleCloudDocumentaiV1DocumentProvenanceType implements pulumi.PulumiEnum<
   evalApproved("EVAL_APPROVED"),
   evalSkipped("EVAL_SKIPPED");
 
-  const GoogleCloudDocumentaiV1DocumentProvenanceType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudDocumentaiV1DocumentProvenanceType fromValue(String value) {
-    for (final item in GoogleCloudDocumentaiV1DocumentProvenanceType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudDocumentaiV1DocumentProvenanceType value: $value');
-  }
+  static GoogleCloudDocumentaiV1DocumentProvenanceType fromValue(
+    String value,
+  ) => switch (value) {
+    "OPERATION_TYPE_UNSPECIFIED" => .operationTypeUnspecified,
+    "ADD" => .add,
+    "REMOVE" => .remove,
+    "UPDATE" => .update,
+    "REPLACE" => .replace,
+    "EVAL_REQUESTED" => .evalRequested,
+    "EVAL_APPROVED" => .evalApproved,
+    "EVAL_SKIPPED" => .evalSkipped,
+    _ => throw ArgumentError(
+      'Unknown GoogleCloudDocumentaiV1DocumentProvenanceType value: $value',
+    ),
+  };
 }

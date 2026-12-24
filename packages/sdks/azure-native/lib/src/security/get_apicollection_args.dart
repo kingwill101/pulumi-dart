@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAPICollection.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_apicollection_args_doc}
-class GetAPICollectionArgs {
+class const GetAPICollectionArgs({
   /// A string representing the apiCollections resource within the Microsoft.Security provider namespace. This string matches the Azure API Management API name.
-  final pulumi.Input<String> apiCollectionId;
+  required final pulumi.Input<String> apiCollectionId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetAPICollectionArgs].
-  /// [apiCollectionId] A string representing the apiCollections resource within the Microsoft.Security provider namespace. This string matches the Azure API Management API name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  const GetAPICollectionArgs({
-    required this.apiCollectionId,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiCollectionId': apiCollectionId,
@@ -32,11 +24,17 @@ class GetAPICollectionArgs {
     };
   }
 
-  factory GetAPICollectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetAPICollectionArgs(
-      apiCollectionId: pulumi.Input.fromValue(map['apiCollectionId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiCollectionId: pulumi.decodeInput(
+        map['apiCollectionId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

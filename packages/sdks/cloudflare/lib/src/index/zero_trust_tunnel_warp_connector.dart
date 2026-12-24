@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_tunnel_warp_connector_args.dart';
 import 'zero_trust_tunnel_warp_connector_connection.dart';
 import 'zero_trust_tunnel_warp_connector_state.dart';
@@ -139,30 +140,43 @@ import 'zero_trust_tunnel_warp_connector_state.dart';
 class ZeroTrustTunnelWarpConnector extends pulumi.CustomResource {
   /// Cloudflare account ID
   late final pulumi.Output<String> accountId;
+
   /// Cloudflare account ID
   late final pulumi.Output<String> accountTag;
+
   /// The Cloudflare Tunnel connections between your origin and Cloudflare's edge.
-  late final pulumi.Output<List<ZeroTrustTunnelWarpConnectorConnection>> connections;
+  late final pulumi.Output<List<ZeroTrustTunnelWarpConnectorConnection>>
+  connections;
+
   /// Timestamp of when the tunnel established at least one connection to Cloudflare's edge. If `null`, the tunnel is inactive.
   late final pulumi.Output<String> connsActiveAt;
+
   /// Timestamp of when the tunnel became inactive (no connections to Cloudflare's edge). If `null`, the tunnel is active.
   late final pulumi.Output<String> connsInactiveAt;
+
   /// Timestamp of when the resource was created.
   late final pulumi.Output<String> createdAt;
+
   /// Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
   late final pulumi.Output<String> deletedAt;
+
   /// Indicates that the tunnel will be created to be highly available. If omitted, defaults to false.
   late final pulumi.Output<bool> ha;
+
   /// Metadata associated with the tunnel.
   late final pulumi.Output<String> metadata;
+
   /// A user-friendly name for a tunnel.
   late final pulumi.Output<String> name;
+
   /// The status of the tunnel. Valid values are `inactive` (tunnel has never been run), `degraded` (tunnel is active and able to serve traffic but in an unhealthy state), `healthy` (tunnel is active and able to serve traffic), or `down` (tunnel can not serve traffic as it has no connections to the Cloudflare Edge).
   /// Available values: "inactive", "degraded", "healthy", "down".
   late final pulumi.Output<String> status;
+
   /// The type of tunnel.
   /// Available values: "cfd*tunnel", "warp*connector", "warp", "magic", "ipSec", "gre", "cni".
   late final pulumi.Output<String> tunType;
+
   /// Sets the password required to run a locally-managed tunnel. Must be at least 32 bytes and encoded as a base64 string.
   late final pulumi.Output<String?> tunnelSecret;
 
@@ -175,15 +189,24 @@ class ZeroTrustTunnelWarpConnector extends pulumi.CustomResource {
     ZeroTrustTunnelWarpConnectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustTunnelWarpConnector:ZeroTrustTunnelWarpConnector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['tunnelSecret'],
-        ) {
+         'cloudflare:index/zeroTrustTunnelWarpConnector:ZeroTrustTunnelWarpConnector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['tunnelSecret'],
+       ) {
     accountId = registerOutput<String>('accountId');
     accountTag = registerOutput<String>('accountTag');
-    connections = registerOutput<List<ZeroTrustTunnelWarpConnectorConnection>>('connections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustTunnelWarpConnectorConnection>(guardedValue, (value) => ZeroTrustTunnelWarpConnectorConnection.fromMap((value as Map).cast<String, dynamic>())); });
+    connections = registerOutput<List<ZeroTrustTunnelWarpConnectorConnection>>(
+      'connections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustTunnelWarpConnectorConnection.fromMap,
+        ),
+      ),
+    );
     connsActiveAt = registerOutput<String>('connsActiveAt');
     connsInactiveAt = registerOutput<String>('connsInactiveAt');
     createdAt = registerOutput<String>('createdAt');
@@ -215,14 +238,23 @@ class ZeroTrustTunnelWarpConnector extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustTunnelWarpConnector:ZeroTrustTunnelWarpConnector',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustTunnelWarpConnector:ZeroTrustTunnelWarpConnector',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     accountTag = registerOutput<String>('accountTag');
-    connections = registerOutput<List<ZeroTrustTunnelWarpConnectorConnection>>('connections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustTunnelWarpConnectorConnection>(guardedValue, (value) => ZeroTrustTunnelWarpConnectorConnection.fromMap((value as Map).cast<String, dynamic>())); });
+    connections = registerOutput<List<ZeroTrustTunnelWarpConnectorConnection>>(
+      'connections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustTunnelWarpConnectorConnection.fromMap,
+        ),
+      ),
+    );
     connsActiveAt = registerOutput<String>('connsActiveAt');
     connsInactiveAt = registerOutput<String>('connsInactiveAt');
     createdAt = registerOutput<String>('createdAt');
@@ -242,19 +274,28 @@ class ZeroTrustTunnelWarpConnector extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['tunnelSecret'],
+        additionalSecretOutputs: const ['tunnelSecret'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
     accountTag = registerOutput<String>('accountTag');
-    connections = registerOutput<List<ZeroTrustTunnelWarpConnectorConnection>>('connections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustTunnelWarpConnectorConnection>(guardedValue, (value) => ZeroTrustTunnelWarpConnectorConnection.fromMap((value as Map).cast<String, dynamic>())); });
+    connections = registerOutput<List<ZeroTrustTunnelWarpConnectorConnection>>(
+      'connections',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ZeroTrustTunnelWarpConnectorConnection.fromMap,
+        ),
+      ),
+    );
     connsActiveAt = registerOutput<String>('connsActiveAt');
     connsInactiveAt = registerOutput<String>('connsInactiveAt');
     createdAt = registerOutput<String>('createdAt');
     deletedAt = registerOutput<String>('deletedAt');
     ha = registerOutput<bool>('ha');
     metadata = registerOutput<String>('metadata');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     status = registerOutput<String>('status');
     tunType = registerOutput<String>('tunType');
     tunnelSecret = registerOutput<String?>('tunnelSecret', isSecret: true);

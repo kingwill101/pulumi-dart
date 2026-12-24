@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enum values.
-class GoogleCloudContentwarehouseV1EnumArray {
+class const GoogleCloudContentwarehouseV1EnumArray({
   /// List of enum values.
-  final pulumi.Input<List<String>?>? values;
-
-  /// Creates a new [GoogleCloudContentwarehouseV1EnumArray].
-  /// [values] List of enum values.
-  const GoogleCloudContentwarehouseV1EnumArray({
-    this.values,
-  });
-
+  final pulumi.Input<List<String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'values': ?values,
-    };
+    return <String, dynamic>{'values': ?values};
   }
 
-  factory GoogleCloudContentwarehouseV1EnumArray.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudContentwarehouseV1EnumArray(
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

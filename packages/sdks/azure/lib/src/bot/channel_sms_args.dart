@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ChannelSms.
 /// {@endtemplate}
 /// {@macro pulumi_bot_channel_sms_channel_sms_args_doc}
-class ChannelSmsArgs {
+class const ChannelSmsArgs({
   /// The name of the Bot Resource this channel will be associated with. Changing this forces a new resource to be created.
-  final pulumi.Input<String> botName;
+  required final pulumi.Input<String> botName,
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The phone number for the SMS Channel.
-  final pulumi.Input<String> phoneNumber;
+  required final pulumi.Input<String> phoneNumber,
+
   /// The name of the resource group where the SMS Channel should be created. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The account security identifier (SID) for the SMS Channel.
-  final pulumi.Input<String> smsChannelAccountSecurityId;
+  required final pulumi.Input<String> smsChannelAccountSecurityId,
+
   /// The authorization token for the SMS Channel.
-  final pulumi.Input<String> smsChannelAuthToken;
-
-  /// Creates a new [ChannelSmsArgs].
-  /// [botName] The name of the Bot Resource this channel will be associated with. Changing this forces a new resource to be created.
-  /// [location] Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  /// [phoneNumber] The phone number for the SMS Channel.
-  /// [resourceGroupName] The name of the resource group where the SMS Channel should be created. Changing this forces a new resource to be created.
-  /// [smsChannelAccountSecurityId] The account security identifier (SID) for the SMS Channel.
-  /// [smsChannelAuthToken] The authorization token for the SMS Channel.
-  const ChannelSmsArgs({
-    required this.botName,
-    this.location,
-    required this.phoneNumber,
-    required this.resourceGroupName,
-    required this.smsChannelAccountSecurityId,
-    required this.smsChannelAuthToken,
-  });
-
+  required final pulumi.Input<String> smsChannelAuthToken,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'botName': botName,
@@ -47,14 +36,26 @@ class ChannelSmsArgs {
     };
   }
 
-  factory ChannelSmsArgs.fromMap(Map<String, dynamic> map) {
-    return ChannelSmsArgs(
-      botName: pulumi.Input.fromValue(map['botName'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      phoneNumber: pulumi.Input.fromValue(map['phoneNumber'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      smsChannelAccountSecurityId: pulumi.Input.fromValue(map['smsChannelAccountSecurityId'] as String),
-      smsChannelAuthToken: pulumi.Input.fromValue(map['smsChannelAuthToken'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      botName: pulumi.decodeInput(map['botName'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      phoneNumber: pulumi.decodeInput(map['phoneNumber'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      smsChannelAccountSecurityId: pulumi.decodeInput(
+        map['smsChannelAccountSecurityId'],
+        pulumi.decodeString,
+      ),
+      smsChannelAuthToken: pulumi.decodeInput(
+        map['smsChannelAuthToken'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

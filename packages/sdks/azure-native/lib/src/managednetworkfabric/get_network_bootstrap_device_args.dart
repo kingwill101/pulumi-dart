@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkBootstrapDevice.
 /// {@endtemplate}
 /// {@macro pulumi_managednetworkfabric_get_network_bootstrap_device_args_doc}
-class GetNetworkBootstrapDeviceArgs {
+class const GetNetworkBootstrapDeviceArgs({
   /// Name of the Network Bootstrap Device.
-  final pulumi.Input<String> networkBootstrapDeviceName;
+  required final pulumi.Input<String> networkBootstrapDeviceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkBootstrapDeviceArgs].
-  /// [networkBootstrapDeviceName] Name of the Network Bootstrap Device.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetNetworkBootstrapDeviceArgs({
-    required this.networkBootstrapDeviceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkBootstrapDeviceName': networkBootstrapDeviceName,
@@ -27,10 +20,16 @@ class GetNetworkBootstrapDeviceArgs {
     };
   }
 
-  factory GetNetworkBootstrapDeviceArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkBootstrapDeviceArgs(
-      networkBootstrapDeviceName: pulumi.Input.fromValue(map['networkBootstrapDeviceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkBootstrapDeviceName: pulumi.decodeInput(
+        map['networkBootstrapDeviceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

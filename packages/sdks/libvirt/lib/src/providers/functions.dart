@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'terraform_config_args.dart';
 import 'terraform_config_result.dart';
 import '../internal/package_registration.dart' as package_registration;
@@ -24,10 +25,12 @@ pulumi.Output<TerraformConfigResult> terraformConfigOutput(
   TerraformConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumi:providers:libvirt/terraformConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-    registerPackageRequest: package_registration.registerPackageRequest,
-  ).apply(TerraformConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumi:providers:libvirt/terraformConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+        registerPackageRequest: package_registration.registerPackageRequest,
+      )
+      .apply(TerraformConfigResult.fromMap);
 }

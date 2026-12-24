@@ -6,31 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for LinkedStorageAccount.
 /// {@endtemplate}
 /// {@macro pulumi_loganalytics_linked_storage_account_linked_storage_account_args_doc}
-class LinkedStorageAccountArgs {
+class const LinkedStorageAccountArgs({
   /// The data source type which should be used for this Log Analytics Linked Storage Account. Possible values are `CustomLogs`, `AzureWatson`, `Query`, `Ingestion` and `Alerts`. Changing this forces a new Log Analytics Linked Storage Account to be created.
-  final pulumi.Input<String> dataSourceType;
+  required final pulumi.Input<String> dataSourceType,
+
   /// The name of the Resource Group where the Log Analytics Linked Storage Account should exist. Changing this forces a new Log Analytics Linked Storage Account to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The storage account resource ids to be linked.
-  final pulumi.Input<List<String>> storageAccountIds;
+  required final pulumi.Input<List<String>> storageAccountIds,
+
   /// The resource ID of the Log Analytics Workspace. Changing this forces a new Log Analytics Linked Storage Account to be created.
-  final pulumi.Input<String?>? workspaceId;
-  final pulumi.Input<String?>? workspaceResourceId;
-
-  /// Creates a new [LinkedStorageAccountArgs].
-  /// [dataSourceType] The data source type which should be used for this Log Analytics Linked Storage Account. Possible values are `CustomLogs`, `AzureWatson`, `Query`, `Ingestion` and `Alerts`. Changing this forces a new Log Analytics Linked Storage Account to be created.
-  /// [resourceGroupName] The name of the Resource Group where the Log Analytics Linked Storage Account should exist. Changing this forces a new Log Analytics Linked Storage Account to be created.
-  /// [storageAccountIds] The storage account resource ids to be linked.
-  /// [workspaceId] The resource ID of the Log Analytics Workspace. Changing this forces a new Log Analytics Linked Storage Account to be created.
-  /// [workspaceResourceId] Optional.
-  const LinkedStorageAccountArgs({
-    required this.dataSourceType,
-    required this.resourceGroupName,
-    required this.storageAccountIds,
-    this.workspaceId,
-    this.workspaceResourceId,
-  });
-
+  final pulumi.Input<String?>? workspaceId,
+  final pulumi.Input<String?>? workspaceResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataSourceType': dataSourceType,
@@ -41,13 +30,28 @@ class LinkedStorageAccountArgs {
     };
   }
 
-  factory LinkedStorageAccountArgs.fromMap(Map<String, dynamic> map) {
-    return LinkedStorageAccountArgs(
-      dataSourceType: pulumi.Input.fromValue(map['dataSourceType'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      storageAccountIds: pulumi.Input.fromValue((map['storageAccountIds'] as List).cast<String>()),
-      workspaceId: (() { final guardedValue = map['workspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceResourceId: (() { final guardedValue = map['workspaceResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataSourceType: pulumi.decodeInput(
+        map['dataSourceType'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      storageAccountIds: pulumi.decodeInput(
+        map['storageAccountIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      workspaceId: pulumi.decodeOptionalInput(
+        map['workspaceId'],
+        pulumi.decodeString,
+      ),
+      workspaceResourceId: pulumi.decodeOptionalInput(
+        map['workspaceResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

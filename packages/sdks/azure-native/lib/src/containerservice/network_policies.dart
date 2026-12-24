@@ -6,28 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class NetworkPolicies {
   /// Egress policy for the network.
   final pulumi.Input<dynamic>? egress;
+
   /// Ingress policy for the network.
   final pulumi.Input<dynamic>? ingress;
 
   /// Creates a new [NetworkPolicies].
   /// [egress] Egress policy for the network.
   /// [ingress] Ingress policy for the network.
-  NetworkPolicies({
-    pulumi.Input<dynamic>? egress,
-    pulumi.Input<dynamic>? ingress,
-  }) : egress = egress ?? pulumi.Input.fromValue('AllowAll'), ingress = ingress ?? pulumi.Input.fromValue('AllowSameNamespace');
+  new({pulumi.Input<dynamic>? egress, pulumi.Input<dynamic>? ingress})
+    : egress = egress ?? pulumi.Input.fromValue('AllowAll'),
+      ingress = ingress ?? pulumi.Input.fromValue('AllowSameNamespace');
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'egress': ?egress,
-      'ingress': ?ingress,
-    };
+    return <String, dynamic>{'egress': ?egress, 'ingress': ?ingress};
   }
 
-  factory NetworkPolicies.fromMap(Map<String, dynamic> map) {
-    return NetworkPolicies(
-      egress: (() { final guardedValue = map['egress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      ingress: (() { final guardedValue = map['ingress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      egress: pulumi.decodeOptionalInput(map['egress'], (value) => value),
+      ingress: pulumi.decodeOptionalInput(map['ingress'], (value) => value),
     );
   }
 }

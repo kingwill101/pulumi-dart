@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_service_plan_args.dart';
 import 'default_identity_response.dart';
 import 'extended_location_response.dart';
@@ -223,86 +224,128 @@ class AppServicePlan extends pulumi.CustomResource {
   /// If &lt;code&gt;true&lt;/code&gt;, this App Service Plan will attempt to scale asynchronously if there are insufficient workers to scale synchronously.
   /// If &lt;code&gt;false&lt;/code&gt;, this App Service Plan will only attempt sync scaling.
   late final pulumi.Output<bool?> asyncScalingEnabled;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// ServerFarm supports ElasticScale. Apps in this plan will scale as if the ServerFarm was ElasticPremium sku
   late final pulumi.Output<bool?> elasticScaleEnabled;
+
   /// Extended Location.
   late final pulumi.Output<ExtendedLocationResponse?> extendedLocation;
+
   /// The time when the server farm free offer expires.
   late final pulumi.Output<String?> freeOfferExpirationTime;
+
   /// Geographical location for the App Service plan.
   late final pulumi.Output<String> geoRegion;
+
   /// Specification for the App Service Environment to use for the App Service plan.
-  late final pulumi.Output<HostingEnvironmentProfileResponse?> hostingEnvironmentProfile;
+  late final pulumi.Output<HostingEnvironmentProfileResponse?>
+  hostingEnvironmentProfile;
+
   /// If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise.
   late final pulumi.Output<bool?> hyperV;
+
   /// Managed service identity.
   late final pulumi.Output<ManagedServiceIdentityResponse?> identity;
+
   /// Install scripts associated with this App Service plan.
   late final pulumi.Output<List<InstallScriptResponse>?> installScripts;
+
   /// Whether this server farm is in custom mode.
   late final pulumi.Output<bool?> isCustomMode;
+
   /// If &lt;code&gt;true&lt;/code&gt;, this App Service Plan owns spot instances.
   late final pulumi.Output<bool?> isSpot;
+
   /// Obsolete: If Hyper-V container app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise.
   late final pulumi.Output<bool?> isXenon;
+
   /// Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind.
   late final pulumi.Output<String?> kind;
+
   /// Specification for the Kubernetes Environment to use for the App Service plan.
-  late final pulumi.Output<KubeEnvironmentProfileResponse?> kubeEnvironmentProfile;
+  late final pulumi.Output<KubeEnvironmentProfileResponse?>
+  kubeEnvironmentProfile;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// Maximum number of total workers allowed for this ElasticScaleEnabled App Service Plan
   late final pulumi.Output<int?> maximumElasticWorkerCount;
+
   /// Maximum number of instances that can be assigned to this App Service plan.
   late final pulumi.Output<int> maximumNumberOfWorkers;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// All network settings for the server farm.
   late final pulumi.Output<ServerFarmNetworkSettingsResponse?> network;
+
   /// Number of apps assigned to this App Service plan.
   late final pulumi.Output<int> numberOfSites;
+
   /// The number of instances that are assigned to this App Service plan.
   late final pulumi.Output<int> numberOfWorkers;
+
   /// If &lt;code&gt;true&lt;/code&gt;, apps assigned to this App Service plan can be scaled independently.
   /// If &lt;code&gt;false&lt;/code&gt;, apps assigned to this App Service plan will scale to all instances of the plan.
   late final pulumi.Output<bool?> perSiteScaling;
+
   /// Identity to use by platform for various features and integrations using managed identity.
   late final pulumi.Output<DefaultIdentityResponse?> planDefaultIdentity;
+
   /// Provisioning state of the App Service Plan.
   late final pulumi.Output<String> provisioningState;
+
   /// If &lt;code&gt;true&lt;/code&gt;, RDP access is enabled for this App Service plan. Only applicable for IsCustomMode ASPs.
   /// If &lt;code&gt;false&lt;/code&gt;, RDP access is disabled.
   late final pulumi.Output<bool?> rdpEnabled;
+
   /// Registry adapters associated with this App Service plan.
   late final pulumi.Output<List<RegistryAdapterResponse>?> registryAdapters;
+
   /// If Linux app service plan &lt;code&gt;true&lt;/code&gt;, &lt;code&gt;false&lt;/code&gt; otherwise.
   late final pulumi.Output<bool?> reserved;
+
   /// Resource group of the App Service plan.
   late final pulumi.Output<String> resourceGroup;
+
   /// Description of a SKU for a scalable resource.
   late final pulumi.Output<SkuDescriptionResponse?> sku;
+
   /// The time when the server farm expires. Valid only if it is a spot server farm.
   late final pulumi.Output<String?> spotExpirationTime;
+
   /// App Service plan status.
   late final pulumi.Output<String> status;
+
   /// Storage mounts associated with this App Service plan.
   late final pulumi.Output<List<StorageMountResponse>?> storageMounts;
+
   /// App Service plan subscription.
   late final pulumi.Output<String> subscription;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Scaling worker count.
   late final pulumi.Output<int?> targetWorkerCount;
+
   /// Scaling worker size ID.
   late final pulumi.Output<int?> targetWorkerSizeId;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// Target worker tier assigned to the App Service plan.
   late final pulumi.Output<String?> workerTierName;
+
   /// If &lt;code&gt;true&lt;/code&gt;, this App Service Plan will perform availability zone balancing.
   /// If &lt;code&gt;false&lt;/code&gt;, this App Service Plan will not perform availability zone balancing.
   late final pulumi.Output<bool?> zoneRedundant;
@@ -316,47 +359,118 @@ class AppServicePlan extends pulumi.CustomResource {
     AppServicePlanArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:web:AppServicePlan',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:web:AppServicePlan',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     asyncScalingEnabled = registerOutput<bool?>('asyncScalingEnabled');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     elasticScaleEnabled = registerOutput<bool?>('elasticScaleEnabled');
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    freeOfferExpirationTime = registerOutput<String?>('freeOfferExpirationTime');
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
+    freeOfferExpirationTime = registerOutput<String?>(
+      'freeOfferExpirationTime',
+    );
     geoRegion = registerOutput<String>('geoRegion');
-    hostingEnvironmentProfile = registerOutput<HostingEnvironmentProfileResponse?>('hostingEnvironmentProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HostingEnvironmentProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hostingEnvironmentProfile =
+        registerOutput<HostingEnvironmentProfileResponse?>(
+          'hostingEnvironmentProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            HostingEnvironmentProfileResponse.fromMap,
+          ),
+        );
     hyperV = registerOutput<bool?>('hyperV');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    installScripts = registerOutput<List<InstallScriptResponse>?>('installScripts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstallScriptResponse>(guardedValue, (value) => InstallScriptResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
+    installScripts = registerOutput<List<InstallScriptResponse>?>(
+      'installScripts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstallScriptResponse.fromMap),
+      ),
+    );
     isCustomMode = registerOutput<bool?>('isCustomMode');
     isSpot = registerOutput<bool?>('isSpot');
     isXenon = registerOutput<bool?>('isXenon');
     kind = registerOutput<String?>('kind');
-    kubeEnvironmentProfile = registerOutput<KubeEnvironmentProfileResponse?>('kubeEnvironmentProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubeEnvironmentProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kubeEnvironmentProfile = registerOutput<KubeEnvironmentProfileResponse?>(
+      'kubeEnvironmentProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubeEnvironmentProfileResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    maximumElasticWorkerCount = registerOutput<int?>('maximumElasticWorkerCount');
+    maximumElasticWorkerCount = registerOutput<int?>(
+      'maximumElasticWorkerCount',
+    );
     maximumNumberOfWorkers = registerOutput<int>('maximumNumberOfWorkers');
     this.name = registerOutput<String>('name');
-    network = registerOutput<ServerFarmNetworkSettingsResponse?>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServerFarmNetworkSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    network = registerOutput<ServerFarmNetworkSettingsResponse?>(
+      'network',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServerFarmNetworkSettingsResponse.fromMap,
+      ),
+    );
     numberOfSites = registerOutput<int>('numberOfSites');
     numberOfWorkers = registerOutput<int>('numberOfWorkers');
     perSiteScaling = registerOutput<bool?>('perSiteScaling');
-    planDefaultIdentity = registerOutput<DefaultIdentityResponse?>('planDefaultIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DefaultIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    planDefaultIdentity = registerOutput<DefaultIdentityResponse?>(
+      'planDefaultIdentity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DefaultIdentityResponse.fromMap),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     rdpEnabled = registerOutput<bool?>('rdpEnabled');
-    registryAdapters = registerOutput<List<RegistryAdapterResponse>?>('registryAdapters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegistryAdapterResponse>(guardedValue, (value) => RegistryAdapterResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    registryAdapters = registerOutput<List<RegistryAdapterResponse>?>(
+      'registryAdapters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegistryAdapterResponse.fromMap),
+      ),
+    );
     reserved = registerOutput<bool?>('reserved');
     resourceGroup = registerOutput<String>('resourceGroup');
-    sku = registerOutput<SkuDescriptionResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuDescriptionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sku = registerOutput<SkuDescriptionResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SkuDescriptionResponse.fromMap),
+    );
     spotExpirationTime = registerOutput<String?>('spotExpirationTime');
     status = registerOutput<String>('status');
-    storageMounts = registerOutput<List<StorageMountResponse>?>('storageMounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StorageMountResponse>(guardedValue, (value) => StorageMountResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    storageMounts = registerOutput<List<StorageMountResponse>?>(
+      'storageMounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, StorageMountResponse.fromMap),
+      ),
+    );
     subscription = registerOutput<String>('subscription');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetWorkerCount = registerOutput<int?>('targetWorkerCount');
     targetWorkerSizeId = registerOutput<int?>('targetWorkerSizeId');
     type = registerOutput<String>('type');
@@ -376,39 +490,110 @@ class AppServicePlan extends pulumi.CustomResource {
     asyncScalingEnabled = registerOutput<bool?>('asyncScalingEnabled');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     elasticScaleEnabled = registerOutput<bool?>('elasticScaleEnabled');
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    freeOfferExpirationTime = registerOutput<String?>('freeOfferExpirationTime');
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
+    freeOfferExpirationTime = registerOutput<String?>(
+      'freeOfferExpirationTime',
+    );
     geoRegion = registerOutput<String>('geoRegion');
-    hostingEnvironmentProfile = registerOutput<HostingEnvironmentProfileResponse?>('hostingEnvironmentProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HostingEnvironmentProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hostingEnvironmentProfile =
+        registerOutput<HostingEnvironmentProfileResponse?>(
+          'hostingEnvironmentProfile',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            HostingEnvironmentProfileResponse.fromMap,
+          ),
+        );
     hyperV = registerOutput<bool?>('hyperV');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    installScripts = registerOutput<List<InstallScriptResponse>?>('installScripts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InstallScriptResponse>(guardedValue, (value) => InstallScriptResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
+    installScripts = registerOutput<List<InstallScriptResponse>?>(
+      'installScripts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InstallScriptResponse.fromMap),
+      ),
+    );
     isCustomMode = registerOutput<bool?>('isCustomMode');
     isSpot = registerOutput<bool?>('isSpot');
     isXenon = registerOutput<bool?>('isXenon');
     kind = registerOutput<String?>('kind');
-    kubeEnvironmentProfile = registerOutput<KubeEnvironmentProfileResponse?>('kubeEnvironmentProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KubeEnvironmentProfileResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kubeEnvironmentProfile = registerOutput<KubeEnvironmentProfileResponse?>(
+      'kubeEnvironmentProfile',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KubeEnvironmentProfileResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    maximumElasticWorkerCount = registerOutput<int?>('maximumElasticWorkerCount');
+    maximumElasticWorkerCount = registerOutput<int?>(
+      'maximumElasticWorkerCount',
+    );
     maximumNumberOfWorkers = registerOutput<int>('maximumNumberOfWorkers');
-    this.name = registerOutput<String>('name');
-    network = registerOutput<ServerFarmNetworkSettingsResponse?>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ServerFarmNetworkSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    network = registerOutput<ServerFarmNetworkSettingsResponse?>(
+      'network',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ServerFarmNetworkSettingsResponse.fromMap,
+      ),
+    );
     numberOfSites = registerOutput<int>('numberOfSites');
     numberOfWorkers = registerOutput<int>('numberOfWorkers');
     perSiteScaling = registerOutput<bool?>('perSiteScaling');
-    planDefaultIdentity = registerOutput<DefaultIdentityResponse?>('planDefaultIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DefaultIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    planDefaultIdentity = registerOutput<DefaultIdentityResponse?>(
+      'planDefaultIdentity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DefaultIdentityResponse.fromMap),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     rdpEnabled = registerOutput<bool?>('rdpEnabled');
-    registryAdapters = registerOutput<List<RegistryAdapterResponse>?>('registryAdapters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegistryAdapterResponse>(guardedValue, (value) => RegistryAdapterResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    registryAdapters = registerOutput<List<RegistryAdapterResponse>?>(
+      'registryAdapters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegistryAdapterResponse.fromMap),
+      ),
+    );
     reserved = registerOutput<bool?>('reserved');
     resourceGroup = registerOutput<String>('resourceGroup');
-    sku = registerOutput<SkuDescriptionResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuDescriptionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sku = registerOutput<SkuDescriptionResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SkuDescriptionResponse.fromMap),
+    );
     spotExpirationTime = registerOutput<String?>('spotExpirationTime');
     status = registerOutput<String>('status');
-    storageMounts = registerOutput<List<StorageMountResponse>?>('storageMounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<StorageMountResponse>(guardedValue, (value) => StorageMountResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    storageMounts = registerOutput<List<StorageMountResponse>?>(
+      'storageMounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, StorageMountResponse.fromMap),
+      ),
+    );
     subscription = registerOutput<String>('subscription');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetWorkerCount = registerOutput<int?>('targetWorkerCount');
     targetWorkerSizeId = registerOutput<int?>('targetWorkerSizeId');
     type = registerOutput<String>('type');

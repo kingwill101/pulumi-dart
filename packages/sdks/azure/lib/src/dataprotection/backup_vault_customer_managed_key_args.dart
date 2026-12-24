@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for BackupVaultCustomerManagedKey.
 /// {@endtemplate}
 /// {@macro pulumi_dataprotection_backup_vault_customer_managed_key_backup_vault_customer_managed_key_args_doc}
-class BackupVaultCustomerManagedKeyArgs {
+class const BackupVaultCustomerManagedKeyArgs({
   /// The ID of the Backup Vault. Changing this forces a new resource to be created.
-  final pulumi.Input<String> dataProtectionBackupVaultId;
+  required final pulumi.Input<String> dataProtectionBackupVaultId,
+
   /// The ID of the Key Vault Key which should be used to Encrypt the data in this Backup Vault.
-  final pulumi.Input<String> keyVaultKeyId;
-
-  /// Creates a new [BackupVaultCustomerManagedKeyArgs].
-  /// [dataProtectionBackupVaultId] The ID of the Backup Vault. Changing this forces a new resource to be created.
-  /// [keyVaultKeyId] The ID of the Key Vault Key which should be used to Encrypt the data in this Backup Vault.
-  const BackupVaultCustomerManagedKeyArgs({
-    required this.dataProtectionBackupVaultId,
-    required this.keyVaultKeyId,
-  });
-
+  required final pulumi.Input<String> keyVaultKeyId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataProtectionBackupVaultId': dataProtectionBackupVaultId,
@@ -27,10 +20,16 @@ class BackupVaultCustomerManagedKeyArgs {
     };
   }
 
-  factory BackupVaultCustomerManagedKeyArgs.fromMap(Map<String, dynamic> map) {
-    return BackupVaultCustomerManagedKeyArgs(
-      dataProtectionBackupVaultId: pulumi.Input.fromValue(map['dataProtectionBackupVaultId'] as String),
-      keyVaultKeyId: pulumi.Input.fromValue(map['keyVaultKeyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataProtectionBackupVaultId: pulumi.decodeInput(
+        map['dataProtectionBackupVaultId'],
+        pulumi.decodeString,
+      ),
+      keyVaultKeyId: pulumi.decodeInput(
+        map['keyVaultKeyId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

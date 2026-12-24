@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. The platform that this message is intended for.
-enum GoogleCloudDialogflowV2IntentMessagePlatform implements pulumi.PulumiEnum<String> {
+enum GoogleCloudDialogflowV2IntentMessagePlatform(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   platformUnspecified("PLATFORM_UNSPECIFIED"),
   facebook("FACEBOOK"),
   slack("SLACK"),
@@ -13,16 +15,20 @@ enum GoogleCloudDialogflowV2IntentMessagePlatform implements pulumi.PulumiEnum<S
   actionsOnGoogle("ACTIONS_ON_GOOGLE"),
   googleHangouts("GOOGLE_HANGOUTS");
 
-  const GoogleCloudDialogflowV2IntentMessagePlatform(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GoogleCloudDialogflowV2IntentMessagePlatform fromValue(String value) {
-    for (final item in GoogleCloudDialogflowV2IntentMessagePlatform.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GoogleCloudDialogflowV2IntentMessagePlatform value: $value');
-  }
+  static GoogleCloudDialogflowV2IntentMessagePlatform fromValue(String value) =>
+      switch (value) {
+        "PLATFORM_UNSPECIFIED" => .platformUnspecified,
+        "FACEBOOK" => .facebook,
+        "SLACK" => .slack,
+        "TELEGRAM" => .telegram,
+        "KIK" => .kik,
+        "SKYPE" => .skype,
+        "LINE" => .line,
+        "VIBER" => .viber,
+        "ACTIONS_ON_GOOGLE" => .actionsOnGoogle,
+        "GOOGLE_HANGOUTS" => .googleHangouts,
+        _ => throw ArgumentError(
+          'Unknown GoogleCloudDialogflowV2IntentMessagePlatform value: $value',
+        ),
+      };
 }

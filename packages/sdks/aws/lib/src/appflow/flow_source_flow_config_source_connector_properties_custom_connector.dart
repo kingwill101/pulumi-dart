@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FlowSourceFlowConfigSourceConnectorPropertiesCustomConnector {
-  final pulumi.Input<Map<String, String>?>? customProperties;
-  final pulumi.Input<String> entityName;
-
-  /// Creates a new [FlowSourceFlowConfigSourceConnectorPropertiesCustomConnector].
-  /// [customProperties] Optional.
-  /// [entityName] Required.
-  const FlowSourceFlowConfigSourceConnectorPropertiesCustomConnector({
-    this.customProperties,
-    required this.entityName,
-  });
-
+class const FlowSourceFlowConfigSourceConnectorPropertiesCustomConnector({
+  final pulumi.Input<Map<String, String>?>? customProperties,
+  required final pulumi.Input<String> entityName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customProperties': ?customProperties,
@@ -21,10 +13,13 @@ class FlowSourceFlowConfigSourceConnectorPropertiesCustomConnector {
     };
   }
 
-  factory FlowSourceFlowConfigSourceConnectorPropertiesCustomConnector.fromMap(Map<String, dynamic> map) {
-    return FlowSourceFlowConfigSourceConnectorPropertiesCustomConnector(
-      customProperties: (() { final guardedValue = map['customProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      entityName: pulumi.Input.fromValue(map['entityName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customProperties: pulumi.decodeOptionalInput(
+        map['customProperties'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      entityName: pulumi.decodeInput(map['entityName'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAiSearchNamespaceFilter {
+class const GetAiSearchNamespaceFilter({
   /// Filter namespaces whose name or description contains this string (case-insensitive).
-  final pulumi.Input<String?>? search;
-
-  /// Creates a new [GetAiSearchNamespaceFilter].
-  /// [search] Filter namespaces whose name or description contains this string (case-insensitive).
-  const GetAiSearchNamespaceFilter({
-    this.search,
-  });
-
+  final pulumi.Input<String?>? search,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'search': ?search,
-    };
+    return <String, dynamic>{'search': ?search};
   }
 
-  factory GetAiSearchNamespaceFilter.fromMap(Map<String, dynamic> map) {
-    return GetAiSearchNamespaceFilter(
-      search: (() { final guardedValue = map['search']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      search: pulumi.decodeOptionalInput(map['search'], pulumi.decodeString),
     );
   }
 }

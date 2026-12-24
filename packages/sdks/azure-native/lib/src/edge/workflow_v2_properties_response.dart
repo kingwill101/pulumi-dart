@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Workflow Properties
-class WorkflowV2PropertiesResponse {
+class const WorkflowV2PropertiesResponse({
   /// Provisioning state of resource
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Workflow template Id
-  final pulumi.Input<String> workflowTemplateId;
-
-  /// Creates a new [WorkflowV2PropertiesResponse].
-  /// [provisioningState] Provisioning state of resource
-  /// [workflowTemplateId] Workflow template Id
-  const WorkflowV2PropertiesResponse({
-    required this.provisioningState,
-    required this.workflowTemplateId,
-  });
-
+  required final pulumi.Input<String> workflowTemplateId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'provisioningState': provisioningState,
@@ -24,10 +17,16 @@ class WorkflowV2PropertiesResponse {
     };
   }
 
-  factory WorkflowV2PropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return WorkflowV2PropertiesResponse(
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      workflowTemplateId: pulumi.Input.fromValue(map['workflowTemplateId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      workflowTemplateId: pulumi.decodeInput(
+        map['workflowTemplateId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

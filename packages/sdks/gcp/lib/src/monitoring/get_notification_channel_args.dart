@@ -6,38 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNotificationChannel.
 /// {@endtemplate}
 /// {@macro pulumi_monitoring_get_notification_channel_get_notification_channel_args_doc}
-class GetNotificationChannelArgs {
+class const GetNotificationChannelArgs({
   /// The display name for this notification channel.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// Labels (corresponding to the
   /// NotificationChannelDescriptor schema) to filter the notification channels by.
-  final pulumi.Input<Map<String, String>?>? labels;
+  final pulumi.Input<Map<String, String>?>? labels,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The type of the notification channel.
   ///
   /// - - -
   ///
   /// Other optional fields include:
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// User-provided key-value labels to filter by.
-  final pulumi.Input<Map<String, String>?>? userLabels;
-
-  /// Creates a new [GetNotificationChannelArgs].
-  /// [displayName] The display name for this notification channel.
-  /// [labels] Labels (corresponding to the
-  /// [project] The ID of the project in which the resource belongs.
-  /// [type] The type of the notification channel.
-  /// [userLabels] User-provided key-value labels to filter by.
-  const GetNotificationChannelArgs({
-    this.displayName,
-    this.labels,
-    this.project,
-    this.type,
-    this.userLabels,
-  });
-
+  final pulumi.Input<Map<String, String>?>? userLabels,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': ?displayName,
@@ -48,13 +38,22 @@ class GetNotificationChannelArgs {
     };
   }
 
-  factory GetNotificationChannelArgs.fromMap(Map<String, dynamic> map) {
-    return GetNotificationChannelArgs(
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labels: (() { final guardedValue = map['labels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userLabels: (() { final guardedValue = map['userLabels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeOptionalInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      userLabels: pulumi.decodeOptionalInput(
+        map['userLabels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

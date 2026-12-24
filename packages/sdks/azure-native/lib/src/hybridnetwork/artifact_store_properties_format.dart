@@ -1,45 +1,52 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'artifact_store_properties_format_managed_resource_group_configuration.dart';
 
 /// Artifact store properties.
-class ArtifactStorePropertiesFormat {
+class const ArtifactStorePropertiesFormat({
   /// The artifact store backing resource network access type
-  final pulumi.Input<dynamic>? backingResourcePublicNetworkAccess;
-  final pulumi.Input<ArtifactStorePropertiesFormatManagedResourceGroupConfiguration?>? managedResourceGroupConfiguration;
+  final pulumi.Input<dynamic>? backingResourcePublicNetworkAccess,
+  final pulumi.Input<
+    ArtifactStorePropertiesFormatManagedResourceGroupConfiguration?
+  >?
+  managedResourceGroupConfiguration,
+
   /// The replication strategy.
-  final pulumi.Input<dynamic>? replicationStrategy;
+  final pulumi.Input<dynamic>? replicationStrategy,
+
   /// The artifact store type.
-  final pulumi.Input<dynamic>? storeType;
-
-  /// Creates a new [ArtifactStorePropertiesFormat].
-  /// [backingResourcePublicNetworkAccess] The artifact store backing resource network access type
-  /// [managedResourceGroupConfiguration] Optional.
-  /// [replicationStrategy] The replication strategy.
-  /// [storeType] The artifact store type.
-  const ArtifactStorePropertiesFormat({
-    this.backingResourcePublicNetworkAccess,
-    this.managedResourceGroupConfiguration,
-    this.replicationStrategy,
-    this.storeType,
-  });
-
+  final pulumi.Input<dynamic>? storeType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backingResourcePublicNetworkAccess': ?backingResourcePublicNetworkAccess,
-      'managedResourceGroupConfiguration': ?pulumi.Input.mapOptionalInputValue<ArtifactStorePropertiesFormatManagedResourceGroupConfiguration, Map<String, dynamic>>(managedResourceGroupConfiguration, (value) => value.toMap()),
+      'managedResourceGroupConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            ArtifactStorePropertiesFormatManagedResourceGroupConfiguration,
+            Map<String, dynamic>
+          >(managedResourceGroupConfiguration, (value) => value.toMap()),
       'replicationStrategy': ?replicationStrategy,
       'storeType': ?storeType,
     };
   }
 
-  factory ArtifactStorePropertiesFormat.fromMap(Map<String, dynamic> map) {
-    return ArtifactStorePropertiesFormat(
-      backingResourcePublicNetworkAccess: (() { final guardedValue = map['backingResourcePublicNetworkAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      managedResourceGroupConfiguration: (() { final guardedValue = map['managedResourceGroupConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ArtifactStorePropertiesFormatManagedResourceGroupConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      replicationStrategy: (() { final guardedValue = map['replicationStrategy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      storeType: (() { final guardedValue = map['storeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backingResourcePublicNetworkAccess: pulumi.decodeOptionalInput(
+        map['backingResourcePublicNetworkAccess'],
+        (value) => value,
+      ),
+      managedResourceGroupConfiguration: pulumi.decodeOptionalObjectInput(
+        map['managedResourceGroupConfiguration'],
+        ArtifactStorePropertiesFormatManagedResourceGroupConfiguration.fromMap,
+      ),
+      replicationStrategy: pulumi.decodeOptionalInput(
+        map['replicationStrategy'],
+        (value) => value,
+      ),
+      storeType: pulumi.decodeOptionalInput(map['storeType'], (value) => value),
     );
   }
 }

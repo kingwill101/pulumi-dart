@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class QueryTemplateRoutine {
+class const QueryTemplateRoutine({
   /// SQL query logic.
-  final pulumi.Input<String?>? definitionBody;
+  final pulumi.Input<String?>? definitionBody,
+
   /// Type of routine (e.g., TABLE_VALUED_FUNCTION).
   /// Possible values are: `TABLE_VALUED_FUNCTION`.
-  final pulumi.Input<String?>? routineType;
-
-  /// Creates a new [QueryTemplateRoutine].
-  /// [definitionBody] SQL query logic.
-  /// [routineType] Type of routine (e.g., TABLE_VALUED_FUNCTION).
-  const QueryTemplateRoutine({
-    this.definitionBody,
-    this.routineType,
-  });
-
+  final pulumi.Input<String?>? routineType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'definitionBody': ?definitionBody,
@@ -24,10 +17,16 @@ class QueryTemplateRoutine {
     };
   }
 
-  factory QueryTemplateRoutine.fromMap(Map<String, dynamic> map) {
-    return QueryTemplateRoutine(
-      definitionBody: (() { final guardedValue = map['definitionBody']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routineType: (() { final guardedValue = map['routineType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      definitionBody: pulumi.decodeOptionalInput(
+        map['definitionBody'],
+        pulumi.decodeString,
+      ),
+      routineType: pulumi.decodeOptionalInput(
+        map['routineType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

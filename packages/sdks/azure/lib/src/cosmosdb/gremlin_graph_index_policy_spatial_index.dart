@@ -2,30 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GremlinGraphIndexPolicySpatialIndex {
+class const GremlinGraphIndexPolicySpatialIndex({
   /// Path for which the indexing behaviour applies to. According to the service design, all spatial types including `LineString`, `MultiPolygon`, `Point`, and `Polygon` will be applied to the path.
-  final pulumi.Input<String> path;
-  final pulumi.Input<List<String>?>? types;
-
-  /// Creates a new [GremlinGraphIndexPolicySpatialIndex].
-  /// [path] Path for which the indexing behaviour applies to. According to the service design, all spatial types including `LineString`, `MultiPolygon`, `Point`, and `Polygon` will be applied to the path.
-  /// [types] Optional.
-  const GremlinGraphIndexPolicySpatialIndex({
-    required this.path,
-    this.types,
-  });
-
+  required final pulumi.Input<String> path,
+  final pulumi.Input<List<String>?>? types,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': path,
-      'types': ?types,
-    };
+    return <String, dynamic>{'path': path, 'types': ?types};
   }
 
-  factory GremlinGraphIndexPolicySpatialIndex.fromMap(Map<String, dynamic> map) {
-    return GremlinGraphIndexPolicySpatialIndex(
-      path: pulumi.Input.fromValue(map['path'] as String),
-      types: (() { final guardedValue = map['types']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      types: pulumi.decodeOptionalInput(
+        map['types'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

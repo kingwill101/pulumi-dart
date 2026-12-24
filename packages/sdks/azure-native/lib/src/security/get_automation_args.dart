@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAutomation.
 /// {@endtemplate}
 /// {@macro pulumi_security_get_automation_args_doc}
-class GetAutomationArgs {
+class const GetAutomationArgs({
   /// The security automation name.
-  final pulumi.Input<String> automationName;
+  required final pulumi.Input<String> automationName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAutomationArgs].
-  /// [automationName] The security automation name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAutomationArgs({
-    required this.automationName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'automationName': automationName,
@@ -27,10 +20,16 @@ class GetAutomationArgs {
     };
   }
 
-  factory GetAutomationArgs.fromMap(Map<String, dynamic> map) {
-    return GetAutomationArgs(
-      automationName: pulumi.Input.fromValue(map['automationName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automationName: pulumi.decodeInput(
+        map['automationName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesInterfaceSourceHostdevPciAddressZpci {
+class const DomainDevicesInterfaceSourceHostdevPciAddressZpci({
   /// Sets the function identifier for the zPCI device's address.
-  final pulumi.Input<double?>? fid;
+  final pulumi.Input<double?>? fid,
+
   /// Defines the unique identifier for the zPCI address of the device.
-  final pulumi.Input<double?>? uid;
-
-  /// Creates a new [DomainDevicesInterfaceSourceHostdevPciAddressZpci].
-  /// [fid] Sets the function identifier for the zPCI device's address.
-  /// [uid] Defines the unique identifier for the zPCI address of the device.
-  const DomainDevicesInterfaceSourceHostdevPciAddressZpci({
-    this.fid,
-    this.uid,
-  });
-
+  final pulumi.Input<double?>? uid,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fid': ?fid,
-      'uid': ?uid,
-    };
+    return <String, dynamic>{'fid': ?fid, 'uid': ?uid};
   }
 
-  factory DomainDevicesInterfaceSourceHostdevPciAddressZpci.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesInterfaceSourceHostdevPciAddressZpci(
-      fid: (() { final guardedValue = map['fid']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      uid: (() { final guardedValue = map['uid']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fid: pulumi.decodeOptionalInput(map['fid'], pulumi.decodeNumber),
+      uid: pulumi.decodeOptionalInput(map['uid'], pulumi.decodeNumber),
     );
   }
 }

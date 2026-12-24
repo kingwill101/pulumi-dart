@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describe the owner source of governance rule
-class GovernanceRuleOwnerSource {
+class const GovernanceRuleOwnerSource({
   /// The owner type for the governance rule owner source
-  final pulumi.Input<dynamic>? type;
+  final pulumi.Input<dynamic>? type,
+
   /// The source value e.g. tag key like owner name or email address
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [GovernanceRuleOwnerSource].
-  /// [type] The owner type for the governance rule owner source
-  /// [value] The source value e.g. tag key like owner name or email address
-  const GovernanceRuleOwnerSource({
-    this.type,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': ?type,
-      'value': ?value,
-    };
+    return <String, dynamic>{'type': ?type, 'value': ?value};
   }
 
-  factory GovernanceRuleOwnerSource.fromMap(Map<String, dynamic> map) {
-    return GovernanceRuleOwnerSource(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

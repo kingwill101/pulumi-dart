@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_static_ips_args.dart';
 import 'get_static_ips_result.dart';
 
@@ -146,9 +147,11 @@ pulumi.Output<GetStaticIpsResult> getStaticIpsOutput(
   GetStaticIpsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:datastream/getStaticIps:getStaticIps',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStaticIpsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:datastream/getStaticIps:getStaticIps',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStaticIpsResult.fromMap);
 }

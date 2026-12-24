@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOauthIdpConfig.
 /// {@endtemplate}
 /// {@macro pulumi_identitytoolkit_v2_get_oauth_idp_config_args_doc}
-class GetOauthIdpConfigArgs {
-  final pulumi.Input<String> oauthIdpConfigId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [GetOauthIdpConfigArgs].
-  /// [oauthIdpConfigId] Required.
-  /// [project] Optional.
-  /// [tenantId] Required.
-  const GetOauthIdpConfigArgs({
-    required this.oauthIdpConfigId,
-    this.project,
-    required this.tenantId,
-  });
-
+class const GetOauthIdpConfigArgs({
+  required final pulumi.Input<String> oauthIdpConfigId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'oauthIdpConfigId': oauthIdpConfigId,
@@ -29,11 +19,14 @@ class GetOauthIdpConfigArgs {
     };
   }
 
-  factory GetOauthIdpConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetOauthIdpConfigArgs(
-      oauthIdpConfigId: pulumi.Input.fromValue(map['oauthIdpConfigId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      oauthIdpConfigId: pulumi.decodeInput(
+        map['oauthIdpConfigId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

@@ -1,14 +1,17 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'router_nat_rule_action.dart';
 
-class RouterNatRule {
+class const RouterNatRule({
   /// The action to be enforced for traffic that matches this rule.
   /// Structure is documented below.
-  final pulumi.Input<RouterNatRuleAction?>? action;
+  final pulumi.Input<RouterNatRuleAction?>? action,
+
   /// An optional description of this rule.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// CEL expression that specifies the match condition that egress traffic from a VM is evaluated against.
   /// If it evaluates to true, the corresponding action is enforced.
   /// The following examples are valid match expressions for public NAT:
@@ -16,38 +19,37 @@ class RouterNatRule {
   /// "destination.ip == '1.1.0.1' || destination.ip == '8.8.8.8'"
   /// The following example is a valid match expression for private NAT:
   /// "nexthop.hub == 'https://networkconnectivity.googleapis.com/v1alpha1/projects/my-project/global/hub/hub-1'"
-  final pulumi.Input<String> match;
+  required final pulumi.Input<String> match,
+
   /// An integer uniquely identifying a rule in the list.
   /// The rule number must be a positive value between 0 and 65000, and must be unique among rules within a NAT.
-  final pulumi.Input<int> ruleNumber;
-
-  /// Creates a new [RouterNatRule].
-  /// [action] The action to be enforced for traffic that matches this rule.
-  /// [description] An optional description of this rule.
-  /// [match] CEL expression that specifies the match condition that egress traffic from a VM is evaluated against.
-  /// [ruleNumber] An integer uniquely identifying a rule in the list.
-  const RouterNatRule({
-    this.action,
-    this.description,
-    required this.match,
-    required this.ruleNumber,
-  });
-
+  required final pulumi.Input<int> ruleNumber,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'action': ?pulumi.Input.mapOptionalInputValue<RouterNatRuleAction, Map<String, dynamic>>(action, (value) => value.toMap()),
+      'action':
+          ?pulumi.Input.mapOptionalInputValue<
+            RouterNatRuleAction,
+            Map<String, dynamic>
+          >(action, (value) => value.toMap()),
       'description': ?description,
       'match': match,
       'ruleNumber': ruleNumber,
     };
   }
 
-  factory RouterNatRule.fromMap(Map<String, dynamic> map) {
-    return RouterNatRule(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RouterNatRuleAction.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      match: pulumi.Input.fromValue(map['match'] as String),
-      ruleNumber: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['ruleNumber'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalObjectInput(
+        map['action'],
+        RouterNatRuleAction.fromMap,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      match: pulumi.decodeInput(map['match'], pulumi.decodeString),
+      ruleNumber: pulumi.decodeInput(map['ruleNumber'], pulumi.decodeInt),
     );
   }
 }

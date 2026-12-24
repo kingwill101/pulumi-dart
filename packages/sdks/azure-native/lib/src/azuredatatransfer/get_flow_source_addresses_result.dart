@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getFlowSourceAddresses.
-class GetFlowSourceAddressesResult {
+class const GetFlowSourceAddressesResult({
   /// A source IP address or CIDR range
-  final List<String>? sourceAddresses;
-
-  /// Creates a new [GetFlowSourceAddressesResult].
-  /// [sourceAddresses] A source IP address or CIDR range
-  const GetFlowSourceAddressesResult({
-    this.sourceAddresses,
-  });
-
+  final List<String>? sourceAddresses,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sourceAddresses': ?sourceAddresses,
-    };
+    return <String, dynamic>{'sourceAddresses': ?sourceAddresses};
   }
 
-  factory GetFlowSourceAddressesResult.fromMap(Map<String, dynamic> map) {
-    return GetFlowSourceAddressesResult(
-      sourceAddresses: (() { final guardedValue = map['sourceAddresses']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sourceAddresses: pulumi.decodeOptional(
+        map['sourceAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

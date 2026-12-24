@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCloudConnector.
 /// {@endtemplate}
 /// {@macro pulumi_hybridcloud_get_cloud_connector_args_doc}
-class GetCloudConnectorArgs {
+class const GetCloudConnectorArgs({
   /// The name of the cloud connector resource
-  final pulumi.Input<String> cloudConnectorName;
+  required final pulumi.Input<String> cloudConnectorName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCloudConnectorArgs].
-  /// [cloudConnectorName] The name of the cloud connector resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCloudConnectorArgs({
-    required this.cloudConnectorName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudConnectorName': cloudConnectorName,
@@ -27,10 +20,16 @@ class GetCloudConnectorArgs {
     };
   }
 
-  factory GetCloudConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetCloudConnectorArgs(
-      cloudConnectorName: pulumi.Input.fromValue(map['cloudConnectorName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudConnectorName: pulumi.decodeInput(
+        map['cloudConnectorName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

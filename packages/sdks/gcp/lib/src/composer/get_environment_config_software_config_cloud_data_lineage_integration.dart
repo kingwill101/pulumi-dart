@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEnvironmentConfigSoftwareConfigCloudDataLineageIntegration {
+class const GetEnvironmentConfigSoftwareConfigCloudDataLineageIntegration({
   /// Whether or not Cloud Data Lineage integration is enabled.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetEnvironmentConfigSoftwareConfigCloudDataLineageIntegration].
-  /// [enabled] Whether or not Cloud Data Lineage integration is enabled.
-  const GetEnvironmentConfigSoftwareConfigCloudDataLineageIntegration({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetEnvironmentConfigSoftwareConfigCloudDataLineageIntegration.fromMap(Map<String, dynamic> map) {
-    return GetEnvironmentConfigSoftwareConfigCloudDataLineageIntegration(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

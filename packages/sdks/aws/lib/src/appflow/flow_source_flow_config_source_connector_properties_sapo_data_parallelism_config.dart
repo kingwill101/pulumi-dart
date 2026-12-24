@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FlowSourceFlowConfigSourceConnectorPropertiesSapoDataParallelismConfig {
+class const FlowSourceFlowConfigSourceConnectorPropertiesSapoDataParallelismConfig({
   /// Maximum number of processes that Amazon AppFlow runs at the same time when it retrieves your data from your SAP application.
-  final pulumi.Input<int> maxPageSize;
-
-  /// Creates a new [FlowSourceFlowConfigSourceConnectorPropertiesSapoDataParallelismConfig].
-  /// [maxPageSize] Maximum number of processes that Amazon AppFlow runs at the same time when it retrieves your data from your SAP application.
-  const FlowSourceFlowConfigSourceConnectorPropertiesSapoDataParallelismConfig({
-    required this.maxPageSize,
-  });
-
+  required final pulumi.Input<int> maxPageSize,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxPageSize': maxPageSize,
-    };
+    return <String, dynamic>{'maxPageSize': maxPageSize};
   }
 
-  factory FlowSourceFlowConfigSourceConnectorPropertiesSapoDataParallelismConfig.fromMap(Map<String, dynamic> map) {
-    return FlowSourceFlowConfigSourceConnectorPropertiesSapoDataParallelismConfig(
-      maxPageSize: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxPageSize'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxPageSize: pulumi.decodeInput(map['maxPageSize'], pulumi.decodeInt),
     );
   }
 }

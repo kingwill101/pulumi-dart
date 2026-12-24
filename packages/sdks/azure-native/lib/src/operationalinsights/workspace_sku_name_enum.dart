@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The name of the SKU.
-enum WorkspaceSkuNameEnum implements pulumi.PulumiEnum<String> {
+enum WorkspaceSkuNameEnum(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueFree("Free"),
   valueStandard("Standard"),
   valuePremium("Premium"),
@@ -11,16 +12,15 @@ enum WorkspaceSkuNameEnum implements pulumi.PulumiEnum<String> {
   valueCapacityReservation("CapacityReservation"),
   valueLACluster("LACluster");
 
-  const WorkspaceSkuNameEnum(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WorkspaceSkuNameEnum fromValue(String value) {
-    for (final item in WorkspaceSkuNameEnum.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WorkspaceSkuNameEnum value: $value');
-  }
+  static WorkspaceSkuNameEnum fromValue(String value) => switch (value) {
+    "Free" => .valueFree,
+    "Standard" => .valueStandard,
+    "Premium" => .valuePremium,
+    "PerNode" => .valuePerNode,
+    "PerGB2018" => .valuePerGB2018,
+    "Standalone" => .valueStandalone,
+    "CapacityReservation" => .valueCapacityReservation,
+    "LACluster" => .valueLACluster,
+    _ => throw ArgumentError('Unknown WorkspaceSkuNameEnum value: $value'),
+  };
 }

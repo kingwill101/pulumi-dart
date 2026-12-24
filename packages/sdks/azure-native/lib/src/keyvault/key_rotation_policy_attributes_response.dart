@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class KeyRotationPolicyAttributesResponse {
+class const KeyRotationPolicyAttributesResponse({
   /// Creation time in seconds since 1970-01-01T00:00:00Z.
-  final pulumi.Input<double> created;
+  required final pulumi.Input<double> created,
+
   /// The expiration time for the new key version. It should be in ISO8601 format. Eg: 'P90D', 'P1Y'.
-  final pulumi.Input<String?>? expiryTime;
+  final pulumi.Input<String?>? expiryTime,
+
   /// Last updated time in seconds since 1970-01-01T00:00:00Z.
-  final pulumi.Input<double> updated;
-
-  /// Creates a new [KeyRotationPolicyAttributesResponse].
-  /// [created] Creation time in seconds since 1970-01-01T00:00:00Z.
-  /// [expiryTime] The expiration time for the new key version. It should be in ISO8601 format. Eg: 'P90D', 'P1Y'.
-  /// [updated] Last updated time in seconds since 1970-01-01T00:00:00Z.
-  const KeyRotationPolicyAttributesResponse({
-    required this.created,
-    this.expiryTime,
-    required this.updated,
-  });
-
+  required final pulumi.Input<double> updated,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'created': created,
@@ -28,11 +20,14 @@ class KeyRotationPolicyAttributesResponse {
     };
   }
 
-  factory KeyRotationPolicyAttributesResponse.fromMap(Map<String, dynamic> map) {
-    return KeyRotationPolicyAttributesResponse(
-      created: pulumi.Input.fromValue((map['created'] as num).toDouble()),
-      expiryTime: (() { final guardedValue = map['expiryTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updated: pulumi.Input.fromValue((map['updated'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      created: pulumi.decodeInput(map['created'], pulumi.decodeNumber),
+      expiryTime: pulumi.decodeOptionalInput(
+        map['expiryTime'],
+        pulumi.decodeString,
+      ),
+      updated: pulumi.decodeInput(map['updated'], pulumi.decodeNumber),
     );
   }
 }

@@ -1,57 +1,77 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'contact_profile_link_channel_end_point.dart';
 
-class ContactProfileLinkChannel {
+class const ContactProfileLinkChannel({
   /// Bandwidth in MHz.
-  final pulumi.Input<double> bandwidthMhz;
+  required final pulumi.Input<double> bandwidthMhz,
+
   /// Center frequency in MHz.
-  final pulumi.Input<double> centerFrequencyMhz;
+  required final pulumi.Input<double> centerFrequencyMhz,
+
   /// Copy of the modem configuration file such as Kratos QRadio or Kratos QuantumRx. Only valid for downlink directions. If provided, the modem connects to the customer endpoint and sends demodulated data instead of a VITA.49 stream.
-  final pulumi.Input<String?>? demodulationConfiguration;
+  final pulumi.Input<String?>? demodulationConfiguration,
+
   /// Customer End point to store/retrieve data during a contact. An `endPoint` block as defined below.
-  final pulumi.Input<List<ContactProfileLinkChannelEndPoint>> endPoints;
+  required final pulumi.Input<List<ContactProfileLinkChannelEndPoint>>
+  endPoints,
+
   /// Copy of the modem configuration file such as Kratos QRadio. Only valid for uplink directions. If provided, the modem connects to the customer endpoint and accepts commands from the customer instead of a VITA.49 stream.
-  final pulumi.Input<String?>? modulationConfiguration;
+  final pulumi.Input<String?>? modulationConfiguration,
+
   /// Name of the channel.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ContactProfileLinkChannel].
-  /// [bandwidthMhz] Bandwidth in MHz.
-  /// [centerFrequencyMhz] Center frequency in MHz.
-  /// [demodulationConfiguration] Copy of the modem configuration file such as Kratos QRadio or Kratos QuantumRx. Only valid for downlink directions. If provided, the modem connects to the customer endpoint and sends demodulated data instead of a VITA.49 stream.
-  /// [endPoints] Customer End point to store/retrieve data during a contact. An `endPoint` block as defined below.
-  /// [modulationConfiguration] Copy of the modem configuration file such as Kratos QRadio. Only valid for uplink directions. If provided, the modem connects to the customer endpoint and accepts commands from the customer instead of a VITA.49 stream.
-  /// [name] Name of the channel.
-  const ContactProfileLinkChannel({
-    required this.bandwidthMhz,
-    required this.centerFrequencyMhz,
-    this.demodulationConfiguration,
-    required this.endPoints,
-    this.modulationConfiguration,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bandwidthMhz': bandwidthMhz,
       'centerFrequencyMhz': centerFrequencyMhz,
       'demodulationConfiguration': ?demodulationConfiguration,
-      'endPoints': pulumi.Input.mapInputValue<List<ContactProfileLinkChannelEndPoint>, List<Map<String, dynamic>>>(endPoints, (value) => pulumi.Input.encodeList<ContactProfileLinkChannelEndPoint, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'endPoints':
+          pulumi.Input.mapInputValue<
+            List<ContactProfileLinkChannelEndPoint>,
+            List<Map<String, dynamic>>
+          >(
+            endPoints,
+            (value) =>
+                pulumi.Input.encodeList<
+                  ContactProfileLinkChannelEndPoint,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'modulationConfiguration': ?modulationConfiguration,
       'name': name,
     };
   }
 
-  factory ContactProfileLinkChannel.fromMap(Map<String, dynamic> map) {
-    return ContactProfileLinkChannel(
-      bandwidthMhz: pulumi.Input.fromValue((map['bandwidthMhz'] as num).toDouble()),
-      centerFrequencyMhz: pulumi.Input.fromValue((map['centerFrequencyMhz'] as num).toDouble()),
-      demodulationConfiguration: (() { final guardedValue = map['demodulationConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endPoints: pulumi.Input.fromValue(pulumi.Input.decodeList<ContactProfileLinkChannelEndPoint>(map['endPoints']!, (value) => ContactProfileLinkChannelEndPoint.fromMap((value as Map).cast<String, dynamic>()))),
-      modulationConfiguration: (() { final guardedValue = map['modulationConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bandwidthMhz: pulumi.decodeInput(
+        map['bandwidthMhz'],
+        pulumi.decodeNumber,
+      ),
+      centerFrequencyMhz: pulumi.decodeInput(
+        map['centerFrequencyMhz'],
+        pulumi.decodeNumber,
+      ),
+      demodulationConfiguration: pulumi.decodeOptionalInput(
+        map['demodulationConfiguration'],
+        pulumi.decodeString,
+      ),
+      endPoints: pulumi.decodeInput(
+        map['endPoints'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          ContactProfileLinkChannelEndPoint.fromMap,
+        ),
+      ),
+      modulationConfiguration: pulumi.decodeOptionalInput(
+        map['modulationConfiguration'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

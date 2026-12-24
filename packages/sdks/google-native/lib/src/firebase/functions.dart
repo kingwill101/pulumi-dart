@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_android_app_args.dart';
 import 'get_android_app_result.dart';
 import 'get_ios_app_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetAndroidAppResult> getAndroidAppOutput(
   GetAndroidAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firebase/v1beta1:getAndroidApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAndroidAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firebase/v1beta1:getAndroidApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAndroidAppResult.fromMap);
 }
 
 /// Gets the specified IosApp.
@@ -53,11 +56,13 @@ pulumi.Output<GetIosAppResult> getIosAppOutput(
   GetIosAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firebase/v1beta1:getIosApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIosAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firebase/v1beta1:getIosApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIosAppResult.fromMap);
 }
 
 /// Gets the specified WebApp.
@@ -80,9 +85,11 @@ pulumi.Output<GetWebAppResult> getWebAppOutput(
   GetWebAppArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firebase/v1beta1:getWebApp',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebAppResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firebase/v1beta1:getWebApp',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebAppResult.fromMap);
 }

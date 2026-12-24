@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UptimeCheckConfigHttpCheckPingConfig {
+class const UptimeCheckConfigHttpCheckPingConfig({
   /// Number of ICMP pings. A maximum of 3 ICMP pings is currently supported.
-  final pulumi.Input<int> pingsCount;
-
-  /// Creates a new [UptimeCheckConfigHttpCheckPingConfig].
-  /// [pingsCount] Number of ICMP pings. A maximum of 3 ICMP pings is currently supported.
-  const UptimeCheckConfigHttpCheckPingConfig({
-    required this.pingsCount,
-  });
-
+  required final pulumi.Input<int> pingsCount,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'pingsCount': pingsCount,
-    };
+    return <String, dynamic>{'pingsCount': pingsCount};
   }
 
-  factory UptimeCheckConfigHttpCheckPingConfig.fromMap(Map<String, dynamic> map) {
-    return UptimeCheckConfigHttpCheckPingConfig(
-      pingsCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['pingsCount'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pingsCount: pulumi.decodeInput(map['pingsCount'], pulumi.decodeInt),
     );
   }
 }

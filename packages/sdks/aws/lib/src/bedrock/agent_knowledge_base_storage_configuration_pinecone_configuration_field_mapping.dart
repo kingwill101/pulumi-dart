@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentKnowledgeBaseStorageConfigurationPineconeConfigurationFieldMapping {
+class const AgentKnowledgeBaseStorageConfigurationPineconeConfigurationFieldMapping({
   /// Name of the field in which Amazon Bedrock stores metadata about the vector store.
-  final pulumi.Input<String> metadataField;
+  required final pulumi.Input<String> metadataField,
+
   /// Name of the field in which Amazon Bedrock stores the raw text from your data. The text is split according to the chunking strategy you choose.
-  final pulumi.Input<String> textField;
-
-  /// Creates a new [AgentKnowledgeBaseStorageConfigurationPineconeConfigurationFieldMapping].
-  /// [metadataField] Name of the field in which Amazon Bedrock stores metadata about the vector store.
-  /// [textField] Name of the field in which Amazon Bedrock stores the raw text from your data. The text is split according to the chunking strategy you choose.
-  const AgentKnowledgeBaseStorageConfigurationPineconeConfigurationFieldMapping({
-    required this.metadataField,
-    required this.textField,
-  });
-
+  required final pulumi.Input<String> textField,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metadataField': metadataField,
@@ -23,10 +16,13 @@ class AgentKnowledgeBaseStorageConfigurationPineconeConfigurationFieldMapping {
     };
   }
 
-  factory AgentKnowledgeBaseStorageConfigurationPineconeConfigurationFieldMapping.fromMap(Map<String, dynamic> map) {
-    return AgentKnowledgeBaseStorageConfigurationPineconeConfigurationFieldMapping(
-      metadataField: pulumi.Input.fromValue(map['metadataField'] as String),
-      textField: pulumi.Input.fromValue(map['textField'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metadataField: pulumi.decodeInput(
+        map['metadataField'],
+        pulumi.decodeString,
+      ),
+      textField: pulumi.decodeInput(map['textField'], pulumi.decodeString),
     );
   }
 }

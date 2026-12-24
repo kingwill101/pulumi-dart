@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Username / Password Credentials to connect to guest.
-class GuestCredentialResponse {
+class const GuestCredentialResponse({
   /// Gets or sets username to connect with the guest.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [GuestCredentialResponse].
-  /// [username] Gets or sets username to connect with the guest.
-  const GuestCredentialResponse({
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'username': username,
-    };
+    return <String, dynamic>{'username': username};
   }
 
-  factory GuestCredentialResponse.fromMap(Map<String, dynamic> map) {
-    return GuestCredentialResponse(
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

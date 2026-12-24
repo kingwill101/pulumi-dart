@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_policy_args.dart';
 import 'data_policy_data_masking_policy.dart';
 import 'data_policy_state.dart';
@@ -678,11 +679,14 @@ class DataPolicy extends pulumi.CustomResource {
   /// The data masking policy that specifies the data masking rule to use.
   /// Structure is documented below.
   late final pulumi.Output<DataPolicyDataMaskingPolicy?> dataMaskingPolicy;
+
   /// User-assigned (human readable) ID of the data policy that needs to be unique within a project. Used as {dataPolicyId} in part of the resource name.
   late final pulumi.Output<String> dataPolicyId;
+
   /// The enrollment level of the service.
   /// Possible values are: `COLUMN_LEVEL_SECURITY_POLICY`, `DATA_MASKING_POLICY`.
   late final pulumi.Output<String> dataPolicyType;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -690,12 +694,16 @@ class DataPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The name of the location of the data policy.
   late final pulumi.Output<String> location;
+
   /// Resource name of this data policy, in the format of projects/{project_number}/locations/{locationId}/dataPolicies/{dataPolicyId}.
   late final pulumi.Output<String> name;
+
   /// Policy tag resource name, in the format of projects/{project_number}/locations/{locationId}/taxonomies/{taxonomyId}/policyTags/{policyTag_id}.
   late final pulumi.Output<String> policyTag;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -709,12 +717,16 @@ class DataPolicy extends pulumi.CustomResource {
     DataPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquerydatapolicy/dataPolicy:DataPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    dataMaskingPolicy = registerOutput<DataPolicyDataMaskingPolicy?>('dataMaskingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataPolicyDataMaskingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:bigquerydatapolicy/dataPolicy:DataPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    dataMaskingPolicy = registerOutput<DataPolicyDataMaskingPolicy?>(
+      'dataMaskingPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataPolicyDataMaskingPolicy.fromMap),
+    );
     dataPolicyId = registerOutput<String>('dataPolicyId');
     dataPolicyType = registerOutput<String>('dataPolicyType');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -743,12 +755,16 @@ class DataPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquerydatapolicy/dataPolicy:DataPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    dataMaskingPolicy = registerOutput<DataPolicyDataMaskingPolicy?>('dataMaskingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataPolicyDataMaskingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:bigquerydatapolicy/dataPolicy:DataPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    dataMaskingPolicy = registerOutput<DataPolicyDataMaskingPolicy?>(
+      'dataMaskingPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataPolicyDataMaskingPolicy.fromMap),
+    );
     dataPolicyId = registerOutput<String>('dataPolicyId');
     dataPolicyType = registerOutput<String>('dataPolicyType');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -767,12 +783,16 @@ class DataPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    dataMaskingPolicy = registerOutput<DataPolicyDataMaskingPolicy?>('dataMaskingPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataPolicyDataMaskingPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dataMaskingPolicy = registerOutput<DataPolicyDataMaskingPolicy?>(
+      'dataMaskingPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataPolicyDataMaskingPolicy.fromMap),
+    );
     dataPolicyId = registerOutput<String>('dataPolicyId');
     dataPolicyType = registerOutput<String>('dataPolicyType');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     policyTag = registerOutput<String>('policyTag');
     project = registerOutput<String>('project');
   }

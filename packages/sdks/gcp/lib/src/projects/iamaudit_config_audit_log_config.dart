@@ -2,25 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IAMAuditConfigAuditLogConfig {
+class const IAMAuditConfigAuditLogConfig({
   /// Identities that do not cause logging for this type of permission.
   /// Each entry can have one of the following values:
   /// * **user:{emailid}**: An email address that represents a specific Google account. For example, alice@gmail.com or joe@example.com.
   /// * **serviceAccount:{emailid}**: An email address that represents a service account. For example, my-other-app@appspot.gserviceaccount.com.
   /// * **group:{emailid}**: An email address that represents a Google group. For example, admins@example.com.
   /// * **domain:{domain}**: A Google Workspace domain (primary, instead of alias) name that represents all the users of that domain. For example, google.com or example.com.
-  final pulumi.Input<List<String>?>? exemptedMembers;
+  final pulumi.Input<List<String>?>? exemptedMembers,
+
   /// Permission type for which logging is to be configured.  Must be one of `DATA_READ`, `DATA_WRITE`, or `ADMIN_READ`.
-  final pulumi.Input<String> logType;
-
-  /// Creates a new [IAMAuditConfigAuditLogConfig].
-  /// [exemptedMembers] Identities that do not cause logging for this type of permission.
-  /// [logType] Permission type for which logging is to be configured.  Must be one of `DATA_READ`, `DATA_WRITE`, or `ADMIN_READ`.
-  const IAMAuditConfigAuditLogConfig({
-    this.exemptedMembers,
-    required this.logType,
-  });
-
+  required final pulumi.Input<String> logType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'exemptedMembers': ?exemptedMembers,
@@ -28,10 +21,13 @@ class IAMAuditConfigAuditLogConfig {
     };
   }
 
-  factory IAMAuditConfigAuditLogConfig.fromMap(Map<String, dynamic> map) {
-    return IAMAuditConfigAuditLogConfig(
-      exemptedMembers: (() { final guardedValue = map['exemptedMembers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      logType: pulumi.Input.fromValue(map['logType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      exemptedMembers: pulumi.decodeOptionalInput(
+        map['exemptedMembers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      logType: pulumi.decodeInput(map['logType'], pulumi.decodeString),
     );
   }
 }

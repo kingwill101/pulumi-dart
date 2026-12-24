@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_azure_cli_script_args.dart';
 import 'get_azure_cli_script_result.dart';
 import 'get_azure_power_shell_script_args.dart';
@@ -58,11 +59,13 @@ pulumi.Output<GetAzureCliScriptResult> getAzureCliScriptOutput(
   GetAzureCliScriptArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getAzureCliScript',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAzureCliScriptResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getAzureCliScript',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAzureCliScriptResult.fromMap);
 }
 
 /// Gets a deployment script with a given name.
@@ -87,11 +90,13 @@ pulumi.Output<GetAzurePowerShellScriptResult> getAzurePowerShellScriptOutput(
   GetAzurePowerShellScriptArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getAzurePowerShellScript',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAzurePowerShellScriptResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getAzurePowerShellScript',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAzurePowerShellScriptResult.fromMap);
 }
 
 /// Gets a deployment.
@@ -118,11 +123,13 @@ pulumi.Output<GetDeploymentResult> getDeploymentOutput(
   GetDeploymentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getDeployment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getDeployment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentResult.fromMap);
 }
 
 /// Gets a deployment.
@@ -132,7 +139,8 @@ pulumi.Output<GetDeploymentResult> getDeploymentOutput(
 /// Other available API versions: 2020-10-01, 2021-01-01, 2021-04-01, 2022-09-01, 2023-07-01, 2024-07-01, 2024-11-01, 2025-03-01, 2025-04-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native resources [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_resources_get_deployment_at_management_group_scope_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDeploymentAtManagementGroupScopeResult> getDeploymentAtManagementGroupScope(
+Future<GetDeploymentAtManagementGroupScopeResult>
+getDeploymentAtManagementGroupScope(
   GetDeploymentAtManagementGroupScopeArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -145,15 +153,18 @@ Future<GetDeploymentAtManagementGroupScopeResult> getDeploymentAtManagementGroup
   return GetDeploymentAtManagementGroupScopeResult.fromMap(result);
 }
 
-pulumi.Output<GetDeploymentAtManagementGroupScopeResult> getDeploymentAtManagementGroupScopeOutput(
+pulumi.Output<GetDeploymentAtManagementGroupScopeResult>
+getDeploymentAtManagementGroupScopeOutput(
   GetDeploymentAtManagementGroupScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getDeploymentAtManagementGroupScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentAtManagementGroupScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getDeploymentAtManagementGroupScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentAtManagementGroupScopeResult.fromMap);
 }
 
 /// Gets a deployment.
@@ -180,11 +191,13 @@ pulumi.Output<GetDeploymentAtScopeResult> getDeploymentAtScopeOutput(
   GetDeploymentAtScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getDeploymentAtScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentAtScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getDeploymentAtScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentAtScopeResult.fromMap);
 }
 
 /// Gets a deployment.
@@ -207,15 +220,18 @@ Future<GetDeploymentAtSubscriptionScopeResult> getDeploymentAtSubscriptionScope(
   return GetDeploymentAtSubscriptionScopeResult.fromMap(result);
 }
 
-pulumi.Output<GetDeploymentAtSubscriptionScopeResult> getDeploymentAtSubscriptionScopeOutput(
+pulumi.Output<GetDeploymentAtSubscriptionScopeResult>
+getDeploymentAtSubscriptionScopeOutput(
   GetDeploymentAtSubscriptionScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getDeploymentAtSubscriptionScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentAtSubscriptionScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getDeploymentAtSubscriptionScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentAtSubscriptionScopeResult.fromMap);
 }
 
 /// Gets a deployment.
@@ -238,15 +254,18 @@ Future<GetDeploymentAtTenantScopeResult> getDeploymentAtTenantScope(
   return GetDeploymentAtTenantScopeResult.fromMap(result);
 }
 
-pulumi.Output<GetDeploymentAtTenantScopeResult> getDeploymentAtTenantScopeOutput(
+pulumi.Output<GetDeploymentAtTenantScopeResult>
+getDeploymentAtTenantScopeOutput(
   GetDeploymentAtTenantScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getDeploymentAtTenantScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentAtTenantScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getDeploymentAtTenantScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentAtTenantScopeResult.fromMap);
 }
 
 /// Gets the Deployment stack with the given name.
@@ -256,7 +275,8 @@ pulumi.Output<GetDeploymentAtTenantScopeResult> getDeploymentAtTenantScopeOutput
 /// Other available API versions: 2022-08-01-preview, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native resources [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_resources_get_deployment_stack_at_management_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDeploymentStackAtManagementGroupResult> getDeploymentStackAtManagementGroup(
+Future<GetDeploymentStackAtManagementGroupResult>
+getDeploymentStackAtManagementGroup(
   GetDeploymentStackAtManagementGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -269,15 +289,18 @@ Future<GetDeploymentStackAtManagementGroupResult> getDeploymentStackAtManagement
   return GetDeploymentStackAtManagementGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetDeploymentStackAtManagementGroupResult> getDeploymentStackAtManagementGroupOutput(
+pulumi.Output<GetDeploymentStackAtManagementGroupResult>
+getDeploymentStackAtManagementGroupOutput(
   GetDeploymentStackAtManagementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getDeploymentStackAtManagementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentStackAtManagementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getDeploymentStackAtManagementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentStackAtManagementGroupResult.fromMap);
 }
 
 /// Gets the Deployment stack with the given name.
@@ -287,7 +310,8 @@ pulumi.Output<GetDeploymentStackAtManagementGroupResult> getDeploymentStackAtMan
 /// Other available API versions: 2022-08-01-preview, 2025-07-01. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native resources [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_resources_get_deployment_stack_at_resource_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDeploymentStackAtResourceGroupResult> getDeploymentStackAtResourceGroup(
+Future<GetDeploymentStackAtResourceGroupResult>
+getDeploymentStackAtResourceGroup(
   GetDeploymentStackAtResourceGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -300,15 +324,18 @@ Future<GetDeploymentStackAtResourceGroupResult> getDeploymentStackAtResourceGrou
   return GetDeploymentStackAtResourceGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetDeploymentStackAtResourceGroupResult> getDeploymentStackAtResourceGroupOutput(
+pulumi.Output<GetDeploymentStackAtResourceGroupResult>
+getDeploymentStackAtResourceGroupOutput(
   GetDeploymentStackAtResourceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getDeploymentStackAtResourceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentStackAtResourceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getDeploymentStackAtResourceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentStackAtResourceGroupResult.fromMap);
 }
 
 /// Gets the Deployment stack with the given name.
@@ -331,15 +358,18 @@ Future<GetDeploymentStackAtSubscriptionResult> getDeploymentStackAtSubscription(
   return GetDeploymentStackAtSubscriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetDeploymentStackAtSubscriptionResult> getDeploymentStackAtSubscriptionOutput(
+pulumi.Output<GetDeploymentStackAtSubscriptionResult>
+getDeploymentStackAtSubscriptionOutput(
   GetDeploymentStackAtSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getDeploymentStackAtSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentStackAtSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getDeploymentStackAtSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentStackAtSubscriptionResult.fromMap);
 }
 
 /// Gets the Deployment stack with the given name.
@@ -347,7 +377,8 @@ pulumi.Output<GetDeploymentStackAtSubscriptionResult> getDeploymentStackAtSubscr
 /// Uses Azure REST API version 2025-07-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_resources_get_deployment_stacks_what_if_results_at_management_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDeploymentStacksWhatIfResultsAtManagementGroupResult> getDeploymentStacksWhatIfResultsAtManagementGroup(
+Future<GetDeploymentStacksWhatIfResultsAtManagementGroupResult>
+getDeploymentStacksWhatIfResultsAtManagementGroup(
   GetDeploymentStacksWhatIfResultsAtManagementGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -357,18 +388,23 @@ Future<GetDeploymentStacksWhatIfResultsAtManagementGroupResult> getDeploymentSta
     args.toMap(),
     options: pulumi.toDeploymentInvokeOptions(options),
   );
-  return GetDeploymentStacksWhatIfResultsAtManagementGroupResult.fromMap(result);
+  return GetDeploymentStacksWhatIfResultsAtManagementGroupResult.fromMap(
+    result,
+  );
 }
 
-pulumi.Output<GetDeploymentStacksWhatIfResultsAtManagementGroupResult> getDeploymentStacksWhatIfResultsAtManagementGroupOutput(
+pulumi.Output<GetDeploymentStacksWhatIfResultsAtManagementGroupResult>
+getDeploymentStacksWhatIfResultsAtManagementGroupOutput(
   GetDeploymentStacksWhatIfResultsAtManagementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getDeploymentStacksWhatIfResultsAtManagementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentStacksWhatIfResultsAtManagementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getDeploymentStacksWhatIfResultsAtManagementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentStacksWhatIfResultsAtManagementGroupResult.fromMap);
 }
 
 /// Gets the Deployment stack with the given name.
@@ -376,7 +412,8 @@ pulumi.Output<GetDeploymentStacksWhatIfResultsAtManagementGroupResult> getDeploy
 /// Uses Azure REST API version 2025-07-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_resources_get_deployment_stacks_what_if_results_at_resource_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDeploymentStacksWhatIfResultsAtResourceGroupResult> getDeploymentStacksWhatIfResultsAtResourceGroup(
+Future<GetDeploymentStacksWhatIfResultsAtResourceGroupResult>
+getDeploymentStacksWhatIfResultsAtResourceGroup(
   GetDeploymentStacksWhatIfResultsAtResourceGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -389,15 +426,18 @@ Future<GetDeploymentStacksWhatIfResultsAtResourceGroupResult> getDeploymentStack
   return GetDeploymentStacksWhatIfResultsAtResourceGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetDeploymentStacksWhatIfResultsAtResourceGroupResult> getDeploymentStacksWhatIfResultsAtResourceGroupOutput(
+pulumi.Output<GetDeploymentStacksWhatIfResultsAtResourceGroupResult>
+getDeploymentStacksWhatIfResultsAtResourceGroupOutput(
   GetDeploymentStacksWhatIfResultsAtResourceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getDeploymentStacksWhatIfResultsAtResourceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentStacksWhatIfResultsAtResourceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getDeploymentStacksWhatIfResultsAtResourceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentStacksWhatIfResultsAtResourceGroupResult.fromMap);
 }
 
 /// Gets the Deployment stack with the given name.
@@ -405,7 +445,8 @@ pulumi.Output<GetDeploymentStacksWhatIfResultsAtResourceGroupResult> getDeployme
 /// Uses Azure REST API version 2025-07-01.
 /// [args] Arguments passed to this invoke. {@macro pulumi_resources_get_deployment_stacks_what_if_results_at_subscription_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetDeploymentStacksWhatIfResultsAtSubscriptionResult> getDeploymentStacksWhatIfResultsAtSubscription(
+Future<GetDeploymentStacksWhatIfResultsAtSubscriptionResult>
+getDeploymentStacksWhatIfResultsAtSubscription(
   GetDeploymentStacksWhatIfResultsAtSubscriptionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -418,15 +459,18 @@ Future<GetDeploymentStacksWhatIfResultsAtSubscriptionResult> getDeploymentStacks
   return GetDeploymentStacksWhatIfResultsAtSubscriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetDeploymentStacksWhatIfResultsAtSubscriptionResult> getDeploymentStacksWhatIfResultsAtSubscriptionOutput(
+pulumi.Output<GetDeploymentStacksWhatIfResultsAtSubscriptionResult>
+getDeploymentStacksWhatIfResultsAtSubscriptionOutput(
   GetDeploymentStacksWhatIfResultsAtSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getDeploymentStacksWhatIfResultsAtSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentStacksWhatIfResultsAtSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getDeploymentStacksWhatIfResultsAtSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentStacksWhatIfResultsAtSubscriptionResult.fromMap);
 }
 
 /// Gets a resource.
@@ -453,11 +497,13 @@ pulumi.Output<GetResourceResult> getResourceOutput(
   GetResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceResult.fromMap);
 }
 
 /// Gets a resource group.
@@ -484,11 +530,13 @@ pulumi.Output<GetResourceGroupResult> getResourceGroupOutput(
   GetResourceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getResourceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getResourceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceGroupResult.fromMap);
 }
 
 /// Wrapper resource for tags API requests and responses.
@@ -515,11 +563,13 @@ pulumi.Output<GetTagAtScopeResult> getTagAtScopeOutput(
   GetTagAtScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getTagAtScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTagAtScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getTagAtScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTagAtScopeResult.fromMap);
 }
 
 /// Gets a Template Spec with a given name.
@@ -546,11 +596,13 @@ pulumi.Output<GetTemplateSpecResult> getTemplateSpecOutput(
   GetTemplateSpecArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getTemplateSpec',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTemplateSpecResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getTemplateSpec',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTemplateSpecResult.fromMap);
 }
 
 /// Gets a Template Spec version from a specific Template Spec.
@@ -577,9 +629,11 @@ pulumi.Output<GetTemplateSpecVersionResult> getTemplateSpecVersionOutput(
   GetTemplateSpecVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:resources:getTemplateSpecVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTemplateSpecVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:resources:getTemplateSpecVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTemplateSpecVersionResult.fromMap);
 }

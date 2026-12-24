@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Defender for CSPM Docker Hub offering configurations
-class DefenderCspmDockerHubOfferingResponse {
+class const DefenderCspmDockerHubOfferingResponse({
   /// The offering description.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The type of the security offering.
   /// Expected value is 'DefenderCspmDockerHub'.
-  final pulumi.Input<String> offeringType;
-
-  /// Creates a new [DefenderCspmDockerHubOfferingResponse].
-  /// [description] The offering description.
-  /// [offeringType] The type of the security offering.
-  const DefenderCspmDockerHubOfferingResponse({
-    required this.description,
-    required this.offeringType,
-  });
-
+  required final pulumi.Input<String> offeringType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -25,10 +18,13 @@ class DefenderCspmDockerHubOfferingResponse {
     };
   }
 
-  factory DefenderCspmDockerHubOfferingResponse.fromMap(Map<String, dynamic> map) {
-    return DefenderCspmDockerHubOfferingResponse(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      offeringType: pulumi.Input.fromValue(map['offeringType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      offeringType: pulumi.decodeInput(
+        map['offeringType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

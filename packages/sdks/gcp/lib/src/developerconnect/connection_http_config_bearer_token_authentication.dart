@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionHttpConfigBearerTokenAuthentication {
+class const ConnectionHttpConfigBearerTokenAuthentication({
   /// The token SecretManager secret version to authenticate as.
-  final pulumi.Input<String?>? tokenSecretVersion;
-
-  /// Creates a new [ConnectionHttpConfigBearerTokenAuthentication].
-  /// [tokenSecretVersion] The token SecretManager secret version to authenticate as.
-  const ConnectionHttpConfigBearerTokenAuthentication({
-    this.tokenSecretVersion,
-  });
-
+  final pulumi.Input<String?>? tokenSecretVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tokenSecretVersion': ?tokenSecretVersion,
-    };
+    return <String, dynamic>{'tokenSecretVersion': ?tokenSecretVersion};
   }
 
-  factory ConnectionHttpConfigBearerTokenAuthentication.fromMap(Map<String, dynamic> map) {
-    return ConnectionHttpConfigBearerTokenAuthentication(
-      tokenSecretVersion: (() { final guardedValue = map['tokenSecretVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tokenSecretVersion: pulumi.decodeOptionalInput(
+        map['tokenSecretVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

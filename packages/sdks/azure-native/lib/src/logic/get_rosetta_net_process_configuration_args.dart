@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRosettaNetProcessConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_logic_get_rosetta_net_process_configuration_args_doc}
-class GetRosettaNetProcessConfigurationArgs {
+class const GetRosettaNetProcessConfigurationArgs({
   /// The integration account name.
-  final pulumi.Input<String> integrationAccountName;
+  required final pulumi.Input<String> integrationAccountName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The integration account RosettaNetProcessConfiguration name.
-  final pulumi.Input<String> rosettaNetProcessConfigurationName;
-
-  /// Creates a new [GetRosettaNetProcessConfigurationArgs].
-  /// [integrationAccountName] The integration account name.
-  /// [resourceGroupName] The resource group name.
-  /// [rosettaNetProcessConfigurationName] The integration account RosettaNetProcessConfiguration name.
-  const GetRosettaNetProcessConfigurationArgs({
-    required this.integrationAccountName,
-    required this.resourceGroupName,
-    required this.rosettaNetProcessConfigurationName,
-  });
-
+  required final pulumi.Input<String> rosettaNetProcessConfigurationName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'integrationAccountName': integrationAccountName,
@@ -32,11 +24,20 @@ class GetRosettaNetProcessConfigurationArgs {
     };
   }
 
-  factory GetRosettaNetProcessConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetRosettaNetProcessConfigurationArgs(
-      integrationAccountName: pulumi.Input.fromValue(map['integrationAccountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      rosettaNetProcessConfigurationName: pulumi.Input.fromValue(map['rosettaNetProcessConfigurationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      integrationAccountName: pulumi.decodeInput(
+        map['integrationAccountName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      rosettaNetProcessConfigurationName: pulumi.decodeInput(
+        map['rosettaNetProcessConfigurationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

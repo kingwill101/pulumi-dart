@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of RunAs credential to use for hybrid worker.
-class RunAsCredentialAssociationPropertyResponse {
+class const RunAsCredentialAssociationPropertyResponse({
   /// Gets or sets the name of the credential.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [RunAsCredentialAssociationPropertyResponse].
-  /// [name] Gets or sets the name of the credential.
-  const RunAsCredentialAssociationPropertyResponse({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory RunAsCredentialAssociationPropertyResponse.fromMap(Map<String, dynamic> map) {
-    return RunAsCredentialAssociationPropertyResponse(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The template deployment options.
-class ResourceTypeRegistrationPropertiesTemplateDeploymentOptionsResponse {
+class const ResourceTypeRegistrationPropertiesTemplateDeploymentOptionsResponse({
   /// The preflight options.
-  final pulumi.Input<List<String>?>? preflightOptions;
+  final pulumi.Input<List<String>?>? preflightOptions,
+
   /// Whether preflight is supported.
-  final pulumi.Input<bool?>? preflightSupported;
-
-  /// Creates a new [ResourceTypeRegistrationPropertiesTemplateDeploymentOptionsResponse].
-  /// [preflightOptions] The preflight options.
-  /// [preflightSupported] Whether preflight is supported.
-  const ResourceTypeRegistrationPropertiesTemplateDeploymentOptionsResponse({
-    this.preflightOptions,
-    this.preflightSupported,
-  });
-
+  final pulumi.Input<bool?>? preflightSupported,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'preflightOptions': ?preflightOptions,
@@ -24,10 +17,16 @@ class ResourceTypeRegistrationPropertiesTemplateDeploymentOptionsResponse {
     };
   }
 
-  factory ResourceTypeRegistrationPropertiesTemplateDeploymentOptionsResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationPropertiesTemplateDeploymentOptionsResponse(
-      preflightOptions: (() { final guardedValue = map['preflightOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      preflightSupported: (() { final guardedValue = map['preflightSupported']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      preflightOptions: pulumi.decodeOptionalInput(
+        map['preflightOptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      preflightSupported: pulumi.decodeOptionalInput(
+        map['preflightSupported'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

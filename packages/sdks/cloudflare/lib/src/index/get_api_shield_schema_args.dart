@@ -6,23 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApiShieldSchema.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_api_shield_schema_get_api_shield_schema_args_doc}
-class GetApiShieldSchemaArgs {
+class const GetApiShieldSchemaArgs({
   /// Omit the source-files of schemas and only retrieve their meta-data.
-  final pulumi.Input<bool?>? omitSource;
-  final pulumi.Input<String> schemaId;
+  final pulumi.Input<bool?>? omitSource,
+  required final pulumi.Input<String> schemaId,
+
   /// Identifier.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [GetApiShieldSchemaArgs].
-  /// [omitSource] Omit the source-files of schemas and only retrieve their meta-data.
-  /// [schemaId] Required.
-  /// [zoneId] Identifier.
-  const GetApiShieldSchemaArgs({
-    this.omitSource,
-    required this.schemaId,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'omitSource': ?omitSource,
@@ -31,11 +22,14 @@ class GetApiShieldSchemaArgs {
     };
   }
 
-  factory GetApiShieldSchemaArgs.fromMap(Map<String, dynamic> map) {
-    return GetApiShieldSchemaArgs(
-      omitSource: (() { final guardedValue = map['omitSource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      schemaId: pulumi.Input.fromValue(map['schemaId'] as String),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      omitSource: pulumi.decodeOptionalInput(
+        map['omitSource'],
+        pulumi.decodeBool,
+      ),
+      schemaId: pulumi.decodeInput(map['schemaId'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

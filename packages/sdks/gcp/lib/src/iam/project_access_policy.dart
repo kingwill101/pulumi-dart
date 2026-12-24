@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'project_access_policy_args.dart';
 import 'project_access_policy_details.dart';
 import 'project_access_policy_state.dart';
@@ -505,13 +506,16 @@ class ProjectAccessPolicy extends pulumi.CustomResource {
   /// /a-z{2,62}/.
   /// This value must be unique among all access policies with the same parent.
   late final pulumi.Output<String> accessPolicyId;
+
   /// User defined annotations. See https://google.aip.dev/148#annotations for
   /// more details such as format and size limitations
   /// **Note**: This field is non-authoritative, and will only manage the annotations present in your configuration.
   /// Please refer to the field `effectiveAnnotations` for all of the annotations present on the resource.
   late final pulumi.Output<Map<String, String>?> annotations;
+
   /// The time when the access policy was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -519,19 +523,25 @@ class ProjectAccessPolicy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Access policy details.
   /// Structure is documented below.
   late final pulumi.Output<ProjectAccessPolicyDetails?> details;
+
   /// The description of the access policy. Must be less than
   /// or equal to 63 characters.
   late final pulumi.Output<String?> displayName;
+
   /// All of annotations (key/value pairs) present on the resource in GCP, including the annotations configured through Terraform, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveAnnotations;
+
   /// The etag for the access policy.
   /// If this is provided on update, it must match the server's etag.
   late final pulumi.Output<String> etag;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of the access policy.
   /// The following formats are supported:
   /// * `projects/{project_id}/locations/{location}/accessPolicies/{policy_id}`
@@ -539,11 +549,14 @@ class ProjectAccessPolicy extends pulumi.CustomResource {
   /// * `folders/{folder_id}/locations/{location}/accessPolicies/{policy_id}`
   /// * `organizations/{organization_id}/locations/{location}/accessPolicies/{policy_id}`
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The globally unique ID of the access policy.
   late final pulumi.Output<String> uid;
+
   /// The time when the access policy was most recently
   /// updated.
   late final pulumi.Output<String> updateTime;
@@ -557,18 +570,34 @@ class ProjectAccessPolicy extends pulumi.CustomResource {
     ProjectAccessPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iam/projectAccessPolicy:ProjectAccessPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:iam/projectAccessPolicy:ProjectAccessPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     accessPolicyId = registerOutput<String>('accessPolicyId');
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    details = registerOutput<ProjectAccessPolicyDetails?>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectAccessPolicyDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<ProjectAccessPolicyDetails?>(
+      'details',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ProjectAccessPolicyDetails.fromMap),
+    );
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -596,18 +625,34 @@ class ProjectAccessPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:iam/projectAccessPolicy:ProjectAccessPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:iam/projectAccessPolicy:ProjectAccessPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessPolicyId = registerOutput<String>('accessPolicyId');
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    details = registerOutput<ProjectAccessPolicyDetails?>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectAccessPolicyDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<ProjectAccessPolicyDetails?>(
+      'details',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ProjectAccessPolicyDetails.fromMap),
+    );
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
@@ -626,15 +671,31 @@ class ProjectAccessPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accessPolicyId = registerOutput<String>('accessPolicyId');
-    annotations = registerOutput<Map<String, String>?>('annotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    annotations = registerOutput<Map<String, String>?>(
+      'annotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    details = registerOutput<ProjectAccessPolicyDetails?>('details', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectAccessPolicyDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    details = registerOutput<ProjectAccessPolicyDetails?>(
+      'details',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ProjectAccessPolicyDetails.fromMap),
+    );
     displayName = registerOutput<String?>('displayName');
-    effectiveAnnotations = registerOutput<Map<String, String>>('effectiveAnnotations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveAnnotations = registerOutput<Map<String, String>>(
+      'effectiveAnnotations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     etag = registerOutput<String>('etag');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');

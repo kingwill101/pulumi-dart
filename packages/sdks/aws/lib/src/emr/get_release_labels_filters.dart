@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetReleaseLabelsFilters {
+class const GetReleaseLabelsFilters({
   /// Optional release label application filter. For example, `Spark@2.1.0` or `Spark`.
-  final pulumi.Input<String?>? application;
+  final pulumi.Input<String?>? application,
+
   /// Optional release label version prefix filter. For example, `emr-5`.
-  final pulumi.Input<String?>? prefix;
-
-  /// Creates a new [GetReleaseLabelsFilters].
-  /// [application] Optional release label application filter. For example, `Spark@2.1.0` or `Spark`.
-  /// [prefix] Optional release label version prefix filter. For example, `emr-5`.
-  const GetReleaseLabelsFilters({
-    this.application,
-    this.prefix,
-  });
-
+  final pulumi.Input<String?>? prefix,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'application': ?application,
-      'prefix': ?prefix,
-    };
+    return <String, dynamic>{'application': ?application, 'prefix': ?prefix};
   }
 
-  factory GetReleaseLabelsFilters.fromMap(Map<String, dynamic> map) {
-    return GetReleaseLabelsFilters(
-      application: (() { final guardedValue = map['application']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      application: pulumi.decodeOptionalInput(
+        map['application'],
+        pulumi.decodeString,
+      ),
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeString),
     );
   }
 }

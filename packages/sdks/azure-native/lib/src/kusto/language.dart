@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The language name, for example Python.
-enum Language implements pulumi.PulumiEnum<String> {
+enum Language(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valuePython("Python");
 
-  const Language(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Language fromValue(String value) {
-    for (final item in Language.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Language value: $value');
-  }
+  static Language fromValue(String value) => switch (value) {
+    "Python" => .valuePython,
+    _ => throw ArgumentError('Unknown Language value: $value'),
+  };
 }

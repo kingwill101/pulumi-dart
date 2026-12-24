@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of ClusterTimeline
-class ClusterTimeline {
+class const ClusterTimeline({
   /// &lt;p&gt;The creation date and time of the cluster.&lt;/p&gt;
-  final pulumi.Input<String?>? creationDateTime;
+  final pulumi.Input<String?>? creationDateTime,
+
   /// &lt;p&gt;The date and time when the cluster was terminated.&lt;/p&gt;
-  final pulumi.Input<String?>? endDateTime;
+  final pulumi.Input<String?>? endDateTime,
+
   /// &lt;p&gt;The date and time when the cluster was ready to run steps.&lt;/p&gt;
-  final pulumi.Input<String?>? readyDateTime;
-
-  /// Creates a new [ClusterTimeline].
-  /// [creationDateTime] &lt;p&gt;The creation date and time of the cluster.&lt;/p&gt;
-  /// [endDateTime] &lt;p&gt;The date and time when the cluster was terminated.&lt;/p&gt;
-  /// [readyDateTime] &lt;p&gt;The date and time when the cluster was ready to run steps.&lt;/p&gt;
-  const ClusterTimeline({
-    this.creationDateTime,
-    this.endDateTime,
-    this.readyDateTime,
-  });
-
+  final pulumi.Input<String?>? readyDateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'creationDateTime': ?creationDateTime,
@@ -29,11 +21,20 @@ class ClusterTimeline {
     };
   }
 
-  factory ClusterTimeline.fromMap(Map<String, dynamic> map) {
-    return ClusterTimeline(
-      creationDateTime: (() { final guardedValue = map['creationDateTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endDateTime: (() { final guardedValue = map['endDateTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      readyDateTime: (() { final guardedValue = map['readyDateTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      creationDateTime: pulumi.decodeOptionalInput(
+        map['creationDateTime'],
+        pulumi.decodeString,
+      ),
+      endDateTime: pulumi.decodeOptionalInput(
+        map['endDateTime'],
+        pulumi.decodeString,
+      ),
+      readyDateTime: pulumi.decodeOptionalInput(
+        map['readyDateTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

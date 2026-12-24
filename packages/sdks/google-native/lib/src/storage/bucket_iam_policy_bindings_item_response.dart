@@ -1,11 +1,13 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'expr_response.dart';
 
-class BucketIamPolicyBindingsItemResponse {
+class const BucketIamPolicyBindingsItemResponse({
   /// The condition that is associated with this binding. NOTE: an unsatisfied condition will not allow user access via current binding. Different bindings, including their conditions, are examined independently.
-  final pulumi.Input<ExprResponse> condition;
+  required final pulumi.Input<ExprResponse> condition,
+
   /// A collection of identifiers for members who may assume the provided role. Recognized identifiers are as follows:
   /// - allUsers — A special identifier that represents anyone on the internet; with or without a Google account.
   /// - allAuthenticatedUsers — A special identifier that represents anyone who is authenticated with a Google account or a service account.
@@ -16,7 +18,8 @@ class BucketIamPolicyBindingsItemResponse {
   /// - projectOwner:projectid — Owners of the given project. For example, projectOwner:my-example-project
   /// - projectEditor:projectid — Editors of the given project. For example, projectEditor:my-example-project
   /// - projectViewer:projectid — Viewers of the given project. For example, projectViewer:my-example-project
-  final pulumi.Input<List<String>> members;
+  required final pulumi.Input<List<String>> members,
+
   /// The role to which members belong. Two types of roles are supported: new IAM roles, which grant permissions that do not map directly to those provided by ACLs, and legacy IAM roles, which do map directly to ACL permissions. All roles are of the format roles/storage.specificRole.
   /// The new IAM roles are:
   /// - roles/storage.admin — Full control of Google Cloud Storage resources.
@@ -28,31 +31,31 @@ class BucketIamPolicyBindingsItemResponse {
   /// - roles/storage.legacyBucketReader — Read access to buckets with object listing. Equivalent to an ACL entry on a bucket with the READER role.
   /// - roles/storage.legacyBucketWriter — Read access to buckets with object listing/creation/deletion. Equivalent to an ACL entry on a bucket with the WRITER role.
   /// - roles/storage.legacyBucketOwner — Read and write access to existing buckets with object listing/creation/deletion. Equivalent to an ACL entry on a bucket with the OWNER role.
-  final pulumi.Input<String> role;
-
-  /// Creates a new [BucketIamPolicyBindingsItemResponse].
-  /// [condition] The condition that is associated with this binding. NOTE: an unsatisfied condition will not allow user access via current binding. Different bindings, including their conditions, are examined independently.
-  /// [members] A collection of identifiers for members who may assume the provided role. Recognized identifiers are as follows:
-  /// [role] The role to which members belong. Two types of roles are supported: new IAM roles, which grant permissions that do not map directly to those provided by ACLs, and legacy IAM roles, which do map directly to ACL permissions. All roles are of the format roles/storage.specificRole.
-  const BucketIamPolicyBindingsItemResponse({
-    required this.condition,
-    required this.members,
-    required this.role,
-  });
-
+  required final pulumi.Input<String> role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': pulumi.Input.mapInputValue<ExprResponse, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          pulumi.Input.mapInputValue<ExprResponse, Map<String, dynamic>>(
+            condition,
+            (value) => value.toMap(),
+          ),
       'members': members,
       'role': role,
     };
   }
 
-  factory BucketIamPolicyBindingsItemResponse.fromMap(Map<String, dynamic> map) {
-    return BucketIamPolicyBindingsItemResponse(
-      condition: pulumi.Input.fromValue(ExprResponse.fromMap((map['condition']! as Map).cast<String, dynamic>())),
-      members: pulumi.Input.fromValue((map['members'] as List).cast<String>()),
-      role: pulumi.Input.fromValue(map['role'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeObjectInput(
+        map['condition'],
+        ExprResponse.fromMap,
+      ),
+      members: pulumi.decodeInput(
+        map['members'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
     );
   }
 }

@@ -1,49 +1,36 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSubscription.
-class GetSubscriptionResult {
+class const GetSubscriptionResult({
   /// Represents that, if subscription will renew or end when the term ends.
-  final bool? autoRenewEnabled;
+  final bool? autoRenewEnabled,
+
   /// Create time of the subscription.
-  final String? createTime;
+  final String? createTime,
+
   /// End time of the subscription.
-  final String? endTime;
+  final String? endTime,
+
   /// Unique resource name of the Subscription. The name is ignored when creating a subscription.
-  final String? name;
+  final String? name,
+
   /// Optional. Number of seats in the subscription.
-  final String? seatCount;
+  final String? seatCount,
+
   /// SKU of subscription.
-  final String? sku;
+  final String? sku,
+
   /// Start time of the subscription.
-  final String? startTime;
+  final String? startTime,
+
   /// The current state of the subscription.
-  final String? state;
+  final String? state,
+
   /// Type of subscription.
-  final String? type;
-
-  /// Creates a new [GetSubscriptionResult].
-  /// [autoRenewEnabled] Represents that, if subscription will renew or end when the term ends.
-  /// [createTime] Create time of the subscription.
-  /// [endTime] End time of the subscription.
-  /// [name] Unique resource name of the Subscription. The name is ignored when creating a subscription.
-  /// [seatCount] Optional. Number of seats in the subscription.
-  /// [sku] SKU of subscription.
-  /// [startTime] Start time of the subscription.
-  /// [state] The current state of the subscription.
-  /// [type] Type of subscription.
-  const GetSubscriptionResult({
-    this.autoRenewEnabled,
-    this.createTime,
-    this.endTime,
-    this.name,
-    this.seatCount,
-    this.sku,
-    this.startTime,
-    this.state,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autoRenewEnabled': ?autoRenewEnabled,
@@ -58,17 +45,20 @@ class GetSubscriptionResult {
     };
   }
 
-  factory GetSubscriptionResult.fromMap(Map<String, dynamic> map) {
-    return GetSubscriptionResult(
-      autoRenewEnabled: (() { final guardedValue = map['autoRenewEnabled']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      endTime: (() { final guardedValue = map['endTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      seatCount: (() { final guardedValue = map['seatCount']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sku: (() { final guardedValue = map['sku']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autoRenewEnabled: pulumi.decodeOptional(
+        map['autoRenewEnabled'],
+        pulumi.decodeBool,
+      ),
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      endTime: pulumi.decodeOptional(map['endTime'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      seatCount: pulumi.decodeOptional(map['seatCount'], pulumi.decodeString),
+      sku: pulumi.decodeOptional(map['sku'], pulumi.decodeString),
+      startTime: pulumi.decodeOptional(map['startTime'], pulumi.decodeString),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

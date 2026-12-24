@@ -1,20 +1,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum ImmutabilityState implements pulumi.PulumiEnum<String> {
+enum ImmutabilityState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDisabled("Disabled"),
   valueUnlocked("Unlocked"),
   valueLocked("Locked");
 
-  const ImmutabilityState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ImmutabilityState fromValue(String value) {
-    for (final item in ImmutabilityState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ImmutabilityState value: $value');
-  }
+  static ImmutabilityState fromValue(String value) => switch (value) {
+    "Disabled" => .valueDisabled,
+    "Unlocked" => .valueUnlocked,
+    "Locked" => .valueLocked,
+    _ => throw ArgumentError('Unknown ImmutabilityState value: $value'),
+  };
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDigitalTwin.
 /// {@endtemplate}
 /// {@macro pulumi_digitaltwins_get_digital_twin_args_doc}
-class GetDigitalTwinArgs {
+class const GetDigitalTwinArgs({
   /// The name of the resource group that contains the DigitalTwinsInstance.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the DigitalTwinsInstance.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetDigitalTwinArgs].
-  /// [resourceGroupName] The name of the resource group that contains the DigitalTwinsInstance.
-  /// [resourceName] The name of the DigitalTwinsInstance.
-  const GetDigitalTwinArgs({
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetDigitalTwinArgs {
     };
   }
 
-  factory GetDigitalTwinArgs.fromMap(Map<String, dynamic> map) {
-    return GetDigitalTwinArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

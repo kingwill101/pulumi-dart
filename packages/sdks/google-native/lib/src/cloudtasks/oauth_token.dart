@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains information needed for generating an [OAuth token](https://developers.google.com/identity/protocols/OAuth2). This type of authorization should generally only be used when calling Google APIs hosted on *.googleapis.com.
-class OAuthToken {
+class const OAuthToken({
   /// OAuth scope to be used for generating OAuth access token. If not specified, "https://www.googleapis.com/auth/cloud-platform" will be used.
-  final pulumi.Input<String?>? scope;
+  final pulumi.Input<String?>? scope,
+
   /// [Service account email](https://cloud.google.com/iam/docs/service-accounts) to be used for generating OAuth token. The service account must be within the same project as the queue. The caller must have iam.serviceAccounts.actAs permission for the service account.
-  final pulumi.Input<String?>? serviceAccountEmail;
-
-  /// Creates a new [OAuthToken].
-  /// [scope] OAuth scope to be used for generating OAuth access token. If not specified, "https://www.googleapis.com/auth/cloud-platform" will be used.
-  /// [serviceAccountEmail] [Service account email](https://cloud.google.com/iam/docs/service-accounts) to be used for generating OAuth token. The service account must be within the same project as the queue. The caller must have iam.serviceAccounts.actAs permission for the service account.
-  const OAuthToken({
-    this.scope,
-    this.serviceAccountEmail,
-  });
-
+  final pulumi.Input<String?>? serviceAccountEmail,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'scope': ?scope,
@@ -24,10 +17,13 @@ class OAuthToken {
     };
   }
 
-  factory OAuthToken.fromMap(Map<String, dynamic> map) {
-    return OAuthToken(
-      scope: (() { final guardedValue = map['scope']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceAccountEmail: (() { final guardedValue = map['serviceAccountEmail']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scope: pulumi.decodeOptionalInput(map['scope'], pulumi.decodeString),
+      serviceAccountEmail: pulumi.decodeOptionalInput(
+        map['serviceAccountEmail'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

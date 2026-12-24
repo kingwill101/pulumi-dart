@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMagicWanStaticRoute.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_magic_wan_static_route_get_magic_wan_static_route_args_doc}
-class GetMagicWanStaticRouteArgs {
+class const GetMagicWanStaticRouteArgs({
   /// Identifier
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Identifier
-  final pulumi.Input<String> routeId;
-
-  /// Creates a new [GetMagicWanStaticRouteArgs].
-  /// [accountId] Identifier
-  /// [routeId] Identifier
-  const GetMagicWanStaticRouteArgs({
-    this.accountId,
-    required this.routeId,
-  });
-
+  required final pulumi.Input<String> routeId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': ?accountId,
-      'routeId': routeId,
-    };
+    return <String, dynamic>{'accountId': ?accountId, 'routeId': routeId};
   }
 
-  factory GetMagicWanStaticRouteArgs.fromMap(Map<String, dynamic> map) {
-    return GetMagicWanStaticRouteArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routeId: pulumi.Input.fromValue(map['routeId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      routeId: pulumi.decodeInput(map['routeId'], pulumi.decodeString),
     );
   }
 }

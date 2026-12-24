@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_connection_args.dart';
 import 'get_connection_iam_policy_args.dart';
 import 'get_connection_iam_policy_result.dart';
@@ -38,11 +39,13 @@ pulumi.Output<GetConnectionResult> getConnectionOutput(
   GetConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:connectors/v1:getConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:connectors/v1:getConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -65,11 +68,13 @@ pulumi.Output<GetConnectionIamPolicyResult> getConnectionIamPolicyOutput(
   GetConnectionIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:connectors/v1:getConnectionIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConnectionIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:connectors/v1:getConnectionIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConnectionIamPolicyResult.fromMap);
 }
 
 /// Gets details of a single CustomConnector.
@@ -92,11 +97,13 @@ pulumi.Output<GetCustomConnectorResult> getCustomConnectorOutput(
   GetCustomConnectorArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:connectors/v1:getCustomConnector',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomConnectorResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:connectors/v1:getCustomConnector',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomConnectorResult.fromMap);
 }
 
 /// Gets details of a single CustomConnectorVersion.
@@ -119,11 +126,13 @@ pulumi.Output<GetCustomConnectorVersionResult> getCustomConnectorVersionOutput(
   GetCustomConnectorVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:connectors/v1:getCustomConnectorVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCustomConnectorVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:connectors/v1:getCustomConnectorVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCustomConnectorVersionResult.fromMap);
 }
 
 /// Gets details of a single EndpointAttachment.
@@ -146,11 +155,13 @@ pulumi.Output<GetEndpointAttachmentResult> getEndpointAttachmentOutput(
   GetEndpointAttachmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:connectors/v1:getEndpointAttachment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEndpointAttachmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:connectors/v1:getEndpointAttachment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEndpointAttachmentResult.fromMap);
 }
 
 /// Gets details of a single EventSubscription.
@@ -173,11 +184,13 @@ pulumi.Output<GetEventSubscriptionResult> getEventSubscriptionOutput(
   GetEventSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:connectors/v1:getEventSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEventSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:connectors/v1:getEventSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEventSubscriptionResult.fromMap);
 }
 
 /// Gets details of a single ManagedZone.
@@ -200,11 +213,13 @@ pulumi.Output<GetManagedZoneResult> getManagedZoneOutput(
   GetManagedZoneArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:connectors/v1:getManagedZone',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagedZoneResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:connectors/v1:getManagedZone',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagedZoneResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -227,11 +242,13 @@ pulumi.Output<GetProviderIamPolicyResult> getProviderIamPolicyOutput(
   GetProviderIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:connectors/v1:getProviderIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProviderIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:connectors/v1:getProviderIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProviderIamPolicyResult.fromMap);
 }
 
 /// Gets a single entity row matching the entity type and entity id specified in the request.
@@ -254,9 +271,11 @@ pulumi.Output<GetEntityResult> getEntityOutput(
   GetEntityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:connectors/v2:getEntity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:connectors/v2:getEntity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntityResult.fromMap);
 }

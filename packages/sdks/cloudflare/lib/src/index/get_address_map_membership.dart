@@ -2,28 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAddressMapMembership {
+class const GetAddressMapMembership({
   /// Controls whether the membership can be deleted via the API or not.
-  final pulumi.Input<bool> canDelete;
-  final pulumi.Input<String> createdAt;
+  required final pulumi.Input<bool> canDelete,
+  required final pulumi.Input<String> createdAt,
+
   /// The identifier for the membership (eg. a zone or account tag).
-  final pulumi.Input<String> identifier;
+  required final pulumi.Input<String> identifier,
+
   /// The type of the membership.
   /// Available values: "zone", "account".
-  final pulumi.Input<String> kind;
-
-  /// Creates a new [GetAddressMapMembership].
-  /// [canDelete] Controls whether the membership can be deleted via the API or not.
-  /// [createdAt] Required.
-  /// [identifier] The identifier for the membership (eg. a zone or account tag).
-  /// [kind] The type of the membership.
-  const GetAddressMapMembership({
-    required this.canDelete,
-    required this.createdAt,
-    required this.identifier,
-    required this.kind,
-  });
-
+  required final pulumi.Input<String> kind,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'canDelete': canDelete,
@@ -33,12 +23,12 @@ class GetAddressMapMembership {
     };
   }
 
-  factory GetAddressMapMembership.fromMap(Map<String, dynamic> map) {
-    return GetAddressMapMembership(
-      canDelete: pulumi.Input.fromValue(map['canDelete'] as bool),
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      identifier: pulumi.Input.fromValue(map['identifier'] as String),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      canDelete: pulumi.decodeInput(map['canDelete'], pulumi.decodeBool),
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      identifier: pulumi.decodeInput(map['identifier'], pulumi.decodeString),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
     );
   }
 }

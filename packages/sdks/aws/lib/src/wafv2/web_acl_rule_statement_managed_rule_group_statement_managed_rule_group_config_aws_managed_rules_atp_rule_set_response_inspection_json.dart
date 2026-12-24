@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesAtpRuleSetResponseInspectionJson {
-  final pulumi.Input<List<String>> failureValues;
-  final pulumi.Input<String> identifier;
-  final pulumi.Input<List<String>> successValues;
-
-  /// Creates a new [WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesAtpRuleSetResponseInspectionJson].
-  /// [failureValues] Required.
-  /// [identifier] Required.
-  /// [successValues] Required.
-  const WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesAtpRuleSetResponseInspectionJson({
-    required this.failureValues,
-    required this.identifier,
-    required this.successValues,
-  });
-
+class const WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesAtpRuleSetResponseInspectionJson({
+  required final pulumi.Input<List<String>> failureValues,
+  required final pulumi.Input<String> identifier,
+  required final pulumi.Input<List<String>> successValues,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'failureValues': failureValues,
@@ -25,11 +15,17 @@ class WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManag
     };
   }
 
-  factory WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesAtpRuleSetResponseInspectionJson.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleStatementManagedRuleGroupStatementManagedRuleGroupConfigAwsManagedRulesAtpRuleSetResponseInspectionJson(
-      failureValues: pulumi.Input.fromValue((map['failureValues'] as List).cast<String>()),
-      identifier: pulumi.Input.fromValue(map['identifier'] as String),
-      successValues: pulumi.Input.fromValue((map['successValues'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failureValues: pulumi.decodeInput(
+        map['failureValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      identifier: pulumi.decodeInput(map['identifier'], pulumi.decodeString),
+      successValues: pulumi.decodeInput(
+        map['successValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

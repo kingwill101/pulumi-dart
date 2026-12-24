@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_casb_webhook_args.dart';
 import 'zero_trust_casb_webhook_header.dart';
 import 'zero_trust_casb_webhook_state.dart';
@@ -193,24 +194,33 @@ import 'zero_trust_casb_webhook_state.dart';
 /// ```
 class ZeroTrustCasbWebhook extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// Type of authentication used for the webhook.
   /// Available values: "Basic Auth", "None", "Bearer Auth", "Static Headers", "HMAC-Signing".
   late final pulumi.Output<String> authenticationType;
+
   /// Timestamp when the webhook configuration was created.
   late final pulumi.Output<String> createdAt;
+
   /// Target URL for the webhook configuration. Where resulting data will be sent.
   late final pulumi.Output<String> destinationUrl;
+
   /// List of custom headers to include in webhook requests.
   late final pulumi.Output<List<ZeroTrustCasbWebhookHeader>?> headers;
+
   /// Account-specified display label for the webhook configuration.
   late final pulumi.Output<String> label;
+
   /// Secret key used for HMAC signing when authenticationType is "HMAC-Signing".
   late final pulumi.Output<String?> signingSecret;
+
   /// Status of the webhook configuration. Defaults to enabled when omitted.
   /// Available values: "enabled", "disabled".
   late final pulumi.Output<String> status;
+
   /// Timestamp when the webhook configuration was last updated.
   late final pulumi.Output<String> updatedAt;
+
   /// Version number of the configuration.
   late final pulumi.Output<int> version;
 
@@ -223,17 +233,24 @@ class ZeroTrustCasbWebhook extends pulumi.CustomResource {
     ZeroTrustCasbWebhookArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCasbWebhook:ZeroTrustCasbWebhook',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['signingSecret'],
-        ) {
+         'cloudflare:index/zeroTrustCasbWebhook:ZeroTrustCasbWebhook',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['signingSecret'],
+       ) {
     accountId = registerOutput<String>('accountId');
     authenticationType = registerOutput<String>('authenticationType');
     createdAt = registerOutput<String>('createdAt');
     destinationUrl = registerOutput<String>('destinationUrl');
-    headers = registerOutput<List<ZeroTrustCasbWebhookHeader>?>('headers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustCasbWebhookHeader>(guardedValue, (value) => ZeroTrustCasbWebhookHeader.fromMap((value as Map).cast<String, dynamic>())); });
+    headers = registerOutput<List<ZeroTrustCasbWebhookHeader>?>(
+      'headers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustCasbWebhookHeader.fromMap),
+      ),
+    );
     label = registerOutput<String>('label');
     signingSecret = registerOutput<String?>('signingSecret', isSecret: true);
     status = registerOutput<String>('status');
@@ -260,16 +277,23 @@ class ZeroTrustCasbWebhook extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCasbWebhook:ZeroTrustCasbWebhook',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustCasbWebhook:ZeroTrustCasbWebhook',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     authenticationType = registerOutput<String>('authenticationType');
     createdAt = registerOutput<String>('createdAt');
     destinationUrl = registerOutput<String>('destinationUrl');
-    headers = registerOutput<List<ZeroTrustCasbWebhookHeader>?>('headers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustCasbWebhookHeader>(guardedValue, (value) => ZeroTrustCasbWebhookHeader.fromMap((value as Map).cast<String, dynamic>())); });
+    headers = registerOutput<List<ZeroTrustCasbWebhookHeader>?>(
+      'headers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustCasbWebhookHeader.fromMap),
+      ),
+    );
     label = registerOutput<String>('label');
     signingSecret = registerOutput<String?>('signingSecret', isSecret: true);
     status = registerOutput<String>('status');
@@ -284,14 +308,21 @@ class ZeroTrustCasbWebhook extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['signingSecret'],
+        additionalSecretOutputs: const ['signingSecret'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
     authenticationType = registerOutput<String>('authenticationType');
     createdAt = registerOutput<String>('createdAt');
     destinationUrl = registerOutput<String>('destinationUrl');
-    headers = registerOutput<List<ZeroTrustCasbWebhookHeader>?>('headers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZeroTrustCasbWebhookHeader>(guardedValue, (value) => ZeroTrustCasbWebhookHeader.fromMap((value as Map).cast<String, dynamic>())); });
+    headers = registerOutput<List<ZeroTrustCasbWebhookHeader>?>(
+      'headers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZeroTrustCasbWebhookHeader.fromMap),
+      ),
+    );
     label = registerOutput<String>('label');
     signingSecret = registerOutput<String?>('signingSecret', isSecret: true);
     status = registerOutput<String>('status');

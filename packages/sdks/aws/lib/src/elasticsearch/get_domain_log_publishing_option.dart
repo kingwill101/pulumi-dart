@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDomainLogPublishingOption {
+class const GetDomainLogPublishingOption({
   /// The CloudWatch Log Group where the logs are published.
-  final pulumi.Input<String> cloudwatchLogGroupArn;
+  required final pulumi.Input<String> cloudwatchLogGroupArn,
+
   /// Whether node to node encryption is enabled.
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// The type of Elasticsearch log being published.
-  final pulumi.Input<String> logType;
-
-  /// Creates a new [GetDomainLogPublishingOption].
-  /// [cloudwatchLogGroupArn] The CloudWatch Log Group where the logs are published.
-  /// [enabled] Whether node to node encryption is enabled.
-  /// [logType] The type of Elasticsearch log being published.
-  const GetDomainLogPublishingOption({
-    required this.cloudwatchLogGroupArn,
-    required this.enabled,
-    required this.logType,
-  });
-
+  required final pulumi.Input<String> logType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudwatchLogGroupArn': cloudwatchLogGroupArn,
@@ -28,11 +20,14 @@ class GetDomainLogPublishingOption {
     };
   }
 
-  factory GetDomainLogPublishingOption.fromMap(Map<String, dynamic> map) {
-    return GetDomainLogPublishingOption(
-      cloudwatchLogGroupArn: pulumi.Input.fromValue(map['cloudwatchLogGroupArn'] as String),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      logType: pulumi.Input.fromValue(map['logType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudwatchLogGroupArn: pulumi.decodeInput(
+        map['cloudwatchLogGroupArn'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      logType: pulumi.decodeInput(map['logType'], pulumi.decodeString),
     );
   }
 }

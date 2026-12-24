@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RepositoryAssociationRepositoryBitbucket {
+class const RepositoryAssociationRepositoryBitbucket({
   /// ARN of an AWS CodeStar Connections connection.
-  final pulumi.Input<String> connectionArn;
+  required final pulumi.Input<String> connectionArn,
+
   /// The name of the third party source repository.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The username for the account that owns the repository.
-  final pulumi.Input<String> owner;
-
-  /// Creates a new [RepositoryAssociationRepositoryBitbucket].
-  /// [connectionArn] ARN of an AWS CodeStar Connections connection.
-  /// [name] The name of the third party source repository.
-  /// [owner] The username for the account that owns the repository.
-  const RepositoryAssociationRepositoryBitbucket({
-    required this.connectionArn,
-    required this.name,
-    required this.owner,
-  });
-
+  required final pulumi.Input<String> owner,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionArn': connectionArn,
@@ -28,11 +20,14 @@ class RepositoryAssociationRepositoryBitbucket {
     };
   }
 
-  factory RepositoryAssociationRepositoryBitbucket.fromMap(Map<String, dynamic> map) {
-    return RepositoryAssociationRepositoryBitbucket(
-      connectionArn: pulumi.Input.fromValue(map['connectionArn'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      owner: pulumi.Input.fromValue(map['owner'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionArn: pulumi.decodeInput(
+        map['connectionArn'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      owner: pulumi.decodeInput(map['owner'], pulumi.decodeString),
     );
   }
 }

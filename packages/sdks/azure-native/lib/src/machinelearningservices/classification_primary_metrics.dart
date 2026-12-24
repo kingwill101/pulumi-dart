@@ -1,23 +1,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Primary metrics for classification tasks.
-enum ClassificationPrimaryMetrics implements pulumi.PulumiEnum<String> {
+enum ClassificationPrimaryMetrics(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   aUCWeighted("AUCWeighted"),
   accuracy("Accuracy"),
   normMacroRecall("NormMacroRecall"),
   averagePrecisionScoreWeighted("AveragePrecisionScoreWeighted"),
   precisionScoreWeighted("PrecisionScoreWeighted");
 
-  const ClassificationPrimaryMetrics(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ClassificationPrimaryMetrics fromValue(String value) {
-    for (final item in ClassificationPrimaryMetrics.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ClassificationPrimaryMetrics value: $value');
-  }
+  static ClassificationPrimaryMetrics fromValue(String value) =>
+      switch (value) {
+        "AUCWeighted" => .aUCWeighted,
+        "Accuracy" => .accuracy,
+        "NormMacroRecall" => .normMacroRecall,
+        "AveragePrecisionScoreWeighted" => .averagePrecisionScoreWeighted,
+        "PrecisionScoreWeighted" => .precisionScoreWeighted,
+        _ => throw ArgumentError(
+          'Unknown ClassificationPrimaryMetrics value: $value',
+        ),
+      };
 }

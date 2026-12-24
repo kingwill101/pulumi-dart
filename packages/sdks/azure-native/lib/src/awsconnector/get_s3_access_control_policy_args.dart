@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getS3AccessControlPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_awsconnector_get_s3_access_control_policy_args_doc}
-class GetS3AccessControlPolicyArgs {
+class const GetS3AccessControlPolicyArgs({
   /// Name of S3AccessControlPolicy
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetS3AccessControlPolicyArgs].
-  /// [name] Name of S3AccessControlPolicy
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetS3AccessControlPolicyArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetS3AccessControlPolicyArgs {
     };
   }
 
-  factory GetS3AccessControlPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetS3AccessControlPolicyArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

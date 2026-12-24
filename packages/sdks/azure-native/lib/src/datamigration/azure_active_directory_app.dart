@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure Active Directory Application
-class AzureActiveDirectoryApp {
+class const AzureActiveDirectoryApp({
   /// Key used to authenticate to the Azure Active Directory Application
-  final pulumi.Input<String?>? appKey;
+  final pulumi.Input<String?>? appKey,
+
   /// Application ID of the Azure Active Directory Application
-  final pulumi.Input<String?>? applicationId;
+  final pulumi.Input<String?>? applicationId,
+
   /// Ignore checking azure permissions on the AAD app
-  final pulumi.Input<bool?>? ignoreAzurePermissions;
+  final pulumi.Input<bool?>? ignoreAzurePermissions,
+
   /// Tenant id of the customer
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [AzureActiveDirectoryApp].
-  /// [appKey] Key used to authenticate to the Azure Active Directory Application
-  /// [applicationId] Application ID of the Azure Active Directory Application
-  /// [ignoreAzurePermissions] Ignore checking azure permissions on the AAD app
-  /// [tenantId] Tenant id of the customer
-  const AzureActiveDirectoryApp({
-    this.appKey,
-    this.applicationId,
-    this.ignoreAzurePermissions,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'appKey': ?appKey,
@@ -34,12 +25,21 @@ class AzureActiveDirectoryApp {
     };
   }
 
-  factory AzureActiveDirectoryApp.fromMap(Map<String, dynamic> map) {
-    return AzureActiveDirectoryApp(
-      appKey: (() { final guardedValue = map['appKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      applicationId: (() { final guardedValue = map['applicationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ignoreAzurePermissions: (() { final guardedValue = map['ignoreAzurePermissions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appKey: pulumi.decodeOptionalInput(map['appKey'], pulumi.decodeString),
+      applicationId: pulumi.decodeOptionalInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      ignoreAzurePermissions: pulumi.decodeOptionalInput(
+        map['ignoreAzurePermissions'],
+        pulumi.decodeBool,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

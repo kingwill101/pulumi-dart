@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'trigger_approval_config.dart';
 import 'trigger_args.dart';
 import 'trigger_bitbucket_server_trigger_config.dart';
@@ -5866,14 +5867,19 @@ class Trigger extends pulumi.CustomResource {
   /// Any user with a Cloud Build Approver role for the project can approve a build.
   /// Structure is documented below.
   late final pulumi.Output<TriggerApprovalConfig> approvalConfig;
+
   /// BitbucketServerTriggerConfig describes the configuration of a trigger that creates a build whenever a Bitbucket Server event is received.
   /// Structure is documented below.
-  late final pulumi.Output<TriggerBitbucketServerTriggerConfig?> bitbucketServerTriggerConfig;
+  late final pulumi.Output<TriggerBitbucketServerTriggerConfig?>
+  bitbucketServerTriggerConfig;
+
   /// Contents of the build template. Either a filename or build template must be provided.
   /// Structure is documented below.
   late final pulumi.Output<TriggerBuild?> build;
+
   /// Time when the trigger was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -5881,25 +5887,34 @@ class Trigger extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Human-readable description of the trigger.
   late final pulumi.Output<String?> description;
+
   /// Configuration for triggers that respond to Developer Connect events.
   /// Structure is documented below.
-  late final pulumi.Output<TriggerDeveloperConnectEventConfig?> developerConnectEventConfig;
+  late final pulumi.Output<TriggerDeveloperConnectEventConfig?>
+  developerConnectEventConfig;
+
   /// Whether the trigger is disabled or not. If true, the trigger will never result in a build.
   late final pulumi.Output<bool?> disabled;
+
   /// Path, from the source root, to a file whose contents is used for the template.
   /// Either a filename or build template must be provided. Set this only when using triggerTemplate or github.
   /// When using Pub/Sub, Webhook or Manual set the file name using gitFileSource instead.
   late final pulumi.Output<String?> filename;
+
   /// A Common Expression Language string. Used only with Pub/Sub and Webhook.
   late final pulumi.Output<String?> filter;
+
   /// The file source describing the local or remote Build template.
   /// Structure is documented below.
   late final pulumi.Output<TriggerGitFileSource?> gitFileSource;
+
   /// Describes the configuration of a trigger that creates a build whenever a GitHub event is received.
   /// Structure is documented below.
   late final pulumi.Output<TriggerGithub?> github;
+
   /// ignoredFiles and includedFiles are file glob matches using https://golang.org/pkg/path/filepath/#Match
   /// extended with support for `**`.
   /// If ignoredFiles and changed files are both empty, then they are not
@@ -5908,11 +5923,13 @@ class Trigger extends pulumi.CustomResource {
   /// of the ignoredFile globs. If the change has no files that are outside
   /// of the ignoredFiles globs, then we do not trigger a build.
   late final pulumi.Output<List<String>?> ignoredFiles;
+
   /// Build logs will be sent back to GitHub as part of the checkrun
   /// result.  Values can be INCLUDE_BUILD_LOGS_UNSPECIFIED or
   /// INCLUDE_BUILD_LOGS_WITH_STATUS
   /// Possible values are: `INCLUDE_BUILD_LOGS_UNSPECIFIED`, `INCLUDE_BUILD_LOGS_WITH_STATUS`.
   late final pulumi.Output<String?> includeBuildLogs;
+
   /// ignoredFiles and includedFiles are file glob matches using https://golang.org/pkg/path/filepath/#Match
   /// extended with support for `**`.
   /// If any of the files altered in the commit pass the ignoredFiles filter
@@ -5923,45 +5940,57 @@ class Trigger extends pulumi.CustomResource {
   /// those files matches a includedFiles glob. If not, then we do not trigger
   /// a build.
   late final pulumi.Output<List<String>?> includedFiles;
+
   /// The [Cloud Build location](https://cloud.google.com/build/docs/locations) for the trigger.
   /// If not specified, "global" is used.
   late final pulumi.Output<String?> location;
+
   /// Name of the trigger. Must be unique within the project.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// PubsubConfig describes the configuration of a trigger that creates
   /// a build whenever a Pub/Sub message is published.
   /// Structure is documented below.
   late final pulumi.Output<TriggerPubsubConfig?> pubsubConfig;
+
   /// The configuration of a trigger that creates a build whenever an event from Repo API is received.
   /// Structure is documented below.
   late final pulumi.Output<TriggerRepositoryEventConfig?> repositoryEventConfig;
+
   /// The service account used for all user-controlled operations including
   /// triggers.patch, triggers.run, builds.create, and builds.cancel.
   /// If no service account is set, then the standard Cloud Build service account
   /// ([PROJECT_NUM]@system.gserviceaccount.com) will be used instead.
   /// Format: projects/{PROJECT_ID}/serviceAccounts/{ACCOUNT_ID_OR_EMAIL}
   late final pulumi.Output<String?> serviceAccount;
+
   /// The repo and ref of the repository from which to build.
   /// This field is used only for those triggers that do not respond to SCM events.
   /// Triggers that respond to such events build source at whatever commit caused the event.
   /// This field is currently only used by Webhook, Pub/Sub, Manual, and Cron triggers.
   /// Structure is documented below.
   late final pulumi.Output<TriggerSourceToBuild?> sourceToBuild;
+
   /// Substitutions data for Build resource.
   late final pulumi.Output<Map<String, String>?> substitutions;
+
   /// Tags for annotation of a BuildTrigger
   late final pulumi.Output<List<String>?> tags;
+
   /// The unique identifier for the trigger.
   late final pulumi.Output<String> triggerId;
+
   /// Template describing the types of source changes to trigger a build.
   /// Branch and tag names in trigger templates are interpreted as regular
   /// expressions. Any branch or tag change that matches that regular
   /// expression will trigger a build.
   /// Structure is documented below.
   late final pulumi.Output<TriggerTriggerTemplate?> triggerTemplate;
+
   /// WebhookConfig describes the configuration of a trigger that creates
   /// a build whenever a webhook is sent to a trigger's webhook URL.
   /// Structure is documented below.
@@ -5976,38 +6005,112 @@ class Trigger extends pulumi.CustomResource {
     TriggerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudbuild/trigger:Trigger',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    approvalConfig = registerOutput<TriggerApprovalConfig>('approvalConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerApprovalConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bitbucketServerTriggerConfig = registerOutput<TriggerBitbucketServerTriggerConfig?>('bitbucketServerTriggerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerBitbucketServerTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    build = registerOutput<TriggerBuild?>('build', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerBuild.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:cloudbuild/trigger:Trigger',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    approvalConfig = registerOutput<TriggerApprovalConfig>(
+      'approvalConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerApprovalConfig.fromMap),
+    );
+    bitbucketServerTriggerConfig =
+        registerOutput<TriggerBitbucketServerTriggerConfig?>(
+          'bitbucketServerTriggerConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TriggerBitbucketServerTriggerConfig.fromMap,
+          ),
+        );
+    build = registerOutput<TriggerBuild?>(
+      'build',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TriggerBuild.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    developerConnectEventConfig = registerOutput<TriggerDeveloperConnectEventConfig?>('developerConnectEventConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerDeveloperConnectEventConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    developerConnectEventConfig =
+        registerOutput<TriggerDeveloperConnectEventConfig?>(
+          'developerConnectEventConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TriggerDeveloperConnectEventConfig.fromMap,
+          ),
+        );
     disabled = registerOutput<bool?>('disabled');
     filename = registerOutput<String?>('filename');
     filter = registerOutput<String?>('filter');
-    gitFileSource = registerOutput<TriggerGitFileSource?>('gitFileSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerGitFileSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    github = registerOutput<TriggerGithub?>('github', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerGithub.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ignoredFiles = registerOutput<List<String>?>('ignoredFiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    gitFileSource = registerOutput<TriggerGitFileSource?>(
+      'gitFileSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerGitFileSource.fromMap),
+    );
+    github = registerOutput<TriggerGithub?>(
+      'github',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TriggerGithub.fromMap),
+    );
+    ignoredFiles = registerOutput<List<String>?>(
+      'ignoredFiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     includeBuildLogs = registerOutput<String?>('includeBuildLogs');
-    includedFiles = registerOutput<List<String>?>('includedFiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    includedFiles = registerOutput<List<String>?>(
+      'includedFiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pubsubConfig = registerOutput<TriggerPubsubConfig?>('pubsubConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerPubsubConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    repositoryEventConfig = registerOutput<TriggerRepositoryEventConfig?>('repositoryEventConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerRepositoryEventConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pubsubConfig = registerOutput<TriggerPubsubConfig?>(
+      'pubsubConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerPubsubConfig.fromMap),
+    );
+    repositoryEventConfig = registerOutput<TriggerRepositoryEventConfig?>(
+      'repositoryEventConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TriggerRepositoryEventConfig.fromMap,
+      ),
+    );
     serviceAccount = registerOutput<String?>('serviceAccount');
-    sourceToBuild = registerOutput<TriggerSourceToBuild?>('sourceToBuild', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerSourceToBuild.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    substitutions = registerOutput<Map<String, String>?>('substitutions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sourceToBuild = registerOutput<TriggerSourceToBuild?>(
+      'sourceToBuild',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerSourceToBuild.fromMap),
+    );
+    substitutions = registerOutput<Map<String, String>?>(
+      'substitutions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     triggerId = registerOutput<String>('triggerId');
-    triggerTemplate = registerOutput<TriggerTriggerTemplate?>('triggerTemplate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerTriggerTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    webhookConfig = registerOutput<TriggerWebhookConfig?>('webhookConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerWebhookConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    triggerTemplate = registerOutput<TriggerTriggerTemplate?>(
+      'triggerTemplate',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerTriggerTemplate.fromMap),
+    );
+    webhookConfig = registerOutput<TriggerWebhookConfig?>(
+      'webhookConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerWebhookConfig.fromMap),
+    );
   }
 
   /// Gets an existing [Trigger] resource's state with the given [name] and [id].
@@ -6029,38 +6132,112 @@ class Trigger extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudbuild/trigger:Trigger',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    approvalConfig = registerOutput<TriggerApprovalConfig>('approvalConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerApprovalConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bitbucketServerTriggerConfig = registerOutput<TriggerBitbucketServerTriggerConfig?>('bitbucketServerTriggerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerBitbucketServerTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    build = registerOutput<TriggerBuild?>('build', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerBuild.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:cloudbuild/trigger:Trigger',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    approvalConfig = registerOutput<TriggerApprovalConfig>(
+      'approvalConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerApprovalConfig.fromMap),
+    );
+    bitbucketServerTriggerConfig =
+        registerOutput<TriggerBitbucketServerTriggerConfig?>(
+          'bitbucketServerTriggerConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TriggerBitbucketServerTriggerConfig.fromMap,
+          ),
+        );
+    build = registerOutput<TriggerBuild?>(
+      'build',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TriggerBuild.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    developerConnectEventConfig = registerOutput<TriggerDeveloperConnectEventConfig?>('developerConnectEventConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerDeveloperConnectEventConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    developerConnectEventConfig =
+        registerOutput<TriggerDeveloperConnectEventConfig?>(
+          'developerConnectEventConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TriggerDeveloperConnectEventConfig.fromMap,
+          ),
+        );
     disabled = registerOutput<bool?>('disabled');
     filename = registerOutput<String?>('filename');
     filter = registerOutput<String?>('filter');
-    gitFileSource = registerOutput<TriggerGitFileSource?>('gitFileSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerGitFileSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    github = registerOutput<TriggerGithub?>('github', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerGithub.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ignoredFiles = registerOutput<List<String>?>('ignoredFiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    gitFileSource = registerOutput<TriggerGitFileSource?>(
+      'gitFileSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerGitFileSource.fromMap),
+    );
+    github = registerOutput<TriggerGithub?>(
+      'github',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TriggerGithub.fromMap),
+    );
+    ignoredFiles = registerOutput<List<String>?>(
+      'ignoredFiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     includeBuildLogs = registerOutput<String?>('includeBuildLogs');
-    includedFiles = registerOutput<List<String>?>('includedFiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    includedFiles = registerOutput<List<String>?>(
+      'includedFiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pubsubConfig = registerOutput<TriggerPubsubConfig?>('pubsubConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerPubsubConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    repositoryEventConfig = registerOutput<TriggerRepositoryEventConfig?>('repositoryEventConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerRepositoryEventConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pubsubConfig = registerOutput<TriggerPubsubConfig?>(
+      'pubsubConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerPubsubConfig.fromMap),
+    );
+    repositoryEventConfig = registerOutput<TriggerRepositoryEventConfig?>(
+      'repositoryEventConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TriggerRepositoryEventConfig.fromMap,
+      ),
+    );
     serviceAccount = registerOutput<String?>('serviceAccount');
-    sourceToBuild = registerOutput<TriggerSourceToBuild?>('sourceToBuild', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerSourceToBuild.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    substitutions = registerOutput<Map<String, String>?>('substitutions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sourceToBuild = registerOutput<TriggerSourceToBuild?>(
+      'sourceToBuild',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerSourceToBuild.fromMap),
+    );
+    substitutions = registerOutput<Map<String, String>?>(
+      'substitutions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     triggerId = registerOutput<String>('triggerId');
-    triggerTemplate = registerOutput<TriggerTriggerTemplate?>('triggerTemplate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerTriggerTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    webhookConfig = registerOutput<TriggerWebhookConfig?>('webhookConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerWebhookConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    triggerTemplate = registerOutput<TriggerTriggerTemplate?>(
+      'triggerTemplate',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerTriggerTemplate.fromMap),
+    );
+    webhookConfig = registerOutput<TriggerWebhookConfig?>(
+      'webhookConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerWebhookConfig.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Trigger] resource.
@@ -6072,32 +6249,106 @@ class Trigger extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    approvalConfig = registerOutput<TriggerApprovalConfig>('approvalConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerApprovalConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    bitbucketServerTriggerConfig = registerOutput<TriggerBitbucketServerTriggerConfig?>('bitbucketServerTriggerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerBitbucketServerTriggerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    build = registerOutput<TriggerBuild?>('build', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerBuild.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    approvalConfig = registerOutput<TriggerApprovalConfig>(
+      'approvalConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerApprovalConfig.fromMap),
+    );
+    bitbucketServerTriggerConfig =
+        registerOutput<TriggerBitbucketServerTriggerConfig?>(
+          'bitbucketServerTriggerConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TriggerBitbucketServerTriggerConfig.fromMap,
+          ),
+        );
+    build = registerOutput<TriggerBuild?>(
+      'build',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TriggerBuild.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    developerConnectEventConfig = registerOutput<TriggerDeveloperConnectEventConfig?>('developerConnectEventConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerDeveloperConnectEventConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    developerConnectEventConfig =
+        registerOutput<TriggerDeveloperConnectEventConfig?>(
+          'developerConnectEventConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            TriggerDeveloperConnectEventConfig.fromMap,
+          ),
+        );
     disabled = registerOutput<bool?>('disabled');
     filename = registerOutput<String?>('filename');
     filter = registerOutput<String?>('filter');
-    gitFileSource = registerOutput<TriggerGitFileSource?>('gitFileSource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerGitFileSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    github = registerOutput<TriggerGithub?>('github', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerGithub.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    ignoredFiles = registerOutput<List<String>?>('ignoredFiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    gitFileSource = registerOutput<TriggerGitFileSource?>(
+      'gitFileSource',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerGitFileSource.fromMap),
+    );
+    github = registerOutput<TriggerGithub?>(
+      'github',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, TriggerGithub.fromMap),
+    );
+    ignoredFiles = registerOutput<List<String>?>(
+      'ignoredFiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     includeBuildLogs = registerOutput<String?>('includeBuildLogs');
-    includedFiles = registerOutput<List<String>?>('includedFiles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    includedFiles = registerOutput<List<String>?>(
+      'includedFiles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pubsubConfig = registerOutput<TriggerPubsubConfig?>('pubsubConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerPubsubConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    repositoryEventConfig = registerOutput<TriggerRepositoryEventConfig?>('repositoryEventConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerRepositoryEventConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pubsubConfig = registerOutput<TriggerPubsubConfig?>(
+      'pubsubConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerPubsubConfig.fromMap),
+    );
+    repositoryEventConfig = registerOutput<TriggerRepositoryEventConfig?>(
+      'repositoryEventConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TriggerRepositoryEventConfig.fromMap,
+      ),
+    );
     serviceAccount = registerOutput<String?>('serviceAccount');
-    sourceToBuild = registerOutput<TriggerSourceToBuild?>('sourceToBuild', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerSourceToBuild.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    substitutions = registerOutput<Map<String, String>?>('substitutions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sourceToBuild = registerOutput<TriggerSourceToBuild?>(
+      'sourceToBuild',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerSourceToBuild.fromMap),
+    );
+    substitutions = registerOutput<Map<String, String>?>(
+      'substitutions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     triggerId = registerOutput<String>('triggerId');
-    triggerTemplate = registerOutput<TriggerTriggerTemplate?>('triggerTemplate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerTriggerTemplate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    webhookConfig = registerOutput<TriggerWebhookConfig?>('webhookConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TriggerWebhookConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    triggerTemplate = registerOutput<TriggerTriggerTemplate?>(
+      'triggerTemplate',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerTriggerTemplate.fromMap),
+    );
+    webhookConfig = registerOutput<TriggerWebhookConfig?>(
+      'webhookConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TriggerWebhookConfig.fromMap),
+    );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getProject.
 /// {@endtemplate}
 /// {@macro pulumi_databasemigration_get_project_get_project_args_doc}
-class GetProjectArgs {
+class const GetProjectArgs({
   /// Name of the database migration project.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Name of the resource group where resource belongs to.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the database migration service where resource belongs to.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetProjectArgs].
-  /// [name] Name of the database migration project.
-  /// [resourceGroupName] Name of the resource group where resource belongs to.
-  /// [serviceName] Name of the database migration service where resource belongs to.
-  const GetProjectArgs({
-    required this.name,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,14 @@ class GetProjectArgs {
     };
   }
 
-  factory GetProjectArgs.fromMap(Map<String, dynamic> map) {
-    return GetProjectArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

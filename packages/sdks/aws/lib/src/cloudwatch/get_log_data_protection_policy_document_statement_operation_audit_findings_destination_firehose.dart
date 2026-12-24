@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehose {
+class const GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehose({
   /// Name of the Kinesis Firehose Delivery Stream to send findings to.
-  final pulumi.Input<String> deliveryStream;
-
-  /// Creates a new [GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehose].
-  /// [deliveryStream] Name of the Kinesis Firehose Delivery Stream to send findings to.
-  const GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehose({
-    required this.deliveryStream,
-  });
-
+  required final pulumi.Input<String> deliveryStream,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'deliveryStream': deliveryStream,
-    };
+    return <String, dynamic>{'deliveryStream': deliveryStream};
   }
 
-  factory GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehose.fromMap(Map<String, dynamic> map) {
-    return GetLogDataProtectionPolicyDocumentStatementOperationAuditFindingsDestinationFirehose(
-      deliveryStream: pulumi.Input.fromValue(map['deliveryStream'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deliveryStream: pulumi.decodeInput(
+        map['deliveryStream'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

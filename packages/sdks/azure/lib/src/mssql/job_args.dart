@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Job.
 /// {@endtemplate}
 /// {@macro pulumi_mssql_job_job_args_doc}
-class JobArgs {
+class const JobArgs({
   /// The description of the Elastic Job.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The ID of the Elastic Job Agent. Changing this forces a new Elastic Job to be created.
-  final pulumi.Input<String> jobAgentId;
+  required final pulumi.Input<String> jobAgentId,
+
   /// The name which should be used for this Elastic Job. Changing this forces a new Elastic Job to be created.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [JobArgs].
-  /// [description] The description of the Elastic Job.
-  /// [jobAgentId] The ID of the Elastic Job Agent. Changing this forces a new Elastic Job to be created.
-  /// [name] The name which should be used for this Elastic Job. Changing this forces a new Elastic Job to be created.
-  const JobArgs({
-    this.description,
-    required this.jobAgentId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -32,11 +24,14 @@ class JobArgs {
     };
   }
 
-  factory JobArgs.fromMap(Map<String, dynamic> map) {
-    return JobArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      jobAgentId: pulumi.Input.fromValue(map['jobAgentId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      jobAgentId: pulumi.decodeInput(map['jobAgentId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

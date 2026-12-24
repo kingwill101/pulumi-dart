@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EventDestinationCloudwatchDestination {
+class const EventDestinationCloudwatchDestination({
   /// Default value for the event
-  final pulumi.Input<String> defaultValue;
+  required final pulumi.Input<String> defaultValue,
+
   /// Name for the dimension
-  final pulumi.Input<String> dimensionName;
+  required final pulumi.Input<String> dimensionName,
+
   /// Source for the value. May be any of `"messageTag"`, `"emailHeader"` or `"linkTag"`.
-  final pulumi.Input<String> valueSource;
-
-  /// Creates a new [EventDestinationCloudwatchDestination].
-  /// [defaultValue] Default value for the event
-  /// [dimensionName] Name for the dimension
-  /// [valueSource] Source for the value. May be any of `"messageTag"`, `"emailHeader"` or `"linkTag"`.
-  const EventDestinationCloudwatchDestination({
-    required this.defaultValue,
-    required this.dimensionName,
-    required this.valueSource,
-  });
-
+  required final pulumi.Input<String> valueSource,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'defaultValue': defaultValue,
@@ -28,11 +20,17 @@ class EventDestinationCloudwatchDestination {
     };
   }
 
-  factory EventDestinationCloudwatchDestination.fromMap(Map<String, dynamic> map) {
-    return EventDestinationCloudwatchDestination(
-      defaultValue: pulumi.Input.fromValue(map['defaultValue'] as String),
-      dimensionName: pulumi.Input.fromValue(map['dimensionName'] as String),
-      valueSource: pulumi.Input.fromValue(map['valueSource'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultValue: pulumi.decodeInput(
+        map['defaultValue'],
+        pulumi.decodeString,
+      ),
+      dimensionName: pulumi.decodeInput(
+        map['dimensionName'],
+        pulumi.decodeString,
+      ),
+      valueSource: pulumi.decodeInput(map['valueSource'], pulumi.decodeString),
     );
   }
 }

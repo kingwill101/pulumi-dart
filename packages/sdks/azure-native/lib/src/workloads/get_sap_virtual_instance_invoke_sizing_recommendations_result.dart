@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSapVirtualInstanceInvokeSizingRecommendations.
-class GetSapVirtualInstanceInvokeSizingRecommendationsResult {
+class const GetSapVirtualInstanceInvokeSizingRecommendationsResult({
   /// The deployment type. Eg: SingleServer/ThreeTier
-  final String? deploymentType;
-
-  /// Creates a new [GetSapVirtualInstanceInvokeSizingRecommendationsResult].
-  /// [deploymentType] The deployment type. Eg: SingleServer/ThreeTier
-  const GetSapVirtualInstanceInvokeSizingRecommendationsResult({
-    this.deploymentType,
-  });
-
+  final String? deploymentType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'deploymentType': ?deploymentType,
-    };
+    return <String, dynamic>{'deploymentType': ?deploymentType};
   }
 
-  factory GetSapVirtualInstanceInvokeSizingRecommendationsResult.fromMap(Map<String, dynamic> map) {
-    return GetSapVirtualInstanceInvokeSizingRecommendationsResult(
-      deploymentType: (() { final guardedValue = map['deploymentType']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentType: pulumi.decodeOptional(
+        map['deploymentType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAddonPodIdentityAssociation {
+class const GetAddonPodIdentityAssociation({
   /// ARN of the IAM role associated with the EKS add-on.
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// Service account associated with the EKS add-on.
-  final pulumi.Input<String> serviceAccount;
-
-  /// Creates a new [GetAddonPodIdentityAssociation].
-  /// [roleArn] ARN of the IAM role associated with the EKS add-on.
-  /// [serviceAccount] Service account associated with the EKS add-on.
-  const GetAddonPodIdentityAssociation({
-    required this.roleArn,
-    required this.serviceAccount,
-  });
-
+  required final pulumi.Input<String> serviceAccount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'roleArn': roleArn,
@@ -23,10 +16,13 @@ class GetAddonPodIdentityAssociation {
     };
   }
 
-  factory GetAddonPodIdentityAssociation.fromMap(Map<String, dynamic> map) {
-    return GetAddonPodIdentityAssociation(
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      serviceAccount: pulumi.Input.fromValue(map['serviceAccount'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      serviceAccount: pulumi.decodeInput(
+        map['serviceAccount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

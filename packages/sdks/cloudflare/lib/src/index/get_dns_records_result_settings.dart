@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDnsRecordsResultSettings {
+class const GetDnsRecordsResultSettings({
   /// If enabled, causes the CNAME record to be resolved externally and the resulting address records (e.g., A and AAAA) to be returned instead of the CNAME record itself. This setting is unavailable for proxied records, since they are always flattened.
-  final pulumi.Input<bool> flattenCname;
+  required final pulumi.Input<bool> flattenCname,
+
   /// When enabled, only A records will be generated, and AAAA records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6.
-  final pulumi.Input<bool> ipv4Only;
+  required final pulumi.Input<bool> ipv4Only,
+
   /// When enabled, only AAAA records will be generated, and A records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6.
-  final pulumi.Input<bool> ipv6Only;
-
-  /// Creates a new [GetDnsRecordsResultSettings].
-  /// [flattenCname] If enabled, causes the CNAME record to be resolved externally and the resulting address records (e.g., A and AAAA) to be returned instead of the CNAME record itself. This setting is unavailable for proxied records, since they are always flattened.
-  /// [ipv4Only] When enabled, only A records will be generated, and AAAA records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6.
-  /// [ipv6Only] When enabled, only AAAA records will be generated, and A records will not be created. This setting is intended for exceptional cases. Note that this option only applies to proxied records and it has no effect on whether Cloudflare communicates with the origin using IPv4 or IPv6.
-  const GetDnsRecordsResultSettings({
-    required this.flattenCname,
-    required this.ipv4Only,
-    required this.ipv6Only,
-  });
-
+  required final pulumi.Input<bool> ipv6Only,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'flattenCname': flattenCname,
@@ -28,11 +20,11 @@ class GetDnsRecordsResultSettings {
     };
   }
 
-  factory GetDnsRecordsResultSettings.fromMap(Map<String, dynamic> map) {
-    return GetDnsRecordsResultSettings(
-      flattenCname: pulumi.Input.fromValue(map['flattenCname'] as bool),
-      ipv4Only: pulumi.Input.fromValue(map['ipv4Only'] as bool),
-      ipv6Only: pulumi.Input.fromValue(map['ipv6Only'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      flattenCname: pulumi.decodeInput(map['flattenCname'], pulumi.decodeBool),
+      ipv4Only: pulumi.decodeInput(map['ipv4Only'], pulumi.decodeBool),
+      ipv6Only: pulumi.decodeInput(map['ipv6Only'], pulumi.decodeBool),
     );
   }
 }

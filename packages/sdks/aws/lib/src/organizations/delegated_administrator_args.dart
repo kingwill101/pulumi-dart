@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DelegatedAdministrator.
 /// {@endtemplate}
 /// {@macro pulumi_organizations_delegated_administrator_delegated_administrator_args_doc}
-class DelegatedAdministratorArgs {
+class const DelegatedAdministratorArgs({
   /// Account ID number of the member account in the organization to register as a delegated administrator.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Service principal of the AWS service for which you want to make the member account a delegated administrator.
-  final pulumi.Input<String> servicePrincipal;
-
-  /// Creates a new [DelegatedAdministratorArgs].
-  /// [accountId] Account ID number of the member account in the organization to register as a delegated administrator.
-  /// [servicePrincipal] Service principal of the AWS service for which you want to make the member account a delegated administrator.
-  const DelegatedAdministratorArgs({
-    required this.accountId,
-    required this.servicePrincipal,
-  });
-
+  required final pulumi.Input<String> servicePrincipal,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -27,10 +20,13 @@ class DelegatedAdministratorArgs {
     };
   }
 
-  factory DelegatedAdministratorArgs.fromMap(Map<String, dynamic> map) {
-    return DelegatedAdministratorArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      servicePrincipal: pulumi.Input.fromValue(map['servicePrincipal'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      servicePrincipal: pulumi.decodeInput(
+        map['servicePrincipal'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

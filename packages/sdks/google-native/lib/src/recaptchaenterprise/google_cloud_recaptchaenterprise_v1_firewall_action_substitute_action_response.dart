@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A substitute action transparently serves a different page than the one requested.
-class GoogleCloudRecaptchaenterpriseV1FirewallActionSubstituteActionResponse {
+class const GoogleCloudRecaptchaenterpriseV1FirewallActionSubstituteActionResponse({
   /// Optional. The address to redirect to. The target is a relative path in the current host. Example: "/blog/404.html".
-  final pulumi.Input<String> path;
-
-  /// Creates a new [GoogleCloudRecaptchaenterpriseV1FirewallActionSubstituteActionResponse].
-  /// [path] Optional. The address to redirect to. The target is a relative path in the current host. Example: "/blog/404.html".
-  const GoogleCloudRecaptchaenterpriseV1FirewallActionSubstituteActionResponse({
-    required this.path,
-  });
-
+  required final pulumi.Input<String> path,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': path,
-    };
+    return <String, dynamic>{'path': path};
   }
 
-  factory GoogleCloudRecaptchaenterpriseV1FirewallActionSubstituteActionResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudRecaptchaenterpriseV1FirewallActionSubstituteActionResponse(
-      path: pulumi.Input.fromValue(map['path'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(path: pulumi.decodeInput(map['path'], pulumi.decodeString));
   }
 }

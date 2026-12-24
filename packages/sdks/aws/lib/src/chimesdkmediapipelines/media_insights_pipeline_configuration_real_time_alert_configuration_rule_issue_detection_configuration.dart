@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleIssueDetectionConfiguration {
+class const MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleIssueDetectionConfiguration({
   /// Rule name.
-  final pulumi.Input<String> ruleName;
-
-  /// Creates a new [MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleIssueDetectionConfiguration].
-  /// [ruleName] Rule name.
-  const MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleIssueDetectionConfiguration({
-    required this.ruleName,
-  });
-
+  required final pulumi.Input<String> ruleName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ruleName': ruleName,
-    };
+    return <String, dynamic>{'ruleName': ruleName};
   }
 
-  factory MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleIssueDetectionConfiguration.fromMap(Map<String, dynamic> map) {
-    return MediaInsightsPipelineConfigurationRealTimeAlertConfigurationRuleIssueDetectionConfiguration(
-      ruleName: pulumi.Input.fromValue(map['ruleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ruleName: pulumi.decodeInput(map['ruleName'], pulumi.decodeString),
     );
   }
 }

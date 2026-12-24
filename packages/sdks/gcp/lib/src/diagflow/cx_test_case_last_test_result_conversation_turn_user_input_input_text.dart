@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CxTestCaseLastTestResultConversationTurnUserInputInputText {
+class const CxTestCaseLastTestResultConversationTurnUserInputInputText({
   /// The natural language text to be processed. Text length must not exceed 256 characters.
-  final pulumi.Input<String> text;
-
-  /// Creates a new [CxTestCaseLastTestResultConversationTurnUserInputInputText].
-  /// [text] The natural language text to be processed. Text length must not exceed 256 characters.
-  const CxTestCaseLastTestResultConversationTurnUserInputInputText({
-    required this.text,
-  });
-
+  required final pulumi.Input<String> text,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'text': text,
-    };
+    return <String, dynamic>{'text': text};
   }
 
-  factory CxTestCaseLastTestResultConversationTurnUserInputInputText.fromMap(Map<String, dynamic> map) {
-    return CxTestCaseLastTestResultConversationTurnUserInputInputText(
-      text: pulumi.Input.fromValue(map['text'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(text: pulumi.decodeInput(map['text'], pulumi.decodeString));
   }
 }

@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVpnGateway.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_vpn_gateway_args_doc}
-class GetVpnGatewayArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-  final pulumi.Input<String> vpnGateway;
-
-  /// Creates a new [GetVpnGatewayArgs].
-  /// [project] Optional.
-  /// [region] Required.
-  /// [vpnGateway] Required.
-  const GetVpnGatewayArgs({
-    this.project,
-    required this.region,
-    required this.vpnGateway,
-  });
-
+class const GetVpnGatewayArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+  required final pulumi.Input<String> vpnGateway,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -29,11 +19,11 @@ class GetVpnGatewayArgs {
     };
   }
 
-  factory GetVpnGatewayArgs.fromMap(Map<String, dynamic> map) {
-    return GetVpnGatewayArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      vpnGateway: pulumi.Input.fromValue(map['vpnGateway'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      vpnGateway: pulumi.decodeInput(map['vpnGateway'], pulumi.decodeString),
     );
   }
 }

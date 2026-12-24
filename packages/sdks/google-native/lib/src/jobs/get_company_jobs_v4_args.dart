@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCompany.
 /// {@endtemplate}
 /// {@macro pulumi_jobs_v4_get_company_jobs_v4_args_doc}
-class GetCompanyJobsV4Args {
-  final pulumi.Input<String> companyId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [GetCompanyJobsV4Args].
-  /// [companyId] Required.
-  /// [project] Optional.
-  /// [tenantId] Required.
-  const GetCompanyJobsV4Args({
-    required this.companyId,
-    this.project,
-    required this.tenantId,
-  });
-
+class const GetCompanyJobsV4Args({
+  required final pulumi.Input<String> companyId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'companyId': companyId,
@@ -29,11 +19,11 @@ class GetCompanyJobsV4Args {
     };
   }
 
-  factory GetCompanyJobsV4Args.fromMap(Map<String, dynamic> map) {
-    return GetCompanyJobsV4Args(
-      companyId: pulumi.Input.fromValue(map['companyId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      companyId: pulumi.decodeInput(map['companyId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConnectedEnvironmentsStorage.
 /// {@endtemplate}
 /// {@macro pulumi_app_get_connected_environments_storage_args_doc}
-class GetConnectedEnvironmentsStorageArgs {
+class const GetConnectedEnvironmentsStorageArgs({
   /// Name of the Environment.
-  final pulumi.Input<String> connectedEnvironmentName;
+  required final pulumi.Input<String> connectedEnvironmentName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the storage.
-  final pulumi.Input<String> storageName;
-
-  /// Creates a new [GetConnectedEnvironmentsStorageArgs].
-  /// [connectedEnvironmentName] Name of the Environment.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [storageName] Name of the storage.
-  const GetConnectedEnvironmentsStorageArgs({
-    required this.connectedEnvironmentName,
-    required this.resourceGroupName,
-    required this.storageName,
-  });
-
+  required final pulumi.Input<String> storageName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectedEnvironmentName': connectedEnvironmentName,
@@ -32,11 +24,17 @@ class GetConnectedEnvironmentsStorageArgs {
     };
   }
 
-  factory GetConnectedEnvironmentsStorageArgs.fromMap(Map<String, dynamic> map) {
-    return GetConnectedEnvironmentsStorageArgs(
-      connectedEnvironmentName: pulumi.Input.fromValue(map['connectedEnvironmentName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      storageName: pulumi.Input.fromValue(map['storageName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectedEnvironmentName: pulumi.decodeInput(
+        map['connectedEnvironmentName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      storageName: pulumi.decodeInput(map['storageName'], pulumi.decodeString),
     );
   }
 }

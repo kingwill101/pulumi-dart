@@ -1,31 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getKMSSecretAsymmetric.
-class GetKMSSecretAsymmetricResult {
-  final String? ciphertext;
+class const GetKMSSecretAsymmetricResult({
+  final String? ciphertext,
+
   /// Contains the crc32 checksum of the provided ciphertext.
-  final String? crc32;
-  final String? cryptoKeyVersion;
+  final String? crc32,
+  final String? cryptoKeyVersion,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Contains the result of decrypting the provided ciphertext.
-  final String? plaintext;
-
-  /// Creates a new [GetKMSSecretAsymmetricResult].
-  /// [ciphertext] Optional.
-  /// [crc32] Contains the crc32 checksum of the provided ciphertext.
-  /// [cryptoKeyVersion] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [plaintext] Contains the result of decrypting the provided ciphertext.
-  const GetKMSSecretAsymmetricResult({
-    this.ciphertext,
-    this.crc32,
-    this.cryptoKeyVersion,
-    this.id,
-    this.plaintext,
-  });
-
+  final String? plaintext,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ciphertext': ?ciphertext,
@@ -36,13 +26,16 @@ class GetKMSSecretAsymmetricResult {
     };
   }
 
-  factory GetKMSSecretAsymmetricResult.fromMap(Map<String, dynamic> map) {
-    return GetKMSSecretAsymmetricResult(
-      ciphertext: (() { final guardedValue = map['ciphertext']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      crc32: (() { final guardedValue = map['crc32']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      cryptoKeyVersion: (() { final guardedValue = map['cryptoKeyVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      plaintext: (() { final guardedValue = map['plaintext']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ciphertext: pulumi.decodeOptional(map['ciphertext'], pulumi.decodeString),
+      crc32: pulumi.decodeOptional(map['crc32'], pulumi.decodeString),
+      cryptoKeyVersion: pulumi.decodeOptional(
+        map['cryptoKeyVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      plaintext: pulumi.decodeOptional(map['plaintext'], pulumi.decodeString),
     );
   }
 }

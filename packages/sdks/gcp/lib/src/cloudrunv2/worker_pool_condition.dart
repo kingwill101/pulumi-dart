@@ -2,53 +2,40 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkerPoolCondition {
+class const WorkerPoolCondition({
   /// (Output)
   /// A reason for the execution condition.
-  final pulumi.Input<String?>? executionReason;
+  final pulumi.Input<String?>? executionReason,
+
   /// (Output)
   /// Last time the condition transitioned from one status to another.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
-  final pulumi.Input<String?>? lastTransitionTime;
+  final pulumi.Input<String?>? lastTransitionTime,
+
   /// (Output)
   /// Human readable message indicating details about the current status.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// (Output)
   /// A common (workerPool-level) reason for this condition.
-  final pulumi.Input<String?>? reason;
+  final pulumi.Input<String?>? reason,
+
   /// (Output)
   /// A reason for the revision condition.
-  final pulumi.Input<String?>? revisionReason;
+  final pulumi.Input<String?>? revisionReason,
+
   /// (Output)
   /// How to interpret failures of this condition, one of Error, Warning, Info
-  final pulumi.Input<String?>? severity;
+  final pulumi.Input<String?>? severity,
+
   /// (Output)
   /// State of the condition.
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// (Output)
   /// The allocation type for this instance split.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [WorkerPoolCondition].
-  /// [executionReason] (Output)
-  /// [lastTransitionTime] (Output)
-  /// [message] (Output)
-  /// [reason] (Output)
-  /// [revisionReason] (Output)
-  /// [severity] (Output)
-  /// [state] (Output)
-  /// [type] (Output)
-  const WorkerPoolCondition({
-    this.executionReason,
-    this.lastTransitionTime,
-    this.message,
-    this.reason,
-    this.revisionReason,
-    this.severity,
-    this.state,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'executionReason': ?executionReason,
@@ -62,16 +49,28 @@ class WorkerPoolCondition {
     };
   }
 
-  factory WorkerPoolCondition.fromMap(Map<String, dynamic> map) {
-    return WorkerPoolCondition(
-      executionReason: (() { final guardedValue = map['executionReason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastTransitionTime: (() { final guardedValue = map['lastTransitionTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      reason: (() { final guardedValue = map['reason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      revisionReason: (() { final guardedValue = map['revisionReason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      severity: (() { final guardedValue = map['severity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      executionReason: pulumi.decodeOptionalInput(
+        map['executionReason'],
+        pulumi.decodeString,
+      ),
+      lastTransitionTime: pulumi.decodeOptionalInput(
+        map['lastTransitionTime'],
+        pulumi.decodeString,
+      ),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      reason: pulumi.decodeOptionalInput(map['reason'], pulumi.decodeString),
+      revisionReason: pulumi.decodeOptionalInput(
+        map['revisionReason'],
+        pulumi.decodeString,
+      ),
+      severity: pulumi.decodeOptionalInput(
+        map['severity'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

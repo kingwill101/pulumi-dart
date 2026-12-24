@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for GroupPolicyAttachmentsExclusive.
 /// {@endtemplate}
 /// {@macro pulumi_iam_group_policy_attachments_exclusive_group_policy_attachments_exclusive_args_doc}
-class GroupPolicyAttachmentsExclusiveArgs {
+class const GroupPolicyAttachmentsExclusiveArgs({
   /// IAM group name.
-  final pulumi.Input<String> groupName;
+  required final pulumi.Input<String> groupName,
+
   /// A list of managed IAM policy ARNs to be attached to the group. Policies attached to this group but not configured in this argument will be removed.
-  final pulumi.Input<List<String>> policyArns;
-
-  /// Creates a new [GroupPolicyAttachmentsExclusiveArgs].
-  /// [groupName] IAM group name.
-  /// [policyArns] A list of managed IAM policy ARNs to be attached to the group. Policies attached to this group but not configured in this argument will be removed.
-  const GroupPolicyAttachmentsExclusiveArgs({
-    required this.groupName,
-    required this.policyArns,
-  });
-
+  required final pulumi.Input<List<String>> policyArns,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groupName': groupName,
-      'policyArns': policyArns,
-    };
+    return <String, dynamic>{'groupName': groupName, 'policyArns': policyArns};
   }
 
-  factory GroupPolicyAttachmentsExclusiveArgs.fromMap(Map<String, dynamic> map) {
-    return GroupPolicyAttachmentsExclusiveArgs(
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
-      policyArns: pulumi.Input.fromValue((map['policyArns'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
+      policyArns: pulumi.decodeInput(
+        map['policyArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

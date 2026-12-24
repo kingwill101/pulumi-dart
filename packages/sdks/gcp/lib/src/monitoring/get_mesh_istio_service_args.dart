@@ -6,36 +6,27 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMeshIstioService.
 /// {@endtemplate}
 /// {@macro pulumi_monitoring_get_mesh_istio_service_get_mesh_istio_service_args_doc}
-class GetMeshIstioServiceArgs {
+class const GetMeshIstioServiceArgs({
   /// Identifier for the mesh in which this Istio service is defined.
   /// Corresponds to the meshUid metric label in Istio metrics.
-  final pulumi.Input<String> meshUid;
+  required final pulumi.Input<String> meshUid,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The name of the Istio service underlying this service.
   /// Corresponds to the destinationServiceName metric label in Istio metrics.
   ///
   /// - - -
   ///
   /// Other optional fields include:
-  final pulumi.Input<String> serviceName;
+  required final pulumi.Input<String> serviceName,
+
   /// The namespace of the Istio service underlying this service.
   /// Corresponds to the destinationServiceNamespace metric label in Istio metrics.
-  final pulumi.Input<String> serviceNamespace;
-
-  /// Creates a new [GetMeshIstioServiceArgs].
-  /// [meshUid] Identifier for the mesh in which this Istio service is defined.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [serviceName] The name of the Istio service underlying this service.
-  /// [serviceNamespace] The namespace of the Istio service underlying this service.
-  const GetMeshIstioServiceArgs({
-    required this.meshUid,
-    this.project,
-    required this.serviceName,
-    required this.serviceNamespace,
-  });
-
+  required final pulumi.Input<String> serviceNamespace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'meshUid': meshUid,
@@ -45,12 +36,15 @@ class GetMeshIstioServiceArgs {
     };
   }
 
-  factory GetMeshIstioServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetMeshIstioServiceArgs(
-      meshUid: pulumi.Input.fromValue(map['meshUid'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
-      serviceNamespace: pulumi.Input.fromValue(map['serviceNamespace'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      meshUid: pulumi.decodeInput(map['meshUid'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
+      serviceNamespace: pulumi.decodeInput(
+        map['serviceNamespace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

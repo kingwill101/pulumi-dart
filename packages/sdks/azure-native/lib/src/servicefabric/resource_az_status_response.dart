@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes Az Resiliency status of Base resources
-class ResourceAzStatusResponse {
+class const ResourceAzStatusResponse({
   /// Zone resiliency status details for the resource.
-  final pulumi.Input<String> details;
+  required final pulumi.Input<String> details,
+
   /// VM Size name.
-  final pulumi.Input<bool> isZoneResilient;
+  required final pulumi.Input<bool> isZoneResilient,
+
   /// VM Size properties.
-  final pulumi.Input<String> resourceName;
+  required final pulumi.Input<String> resourceName,
+
   /// VM Size id.
-  final pulumi.Input<String> resourceType;
-
-  /// Creates a new [ResourceAzStatusResponse].
-  /// [details] Zone resiliency status details for the resource.
-  /// [isZoneResilient] VM Size name.
-  /// [resourceName] VM Size properties.
-  /// [resourceType] VM Size id.
-  const ResourceAzStatusResponse({
-    required this.details,
-    required this.isZoneResilient,
-    required this.resourceName,
-    required this.resourceType,
-  });
-
+  required final pulumi.Input<String> resourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'details': details,
@@ -34,12 +25,21 @@ class ResourceAzStatusResponse {
     };
   }
 
-  factory ResourceAzStatusResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceAzStatusResponse(
-      details: pulumi.Input.fromValue(map['details'] as String),
-      isZoneResilient: pulumi.Input.fromValue(map['isZoneResilient'] as bool),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      details: pulumi.decodeInput(map['details'], pulumi.decodeString),
+      isZoneResilient: pulumi.decodeInput(
+        map['isZoneResilient'],
+        pulumi.decodeBool,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

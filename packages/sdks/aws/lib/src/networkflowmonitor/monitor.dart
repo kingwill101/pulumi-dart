@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'monitor_args.dart';
 import 'monitor_local_resource.dart';
 import 'monitor_remote_resource.dart';
@@ -272,20 +273,27 @@ import 'monitor_timeouts.dart';
 class Monitor extends pulumi.CustomResource {
   /// Local resources to monitor. A local resource in a workload is the location of the hosts where the Network Flow Monitor agent is installed.
   late final pulumi.Output<List<MonitorLocalResource>> localResources;
+
   /// ARN of the monitor.
   late final pulumi.Output<String> monitorArn;
+
   /// Name of the monitor. Cannot be changed after creation.
   late final pulumi.Output<String> monitorName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Remote resources to monitor. A remote resource is the other endpoint specified for the network flow of a workload, with a local resource.
   late final pulumi.Output<List<MonitorRemoteResource>?> remoteResources;
+
   /// ARN of the scope for the monitor. Cannot be changed after creation.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> scopeArn;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<MonitorTimeouts?> timeouts;
@@ -299,20 +307,49 @@ class Monitor extends pulumi.CustomResource {
     MonitorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkflowmonitor/monitor:Monitor',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    localResources = registerOutput<List<MonitorLocalResource>>('localResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorLocalResource>(guardedValue, (value) => MonitorLocalResource.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:networkflowmonitor/monitor:Monitor',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    localResources = registerOutput<List<MonitorLocalResource>>(
+      'localResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MonitorLocalResource.fromMap),
+      ),
+    );
     monitorArn = registerOutput<String>('monitorArn');
     monitorName = registerOutput<String>('monitorName');
     region = registerOutput<String>('region');
-    remoteResources = registerOutput<List<MonitorRemoteResource>?>('remoteResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorRemoteResource>(guardedValue, (value) => MonitorRemoteResource.fromMap((value as Map).cast<String, dynamic>())); });
+    remoteResources = registerOutput<List<MonitorRemoteResource>?>(
+      'remoteResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MonitorRemoteResource.fromMap),
+      ),
+    );
     scopeArn = registerOutput<String>('scopeArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<MonitorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<MonitorTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MonitorTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [Monitor] resource's state with the given [name] and [id].
@@ -334,20 +371,49 @@ class Monitor extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkflowmonitor/monitor:Monitor',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    localResources = registerOutput<List<MonitorLocalResource>>('localResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorLocalResource>(guardedValue, (value) => MonitorLocalResource.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:networkflowmonitor/monitor:Monitor',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    localResources = registerOutput<List<MonitorLocalResource>>(
+      'localResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MonitorLocalResource.fromMap),
+      ),
+    );
     monitorArn = registerOutput<String>('monitorArn');
     monitorName = registerOutput<String>('monitorName');
     region = registerOutput<String>('region');
-    remoteResources = registerOutput<List<MonitorRemoteResource>?>('remoteResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorRemoteResource>(guardedValue, (value) => MonitorRemoteResource.fromMap((value as Map).cast<String, dynamic>())); });
+    remoteResources = registerOutput<List<MonitorRemoteResource>?>(
+      'remoteResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MonitorRemoteResource.fromMap),
+      ),
+    );
     scopeArn = registerOutput<String>('scopeArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<MonitorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<MonitorTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MonitorTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [Monitor] resource.
@@ -359,14 +425,43 @@ class Monitor extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    localResources = registerOutput<List<MonitorLocalResource>>('localResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorLocalResource>(guardedValue, (value) => MonitorLocalResource.fromMap((value as Map).cast<String, dynamic>())); });
+    localResources = registerOutput<List<MonitorLocalResource>>(
+      'localResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, MonitorLocalResource.fromMap),
+      ),
+    );
     monitorArn = registerOutput<String>('monitorArn');
     monitorName = registerOutput<String>('monitorName');
     region = registerOutput<String>('region');
-    remoteResources = registerOutput<List<MonitorRemoteResource>?>('remoteResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MonitorRemoteResource>(guardedValue, (value) => MonitorRemoteResource.fromMap((value as Map).cast<String, dynamic>())); });
+    remoteResources = registerOutput<List<MonitorRemoteResource>?>(
+      'remoteResources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MonitorRemoteResource.fromMap),
+      ),
+    );
     scopeArn = registerOutput<String>('scopeArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<MonitorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MonitorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<MonitorTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MonitorTimeouts.fromMap),
+    );
   }
 }

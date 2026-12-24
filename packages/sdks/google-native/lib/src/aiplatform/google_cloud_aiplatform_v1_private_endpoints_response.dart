@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// PrivateEndpoints proto is used to provide paths for users to send requests privately. To send request via private service access, use predict_http_uri, explain_http_uri or health_http_uri. To send request via private service connect, use service_attachment.
-class GoogleCloudAiplatformV1PrivateEndpointsResponse {
+class const GoogleCloudAiplatformV1PrivateEndpointsResponse({
   /// Http(s) path to send explain requests.
-  final pulumi.Input<String> explainHttpUri;
+  required final pulumi.Input<String> explainHttpUri,
+
   /// Http(s) path to send health check requests.
-  final pulumi.Input<String> healthHttpUri;
+  required final pulumi.Input<String> healthHttpUri,
+
   /// Http(s) path to send prediction requests.
-  final pulumi.Input<String> predictHttpUri;
+  required final pulumi.Input<String> predictHttpUri,
+
   /// The name of the service attachment resource. Populated if private service connect is enabled.
-  final pulumi.Input<String> serviceAttachment;
-
-  /// Creates a new [GoogleCloudAiplatformV1PrivateEndpointsResponse].
-  /// [explainHttpUri] Http(s) path to send explain requests.
-  /// [healthHttpUri] Http(s) path to send health check requests.
-  /// [predictHttpUri] Http(s) path to send prediction requests.
-  /// [serviceAttachment] The name of the service attachment resource. Populated if private service connect is enabled.
-  const GoogleCloudAiplatformV1PrivateEndpointsResponse({
-    required this.explainHttpUri,
-    required this.healthHttpUri,
-    required this.predictHttpUri,
-    required this.serviceAttachment,
-  });
-
+  required final pulumi.Input<String> serviceAttachment,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'explainHttpUri': explainHttpUri,
@@ -34,12 +25,24 @@ class GoogleCloudAiplatformV1PrivateEndpointsResponse {
     };
   }
 
-  factory GoogleCloudAiplatformV1PrivateEndpointsResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1PrivateEndpointsResponse(
-      explainHttpUri: pulumi.Input.fromValue(map['explainHttpUri'] as String),
-      healthHttpUri: pulumi.Input.fromValue(map['healthHttpUri'] as String),
-      predictHttpUri: pulumi.Input.fromValue(map['predictHttpUri'] as String),
-      serviceAttachment: pulumi.Input.fromValue(map['serviceAttachment'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      explainHttpUri: pulumi.decodeInput(
+        map['explainHttpUri'],
+        pulumi.decodeString,
+      ),
+      healthHttpUri: pulumi.decodeInput(
+        map['healthHttpUri'],
+        pulumi.decodeString,
+      ),
+      predictHttpUri: pulumi.decodeInput(
+        map['predictHttpUri'],
+        pulumi.decodeString,
+      ),
+      serviceAttachment: pulumi.decodeInput(
+        map['serviceAttachment'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

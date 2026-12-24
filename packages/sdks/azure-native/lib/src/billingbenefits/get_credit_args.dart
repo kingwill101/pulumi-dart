@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCredit.
 /// {@endtemplate}
 /// {@macro pulumi_billingbenefits_get_credit_args_doc}
-class GetCreditArgs {
+class const GetCreditArgs({
   /// Name of the credit
-  final pulumi.Input<String> creditName;
+  required final pulumi.Input<String> creditName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCreditArgs].
-  /// [creditName] Name of the credit
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCreditArgs({
-    required this.creditName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'creditName': creditName,
@@ -27,10 +20,13 @@ class GetCreditArgs {
     };
   }
 
-  factory GetCreditArgs.fromMap(Map<String, dynamic> map) {
-    return GetCreditArgs(
-      creditName: pulumi.Input.fromValue(map['creditName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      creditName: pulumi.decodeInput(map['creditName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

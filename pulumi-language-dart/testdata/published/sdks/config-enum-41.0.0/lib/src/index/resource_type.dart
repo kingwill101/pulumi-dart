@@ -20,7 +20,7 @@ class ResourceType extends pulumi.CustomResource {
           pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
           pulumi.CustomResourceOptions(version: '41.0.0').merge(options),
         ) {
-    theEnum = registerOutput<MyEnum>('theEnum', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MyEnum.fromValue(guardedValue as String); });
+    theEnum = registerOutput<MyEnum>('theEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, MyEnum.fromValue));
     theString = registerOutput<String>('theString');
   }
 
@@ -33,7 +33,7 @@ class ResourceType extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    theEnum = registerOutput<MyEnum>('theEnum', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MyEnum.fromValue(guardedValue as String); });
+    theEnum = registerOutput<MyEnum>('theEnum', decoder: (raw) => pulumi.decodeEnumOptional(raw, MyEnum.fromValue));
     theString = registerOutput<String>('theString');
   }
 }

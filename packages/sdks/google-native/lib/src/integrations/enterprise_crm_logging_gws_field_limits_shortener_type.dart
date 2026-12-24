@@ -1,6 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum EnterpriseCrmLoggingGwsFieldLimitsShortenerType implements pulumi.PulumiEnum<String> {
+enum EnterpriseCrmLoggingGwsFieldLimitsShortenerType(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   shortenerTypeUnspecified("SHORTENER_TYPE_UNSPECIFIED"),
   shorten("SHORTEN"),
   hash("HASH"),
@@ -9,16 +11,18 @@ enum EnterpriseCrmLoggingGwsFieldLimitsShortenerType implements pulumi.PulumiEnu
   shortenEmailWithHash("SHORTEN_EMAIL_WITH_HASH"),
   shortenDomain("SHORTEN_DOMAIN");
 
-  const EnterpriseCrmLoggingGwsFieldLimitsShortenerType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnterpriseCrmLoggingGwsFieldLimitsShortenerType fromValue(String value) {
-    for (final item in EnterpriseCrmLoggingGwsFieldLimitsShortenerType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnterpriseCrmLoggingGwsFieldLimitsShortenerType value: $value');
-  }
+  static EnterpriseCrmLoggingGwsFieldLimitsShortenerType fromValue(
+    String value,
+  ) => switch (value) {
+    "SHORTENER_TYPE_UNSPECIFIED" => .shortenerTypeUnspecified,
+    "SHORTEN" => .shorten,
+    "HASH" => .hash,
+    "SHORTEN_WITH_HASH" => .shortenWithHash,
+    "SHORTEN_EMAIL" => .shortenEmail,
+    "SHORTEN_EMAIL_WITH_HASH" => .shortenEmailWithHash,
+    "SHORTEN_DOMAIN" => .shortenDomain,
+    _ => throw ArgumentError(
+      'Unknown EnterpriseCrmLoggingGwsFieldLimitsShortenerType value: $value',
+    ),
+  };
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectorKafkaClusterApacheKafkaClusterVpc {
+class const ConnectorKafkaClusterApacheKafkaClusterVpc({
   /// Security groups for the connector.
-  final pulumi.Input<List<String>> securityGroups;
+  required final pulumi.Input<List<String>> securityGroups,
+
   /// Subnets for the connector.
-  final pulumi.Input<List<String>> subnets;
-
-  /// Creates a new [ConnectorKafkaClusterApacheKafkaClusterVpc].
-  /// [securityGroups] Security groups for the connector.
-  /// [subnets] Subnets for the connector.
-  const ConnectorKafkaClusterApacheKafkaClusterVpc({
-    required this.securityGroups,
-    required this.subnets,
-  });
-
+  required final pulumi.Input<List<String>> subnets,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'securityGroups': securityGroups,
@@ -23,10 +16,16 @@ class ConnectorKafkaClusterApacheKafkaClusterVpc {
     };
   }
 
-  factory ConnectorKafkaClusterApacheKafkaClusterVpc.fromMap(Map<String, dynamic> map) {
-    return ConnectorKafkaClusterApacheKafkaClusterVpc(
-      securityGroups: pulumi.Input.fromValue((map['securityGroups'] as List).cast<String>()),
-      subnets: pulumi.Input.fromValue((map['subnets'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      securityGroups: pulumi.decodeInput(
+        map['securityGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnets: pulumi.decodeInput(
+        map['subnets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

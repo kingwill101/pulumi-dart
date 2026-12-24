@@ -1,20 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the type of proxy header to append before sending data to the backend, either NONE or PROXY_V1. The default is NONE.
-enum HTTPSHealthCheckProxyHeader implements pulumi.PulumiEnum<String> {
+enum HTTPSHealthCheckProxyHeader(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   none("NONE"),
   proxyV1("PROXY_V1");
 
-  const HTTPSHealthCheckProxyHeader(this.wireValue);
-  @override
-  final String wireValue;
-
-  static HTTPSHealthCheckProxyHeader fromValue(String value) {
-    for (final item in HTTPSHealthCheckProxyHeader.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown HTTPSHealthCheckProxyHeader value: $value');
-  }
+  static HTTPSHealthCheckProxyHeader fromValue(String value) => switch (value) {
+    "NONE" => .none,
+    "PROXY_V1" => .proxyV1,
+    _ => throw ArgumentError(
+      'Unknown HTTPSHealthCheckProxyHeader value: $value',
+    ),
+  };
 }

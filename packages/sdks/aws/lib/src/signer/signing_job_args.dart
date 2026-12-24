@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'signing_job_destination.dart';
 import 'signing_job_source.dart';
 
@@ -8,49 +9,53 @@ import 'signing_job_source.dart';
 /// The set of arguments for SigningJob.
 /// {@endtemplate}
 /// {@macro pulumi_signer_signing_job_signing_job_args_doc}
-class SigningJobArgs {
+class const SigningJobArgs({
   /// The S3 bucket in which to save your signed object. See Destination below for details.
-  final pulumi.Input<SigningJobDestination> destination;
+  required final pulumi.Input<SigningJobDestination> destination,
+
   /// Set this argument to `true` to ignore signing job failures and retrieve failed status and reason. Default `false`.
-  final pulumi.Input<bool?>? ignoreSigningJobFailure;
+  final pulumi.Input<bool?>? ignoreSigningJobFailure,
+
   /// The name of the profile to initiate the signing operation.
-  final pulumi.Input<String> profileName;
+  required final pulumi.Input<String> profileName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The S3 bucket that contains the object to sign. See Source below for details.
-  final pulumi.Input<SigningJobSource> source;
-
-  /// Creates a new [SigningJobArgs].
-  /// [destination] The S3 bucket in which to save your signed object. See Destination below for details.
-  /// [ignoreSigningJobFailure] Set this argument to `true` to ignore signing job failures and retrieve failed status and reason. Default `false`.
-  /// [profileName] The name of the profile to initiate the signing operation.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [source] The S3 bucket that contains the object to sign. See Source below for details.
-  const SigningJobArgs({
-    required this.destination,
-    this.ignoreSigningJobFailure,
-    required this.profileName,
-    this.region,
-    required this.source,
-  });
-
+  required final pulumi.Input<SigningJobSource> source,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'destination': pulumi.Input.mapInputValue<SigningJobDestination, Map<String, dynamic>>(destination, (value) => value.toMap()),
+      'destination':
+          pulumi.Input.mapInputValue<
+            SigningJobDestination,
+            Map<String, dynamic>
+          >(destination, (value) => value.toMap()),
       'ignoreSigningJobFailure': ?ignoreSigningJobFailure,
       'profileName': profileName,
       'region': ?region,
-      'source': pulumi.Input.mapInputValue<SigningJobSource, Map<String, dynamic>>(source, (value) => value.toMap()),
+      'source':
+          pulumi.Input.mapInputValue<SigningJobSource, Map<String, dynamic>>(
+            source,
+            (value) => value.toMap(),
+          ),
     };
   }
 
-  factory SigningJobArgs.fromMap(Map<String, dynamic> map) {
-    return SigningJobArgs(
-      destination: pulumi.Input.fromValue(SigningJobDestination.fromMap((map['destination']! as Map).cast<String, dynamic>())),
-      ignoreSigningJobFailure: (() { final guardedValue = map['ignoreSigningJobFailure']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      profileName: pulumi.Input.fromValue(map['profileName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      source: pulumi.Input.fromValue(SigningJobSource.fromMap((map['source']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destination: pulumi.decodeObjectInput(
+        map['destination'],
+        SigningJobDestination.fromMap,
+      ),
+      ignoreSigningJobFailure: pulumi.decodeOptionalInput(
+        map['ignoreSigningJobFailure'],
+        pulumi.decodeBool,
+      ),
+      profileName: pulumi.decodeInput(map['profileName'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      source: pulumi.decodeObjectInput(map['source'], SigningJobSource.fromMap),
     );
   }
 }

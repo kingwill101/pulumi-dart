@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UserProfileUserSettingsJupyterLabAppSettingsCodeRepository {
+class const UserProfileUserSettingsJupyterLabAppSettingsCodeRepository({
   /// The URL of the Git repository.
-  final pulumi.Input<String> repositoryUrl;
-
-  /// Creates a new [UserProfileUserSettingsJupyterLabAppSettingsCodeRepository].
-  /// [repositoryUrl] The URL of the Git repository.
-  const UserProfileUserSettingsJupyterLabAppSettingsCodeRepository({
-    required this.repositoryUrl,
-  });
-
+  required final pulumi.Input<String> repositoryUrl,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'repositoryUrl': repositoryUrl,
-    };
+    return <String, dynamic>{'repositoryUrl': repositoryUrl};
   }
 
-  factory UserProfileUserSettingsJupyterLabAppSettingsCodeRepository.fromMap(Map<String, dynamic> map) {
-    return UserProfileUserSettingsJupyterLabAppSettingsCodeRepository(
-      repositoryUrl: pulumi.Input.fromValue(map['repositoryUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      repositoryUrl: pulumi.decodeInput(
+        map['repositoryUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

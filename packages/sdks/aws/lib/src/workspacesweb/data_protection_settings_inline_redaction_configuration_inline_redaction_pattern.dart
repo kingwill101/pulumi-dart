@@ -1,58 +1,96 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_protection_settings_inline_redaction_configuration_inline_redaction_pattern_custom_pattern.dart';
 import 'data_protection_settings_inline_redaction_configuration_inline_redaction_pattern_redaction_place_holder.dart';
 
-class DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern {
+class const DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern({
   /// Built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
-  final pulumi.Input<String?>? builtInPatternId;
+  final pulumi.Input<String?>? builtInPatternId,
+
   /// Confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
-  final pulumi.Input<int?>? confidenceLevel;
+  final pulumi.Input<int?>? confidenceLevel,
+
   /// Configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
-  final pulumi.Input<DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern?>? customPattern;
+  final pulumi.Input<
+    DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern?
+  >?
+  customPattern,
+
   /// Enforced URL configuration for the inline redaction pattern.
-  final pulumi.Input<List<String>?>? enforcedUrls;
+  final pulumi.Input<List<String>?>? enforcedUrls,
+
   /// Exempt URL configuration for the inline redaction pattern.
-  final pulumi.Input<List<String>?>? exemptUrls;
+  final pulumi.Input<List<String>?>? exemptUrls,
+
   /// Redaction placeholder that will replace the redacted text in session. Detailed below.
-  final pulumi.Input<List<DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder>?>? redactionPlaceHolders;
-
-  /// Creates a new [DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern].
-  /// [builtInPatternId] Built-in pattern from the list of preconfigured patterns. Either a `customPattern` or `builtInPatternId` is required.
-  /// [confidenceLevel] Confidence level for inline redaction pattern. This indicates the certainty of data type matches in the redaction process. Values range from 1 (low confidence) to 3 (high confidence).
-  /// [customPattern] Configuration for a custom pattern. Either a `customPattern` or `builtInPatternId` is required. Detailed below.
-  /// [enforcedUrls] Enforced URL configuration for the inline redaction pattern.
-  /// [exemptUrls] Exempt URL configuration for the inline redaction pattern.
-  /// [redactionPlaceHolders] Redaction placeholder that will replace the redacted text in session. Detailed below.
-  const DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern({
-    this.builtInPatternId,
-    this.confidenceLevel,
-    this.customPattern,
-    this.enforcedUrls,
-    this.exemptUrls,
-    this.redactionPlaceHolders,
-  });
-
+  final pulumi.Input<
+    List<
+      DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder
+    >?
+  >?
+  redactionPlaceHolders,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'builtInPatternId': ?builtInPatternId,
       'confidenceLevel': ?confidenceLevel,
-      'customPattern': ?pulumi.Input.mapOptionalInputValue<DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern, Map<String, dynamic>>(customPattern, (value) => value.toMap()),
+      'customPattern':
+          ?pulumi.Input.mapOptionalInputValue<
+            DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern,
+            Map<String, dynamic>
+          >(customPattern, (value) => value.toMap()),
       'enforcedUrls': ?enforcedUrls,
       'exemptUrls': ?exemptUrls,
-      'redactionPlaceHolders': ?pulumi.Input.mapOptionalInputValue<List<DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder>, List<Map<String, dynamic>>>(redactionPlaceHolders, (value) => pulumi.Input.encodeList<DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'redactionPlaceHolders':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<
+              DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder
+            >,
+            List<Map<String, dynamic>>
+          >(
+            redactionPlaceHolders,
+            (value) =>
+                pulumi.Input.encodeList<
+                  DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern.fromMap(Map<String, dynamic> map) {
-    return DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPattern(
-      builtInPatternId: (() { final guardedValue = map['builtInPatternId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      confidenceLevel: (() { final guardedValue = map['confidenceLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      customPattern: (() { final guardedValue = map['customPattern']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      enforcedUrls: (() { final guardedValue = map['enforcedUrls']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      exemptUrls: (() { final guardedValue = map['exemptUrls']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      redactionPlaceHolders: (() { final guardedValue = map['redactionPlaceHolders']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder>(guardedValue, (value) => DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      builtInPatternId: pulumi.decodeOptionalInput(
+        map['builtInPatternId'],
+        pulumi.decodeString,
+      ),
+      confidenceLevel: pulumi.decodeOptionalInput(
+        map['confidenceLevel'],
+        pulumi.decodeInt,
+      ),
+      customPattern: pulumi.decodeOptionalObjectInput(
+        map['customPattern'],
+        DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternCustomPattern
+            .fromMap,
+      ),
+      enforcedUrls: pulumi.decodeOptionalInput(
+        map['enforcedUrls'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      exemptUrls: pulumi.decodeOptionalInput(
+        map['exemptUrls'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      redactionPlaceHolders: pulumi.decodeOptionalInput(
+        map['redactionPlaceHolders'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          DataProtectionSettingsInlineRedactionConfigurationInlineRedactionPatternRedactionPlaceHolder
+              .fromMap,
+        ),
+      ),
     );
   }
 }

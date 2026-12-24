@@ -1,40 +1,49 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_privacy_dlp_v2_stored_info_type_version_response.dart';
 
 /// Result data returned by getStoredInfoType.
-class GetStoredInfoTypeResult {
+class const GetStoredInfoTypeResult({
   /// Current version of the stored info type.
-  final GooglePrivacyDlpV2StoredInfoTypeVersionResponse? currentVersion;
+  final GooglePrivacyDlpV2StoredInfoTypeVersionResponse? currentVersion,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// Pending versions of the stored info type. Empty if no versions are pending.
-  final List<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>? pendingVersions;
-
-  /// Creates a new [GetStoredInfoTypeResult].
-  /// [currentVersion] Current version of the stored info type.
-  /// [name] Resource name.
-  /// [pendingVersions] Pending versions of the stored info type. Empty if no versions are pending.
-  const GetStoredInfoTypeResult({
-    this.currentVersion,
-    this.name,
-    this.pendingVersions,
-  });
-
+  final List<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>? pendingVersions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'currentVersion': ?currentVersion?.toMap(),
       'name': ?name,
-      'pendingVersions': ?(() { final guardedValue = pendingVersions; if (guardedValue == null) return null; return pulumi.Input.encodeList<GooglePrivacyDlpV2StoredInfoTypeVersionResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'pendingVersions': ?switch (pendingVersions) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GooglePrivacyDlpV2StoredInfoTypeVersionResponse,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
     };
   }
 
-  factory GetStoredInfoTypeResult.fromMap(Map<String, dynamic> map) {
-    return GetStoredInfoTypeResult(
-      currentVersion: (() { final guardedValue = map['currentVersion']; if (guardedValue == null) return null; return GooglePrivacyDlpV2StoredInfoTypeVersionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      pendingVersions: (() { final guardedValue = map['pendingVersions']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GooglePrivacyDlpV2StoredInfoTypeVersionResponse>(guardedValue, (value) => GooglePrivacyDlpV2StoredInfoTypeVersionResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      currentVersion: pulumi.decodeNullableObject(
+        map['currentVersion'],
+        GooglePrivacyDlpV2StoredInfoTypeVersionResponse.fromMap,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      pendingVersions: pulumi.decodeOptional(
+        map['pendingVersions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GooglePrivacyDlpV2StoredInfoTypeVersionResponse.fromMap,
+        ),
+      ),
     );
   }
 }

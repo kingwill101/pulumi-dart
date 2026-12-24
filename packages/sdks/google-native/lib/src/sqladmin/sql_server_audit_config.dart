@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SQL Server specific audit configuration.
-class SqlServerAuditConfig {
+class const SqlServerAuditConfig({
   /// The name of the destination bucket (e.g., gs://mybucket).
-  final pulumi.Input<String?>? bucket;
+  final pulumi.Input<String?>? bucket,
+
   /// This is always sql#sqlServerAuditConfig
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// How long to keep generated audit files.
-  final pulumi.Input<String?>? retentionInterval;
+  final pulumi.Input<String?>? retentionInterval,
+
   /// How often to upload generated audit files.
-  final pulumi.Input<String?>? uploadInterval;
-
-  /// Creates a new [SqlServerAuditConfig].
-  /// [bucket] The name of the destination bucket (e.g., gs://mybucket).
-  /// [kind] This is always sql#sqlServerAuditConfig
-  /// [retentionInterval] How long to keep generated audit files.
-  /// [uploadInterval] How often to upload generated audit files.
-  const SqlServerAuditConfig({
-    this.bucket,
-    this.kind,
-    this.retentionInterval,
-    this.uploadInterval,
-  });
-
+  final pulumi.Input<String?>? uploadInterval,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': ?bucket,
@@ -34,12 +25,18 @@ class SqlServerAuditConfig {
     };
   }
 
-  factory SqlServerAuditConfig.fromMap(Map<String, dynamic> map) {
-    return SqlServerAuditConfig(
-      bucket: (() { final guardedValue = map['bucket']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      retentionInterval: (() { final guardedValue = map['retentionInterval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uploadInterval: (() { final guardedValue = map['uploadInterval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeOptionalInput(map['bucket'], pulumi.decodeString),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      retentionInterval: pulumi.decodeOptionalInput(
+        map['retentionInterval'],
+        pulumi.decodeString,
+      ),
+      uploadInterval: pulumi.decodeOptionalInput(
+        map['uploadInterval'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

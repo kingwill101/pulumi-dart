@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkloadPartnerPermissions {
+class const WorkloadPartnerPermissions({
   /// Optional. Allow partner to view violation alerts.
-  final pulumi.Input<bool?>? assuredWorkloadsMonitoring;
+  final pulumi.Input<bool?>? assuredWorkloadsMonitoring,
+
   /// Allow the partner to view inspectability logs and monitoring violations.
-  final pulumi.Input<bool?>? dataLogsViewer;
+  final pulumi.Input<bool?>? dataLogsViewer,
+
   /// Optional. Allow partner to view access approval logs.
-  final pulumi.Input<bool?>? serviceAccessApprover;
-
-  /// Creates a new [WorkloadPartnerPermissions].
-  /// [assuredWorkloadsMonitoring] Optional. Allow partner to view violation alerts.
-  /// [dataLogsViewer] Allow the partner to view inspectability logs and monitoring violations.
-  /// [serviceAccessApprover] Optional. Allow partner to view access approval logs.
-  const WorkloadPartnerPermissions({
-    this.assuredWorkloadsMonitoring,
-    this.dataLogsViewer,
-    this.serviceAccessApprover,
-  });
-
+  final pulumi.Input<bool?>? serviceAccessApprover,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assuredWorkloadsMonitoring': ?assuredWorkloadsMonitoring,
@@ -28,11 +20,20 @@ class WorkloadPartnerPermissions {
     };
   }
 
-  factory WorkloadPartnerPermissions.fromMap(Map<String, dynamic> map) {
-    return WorkloadPartnerPermissions(
-      assuredWorkloadsMonitoring: (() { final guardedValue = map['assuredWorkloadsMonitoring']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      dataLogsViewer: (() { final guardedValue = map['dataLogsViewer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      serviceAccessApprover: (() { final guardedValue = map['serviceAccessApprover']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assuredWorkloadsMonitoring: pulumi.decodeOptionalInput(
+        map['assuredWorkloadsMonitoring'],
+        pulumi.decodeBool,
+      ),
+      dataLogsViewer: pulumi.decodeOptionalInput(
+        map['dataLogsViewer'],
+        pulumi.decodeBool,
+      ),
+      serviceAccessApprover: pulumi.decodeOptionalInput(
+        map['serviceAccessApprover'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

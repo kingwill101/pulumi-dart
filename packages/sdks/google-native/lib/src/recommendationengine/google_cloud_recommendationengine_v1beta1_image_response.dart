@@ -3,37 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Catalog item thumbnail/detail image.
-class GoogleCloudRecommendationengineV1beta1ImageResponse {
+class const GoogleCloudRecommendationengineV1beta1ImageResponse({
   /// Optional. Height of the image in number of pixels.
-  final pulumi.Input<int> height;
+  required final pulumi.Input<int> height,
+
   /// URL of the image with a length limit of 5 KiB.
-  final pulumi.Input<String> uri;
+  required final pulumi.Input<String> uri,
+
   /// Optional. Width of the image in number of pixels.
-  final pulumi.Input<int> width;
-
-  /// Creates a new [GoogleCloudRecommendationengineV1beta1ImageResponse].
-  /// [height] Optional. Height of the image in number of pixels.
-  /// [uri] URL of the image with a length limit of 5 KiB.
-  /// [width] Optional. Width of the image in number of pixels.
-  const GoogleCloudRecommendationengineV1beta1ImageResponse({
-    required this.height,
-    required this.uri,
-    required this.width,
-  });
-
+  required final pulumi.Input<int> width,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'height': height,
-      'uri': uri,
-      'width': width,
-    };
+    return <String, dynamic>{'height': height, 'uri': uri, 'width': width};
   }
 
-  factory GoogleCloudRecommendationengineV1beta1ImageResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudRecommendationengineV1beta1ImageResponse(
-      height: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['height'])),
-      uri: pulumi.Input.fromValue(map['uri'] as String),
-      width: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['width'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      height: pulumi.decodeInput(map['height'], pulumi.decodeInt),
+      uri: pulumi.decodeInput(map['uri'], pulumi.decodeString),
+      width: pulumi.decodeInput(map['width'], pulumi.decodeInt),
     );
   }
 }

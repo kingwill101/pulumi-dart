@@ -3,24 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Immutability Settings of vault
-class ImmutabilitySettings {
-  final pulumi.Input<dynamic>? state;
-
-  /// Creates a new [ImmutabilitySettings].
-  /// [state] Optional.
-  const ImmutabilitySettings({
-    this.state,
-  });
-
+class const ImmutabilitySettings({final pulumi.Input<dynamic>? state}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': ?state,
-    };
+    return <String, dynamic>{'state': ?state};
   }
 
-  factory ImmutabilitySettings.fromMap(Map<String, dynamic> map) {
-    return ImmutabilitySettings(
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      state: pulumi.decodeOptionalInput(map['state'], (value) => value),
     );
   }
 }

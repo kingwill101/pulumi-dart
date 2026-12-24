@@ -1,33 +1,38 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'security_policy_rule_preconfigured_waf_config_exclusion_field_params_op.dart';
 
-class SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams {
+class const SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams({
   /// The match operator for the field.
-  final pulumi.Input<SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParamsOp?>? op;
+  final pulumi.Input<
+    SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParamsOp?
+  >?
+  op,
+
   /// The value of the field.
-  final pulumi.Input<String?>? val;
-
-  /// Creates a new [SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams].
-  /// [op] The match operator for the field.
-  /// [val] The value of the field.
-  const SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams({
-    this.op,
-    this.val,
-  });
-
+  final pulumi.Input<String?>? val,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'op': ?pulumi.Input.mapOptionalInputValue<SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParamsOp, String>(op, (value) => value.wireValue),
+      'op':
+          ?pulumi.Input.mapOptionalInputValue<
+            SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParamsOp,
+            String
+          >(op, (value) => value.wireValue),
       'val': ?val,
     };
   }
 
-  factory SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams.fromMap(Map<String, dynamic> map) {
-    return SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParams(
-      op: (() { final guardedValue = map['op']; if (guardedValue == null) return null; return pulumi.Input.fromValue(SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParamsOp.fromValue(guardedValue as String)); })(),
-      val: (() { final guardedValue = map['val']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      op: pulumi.decodeEnumOptionalInput(
+        map['op'],
+        SecurityPolicyRulePreconfiguredWafConfigExclusionFieldParamsOp
+            .fromValue,
+      ),
+      val: pulumi.decodeOptionalInput(map['val'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'endpoint_args.dart';
 import 'endpoint_state.dart';
 
@@ -574,6 +575,7 @@ import 'endpoint_state.dart';
 class Endpoint extends pulumi.CustomResource {
   /// IPv4 or IPv6 address of the endpoint.
   late final pulumi.Output<String?> address;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -581,22 +583,28 @@ class Endpoint extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The Resource ID must be 1-63 characters long, including digits,
   /// lowercase letters or the hyphen character.
   late final pulumi.Output<String> endpointId;
+
   /// Metadata for the endpoint. This data can be consumed
   /// by service clients. The entire metadata dictionary may contain
   /// up to 512 characters, spread across all key-value pairs.
   /// Metadata that goes beyond any these limits will be rejected.
   late final pulumi.Output<Map<String, String>?> metadata;
+
   /// The resource name for the endpoint in the format
   /// `projects/*/locations/*/namespaces/*/services/*/endpoints/*`.
   late final pulumi.Output<String> name;
+
   /// The URL to the network, such as projects/PROJECT_NUMBER/locations/global/networks/NETWORK_NAME.
   late final pulumi.Output<String> network;
+
   /// Port that the endpoint is running on, must be in the
   /// range of [0, 65535]. If unspecified, the default is 0.
   late final pulumi.Output<int?> port;
+
   /// The resource name of the service that this endpoint provides.
   late final pulumi.Output<String> service;
 
@@ -609,15 +617,21 @@ class Endpoint extends pulumi.CustomResource {
     EndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:servicedirectory/endpoint:Endpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:servicedirectory/endpoint:Endpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     address = registerOutput<String?>('address');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     endpointId = registerOutput<String>('endpointId');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
     port = registerOutput<int?>('port');
@@ -643,15 +657,21 @@ class Endpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:servicedirectory/endpoint:Endpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:servicedirectory/endpoint:Endpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     address = registerOutput<String?>('address');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     endpointId = registerOutput<String>('endpointId');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
     port = registerOutput<int?>('port');
@@ -670,8 +690,14 @@ class Endpoint extends pulumi.CustomResource {
     address = registerOutput<String?>('address');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     endpointId = registerOutput<String>('endpointId');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     network = registerOutput<String>('network');
     port = registerOutput<int?>('port');
     service = registerOutput<String>('service');

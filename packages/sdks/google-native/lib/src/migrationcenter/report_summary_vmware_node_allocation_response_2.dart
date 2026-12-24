@@ -1,40 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'report_summary_vmware_node_response_2.dart';
 
 /// Represents assets allocated to a specific VMWare Node type.
-class ReportSummaryVmwareNodeAllocationResponse {
+class const ReportSummaryVmwareNodeAllocationResponse({
   /// Count of assets allocated to these nodes
-  final pulumi.Input<String> allocatedAssetCount;
+  required final pulumi.Input<String> allocatedAssetCount,
+
   /// Count of this node type to be provisioned
-  final pulumi.Input<String> nodeCount;
+  required final pulumi.Input<String> nodeCount,
+
   /// VMWare node type, e.g. "ve1-standard-72"
-  final pulumi.Input<ReportSummaryVmwareNodeResponse> vmwareNode;
-
-  /// Creates a new [ReportSummaryVmwareNodeAllocationResponse].
-  /// [allocatedAssetCount] Count of assets allocated to these nodes
-  /// [nodeCount] Count of this node type to be provisioned
-  /// [vmwareNode] VMWare node type, e.g. "ve1-standard-72"
-  const ReportSummaryVmwareNodeAllocationResponse({
-    required this.allocatedAssetCount,
-    required this.nodeCount,
-    required this.vmwareNode,
-  });
-
+  required final pulumi.Input<ReportSummaryVmwareNodeResponse> vmwareNode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allocatedAssetCount': allocatedAssetCount,
       'nodeCount': nodeCount,
-      'vmwareNode': pulumi.Input.mapInputValue<ReportSummaryVmwareNodeResponse, Map<String, dynamic>>(vmwareNode, (value) => value.toMap()),
+      'vmwareNode':
+          pulumi.Input.mapInputValue<
+            ReportSummaryVmwareNodeResponse,
+            Map<String, dynamic>
+          >(vmwareNode, (value) => value.toMap()),
     };
   }
 
-  factory ReportSummaryVmwareNodeAllocationResponse.fromMap(Map<String, dynamic> map) {
-    return ReportSummaryVmwareNodeAllocationResponse(
-      allocatedAssetCount: pulumi.Input.fromValue(map['allocatedAssetCount'] as String),
-      nodeCount: pulumi.Input.fromValue(map['nodeCount'] as String),
-      vmwareNode: pulumi.Input.fromValue(ReportSummaryVmwareNodeResponse.fromMap((map['vmwareNode']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allocatedAssetCount: pulumi.decodeInput(
+        map['allocatedAssetCount'],
+        pulumi.decodeString,
+      ),
+      nodeCount: pulumi.decodeInput(map['nodeCount'], pulumi.decodeString),
+      vmwareNode: pulumi.decodeObjectInput(
+        map['vmwareNode'],
+        ReportSummaryVmwareNodeResponse.fromMap,
+      ),
     );
   }
 }

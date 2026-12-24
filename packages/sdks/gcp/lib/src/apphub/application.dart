@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'application_args.dart';
 import 'application_attributes.dart';
 import 'application_scope.dart';
@@ -613,11 +614,14 @@ import 'application_state.dart';
 class Application extends pulumi.CustomResource {
   /// Required. The Application identifier.
   late final pulumi.Output<String> applicationId;
+
   /// Consumer provided attributes.
   /// Structure is documented below.
   late final pulumi.Output<ApplicationAttributes?> attributes;
+
   /// Output only. Create time.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -625,21 +629,28 @@ class Application extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. User-defined description of an Application.
   late final pulumi.Output<String?> description;
+
   /// Optional. User-defined name for the Application.
   late final pulumi.Output<String?> displayName;
+
   /// Part of `parent`. See documentation of `projectsId`.
   late final pulumi.Output<String> location;
+
   /// Identifier. The resource name of an Application. Format:
   /// "projects/{host-project-id}/locations/{location}/applications/{application-id}"
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Scope of an application.
   /// Structure is documented below.
   late final pulumi.Output<ApplicationScope> scope;
+
   /// Output only. Application state.
   /// Possible values:
   /// STATE_UNSPECIFIED
@@ -647,8 +658,10 @@ class Application extends pulumi.CustomResource {
   /// ACTIVE
   /// DELETING
   late final pulumi.Output<String> state;
+
   /// Output only. A universally unique identifier (in UUID4 format) for the `Application`.
   late final pulumi.Output<String> uid;
+
   /// Output only. Update time.
   late final pulumi.Output<String> updateTime;
 
@@ -661,13 +674,17 @@ class Application extends pulumi.CustomResource {
     ApplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apphub/application:Application',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:apphub/application:Application',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     applicationId = registerOutput<String>('applicationId');
-    attributes = registerOutput<ApplicationAttributes?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attributes = registerOutput<ApplicationAttributes?>(
+      'attributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationAttributes.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -675,7 +692,11 @@ class Application extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    scope = registerOutput<ApplicationScope>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scope = registerOutput<ApplicationScope>(
+      'scope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationScope.fromMap),
+    );
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
@@ -700,13 +721,17 @@ class Application extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:apphub/application:Application',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:apphub/application:Application',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     applicationId = registerOutput<String>('applicationId');
-    attributes = registerOutput<ApplicationAttributes?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attributes = registerOutput<ApplicationAttributes?>(
+      'attributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationAttributes.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -714,7 +739,11 @@ class Application extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    scope = registerOutput<ApplicationScope>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scope = registerOutput<ApplicationScope>(
+      'scope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationScope.fromMap),
+    );
     this.state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
@@ -730,15 +759,23 @@ class Application extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     applicationId = registerOutput<String>('applicationId');
-    attributes = registerOutput<ApplicationAttributes?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attributes = registerOutput<ApplicationAttributes?>(
+      'attributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationAttributes.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    scope = registerOutput<ApplicationScope>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApplicationScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scope = registerOutput<ApplicationScope>(
+      'scope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApplicationScope.fromMap),
+    );
     state = registerOutput<String>('state');
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');

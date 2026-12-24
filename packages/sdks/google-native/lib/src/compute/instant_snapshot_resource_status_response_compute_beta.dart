@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstantSnapshotResourceStatusResponseComputeBeta {
+class const InstantSnapshotResourceStatusResponseComputeBeta({
   /// The storage size of this instant snapshot.
-  final pulumi.Input<String> storageSizeBytes;
-
-  /// Creates a new [InstantSnapshotResourceStatusResponseComputeBeta].
-  /// [storageSizeBytes] The storage size of this instant snapshot.
-  const InstantSnapshotResourceStatusResponseComputeBeta({
-    required this.storageSizeBytes,
-  });
-
+  required final pulumi.Input<String> storageSizeBytes,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'storageSizeBytes': storageSizeBytes,
-    };
+    return <String, dynamic>{'storageSizeBytes': storageSizeBytes};
   }
 
-  factory InstantSnapshotResourceStatusResponseComputeBeta.fromMap(Map<String, dynamic> map) {
-    return InstantSnapshotResourceStatusResponseComputeBeta(
-      storageSizeBytes: pulumi.Input.fromValue(map['storageSizeBytes'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      storageSizeBytes: pulumi.decodeInput(
+        map['storageSizeBytes'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

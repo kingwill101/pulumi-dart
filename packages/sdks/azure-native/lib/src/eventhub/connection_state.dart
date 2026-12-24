@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ConnectionState information.
-class ConnectionState {
+class const ConnectionState({
   /// Description of the connection state.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Status of the connection.
-  final pulumi.Input<dynamic>? status;
-
-  /// Creates a new [ConnectionState].
-  /// [description] Description of the connection state.
-  /// [status] Status of the connection.
-  const ConnectionState({
-    this.description,
-    this.status,
-  });
-
+  final pulumi.Input<dynamic>? status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': ?description,
-      'status': ?status,
-    };
+    return <String, dynamic>{'description': ?description, 'status': ?status};
   }
 
-  factory ConnectionState.fromMap(Map<String, dynamic> map) {
-    return ConnectionState(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], (value) => value),
     );
   }
 }

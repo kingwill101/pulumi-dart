@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainFeaturesSmm {
+class const DomainFeaturesSmm({
   /// Configures the state of the SMM feature, indicating whether it is active.
-  final pulumi.Input<String?>? state;
+  final pulumi.Input<String?>? state,
+
   /// Configures the Memory Type Range Register (MTRR) for SMM, providing control over memory regions.
-  final pulumi.Input<double?>? tseg;
+  final pulumi.Input<double?>? tseg,
+
   /// Sets the unit of the TSEG (Trusted Secure Environment Group) size for SMM configuration.
-  final pulumi.Input<String?>? tsegUnit;
-
-  /// Creates a new [DomainFeaturesSmm].
-  /// [state] Configures the state of the SMM feature, indicating whether it is active.
-  /// [tseg] Configures the Memory Type Range Register (MTRR) for SMM, providing control over memory regions.
-  /// [tsegUnit] Sets the unit of the TSEG (Trusted Secure Environment Group) size for SMM configuration.
-  const DomainFeaturesSmm({
-    this.state,
-    this.tseg,
-    this.tsegUnit,
-  });
-
+  final pulumi.Input<String?>? tsegUnit,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'state': ?state,
@@ -28,11 +20,14 @@ class DomainFeaturesSmm {
     };
   }
 
-  factory DomainFeaturesSmm.fromMap(Map<String, dynamic> map) {
-    return DomainFeaturesSmm(
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tseg: (() { final guardedValue = map['tseg']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      tsegUnit: (() { final guardedValue = map['tsegUnit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
+      tseg: pulumi.decodeOptionalInput(map['tseg'], pulumi.decodeNumber),
+      tsegUnit: pulumi.decodeOptionalInput(
+        map['tsegUnit'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of DeleteMarkerReplication
-class DeleteMarkerReplicationResponse {
+class const DeleteMarkerReplicationResponse({
   /// Indicates whether to replicate delete markers. Disabled by default.
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [DeleteMarkerReplicationResponse].
-  /// [status] Indicates whether to replicate delete markers. Disabled by default.
-  const DeleteMarkerReplicationResponse({
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'status': ?status,
-    };
+    return <String, dynamic>{'status': ?status};
   }
 
-  factory DeleteMarkerReplicationResponse.fromMap(Map<String, dynamic> map) {
-    return DeleteMarkerReplicationResponse(
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

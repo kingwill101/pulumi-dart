@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'key_args.dart';
 import 'key_attributes_response.dart';
 import 'key_release_policy_response.dart';
@@ -180,31 +181,44 @@ import 'system_data_response.dart';
 class Key extends pulumi.CustomResource {
   /// The attributes of the key.
   late final pulumi.Output<KeyAttributesResponse?> attributes;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The elliptic curve name. For valid values, see JsonWebKeyCurveName. Default for EC and EC-HSM keys is P-256
   late final pulumi.Output<String?> curveName;
   late final pulumi.Output<List<String>?> keyOps;
+
   /// The key size in bits. For example: 2048, 3072, or 4096 for RSA. Default for RSA and RSA-HSM keys is 2048. Exception made for bring your own key (BYOK), key exchange keys default to 4096.
   late final pulumi.Output<int?> keySize;
+
   /// The URI to retrieve the current version of the key.
   late final pulumi.Output<String> keyUri;
+
   /// The URI to retrieve the specific version of the key.
   late final pulumi.Output<String> keyUriWithVersion;
+
   /// The type of the key. For valid values, see JsonWebKeyType.
   late final pulumi.Output<String?> kty;
+
   /// The supported Azure location where the managed HSM Pool should be created.
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Key release policy in response. It will be used for both output and input. Omitted if empty
   late final pulumi.Output<KeyReleasePolicyResponse?> releasePolicy;
+
   /// Key rotation policy in response. It will be used for both output and input. Omitted if empty
   late final pulumi.Output<RotationPolicyResponse?> rotationPolicy;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags
   late final pulumi.Output<Map<String, String>> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -212,30 +226,55 @@ class Key extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Key]. {@macro pulumi_keyvault_key_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Key(
-    String name, {
-    KeyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure-native:keyvault:Key',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    attributes = registerOutput<KeyAttributesResponse?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyAttributesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+  Key(String name, {KeyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure-native:keyvault:Key',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        options ?? pulumi.CustomResourceOptions(),
+      ) {
+    attributes = registerOutput<KeyAttributesResponse?>(
+      'attributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KeyAttributesResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     curveName = registerOutput<String?>('curveName');
-    keyOps = registerOutput<List<String>?>('keyOps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    keyOps = registerOutput<List<String>?>(
+      'keyOps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     keySize = registerOutput<int?>('keySize');
     keyUri = registerOutput<String>('keyUri');
     keyUriWithVersion = registerOutput<String>('keyUriWithVersion');
     kty = registerOutput<String?>('kty');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    releasePolicy = registerOutput<KeyReleasePolicyResponse?>('releasePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyReleasePolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rotationPolicy = registerOutput<RotationPolicyResponse?>('rotationPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RotationPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    releasePolicy = registerOutput<KeyReleasePolicyResponse?>(
+      'releasePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KeyReleasePolicyResponse.fromMap),
+    );
+    rotationPolicy = registerOutput<RotationPolicyResponse?>(
+      'rotationPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RotationPolicyResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -248,20 +287,48 @@ class Key extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    attributes = registerOutput<KeyAttributesResponse?>('attributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyAttributesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attributes = registerOutput<KeyAttributesResponse?>(
+      'attributes',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KeyAttributesResponse.fromMap),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     curveName = registerOutput<String?>('curveName');
-    keyOps = registerOutput<List<String>?>('keyOps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    keyOps = registerOutput<List<String>?>(
+      'keyOps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     keySize = registerOutput<int?>('keySize');
     keyUri = registerOutput<String>('keyUri');
     keyUriWithVersion = registerOutput<String>('keyUriWithVersion');
     kty = registerOutput<String?>('kty');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    releasePolicy = registerOutput<KeyReleasePolicyResponse?>('releasePolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyReleasePolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    rotationPolicy = registerOutput<RotationPolicyResponse?>('rotationPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RotationPolicyResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    releasePolicy = registerOutput<KeyReleasePolicyResponse?>(
+      'releasePolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KeyReleasePolicyResponse.fromMap),
+    );
+    rotationPolicy = registerOutput<RotationPolicyResponse?>(
+      'rotationPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RotationPolicyResponse.fromMap),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

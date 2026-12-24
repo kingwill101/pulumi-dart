@@ -6,50 +6,36 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for BackupPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_backup_policy_backup_policy_args_doc}
-class BackupPolicyArgs {
+class const BackupPolicyArgs({
   /// The name of the NetApp account in which the NetApp Policy should be created under. Changing this forces a new resource to be created.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Provides the number of daily backups to keep, defaults to `2` which is the minimum, maximum is 1019.
-  final pulumi.Input<int?>? dailyBackupsToKeep;
+  final pulumi.Input<int?>? dailyBackupsToKeep,
+
   /// Whether the Backup Policy is enabled. Defaults to `true`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// Provides the number of monthly backups to keep, defaults to `1`. The minimum is `0` and the maximum is `1019`.
   ///
   /// &gt; **Note:** Currently, the combined (daily + weekly + monthy) retention counts cannot exceed 1019.
-  final pulumi.Input<int?>? monthlyBackupsToKeep;
+  final pulumi.Input<int?>? monthlyBackupsToKeep,
+
   /// The name of the NetApp Backup Policy. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the resource group where the NetApp Backup Policy should be created. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// A mapping of tags to assign to the resource.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Provides the number of weekly backups to keep, defaults to `1`. The minimum is `0` and the maximum is `1019`.
-  final pulumi.Input<int?>? weeklyBackupsToKeep;
-
-  /// Creates a new [BackupPolicyArgs].
-  /// [accountName] The name of the NetApp account in which the NetApp Policy should be created under. Changing this forces a new resource to be created.
-  /// [dailyBackupsToKeep] Provides the number of daily backups to keep, defaults to `2` which is the minimum, maximum is 1019.
-  /// [enabled] Whether the Backup Policy is enabled. Defaults to `true`.
-  /// [location] Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
-  /// [monthlyBackupsToKeep] Provides the number of monthly backups to keep, defaults to `1`. The minimum is `0` and the maximum is `1019`.
-  /// [name] The name of the NetApp Backup Policy. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group where the NetApp Backup Policy should be created. Changing this forces a new resource to be created.
-  /// [tags] A mapping of tags to assign to the resource.
-  /// [weeklyBackupsToKeep] Provides the number of weekly backups to keep, defaults to `1`. The minimum is `0` and the maximum is `1019`.
-  const BackupPolicyArgs({
-    required this.accountName,
-    this.dailyBackupsToKeep,
-    this.enabled,
-    this.location,
-    this.monthlyBackupsToKeep,
-    this.name,
-    required this.resourceGroupName,
-    this.tags,
-    this.weeklyBackupsToKeep,
-  });
-
+  final pulumi.Input<int?>? weeklyBackupsToKeep,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -64,17 +50,35 @@ class BackupPolicyArgs {
     };
   }
 
-  factory BackupPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return BackupPolicyArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      dailyBackupsToKeep: (() { final guardedValue = map['dailyBackupsToKeep']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      monthlyBackupsToKeep: (() { final guardedValue = map['monthlyBackupsToKeep']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      weeklyBackupsToKeep: (() { final guardedValue = map['weeklyBackupsToKeep']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      dailyBackupsToKeep: pulumi.decodeOptionalInput(
+        map['dailyBackupsToKeep'],
+        pulumi.decodeInt,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      monthlyBackupsToKeep: pulumi.decodeOptionalInput(
+        map['monthlyBackupsToKeep'],
+        pulumi.decodeInt,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      weeklyBackupsToKeep: pulumi.decodeOptionalInput(
+        map['weeklyBackupsToKeep'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

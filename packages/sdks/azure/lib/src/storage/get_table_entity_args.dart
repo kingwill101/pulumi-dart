@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTableEntity.
 /// {@endtemplate}
 /// {@macro pulumi_storage_get_table_entity_get_table_entity_args_doc}
-class GetTableEntityArgs {
+class const GetTableEntityArgs({
   /// The key for the partition where the entity will be retrieved.
-  final pulumi.Input<String> partitionKey;
+  required final pulumi.Input<String> partitionKey,
+
   /// The key for the row where the entity will be retrieved.
-  final pulumi.Input<String> rowKey;
+  required final pulumi.Input<String> rowKey,
+
   /// The Storage Table ID where the entity exists.
-  final pulumi.Input<String> storageTableId;
-
-  /// Creates a new [GetTableEntityArgs].
-  /// [partitionKey] The key for the partition where the entity will be retrieved.
-  /// [rowKey] The key for the row where the entity will be retrieved.
-  /// [storageTableId] The Storage Table ID where the entity exists.
-  const GetTableEntityArgs({
-    required this.partitionKey,
-    required this.rowKey,
-    required this.storageTableId,
-  });
-
+  required final pulumi.Input<String> storageTableId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'partitionKey': partitionKey,
@@ -32,11 +24,17 @@ class GetTableEntityArgs {
     };
   }
 
-  factory GetTableEntityArgs.fromMap(Map<String, dynamic> map) {
-    return GetTableEntityArgs(
-      partitionKey: pulumi.Input.fromValue(map['partitionKey'] as String),
-      rowKey: pulumi.Input.fromValue(map['rowKey'] as String),
-      storageTableId: pulumi.Input.fromValue(map['storageTableId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partitionKey: pulumi.decodeInput(
+        map['partitionKey'],
+        pulumi.decodeString,
+      ),
+      rowKey: pulumi.decodeInput(map['rowKey'], pulumi.decodeString),
+      storageTableId: pulumi.decodeInput(
+        map['storageTableId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

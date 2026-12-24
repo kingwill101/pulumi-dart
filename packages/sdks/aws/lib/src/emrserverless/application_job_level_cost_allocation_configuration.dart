@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationJobLevelCostAllocationConfiguration {
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [ApplicationJobLevelCostAllocationConfiguration].
-  /// [enabled] Optional.
-  const ApplicationJobLevelCostAllocationConfiguration({
-    this.enabled,
-  });
-
+class const ApplicationJobLevelCostAllocationConfiguration({
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory ApplicationJobLevelCostAllocationConfiguration.fromMap(Map<String, dynamic> map) {
-    return ApplicationJobLevelCostAllocationConfiguration(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

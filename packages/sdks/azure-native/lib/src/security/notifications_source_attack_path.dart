@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Attack path notification source
-class NotificationsSourceAttackPath {
+class const NotificationsSourceAttackPath({
   /// Defines the minimal attach path risk level which will be sent as email notifications
-  final pulumi.Input<dynamic>? minimalRiskLevel;
+  final pulumi.Input<dynamic>? minimalRiskLevel,
+
   /// The source type that will trigger the notification
   /// Expected value is 'AttackPath'.
-  final pulumi.Input<String> sourceType;
-
-  /// Creates a new [NotificationsSourceAttackPath].
-  /// [minimalRiskLevel] Defines the minimal attach path risk level which will be sent as email notifications
-  /// [sourceType] The source type that will trigger the notification
-  const NotificationsSourceAttackPath({
-    this.minimalRiskLevel,
-    required this.sourceType,
-  });
-
+  required final pulumi.Input<String> sourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'minimalRiskLevel': ?minimalRiskLevel,
@@ -25,10 +18,13 @@ class NotificationsSourceAttackPath {
     };
   }
 
-  factory NotificationsSourceAttackPath.fromMap(Map<String, dynamic> map) {
-    return NotificationsSourceAttackPath(
-      minimalRiskLevel: (() { final guardedValue = map['minimalRiskLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      sourceType: pulumi.Input.fromValue(map['sourceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      minimalRiskLevel: pulumi.decodeOptionalInput(
+        map['minimalRiskLevel'],
+        (value) => value,
+      ),
+      sourceType: pulumi.decodeInput(map['sourceType'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConfigFileResponse {
+class const ConfigFileResponse({
   /// The contents of the file.
-  final pulumi.Input<String> content;
-
-  /// Creates a new [ConfigFileResponse].
-  /// [content] The contents of the file.
-  const ConfigFileResponse({
-    required this.content,
-  });
-
+  required final pulumi.Input<String> content,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'content': content,
-    };
+    return <String, dynamic>{'content': content};
   }
 
-  factory ConfigFileResponse.fromMap(Map<String, dynamic> map) {
-    return ConfigFileResponse(
-      content: pulumi.Input.fromValue(map['content'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      content: pulumi.decodeInput(map['content'], pulumi.decodeString),
     );
   }
 }

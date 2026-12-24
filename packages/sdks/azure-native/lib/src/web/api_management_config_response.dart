@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure API management (APIM) configuration linked to the app.
-class ApiManagementConfigResponse {
+class const ApiManagementConfigResponse({
   /// APIM-Api Identifier.
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [ApiManagementConfigResponse].
-  /// [id] APIM-Api Identifier.
-  const ApiManagementConfigResponse({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory ApiManagementConfigResponse.fromMap(Map<String, dynamic> map) {
-    return ApiManagementConfigResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

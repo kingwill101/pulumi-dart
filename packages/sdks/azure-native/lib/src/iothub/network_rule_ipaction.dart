@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// IP Filter Action
-enum NetworkRuleIPAction implements pulumi.PulumiEnum<String> {
+enum NetworkRuleIPAction(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueAllow("Allow");
 
-  const NetworkRuleIPAction(this.wireValue);
-  @override
-  final String wireValue;
-
-  static NetworkRuleIPAction fromValue(String value) {
-    for (final item in NetworkRuleIPAction.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown NetworkRuleIPAction value: $value');
-  }
+  static NetworkRuleIPAction fromValue(String value) => switch (value) {
+    "Allow" => .valueAllow,
+    _ => throw ArgumentError('Unknown NetworkRuleIPAction value: $value'),
+  };
 }

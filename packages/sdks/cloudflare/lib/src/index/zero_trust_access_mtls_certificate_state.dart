@@ -3,39 +3,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ZeroTrustAccessMtlsCertificate resources.
-class ZeroTrustAccessMtlsCertificateState {
+class const ZeroTrustAccessMtlsCertificateState({
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// The hostnames of the applications that will use this certificate.
-  final pulumi.Input<List<String>?>? associatedHostnames;
+  final pulumi.Input<List<String>?>? associatedHostnames,
+
   /// The certificate content.
-  final pulumi.Input<String?>? certificate;
-  final pulumi.Input<String?>? expiresOn;
+  final pulumi.Input<String?>? certificate,
+  final pulumi.Input<String?>? expiresOn,
+
   /// The MD5 fingerprint of the certificate.
-  final pulumi.Input<String?>? fingerprint;
+  final pulumi.Input<String?>? fingerprint,
+
   /// The name of the certificate.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [ZeroTrustAccessMtlsCertificateState].
-  /// [accountId] The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
-  /// [associatedHostnames] The hostnames of the applications that will use this certificate.
-  /// [certificate] The certificate content.
-  /// [expiresOn] Optional.
-  /// [fingerprint] The MD5 fingerprint of the certificate.
-  /// [name] The name of the certificate.
-  /// [zoneId] The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
-  const ZeroTrustAccessMtlsCertificateState({
-    this.accountId,
-    this.associatedHostnames,
-    this.certificate,
-    this.expiresOn,
-    this.fingerprint,
-    this.name,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -48,15 +35,30 @@ class ZeroTrustAccessMtlsCertificateState {
     };
   }
 
-  factory ZeroTrustAccessMtlsCertificateState.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessMtlsCertificateState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      associatedHostnames: (() { final guardedValue = map['associatedHostnames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      certificate: (() { final guardedValue = map['certificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      expiresOn: (() { final guardedValue = map['expiresOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fingerprint: (() { final guardedValue = map['fingerprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      associatedHostnames: pulumi.decodeOptionalInput(
+        map['associatedHostnames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      certificate: pulumi.decodeOptionalInput(
+        map['certificate'],
+        pulumi.decodeString,
+      ),
+      expiresOn: pulumi.decodeOptionalInput(
+        map['expiresOn'],
+        pulumi.decodeString,
+      ),
+      fingerprint: pulumi.decodeOptionalInput(
+        map['fingerprint'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

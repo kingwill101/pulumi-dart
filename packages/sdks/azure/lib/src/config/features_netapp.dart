@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeaturesNetapp {
+class const FeaturesNetapp({
   /// When enabled, backups will be deleted when the `azure.netapp.BackupVault` resource is destroyed
-  final pulumi.Input<bool?>? deleteBackupsOnBackupVaultDestroy;
+  final pulumi.Input<bool?>? deleteBackupsOnBackupVaultDestroy,
+
   /// When enabled, the volume will not be destroyed, safeguarding from severe data loss
-  final pulumi.Input<bool?>? preventVolumeDestruction;
-
-  /// Creates a new [FeaturesNetapp].
-  /// [deleteBackupsOnBackupVaultDestroy] When enabled, backups will be deleted when the `azure.netapp.BackupVault` resource is destroyed
-  /// [preventVolumeDestruction] When enabled, the volume will not be destroyed, safeguarding from severe data loss
-  const FeaturesNetapp({
-    this.deleteBackupsOnBackupVaultDestroy,
-    this.preventVolumeDestruction,
-  });
-
+  final pulumi.Input<bool?>? preventVolumeDestruction,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deleteBackupsOnBackupVaultDestroy': ?deleteBackupsOnBackupVaultDestroy,
@@ -23,10 +16,16 @@ class FeaturesNetapp {
     };
   }
 
-  factory FeaturesNetapp.fromMap(Map<String, dynamic> map) {
-    return FeaturesNetapp(
-      deleteBackupsOnBackupVaultDestroy: (() { final guardedValue = map['deleteBackupsOnBackupVaultDestroy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      preventVolumeDestruction: (() { final guardedValue = map['preventVolumeDestruction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deleteBackupsOnBackupVaultDestroy: pulumi.decodeOptionalInput(
+        map['deleteBackupsOnBackupVaultDestroy'],
+        pulumi.decodeBool,
+      ),
+      preventVolumeDestruction: pulumi.decodeOptionalInput(
+        map['preventVolumeDestruction'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

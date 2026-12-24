@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DataSetLogicalTableMapDataTransformFilterOperation {
+class const DataSetLogicalTableMapDataTransformFilterOperation({
   /// Expression that must evaluate to a Boolean value. Rows for which the expression evaluates to true are kept in the dataset.
-  final pulumi.Input<String> conditionExpression;
-
-  /// Creates a new [DataSetLogicalTableMapDataTransformFilterOperation].
-  /// [conditionExpression] Expression that must evaluate to a Boolean value. Rows for which the expression evaluates to true are kept in the dataset.
-  const DataSetLogicalTableMapDataTransformFilterOperation({
-    required this.conditionExpression,
-  });
-
+  required final pulumi.Input<String> conditionExpression,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'conditionExpression': conditionExpression,
-    };
+    return <String, dynamic>{'conditionExpression': conditionExpression};
   }
 
-  factory DataSetLogicalTableMapDataTransformFilterOperation.fromMap(Map<String, dynamic> map) {
-    return DataSetLogicalTableMapDataTransformFilterOperation(
-      conditionExpression: pulumi.Input.fromValue(map['conditionExpression'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      conditionExpression: pulumi.decodeInput(
+        map['conditionExpression'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

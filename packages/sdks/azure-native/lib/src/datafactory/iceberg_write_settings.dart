@@ -3,26 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Iceberg write settings.
-class IcebergWriteSettings {
+class const IcebergWriteSettings({
   /// The write setting type.
   /// Expected value is 'IcebergWriteSettings'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [IcebergWriteSettings].
-  /// [type] The write setting type.
-  const IcebergWriteSettings({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory IcebergWriteSettings.fromMap(Map<String, dynamic> map) {
-    return IcebergWriteSettings(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

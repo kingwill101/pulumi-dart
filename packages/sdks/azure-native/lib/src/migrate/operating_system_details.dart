@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class OperatingSystemDetails {
-  final pulumi.Input<dynamic>? os;
-  final pulumi.Input<String?>? osArchitecture;
-  final pulumi.Input<String?>? osName;
-  final pulumi.Input<String?>? osVersion;
-
-  /// Creates a new [OperatingSystemDetails].
-  /// [os] Optional.
-  /// [osArchitecture] Optional.
-  /// [osName] Optional.
-  /// [osVersion] Optional.
-  const OperatingSystemDetails({
-    this.os,
-    this.osArchitecture,
-    this.osName,
-    this.osVersion,
-  });
-
+class const OperatingSystemDetails({
+  final pulumi.Input<dynamic>? os,
+  final pulumi.Input<String?>? osArchitecture,
+  final pulumi.Input<String?>? osName,
+  final pulumi.Input<String?>? osVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'os': ?os,
@@ -29,12 +17,18 @@ class OperatingSystemDetails {
     };
   }
 
-  factory OperatingSystemDetails.fromMap(Map<String, dynamic> map) {
-    return OperatingSystemDetails(
-      os: (() { final guardedValue = map['os']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      osArchitecture: (() { final guardedValue = map['osArchitecture']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      osName: (() { final guardedValue = map['osName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      osVersion: (() { final guardedValue = map['osVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      os: pulumi.decodeOptionalInput(map['os'], (value) => value),
+      osArchitecture: pulumi.decodeOptionalInput(
+        map['osArchitecture'],
+        pulumi.decodeString,
+      ),
+      osName: pulumi.decodeOptionalInput(map['osName'], pulumi.decodeString),
+      osVersion: pulumi.decodeOptionalInput(
+        map['osVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

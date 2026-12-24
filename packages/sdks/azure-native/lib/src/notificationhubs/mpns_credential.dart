@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Description of a NotificationHub MpnsCredential.
-class MpnsCredential {
+class const MpnsCredential({
   /// Gets or sets the certificate key for this credential.
-  final pulumi.Input<String> certificateKey;
+  required final pulumi.Input<String> certificateKey,
+
   /// Gets or sets the MPNS certificate.
-  final pulumi.Input<String> mpnsCertificate;
+  required final pulumi.Input<String> mpnsCertificate,
+
   /// Gets or sets the MPNS certificate Thumbprint
-  final pulumi.Input<String> thumbprint;
-
-  /// Creates a new [MpnsCredential].
-  /// [certificateKey] Gets or sets the certificate key for this credential.
-  /// [mpnsCertificate] Gets or sets the MPNS certificate.
-  /// [thumbprint] Gets or sets the MPNS certificate Thumbprint
-  const MpnsCredential({
-    required this.certificateKey,
-    required this.mpnsCertificate,
-    required this.thumbprint,
-  });
-
+  required final pulumi.Input<String> thumbprint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateKey': certificateKey,
@@ -29,11 +21,17 @@ class MpnsCredential {
     };
   }
 
-  factory MpnsCredential.fromMap(Map<String, dynamic> map) {
-    return MpnsCredential(
-      certificateKey: pulumi.Input.fromValue(map['certificateKey'] as String),
-      mpnsCertificate: pulumi.Input.fromValue(map['mpnsCertificate'] as String),
-      thumbprint: pulumi.Input.fromValue(map['thumbprint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateKey: pulumi.decodeInput(
+        map['certificateKey'],
+        pulumi.decodeString,
+      ),
+      mpnsCertificate: pulumi.decodeInput(
+        map['mpnsCertificate'],
+        pulumi.decodeString,
+      ),
+      thumbprint: pulumi.decodeInput(map['thumbprint'], pulumi.decodeString),
     );
   }
 }

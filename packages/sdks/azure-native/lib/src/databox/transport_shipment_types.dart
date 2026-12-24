@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates Shipment Logistics type that the customer preferred.
-enum TransportShipmentTypes implements pulumi.PulumiEnum<String> {
+enum TransportShipmentTypes(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueCustomerManaged("CustomerManaged"),
   valueMicrosoftManaged("MicrosoftManaged");
 
-  const TransportShipmentTypes(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TransportShipmentTypes fromValue(String value) {
-    for (final item in TransportShipmentTypes.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TransportShipmentTypes value: $value');
-  }
+  static TransportShipmentTypes fromValue(String value) => switch (value) {
+    "CustomerManaged" => .valueCustomerManaged,
+    "MicrosoftManaged" => .valueMicrosoftManaged,
+    _ => throw ArgumentError('Unknown TransportShipmentTypes value: $value'),
+  };
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/list_meta.dart';
 import 'custom_resource_definition_apiextensions_k8s_io_v1beta1.dart';
 import 'custom_resource_definition_list_apiextensions_k8s_io_v1beta1_args.dart';
@@ -7,8 +8,13 @@ import 'custom_resource_definition_list_apiextensions_k8s_io_v1beta1_args.dart';
 class CustomResourceDefinitionListResource extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String> apiVersion;
+
   /// items list individual CustomResourceDefinition objects
-  late final pulumi.Output<List<CustomResourceDefinitionApiextensionsK8sIoV1beta1>> items;
+  late final pulumi.Output<
+    List<CustomResourceDefinitionApiextensionsK8sIoV1beta1>
+  >
+  items;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String> kind;
   late final pulumi.Output<ListMeta> metadata;
@@ -22,15 +28,28 @@ class CustomResourceDefinitionListResource extends pulumi.CustomResource {
     CustomResourceDefinitionListApiextensionsK8sIoV1beta1Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:apiextensions.k8s.io/v1beta1:CustomResourceDefinitionList',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:apiextensions.k8s.io/v1beta1:CustomResourceDefinitionList',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String>('apiVersion');
-    items = registerOutput<List<CustomResourceDefinitionApiextensionsK8sIoV1beta1>>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomResourceDefinitionApiextensionsK8sIoV1beta1>(guardedValue, (value) => CustomResourceDefinitionApiextensionsK8sIoV1beta1.fromMap((value as Map).cast<String, dynamic>())); });
+    items =
+        registerOutput<List<CustomResourceDefinitionApiextensionsK8sIoV1beta1>>(
+          'items',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CustomResourceDefinitionApiextensionsK8sIoV1beta1.fromMap,
+            ),
+          ),
+        );
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ListMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ListMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ListMeta.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [CustomResourceDefinitionListResource] resource.
@@ -43,8 +62,21 @@ class CustomResourceDefinitionListResource extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     apiVersion = registerOutput<String>('apiVersion');
-    items = registerOutput<List<CustomResourceDefinitionApiextensionsK8sIoV1beta1>>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomResourceDefinitionApiextensionsK8sIoV1beta1>(guardedValue, (value) => CustomResourceDefinitionApiextensionsK8sIoV1beta1.fromMap((value as Map).cast<String, dynamic>())); });
+    items =
+        registerOutput<List<CustomResourceDefinitionApiextensionsK8sIoV1beta1>>(
+          'items',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CustomResourceDefinitionApiextensionsK8sIoV1beta1.fromMap,
+            ),
+          ),
+        );
     kind = registerOutput<String>('kind');
-    metadata = registerOutput<ListMeta>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ListMeta.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ListMeta>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, ListMeta.fromMap),
+    );
   }
 }

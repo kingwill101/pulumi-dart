@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_transfer_data_source_enrollment_args.dart';
 import 'data_transfer_data_source_enrollment_parameter.dart';
 import 'data_transfer_data_source_enrollment_state.dart';
@@ -165,18 +166,24 @@ import 'data_transfer_data_source_enrollment_state.dart';
 class DataTransferDataSourceEnrollment extends pulumi.CustomResource {
   /// Indicates the type of authorization.
   late final pulumi.Output<String> authorizationType;
+
   /// Data source client id which should be used to receive refresh token.
   late final pulumi.Output<String> clientId;
+
   /// Data refresh type.
   late final pulumi.Output<String> dataRefreshType;
+
   /// The ID of the data source to enroll. For Google Cloud Carbon Footprint exports this is
   /// `61cede5a-0000-2440-ad42-883d24f8f7b8`. Call `projects.dataSources.list` to see the data
   /// sources currently enrolled in a project.
   late final pulumi.Output<String> dataSourceId;
+
   /// Default data refresh window on days.
   late final pulumi.Output<int> defaultDataRefreshWindowDays;
+
   /// Default data transfer schedule.
   late final pulumi.Output<String> defaultSchedule;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -184,35 +191,48 @@ class DataTransferDataSourceEnrollment extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// (Output)
   /// Parameter description.
   late final pulumi.Output<String> description;
+
   /// (Output)
   /// User friendly parameter name.
   late final pulumi.Output<String> displayName;
+
   /// Url to the documentation about the data source.
   late final pulumi.Output<String> helpUrl;
+
   /// Disables support for manual transfer runs.
   late final pulumi.Output<bool> manualRunsDisabled;
+
   /// The minimum interval between two scheduled runs.
   late final pulumi.Output<String> minimumScheduleInterval;
+
   /// The resource name of the data source.
   late final pulumi.Output<String> name;
+
   /// Data source parameters.
   /// Structure is documented below.
-  late final pulumi.Output<List<DataTransferDataSourceEnrollmentParameter>> parameters;
+  late final pulumi.Output<List<DataTransferDataSourceEnrollmentParameter>>
+  parameters;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Api auth scopes for which refresh token needs to be obtained.
   late final pulumi.Output<List<String>> scopes;
+
   /// Specifies whether the data source supports a user defined schedule.
   late final pulumi.Output<bool> supportsCustomSchedule;
+
   /// The location whose `unenrollDataSources` endpoint is called when this resource is destroyed.
   /// Enrollment itself is project-wide and unenrolling through any location removes it everywhere;
   /// this only exists because the API offers no project-level unenroll method. Override it only if
   /// `us` is not routable for the project, for example under a data-residency organization policy.
   late final pulumi.Output<String?> unenrollLocation;
+
   /// The number of seconds to wait for a transfer to start before declaring the failure.
   late final pulumi.Output<int> updateDeadlineSeconds;
 
@@ -225,16 +245,18 @@ class DataTransferDataSourceEnrollment extends pulumi.CustomResource {
     DataTransferDataSourceEnrollmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/dataTransferDataSourceEnrollment:DataTransferDataSourceEnrollment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:bigquery/dataTransferDataSourceEnrollment:DataTransferDataSourceEnrollment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     authorizationType = registerOutput<String>('authorizationType');
     clientId = registerOutput<String>('clientId');
     dataRefreshType = registerOutput<String>('dataRefreshType');
     dataSourceId = registerOutput<String>('dataSourceId');
-    defaultDataRefreshWindowDays = registerOutput<int>('defaultDataRefreshWindowDays');
+    defaultDataRefreshWindowDays = registerOutput<int>(
+      'defaultDataRefreshWindowDays',
+    );
     defaultSchedule = registerOutput<String>('defaultSchedule');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String>('description');
@@ -243,9 +265,25 @@ class DataTransferDataSourceEnrollment extends pulumi.CustomResource {
     manualRunsDisabled = registerOutput<bool>('manualRunsDisabled');
     minimumScheduleInterval = registerOutput<String>('minimumScheduleInterval');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<List<DataTransferDataSourceEnrollmentParameter>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataTransferDataSourceEnrollmentParameter>(guardedValue, (value) => DataTransferDataSourceEnrollmentParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters =
+        registerOutput<List<DataTransferDataSourceEnrollmentParameter>>(
+          'parameters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataTransferDataSourceEnrollmentParameter.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     supportsCustomSchedule = registerOutput<bool>('supportsCustomSchedule');
     unenrollLocation = registerOutput<String?>('unenrollLocation');
     updateDeadlineSeconds = registerOutput<int>('updateDeadlineSeconds');
@@ -270,16 +308,18 @@ class DataTransferDataSourceEnrollment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigquery/dataTransferDataSourceEnrollment:DataTransferDataSourceEnrollment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:bigquery/dataTransferDataSourceEnrollment:DataTransferDataSourceEnrollment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     authorizationType = registerOutput<String>('authorizationType');
     clientId = registerOutput<String>('clientId');
     dataRefreshType = registerOutput<String>('dataRefreshType');
     dataSourceId = registerOutput<String>('dataSourceId');
-    defaultDataRefreshWindowDays = registerOutput<int>('defaultDataRefreshWindowDays');
+    defaultDataRefreshWindowDays = registerOutput<int>(
+      'defaultDataRefreshWindowDays',
+    );
     defaultSchedule = registerOutput<String>('defaultSchedule');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String>('description');
@@ -288,9 +328,25 @@ class DataTransferDataSourceEnrollment extends pulumi.CustomResource {
     manualRunsDisabled = registerOutput<bool>('manualRunsDisabled');
     minimumScheduleInterval = registerOutput<String>('minimumScheduleInterval');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<List<DataTransferDataSourceEnrollmentParameter>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataTransferDataSourceEnrollmentParameter>(guardedValue, (value) => DataTransferDataSourceEnrollmentParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters =
+        registerOutput<List<DataTransferDataSourceEnrollmentParameter>>(
+          'parameters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataTransferDataSourceEnrollmentParameter.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     supportsCustomSchedule = registerOutput<bool>('supportsCustomSchedule');
     unenrollLocation = registerOutput<String?>('unenrollLocation');
     updateDeadlineSeconds = registerOutput<int>('updateDeadlineSeconds');
@@ -309,7 +365,9 @@ class DataTransferDataSourceEnrollment extends pulumi.CustomResource {
     clientId = registerOutput<String>('clientId');
     dataRefreshType = registerOutput<String>('dataRefreshType');
     dataSourceId = registerOutput<String>('dataSourceId');
-    defaultDataRefreshWindowDays = registerOutput<int>('defaultDataRefreshWindowDays');
+    defaultDataRefreshWindowDays = registerOutput<int>(
+      'defaultDataRefreshWindowDays',
+    );
     defaultSchedule = registerOutput<String>('defaultSchedule');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String>('description');
@@ -317,10 +375,26 @@ class DataTransferDataSourceEnrollment extends pulumi.CustomResource {
     helpUrl = registerOutput<String>('helpUrl');
     manualRunsDisabled = registerOutput<bool>('manualRunsDisabled');
     minimumScheduleInterval = registerOutput<String>('minimumScheduleInterval');
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<List<DataTransferDataSourceEnrollmentParameter>>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataTransferDataSourceEnrollmentParameter>(guardedValue, (value) => DataTransferDataSourceEnrollmentParameter.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    parameters =
+        registerOutput<List<DataTransferDataSourceEnrollmentParameter>>(
+          'parameters',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataTransferDataSourceEnrollmentParameter.fromMap,
+            ),
+          ),
+        );
     project = registerOutput<String>('project');
-    scopes = registerOutput<List<String>>('scopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    scopes = registerOutput<List<String>>(
+      'scopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     supportsCustomSchedule = registerOutput<bool>('supportsCustomSchedule');
     unenrollLocation = registerOutput<String?>('unenrollLocation');
     updateDeadlineSeconds = registerOutput<int>('updateDeadlineSeconds');

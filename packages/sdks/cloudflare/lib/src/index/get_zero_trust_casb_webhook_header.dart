@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustCasbWebhookHeader {
+class const GetZeroTrustCasbWebhookHeader({
   /// Header key name (lowercase).
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Header value. This field is never returned in API responses for security reasons.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetZeroTrustCasbWebhookHeader].
-  /// [key] Header key name (lowercase).
-  /// [value] Header value. This field is never returned in API responses for security reasons.
-  const GetZeroTrustCasbWebhookHeader({
-    required this.key,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'value': value,
-    };
+    return <String, dynamic>{'key': key, 'value': value};
   }
 
-  factory GetZeroTrustCasbWebhookHeader.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustCasbWebhookHeader(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

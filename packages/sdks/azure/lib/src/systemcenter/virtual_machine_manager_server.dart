@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_machine_manager_server_args.dart';
 import 'virtual_machine_manager_server_state.dart';
 
@@ -214,20 +215,28 @@ import 'virtual_machine_manager_server_state.dart';
 class VirtualMachineManagerServer extends pulumi.CustomResource {
   /// The ID of the Custom Location for the System Center Virtual Machine Manager Server. Changing this forces a new resource to be created.
   late final pulumi.Output<String> customLocationId;
+
   /// The FQDN of the System Center Virtual Machine Manager Server. Changing this forces a new resource to be created.
   late final pulumi.Output<String> fqdn;
+
   /// The Azure Region where the System Center Virtual Machine Manager Server should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the System Center Virtual Machine Manager Server. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The password that is used to connect to the System Center Virtual Machine Manager Server. Changing this forces a new resource to be created.
   late final pulumi.Output<String> password;
+
   /// The port on which the System Center Virtual Machine Manager Server is listening. Possible values are between `1` and `65535`. Changing this forces a new resource to be created.
   late final pulumi.Output<int?> port;
+
   /// The name of the Resource Group where the System Center Virtual Machine Manager should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags which should be assigned to the System Center Virtual Machine Manager Server.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The username that is used to connect to the System Center Virtual Machine Manager Server. Changing this forces a new resource to be created.
   late final pulumi.Output<String> username;
 
@@ -240,12 +249,12 @@ class VirtualMachineManagerServer extends pulumi.CustomResource {
     VirtualMachineManagerServerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:systemcenter/virtualMachineManagerServer:VirtualMachineManagerServer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
+         'azure:systemcenter/virtualMachineManagerServer:VirtualMachineManagerServer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
     customLocationId = registerOutput<String>('customLocationId');
     fqdn = registerOutput<String>('fqdn');
     location = registerOutput<String>('location');
@@ -253,7 +262,13 @@ class VirtualMachineManagerServer extends pulumi.CustomResource {
     password = registerOutput<String>('password', isSecret: true);
     port = registerOutput<int?>('port');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     username = registerOutput<String>('username');
   }
 
@@ -276,11 +291,11 @@ class VirtualMachineManagerServer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:systemcenter/virtualMachineManagerServer:VirtualMachineManagerServer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:systemcenter/virtualMachineManagerServer:VirtualMachineManagerServer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     customLocationId = registerOutput<String>('customLocationId');
     fqdn = registerOutput<String>('fqdn');
     location = registerOutput<String>('location');
@@ -288,7 +303,13 @@ class VirtualMachineManagerServer extends pulumi.CustomResource {
     password = registerOutput<String>('password', isSecret: true);
     port = registerOutput<int?>('port');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     username = registerOutput<String>('username');
   }
 
@@ -299,17 +320,23 @@ class VirtualMachineManagerServer extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
     customLocationId = registerOutput<String>('customLocationId');
     fqdn = registerOutput<String>('fqdn');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
     port = registerOutput<int?>('port');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     username = registerOutput<String>('username');
   }
 }

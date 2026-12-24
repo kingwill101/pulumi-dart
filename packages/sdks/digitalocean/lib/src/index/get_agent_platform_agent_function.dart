@@ -2,52 +2,37 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAgentPlatformAgentFunction {
+class const GetAgentPlatformAgentFunction({
   /// API Key value
-  final pulumi.Input<String?>? apiKey;
+  final pulumi.Input<String?>? apiKey,
+
   /// Created At timestamp for the Function
-  final pulumi.Input<String> createdAt;
+  required final pulumi.Input<String> createdAt,
+
   /// Description of the Function
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Name of function
-  final pulumi.Input<String?>? faasname;
+  final pulumi.Input<String?>? faasname,
+
   /// Namespace of function
-  final pulumi.Input<String?>? faasnamespace;
+  final pulumi.Input<String?>? faasnamespace,
+
   /// Guardrail UUID for the Function
-  final pulumi.Input<String?>? guardrailUuid;
+  final pulumi.Input<String?>? guardrailUuid,
+
   /// Name of function
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Updated At timestamp for the Agent
-  final pulumi.Input<String> updatedAt;
+  required final pulumi.Input<String> updatedAt,
+
   /// Url of the Deployment
-  final pulumi.Input<String?>? url;
+  final pulumi.Input<String?>? url,
+
   /// API Key value
-  final pulumi.Input<String?>? uuid;
-
-  /// Creates a new [GetAgentPlatformAgentFunction].
-  /// [apiKey] API Key value
-  /// [createdAt] Created At timestamp for the Function
-  /// [description] Description of the Function
-  /// [faasname] Name of function
-  /// [faasnamespace] Namespace of function
-  /// [guardrailUuid] Guardrail UUID for the Function
-  /// [name] Name of function
-  /// [updatedAt] Updated At timestamp for the Agent
-  /// [url] Url of the Deployment
-  /// [uuid] API Key value
-  const GetAgentPlatformAgentFunction({
-    this.apiKey,
-    required this.createdAt,
-    this.description,
-    this.faasname,
-    this.faasnamespace,
-    this.guardrailUuid,
-    this.name,
-    required this.updatedAt,
-    this.url,
-    this.uuid,
-  });
-
+  final pulumi.Input<String?>? uuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiKey': ?apiKey,
@@ -63,18 +48,30 @@ class GetAgentPlatformAgentFunction {
     };
   }
 
-  factory GetAgentPlatformAgentFunction.fromMap(Map<String, dynamic> map) {
-    return GetAgentPlatformAgentFunction(
-      apiKey: (() { final guardedValue = map['apiKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createdAt: pulumi.Input.fromValue(map['createdAt'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      faasname: (() { final guardedValue = map['faasname']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      faasnamespace: (() { final guardedValue = map['faasnamespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      guardrailUuid: (() { final guardedValue = map['guardrailUuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updatedAt: pulumi.Input.fromValue(map['updatedAt'] as String),
-      url: (() { final guardedValue = map['url']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uuid: (() { final guardedValue = map['uuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiKey: pulumi.decodeOptionalInput(map['apiKey'], pulumi.decodeString),
+      createdAt: pulumi.decodeInput(map['createdAt'], pulumi.decodeString),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      faasname: pulumi.decodeOptionalInput(
+        map['faasname'],
+        pulumi.decodeString,
+      ),
+      faasnamespace: pulumi.decodeOptionalInput(
+        map['faasnamespace'],
+        pulumi.decodeString,
+      ),
+      guardrailUuid: pulumi.decodeOptionalInput(
+        map['guardrailUuid'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      updatedAt: pulumi.decodeInput(map['updatedAt'], pulumi.decodeString),
+      url: pulumi.decodeOptionalInput(map['url'], pulumi.decodeString),
+      uuid: pulumi.decodeOptionalInput(map['uuid'], pulumi.decodeString),
     );
   }
 }

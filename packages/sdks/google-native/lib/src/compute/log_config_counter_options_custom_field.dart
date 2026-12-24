@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// This is deprecated and has no effect. Do not use.
-class LogConfigCounterOptionsCustomField {
+class const LogConfigCounterOptionsCustomField({
   /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// This is deprecated and has no effect. Do not use.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [LogConfigCounterOptionsCustomField].
-  /// [name] This is deprecated and has no effect. Do not use.
-  /// [value] This is deprecated and has no effect. Do not use.
-  const LogConfigCounterOptionsCustomField({
-    this.name,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'value': ?value,
-    };
+    return <String, dynamic>{'name': ?name, 'value': ?value};
   }
 
-  factory LogConfigCounterOptionsCustomField.fromMap(Map<String, dynamic> map) {
-    return LogConfigCounterOptionsCustomField(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

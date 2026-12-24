@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HyperParameterTuningJobConfigObjective {
+class const HyperParameterTuningJobConfigObjective({
   /// Metric name that tuning tries to optimize.
-  final pulumi.Input<String> metricName;
+  required final pulumi.Input<String> metricName,
+
   /// Optimization direction. Valid values include `Minimize` and `Maximize`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [HyperParameterTuningJobConfigObjective].
-  /// [metricName] Metric name that tuning tries to optimize.
-  /// [type] Optimization direction. Valid values include `Minimize` and `Maximize`.
-  const HyperParameterTuningJobConfigObjective({
-    required this.metricName,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'metricName': metricName,
-      'type': type,
-    };
+    return <String, dynamic>{'metricName': metricName, 'type': type};
   }
 
-  factory HyperParameterTuningJobConfigObjective.fromMap(Map<String, dynamic> map) {
-    return HyperParameterTuningJobConfigObjective(
-      metricName: pulumi.Input.fromValue(map['metricName'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metricName: pulumi.decodeInput(map['metricName'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

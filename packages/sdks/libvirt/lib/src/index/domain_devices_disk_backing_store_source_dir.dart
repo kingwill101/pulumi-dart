@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskBackingStoreSourceDir {
+class const DomainDevicesDiskBackingStoreSourceDir({
   /// Defines the specific directory path for the backing store source configuration.
-  final pulumi.Input<String?>? dir;
-
-  /// Creates a new [DomainDevicesDiskBackingStoreSourceDir].
-  /// [dir] Defines the specific directory path for the backing store source configuration.
-  const DomainDevicesDiskBackingStoreSourceDir({
-    this.dir,
-  });
-
+  final pulumi.Input<String?>? dir,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dir': ?dir,
-    };
+    return <String, dynamic>{'dir': ?dir};
   }
 
-  factory DomainDevicesDiskBackingStoreSourceDir.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskBackingStoreSourceDir(
-      dir: (() { final guardedValue = map['dir']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dir: pulumi.decodeOptionalInput(map['dir'], pulumi.decodeString),
     );
   }
 }

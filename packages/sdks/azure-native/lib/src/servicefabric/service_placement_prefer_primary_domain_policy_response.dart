@@ -10,32 +10,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// be located in a particular fault domain, which in geo-distributed scenarios usually aligns with regional
 /// or datacenter boundaries. Note that since this is an optimization it is possible that the Primary replica
 /// may not end up located in this domain due to failures, capacity limits, or other constraints.
-class ServicePlacementPreferPrimaryDomainPolicyResponse {
+class const ServicePlacementPreferPrimaryDomainPolicyResponse({
   /// The name of the domain that should used for placement as per this policy.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// The type of placement policy for a service fabric service. Following are the possible values.
   /// Expected value is 'PreferredPrimaryDomain'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ServicePlacementPreferPrimaryDomainPolicyResponse].
-  /// [domainName] The name of the domain that should used for placement as per this policy.
-  /// [type] The type of placement policy for a service fabric service. Following are the possible values.
-  const ServicePlacementPreferPrimaryDomainPolicyResponse({
-    required this.domainName,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domainName': domainName,
-      'type': type,
-    };
+    return <String, dynamic>{'domainName': domainName, 'type': type};
   }
 
-  factory ServicePlacementPreferPrimaryDomainPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return ServicePlacementPreferPrimaryDomainPolicyResponse(
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

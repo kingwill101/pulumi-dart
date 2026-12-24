@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceStorageConfigStorageConfigKinesisFirehoseConfig {
+class const InstanceStorageConfigStorageConfigKinesisFirehoseConfig({
   /// ARN of the delivery stream.
-  final pulumi.Input<String> firehoseArn;
-
-  /// Creates a new [InstanceStorageConfigStorageConfigKinesisFirehoseConfig].
-  /// [firehoseArn] ARN of the delivery stream.
-  const InstanceStorageConfigStorageConfigKinesisFirehoseConfig({
-    required this.firehoseArn,
-  });
-
+  required final pulumi.Input<String> firehoseArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'firehoseArn': firehoseArn,
-    };
+    return <String, dynamic>{'firehoseArn': firehoseArn};
   }
 
-  factory InstanceStorageConfigStorageConfigKinesisFirehoseConfig.fromMap(Map<String, dynamic> map) {
-    return InstanceStorageConfigStorageConfigKinesisFirehoseConfig(
-      firehoseArn: pulumi.Input.fromValue(map['firehoseArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firehoseArn: pulumi.decodeInput(map['firehoseArn'], pulumi.decodeString),
     );
   }
 }

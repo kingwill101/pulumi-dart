@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// MonitoringComponentConfig is cluster monitoring component configuration.
-class MonitoringComponentConfigResponseContainerV1beta1 {
+class const MonitoringComponentConfigResponseContainerV1beta1({
   /// Select components to collect metrics. An empty set would disable all monitoring.
-  final pulumi.Input<List<String>> enableComponents;
-
-  /// Creates a new [MonitoringComponentConfigResponseContainerV1beta1].
-  /// [enableComponents] Select components to collect metrics. An empty set would disable all monitoring.
-  const MonitoringComponentConfigResponseContainerV1beta1({
-    required this.enableComponents,
-  });
-
+  required final pulumi.Input<List<String>> enableComponents,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enableComponents': enableComponents,
-    };
+    return <String, dynamic>{'enableComponents': enableComponents};
   }
 
-  factory MonitoringComponentConfigResponseContainerV1beta1.fromMap(Map<String, dynamic> map) {
-    return MonitoringComponentConfigResponseContainerV1beta1(
-      enableComponents: pulumi.Input.fromValue((map['enableComponents'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableComponents: pulumi.decodeInput(
+        map['enableComponents'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

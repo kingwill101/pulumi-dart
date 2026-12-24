@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'accepted_audiences_response.dart';
 import 'azure_sku_response.dart';
 import 'callout_policy_response.dart';
@@ -359,74 +360,112 @@ import 'virtual_network_configuration_response.dart';
 class Cluster extends pulumi.CustomResource {
   /// The cluster's accepted audiences.
   late final pulumi.Output<List<AcceptedAudiencesResponse>?> acceptedAudiences;
+
   /// List of allowed FQDNs(Fully Qualified Domain Name) for egress from Cluster.
   late final pulumi.Output<List<String>?> allowedFqdnList;
+
   /// The list of ips in the format of CIDR allowed to connect to the cluster.
   late final pulumi.Output<List<String>?> allowedIpRangeList;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// List of callout policies for egress from Cluster.
   late final pulumi.Output<List<CalloutPolicyResponse>?> calloutPolicies;
+
   /// The cluster data ingestion URI.
   late final pulumi.Output<String> dataIngestionUri;
+
   /// A boolean value that indicates if the cluster could be automatically stopped (due to lack of data or no activity for many days).
   late final pulumi.Output<bool?> enableAutoStop;
+
   /// A boolean value that indicates if the cluster's disks are encrypted.
   late final pulumi.Output<bool?> enableDiskEncryption;
+
   /// A boolean value that indicates if double encryption is enabled.
   late final pulumi.Output<bool?> enableDoubleEncryption;
+
   /// A boolean value that indicates if the purge operations are enabled.
   late final pulumi.Output<bool?> enablePurge;
+
   /// A boolean value that indicates if the streaming ingest is enabled.
   late final pulumi.Output<bool?> enableStreamingIngest;
+
   /// The engine type
   late final pulumi.Output<String?> engineType;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// The identity of the cluster, if configured.
   late final pulumi.Output<IdentityResponse?> identity;
+
   /// KeyVault properties for the cluster encryption.
   late final pulumi.Output<KeyVaultPropertiesResponse?> keyVaultProperties;
+
   /// List of the cluster's language extensions.
   late final pulumi.Output<LanguageExtensionsListResponse?> languageExtensions;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// Properties of the peer cluster involved in a migration to/from this cluster.
   late final pulumi.Output<MigrationClusterPropertiesResponse> migrationCluster;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Optimized auto scale definition.
   late final pulumi.Output<OptimizedAutoscaleResponse?> optimizedAutoscale;
+
   /// A list of private endpoint connections.
-  late final pulumi.Output<List<PrivateEndpointConnectionResponse>> privateEndpointConnections;
+  late final pulumi.Output<List<PrivateEndpointConnectionResponse>>
+  privateEndpointConnections;
+
   /// The provisioned state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Indicates what public IP type to create - IPv4 (default), or DualStack (both IPv4 and IPv6)
   late final pulumi.Output<String?> publicIPType;
+
   /// Public network access to the cluster is enabled by default. When disabled, only private endpoint connection to the cluster is allowed
   late final pulumi.Output<String?> publicNetworkAccess;
+
   /// Whether or not to restrict outbound network access.  Value is optional but if passed in, must be 'Enabled' or 'Disabled'
   late final pulumi.Output<String?> restrictOutboundNetworkAccess;
+
   /// The SKU of the cluster.
   late final pulumi.Output<AzureSkuResponse> sku;
+
   /// The state of the resource.
   late final pulumi.Output<String> state;
+
   /// The reason for the cluster's current state.
   late final pulumi.Output<String> stateReason;
+
   /// Metadata pertaining to creation and last modification of the resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The cluster's external tenants.
-  late final pulumi.Output<List<TrustedExternalTenantResponse>?> trustedExternalTenants;
+  late final pulumi.Output<List<TrustedExternalTenantResponse>?>
+  trustedExternalTenants;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The cluster URI.
   late final pulumi.Output<String> uri;
+
   /// Virtual network definition.
-  late final pulumi.Output<VirtualNetworkConfigurationResponse?> virtualNetworkConfiguration;
+  late final pulumi.Output<VirtualNetworkConfigurationResponse?>
+  virtualNetworkConfiguration;
+
   /// Indicates whether the cluster is zonal or non-zonal.
   late final pulumi.Output<String> zoneStatus;
+
   /// The availability zones of the cluster.
   late final pulumi.Output<List<String>?> zones;
 
@@ -439,16 +478,42 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:kusto:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    acceptedAudiences = registerOutput<List<AcceptedAudiencesResponse>?>('acceptedAudiences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AcceptedAudiencesResponse>(guardedValue, (value) => AcceptedAudiencesResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    allowedFqdnList = registerOutput<List<String>?>('allowedFqdnList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    allowedIpRangeList = registerOutput<List<String>?>('allowedIpRangeList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure-native:kusto:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    acceptedAudiences = registerOutput<List<AcceptedAudiencesResponse>?>(
+      'acceptedAudiences',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AcceptedAudiencesResponse.fromMap),
+      ),
+    );
+    allowedFqdnList = registerOutput<List<String>?>(
+      'allowedFqdnList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    allowedIpRangeList = registerOutput<List<String>?>(
+      'allowedIpRangeList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    calloutPolicies = registerOutput<List<CalloutPolicyResponse>?>('calloutPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CalloutPolicyResponse>(guardedValue, (value) => CalloutPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    calloutPolicies = registerOutput<List<CalloutPolicyResponse>?>(
+      'calloutPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CalloutPolicyResponse.fromMap),
+      ),
+    );
     dataIngestionUri = registerOutput<String>('dataIngestionUri');
     enableAutoStop = registerOutput<bool?>('enableAutoStop');
     enableDiskEncryption = registerOutput<bool?>('enableDiskEncryption');
@@ -457,29 +522,102 @@ class Cluster extends pulumi.CustomResource {
     enableStreamingIngest = registerOutput<bool?>('enableStreamingIngest');
     engineType = registerOutput<String?>('engineType');
     etag = registerOutput<String>('etag');
-    identity = registerOutput<IdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultProperties = registerOutput<KeyVaultPropertiesResponse?>('keyVaultProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyVaultPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    languageExtensions = registerOutput<LanguageExtensionsListResponse?>('languageExtensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LanguageExtensionsListResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<IdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentityResponse.fromMap),
+    );
+    keyVaultProperties = registerOutput<KeyVaultPropertiesResponse?>(
+      'keyVaultProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KeyVaultPropertiesResponse.fromMap),
+    );
+    languageExtensions = registerOutput<LanguageExtensionsListResponse?>(
+      'languageExtensions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LanguageExtensionsListResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    migrationCluster = registerOutput<MigrationClusterPropertiesResponse>('migrationCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationClusterPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    migrationCluster = registerOutput<MigrationClusterPropertiesResponse>(
+      'migrationCluster',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MigrationClusterPropertiesResponse.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    optimizedAutoscale = registerOutput<OptimizedAutoscaleResponse?>('optimizedAutoscale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OptimizedAutoscaleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    optimizedAutoscale = registerOutput<OptimizedAutoscaleResponse?>(
+      'optimizedAutoscale',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OptimizedAutoscaleResponse.fromMap),
+    );
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     publicIPType = registerOutput<String?>('publicIPType');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
-    restrictOutboundNetworkAccess = registerOutput<String?>('restrictOutboundNetworkAccess');
-    sku = registerOutput<AzureSkuResponse>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restrictOutboundNetworkAccess = registerOutput<String?>(
+      'restrictOutboundNetworkAccess',
+    );
+    sku = registerOutput<AzureSkuResponse>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureSkuResponse.fromMap),
+    );
     state = registerOutput<String>('state');
     stateReason = registerOutput<String>('stateReason');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    trustedExternalTenants = registerOutput<List<TrustedExternalTenantResponse>?>('trustedExternalTenants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrustedExternalTenantResponse>(guardedValue, (value) => TrustedExternalTenantResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    trustedExternalTenants =
+        registerOutput<List<TrustedExternalTenantResponse>?>(
+          'trustedExternalTenants',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrustedExternalTenantResponse.fromMap,
+            ),
+          ),
+        );
     type = registerOutput<String>('type');
     uri = registerOutput<String>('uri');
-    virtualNetworkConfiguration = registerOutput<VirtualNetworkConfigurationResponse?>('virtualNetworkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualNetworkConfiguration =
+        registerOutput<VirtualNetworkConfigurationResponse?>(
+          'virtualNetworkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualNetworkConfigurationResponse.fromMap,
+          ),
+        );
     zoneStatus = registerOutput<String>('zoneStatus');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Cluster] resource.
@@ -491,11 +629,37 @@ class Cluster extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    acceptedAudiences = registerOutput<List<AcceptedAudiencesResponse>?>('acceptedAudiences', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AcceptedAudiencesResponse>(guardedValue, (value) => AcceptedAudiencesResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    allowedFqdnList = registerOutput<List<String>?>('allowedFqdnList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    allowedIpRangeList = registerOutput<List<String>?>('allowedIpRangeList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    acceptedAudiences = registerOutput<List<AcceptedAudiencesResponse>?>(
+      'acceptedAudiences',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AcceptedAudiencesResponse.fromMap),
+      ),
+    );
+    allowedFqdnList = registerOutput<List<String>?>(
+      'allowedFqdnList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    allowedIpRangeList = registerOutput<List<String>?>(
+      'allowedIpRangeList',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    calloutPolicies = registerOutput<List<CalloutPolicyResponse>?>('calloutPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CalloutPolicyResponse>(guardedValue, (value) => CalloutPolicyResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    calloutPolicies = registerOutput<List<CalloutPolicyResponse>?>(
+      'calloutPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, CalloutPolicyResponse.fromMap),
+      ),
+    );
     dataIngestionUri = registerOutput<String>('dataIngestionUri');
     enableAutoStop = registerOutput<bool?>('enableAutoStop');
     enableDiskEncryption = registerOutput<bool?>('enableDiskEncryption');
@@ -504,28 +668,101 @@ class Cluster extends pulumi.CustomResource {
     enableStreamingIngest = registerOutput<bool?>('enableStreamingIngest');
     engineType = registerOutput<String?>('engineType');
     etag = registerOutput<String>('etag');
-    identity = registerOutput<IdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    keyVaultProperties = registerOutput<KeyVaultPropertiesResponse?>('keyVaultProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyVaultPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    languageExtensions = registerOutput<LanguageExtensionsListResponse?>('languageExtensions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LanguageExtensionsListResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<IdentityResponse?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IdentityResponse.fromMap),
+    );
+    keyVaultProperties = registerOutput<KeyVaultPropertiesResponse?>(
+      'keyVaultProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KeyVaultPropertiesResponse.fromMap),
+    );
+    languageExtensions = registerOutput<LanguageExtensionsListResponse?>(
+      'languageExtensions',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LanguageExtensionsListResponse.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
-    migrationCluster = registerOutput<MigrationClusterPropertiesResponse>('migrationCluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationClusterPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    optimizedAutoscale = registerOutput<OptimizedAutoscaleResponse?>('optimizedAutoscale', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OptimizedAutoscaleResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    migrationCluster = registerOutput<MigrationClusterPropertiesResponse>(
+      'migrationCluster',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MigrationClusterPropertiesResponse.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    optimizedAutoscale = registerOutput<OptimizedAutoscaleResponse?>(
+      'optimizedAutoscale',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, OptimizedAutoscaleResponse.fromMap),
+    );
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     publicIPType = registerOutput<String?>('publicIPType');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
-    restrictOutboundNetworkAccess = registerOutput<String?>('restrictOutboundNetworkAccess');
-    sku = registerOutput<AzureSkuResponse>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AzureSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restrictOutboundNetworkAccess = registerOutput<String?>(
+      'restrictOutboundNetworkAccess',
+    );
+    sku = registerOutput<AzureSkuResponse>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AzureSkuResponse.fromMap),
+    );
     state = registerOutput<String>('state');
     stateReason = registerOutput<String>('stateReason');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    trustedExternalTenants = registerOutput<List<TrustedExternalTenantResponse>?>('trustedExternalTenants', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrustedExternalTenantResponse>(guardedValue, (value) => TrustedExternalTenantResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    trustedExternalTenants =
+        registerOutput<List<TrustedExternalTenantResponse>?>(
+          'trustedExternalTenants',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrustedExternalTenantResponse.fromMap,
+            ),
+          ),
+        );
     type = registerOutput<String>('type');
     uri = registerOutput<String>('uri');
-    virtualNetworkConfiguration = registerOutput<VirtualNetworkConfigurationResponse?>('virtualNetworkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VirtualNetworkConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    virtualNetworkConfiguration =
+        registerOutput<VirtualNetworkConfigurationResponse?>(
+          'virtualNetworkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            VirtualNetworkConfigurationResponse.fromMap,
+          ),
+        );
     zoneStatus = registerOutput<String>('zoneStatus');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPagesProjectsResultDeploymentConfigsPreviewKvNamespaces {
+class const GetPagesProjectsResultDeploymentConfigsPreviewKvNamespaces({
   /// ID of the KV namespace.
-  final pulumi.Input<String> namespaceId;
-
-  /// Creates a new [GetPagesProjectsResultDeploymentConfigsPreviewKvNamespaces].
-  /// [namespaceId] ID of the KV namespace.
-  const GetPagesProjectsResultDeploymentConfigsPreviewKvNamespaces({
-    required this.namespaceId,
-  });
-
+  required final pulumi.Input<String> namespaceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'namespaceId': namespaceId,
-    };
+    return <String, dynamic>{'namespaceId': namespaceId};
   }
 
-  factory GetPagesProjectsResultDeploymentConfigsPreviewKvNamespaces.fromMap(Map<String, dynamic> map) {
-    return GetPagesProjectsResultDeploymentConfigsPreviewKvNamespaces(
-      namespaceId: pulumi.Input.fromValue(map['namespaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      namespaceId: pulumi.decodeInput(map['namespaceId'], pulumi.decodeString),
     );
   }
 }

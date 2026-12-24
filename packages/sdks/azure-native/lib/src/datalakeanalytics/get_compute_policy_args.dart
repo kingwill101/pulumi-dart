@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getComputePolicy.
 /// {@endtemplate}
 /// {@macro pulumi_datalakeanalytics_get_compute_policy_args_doc}
-class GetComputePolicyArgs {
+class const GetComputePolicyArgs({
   /// The name of the Data Lake Analytics account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the compute policy to retrieve.
-  final pulumi.Input<String> computePolicyName;
+  required final pulumi.Input<String> computePolicyName,
+
   /// The name of the Azure resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetComputePolicyArgs].
-  /// [accountName] The name of the Data Lake Analytics account.
-  /// [computePolicyName] The name of the compute policy to retrieve.
-  /// [resourceGroupName] The name of the Azure resource group.
-  const GetComputePolicyArgs({
-    required this.accountName,
-    required this.computePolicyName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,17 @@ class GetComputePolicyArgs {
     };
   }
 
-  factory GetComputePolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetComputePolicyArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      computePolicyName: pulumi.Input.fromValue(map['computePolicyName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      computePolicyName: pulumi.decodeInput(
+        map['computePolicyName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

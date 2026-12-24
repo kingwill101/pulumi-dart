@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DirectoryConfigCertificateBasedAuthProperties {
+class const DirectoryConfigCertificateBasedAuthProperties({
   /// ARN of the AWS Certificate Manager Private CA resource.
-  final pulumi.Input<String?>? certificateAuthorityArn;
+  final pulumi.Input<String?>? certificateAuthorityArn,
+
   /// Status of the certificate-based authentication properties. Valid values - ["DISABLED", "ENABLED", "ENABLED_NO_DIRECTORY_LOGIN_FALLBACK"].
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [DirectoryConfigCertificateBasedAuthProperties].
-  /// [certificateAuthorityArn] ARN of the AWS Certificate Manager Private CA resource.
-  /// [status] Status of the certificate-based authentication properties. Valid values - ["DISABLED", "ENABLED", "ENABLED_NO_DIRECTORY_LOGIN_FALLBACK"].
-  const DirectoryConfigCertificateBasedAuthProperties({
-    this.certificateAuthorityArn,
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateAuthorityArn': ?certificateAuthorityArn,
@@ -23,10 +16,13 @@ class DirectoryConfigCertificateBasedAuthProperties {
     };
   }
 
-  factory DirectoryConfigCertificateBasedAuthProperties.fromMap(Map<String, dynamic> map) {
-    return DirectoryConfigCertificateBasedAuthProperties(
-      certificateAuthorityArn: (() { final guardedValue = map['certificateAuthorityArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateAuthorityArn: pulumi.decodeOptionalInput(
+        map['certificateAuthorityArn'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

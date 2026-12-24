@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigMonitoring {
+class const FeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigMonitoring({
   /// Specifies the list of backends Policy Controller will export to. An empty list would effectively disable metrics export.
   /// Each value may be one of: `MONITORING_BACKEND_UNSPECIFIED`, `PROMETHEUS`, `CLOUD_MONITORING`.
-  final pulumi.Input<List<String>?>? backends;
-
-  /// Creates a new [FeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigMonitoring].
-  /// [backends] Specifies the list of backends Policy Controller will export to. An empty list would effectively disable metrics export.
-  const FeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigMonitoring({
-    this.backends,
-  });
-
+  final pulumi.Input<List<String>?>? backends,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'backends': ?backends,
-    };
+    return <String, dynamic>{'backends': ?backends};
   }
 
-  factory FeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigMonitoring.fromMap(Map<String, dynamic> map) {
-    return FeatureFleetDefaultMemberConfigPolicycontrollerPolicyControllerHubConfigMonitoring(
-      backends: (() { final guardedValue = map['backends']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backends: pulumi.decodeOptionalInput(
+        map['backends'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

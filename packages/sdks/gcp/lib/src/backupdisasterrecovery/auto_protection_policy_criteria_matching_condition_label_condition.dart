@@ -2,32 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutoProtectionPolicyCriteriaMatchingConditionLabelCondition {
+class const AutoProtectionPolicyCriteriaMatchingConditionLabelCondition({
   /// The key of the label to match.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// The values of the label to match. A resource matches the condition if its label
   /// value is equal to any of the listed values. Currently, only one value is supported.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [AutoProtectionPolicyCriteriaMatchingConditionLabelCondition].
-  /// [key] The key of the label to match.
-  /// [values] The values of the label to match. A resource matches the condition if its label
-  const AutoProtectionPolicyCriteriaMatchingConditionLabelCondition({
-    required this.key,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': key,
-      'values': values,
-    };
+    return <String, dynamic>{'key': key, 'values': values};
   }
 
-  factory AutoProtectionPolicyCriteriaMatchingConditionLabelCondition.fromMap(Map<String, dynamic> map) {
-    return AutoProtectionPolicyCriteriaMatchingConditionLabelCondition(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

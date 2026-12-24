@@ -6,16 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class JobTargetResponse {
   /// The target database name.
   final pulumi.Input<String?>? databaseName;
+
   /// The target elastic pool name.
   final pulumi.Input<String?>? elasticPoolName;
+
   /// Whether the target is included or excluded from the group.
   final pulumi.Input<String?>? membershipType;
+
   /// The resource ID of the credential that is used during job execution to connect to the target and determine the list of databases inside the target.
   final pulumi.Input<String?>? refreshCredential;
+
   /// The target server name.
   final pulumi.Input<String?>? serverName;
+
   /// The target shard map.
   final pulumi.Input<String?>? shardMapName;
+
   /// The target type.
   final pulumi.Input<String> type;
 
@@ -27,7 +33,7 @@ class JobTargetResponse {
   /// [serverName] The target server name.
   /// [shardMapName] The target shard map.
   /// [type] The target type.
-  JobTargetResponse({
+  new({
     this.databaseName,
     this.elasticPoolName,
     pulumi.Input<String?>? membershipType,
@@ -49,15 +55,33 @@ class JobTargetResponse {
     };
   }
 
-  factory JobTargetResponse.fromMap(Map<String, dynamic> map) {
-    return JobTargetResponse(
-      databaseName: (() { final guardedValue = map['databaseName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      elasticPoolName: (() { final guardedValue = map['elasticPoolName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      membershipType: (() { final guardedValue = map['membershipType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      refreshCredential: (() { final guardedValue = map['refreshCredential']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverName: (() { final guardedValue = map['serverName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      shardMapName: (() { final guardedValue = map['shardMapName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeOptionalInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      elasticPoolName: pulumi.decodeOptionalInput(
+        map['elasticPoolName'],
+        pulumi.decodeString,
+      ),
+      membershipType: pulumi.decodeOptionalInput(
+        map['membershipType'],
+        pulumi.decodeString,
+      ),
+      refreshCredential: pulumi.decodeOptionalInput(
+        map['refreshCredential'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeOptionalInput(
+        map['serverName'],
+        pulumi.decodeString,
+      ),
+      shardMapName: pulumi.decodeOptionalInput(
+        map['shardMapName'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

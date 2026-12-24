@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpngateway_args.dart';
 import 'vpngateway_params.dart';
 import 'vpngateway_state.dart';
@@ -948,6 +949,7 @@ import 'vpngateway_state.dart';
 class VPNGateway extends pulumi.CustomResource {
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -955,10 +957,13 @@ class VPNGateway extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource.
   late final pulumi.Output<String?> description;
+
   /// The unique identifier for the resource.
   late final pulumi.Output<int> gatewayId;
+
   /// Name of the resource. Provided by the client when the resource is
   /// created. The name must be 1-63 characters long, and comply with
   /// RFC1035.  Specifically, the name must be 1-63 characters long and
@@ -967,16 +972,21 @@ class VPNGateway extends pulumi.CustomResource {
   /// characters must be a dash, lowercase letter, or digit, except the last
   /// character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// The network this VPN gateway is accepting traffic for.
   late final pulumi.Output<String> network;
+
   /// Additional params passed with the request, but not persisted as part of resource payload
   /// Structure is documented below.
   late final pulumi.Output<VPNGatewayParams?> params;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The region this gateway should sit in.
   late final pulumi.Output<String> region;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
 
@@ -989,18 +999,22 @@ class VPNGateway extends pulumi.CustomResource {
     VPNGatewayArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/vPNGateway:VPNGateway',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:compute/vPNGateway:VPNGateway',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     gatewayId = registerOutput<int>('gatewayId');
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
-    params = registerOutput<VPNGatewayParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VPNGatewayParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<VPNGatewayParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VPNGatewayParams.fromMap),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
@@ -1025,18 +1039,22 @@ class VPNGateway extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/vPNGateway:VPNGateway',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/vPNGateway:VPNGateway',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     gatewayId = registerOutput<int>('gatewayId');
     this.name = registerOutput<String>('name');
     network = registerOutput<String>('network');
-    params = registerOutput<VPNGatewayParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VPNGatewayParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<VPNGatewayParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VPNGatewayParams.fromMap),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
@@ -1055,9 +1073,13 @@ class VPNGateway extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     gatewayId = registerOutput<int>('gatewayId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     network = registerOutput<String>('network');
-    params = registerOutput<VPNGatewayParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VPNGatewayParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<VPNGatewayParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, VPNGatewayParams.fromMap),
+    );
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');

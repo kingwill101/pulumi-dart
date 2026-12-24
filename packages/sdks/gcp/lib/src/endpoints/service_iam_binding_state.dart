@@ -1,13 +1,16 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_iam_binding_condition.dart';
 
 /// Input properties used for looking up and filtering ServiceIamBinding resources.
-class ServiceIamBindingState {
-  final pulumi.Input<ServiceIamBindingCondition?>? condition;
+class const ServiceIamBindingState({
+  final pulumi.Input<ServiceIamBindingCondition?>? condition,
+
   /// (Computed) The etag of the IAM policy.
-  final pulumi.Input<String?>? etag;
+  final pulumi.Input<String?>? etag,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -20,31 +23,23 @@ class ServiceIamBindingState {
   /// * **projectEditor:projectid**: Editors of the given project. For example, "projectEditor:my-example-project"
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **Federated identities**: One or more federated identities in a workload or workforce identity pool, workload running on GKE, etc. Refer to the [Principal identifiers documentation](https://cloud.google.com/iam/docs/principal-identifiers#allow) for examples of targets and valid configuration. For example, "principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/joe@example.com"
-  final pulumi.Input<List<String>?>? members;
+  final pulumi.Input<List<String>?>? members,
+
   /// The role that should be applied. Only one
   /// `gcp.endpoints.ServiceIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String?>? role;
+  final pulumi.Input<String?>? role,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String?>? serviceName;
-
-  /// Creates a new [ServiceIamBindingState].
-  /// [condition] Optional.
-  /// [etag] (Computed) The etag of the IAM policy.
-  /// [members] Identities that will be granted the privilege in `role`.
-  /// [role] The role that should be applied. Only one
-  /// [serviceName] Used to find the parent resource to bind the IAM policy to
-  const ServiceIamBindingState({
-    this.condition,
-    this.etag,
-    this.members,
-    this.role,
-    this.serviceName,
-  });
-
+  final pulumi.Input<String?>? serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': ?pulumi.Input.mapOptionalInputValue<ServiceIamBindingCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            ServiceIamBindingCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'etag': ?etag,
       'members': ?members,
       'role': ?role,
@@ -52,13 +47,22 @@ class ServiceIamBindingState {
     };
   }
 
-  factory ServiceIamBindingState.fromMap(Map<String, dynamic> map) {
-    return ServiceIamBindingState(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ServiceIamBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      members: (() { final guardedValue = map['members']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceName: (() { final guardedValue = map['serviceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        ServiceIamBindingCondition.fromMap,
+      ),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      members: pulumi.decodeOptionalInput(
+        map['members'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
+      serviceName: pulumi.decodeOptionalInput(
+        map['serviceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

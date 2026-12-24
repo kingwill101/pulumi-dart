@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesInterfacePortOptions {
+class const DomainDevicesInterfacePortOptions({
   /// Sets whether the network port's traffic is isolated from others.
-  final pulumi.Input<String?>? isolated;
-
-  /// Creates a new [DomainDevicesInterfacePortOptions].
-  /// [isolated] Sets whether the network port's traffic is isolated from others.
-  const DomainDevicesInterfacePortOptions({
-    this.isolated,
-  });
-
+  final pulumi.Input<String?>? isolated,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'isolated': ?isolated,
-    };
+    return <String, dynamic>{'isolated': ?isolated};
   }
 
-  factory DomainDevicesInterfacePortOptions.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesInterfacePortOptions(
-      isolated: (() { final guardedValue = map['isolated']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      isolated: pulumi.decodeOptionalInput(
+        map['isolated'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,41 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getServerTrustCertificate.
-class GetServerTrustCertificateResult {
+class const GetServerTrustCertificateResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The certificate name
-  final String? certificateName;
+  final String? certificateName,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// The certificate public blob
-  final String? publicBlob;
+  final String? publicBlob,
+
   /// The certificate thumbprint
-  final String? thumbprint;
+  final String? thumbprint,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetServerTrustCertificateResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [certificateName] The certificate name
-  /// [id] Resource ID.
-  /// [name] Resource name.
-  /// [publicBlob] The certificate public blob
-  /// [thumbprint] The certificate thumbprint
-  /// [type] Resource type.
-  const GetServerTrustCertificateResult({
-    this.azureApiVersion,
-    this.certificateName,
-    this.id,
-    this.name,
-    this.publicBlob,
-    this.thumbprint,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -48,15 +37,21 @@ class GetServerTrustCertificateResult {
     };
   }
 
-  factory GetServerTrustCertificateResult.fromMap(Map<String, dynamic> map) {
-    return GetServerTrustCertificateResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      certificateName: (() { final guardedValue = map['certificateName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      publicBlob: (() { final guardedValue = map['publicBlob']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      thumbprint: (() { final guardedValue = map['thumbprint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      certificateName: pulumi.decodeOptional(
+        map['certificateName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      publicBlob: pulumi.decodeOptional(map['publicBlob'], pulumi.decodeString),
+      thumbprint: pulumi.decodeOptional(map['thumbprint'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

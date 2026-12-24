@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'email_identity_args.dart';
 import 'email_identity_dkim_signing_attributes.dart';
 import 'email_identity_state.dart';
@@ -504,24 +505,34 @@ import 'email_identity_state.dart';
 class EmailIdentity extends pulumi.CustomResource {
   /// ARN of the Email Identity.
   late final pulumi.Output<String> arn;
+
   /// Configuration set to use by default when sending from this identity. Any configuration set defined in the email sending request takes precedence.
   late final pulumi.Output<String?> configurationSetName;
+
   /// Configuration block for the DKIM authentication settings for an email domain identity. See `dkimSigningAttributes` Block below.
-  late final pulumi.Output<EmailIdentityDkimSigningAttributes> dkimSigningAttributes;
+  late final pulumi.Output<EmailIdentityDkimSigningAttributes>
+  dkimSigningAttributes;
+
   /// Email address or domain to verify.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> emailIdentity;
+
   /// Email identity type. Valid values: `EMAIL_ADDRESS`, `DOMAIN`.
   late final pulumi.Output<String> identityType;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Verification status of the identity. One of `PENDING`, `SUCCESS`, `FAILED`, `TEMPORARY_FAILURE`, and `NOT_STARTED`.
   late final pulumi.Output<String> verificationStatus;
+
   /// Whether the identity is verified.
   late final pulumi.Output<bool> verifiedForSendingStatus;
 
@@ -534,19 +545,37 @@ class EmailIdentity extends pulumi.CustomResource {
     EmailIdentityArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/emailIdentity:EmailIdentity',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sesv2/emailIdentity:EmailIdentity',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     configurationSetName = registerOutput<String?>('configurationSetName');
-    dkimSigningAttributes = registerOutput<EmailIdentityDkimSigningAttributes>('dkimSigningAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EmailIdentityDkimSigningAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dkimSigningAttributes = registerOutput<EmailIdentityDkimSigningAttributes>(
+      'dkimSigningAttributes',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EmailIdentityDkimSigningAttributes.fromMap,
+      ),
+    );
     emailIdentity = registerOutput<String>('emailIdentity');
     identityType = registerOutput<String>('identityType');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     verificationStatus = registerOutput<String>('verificationStatus');
     verifiedForSendingStatus = registerOutput<bool>('verifiedForSendingStatus');
   }
@@ -570,19 +599,37 @@ class EmailIdentity extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/emailIdentity:EmailIdentity',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sesv2/emailIdentity:EmailIdentity',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     configurationSetName = registerOutput<String?>('configurationSetName');
-    dkimSigningAttributes = registerOutput<EmailIdentityDkimSigningAttributes>('dkimSigningAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EmailIdentityDkimSigningAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dkimSigningAttributes = registerOutput<EmailIdentityDkimSigningAttributes>(
+      'dkimSigningAttributes',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EmailIdentityDkimSigningAttributes.fromMap,
+      ),
+    );
     emailIdentity = registerOutput<String>('emailIdentity');
     identityType = registerOutput<String>('identityType');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     verificationStatus = registerOutput<String>('verificationStatus');
     verifiedForSendingStatus = registerOutput<bool>('verifiedForSendingStatus');
   }
@@ -598,12 +645,30 @@ class EmailIdentity extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     configurationSetName = registerOutput<String?>('configurationSetName');
-    dkimSigningAttributes = registerOutput<EmailIdentityDkimSigningAttributes>('dkimSigningAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EmailIdentityDkimSigningAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dkimSigningAttributes = registerOutput<EmailIdentityDkimSigningAttributes>(
+      'dkimSigningAttributes',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EmailIdentityDkimSigningAttributes.fromMap,
+      ),
+    );
     emailIdentity = registerOutput<String>('emailIdentity');
     identityType = registerOutput<String>('identityType');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     verificationStatus = registerOutput<String>('verificationStatus');
     verifiedForSendingStatus = registerOutput<bool>('verifiedForSendingStatus');
   }

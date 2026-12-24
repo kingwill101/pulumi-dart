@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchUriFragment {
+class const RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchUriFragment({
   /// What AWS WAF should do if it fails to completely parse the JSON body. Valid values are `MATCH` (default) and `NO_MATCH`.
-  final pulumi.Input<String?>? fallbackBehavior;
-
-  /// Creates a new [RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchUriFragment].
-  /// [fallbackBehavior] What AWS WAF should do if it fails to completely parse the JSON body. Valid values are `MATCH` (default) and `NO_MATCH`.
-  const RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchUriFragment({
-    this.fallbackBehavior,
-  });
-
+  final pulumi.Input<String?>? fallbackBehavior,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fallbackBehavior': ?fallbackBehavior,
-    };
+    return <String, dynamic>{'fallbackBehavior': ?fallbackBehavior};
   }
 
-  factory RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchUriFragment.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleStatementRegexPatternSetReferenceStatementFieldToMatchUriFragment(
-      fallbackBehavior: (() { final guardedValue = map['fallbackBehavior']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fallbackBehavior: pulumi.decodeOptionalInput(
+        map['fallbackBehavior'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of backup management for the backed up item.
-enum BackupManagementType implements pulumi.PulumiEnum<String> {
+enum BackupManagementType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueInvalid("Invalid"),
   valueAzureIaasVM("AzureIaasVM"),
   valueMAB("MAB"),
@@ -12,16 +13,16 @@ enum BackupManagementType implements pulumi.PulumiEnum<String> {
   valueAzureWorkload("AzureWorkload"),
   valueDefaultBackup("DefaultBackup");
 
-  const BackupManagementType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BackupManagementType fromValue(String value) {
-    for (final item in BackupManagementType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BackupManagementType value: $value');
-  }
+  static BackupManagementType fromValue(String value) => switch (value) {
+    "Invalid" => .valueInvalid,
+    "AzureIaasVM" => .valueAzureIaasVM,
+    "MAB" => .valueMAB,
+    "DPM" => .valueDPM,
+    "AzureBackupServer" => .valueAzureBackupServer,
+    "AzureSql" => .valueAzureSql,
+    "AzureStorage" => .valueAzureStorage,
+    "AzureWorkload" => .valueAzureWorkload,
+    "DefaultBackup" => .valueDefaultBackup,
+    _ => throw ArgumentError('Unknown BackupManagementType value: $value'),
+  };
 }

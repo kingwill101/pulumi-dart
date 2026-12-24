@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Broker Resource Rule properties. This defines the objects that represent the actions or topics, such as - method.Connect, method.Publish, etc.
-class BrokerResourceRule {
+class const BrokerResourceRule({
   /// A list of client IDs that match the clients. The client IDs are case-sensitive and must match the client IDs provided by the clients during connection. This subfield may be set if the method is Connect.
-  final pulumi.Input<List<String>?>? clientIds;
+  final pulumi.Input<List<String>?>? clientIds,
+
   /// Give access for a Broker method (i.e., Connect, Subscribe, or Publish).
-  final pulumi.Input<dynamic> method;
+  required final pulumi.Input<dynamic> method,
+
   /// A list of topics or topic patterns that match the topics that the clients can publish or subscribe to. This subfield is required if the method is Publish or Subscribe.
-  final pulumi.Input<List<String>?>? topics;
-
-  /// Creates a new [BrokerResourceRule].
-  /// [clientIds] A list of client IDs that match the clients. The client IDs are case-sensitive and must match the client IDs provided by the clients during connection. This subfield may be set if the method is Connect.
-  /// [method] Give access for a Broker method (i.e., Connect, Subscribe, or Publish).
-  /// [topics] A list of topics or topic patterns that match the topics that the clients can publish or subscribe to. This subfield is required if the method is Publish or Subscribe.
-  const BrokerResourceRule({
-    this.clientIds,
-    required this.method,
-    this.topics,
-  });
-
+  final pulumi.Input<List<String>?>? topics,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientIds': ?clientIds,
@@ -29,11 +21,17 @@ class BrokerResourceRule {
     };
   }
 
-  factory BrokerResourceRule.fromMap(Map<String, dynamic> map) {
-    return BrokerResourceRule(
-      clientIds: (() { final guardedValue = map['clientIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      method: pulumi.Input.fromValue(map['method']),
-      topics: (() { final guardedValue = map['topics']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientIds: pulumi.decodeOptionalInput(
+        map['clientIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      method: pulumi.decodeInput(map['method'], (value) => value),
+      topics: pulumi.decodeOptionalInput(
+        map['topics'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

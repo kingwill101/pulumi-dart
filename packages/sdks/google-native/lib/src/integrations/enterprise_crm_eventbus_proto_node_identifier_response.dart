@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Represents a node identifier (type + id). Next highest id: 3
-class EnterpriseCrmEventbusProtoNodeIdentifierResponse {
+class const EnterpriseCrmEventbusProtoNodeIdentifierResponse({
   /// Configuration of the edge.
-  final pulumi.Input<String> elementIdentifier;
+  required final pulumi.Input<String> elementIdentifier,
+
   /// Destination node where the edge ends. It can only be a task config.
-  final pulumi.Input<String> elementType;
-
-  /// Creates a new [EnterpriseCrmEventbusProtoNodeIdentifierResponse].
-  /// [elementIdentifier] Configuration of the edge.
-  /// [elementType] Destination node where the edge ends. It can only be a task config.
-  const EnterpriseCrmEventbusProtoNodeIdentifierResponse({
-    required this.elementIdentifier,
-    required this.elementType,
-  });
-
+  required final pulumi.Input<String> elementType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'elementIdentifier': elementIdentifier,
@@ -24,10 +17,13 @@ class EnterpriseCrmEventbusProtoNodeIdentifierResponse {
     };
   }
 
-  factory EnterpriseCrmEventbusProtoNodeIdentifierResponse.fromMap(Map<String, dynamic> map) {
-    return EnterpriseCrmEventbusProtoNodeIdentifierResponse(
-      elementIdentifier: pulumi.Input.fromValue(map['elementIdentifier'] as String),
-      elementType: pulumi.Input.fromValue(map['elementType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      elementIdentifier: pulumi.decodeInput(
+        map['elementIdentifier'],
+        pulumi.decodeString,
+      ),
+      elementType: pulumi.decodeInput(map['elementType'], pulumi.decodeString),
     );
   }
 }

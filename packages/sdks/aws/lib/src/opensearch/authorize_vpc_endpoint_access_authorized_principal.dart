@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AuthorizeVpcEndpointAccessAuthorizedPrincipal {
+class const AuthorizeVpcEndpointAccessAuthorizedPrincipal({
   /// IAM principal that is allowed to access to the domain.
-  final pulumi.Input<String> principal;
+  required final pulumi.Input<String> principal,
+
   /// Type of principal.
-  final pulumi.Input<String> principalType;
-
-  /// Creates a new [AuthorizeVpcEndpointAccessAuthorizedPrincipal].
-  /// [principal] IAM principal that is allowed to access to the domain.
-  /// [principalType] Type of principal.
-  const AuthorizeVpcEndpointAccessAuthorizedPrincipal({
-    required this.principal,
-    required this.principalType,
-  });
-
+  required final pulumi.Input<String> principalType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principal': principal,
@@ -23,10 +16,13 @@ class AuthorizeVpcEndpointAccessAuthorizedPrincipal {
     };
   }
 
-  factory AuthorizeVpcEndpointAccessAuthorizedPrincipal.fromMap(Map<String, dynamic> map) {
-    return AuthorizeVpcEndpointAccessAuthorizedPrincipal(
-      principal: pulumi.Input.fromValue(map['principal'] as String),
-      principalType: pulumi.Input.fromValue(map['principalType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principal: pulumi.decodeInput(map['principal'], pulumi.decodeString),
+      principalType: pulumi.decodeInput(
+        map['principalType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

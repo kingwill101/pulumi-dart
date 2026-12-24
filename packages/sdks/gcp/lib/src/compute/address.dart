@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'address_args.dart';
 import 'address_state.dart';
 
@@ -957,15 +958,19 @@ class Address extends pulumi.CustomResource {
   /// The IP address must be inside the specified subnetwork,
   /// if any. Set by the API if undefined.
   late final pulumi.Output<String> address;
+
   /// The unique numeric identifier for the resource. This identifier is defined by the server.
   late final pulumi.Output<String> addressId;
+
   /// The type of address to reserve.
   /// Note: if you set this argument's value as `INTERNAL` you need to leave the `networkTier` argument unset in that resource block.
   /// Default value is `EXTERNAL`.
   /// Possible values are: `INTERNAL`, `EXTERNAL`.
   late final pulumi.Output<String?> addressType;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -973,10 +978,13 @@ class Address extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource.
   late final pulumi.Output<String?> description;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Reference to the source of external IPv4/IPv6 addresses, like a PublicDelegatedPrefix(PDP) for BYOIP.
   /// If an IPv4 PDP is used, the PDP must support enhanced IPv4 allocations.
   /// If an IPv6 PDP is used, the PDP must be in EXTERNAL_IPV6_FORWARDING_RULE_CREATION mode.
@@ -987,22 +995,27 @@ class Address extends pulumi.CustomResource {
   /// * `projects/{{projectId}}/regions/region/publicDelegatedPrefixes/{{pdp-name}}`
   /// * `regions/{{region}}/publicDelegatedPrefixes/{{pdp-name}}`
   late final pulumi.Output<String?> ipCollection;
+
   /// The IP Version that will be used by this address. The default value is `IPV4`.
   /// Possible values are: `IPV4`, `IPV6`.
   late final pulumi.Output<String?> ipVersion;
+
   /// The endpoint type of this address, which should be VM or NETLB. This is
   /// used for deciding which type of endpoint this address can be used after
   /// the external IPv6 address reservation.
   /// Possible values are: `VM`, `NETLB`.
   late final pulumi.Output<String?> ipv6EndpointType;
+
   /// The fingerprint used for optimistic locking of this resource.  Used
   /// internally during updates.
   late final pulumi.Output<String> labelFingerprint;
+
   /// Labels to apply to this address.  A list of key-&gt;value pairs.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Name of the resource. The name must be 1-63 characters long, and
   /// comply with RFC1035. Specifically, the name must be 1-63 characters
   /// long and match the regular expression `a-z?`
@@ -1010,23 +1023,29 @@ class Address extends pulumi.CustomResource {
   /// following characters must be a dash, lowercase letter, or digit,
   /// except the last character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// The URL of the network in which to reserve the address. This field
   /// can only be used with INTERNAL type with the VPC_PEERING and
   /// IPSEC_INTERCONNECT purposes.
   late final pulumi.Output<String?> network;
+
   /// The networking tier used for configuring this address. If this field is not
   /// specified, it is assumed to be PREMIUM.
   /// This argument should not be used when configuring Internal addresses, because [network tier cannot be set for internal traffic; it's always Premium](https://cloud.google.com/network-tiers/docs/overview).
   /// Possible values are: `PREMIUM`, `STANDARD`.
   late final pulumi.Output<String> networkTier;
+
   /// The prefix length if the resource represents an IP range.
   late final pulumi.Output<int> prefixLength;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The purpose of this resource, which can be one of the following values.
   /// * GCE_ENDPOINT for addresses that are used by VM instances, alias IP
   /// ranges, load balancers, and similar resources.
@@ -1044,17 +1063,21 @@ class Address extends pulumi.CustomResource {
   /// VM and internal load balancer.
   /// This should only be set when using an Internal address.
   late final pulumi.Output<String> purpose;
+
   /// The Region in which the created address should reside.
   /// If it is not provided, the provider region is used.
   late final pulumi.Output<String> region;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// The URL of the subnetwork in which to reserve the address. If an IP
   /// address is specified, it must be within the subnetwork's IP range.
   /// This field can only be used with INTERNAL type with
   /// GCE_ENDPOINT/DNS_RESOLVER purposes, or with EXTERNAL type IPv6 addresses
   /// when `ipv6EndpointType` is `VM` or `NETLB`.
   late final pulumi.Output<String> subnetwork;
+
   /// The URLs of the resources that are using this address.
   late final pulumi.Output<List<String>> users;
 
@@ -1067,35 +1090,61 @@ class Address extends pulumi.CustomResource {
     AddressArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/address:Address',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:compute/address:Address',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     address = registerOutput<String>('address');
     addressId = registerOutput<String>('addressId');
     addressType = registerOutput<String?>('addressType');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     ipCollection = registerOutput<String?>('ipCollection');
     ipVersion = registerOutput<String?>('ipVersion');
     ipv6EndpointType = registerOutput<String?>('ipv6EndpointType');
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
     networkTier = registerOutput<String>('networkTier');
     prefixLength = registerOutput<int>('prefixLength');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     purpose = registerOutput<String>('purpose');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
     subnetwork = registerOutput<String>('subnetwork');
-    users = registerOutput<List<String>>('users', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    users = registerOutput<List<String>>(
+      'users',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Address] resource's state with the given [name] and [id].
@@ -1117,34 +1166,60 @@ class Address extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/address:Address',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/address:Address',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     address = registerOutput<String>('address');
     addressId = registerOutput<String>('addressId');
     addressType = registerOutput<String?>('addressType');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     ipCollection = registerOutput<String?>('ipCollection');
     ipVersion = registerOutput<String?>('ipVersion');
     ipv6EndpointType = registerOutput<String?>('ipv6EndpointType');
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
     networkTier = registerOutput<String>('networkTier');
     prefixLength = registerOutput<int>('prefixLength');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     purpose = registerOutput<String>('purpose');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
     subnetwork = registerOutput<String>('subnetwork');
-    users = registerOutput<List<String>>('users', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    users = registerOutput<List<String>>(
+      'users',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Address] resource.
@@ -1154,7 +1229,7 @@ class Address extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     address = registerOutput<String>('address');
@@ -1163,22 +1238,48 @@ class Address extends pulumi.CustomResource {
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     ipCollection = registerOutput<String?>('ipCollection');
     ipVersion = registerOutput<String?>('ipVersion');
     ipv6EndpointType = registerOutput<String?>('ipv6EndpointType');
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
     networkTier = registerOutput<String>('networkTier');
     prefixLength = registerOutput<int>('prefixLength');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     purpose = registerOutput<String>('purpose');
     region = registerOutput<String>('region');
     selfLink = registerOutput<String>('selfLink');
     subnetwork = registerOutput<String>('subnetwork');
-    users = registerOutput<List<String>>('users', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    users = registerOutput<List<String>>(
+      'users',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

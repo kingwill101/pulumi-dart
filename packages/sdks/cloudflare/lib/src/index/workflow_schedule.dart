@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkflowSchedule {
-  final pulumi.Input<String> cron;
-
-  /// Creates a new [WorkflowSchedule].
-  /// [cron] Required.
-  const WorkflowSchedule({
-    required this.cron,
-  });
-
+class const WorkflowSchedule({required final pulumi.Input<String> cron}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cron': cron,
-    };
+    return <String, dynamic>{'cron': cron};
   }
 
-  factory WorkflowSchedule.fromMap(Map<String, dynamic> map) {
-    return WorkflowSchedule(
-      cron: pulumi.Input.fromValue(map['cron'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(cron: pulumi.decodeInput(map['cron'], pulumi.decodeString));
   }
 }

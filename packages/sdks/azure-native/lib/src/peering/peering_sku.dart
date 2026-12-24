@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The SKU that defines the tier and kind of the peering.
-class PeeringSku {
+class const PeeringSku({
   /// The name of the peering SKU.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [PeeringSku].
-  /// [name] The name of the peering SKU.
-  const PeeringSku({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory PeeringSku.fromMap(Map<String, dynamic> map) {
-    return PeeringSku(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCoreNetworkNetworkFunctionGroupSegment {
+class const GetCoreNetworkNetworkFunctionGroupSegment({
   /// List of segments associated with the `send-to` action.
-  final pulumi.Input<List<String>> sendTos;
+  required final pulumi.Input<List<String>> sendTos,
+
   /// List of segments associated with the `send-via` action.
-  final pulumi.Input<List<String>> sendVias;
-
-  /// Creates a new [GetCoreNetworkNetworkFunctionGroupSegment].
-  /// [sendTos] List of segments associated with the `send-to` action.
-  /// [sendVias] List of segments associated with the `send-via` action.
-  const GetCoreNetworkNetworkFunctionGroupSegment({
-    required this.sendTos,
-    required this.sendVias,
-  });
-
+  required final pulumi.Input<List<String>> sendVias,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'sendTos': sendTos,
-      'sendVias': sendVias,
-    };
+    return <String, dynamic>{'sendTos': sendTos, 'sendVias': sendVias};
   }
 
-  factory GetCoreNetworkNetworkFunctionGroupSegment.fromMap(Map<String, dynamic> map) {
-    return GetCoreNetworkNetworkFunctionGroupSegment(
-      sendTos: pulumi.Input.fromValue((map['sendTos'] as List).cast<String>()),
-      sendVias: pulumi.Input.fromValue((map['sendVias'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sendTos: pulumi.decodeInput(
+        map['sendTos'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sendVias: pulumi.decodeInput(
+        map['sendVias'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

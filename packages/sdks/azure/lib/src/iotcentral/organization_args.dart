@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Organization.
 /// {@endtemplate}
 /// {@macro pulumi_iotcentral_organization_organization_args_doc}
-class OrganizationArgs {
+class const OrganizationArgs({
   /// Custom `displayName` for the organization.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// The application `id`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> iotcentralApplicationId;
+  required final pulumi.Input<String> iotcentralApplicationId,
+
   /// The ID of the organization. Changing this forces a new resource to be created.
-  final pulumi.Input<String> organizationId;
+  required final pulumi.Input<String> organizationId,
+
   /// The `organizationId` of the parent organization. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? parentOrganizationId;
-
-  /// Creates a new [OrganizationArgs].
-  /// [displayName] Custom `displayName` for the organization.
-  /// [iotcentralApplicationId] The application `id`. Changing this forces a new resource to be created.
-  /// [organizationId] The ID of the organization. Changing this forces a new resource to be created.
-  /// [parentOrganizationId] The `organizationId` of the parent organization. Changing this forces a new resource to be created.
-  const OrganizationArgs({
-    required this.displayName,
-    required this.iotcentralApplicationId,
-    required this.organizationId,
-    this.parentOrganizationId,
-  });
-
+  final pulumi.Input<String?>? parentOrganizationId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'displayName': displayName,
@@ -37,12 +28,21 @@ class OrganizationArgs {
     };
   }
 
-  factory OrganizationArgs.fromMap(Map<String, dynamic> map) {
-    return OrganizationArgs(
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      iotcentralApplicationId: pulumi.Input.fromValue(map['iotcentralApplicationId'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      parentOrganizationId: (() { final guardedValue = map['parentOrganizationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      iotcentralApplicationId: pulumi.decodeInput(
+        map['iotcentralApplicationId'],
+        pulumi.decodeString,
+      ),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      parentOrganizationId: pulumi.decodeOptionalInput(
+        map['parentOrganizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

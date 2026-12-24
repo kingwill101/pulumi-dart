@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The detailed info for a custom job executor.
-class GoogleCloudAiplatformV1PipelineTaskExecutorDetailCustomJobDetailResponse {
+class const GoogleCloudAiplatformV1PipelineTaskExecutorDetailCustomJobDetailResponse({
   /// The names of the previously failed CustomJob. The list includes the all attempts in chronological order.
-  final pulumi.Input<List<String>> failedJobs;
+  required final pulumi.Input<List<String>> failedJobs,
+
   /// The name of the CustomJob.
-  final pulumi.Input<String> job;
-
-  /// Creates a new [GoogleCloudAiplatformV1PipelineTaskExecutorDetailCustomJobDetailResponse].
-  /// [failedJobs] The names of the previously failed CustomJob. The list includes the all attempts in chronological order.
-  /// [job] The name of the CustomJob.
-  const GoogleCloudAiplatformV1PipelineTaskExecutorDetailCustomJobDetailResponse({
-    required this.failedJobs,
-    required this.job,
-  });
-
+  required final pulumi.Input<String> job,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'failedJobs': failedJobs,
-      'job': job,
-    };
+    return <String, dynamic>{'failedJobs': failedJobs, 'job': job};
   }
 
-  factory GoogleCloudAiplatformV1PipelineTaskExecutorDetailCustomJobDetailResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1PipelineTaskExecutorDetailCustomJobDetailResponse(
-      failedJobs: pulumi.Input.fromValue((map['failedJobs'] as List).cast<String>()),
-      job: pulumi.Input.fromValue(map['job'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      failedJobs: pulumi.decodeInput(
+        map['failedJobs'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      job: pulumi.decodeInput(map['job'], pulumi.decodeString),
     );
   }
 }

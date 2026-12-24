@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionInstanceTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_region_instance_template_args_doc}
-class GetRegionInstanceTemplateArgs {
-  final pulumi.Input<String> instanceTemplate;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-  final pulumi.Input<String?>? view;
-
-  /// Creates a new [GetRegionInstanceTemplateArgs].
-  /// [instanceTemplate] Required.
-  /// [project] Optional.
-  /// [region] Required.
-  /// [view] Optional.
-  const GetRegionInstanceTemplateArgs({
-    required this.instanceTemplate,
-    this.project,
-    required this.region,
-    this.view,
-  });
-
+class const GetRegionInstanceTemplateArgs({
+  required final pulumi.Input<String> instanceTemplate,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+  final pulumi.Input<String?>? view,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceTemplate': instanceTemplate,
@@ -33,12 +21,15 @@ class GetRegionInstanceTemplateArgs {
     };
   }
 
-  factory GetRegionInstanceTemplateArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionInstanceTemplateArgs(
-      instanceTemplate: pulumi.Input.fromValue(map['instanceTemplate'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      view: (() { final guardedValue = map['view']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceTemplate: pulumi.decodeInput(
+        map['instanceTemplate'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      view: pulumi.decodeOptionalInput(map['view'], pulumi.decodeString),
     );
   }
 }

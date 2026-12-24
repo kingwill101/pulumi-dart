@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'signing_certificate_args.dart';
 import 'signing_certificate_state.dart';
 
@@ -293,10 +294,13 @@ import 'signing_certificate_state.dart';
 class SigningCertificate extends pulumi.CustomResource {
   /// The contents of the signing certificate in PEM-encoded format.
   late final pulumi.Output<String> certificateBody;
+
   /// The ID for the signing certificate.
   late final pulumi.Output<String> certificateId;
+
   /// The status you want to assign to the certificate. `Active` means that the certificate can be used for programmatic calls to Amazon Web Services `Inactive` means that the certificate cannot be used.
   late final pulumi.Output<String?> status;
+
   /// The name of the user the signing certificate is for.
   late final pulumi.Output<String> userName;
 
@@ -309,11 +313,11 @@ class SigningCertificate extends pulumi.CustomResource {
     SigningCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/signingCertificate:SigningCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:iam/signingCertificate:SigningCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     certificateBody = registerOutput<String>('certificateBody');
     certificateId = registerOutput<String>('certificateId');
     status = registerOutput<String?>('status');
@@ -339,11 +343,11 @@ class SigningCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:iam/signingCertificate:SigningCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:iam/signingCertificate:SigningCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     certificateBody = registerOutput<String>('certificateBody');
     certificateId = registerOutput<String>('certificateId');
     status = registerOutput<String?>('status');

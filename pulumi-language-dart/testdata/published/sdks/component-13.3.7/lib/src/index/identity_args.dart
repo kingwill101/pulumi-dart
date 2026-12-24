@@ -7,24 +7,18 @@ import 'component_callable.dart';
 /// Arguments for identity.
 /// {@endtemplate}
 /// {@macro pulumi_index_identity_args_doc}
-class IdentityArgs {
-  final pulumi.Input<ComponentCallable> self;
-
-  /// Creates a new [IdentityArgs].
-  /// [self] Required.
-  const IdentityArgs({
-    required this.self,
-  });
-
+class const IdentityArgs({
+  required final pulumi.Input<ComponentCallable> self,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       '__self__': self,
     };
   }
 
-  factory IdentityArgs.fromMap(Map<String, dynamic> map) {
-    return IdentityArgs(
-      self: pulumi.Input.fromValue(map['__self__'] as ComponentCallable),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      self: pulumi.decodeInput(map['__self__'], (value) => value as ComponentCallable),
     );
   }
 }

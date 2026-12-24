@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_route_args.dart';
 import 'network_route_state.dart';
 
@@ -176,8 +177,10 @@ import 'network_route_state.dart';
 class NetworkRoute extends pulumi.CustomResource {
   /// Destination network or host of this route. Must be a subnet of the ipRange of the Network. Must not overlap with an existing ipRange in any subnets or with any destinations in other routes or with the first ip of the networks ipRange or with 172.31.1.1.
   late final pulumi.Output<String> destination;
+
   /// Gateway for the route. Cannot be the first ip of the networks ipRange and also cannot be 172.31.1.1 as this IP is being used as a gateway for the public network interface of servers.
   late final pulumi.Output<String> gateway;
+
   /// ID of the Network the route should be added to.
   late final pulumi.Output<int> networkId;
 
@@ -190,11 +193,11 @@ class NetworkRoute extends pulumi.CustomResource {
     NetworkRouteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/networkRoute:NetworkRoute',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
-        ) {
+         'hcloud:index/networkRoute:NetworkRoute',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '1.45.0').merge(options),
+       ) {
     destination = registerOutput<String>('destination');
     gateway = registerOutput<String>('gateway');
     networkId = registerOutput<int>('networkId');
@@ -219,11 +222,11 @@ class NetworkRoute extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'hcloud:index/networkRoute:NetworkRoute',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'hcloud:index/networkRoute:NetworkRoute',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     destination = registerOutput<String>('destination');
     gateway = registerOutput<String>('gateway');
     networkId = registerOutput<int>('networkId');

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configure pairing input properties.
-class CreateProtectionContainerMappingInputProperties {
+class const CreateProtectionContainerMappingInputProperties({
   /// Applicable policy.
-  final pulumi.Input<String?>? policyId;
+  final pulumi.Input<String?>? policyId,
+
   /// Provider specific input for pairing.
-  final pulumi.Input<dynamic>? providerSpecificInput;
+  final pulumi.Input<dynamic>? providerSpecificInput,
+
   /// The target unique protection container name.
-  final pulumi.Input<String?>? targetProtectionContainerId;
-
-  /// Creates a new [CreateProtectionContainerMappingInputProperties].
-  /// [policyId] Applicable policy.
-  /// [providerSpecificInput] Provider specific input for pairing.
-  /// [targetProtectionContainerId] The target unique protection container name.
-  const CreateProtectionContainerMappingInputProperties({
-    this.policyId,
-    this.providerSpecificInput,
-    this.targetProtectionContainerId,
-  });
-
+  final pulumi.Input<String?>? targetProtectionContainerId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyId': ?policyId,
@@ -29,11 +21,20 @@ class CreateProtectionContainerMappingInputProperties {
     };
   }
 
-  factory CreateProtectionContainerMappingInputProperties.fromMap(Map<String, dynamic> map) {
-    return CreateProtectionContainerMappingInputProperties(
-      policyId: (() { final guardedValue = map['policyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      providerSpecificInput: (() { final guardedValue = map['providerSpecificInput']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      targetProtectionContainerId: (() { final guardedValue = map['targetProtectionContainerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyId: pulumi.decodeOptionalInput(
+        map['policyId'],
+        pulumi.decodeString,
+      ),
+      providerSpecificInput: pulumi.decodeOptionalInput(
+        map['providerSpecificInput'],
+        (value) => value,
+      ),
+      targetProtectionContainerId: pulumi.decodeOptionalInput(
+        map['targetProtectionContainerId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

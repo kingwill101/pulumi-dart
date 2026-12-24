@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustAccessCustomPage.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_access_custom_page_get_zero_trust_access_custom_page_args_doc}
-class GetZeroTrustAccessCustomPageArgs {
+class const GetZeroTrustAccessCustomPageArgs({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// UUID.
-  final pulumi.Input<String> customPageId;
-
-  /// Creates a new [GetZeroTrustAccessCustomPageArgs].
-  /// [accountId] Identifier.
-  /// [customPageId] UUID.
-  const GetZeroTrustAccessCustomPageArgs({
-    this.accountId,
-    required this.customPageId,
-  });
-
+  required final pulumi.Input<String> customPageId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -27,10 +20,16 @@ class GetZeroTrustAccessCustomPageArgs {
     };
   }
 
-  factory GetZeroTrustAccessCustomPageArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessCustomPageArgs(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      customPageId: pulumi.Input.fromValue(map['customPageId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      customPageId: pulumi.decodeInput(
+        map['customPageId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

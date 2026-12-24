@@ -1,45 +1,49 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_backup_plan_associations_association.dart';
 
 /// Result data returned by getBackupPlanAssociations.
-class GetBackupPlanAssociationsResult {
+class const GetBackupPlanAssociationsResult({
   /// A list of the backup plan associations found.
-  final List<GetBackupPlanAssociationsAssociation>? associations;
+  final List<GetBackupPlanAssociationsAssociation>? associations,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? location;
+  final String? id,
+  final String? location,
+
   /// The ID of the project in which the resource belongs.
-  final String? project;
-
-  /// Creates a new [GetBackupPlanAssociationsResult].
-  /// [associations] A list of the backup plan associations found.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [location] Optional.
-  /// [project] The ID of the project in which the resource belongs.
-  const GetBackupPlanAssociationsResult({
-    this.associations,
-    this.id,
-    this.location,
-    this.project,
-  });
-
+  final String? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'associations': ?(() { final guardedValue = associations; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetBackupPlanAssociationsAssociation, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'associations': ?switch (associations) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetBackupPlanAssociationsAssociation,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'location': ?location,
       'project': ?project,
     };
   }
 
-  factory GetBackupPlanAssociationsResult.fromMap(Map<String, dynamic> map) {
-    return GetBackupPlanAssociationsResult(
-      associations: (() { final guardedValue = map['associations']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetBackupPlanAssociationsAssociation>(guardedValue, (value) => GetBackupPlanAssociationsAssociation.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      associations: pulumi.decodeOptional(
+        map['associations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetBackupPlanAssociationsAssociation.fromMap,
+        ),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptional(map['project'], pulumi.decodeString),
     );
   }
 }

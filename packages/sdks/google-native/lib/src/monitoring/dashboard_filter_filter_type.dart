@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The specified filter type
-enum DashboardFilterFilterType implements pulumi.PulumiEnum<String> {
+enum DashboardFilterFilterType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   filterTypeUnspecified("FILTER_TYPE_UNSPECIFIED"),
   resourceLabel("RESOURCE_LABEL"),
   metricLabel("METRIC_LABEL"),
@@ -9,16 +10,13 @@ enum DashboardFilterFilterType implements pulumi.PulumiEnum<String> {
   systemMetadataLabel("SYSTEM_METADATA_LABEL"),
   group("GROUP");
 
-  const DashboardFilterFilterType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DashboardFilterFilterType fromValue(String value) {
-    for (final item in DashboardFilterFilterType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DashboardFilterFilterType value: $value');
-  }
+  static DashboardFilterFilterType fromValue(String value) => switch (value) {
+    "FILTER_TYPE_UNSPECIFIED" => .filterTypeUnspecified,
+    "RESOURCE_LABEL" => .resourceLabel,
+    "METRIC_LABEL" => .metricLabel,
+    "USER_METADATA_LABEL" => .userMetadataLabel,
+    "SYSTEM_METADATA_LABEL" => .systemMetadataLabel,
+    "GROUP" => .group,
+    _ => throw ArgumentError('Unknown DashboardFilterFilterType value: $value'),
+  };
 }

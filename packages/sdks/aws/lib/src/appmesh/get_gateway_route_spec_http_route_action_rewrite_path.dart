@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGatewayRouteSpecHttpRouteActionRewritePath {
-  final pulumi.Input<String> exact;
-
-  /// Creates a new [GetGatewayRouteSpecHttpRouteActionRewritePath].
-  /// [exact] Required.
-  const GetGatewayRouteSpecHttpRouteActionRewritePath({
-    required this.exact,
-  });
-
+class const GetGatewayRouteSpecHttpRouteActionRewritePath({
+  required final pulumi.Input<String> exact,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'exact': exact,
-    };
+    return <String, dynamic>{'exact': exact};
   }
 
-  factory GetGatewayRouteSpecHttpRouteActionRewritePath.fromMap(Map<String, dynamic> map) {
-    return GetGatewayRouteSpecHttpRouteActionRewritePath(
-      exact: pulumi.Input.fromValue(map['exact'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(exact: pulumi.decodeInput(map['exact'], pulumi.decodeString));
   }
 }

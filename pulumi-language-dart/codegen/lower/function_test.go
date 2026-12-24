@@ -44,5 +44,5 @@ func TestFunctionsLibraryLowersInvokeMetadata(t *testing.T) {
 	require.Equal(t, "name", actual.Functions[0].Parameters[0].Name)
 	require.Equal(t, "pulumi.Input<String>", actual.Functions[0].Parameters[0].DartType)
 	require.Equal(t, "List<bool>", actual.Functions[0].ResultType)
-	require.Equal(t, "(value as List).cast<bool>()", actual.Functions[0].ResultDecoder)
+	require.Equal(t, "pulumi.decodeList(value, pulumi.decodeBool)", actual.Functions[0].ResultDecoder)
 }

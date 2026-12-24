@@ -6,52 +6,38 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Provider.
 /// {@endtemplate}
 /// {@macro pulumi_attestation_provider_provider_args_doc}
-class ProviderArgs {
+class const ProviderArgs({
   /// The Azure Region where the Attestation Provider should exist. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name which should be used for this Attestation Provider. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the base64 URI Encoded RFC 7519 JWT that should be used for the Attestation Policy.
-  final pulumi.Input<String?>? openEnclavePolicyBase64;
+  final pulumi.Input<String?>? openEnclavePolicyBase64,
+
   /// A valid X.509 certificate (Section 4 of [RFC4648](https://tools.ietf.org/html/rfc4648)). Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** If the `policySigningCertificateData` argument contains more than one valid X.509 certificate only the first certificate will be used.
-  final pulumi.Input<String?>? policySigningCertificateData;
+  final pulumi.Input<String?>? policySigningCertificateData,
+
   /// The name of the Resource Group where the attestation provider should exist. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Specifies the base64 URI Encoded RFC 7519 JWT that should be used for the Attestation Policy.
   ///
   /// &gt; **Note:** [More information on the JWT Policies can be found in this article on `learn.microsoft.com`](https://learn.microsoft.com/azure/attestation/author-sign-policy).
-  final pulumi.Input<String?>? sevSnpPolicyBase64;
+  final pulumi.Input<String?>? sevSnpPolicyBase64,
+
   /// Specifies the base64 URI Encoded RFC 7519 JWT that should be used for the Attestation Policy.
-  final pulumi.Input<String?>? sgxEnclavePolicyBase64;
+  final pulumi.Input<String?>? sgxEnclavePolicyBase64,
+
   /// A mapping of tags which should be assigned to the Attestation Provider.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Specifies the base64 URI Encoded RFC 7519 JWT that should be used for the Attestation Policy.
-  final pulumi.Input<String?>? tpmPolicyBase64;
-
-  /// Creates a new [ProviderArgs].
-  /// [location] The Azure Region where the Attestation Provider should exist. Changing this forces a new resource to be created.
-  /// [name] The name which should be used for this Attestation Provider. Changing this forces a new resource to be created.
-  /// [openEnclavePolicyBase64] Specifies the base64 URI Encoded RFC 7519 JWT that should be used for the Attestation Policy.
-  /// [policySigningCertificateData] A valid X.509 certificate (Section 4 of [RFC4648](https://tools.ietf.org/html/rfc4648)). Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the Resource Group where the attestation provider should exist. Changing this forces a new resource to be created.
-  /// [sevSnpPolicyBase64] Specifies the base64 URI Encoded RFC 7519 JWT that should be used for the Attestation Policy.
-  /// [sgxEnclavePolicyBase64] Specifies the base64 URI Encoded RFC 7519 JWT that should be used for the Attestation Policy.
-  /// [tags] A mapping of tags which should be assigned to the Attestation Provider.
-  /// [tpmPolicyBase64] Specifies the base64 URI Encoded RFC 7519 JWT that should be used for the Attestation Policy.
-  const ProviderArgs({
-    this.location,
-    this.name,
-    this.openEnclavePolicyBase64,
-    this.policySigningCertificateData,
-    required this.resourceGroupName,
-    this.sevSnpPolicyBase64,
-    this.sgxEnclavePolicyBase64,
-    this.tags,
-    this.tpmPolicyBase64,
-  });
-
+  final pulumi.Input<String?>? tpmPolicyBase64,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': ?location,
@@ -66,17 +52,41 @@ class ProviderArgs {
     };
   }
 
-  factory ProviderArgs.fromMap(Map<String, dynamic> map) {
-    return ProviderArgs(
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      openEnclavePolicyBase64: (() { final guardedValue = map['openEnclavePolicyBase64']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policySigningCertificateData: (() { final guardedValue = map['policySigningCertificateData']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sevSnpPolicyBase64: (() { final guardedValue = map['sevSnpPolicyBase64']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sgxEnclavePolicyBase64: (() { final guardedValue = map['sgxEnclavePolicyBase64']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tpmPolicyBase64: (() { final guardedValue = map['tpmPolicyBase64']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      openEnclavePolicyBase64: pulumi.decodeOptionalInput(
+        map['openEnclavePolicyBase64'],
+        pulumi.decodeString,
+      ),
+      policySigningCertificateData: pulumi.decodeOptionalInput(
+        map['policySigningCertificateData'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sevSnpPolicyBase64: pulumi.decodeOptionalInput(
+        map['sevSnpPolicyBase64'],
+        pulumi.decodeString,
+      ),
+      sgxEnclavePolicyBase64: pulumi.decodeOptionalInput(
+        map['sgxEnclavePolicyBase64'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tpmPolicyBase64: pulumi.decodeOptionalInput(
+        map['tpmPolicyBase64'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

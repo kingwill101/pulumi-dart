@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstanceTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_instance_template_compute_beta_args_doc}
-class GetInstanceTemplateComputeBetaArgs {
-  final pulumi.Input<String> instanceTemplate;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetInstanceTemplateComputeBetaArgs].
-  /// [instanceTemplate] Required.
-  /// [project] Optional.
-  const GetInstanceTemplateComputeBetaArgs({
-    required this.instanceTemplate,
-    this.project,
-  });
-
+class const GetInstanceTemplateComputeBetaArgs({
+  required final pulumi.Input<String> instanceTemplate,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instanceTemplate': instanceTemplate,
@@ -25,10 +17,13 @@ class GetInstanceTemplateComputeBetaArgs {
     };
   }
 
-  factory GetInstanceTemplateComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstanceTemplateComputeBetaArgs(
-      instanceTemplate: pulumi.Input.fromValue(map['instanceTemplate'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceTemplate: pulumi.decodeInput(
+        map['instanceTemplate'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAttachedNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_devcenter_get_attached_network_get_attached_network_args_doc}
-class GetAttachedNetworkArgs {
+class const GetAttachedNetworkArgs({
   /// The ID of the associated Dev Center.
-  final pulumi.Input<String> devCenterId;
+  required final pulumi.Input<String> devCenterId,
+
   /// The name of this Dev Center Attached Network.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetAttachedNetworkArgs].
-  /// [devCenterId] The ID of the associated Dev Center.
-  /// [name] The name of this Dev Center Attached Network.
-  const GetAttachedNetworkArgs({
-    required this.devCenterId,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'devCenterId': devCenterId,
-      'name': name,
-    };
+    return <String, dynamic>{'devCenterId': devCenterId, 'name': name};
   }
 
-  factory GetAttachedNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return GetAttachedNetworkArgs(
-      devCenterId: pulumi.Input.fromValue(map['devCenterId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      devCenterId: pulumi.decodeInput(map['devCenterId'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

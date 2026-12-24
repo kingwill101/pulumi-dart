@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFolderBucket.
 /// {@endtemplate}
 /// {@macro pulumi_logging_v2_get_folder_bucket_args_doc}
-class GetFolderBucketArgs {
-  final pulumi.Input<String> bucketId;
-  final pulumi.Input<String> folderId;
-  final pulumi.Input<String> location;
-
-  /// Creates a new [GetFolderBucketArgs].
-  /// [bucketId] Required.
-  /// [folderId] Required.
-  /// [location] Required.
-  const GetFolderBucketArgs({
-    required this.bucketId,
-    required this.folderId,
-    required this.location,
-  });
-
+class const GetFolderBucketArgs({
+  required final pulumi.Input<String> bucketId,
+  required final pulumi.Input<String> folderId,
+  required final pulumi.Input<String> location,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketId': bucketId,
@@ -29,11 +19,11 @@ class GetFolderBucketArgs {
     };
   }
 
-  factory GetFolderBucketArgs.fromMap(Map<String, dynamic> map) {
-    return GetFolderBucketArgs(
-      bucketId: pulumi.Input.fromValue(map['bucketId'] as String),
-      folderId: pulumi.Input.fromValue(map['folderId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketId: pulumi.decodeInput(map['bucketId'], pulumi.decodeString),
+      folderId: pulumi.decodeInput(map['folderId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
     );
   }
 }

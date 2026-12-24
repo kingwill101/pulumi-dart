@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta_patch.dart';
 import 'storage_version_migration_patch_storagemigration_k8s_io_v1beta1_args.dart';
 import 'storage_version_migration_spec_patch_storagemigration_k8s_io_v1beta1.dart';
@@ -11,17 +12,28 @@ import 'storage_version_migration_status_patch_storagemigration_k8s_io_v1beta1.d
 /// [Server-Side Apply Docs](https://www.pulumi.com/registry/packages/kubernetes/how-to-guides/managing-resources-with-server-side-apply/) for
 /// additional information about using Server-Side Apply to manage Kubernetes resources with Pulumi.
 /// StorageVersionMigration represents a migration of stored data to the latest storage version.
-class StorageVersionMigrationPatchStoragemigrationK8sIoV1beta1Resource extends pulumi.CustomResource {
+class StorageVersionMigrationPatchStoragemigrationK8sIoV1beta1Resource
+    extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String?> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String?> kind;
+
   /// Standard object metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
   late final pulumi.Output<ObjectMetaPatch?> metadata;
+
   /// Specification of the migration.
-  late final pulumi.Output<StorageVersionMigrationSpecPatchStoragemigrationK8sIoV1beta1?> spec;
+  late final pulumi.Output<
+    StorageVersionMigrationSpecPatchStoragemigrationK8sIoV1beta1?
+  >
+  spec;
+
   /// Status of the migration.
-  late final pulumi.Output<StorageVersionMigrationStatusPatchStoragemigrationK8sIoV1beta1?> status;
+  late final pulumi.Output<
+    StorageVersionMigrationStatusPatchStoragemigrationK8sIoV1beta1?
+  >
+  status;
 
   /// Creates a new [StorageVersionMigrationPatchStoragemigrationK8sIoV1beta1Resource].
   /// [name] The Pulumi resource name.
@@ -32,21 +44,46 @@ class StorageVersionMigrationPatchStoragemigrationK8sIoV1beta1Resource extends p
     StorageVersionMigrationPatchStoragemigrationK8sIoV1beta1Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:storagemigration.k8s.io/v1beta1:StorageVersionMigrationPatch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:storagemigration.k8s.io/v1beta1:StorageVersionMigrationPatch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<StorageVersionMigrationSpecPatchStoragemigrationK8sIoV1beta1?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageVersionMigrationSpecPatchStoragemigrationK8sIoV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<StorageVersionMigrationStatusPatchStoragemigrationK8sIoV1beta1?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageVersionMigrationStatusPatchStoragemigrationK8sIoV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec =
+        registerOutput<
+          StorageVersionMigrationSpecPatchStoragemigrationK8sIoV1beta1?
+        >(
+          'spec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            StorageVersionMigrationSpecPatchStoragemigrationK8sIoV1beta1
+                .fromMap,
+          ),
+        );
+    status =
+        registerOutput<
+          StorageVersionMigrationStatusPatchStoragemigrationK8sIoV1beta1?
+        >(
+          'status',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            StorageVersionMigrationStatusPatchStoragemigrationK8sIoV1beta1
+                .fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [StorageVersionMigrationPatchStoragemigrationK8sIoV1beta1Resource] resource.
-  StorageVersionMigrationPatchStoragemigrationK8sIoV1beta1Resource.reference(String urn)
-    : super(
+  StorageVersionMigrationPatchStoragemigrationK8sIoV1beta1Resource.reference(
+    String urn,
+  ) : super(
         'kubernetes:storagemigration.k8s.io/v1beta1:StorageVersionMigrationPatch',
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
@@ -55,8 +92,32 @@ class StorageVersionMigrationPatchStoragemigrationK8sIoV1beta1Resource extends p
       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<StorageVersionMigrationSpecPatchStoragemigrationK8sIoV1beta1?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageVersionMigrationSpecPatchStoragemigrationK8sIoV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    status = registerOutput<StorageVersionMigrationStatusPatchStoragemigrationK8sIoV1beta1?>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StorageVersionMigrationStatusPatchStoragemigrationK8sIoV1beta1.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec =
+        registerOutput<
+          StorageVersionMigrationSpecPatchStoragemigrationK8sIoV1beta1?
+        >(
+          'spec',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            StorageVersionMigrationSpecPatchStoragemigrationK8sIoV1beta1
+                .fromMap,
+          ),
+        );
+    status =
+        registerOutput<
+          StorageVersionMigrationStatusPatchStoragemigrationK8sIoV1beta1?
+        >(
+          'status',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            StorageVersionMigrationStatusPatchStoragemigrationK8sIoV1beta1
+                .fromMap,
+          ),
+        );
   }
 }

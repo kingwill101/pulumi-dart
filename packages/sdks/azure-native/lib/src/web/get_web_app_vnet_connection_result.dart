@@ -1,68 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 import 'vnet_route_response.dart';
 
 /// Result data returned by getWebAppVnetConnection.
-class GetWebAppVnetConnectionResult {
+class const GetWebAppVnetConnectionResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// A certificate file (.cer) blob containing the public key of the private key used to authenticate a \nPoint-To-Site VPN connection.
-  final String? certBlob;
+  final String? certBlob,
+
   /// The client certificate thumbprint.
-  final String? certThumbprint;
+  final String? certThumbprint,
+
   /// DNS servers to be used by this Virtual Network. This should be a comma-separated list of IP addresses.
-  final String? dnsServers;
+  final String? dnsServers,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// Flag that is used to denote if this is VNET injection
-  final bool? isSwift;
+  final bool? isSwift,
+
   /// Kind of resource.
-  final String? kind;
+  final String? kind,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// &lt;code&gt;true&lt;/code&gt; if a resync is required; otherwise, &lt;code&gt;false&lt;/code&gt;.
-  final bool? resyncRequired;
+  final bool? resyncRequired,
+
   /// The routes that this Virtual Network connection uses.
-  final List<VnetRouteResponse>? routes;
+  final List<VnetRouteResponse>? routes,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// The Virtual Network's resource ID.
-  final String? vnetResourceId;
-
-  /// Creates a new [GetWebAppVnetConnectionResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [certBlob] A certificate file (.cer) blob containing the public key of the private key used to authenticate a \nPoint-To-Site VPN connection.
-  /// [certThumbprint] The client certificate thumbprint.
-  /// [dnsServers] DNS servers to be used by this Virtual Network. This should be a comma-separated list of IP addresses.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [isSwift] Flag that is used to denote if this is VNET injection
-  /// [kind] Kind of resource.
-  /// [name] The name of the resource
-  /// [resyncRequired] &lt;code&gt;true&lt;/code&gt; if a resync is required; otherwise, &lt;code&gt;false&lt;/code&gt;.
-  /// [routes] The routes that this Virtual Network connection uses.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [vnetResourceId] The Virtual Network's resource ID.
-  const GetWebAppVnetConnectionResult({
-    this.azureApiVersion,
-    this.certBlob,
-    this.certThumbprint,
-    this.dnsServers,
-    this.id,
-    this.isSwift,
-    this.kind,
-    this.name,
-    this.resyncRequired,
-    this.routes,
-    this.systemData,
-    this.type,
-    this.vnetResourceId,
-  });
-
+  final String? vnetResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -74,28 +57,53 @@ class GetWebAppVnetConnectionResult {
       'kind': ?kind,
       'name': ?name,
       'resyncRequired': ?resyncRequired,
-      'routes': ?(() { final guardedValue = routes; if (guardedValue == null) return null; return pulumi.Input.encodeList<VnetRouteResponse, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'routes': ?switch (routes) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<VnetRouteResponse, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'systemData': ?systemData?.toMap(),
       'type': ?type,
       'vnetResourceId': ?vnetResourceId,
     };
   }
 
-  factory GetWebAppVnetConnectionResult.fromMap(Map<String, dynamic> map) {
-    return GetWebAppVnetConnectionResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      certBlob: (() { final guardedValue = map['certBlob']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      certThumbprint: (() { final guardedValue = map['certThumbprint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dnsServers: (() { final guardedValue = map['dnsServers']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isSwift: (() { final guardedValue = map['isSwift']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resyncRequired: (() { final guardedValue = map['resyncRequired']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      routes: (() { final guardedValue = map['routes']; if (guardedValue == null) return null; return pulumi.Input.decodeList<VnetRouteResponse>(guardedValue, (value) => VnetRouteResponse.fromMap((value as Map).cast<String, dynamic>())); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      vnetResourceId: (() { final guardedValue = map['vnetResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      certBlob: pulumi.decodeOptional(map['certBlob'], pulumi.decodeString),
+      certThumbprint: pulumi.decodeOptional(
+        map['certThumbprint'],
+        pulumi.decodeString,
+      ),
+      dnsServers: pulumi.decodeOptional(map['dnsServers'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      isSwift: pulumi.decodeOptional(map['isSwift'], pulumi.decodeBool),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      resyncRequired: pulumi.decodeOptional(
+        map['resyncRequired'],
+        pulumi.decodeBool,
+      ),
+      routes: pulumi.decodeOptional(
+        map['routes'],
+        (value) => pulumi.decodeObjectList(value, VnetRouteResponse.fromMap),
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      vnetResourceId: pulumi.decodeOptional(
+        map['vnetResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Tag resources.
-class TagState {
+class const TagState({
   /// Tag name.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// ID of the Organizations resource to tag.
-  final pulumi.Input<String?>? resourceId;
+  final pulumi.Input<String?>? resourceId,
+
   /// Tag value.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [TagState].
-  /// [key] Tag name.
-  /// [resourceId] ID of the Organizations resource to tag.
-  /// [value] Tag value.
-  const TagState({
-    this.key,
-    this.resourceId,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': ?key,
@@ -29,11 +21,14 @@ class TagState {
     };
   }
 
-  factory TagState.fromMap(Map<String, dynamic> map) {
-    return TagState(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

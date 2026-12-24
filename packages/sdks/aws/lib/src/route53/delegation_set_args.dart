@@ -6,26 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DelegationSet.
 /// {@endtemplate}
 /// {@macro pulumi_route53_delegation_set_delegation_set_args_doc}
-class DelegationSetArgs {
+class const DelegationSetArgs({
   /// This is a reference name used in Caller Reference
   /// (helpful for identifying single delegation set amongst others)
-  final pulumi.Input<String?>? referenceName;
-
-  /// Creates a new [DelegationSetArgs].
-  /// [referenceName] This is a reference name used in Caller Reference
-  const DelegationSetArgs({
-    this.referenceName,
-  });
-
+  final pulumi.Input<String?>? referenceName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'referenceName': ?referenceName,
-    };
+    return <String, dynamic>{'referenceName': ?referenceName};
   }
 
-  factory DelegationSetArgs.fromMap(Map<String, dynamic> map) {
-    return DelegationSetArgs(
-      referenceName: (() { final guardedValue = map['referenceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      referenceName: pulumi.decodeOptionalInput(
+        map['referenceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

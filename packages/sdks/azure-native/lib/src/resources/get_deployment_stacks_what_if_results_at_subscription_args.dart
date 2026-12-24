@@ -6,25 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDeploymentStacksWhatIfResultsAtSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_resources_get_deployment_stacks_what_if_results_at_subscription_args_doc}
-class GetDeploymentStacksWhatIfResultsAtSubscriptionArgs {
+class const GetDeploymentStacksWhatIfResultsAtSubscriptionArgs({
   /// Name of the deployment stack what-if result.
-  final pulumi.Input<String> deploymentStacksWhatIfResultName;
-
-  /// Creates a new [GetDeploymentStacksWhatIfResultsAtSubscriptionArgs].
-  /// [deploymentStacksWhatIfResultName] Name of the deployment stack what-if result.
-  const GetDeploymentStacksWhatIfResultsAtSubscriptionArgs({
-    required this.deploymentStacksWhatIfResultName,
-  });
-
+  required final pulumi.Input<String> deploymentStacksWhatIfResultName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deploymentStacksWhatIfResultName': deploymentStacksWhatIfResultName,
     };
   }
 
-  factory GetDeploymentStacksWhatIfResultsAtSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetDeploymentStacksWhatIfResultsAtSubscriptionArgs(
-      deploymentStacksWhatIfResultName: pulumi.Input.fromValue(map['deploymentStacksWhatIfResultName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deploymentStacksWhatIfResultName: pulumi.decodeInput(
+        map['deploymentStacksWhatIfResultName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

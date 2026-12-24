@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_policy_args.dart';
 import 'cluster_policy_state.dart';
 import 'cluster_policy_timeouts.dart';
@@ -882,12 +883,16 @@ import 'cluster_policy_timeouts.dart';
 class ClusterPolicy extends pulumi.CustomResource {
   /// Whether to bypass the policy lockout safety check. Setting this value to `true` increases the risk that the cluster becomes unmanageable. Defaults to `false`.
   late final pulumi.Output<bool> bypassPolicyLockoutSafetyCheck;
+
   /// Identifier of the Aurora DSQL Cluster.
   late final pulumi.Output<String> identifier;
+
   /// Resource-based policy document as JSON.
   late final pulumi.Output<String> policy;
+
   /// Version of the policy document.
   late final pulumi.Output<String> policyVersion;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
   late final pulumi.Output<ClusterPolicyTimeouts?> timeouts;
@@ -901,17 +906,23 @@ class ClusterPolicy extends pulumi.CustomResource {
     ClusterPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dsql/clusterPolicy:ClusterPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    bypassPolicyLockoutSafetyCheck = registerOutput<bool>('bypassPolicyLockoutSafetyCheck');
+         'aws:dsql/clusterPolicy:ClusterPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    bypassPolicyLockoutSafetyCheck = registerOutput<bool>(
+      'bypassPolicyLockoutSafetyCheck',
+    );
     identifier = registerOutput<String>('identifier');
     policy = registerOutput<String>('policy');
     policyVersion = registerOutput<String>('policyVersion');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<ClusterPolicyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPolicyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ClusterPolicyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPolicyTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [ClusterPolicy] resource's state with the given [name] and [id].
@@ -933,17 +944,23 @@ class ClusterPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dsql/clusterPolicy:ClusterPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    bypassPolicyLockoutSafetyCheck = registerOutput<bool>('bypassPolicyLockoutSafetyCheck');
+         'aws:dsql/clusterPolicy:ClusterPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    bypassPolicyLockoutSafetyCheck = registerOutput<bool>(
+      'bypassPolicyLockoutSafetyCheck',
+    );
     identifier = registerOutput<String>('identifier');
     policy = registerOutput<String>('policy');
     policyVersion = registerOutput<String>('policyVersion');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<ClusterPolicyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPolicyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ClusterPolicyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPolicyTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [ClusterPolicy] resource.
@@ -955,11 +972,17 @@ class ClusterPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    bypassPolicyLockoutSafetyCheck = registerOutput<bool>('bypassPolicyLockoutSafetyCheck');
+    bypassPolicyLockoutSafetyCheck = registerOutput<bool>(
+      'bypassPolicyLockoutSafetyCheck',
+    );
     identifier = registerOutput<String>('identifier');
     policy = registerOutput<String>('policy');
     policyVersion = registerOutput<String>('policyVersion');
     region = registerOutput<String>('region');
-    timeouts = registerOutput<ClusterPolicyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterPolicyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<ClusterPolicyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterPolicyTimeouts.fromMap),
+    );
   }
 }

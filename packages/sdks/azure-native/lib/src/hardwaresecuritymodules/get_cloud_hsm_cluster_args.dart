@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCloudHsmCluster.
 /// {@endtemplate}
 /// {@macro pulumi_hardwaresecuritymodules_get_cloud_hsm_cluster_args_doc}
-class GetCloudHsmClusterArgs {
+class const GetCloudHsmClusterArgs({
   /// The name of the Cloud HSM Cluster within the specified resource group. Cloud HSM Cluster names must be between 3 and 23 characters in length.
-  final pulumi.Input<String> cloudHsmClusterName;
+  required final pulumi.Input<String> cloudHsmClusterName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCloudHsmClusterArgs].
-  /// [cloudHsmClusterName] The name of the Cloud HSM Cluster within the specified resource group. Cloud HSM Cluster names must be between 3 and 23 characters in length.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCloudHsmClusterArgs({
-    required this.cloudHsmClusterName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudHsmClusterName': cloudHsmClusterName,
@@ -27,10 +20,16 @@ class GetCloudHsmClusterArgs {
     };
   }
 
-  factory GetCloudHsmClusterArgs.fromMap(Map<String, dynamic> map) {
-    return GetCloudHsmClusterArgs(
-      cloudHsmClusterName: pulumi.Input.fromValue(map['cloudHsmClusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudHsmClusterName: pulumi.decodeInput(
+        map['cloudHsmClusterName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_registration_assignment_args.dart';
 import 'get_registration_assignment_result.dart';
 import 'get_registration_definition_args.dart';
@@ -26,11 +27,13 @@ pulumi.Output<GetRegistrationAssignmentResult> getRegistrationAssignmentOutput(
   GetRegistrationAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managedservices:getRegistrationAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistrationAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managedservices:getRegistrationAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistrationAssignmentResult.fromMap);
 }
 
 /// Gets the registration definition details.
@@ -55,9 +58,11 @@ pulumi.Output<GetRegistrationDefinitionResult> getRegistrationDefinitionOutput(
   GetRegistrationDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:managedservices:getRegistrationDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistrationDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:managedservices:getRegistrationDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistrationDefinitionResult.fromMap);
 }

@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIoTAddon.
 /// {@endtemplate}
 /// {@macro pulumi_databoxedge_get_io_taddon_args_doc}
-class GetIoTAddonArgs {
+class const GetIoTAddonArgs({
   /// The addon name.
-  final pulumi.Input<String> addonName;
+  required final pulumi.Input<String> addonName,
+
   /// The device name.
-  final pulumi.Input<String> deviceName;
+  required final pulumi.Input<String> deviceName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The role name.
-  final pulumi.Input<String> roleName;
-
-  /// Creates a new [GetIoTAddonArgs].
-  /// [addonName] The addon name.
-  /// [deviceName] The device name.
-  /// [resourceGroupName] The resource group name.
-  /// [roleName] The role name.
-  const GetIoTAddonArgs({
-    required this.addonName,
-    required this.deviceName,
-    required this.resourceGroupName,
-    required this.roleName,
-  });
-
+  required final pulumi.Input<String> roleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addonName': addonName,
@@ -37,12 +28,15 @@ class GetIoTAddonArgs {
     };
   }
 
-  factory GetIoTAddonArgs.fromMap(Map<String, dynamic> map) {
-    return GetIoTAddonArgs(
-      addonName: pulumi.Input.fromValue(map['addonName'] as String),
-      deviceName: pulumi.Input.fromValue(map['deviceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      roleName: pulumi.Input.fromValue(map['roleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addonName: pulumi.decodeInput(map['addonName'], pulumi.decodeString),
+      deviceName: pulumi.decodeInput(map['deviceName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      roleName: pulumi.decodeInput(map['roleName'], pulumi.decodeString),
     );
   }
 }

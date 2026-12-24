@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'logically_air_gapped_vault_args.dart';
 import 'logically_air_gapped_vault_state.dart';
 import 'logically_air_gapped_vault_timeouts.dart';
@@ -137,18 +138,25 @@ import 'logically_air_gapped_vault_timeouts.dart';
 class LogicallyAirGappedVault extends pulumi.CustomResource {
   /// ARN of the Logically Air Gapped Backup Vault.
   late final pulumi.Output<String> arn;
+
   /// AWS KMS key identifier (ARN) used to encrypt the backups in the logically air-gapped vault.
   late final pulumi.Output<String> encryptionKeyArn;
+
   /// Maximum retention period that the Logically Air Gapped Backup Vault retains recovery points.
   late final pulumi.Output<int> maxRetentionDays;
+
   /// Minimum retention period that the Logically Air Gapped Backup Vault retains recovery points.
   late final pulumi.Output<int> minRetentionDays;
+
   /// Name of the Logically Air Gapped Backup Vault to create.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Metadata that you can assign to help organize the resources that you create. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<LogicallyAirGappedVaultTimeouts?> timeouts;
@@ -162,20 +170,38 @@ class LogicallyAirGappedVault extends pulumi.CustomResource {
     LogicallyAirGappedVaultArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:backup/logicallyAirGappedVault:LogicallyAirGappedVault',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:backup/logicallyAirGappedVault:LogicallyAirGappedVault',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     encryptionKeyArn = registerOutput<String>('encryptionKeyArn');
     maxRetentionDays = registerOutput<int>('maxRetentionDays');
     minRetentionDays = registerOutput<int>('minRetentionDays');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<LogicallyAirGappedVaultTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LogicallyAirGappedVaultTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<LogicallyAirGappedVaultTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LogicallyAirGappedVaultTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [LogicallyAirGappedVault] resource's state with the given [name] and [id].
@@ -197,20 +223,38 @@ class LogicallyAirGappedVault extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:backup/logicallyAirGappedVault:LogicallyAirGappedVault',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:backup/logicallyAirGappedVault:LogicallyAirGappedVault',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     encryptionKeyArn = registerOutput<String>('encryptionKeyArn');
     maxRetentionDays = registerOutput<int>('maxRetentionDays');
     minRetentionDays = registerOutput<int>('minRetentionDays');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<LogicallyAirGappedVaultTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LogicallyAirGappedVaultTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<LogicallyAirGappedVaultTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LogicallyAirGappedVaultTimeouts.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LogicallyAirGappedVault] resource.
@@ -226,10 +270,28 @@ class LogicallyAirGappedVault extends pulumi.CustomResource {
     encryptionKeyArn = registerOutput<String>('encryptionKeyArn');
     maxRetentionDays = registerOutput<int>('maxRetentionDays');
     minRetentionDays = registerOutput<int>('minRetentionDays');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<LogicallyAirGappedVaultTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LogicallyAirGappedVaultTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<LogicallyAirGappedVaultTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        LogicallyAirGappedVaultTimeouts.fromMap,
+      ),
+    );
   }
 }

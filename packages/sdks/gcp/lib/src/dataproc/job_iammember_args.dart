@@ -1,18 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_iammember_condition.dart';
 
 /// {@template pulumi_dataproc_job_iammember_job_iammember_args_doc}
 /// The set of arguments for JobIAMMember.
 /// {@endtemplate}
 /// {@macro pulumi_dataproc_job_iammember_job_iammember_args_doc}
-class JobIAMMemberArgs {
-  final pulumi.Input<JobIAMMemberCondition?>? condition;
+class const JobIAMMemberArgs({
+  final pulumi.Input<JobIAMMemberCondition?>? condition,
+
   /// The name or relative resource id of the job to manage IAM policies for.
   ///
   /// For `gcp.dataproc.JobIAMMember` or `gcp.dataproc.JobIAMBinding`:
-  final pulumi.Input<String> jobId;
+  required final pulumi.Input<String> jobId,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -21,39 +24,30 @@ class JobIAMMemberArgs {
   /// * **serviceAccount:{emailid}**: An email address that represents a service account. For example, my-other-app@appspot.gserviceaccount.com.
   /// * **group:{emailid}**: An email address that represents a Google group. For example, admins@example.com.
   /// * **domain:{domain}**: A G Suite domain (primary, instead of alias) name that represents all the users of that domain. For example, google.com or example.com.
-  final pulumi.Input<String> member;
+  required final pulumi.Input<String> member,
+
   /// The project in which the job belongs. If it
   /// is not provided, the provider will use a default.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The region in which the job belongs. If it
   /// is not provided, the provider will use a default.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The role that should be applied. Only one
   /// `gcp.dataproc.JobIAMBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
   ///
   /// `gcp.dataproc.JobIAMPolicy` only:
-  final pulumi.Input<String> role;
-
-  /// Creates a new [JobIAMMemberArgs].
-  /// [condition] Optional.
-  /// [jobId] The name or relative resource id of the job to manage IAM policies for.
-  /// [member] Identities that will be granted the privilege in `role`.
-  /// [project] The project in which the job belongs. If it
-  /// [region] The region in which the job belongs. If it
-  /// [role] The role that should be applied. Only one
-  const JobIAMMemberArgs({
-    this.condition,
-    required this.jobId,
-    required this.member,
-    this.project,
-    this.region,
-    required this.role,
-  });
-
+  required final pulumi.Input<String> role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': ?pulumi.Input.mapOptionalInputValue<JobIAMMemberCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            JobIAMMemberCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'jobId': jobId,
       'member': member,
       'project': ?project,
@@ -62,14 +56,17 @@ class JobIAMMemberArgs {
     };
   }
 
-  factory JobIAMMemberArgs.fromMap(Map<String, dynamic> map) {
-    return JobIAMMemberArgs(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(JobIAMMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      jobId: pulumi.Input.fromValue(map['jobId'] as String),
-      member: pulumi.Input.fromValue(map['member'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: pulumi.Input.fromValue(map['role'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        JobIAMMemberCondition.fromMap,
+      ),
+      jobId: pulumi.decodeInput(map['jobId'], pulumi.decodeString),
+      member: pulumi.decodeInput(map['member'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_evaluation_item_args.dart';
 import 'ai_evaluation_item_error.dart';
 import 'ai_evaluation_item_evaluation_request.dart';
@@ -980,6 +981,7 @@ import 'ai_evaluation_item_state.dart';
 class AiEvaluationItem extends pulumi.CustomResource {
   /// Timestamp when this EvaluationItem was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -987,42 +989,57 @@ class AiEvaluationItem extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The user-friendly display name for the EvaluationItem.
   late final pulumi.Output<String> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// (Output)
   /// Error while evaluating the candidate for the metric.
   /// Structure is documented below.
   late final pulumi.Output<List<AiEvaluationItemError>> errors;
+
   /// The type of the EvaluationItem.
   /// Possible values are: `REQUEST`, `RESULT`.
   late final pulumi.Output<String> evaluationItemType;
+
   /// The request to evaluate.
   /// Exactly one of `evaluationRequest` or `gcsUri` can be set.
   /// Structure is documented below.
-  late final pulumi.Output<AiEvaluationItemEvaluationRequest?> evaluationRequest;
+  late final pulumi.Output<AiEvaluationItemEvaluationRequest?>
+  evaluationRequest;
+
   /// The response from evaluation.
   /// Structure is documented below.
-  late final pulumi.Output<List<AiEvaluationItemEvaluationResponse>> evaluationResponses;
+  late final pulumi.Output<List<AiEvaluationItemEvaluationResponse>>
+  evaluationResponses;
+
   /// The Cloud Storage object where the request or response is stored.
   /// Exactly one of `evaluationRequest` or `gcsUri` can be set.
   late final pulumi.Output<String?> gcsUri;
+
   /// Labels for the EvaluationItem.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// User-defined metadata for this evaluation item as a JSON string.
   late final pulumi.Output<String?> metadata;
+
   /// The short name of the EvaluationItem (the final component of the resource name).
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The region of the EvaluationItem. eg us-central1
   late final pulumi.Output<String> region;
 
@@ -1035,26 +1052,69 @@ class AiEvaluationItem extends pulumi.CustomResource {
     AiEvaluationItemArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiEvaluationItem:AiEvaluationItem',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:vertex/aiEvaluationItem:AiEvaluationItem',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<AiEvaluationItemError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiEvaluationItemError>(guardedValue, (value) => AiEvaluationItemError.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<AiEvaluationItemError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiEvaluationItemError.fromMap),
+      ),
+    );
     evaluationItemType = registerOutput<String>('evaluationItemType');
-    evaluationRequest = registerOutput<AiEvaluationItemEvaluationRequest?>('evaluationRequest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiEvaluationItemEvaluationRequest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    evaluationResponses = registerOutput<List<AiEvaluationItemEvaluationResponse>>('evaluationResponses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiEvaluationItemEvaluationResponse>(guardedValue, (value) => AiEvaluationItemEvaluationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    evaluationRequest = registerOutput<AiEvaluationItemEvaluationRequest?>(
+      'evaluationRequest',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiEvaluationItemEvaluationRequest.fromMap,
+      ),
+    );
+    evaluationResponses =
+        registerOutput<List<AiEvaluationItemEvaluationResponse>>(
+          'evaluationResponses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AiEvaluationItemEvaluationResponse.fromMap,
+            ),
+          ),
+        );
     gcsUri = registerOutput<String?>('gcsUri');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     metadata = registerOutput<String?>('metadata');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
   }
 
@@ -1077,25 +1137,68 @@ class AiEvaluationItem extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiEvaluationItem:AiEvaluationItem',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:vertex/aiEvaluationItem:AiEvaluationItem',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<AiEvaluationItemError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiEvaluationItemError>(guardedValue, (value) => AiEvaluationItemError.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<AiEvaluationItemError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiEvaluationItemError.fromMap),
+      ),
+    );
     evaluationItemType = registerOutput<String>('evaluationItemType');
-    evaluationRequest = registerOutput<AiEvaluationItemEvaluationRequest?>('evaluationRequest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiEvaluationItemEvaluationRequest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    evaluationResponses = registerOutput<List<AiEvaluationItemEvaluationResponse>>('evaluationResponses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiEvaluationItemEvaluationResponse>(guardedValue, (value) => AiEvaluationItemEvaluationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    evaluationRequest = registerOutput<AiEvaluationItemEvaluationRequest?>(
+      'evaluationRequest',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiEvaluationItemEvaluationRequest.fromMap,
+      ),
+    );
+    evaluationResponses =
+        registerOutput<List<AiEvaluationItemEvaluationResponse>>(
+          'evaluationResponses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AiEvaluationItemEvaluationResponse.fromMap,
+            ),
+          ),
+        );
     gcsUri = registerOutput<String?>('gcsUri');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     metadata = registerOutput<String?>('metadata');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
   }
 
@@ -1106,23 +1209,66 @@ class AiEvaluationItem extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    errors = registerOutput<List<AiEvaluationItemError>>('errors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiEvaluationItemError>(guardedValue, (value) => AiEvaluationItemError.fromMap((value as Map).cast<String, dynamic>())); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    errors = registerOutput<List<AiEvaluationItemError>>(
+      'errors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AiEvaluationItemError.fromMap),
+      ),
+    );
     evaluationItemType = registerOutput<String>('evaluationItemType');
-    evaluationRequest = registerOutput<AiEvaluationItemEvaluationRequest?>('evaluationRequest', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiEvaluationItemEvaluationRequest.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    evaluationResponses = registerOutput<List<AiEvaluationItemEvaluationResponse>>('evaluationResponses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiEvaluationItemEvaluationResponse>(guardedValue, (value) => AiEvaluationItemEvaluationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    evaluationRequest = registerOutput<AiEvaluationItemEvaluationRequest?>(
+      'evaluationRequest',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiEvaluationItemEvaluationRequest.fromMap,
+      ),
+    );
+    evaluationResponses =
+        registerOutput<List<AiEvaluationItemEvaluationResponse>>(
+          'evaluationResponses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              AiEvaluationItemEvaluationResponse.fromMap,
+            ),
+          ),
+        );
     gcsUri = registerOutput<String?>('gcsUri');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     metadata = registerOutput<String?>('metadata');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
   }
 }

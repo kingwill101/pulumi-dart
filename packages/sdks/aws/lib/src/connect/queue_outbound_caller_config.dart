@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class QueueOutboundCallerConfig {
+class const QueueOutboundCallerConfig({
   /// Specifies the caller ID name.
-  final pulumi.Input<String?>? outboundCallerIdName;
+  final pulumi.Input<String?>? outboundCallerIdName,
+
   /// Specifies the caller ID number.
-  final pulumi.Input<String?>? outboundCallerIdNumberId;
+  final pulumi.Input<String?>? outboundCallerIdNumberId,
+
   /// Specifies outbound whisper flow to be used during an outbound call.
-  final pulumi.Input<String?>? outboundFlowId;
-
-  /// Creates a new [QueueOutboundCallerConfig].
-  /// [outboundCallerIdName] Specifies the caller ID name.
-  /// [outboundCallerIdNumberId] Specifies the caller ID number.
-  /// [outboundFlowId] Specifies outbound whisper flow to be used during an outbound call.
-  const QueueOutboundCallerConfig({
-    this.outboundCallerIdName,
-    this.outboundCallerIdNumberId,
-    this.outboundFlowId,
-  });
-
+  final pulumi.Input<String?>? outboundFlowId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'outboundCallerIdName': ?outboundCallerIdName,
@@ -28,11 +20,20 @@ class QueueOutboundCallerConfig {
     };
   }
 
-  factory QueueOutboundCallerConfig.fromMap(Map<String, dynamic> map) {
-    return QueueOutboundCallerConfig(
-      outboundCallerIdName: (() { final guardedValue = map['outboundCallerIdName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      outboundCallerIdNumberId: (() { final guardedValue = map['outboundCallerIdNumberId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      outboundFlowId: (() { final guardedValue = map['outboundFlowId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      outboundCallerIdName: pulumi.decodeOptionalInput(
+        map['outboundCallerIdName'],
+        pulumi.decodeString,
+      ),
+      outboundCallerIdNumberId: pulumi.decodeOptionalInput(
+        map['outboundCallerIdNumberId'],
+        pulumi.decodeString,
+      ),
+      outboundFlowId: pulumi.decodeOptionalInput(
+        map['outboundFlowId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

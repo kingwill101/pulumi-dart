@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_app_profile_args.dart';
 import 'get_app_profile_result.dart';
 import 'get_backup_args.dart';
@@ -36,11 +37,13 @@ pulumi.Output<GetAppProfileResult> getAppProfileOutput(
   GetAppProfileArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:bigtableadmin/v2:getAppProfile',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAppProfileResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:bigtableadmin/v2:getAppProfile',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAppProfileResult.fromMap);
 }
 
 /// Gets metadata on a pending or completed Cloud Bigtable Backup.
@@ -63,11 +66,13 @@ pulumi.Output<GetBackupResult> getBackupOutput(
   GetBackupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:bigtableadmin/v2:getBackup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:bigtableadmin/v2:getBackup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupResult.fromMap);
 }
 
 /// Gets information about a cluster.
@@ -90,11 +95,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:bigtableadmin/v2:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:bigtableadmin/v2:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Gets information about an instance.
@@ -117,17 +124,20 @@ pulumi.Output<GetInstanceResult> getInstanceOutput(
   GetInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:bigtableadmin/v2:getInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:bigtableadmin/v2:getInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceResult.fromMap);
 }
 
 /// Gets the access control policy for a Table or Backup resource. Returns an empty policy if the resource exists but does not have a policy set.
 /// [args] Arguments passed to this invoke. {@macro pulumi_bigtableadmin_v2_get_instance_cluster_backup_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetInstanceClusterBackupIamPolicyResult> getInstanceClusterBackupIamPolicy(
+Future<GetInstanceClusterBackupIamPolicyResult>
+getInstanceClusterBackupIamPolicy(
   GetInstanceClusterBackupIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -140,15 +150,18 @@ Future<GetInstanceClusterBackupIamPolicyResult> getInstanceClusterBackupIamPolic
   return GetInstanceClusterBackupIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetInstanceClusterBackupIamPolicyResult> getInstanceClusterBackupIamPolicyOutput(
+pulumi.Output<GetInstanceClusterBackupIamPolicyResult>
+getInstanceClusterBackupIamPolicyOutput(
   GetInstanceClusterBackupIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:bigtableadmin/v2:getInstanceClusterBackupIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceClusterBackupIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:bigtableadmin/v2:getInstanceClusterBackupIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceClusterBackupIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for an instance resource. Returns an empty policy if an instance exists but does not have a policy set.
@@ -171,11 +184,13 @@ pulumi.Output<GetInstanceIamPolicyResult> getInstanceIamPolicyOutput(
   GetInstanceIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:bigtableadmin/v2:getInstanceIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:bigtableadmin/v2:getInstanceIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceIamPolicyResult.fromMap);
 }
 
 /// Gets the access control policy for a Table or Backup resource. Returns an empty policy if the resource exists but does not have a policy set.
@@ -198,11 +213,13 @@ pulumi.Output<GetInstanceTableIamPolicyResult> getInstanceTableIamPolicyOutput(
   GetInstanceTableIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:bigtableadmin/v2:getInstanceTableIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInstanceTableIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:bigtableadmin/v2:getInstanceTableIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInstanceTableIamPolicyResult.fromMap);
 }
 
 /// Gets metadata information about the specified table.
@@ -225,9 +242,11 @@ pulumi.Output<GetTableResult> getTableOutput(
   GetTableArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:bigtableadmin/v2:getTable',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTableResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:bigtableadmin/v2:getTable',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTableResult.fromMap);
 }

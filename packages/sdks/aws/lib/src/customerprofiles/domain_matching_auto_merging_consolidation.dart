@@ -2,25 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainMatchingAutoMergingConsolidation {
+class const DomainMatchingAutoMergingConsolidation({
   /// A list of matching criteria.
-  final pulumi.Input<List<List<String>>> matchingAttributesLists;
-
-  /// Creates a new [DomainMatchingAutoMergingConsolidation].
-  /// [matchingAttributesLists] A list of matching criteria.
-  const DomainMatchingAutoMergingConsolidation({
-    required this.matchingAttributesLists,
-  });
-
+  required final pulumi.Input<List<List<String>>> matchingAttributesLists,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'matchingAttributesLists': matchingAttributesLists,
     };
   }
 
-  factory DomainMatchingAutoMergingConsolidation.fromMap(Map<String, dynamic> map) {
-    return DomainMatchingAutoMergingConsolidation(
-      matchingAttributesLists: pulumi.Input.fromValue(pulumi.Input.decodeList<List<String>>(map['matchingAttributesLists']!, (value) => (value as List).cast<String>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      matchingAttributesLists: pulumi.decodeInput(
+        map['matchingAttributesLists'],
+        (value) => pulumi.decodeList(
+          value,
+          (value) => pulumi.decodeList(value, pulumi.decodeString),
+        ),
+      ),
     );
   }
 }

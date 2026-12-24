@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Rdns resources.
-class RdnsState {
+class const RdnsState({
   /// Domain name `ipAddress` should point to.
-  final pulumi.Input<String?>? dnsPtr;
+  final pulumi.Input<String?>? dnsPtr,
+
   /// ID of the Floating IP the `ipAddress` belongs to.
-  final pulumi.Input<int?>? floatingIpId;
+  final pulumi.Input<int?>? floatingIpId,
+
   /// IP address that should point to `dnsPtr`.
-  final pulumi.Input<String?>? ipAddress;
+  final pulumi.Input<String?>? ipAddress,
+
   /// ID of the Load Balancer the `ipAddress` belongs to.
-  final pulumi.Input<int?>? loadBalancerId;
+  final pulumi.Input<int?>? loadBalancerId,
+
   /// ID of the Primary IP the `ipAddress` belongs to.
-  final pulumi.Input<int?>? primaryIpId;
+  final pulumi.Input<int?>? primaryIpId,
+
   /// ID of the Server the `ipAddress` belongs to.
-  final pulumi.Input<int?>? serverId;
-
-  /// Creates a new [RdnsState].
-  /// [dnsPtr] Domain name `ipAddress` should point to.
-  /// [floatingIpId] ID of the Floating IP the `ipAddress` belongs to.
-  /// [ipAddress] IP address that should point to `dnsPtr`.
-  /// [loadBalancerId] ID of the Load Balancer the `ipAddress` belongs to.
-  /// [primaryIpId] ID of the Primary IP the `ipAddress` belongs to.
-  /// [serverId] ID of the Server the `ipAddress` belongs to.
-  const RdnsState({
-    this.dnsPtr,
-    this.floatingIpId,
-    this.ipAddress,
-    this.loadBalancerId,
-    this.primaryIpId,
-    this.serverId,
-  });
-
+  final pulumi.Input<int?>? serverId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsPtr': ?dnsPtr,
@@ -44,14 +33,26 @@ class RdnsState {
     };
   }
 
-  factory RdnsState.fromMap(Map<String, dynamic> map) {
-    return RdnsState(
-      dnsPtr: (() { final guardedValue = map['dnsPtr']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      floatingIpId: (() { final guardedValue = map['floatingIpId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      loadBalancerId: (() { final guardedValue = map['loadBalancerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      primaryIpId: (() { final guardedValue = map['primaryIpId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      serverId: (() { final guardedValue = map['serverId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsPtr: pulumi.decodeOptionalInput(map['dnsPtr'], pulumi.decodeString),
+      floatingIpId: pulumi.decodeOptionalInput(
+        map['floatingIpId'],
+        pulumi.decodeInt,
+      ),
+      ipAddress: pulumi.decodeOptionalInput(
+        map['ipAddress'],
+        pulumi.decodeString,
+      ),
+      loadBalancerId: pulumi.decodeOptionalInput(
+        map['loadBalancerId'],
+        pulumi.decodeInt,
+      ),
+      primaryIpId: pulumi.decodeOptionalInput(
+        map['primaryIpId'],
+        pulumi.decodeInt,
+      ),
+      serverId: pulumi.decodeOptionalInput(map['serverId'], pulumi.decodeInt),
     );
   }
 }

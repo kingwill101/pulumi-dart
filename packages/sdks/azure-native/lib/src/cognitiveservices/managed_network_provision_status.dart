@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Status of the Provisioning for the managed network of a cognitive services account.
-class ManagedNetworkProvisionStatus {
+class const ManagedNetworkProvisionStatus({
   /// Status for the managed network of a cognitive services account.
-  final pulumi.Input<dynamic>? status;
-
-  /// Creates a new [ManagedNetworkProvisionStatus].
-  /// [status] Status for the managed network of a cognitive services account.
-  const ManagedNetworkProvisionStatus({
-    this.status,
-  });
-
+  final pulumi.Input<dynamic>? status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'status': ?status,
-    };
+    return <String, dynamic>{'status': ?status};
   }
 
-  factory ManagedNetworkProvisionStatus.fromMap(Map<String, dynamic> map) {
-    return ManagedNetworkProvisionStatus(
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      status: pulumi.decodeOptionalInput(map['status'], (value) => value),
     );
   }
 }

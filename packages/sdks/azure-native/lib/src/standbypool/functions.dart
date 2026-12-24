@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_standby_container_group_pool_args.dart';
 import 'get_standby_container_group_pool_result.dart';
 import 'get_standby_virtual_machine_pool_args.dart';
@@ -24,15 +25,18 @@ Future<GetStandbyContainerGroupPoolResult> getStandbyContainerGroupPool(
   return GetStandbyContainerGroupPoolResult.fromMap(result);
 }
 
-pulumi.Output<GetStandbyContainerGroupPoolResult> getStandbyContainerGroupPoolOutput(
+pulumi.Output<GetStandbyContainerGroupPoolResult>
+getStandbyContainerGroupPoolOutput(
   GetStandbyContainerGroupPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:standbypool:getStandbyContainerGroupPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStandbyContainerGroupPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:standbypool:getStandbyContainerGroupPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStandbyContainerGroupPoolResult.fromMap);
 }
 
 /// Get a StandbyVirtualMachinePoolResource
@@ -55,13 +59,16 @@ Future<GetStandbyVirtualMachinePoolResult> getStandbyVirtualMachinePool(
   return GetStandbyVirtualMachinePoolResult.fromMap(result);
 }
 
-pulumi.Output<GetStandbyVirtualMachinePoolResult> getStandbyVirtualMachinePoolOutput(
+pulumi.Output<GetStandbyVirtualMachinePoolResult>
+getStandbyVirtualMachinePoolOutput(
   GetStandbyVirtualMachinePoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:standbypool:getStandbyVirtualMachinePool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStandbyVirtualMachinePoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:standbypool:getStandbyVirtualMachinePool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStandbyVirtualMachinePoolResult.fromMap);
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CryptoKeyVersionAttestationCertChains {
+class const CryptoKeyVersionAttestationCertChains({
   /// Cavium certificate chain corresponding to the attestation.
-  final pulumi.Input<List<String>?>? caviumCerts;
+  final pulumi.Input<List<String>?>? caviumCerts,
+
   /// Google card certificate chain corresponding to the attestation.
-  final pulumi.Input<List<String>?>? googleCardCerts;
+  final pulumi.Input<List<String>?>? googleCardCerts,
+
   /// Google partition certificate chain corresponding to the attestation.
-  final pulumi.Input<List<String>?>? googlePartitionCerts;
-
-  /// Creates a new [CryptoKeyVersionAttestationCertChains].
-  /// [caviumCerts] Cavium certificate chain corresponding to the attestation.
-  /// [googleCardCerts] Google card certificate chain corresponding to the attestation.
-  /// [googlePartitionCerts] Google partition certificate chain corresponding to the attestation.
-  const CryptoKeyVersionAttestationCertChains({
-    this.caviumCerts,
-    this.googleCardCerts,
-    this.googlePartitionCerts,
-  });
-
+  final pulumi.Input<List<String>?>? googlePartitionCerts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'caviumCerts': ?caviumCerts,
@@ -28,11 +20,20 @@ class CryptoKeyVersionAttestationCertChains {
     };
   }
 
-  factory CryptoKeyVersionAttestationCertChains.fromMap(Map<String, dynamic> map) {
-    return CryptoKeyVersionAttestationCertChains(
-      caviumCerts: (() { final guardedValue = map['caviumCerts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      googleCardCerts: (() { final guardedValue = map['googleCardCerts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      googlePartitionCerts: (() { final guardedValue = map['googlePartitionCerts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      caviumCerts: pulumi.decodeOptionalInput(
+        map['caviumCerts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      googleCardCerts: pulumi.decodeOptionalInput(
+        map['googleCardCerts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      googlePartitionCerts: pulumi.decodeOptionalInput(
+        map['googlePartitionCerts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExperience.
 /// {@endtemplate}
 /// {@macro pulumi_kendra_get_experience_get_experience_args_doc}
-class GetExperienceArgs {
+class const GetExperienceArgs({
   /// Identifier of the Experience.
-  final pulumi.Input<String> experienceId;
+  required final pulumi.Input<String> experienceId,
+
   /// Identifier of the index that contains the Experience.
-  final pulumi.Input<String> indexId;
+  required final pulumi.Input<String> indexId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetExperienceArgs].
-  /// [experienceId] Identifier of the Experience.
-  /// [indexId] Identifier of the index that contains the Experience.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const GetExperienceArgs({
-    required this.experienceId,
-    required this.indexId,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'experienceId': experienceId,
@@ -32,11 +24,14 @@ class GetExperienceArgs {
     };
   }
 
-  factory GetExperienceArgs.fromMap(Map<String, dynamic> map) {
-    return GetExperienceArgs(
-      experienceId: pulumi.Input.fromValue(map['experienceId'] as String),
-      indexId: pulumi.Input.fromValue(map['indexId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      experienceId: pulumi.decodeInput(
+        map['experienceId'],
+        pulumi.decodeString,
+      ),
+      indexId: pulumi.decodeInput(map['indexId'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

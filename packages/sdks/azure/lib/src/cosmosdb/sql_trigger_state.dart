@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering SqlTrigger resources.
-class SqlTriggerState {
+class const SqlTriggerState({
   /// Body of the Trigger.
-  final pulumi.Input<String?>? body;
+  final pulumi.Input<String?>? body,
+
   /// The id of the Cosmos DB SQL Container to create the SQL Trigger within. Changing this forces a new SQL Trigger to be created.
-  final pulumi.Input<String?>? containerId;
+  final pulumi.Input<String?>? containerId,
+
   /// The name which should be used for this SQL Trigger. Changing this forces a new SQL Trigger to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The operation the trigger is associated with. Possible values are `All`, `Create`, `Update`, `Delete` and `Replace`.
-  final pulumi.Input<String?>? operation;
+  final pulumi.Input<String?>? operation,
+
   /// Type of the Trigger. Possible values are `Pre` and `Post`.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [SqlTriggerState].
-  /// [body] Body of the Trigger.
-  /// [containerId] The id of the Cosmos DB SQL Container to create the SQL Trigger within. Changing this forces a new SQL Trigger to be created.
-  /// [name] The name which should be used for this SQL Trigger. Changing this forces a new SQL Trigger to be created.
-  /// [operation] The operation the trigger is associated with. Possible values are `All`, `Create`, `Update`, `Delete` and `Replace`.
-  /// [type] Type of the Trigger. Possible values are `Pre` and `Post`.
-  const SqlTriggerState({
-    this.body,
-    this.containerId,
-    this.name,
-    this.operation,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'body': ?body,
@@ -39,13 +29,19 @@ class SqlTriggerState {
     };
   }
 
-  factory SqlTriggerState.fromMap(Map<String, dynamic> map) {
-    return SqlTriggerState(
-      body: (() { final guardedValue = map['body']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      containerId: (() { final guardedValue = map['containerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operation: (() { final guardedValue = map['operation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      body: pulumi.decodeOptionalInput(map['body'], pulumi.decodeString),
+      containerId: pulumi.decodeOptionalInput(
+        map['containerId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      operation: pulumi.decodeOptionalInput(
+        map['operation'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

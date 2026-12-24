@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Collection of Compute Engine network tags that can be applied to a node's underlying VM instance.
-class NetworkTags {
+class const NetworkTags({
   /// List of network tags.
-  final pulumi.Input<List<String>?>? tags;
-
-  /// Creates a new [NetworkTags].
-  /// [tags] List of network tags.
-  const NetworkTags({
-    this.tags,
-  });
-
+  final pulumi.Input<List<String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tags': ?tags,
-    };
+    return <String, dynamic>{'tags': ?tags};
   }
 
-  factory NetworkTags.fromMap(Map<String, dynamic> map) {
-    return NetworkTags(
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

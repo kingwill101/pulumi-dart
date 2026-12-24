@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration properties for mutual TLS authentication
-class Mtls {
+class const Mtls({
   /// Boolean indicating whether the mutual TLS authentication is enabled
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [Mtls].
-  /// [enabled] Boolean indicating whether the mutual TLS authentication is enabled
-  const Mtls({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory Mtls.fromMap(Map<String, dynamic> map) {
-    return Mtls(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

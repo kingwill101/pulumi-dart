@@ -2,27 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FrontdoorExplicitResourceOrder {
-  final pulumi.Input<List<String>?>? backendPoolHealthProbeIds;
-  final pulumi.Input<List<String>?>? backendPoolIds;
-  final pulumi.Input<List<String>?>? backendPoolLoadBalancingIds;
-  final pulumi.Input<List<String>?>? frontendEndpointIds;
-  final pulumi.Input<List<String>?>? routingRuleIds;
-
-  /// Creates a new [FrontdoorExplicitResourceOrder].
-  /// [backendPoolHealthProbeIds] Optional.
-  /// [backendPoolIds] Optional.
-  /// [backendPoolLoadBalancingIds] Optional.
-  /// [frontendEndpointIds] Optional.
-  /// [routingRuleIds] Optional.
-  const FrontdoorExplicitResourceOrder({
-    this.backendPoolHealthProbeIds,
-    this.backendPoolIds,
-    this.backendPoolLoadBalancingIds,
-    this.frontendEndpointIds,
-    this.routingRuleIds,
-  });
-
+class const FrontdoorExplicitResourceOrder({
+  final pulumi.Input<List<String>?>? backendPoolHealthProbeIds,
+  final pulumi.Input<List<String>?>? backendPoolIds,
+  final pulumi.Input<List<String>?>? backendPoolLoadBalancingIds,
+  final pulumi.Input<List<String>?>? frontendEndpointIds,
+  final pulumi.Input<List<String>?>? routingRuleIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backendPoolHealthProbeIds': ?backendPoolHealthProbeIds,
@@ -33,13 +19,28 @@ class FrontdoorExplicitResourceOrder {
     };
   }
 
-  factory FrontdoorExplicitResourceOrder.fromMap(Map<String, dynamic> map) {
-    return FrontdoorExplicitResourceOrder(
-      backendPoolHealthProbeIds: (() { final guardedValue = map['backendPoolHealthProbeIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      backendPoolIds: (() { final guardedValue = map['backendPoolIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      backendPoolLoadBalancingIds: (() { final guardedValue = map['backendPoolLoadBalancingIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      frontendEndpointIds: (() { final guardedValue = map['frontendEndpointIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      routingRuleIds: (() { final guardedValue = map['routingRuleIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backendPoolHealthProbeIds: pulumi.decodeOptionalInput(
+        map['backendPoolHealthProbeIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      backendPoolIds: pulumi.decodeOptionalInput(
+        map['backendPoolIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      backendPoolLoadBalancingIds: pulumi.decodeOptionalInput(
+        map['backendPoolLoadBalancingIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      frontendEndpointIds: pulumi.decodeOptionalInput(
+        map['frontendEndpointIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      routingRuleIds: pulumi.decodeOptionalInput(
+        map['routingRuleIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

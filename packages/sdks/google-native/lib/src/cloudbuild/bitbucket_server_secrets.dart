@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// BitbucketServerSecrets represents the secrets in Secret Manager for a Bitbucket Server.
-class BitbucketServerSecrets {
+class const BitbucketServerSecrets({
   /// The resource name for the admin access token's secret version.
-  final pulumi.Input<String> adminAccessTokenVersionName;
+  required final pulumi.Input<String> adminAccessTokenVersionName,
+
   /// The resource name for the read access token's secret version.
-  final pulumi.Input<String> readAccessTokenVersionName;
+  required final pulumi.Input<String> readAccessTokenVersionName,
+
   /// Immutable. The resource name for the webhook secret's secret version. Once this field has been set, it cannot be changed. If you need to change it, please create another BitbucketServerConfig.
-  final pulumi.Input<String> webhookSecretVersionName;
-
-  /// Creates a new [BitbucketServerSecrets].
-  /// [adminAccessTokenVersionName] The resource name for the admin access token's secret version.
-  /// [readAccessTokenVersionName] The resource name for the read access token's secret version.
-  /// [webhookSecretVersionName] Immutable. The resource name for the webhook secret's secret version. Once this field has been set, it cannot be changed. If you need to change it, please create another BitbucketServerConfig.
-  const BitbucketServerSecrets({
-    required this.adminAccessTokenVersionName,
-    required this.readAccessTokenVersionName,
-    required this.webhookSecretVersionName,
-  });
-
+  required final pulumi.Input<String> webhookSecretVersionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'adminAccessTokenVersionName': adminAccessTokenVersionName,
@@ -29,11 +21,20 @@ class BitbucketServerSecrets {
     };
   }
 
-  factory BitbucketServerSecrets.fromMap(Map<String, dynamic> map) {
-    return BitbucketServerSecrets(
-      adminAccessTokenVersionName: pulumi.Input.fromValue(map['adminAccessTokenVersionName'] as String),
-      readAccessTokenVersionName: pulumi.Input.fromValue(map['readAccessTokenVersionName'] as String),
-      webhookSecretVersionName: pulumi.Input.fromValue(map['webhookSecretVersionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminAccessTokenVersionName: pulumi.decodeInput(
+        map['adminAccessTokenVersionName'],
+        pulumi.decodeString,
+      ),
+      readAccessTokenVersionName: pulumi.decodeInput(
+        map['readAccessTokenVersionName'],
+        pulumi.decodeString,
+      ),
+      webhookSecretVersionName: pulumi.decodeInput(
+        map['webhookSecretVersionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

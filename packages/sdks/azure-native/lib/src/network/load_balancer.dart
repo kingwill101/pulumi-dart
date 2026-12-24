@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'backend_address_pool_response.dart';
 import 'extended_location_response.dart';
 import 'frontend_ipconfiguration_response.dart';
@@ -5228,36 +5229,54 @@ import 'probe_response.dart';
 class LoadBalancer extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Collection of backend address pools used by a load balancer.
-  late final pulumi.Output<List<BackendAddressPoolResponse>?> backendAddressPools;
+  late final pulumi.Output<List<BackendAddressPoolResponse>?>
+  backendAddressPools;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// The extended location of the load balancer.
   late final pulumi.Output<ExtendedLocationResponse?> extendedLocation;
+
   /// Object representing the frontend IPs to be used for the load balancer.
-  late final pulumi.Output<List<FrontendIPConfigurationResponse>?> frontendIPConfigurations;
+  late final pulumi.Output<List<FrontendIPConfigurationResponse>?>
+  frontendIPConfigurations;
+
   /// Defines an external port range for inbound NAT to a single backend port on NICs associated with a load balancer. Inbound NAT rules are created automatically for each NIC associated with the Load Balancer using an external port from this range. Defining an Inbound NAT pool on your Load Balancer is mutually exclusive with defining inbound NAT rules. Inbound NAT pools are referenced from virtual machine scale sets. NICs that are associated with individual virtual machines cannot reference an inbound NAT pool. They have to reference individual inbound NAT rules.
   late final pulumi.Output<List<InboundNatPoolResponse>?> inboundNatPools;
+
   /// Collection of inbound NAT Rules used by a load balancer. Defining inbound NAT rules on your load balancer is mutually exclusive with defining an inbound NAT pool. Inbound NAT pools are referenced from virtual machine scale sets. NICs that are associated with individual virtual machines cannot reference an Inbound NAT pool. They have to reference individual inbound NAT rules.
   late final pulumi.Output<List<InboundNatRuleResponse>?> inboundNatRules;
+
   /// Object collection representing the load balancing rules Gets the provisioning.
   late final pulumi.Output<List<LoadBalancingRuleResponse>?> loadBalancingRules;
+
   /// Resource location.
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// The outbound rules.
   late final pulumi.Output<List<OutboundRuleResponse>?> outboundRules;
+
   /// Collection of probe objects used in the load balancer.
   late final pulumi.Output<List<ProbeResponse>?> probes;
+
   /// The provisioning state of the load balancer resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The resource GUID property of the load balancer resource.
   late final pulumi.Output<String> resourceGuid;
+
   /// The load balancer SKU.
   late final pulumi.Output<LoadBalancerSkuResponse?> sku;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -5270,27 +5289,91 @@ class LoadBalancer extends pulumi.CustomResource {
     LoadBalancerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:LoadBalancer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:LoadBalancer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    backendAddressPools = registerOutput<List<BackendAddressPoolResponse>?>('backendAddressPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackendAddressPoolResponse>(guardedValue, (value) => BackendAddressPoolResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    backendAddressPools = registerOutput<List<BackendAddressPoolResponse>?>(
+      'backendAddressPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, BackendAddressPoolResponse.fromMap),
+      ),
+    );
     etag = registerOutput<String>('etag');
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    frontendIPConfigurations = registerOutput<List<FrontendIPConfigurationResponse>?>('frontendIPConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontendIPConfigurationResponse>(guardedValue, (value) => FrontendIPConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    inboundNatPools = registerOutput<List<InboundNatPoolResponse>?>('inboundNatPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InboundNatPoolResponse>(guardedValue, (value) => InboundNatPoolResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    inboundNatRules = registerOutput<List<InboundNatRuleResponse>?>('inboundNatRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InboundNatRuleResponse>(guardedValue, (value) => InboundNatRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    loadBalancingRules = registerOutput<List<LoadBalancingRuleResponse>?>('loadBalancingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancingRuleResponse>(guardedValue, (value) => LoadBalancingRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
+    frontendIPConfigurations =
+        registerOutput<List<FrontendIPConfigurationResponse>?>(
+          'frontendIPConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrontendIPConfigurationResponse.fromMap,
+            ),
+          ),
+        );
+    inboundNatPools = registerOutput<List<InboundNatPoolResponse>?>(
+      'inboundNatPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InboundNatPoolResponse.fromMap),
+      ),
+    );
+    inboundNatRules = registerOutput<List<InboundNatRuleResponse>?>(
+      'inboundNatRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InboundNatRuleResponse.fromMap),
+      ),
+    );
+    loadBalancingRules = registerOutput<List<LoadBalancingRuleResponse>?>(
+      'loadBalancingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LoadBalancingRuleResponse.fromMap),
+      ),
+    );
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    outboundRules = registerOutput<List<OutboundRuleResponse>?>('outboundRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OutboundRuleResponse>(guardedValue, (value) => OutboundRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    probes = registerOutput<List<ProbeResponse>?>('probes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ProbeResponse>(guardedValue, (value) => ProbeResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    outboundRules = registerOutput<List<OutboundRuleResponse>?>(
+      'outboundRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OutboundRuleResponse.fromMap),
+      ),
+    );
+    probes = registerOutput<List<ProbeResponse>?>(
+      'probes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ProbeResponse.fromMap),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
-    sku = registerOutput<LoadBalancerSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<LoadBalancerSkuResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerSkuResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -5304,21 +5387,85 @@ class LoadBalancer extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    backendAddressPools = registerOutput<List<BackendAddressPoolResponse>?>('backendAddressPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<BackendAddressPoolResponse>(guardedValue, (value) => BackendAddressPoolResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    backendAddressPools = registerOutput<List<BackendAddressPoolResponse>?>(
+      'backendAddressPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, BackendAddressPoolResponse.fromMap),
+      ),
+    );
     etag = registerOutput<String>('etag');
-    extendedLocation = registerOutput<ExtendedLocationResponse?>('extendedLocation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ExtendedLocationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    frontendIPConfigurations = registerOutput<List<FrontendIPConfigurationResponse>?>('frontendIPConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FrontendIPConfigurationResponse>(guardedValue, (value) => FrontendIPConfigurationResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    inboundNatPools = registerOutput<List<InboundNatPoolResponse>?>('inboundNatPools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InboundNatPoolResponse>(guardedValue, (value) => InboundNatPoolResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    inboundNatRules = registerOutput<List<InboundNatRuleResponse>?>('inboundNatRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InboundNatRuleResponse>(guardedValue, (value) => InboundNatRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    loadBalancingRules = registerOutput<List<LoadBalancingRuleResponse>?>('loadBalancingRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<LoadBalancingRuleResponse>(guardedValue, (value) => LoadBalancingRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    extendedLocation = registerOutput<ExtendedLocationResponse?>(
+      'extendedLocation',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ExtendedLocationResponse.fromMap),
+    );
+    frontendIPConfigurations =
+        registerOutput<List<FrontendIPConfigurationResponse>?>(
+          'frontendIPConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FrontendIPConfigurationResponse.fromMap,
+            ),
+          ),
+        );
+    inboundNatPools = registerOutput<List<InboundNatPoolResponse>?>(
+      'inboundNatPools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InboundNatPoolResponse.fromMap),
+      ),
+    );
+    inboundNatRules = registerOutput<List<InboundNatRuleResponse>?>(
+      'inboundNatRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, InboundNatRuleResponse.fromMap),
+      ),
+    );
+    loadBalancingRules = registerOutput<List<LoadBalancingRuleResponse>?>(
+      'loadBalancingRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, LoadBalancingRuleResponse.fromMap),
+      ),
+    );
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    outboundRules = registerOutput<List<OutboundRuleResponse>?>('outboundRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<OutboundRuleResponse>(guardedValue, (value) => OutboundRuleResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    probes = registerOutput<List<ProbeResponse>?>('probes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ProbeResponse>(guardedValue, (value) => ProbeResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    outboundRules = registerOutput<List<OutboundRuleResponse>?>(
+      'outboundRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, OutboundRuleResponse.fromMap),
+      ),
+    );
+    probes = registerOutput<List<ProbeResponse>?>(
+      'probes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ProbeResponse.fromMap),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     resourceGuid = registerOutput<String>('resourceGuid');
-    sku = registerOutput<LoadBalancerSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LoadBalancerSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<LoadBalancerSkuResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LoadBalancerSkuResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

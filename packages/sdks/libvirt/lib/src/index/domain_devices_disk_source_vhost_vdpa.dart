@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskSourceVhostVdpa {
+class const DomainDevicesDiskSourceVhostVdpa({
   /// Specifies the device to be used for the VHostVDPA source in the backing store.
-  final pulumi.Input<String> dev;
-
-  /// Creates a new [DomainDevicesDiskSourceVhostVdpa].
-  /// [dev] Specifies the device to be used for the VHostVDPA source in the backing store.
-  const DomainDevicesDiskSourceVhostVdpa({
-    required this.dev,
-  });
-
+  required final pulumi.Input<String> dev,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dev': dev,
-    };
+    return <String, dynamic>{'dev': dev};
   }
 
-  factory DomainDevicesDiskSourceVhostVdpa.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskSourceVhostVdpa(
-      dev: pulumi.Input.fromValue(map['dev'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(dev: pulumi.decodeInput(map['dev'], pulumi.decodeString));
   }
 }

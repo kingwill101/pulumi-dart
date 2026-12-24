@@ -2,27 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPlacementGroupsPlacementGroup {
-  final pulumi.Input<int> id;
-  final pulumi.Input<Map<String, String>> labels;
-  final pulumi.Input<String> name;
-  final pulumi.Input<List<int>> servers;
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetPlacementGroupsPlacementGroup].
-  /// [id] Required.
-  /// [labels] Required.
-  /// [name] Required.
-  /// [servers] Required.
-  /// [type] Required.
-  const GetPlacementGroupsPlacementGroup({
-    required this.id,
-    required this.labels,
-    required this.name,
-    required this.servers,
-    required this.type,
-  });
-
+class const GetPlacementGroupsPlacementGroup({
+  required final pulumi.Input<int> id,
+  required final pulumi.Input<Map<String, String>> labels,
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<List<int>> servers,
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -33,13 +19,19 @@ class GetPlacementGroupsPlacementGroup {
     };
   }
 
-  factory GetPlacementGroupsPlacementGroup.fromMap(Map<String, dynamic> map) {
-    return GetPlacementGroupsPlacementGroup(
-      id: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['id'])),
-      labels: pulumi.Input.fromValue((map['labels'] as Map).cast<String, String>()),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      servers: pulumi.Input.fromValue((map['servers'] as List).cast<int>()),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeInt),
+      labels: pulumi.decodeInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      servers: pulumi.decodeInput(
+        map['servers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

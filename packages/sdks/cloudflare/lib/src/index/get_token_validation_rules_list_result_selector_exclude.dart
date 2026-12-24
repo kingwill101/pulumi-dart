@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTokenValidationRulesListResultSelectorExclude {
+class const GetTokenValidationRulesListResultSelectorExclude({
   /// Excluded operation IDs.
-  final pulumi.Input<List<String>> operationIds;
-
-  /// Creates a new [GetTokenValidationRulesListResultSelectorExclude].
-  /// [operationIds] Excluded operation IDs.
-  const GetTokenValidationRulesListResultSelectorExclude({
-    required this.operationIds,
-  });
-
+  required final pulumi.Input<List<String>> operationIds,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'operationIds': operationIds,
-    };
+    return <String, dynamic>{'operationIds': operationIds};
   }
 
-  factory GetTokenValidationRulesListResultSelectorExclude.fromMap(Map<String, dynamic> map) {
-    return GetTokenValidationRulesListResultSelectorExclude(
-      operationIds: pulumi.Input.fromValue((map['operationIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operationIds: pulumi.decodeInput(
+        map['operationIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

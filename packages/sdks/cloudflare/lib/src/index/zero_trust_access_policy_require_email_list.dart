@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ZeroTrustAccessPolicyRequireEmailList {
+class const ZeroTrustAccessPolicyRequireEmailList({
   /// The ID of a previously created email list.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [ZeroTrustAccessPolicyRequireEmailList].
-  /// [id] The ID of a previously created email list.
-  const ZeroTrustAccessPolicyRequireEmailList({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory ZeroTrustAccessPolicyRequireEmailList.fromMap(Map<String, dynamic> map) {
-    return ZeroTrustAccessPolicyRequireEmailList(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

@@ -1,21 +1,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum CVSSv3PrivilegesRequiredContaineranalysisV1beta1 implements pulumi.PulumiEnum<String> {
+enum CVSSv3PrivilegesRequiredContaineranalysisV1beta1(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   privilegesRequiredUnspecified("PRIVILEGES_REQUIRED_UNSPECIFIED"),
   privilegesRequiredNone("PRIVILEGES_REQUIRED_NONE"),
   privilegesRequiredLow("PRIVILEGES_REQUIRED_LOW"),
   privilegesRequiredHigh("PRIVILEGES_REQUIRED_HIGH");
 
-  const CVSSv3PrivilegesRequiredContaineranalysisV1beta1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CVSSv3PrivilegesRequiredContaineranalysisV1beta1 fromValue(String value) {
-    for (final item in CVSSv3PrivilegesRequiredContaineranalysisV1beta1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CVSSv3PrivilegesRequiredContaineranalysisV1beta1 value: $value');
-  }
+  static CVSSv3PrivilegesRequiredContaineranalysisV1beta1 fromValue(
+    String value,
+  ) => switch (value) {
+    "PRIVILEGES_REQUIRED_UNSPECIFIED" => .privilegesRequiredUnspecified,
+    "PRIVILEGES_REQUIRED_NONE" => .privilegesRequiredNone,
+    "PRIVILEGES_REQUIRED_LOW" => .privilegesRequiredLow,
+    "PRIVILEGES_REQUIRED_HIGH" => .privilegesRequiredHigh,
+    _ => throw ArgumentError(
+      'Unknown CVSSv3PrivilegesRequiredContaineranalysisV1beta1 value: $value',
+    ),
+  };
 }

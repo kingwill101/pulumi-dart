@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Managed service identity (user assigned identities)
-class UserAssignedServiceIdentity {
+class const UserAssignedServiceIdentity({
   /// Type of manage identity
-  final pulumi.Input<dynamic> type;
+  required final pulumi.Input<dynamic> type,
+
   /// User assigned identities dictionary
-  final pulumi.Input<List<String>?>? userAssignedIdentities;
-
-  /// Creates a new [UserAssignedServiceIdentity].
-  /// [type] Type of manage identity
-  /// [userAssignedIdentities] User assigned identities dictionary
-  const UserAssignedServiceIdentity({
-    required this.type,
-    this.userAssignedIdentities,
-  });
-
+  final pulumi.Input<List<String>?>? userAssignedIdentities,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'type': type,
@@ -24,10 +17,13 @@ class UserAssignedServiceIdentity {
     };
   }
 
-  factory UserAssignedServiceIdentity.fromMap(Map<String, dynamic> map) {
-    return UserAssignedServiceIdentity(
-      type: pulumi.Input.fromValue(map['type']),
-      userAssignedIdentities: (() { final guardedValue = map['userAssignedIdentities']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeInput(map['type'], (value) => value),
+      userAssignedIdentities: pulumi.decodeOptionalInput(
+        map['userAssignedIdentities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

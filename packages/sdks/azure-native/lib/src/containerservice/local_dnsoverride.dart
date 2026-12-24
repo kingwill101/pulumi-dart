@@ -6,18 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class LocalDNSOverride {
   /// Cache max TTL in seconds. See [cache plugin](https://coredns.io/plugins/cache) for more information.
   final pulumi.Input<int?>? cacheDurationInSeconds;
+
   /// Destination server for DNS queries to be forwarded from localDNS.
   final pulumi.Input<dynamic>? forwardDestination;
+
   /// Forward policy for selecting upstream DNS server. See [forward plugin](https://coredns.io/plugins/forward) for more information.
   final pulumi.Input<dynamic>? forwardPolicy;
+
   /// Maximum number of concurrent queries. See [forward plugin](https://coredns.io/plugins/forward) for more information.
   final pulumi.Input<int?>? maxConcurrent;
+
   /// Enforce TCP or prefer UDP protocol for connections from localDNS to upstream DNS server.
   final pulumi.Input<dynamic>? protocol;
+
   /// Log level for DNS queries in localDNS.
   final pulumi.Input<dynamic>? queryLogging;
+
   /// Policy for serving stale data. See [cache plugin](https://coredns.io/plugins/cache) for more information.
   final pulumi.Input<dynamic>? serveStale;
+
   /// Serve stale duration in seconds. See [cache plugin](https://coredns.io/plugins/cache) for more information.
   final pulumi.Input<int?>? serveStaleDurationInSeconds;
 
@@ -30,7 +37,7 @@ class LocalDNSOverride {
   /// [queryLogging] Log level for DNS queries in localDNS.
   /// [serveStale] Policy for serving stale data. See [cache plugin](https://coredns.io/plugins/cache) for more information.
   /// [serveStaleDurationInSeconds] Serve stale duration in seconds. See [cache plugin](https://coredns.io/plugins/cache) for more information.
-  LocalDNSOverride({
+  new({
     pulumi.Input<int?>? cacheDurationInSeconds,
     pulumi.Input<dynamic>? forwardDestination,
     pulumi.Input<dynamic>? forwardPolicy,
@@ -39,7 +46,17 @@ class LocalDNSOverride {
     pulumi.Input<dynamic>? queryLogging,
     pulumi.Input<dynamic>? serveStale,
     pulumi.Input<int?>? serveStaleDurationInSeconds,
-  }) : cacheDurationInSeconds = cacheDurationInSeconds ?? pulumi.Input.fromValue(3600), forwardDestination = forwardDestination ?? pulumi.Input.fromValue('ClusterCoreDNS'), forwardPolicy = forwardPolicy ?? pulumi.Input.fromValue('Sequential'), maxConcurrent = maxConcurrent ?? pulumi.Input.fromValue(1000), protocol = protocol ?? pulumi.Input.fromValue('PreferUDP'), queryLogging = queryLogging ?? pulumi.Input.fromValue('Error'), serveStale = serveStale ?? pulumi.Input.fromValue('Immediate'), serveStaleDurationInSeconds = serveStaleDurationInSeconds ?? pulumi.Input.fromValue(3600);
+  }) : cacheDurationInSeconds =
+           cacheDurationInSeconds ?? pulumi.Input.fromValue(3600),
+       forwardDestination =
+           forwardDestination ?? pulumi.Input.fromValue('ClusterCoreDNS'),
+       forwardPolicy = forwardPolicy ?? pulumi.Input.fromValue('Sequential'),
+       maxConcurrent = maxConcurrent ?? pulumi.Input.fromValue(1000),
+       protocol = protocol ?? pulumi.Input.fromValue('PreferUDP'),
+       queryLogging = queryLogging ?? pulumi.Input.fromValue('Error'),
+       serveStale = serveStale ?? pulumi.Input.fromValue('Immediate'),
+       serveStaleDurationInSeconds =
+           serveStaleDurationInSeconds ?? pulumi.Input.fromValue(3600);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -54,16 +71,37 @@ class LocalDNSOverride {
     };
   }
 
-  factory LocalDNSOverride.fromMap(Map<String, dynamic> map) {
-    return LocalDNSOverride(
-      cacheDurationInSeconds: (() { final guardedValue = map['cacheDurationInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      forwardDestination: (() { final guardedValue = map['forwardDestination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      forwardPolicy: (() { final guardedValue = map['forwardPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      maxConcurrent: (() { final guardedValue = map['maxConcurrent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      protocol: (() { final guardedValue = map['protocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      queryLogging: (() { final guardedValue = map['queryLogging']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      serveStale: (() { final guardedValue = map['serveStale']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      serveStaleDurationInSeconds: (() { final guardedValue = map['serveStaleDurationInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cacheDurationInSeconds: pulumi.decodeOptionalInput(
+        map['cacheDurationInSeconds'],
+        pulumi.decodeInt,
+      ),
+      forwardDestination: pulumi.decodeOptionalInput(
+        map['forwardDestination'],
+        (value) => value,
+      ),
+      forwardPolicy: pulumi.decodeOptionalInput(
+        map['forwardPolicy'],
+        (value) => value,
+      ),
+      maxConcurrent: pulumi.decodeOptionalInput(
+        map['maxConcurrent'],
+        pulumi.decodeInt,
+      ),
+      protocol: pulumi.decodeOptionalInput(map['protocol'], (value) => value),
+      queryLogging: pulumi.decodeOptionalInput(
+        map['queryLogging'],
+        (value) => value,
+      ),
+      serveStale: pulumi.decodeOptionalInput(
+        map['serveStale'],
+        (value) => value,
+      ),
+      serveStaleDurationInSeconds: pulumi.decodeOptionalInput(
+        map['serveStaleDurationInSeconds'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

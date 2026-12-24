@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'io_thub_args.dart';
 import 'io_thub_cloud_to_device.dart';
 import 'io_thub_endpoint.dart';
@@ -891,48 +892,67 @@ import 'io_thub_state.dart';
 /// ```
 class IoTHub extends pulumi.CustomResource {
   late final pulumi.Output<IoTHubCloudToDevice> cloudToDevice;
+
   /// An `endpoint` block as defined below.
   late final pulumi.Output<List<IoTHubEndpoint>> endpoints;
   late final pulumi.Output<List<IoTHubEnrichment>> enrichments;
+
   /// The EventHub compatible endpoint for events data
   late final pulumi.Output<String> eventHubEventsEndpoint;
+
   /// The EventHub namespace for events data
   late final pulumi.Output<String> eventHubEventsNamespace;
+
   /// The EventHub compatible path for events data
   late final pulumi.Output<String> eventHubEventsPath;
+
   /// The EventHub compatible endpoint for operational data
   late final pulumi.Output<String> eventHubOperationsEndpoint;
+
   /// The EventHub compatible path for operational data
   late final pulumi.Output<String> eventHubOperationsPath;
+
   /// The number of device-to-cloud partitions used by backing event hubs. Must be between `2` and `128`. Defaults to `4`.
   late final pulumi.Output<int?> eventHubPartitionCount;
+
   /// The event hub retention to use in days. Must be between `1` and `7`. Defaults to `1`.
   late final pulumi.Output<int?> eventHubRetentionInDays;
+
   /// A `fallbackRoute` block as defined below. If the fallback route is enabled, messages that don't match any of the supplied routes are automatically sent to this route. Defaults to messages/events.
   ///
   /// &gt; **Note:** If `fallbackRoute` isn't explicitly specified, the fallback route wouldn't be enabled by default.
   late final pulumi.Output<IoTHubFallbackRoute> fallbackRoute;
+
   /// A `fileUpload` block as defined below.
   late final pulumi.Output<IoTHubFileUpload?> fileUpload;
+
   /// The hostname of the IotHub Resource.
   late final pulumi.Output<String> hostname;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<IoTHubIdentity?> identity;
+
   /// If false, SAS tokens with Iot hub scoped SAS keys cannot be used for authentication. Defaults to `true`.
   late final pulumi.Output<bool?> localAuthenticationEnabled;
+
   /// Specifies the supported Azure location where the resource has to be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
   late final pulumi.Output<String?> minTlsVersion;
+
   /// Specifies the name of the IotHub resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A `networkRuleSet` block as defined below.
   late final pulumi.Output<List<IoTHubNetworkRuleSet>?> networkRuleSets;
   late final pulumi.Output<bool?> publicNetworkAccessEnabled;
+
   /// The name of the resource group under which the IotHub resource has to be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
   late final pulumi.Output<List<IoTHubRoute>> routes;
+
   /// One or more `sharedAccessPolicy` blocks as defined below.
   late final pulumi.Output<List<IoTHubSharedAccessPolicy>> sharedAccessPolicies;
+
   /// A `sku` block as defined below.
   late final pulumi.Output<IoTHubSku> sku;
   late final pulumi.Output<Map<String, String>?> tags;
@@ -942,41 +962,100 @@ class IoTHub extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [IoTHub]. {@macro pulumi_iot_io_thub_io_thub_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  IoTHub(
-    String name, {
-    IoTHubArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:iot/ioTHub:IoTHub',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    cloudToDevice = registerOutput<IoTHubCloudToDevice>('cloudToDevice', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTHubCloudToDevice.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    endpoints = registerOutput<List<IoTHubEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IoTHubEndpoint>(guardedValue, (value) => IoTHubEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    enrichments = registerOutput<List<IoTHubEnrichment>>('enrichments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IoTHubEnrichment>(guardedValue, (value) => IoTHubEnrichment.fromMap((value as Map).cast<String, dynamic>())); });
+  IoTHub(String name, {IoTHubArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:iot/ioTHub:IoTHub',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+      ) {
+    cloudToDevice = registerOutput<IoTHubCloudToDevice>(
+      'cloudToDevice',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTHubCloudToDevice.fromMap),
+    );
+    endpoints = registerOutput<List<IoTHubEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IoTHubEndpoint.fromMap),
+      ),
+    );
+    enrichments = registerOutput<List<IoTHubEnrichment>>(
+      'enrichments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IoTHubEnrichment.fromMap),
+      ),
+    );
     eventHubEventsEndpoint = registerOutput<String>('eventHubEventsEndpoint');
     eventHubEventsNamespace = registerOutput<String>('eventHubEventsNamespace');
     eventHubEventsPath = registerOutput<String>('eventHubEventsPath');
-    eventHubOperationsEndpoint = registerOutput<String>('eventHubOperationsEndpoint');
+    eventHubOperationsEndpoint = registerOutput<String>(
+      'eventHubOperationsEndpoint',
+    );
     eventHubOperationsPath = registerOutput<String>('eventHubOperationsPath');
     eventHubPartitionCount = registerOutput<int?>('eventHubPartitionCount');
     eventHubRetentionInDays = registerOutput<int?>('eventHubRetentionInDays');
-    fallbackRoute = registerOutput<IoTHubFallbackRoute>('fallbackRoute', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTHubFallbackRoute.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fileUpload = registerOutput<IoTHubFileUpload?>('fileUpload', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTHubFileUpload.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    fallbackRoute = registerOutput<IoTHubFallbackRoute>(
+      'fallbackRoute',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTHubFallbackRoute.fromMap),
+    );
+    fileUpload = registerOutput<IoTHubFileUpload?>(
+      'fileUpload',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTHubFileUpload.fromMap),
+    );
     hostname = registerOutput<String>('hostname');
-    identity = registerOutput<IoTHubIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTHubIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    localAuthenticationEnabled = registerOutput<bool?>('localAuthenticationEnabled');
+    identity = registerOutput<IoTHubIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTHubIdentity.fromMap),
+    );
+    localAuthenticationEnabled = registerOutput<bool?>(
+      'localAuthenticationEnabled',
+    );
     location = registerOutput<String>('location');
     minTlsVersion = registerOutput<String?>('minTlsVersion');
     this.name = registerOutput<String>('name');
-    networkRuleSets = registerOutput<List<IoTHubNetworkRuleSet>?>('networkRuleSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IoTHubNetworkRuleSet>(guardedValue, (value) => IoTHubNetworkRuleSet.fromMap((value as Map).cast<String, dynamic>())); });
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    networkRuleSets = registerOutput<List<IoTHubNetworkRuleSet>?>(
+      'networkRuleSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IoTHubNetworkRuleSet.fromMap),
+      ),
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    routes = registerOutput<List<IoTHubRoute>>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IoTHubRoute>(guardedValue, (value) => IoTHubRoute.fromMap((value as Map).cast<String, dynamic>())); });
-    sharedAccessPolicies = registerOutput<List<IoTHubSharedAccessPolicy>>('sharedAccessPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IoTHubSharedAccessPolicy>(guardedValue, (value) => IoTHubSharedAccessPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    sku = registerOutput<IoTHubSku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTHubSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    routes = registerOutput<List<IoTHubRoute>>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IoTHubRoute.fromMap),
+      ),
+    );
+    sharedAccessPolicies = registerOutput<List<IoTHubSharedAccessPolicy>>(
+      'sharedAccessPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IoTHubSharedAccessPolicy.fromMap),
+      ),
+    );
+    sku = registerOutput<IoTHubSku>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, IoTHubSku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -999,36 +1078,98 @@ class IoTHub extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:iot/ioTHub:IoTHub',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    cloudToDevice = registerOutput<IoTHubCloudToDevice>('cloudToDevice', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTHubCloudToDevice.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    endpoints = registerOutput<List<IoTHubEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IoTHubEndpoint>(guardedValue, (value) => IoTHubEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    enrichments = registerOutput<List<IoTHubEnrichment>>('enrichments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IoTHubEnrichment>(guardedValue, (value) => IoTHubEnrichment.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:iot/ioTHub:IoTHub',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    cloudToDevice = registerOutput<IoTHubCloudToDevice>(
+      'cloudToDevice',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTHubCloudToDevice.fromMap),
+    );
+    endpoints = registerOutput<List<IoTHubEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IoTHubEndpoint.fromMap),
+      ),
+    );
+    enrichments = registerOutput<List<IoTHubEnrichment>>(
+      'enrichments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IoTHubEnrichment.fromMap),
+      ),
+    );
     eventHubEventsEndpoint = registerOutput<String>('eventHubEventsEndpoint');
     eventHubEventsNamespace = registerOutput<String>('eventHubEventsNamespace');
     eventHubEventsPath = registerOutput<String>('eventHubEventsPath');
-    eventHubOperationsEndpoint = registerOutput<String>('eventHubOperationsEndpoint');
+    eventHubOperationsEndpoint = registerOutput<String>(
+      'eventHubOperationsEndpoint',
+    );
     eventHubOperationsPath = registerOutput<String>('eventHubOperationsPath');
     eventHubPartitionCount = registerOutput<int?>('eventHubPartitionCount');
     eventHubRetentionInDays = registerOutput<int?>('eventHubRetentionInDays');
-    fallbackRoute = registerOutput<IoTHubFallbackRoute>('fallbackRoute', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTHubFallbackRoute.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fileUpload = registerOutput<IoTHubFileUpload?>('fileUpload', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTHubFileUpload.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    fallbackRoute = registerOutput<IoTHubFallbackRoute>(
+      'fallbackRoute',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTHubFallbackRoute.fromMap),
+    );
+    fileUpload = registerOutput<IoTHubFileUpload?>(
+      'fileUpload',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTHubFileUpload.fromMap),
+    );
     hostname = registerOutput<String>('hostname');
-    identity = registerOutput<IoTHubIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTHubIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    localAuthenticationEnabled = registerOutput<bool?>('localAuthenticationEnabled');
+    identity = registerOutput<IoTHubIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTHubIdentity.fromMap),
+    );
+    localAuthenticationEnabled = registerOutput<bool?>(
+      'localAuthenticationEnabled',
+    );
     location = registerOutput<String>('location');
     minTlsVersion = registerOutput<String?>('minTlsVersion');
     this.name = registerOutput<String>('name');
-    networkRuleSets = registerOutput<List<IoTHubNetworkRuleSet>?>('networkRuleSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IoTHubNetworkRuleSet>(guardedValue, (value) => IoTHubNetworkRuleSet.fromMap((value as Map).cast<String, dynamic>())); });
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    networkRuleSets = registerOutput<List<IoTHubNetworkRuleSet>?>(
+      'networkRuleSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IoTHubNetworkRuleSet.fromMap),
+      ),
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    routes = registerOutput<List<IoTHubRoute>>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IoTHubRoute>(guardedValue, (value) => IoTHubRoute.fromMap((value as Map).cast<String, dynamic>())); });
-    sharedAccessPolicies = registerOutput<List<IoTHubSharedAccessPolicy>>('sharedAccessPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IoTHubSharedAccessPolicy>(guardedValue, (value) => IoTHubSharedAccessPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    sku = registerOutput<IoTHubSku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTHubSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    routes = registerOutput<List<IoTHubRoute>>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IoTHubRoute.fromMap),
+      ),
+    );
+    sharedAccessPolicies = registerOutput<List<IoTHubSharedAccessPolicy>>(
+      'sharedAccessPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IoTHubSharedAccessPolicy.fromMap),
+      ),
+    );
+    sku = registerOutput<IoTHubSku>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, IoTHubSku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -1041,31 +1182,93 @@ class IoTHub extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    cloudToDevice = registerOutput<IoTHubCloudToDevice>('cloudToDevice', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTHubCloudToDevice.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    endpoints = registerOutput<List<IoTHubEndpoint>>('endpoints', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IoTHubEndpoint>(guardedValue, (value) => IoTHubEndpoint.fromMap((value as Map).cast<String, dynamic>())); });
-    enrichments = registerOutput<List<IoTHubEnrichment>>('enrichments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IoTHubEnrichment>(guardedValue, (value) => IoTHubEnrichment.fromMap((value as Map).cast<String, dynamic>())); });
+    cloudToDevice = registerOutput<IoTHubCloudToDevice>(
+      'cloudToDevice',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTHubCloudToDevice.fromMap),
+    );
+    endpoints = registerOutput<List<IoTHubEndpoint>>(
+      'endpoints',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IoTHubEndpoint.fromMap),
+      ),
+    );
+    enrichments = registerOutput<List<IoTHubEnrichment>>(
+      'enrichments',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IoTHubEnrichment.fromMap),
+      ),
+    );
     eventHubEventsEndpoint = registerOutput<String>('eventHubEventsEndpoint');
     eventHubEventsNamespace = registerOutput<String>('eventHubEventsNamespace');
     eventHubEventsPath = registerOutput<String>('eventHubEventsPath');
-    eventHubOperationsEndpoint = registerOutput<String>('eventHubOperationsEndpoint');
+    eventHubOperationsEndpoint = registerOutput<String>(
+      'eventHubOperationsEndpoint',
+    );
     eventHubOperationsPath = registerOutput<String>('eventHubOperationsPath');
     eventHubPartitionCount = registerOutput<int?>('eventHubPartitionCount');
     eventHubRetentionInDays = registerOutput<int?>('eventHubRetentionInDays');
-    fallbackRoute = registerOutput<IoTHubFallbackRoute>('fallbackRoute', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTHubFallbackRoute.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fileUpload = registerOutput<IoTHubFileUpload?>('fileUpload', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTHubFileUpload.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    fallbackRoute = registerOutput<IoTHubFallbackRoute>(
+      'fallbackRoute',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTHubFallbackRoute.fromMap),
+    );
+    fileUpload = registerOutput<IoTHubFileUpload?>(
+      'fileUpload',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTHubFileUpload.fromMap),
+    );
     hostname = registerOutput<String>('hostname');
-    identity = registerOutput<IoTHubIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTHubIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    localAuthenticationEnabled = registerOutput<bool?>('localAuthenticationEnabled');
+    identity = registerOutput<IoTHubIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, IoTHubIdentity.fromMap),
+    );
+    localAuthenticationEnabled = registerOutput<bool?>(
+      'localAuthenticationEnabled',
+    );
     location = registerOutput<String>('location');
     minTlsVersion = registerOutput<String?>('minTlsVersion');
-    this.name = registerOutput<String>('name');
-    networkRuleSets = registerOutput<List<IoTHubNetworkRuleSet>?>('networkRuleSets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IoTHubNetworkRuleSet>(guardedValue, (value) => IoTHubNetworkRuleSet.fromMap((value as Map).cast<String, dynamic>())); });
-    publicNetworkAccessEnabled = registerOutput<bool?>('publicNetworkAccessEnabled');
+    name = registerOutput<String>('name');
+    networkRuleSets = registerOutput<List<IoTHubNetworkRuleSet>?>(
+      'networkRuleSets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IoTHubNetworkRuleSet.fromMap),
+      ),
+    );
+    publicNetworkAccessEnabled = registerOutput<bool?>(
+      'publicNetworkAccessEnabled',
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    routes = registerOutput<List<IoTHubRoute>>('routes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IoTHubRoute>(guardedValue, (value) => IoTHubRoute.fromMap((value as Map).cast<String, dynamic>())); });
-    sharedAccessPolicies = registerOutput<List<IoTHubSharedAccessPolicy>>('sharedAccessPolicies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<IoTHubSharedAccessPolicy>(guardedValue, (value) => IoTHubSharedAccessPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    sku = registerOutput<IoTHubSku>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return IoTHubSku.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    routes = registerOutput<List<IoTHubRoute>>(
+      'routes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, IoTHubRoute.fromMap),
+      ),
+    );
+    sharedAccessPolicies = registerOutput<List<IoTHubSharedAccessPolicy>>(
+      'sharedAccessPolicies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, IoTHubSharedAccessPolicy.fromMap),
+      ),
+    );
+    sku = registerOutput<IoTHubSku>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, IoTHubSku.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

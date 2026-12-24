@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_b2_ctenant_args.dart';
 import 'get_b2_ctenant_result.dart';
 import 'get_ciamtenant_args.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetB2CTenantResult> getB2CTenantOutput(
   GetB2CTenantArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azureactivedirectory:getB2CTenant',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetB2CTenantResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azureactivedirectory:getB2CTenant',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetB2CTenantResult.fromMap);
 }
 
 /// Get the Azure AD for customers tenant resource.
@@ -59,11 +62,13 @@ pulumi.Output<GetCIAMTenantResult> getCIAMTenantOutput(
   GetCIAMTenantArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azureactivedirectory:getCIAMTenant',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCIAMTenantResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azureactivedirectory:getCIAMTenant',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCIAMTenantResult.fromMap);
 }
 
 /// Gets a Guest Usages resource for the Microsoft.AzureActiveDirectory resource provider
@@ -90,9 +95,11 @@ pulumi.Output<GetGuestUsageResult> getGuestUsageOutput(
   GetGuestUsageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azureactivedirectory:getGuestUsage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGuestUsageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azureactivedirectory:getGuestUsage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGuestUsageResult.fromMap);
 }

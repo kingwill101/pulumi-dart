@@ -1,21 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Custom authentication configuration.
-enum BrokerAuthenticationMethod implements pulumi.PulumiEnum<String> {
+enum BrokerAuthenticationMethod(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   custom("Custom"),
   serviceAccountToken("ServiceAccountToken"),
   x509("X509");
 
-  const BrokerAuthenticationMethod(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BrokerAuthenticationMethod fromValue(String value) {
-    for (final item in BrokerAuthenticationMethod.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BrokerAuthenticationMethod value: $value');
-  }
+  static BrokerAuthenticationMethod fromValue(String value) => switch (value) {
+    "Custom" => .custom,
+    "ServiceAccountToken" => .serviceAccountToken,
+    "X509" => .x509,
+    _ => throw ArgumentError(
+      'Unknown BrokerAuthenticationMethod value: $value',
+    ),
+  };
 }

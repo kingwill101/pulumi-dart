@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'share_args.dart';
 import 'share_excluded_recipient.dart';
 import 'share_recipient.dart';
@@ -275,41 +276,58 @@ import 'share_state.dart';
 class Share extends pulumi.CustomResource {
   /// Account identifier.
   late final pulumi.Output<String> accountId;
+
   /// The display name of an account.
   late final pulumi.Output<String> accountName;
+
   /// The number of recipients in the 'associated' state. This field is only included when requested via the 'include*recipient*counts' parameter.
   late final pulumi.Output<int> associatedRecipientCount;
+
   /// The number of recipients in the 'associating' state. This field is only included when requested via the 'include*recipient*counts' parameter.
   late final pulumi.Output<int> associatingRecipientCount;
+
   /// When the object was created.
   late final pulumi.Output<String> created;
+
   /// The number of recipients in the 'disassociated' state. This field is only included when requested via the 'include*recipient*counts' parameter.
   late final pulumi.Output<int> disassociatedRecipientCount;
+
   /// The number of recipients in the 'disassociating' state. This field is only included when requested via the 'include*recipient*counts' parameter.
   late final pulumi.Output<int> disassociatingRecipientCount;
+
   /// Accounts to exclude from an organization-targeted share. Only allowed when `recipients` contains no account entries. The share owner cannot be excluded. Duplicate entries are ignored.
   late final pulumi.Output<List<ShareExcludedRecipient>?> excludedRecipients;
+
   /// Include recipient counts in the response.
   late final pulumi.Output<bool?> includeRecipientCounts;
+
   /// Include resources in the response.
   late final pulumi.Output<bool?> includeResources;
+
   /// Include share tags in the response. `api` reads tags from the tag service; `mirror` reads a local, eventually consistent replica. If the tag lookup fails, the response omits `tags`.
   /// Available values: "api", "mirror".
   late final pulumi.Output<String?> includeTagsFrom;
+
   /// Available values: "sent", "received".
   late final pulumi.Output<String> kind;
+
   /// When the object was last modified.
   late final pulumi.Output<String> modified;
+
   /// The name of the share.
   late final pulumi.Output<String> name;
+
   /// Organization identifier.
   late final pulumi.Output<String> organizationId;
   late final pulumi.Output<List<ShareRecipient>?> recipients;
   late final pulumi.Output<List<ShareResource>?> resources;
+
   /// Available values: "active", "deleting", "deleted".
   late final pulumi.Output<String> status;
+
   /// Tags associated with the share.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Available values: "account", "organization".
   late final pulumi.Output<String> targetType;
 
@@ -317,24 +335,34 @@ class Share extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Share]. {@macro pulumi_index_share_share_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Share(
-    String name, {
-    ShareArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'cloudflare:index/share:Share',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+  Share(String name, {ShareArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'cloudflare:index/share:Share',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+      ) {
     accountId = registerOutput<String>('accountId');
     accountName = registerOutput<String>('accountName');
     associatedRecipientCount = registerOutput<int>('associatedRecipientCount');
-    associatingRecipientCount = registerOutput<int>('associatingRecipientCount');
+    associatingRecipientCount = registerOutput<int>(
+      'associatingRecipientCount',
+    );
     created = registerOutput<String>('created');
-    disassociatedRecipientCount = registerOutput<int>('disassociatedRecipientCount');
-    disassociatingRecipientCount = registerOutput<int>('disassociatingRecipientCount');
-    excludedRecipients = registerOutput<List<ShareExcludedRecipient>?>('excludedRecipients', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ShareExcludedRecipient>(guardedValue, (value) => ShareExcludedRecipient.fromMap((value as Map).cast<String, dynamic>())); });
+    disassociatedRecipientCount = registerOutput<int>(
+      'disassociatedRecipientCount',
+    );
+    disassociatingRecipientCount = registerOutput<int>(
+      'disassociatingRecipientCount',
+    );
+    excludedRecipients = registerOutput<List<ShareExcludedRecipient>?>(
+      'excludedRecipients',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ShareExcludedRecipient.fromMap),
+      ),
+    );
     includeRecipientCounts = registerOutput<bool?>('includeRecipientCounts');
     includeResources = registerOutput<bool?>('includeResources');
     includeTagsFrom = registerOutput<String?>('includeTagsFrom');
@@ -342,10 +370,28 @@ class Share extends pulumi.CustomResource {
     modified = registerOutput<String>('modified');
     this.name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
-    recipients = registerOutput<List<ShareRecipient>?>('recipients', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ShareRecipient>(guardedValue, (value) => ShareRecipient.fromMap((value as Map).cast<String, dynamic>())); });
-    resources = registerOutput<List<ShareResource>?>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ShareResource>(guardedValue, (value) => ShareResource.fromMap((value as Map).cast<String, dynamic>())); });
+    recipients = registerOutput<List<ShareRecipient>?>(
+      'recipients',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ShareRecipient.fromMap),
+      ),
+    );
+    resources = registerOutput<List<ShareResource>?>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ShareResource.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetType = registerOutput<String>('targetType');
   }
 
@@ -368,19 +414,32 @@ class Share extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/share:Share',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/share:Share',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     accountName = registerOutput<String>('accountName');
     associatedRecipientCount = registerOutput<int>('associatedRecipientCount');
-    associatingRecipientCount = registerOutput<int>('associatingRecipientCount');
+    associatingRecipientCount = registerOutput<int>(
+      'associatingRecipientCount',
+    );
     created = registerOutput<String>('created');
-    disassociatedRecipientCount = registerOutput<int>('disassociatedRecipientCount');
-    disassociatingRecipientCount = registerOutput<int>('disassociatingRecipientCount');
-    excludedRecipients = registerOutput<List<ShareExcludedRecipient>?>('excludedRecipients', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ShareExcludedRecipient>(guardedValue, (value) => ShareExcludedRecipient.fromMap((value as Map).cast<String, dynamic>())); });
+    disassociatedRecipientCount = registerOutput<int>(
+      'disassociatedRecipientCount',
+    );
+    disassociatingRecipientCount = registerOutput<int>(
+      'disassociatingRecipientCount',
+    );
+    excludedRecipients = registerOutput<List<ShareExcludedRecipient>?>(
+      'excludedRecipients',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ShareExcludedRecipient.fromMap),
+      ),
+    );
     includeRecipientCounts = registerOutput<bool?>('includeRecipientCounts');
     includeResources = registerOutput<bool?>('includeResources');
     includeTagsFrom = registerOutput<String?>('includeTagsFrom');
@@ -388,10 +447,28 @@ class Share extends pulumi.CustomResource {
     modified = registerOutput<String>('modified');
     this.name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
-    recipients = registerOutput<List<ShareRecipient>?>('recipients', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ShareRecipient>(guardedValue, (value) => ShareRecipient.fromMap((value as Map).cast<String, dynamic>())); });
-    resources = registerOutput<List<ShareResource>?>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ShareResource>(guardedValue, (value) => ShareResource.fromMap((value as Map).cast<String, dynamic>())); });
+    recipients = registerOutput<List<ShareRecipient>?>(
+      'recipients',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ShareRecipient.fromMap),
+      ),
+    );
+    resources = registerOutput<List<ShareResource>?>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ShareResource.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetType = registerOutput<String>('targetType');
   }
 
@@ -407,22 +484,53 @@ class Share extends pulumi.CustomResource {
     accountId = registerOutput<String>('accountId');
     accountName = registerOutput<String>('accountName');
     associatedRecipientCount = registerOutput<int>('associatedRecipientCount');
-    associatingRecipientCount = registerOutput<int>('associatingRecipientCount');
+    associatingRecipientCount = registerOutput<int>(
+      'associatingRecipientCount',
+    );
     created = registerOutput<String>('created');
-    disassociatedRecipientCount = registerOutput<int>('disassociatedRecipientCount');
-    disassociatingRecipientCount = registerOutput<int>('disassociatingRecipientCount');
-    excludedRecipients = registerOutput<List<ShareExcludedRecipient>?>('excludedRecipients', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ShareExcludedRecipient>(guardedValue, (value) => ShareExcludedRecipient.fromMap((value as Map).cast<String, dynamic>())); });
+    disassociatedRecipientCount = registerOutput<int>(
+      'disassociatedRecipientCount',
+    );
+    disassociatingRecipientCount = registerOutput<int>(
+      'disassociatingRecipientCount',
+    );
+    excludedRecipients = registerOutput<List<ShareExcludedRecipient>?>(
+      'excludedRecipients',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ShareExcludedRecipient.fromMap),
+      ),
+    );
     includeRecipientCounts = registerOutput<bool?>('includeRecipientCounts');
     includeResources = registerOutput<bool?>('includeResources');
     includeTagsFrom = registerOutput<String?>('includeTagsFrom');
     kind = registerOutput<String>('kind');
     modified = registerOutput<String>('modified');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
-    recipients = registerOutput<List<ShareRecipient>?>('recipients', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ShareRecipient>(guardedValue, (value) => ShareRecipient.fromMap((value as Map).cast<String, dynamic>())); });
-    resources = registerOutput<List<ShareResource>?>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ShareResource>(guardedValue, (value) => ShareResource.fromMap((value as Map).cast<String, dynamic>())); });
+    recipients = registerOutput<List<ShareRecipient>?>(
+      'recipients',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ShareRecipient.fromMap),
+      ),
+    );
+    resources = registerOutput<List<ShareResource>?>(
+      'resources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ShareResource.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     targetType = registerOutput<String>('targetType');
   }
 }

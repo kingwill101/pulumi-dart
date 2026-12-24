@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRecordsResourceRecordSetCidrRoutingConfig {
+class const GetRecordsResourceRecordSetCidrRoutingConfig({
   /// The CIDR collection ID.
-  final pulumi.Input<String> collectionId;
+  required final pulumi.Input<String> collectionId,
+
   /// The CIDR collection location name.
-  final pulumi.Input<String> locationName;
-
-  /// Creates a new [GetRecordsResourceRecordSetCidrRoutingConfig].
-  /// [collectionId] The CIDR collection ID.
-  /// [locationName] The CIDR collection location name.
-  const GetRecordsResourceRecordSetCidrRoutingConfig({
-    required this.collectionId,
-    required this.locationName,
-  });
-
+  required final pulumi.Input<String> locationName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'collectionId': collectionId,
@@ -23,10 +16,16 @@ class GetRecordsResourceRecordSetCidrRoutingConfig {
     };
   }
 
-  factory GetRecordsResourceRecordSetCidrRoutingConfig.fromMap(Map<String, dynamic> map) {
-    return GetRecordsResourceRecordSetCidrRoutingConfig(
-      collectionId: pulumi.Input.fromValue(map['collectionId'] as String),
-      locationName: pulumi.Input.fromValue(map['locationName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      collectionId: pulumi.decodeInput(
+        map['collectionId'],
+        pulumi.decodeString,
+      ),
+      locationName: pulumi.decodeInput(
+        map['locationName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

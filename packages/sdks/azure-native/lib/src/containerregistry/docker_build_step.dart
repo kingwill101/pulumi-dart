@@ -1,26 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'argument.dart';
 
 /// The Docker build step.
 class DockerBuildStep {
   /// The collection of override arguments to be used when executing this build step.
   final pulumi.Input<List<Argument>?>? arguments;
+
   /// The token (git PAT or SAS token of storage account blob) associated with the context for a step.
   final pulumi.Input<String?>? contextAccessToken;
+
   /// The URL(absolute or relative) of the source context for the task step.
   final pulumi.Input<String?>? contextPath;
+
   /// The Docker file path relative to the source context.
   final pulumi.Input<String> dockerFilePath;
+
   /// The fully qualified image names including the repository and tag.
   final pulumi.Input<List<String>?>? imageNames;
+
   /// The value of this property indicates whether the image built should be pushed to the registry or not.
   final pulumi.Input<bool?>? isPushEnabled;
+
   /// The value of this property indicates whether the image cache is enabled or not.
   final pulumi.Input<bool?>? noCache;
+
   /// The name of the target build stage for the docker build.
   final pulumi.Input<String?>? target;
+
   /// The type of the step.
   /// Expected value is 'Docker'.
   final pulumi.Input<String> type;
@@ -35,7 +44,7 @@ class DockerBuildStep {
   /// [noCache] The value of this property indicates whether the image cache is enabled or not.
   /// [target] The name of the target build stage for the docker build.
   /// [type] The type of the step.
-  DockerBuildStep({
+  new({
     this.arguments,
     this.contextAccessToken,
     this.contextPath,
@@ -45,11 +54,22 @@ class DockerBuildStep {
     pulumi.Input<bool?>? noCache,
     this.target,
     required this.type,
-  }) : isPushEnabled = isPushEnabled ?? pulumi.Input.fromValue(true), noCache = noCache ?? pulumi.Input.fromValue(false);
+  }) : isPushEnabled = isPushEnabled ?? pulumi.Input.fromValue(true),
+       noCache = noCache ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'arguments': ?pulumi.Input.mapOptionalInputValue<List<Argument>, List<Map<String, dynamic>>>(arguments, (value) => pulumi.Input.encodeList<Argument, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'arguments':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<Argument>,
+            List<Map<String, dynamic>>
+          >(
+            arguments,
+            (value) => pulumi.Input.encodeList<Argument, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
       'contextAccessToken': ?contextAccessToken,
       'contextPath': ?contextPath,
       'dockerFilePath': dockerFilePath,
@@ -61,17 +81,35 @@ class DockerBuildStep {
     };
   }
 
-  factory DockerBuildStep.fromMap(Map<String, dynamic> map) {
-    return DockerBuildStep(
-      arguments: (() { final guardedValue = map['arguments']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<Argument>(guardedValue, (value) => Argument.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      contextAccessToken: (() { final guardedValue = map['contextAccessToken']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      contextPath: (() { final guardedValue = map['contextPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dockerFilePath: pulumi.Input.fromValue(map['dockerFilePath'] as String),
-      imageNames: (() { final guardedValue = map['imageNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      isPushEnabled: (() { final guardedValue = map['isPushEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      noCache: (() { final guardedValue = map['noCache']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      target: (() { final guardedValue = map['target']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arguments: pulumi.decodeOptionalInput(
+        map['arguments'],
+        (value) => pulumi.decodeObjectList(value, Argument.fromMap),
+      ),
+      contextAccessToken: pulumi.decodeOptionalInput(
+        map['contextAccessToken'],
+        pulumi.decodeString,
+      ),
+      contextPath: pulumi.decodeOptionalInput(
+        map['contextPath'],
+        pulumi.decodeString,
+      ),
+      dockerFilePath: pulumi.decodeInput(
+        map['dockerFilePath'],
+        pulumi.decodeString,
+      ),
+      imageNames: pulumi.decodeOptionalInput(
+        map['imageNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      isPushEnabled: pulumi.decodeOptionalInput(
+        map['isPushEnabled'],
+        pulumi.decodeBool,
+      ),
+      noCache: pulumi.decodeOptionalInput(map['noCache'], pulumi.decodeBool),
+      target: pulumi.decodeOptionalInput(map['target'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

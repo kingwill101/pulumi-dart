@@ -6,31 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVolumeBucket.
 /// {@endtemplate}
 /// {@macro pulumi_netapp_get_volume_bucket_get_volume_bucket_args_doc}
-class GetVolumeBucketArgs {
+class const GetVolumeBucketArgs({
   /// The name of the NetApp Volume Bucket.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ARM ID of the parent NetApp Volume.
-  final pulumi.Input<String> netappVolumeId;
-
-  /// Creates a new [GetVolumeBucketArgs].
-  /// [name] The name of the NetApp Volume Bucket.
-  /// [netappVolumeId] The ARM ID of the parent NetApp Volume.
-  const GetVolumeBucketArgs({
-    required this.name,
-    required this.netappVolumeId,
-  });
-
+  required final pulumi.Input<String> netappVolumeId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'netappVolumeId': netappVolumeId,
-    };
+    return <String, dynamic>{'name': name, 'netappVolumeId': netappVolumeId};
   }
 
-  factory GetVolumeBucketArgs.fromMap(Map<String, dynamic> map) {
-    return GetVolumeBucketArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      netappVolumeId: pulumi.Input.fromValue(map['netappVolumeId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      netappVolumeId: pulumi.decodeInput(
+        map['netappVolumeId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

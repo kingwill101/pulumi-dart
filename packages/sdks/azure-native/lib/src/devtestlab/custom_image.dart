@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_image_args.dart';
 import 'custom_image_properties_custom_response.dart';
 import 'custom_image_properties_from_plan_response.dart';
@@ -227,38 +228,57 @@ import 'system_data_response.dart';
 class CustomImage extends pulumi.CustomResource {
   /// The author of the custom image.
   late final pulumi.Output<String?> author;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The creation date of the custom image.
   late final pulumi.Output<String> creationDate;
+
   /// Storage information about the plan related to this custom image
-  late final pulumi.Output<CustomImagePropertiesFromPlanResponse?> customImagePlan;
+  late final pulumi.Output<CustomImagePropertiesFromPlanResponse?>
+  customImagePlan;
+
   /// Storage information about the data disks present in the custom image
-  late final pulumi.Output<List<DataDiskStorageTypeInfoResponse>?> dataDiskStorageInfo;
+  late final pulumi.Output<List<DataDiskStorageTypeInfoResponse>?>
+  dataDiskStorageInfo;
+
   /// The description of the custom image.
   late final pulumi.Output<String?> description;
+
   /// Whether or not the custom images underlying offer/plan has been enabled for programmatic deployment
   late final pulumi.Output<bool?> isPlanAuthorized;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String?> location;
+
   /// The Managed Image Id backing the custom image.
   late final pulumi.Output<String?> managedImageId;
+
   /// The Managed Snapshot Id backing the custom image.
   late final pulumi.Output<String?> managedSnapshotId;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The provisioning status of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The unique immutable identifier of a resource (Guid).
   late final pulumi.Output<String> uniqueIdentifier;
+
   /// The VHD from which the image is to be created.
   late final pulumi.Output<CustomImagePropertiesCustomResponse?> vhd;
+
   /// The virtual machine from which the image is to be created.
   late final pulumi.Output<CustomImagePropertiesFromVmResponse?> vm;
 
@@ -271,16 +291,32 @@ class CustomImage extends pulumi.CustomResource {
     CustomImageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:devtestlab:CustomImage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:devtestlab:CustomImage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     author = registerOutput<String?>('author');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     creationDate = registerOutput<String>('creationDate');
-    customImagePlan = registerOutput<CustomImagePropertiesFromPlanResponse?>('customImagePlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomImagePropertiesFromPlanResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataDiskStorageInfo = registerOutput<List<DataDiskStorageTypeInfoResponse>?>('dataDiskStorageInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataDiskStorageTypeInfoResponse>(guardedValue, (value) => DataDiskStorageTypeInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    customImagePlan = registerOutput<CustomImagePropertiesFromPlanResponse?>(
+      'customImagePlan',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomImagePropertiesFromPlanResponse.fromMap,
+      ),
+    );
+    dataDiskStorageInfo =
+        registerOutput<List<DataDiskStorageTypeInfoResponse>?>(
+          'dataDiskStorageInfo',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataDiskStorageTypeInfoResponse.fromMap,
+            ),
+          ),
+        );
     description = registerOutput<String?>('description');
     isPlanAuthorized = registerOutput<bool?>('isPlanAuthorized');
     location = registerOutput<String?>('location');
@@ -288,12 +324,34 @@ class CustomImage extends pulumi.CustomResource {
     managedSnapshotId = registerOutput<String?>('managedSnapshotId');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uniqueIdentifier = registerOutput<String>('uniqueIdentifier');
-    vhd = registerOutput<CustomImagePropertiesCustomResponse?>('vhd', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomImagePropertiesCustomResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vm = registerOutput<CustomImagePropertiesFromVmResponse?>('vm', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomImagePropertiesFromVmResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vhd = registerOutput<CustomImagePropertiesCustomResponse?>(
+      'vhd',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomImagePropertiesCustomResponse.fromMap,
+      ),
+    );
+    vm = registerOutput<CustomImagePropertiesFromVmResponse?>(
+      'vm',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomImagePropertiesFromVmResponse.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CustomImage] resource.
@@ -308,20 +366,58 @@ class CustomImage extends pulumi.CustomResource {
     author = registerOutput<String?>('author');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     creationDate = registerOutput<String>('creationDate');
-    customImagePlan = registerOutput<CustomImagePropertiesFromPlanResponse?>('customImagePlan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomImagePropertiesFromPlanResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    dataDiskStorageInfo = registerOutput<List<DataDiskStorageTypeInfoResponse>?>('dataDiskStorageInfo', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<DataDiskStorageTypeInfoResponse>(guardedValue, (value) => DataDiskStorageTypeInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    customImagePlan = registerOutput<CustomImagePropertiesFromPlanResponse?>(
+      'customImagePlan',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomImagePropertiesFromPlanResponse.fromMap,
+      ),
+    );
+    dataDiskStorageInfo =
+        registerOutput<List<DataDiskStorageTypeInfoResponse>?>(
+          'dataDiskStorageInfo',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              DataDiskStorageTypeInfoResponse.fromMap,
+            ),
+          ),
+        );
     description = registerOutput<String?>('description');
     isPlanAuthorized = registerOutput<bool?>('isPlanAuthorized');
     location = registerOutput<String?>('location');
     managedImageId = registerOutput<String?>('managedImageId');
     managedSnapshotId = registerOutput<String?>('managedSnapshotId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uniqueIdentifier = registerOutput<String>('uniqueIdentifier');
-    vhd = registerOutput<CustomImagePropertiesCustomResponse?>('vhd', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomImagePropertiesCustomResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    vm = registerOutput<CustomImagePropertiesFromVmResponse?>('vm', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CustomImagePropertiesFromVmResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vhd = registerOutput<CustomImagePropertiesCustomResponse?>(
+      'vhd',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomImagePropertiesCustomResponse.fromMap,
+      ),
+    );
+    vm = registerOutput<CustomImagePropertiesFromVmResponse?>(
+      'vm',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CustomImagePropertiesFromVmResponse.fromMap,
+      ),
+    );
   }
 }

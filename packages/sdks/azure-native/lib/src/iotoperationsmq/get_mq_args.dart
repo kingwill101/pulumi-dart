@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMq.
 /// {@endtemplate}
 /// {@macro pulumi_iotoperationsmq_get_mq_args_doc}
-class GetMqArgs {
+class const GetMqArgs({
   /// Name of MQ resource
-  final pulumi.Input<String> mqName;
+  required final pulumi.Input<String> mqName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetMqArgs].
-  /// [mqName] Name of MQ resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetMqArgs({
-    required this.mqName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'mqName': mqName,
@@ -27,10 +20,13 @@ class GetMqArgs {
     };
   }
 
-  factory GetMqArgs.fromMap(Map<String, dynamic> map) {
-    return GetMqArgs(
-      mqName: pulumi.Input.fromValue(map['mqName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      mqName: pulumi.decodeInput(map['mqName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,47 +1,55 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'az_stack_hcicluster_properties.dart';
 
 /// AzStackHCI fabric model custom properties.
-class AzStackHCIFabricModelCustomProperties {
+class const AzStackHCIFabricModelCustomProperties({
   /// Gets or sets the ARM Id of the AzStackHCI site.
-  final pulumi.Input<String> azStackHciSiteId;
+  required final pulumi.Input<String> azStackHciSiteId,
+
   /// AzStackHCI cluster properties.
-  final pulumi.Input<AzStackHCIClusterProperties> cluster;
+  required final pulumi.Input<AzStackHCIClusterProperties> cluster,
+
   /// Gets or sets the instance type.
   /// Expected value is 'AzStackHCI'.
-  final pulumi.Input<String> instanceType;
+  required final pulumi.Input<String> instanceType,
+
   /// Gets or sets the Migration solution ARM Id.
-  final pulumi.Input<String> migrationSolutionId;
-
-  /// Creates a new [AzStackHCIFabricModelCustomProperties].
-  /// [azStackHciSiteId] Gets or sets the ARM Id of the AzStackHCI site.
-  /// [cluster] AzStackHCI cluster properties.
-  /// [instanceType] Gets or sets the instance type.
-  /// [migrationSolutionId] Gets or sets the Migration solution ARM Id.
-  const AzStackHCIFabricModelCustomProperties({
-    required this.azStackHciSiteId,
-    required this.cluster,
-    required this.instanceType,
-    required this.migrationSolutionId,
-  });
-
+  required final pulumi.Input<String> migrationSolutionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azStackHciSiteId': azStackHciSiteId,
-      'cluster': pulumi.Input.mapInputValue<AzStackHCIClusterProperties, Map<String, dynamic>>(cluster, (value) => value.toMap()),
+      'cluster':
+          pulumi.Input.mapInputValue<
+            AzStackHCIClusterProperties,
+            Map<String, dynamic>
+          >(cluster, (value) => value.toMap()),
       'instanceType': instanceType,
       'migrationSolutionId': migrationSolutionId,
     };
   }
 
-  factory AzStackHCIFabricModelCustomProperties.fromMap(Map<String, dynamic> map) {
-    return AzStackHCIFabricModelCustomProperties(
-      azStackHciSiteId: pulumi.Input.fromValue(map['azStackHciSiteId'] as String),
-      cluster: pulumi.Input.fromValue(AzStackHCIClusterProperties.fromMap((map['cluster']! as Map).cast<String, dynamic>())),
-      instanceType: pulumi.Input.fromValue(map['instanceType'] as String),
-      migrationSolutionId: pulumi.Input.fromValue(map['migrationSolutionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azStackHciSiteId: pulumi.decodeInput(
+        map['azStackHciSiteId'],
+        pulumi.decodeString,
+      ),
+      cluster: pulumi.decodeObjectInput(
+        map['cluster'],
+        AzStackHCIClusterProperties.fromMap,
+      ),
+      instanceType: pulumi.decodeInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      migrationSolutionId: pulumi.decodeInput(
+        map['migrationSolutionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

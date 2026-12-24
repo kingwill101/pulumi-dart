@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTrunkedNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_networkcloud_get_trunked_network_args_doc}
-class GetTrunkedNetworkArgs {
+class const GetTrunkedNetworkArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the trunked network.
-  final pulumi.Input<String> trunkedNetworkName;
-
-  /// Creates a new [GetTrunkedNetworkArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [trunkedNetworkName] The name of the trunked network.
-  const GetTrunkedNetworkArgs({
-    required this.resourceGroupName,
-    required this.trunkedNetworkName,
-  });
-
+  required final pulumi.Input<String> trunkedNetworkName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetTrunkedNetworkArgs {
     };
   }
 
-  factory GetTrunkedNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return GetTrunkedNetworkArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      trunkedNetworkName: pulumi.Input.fromValue(map['trunkedNetworkName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      trunkedNetworkName: pulumi.decodeInput(
+        map['trunkedNetworkName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

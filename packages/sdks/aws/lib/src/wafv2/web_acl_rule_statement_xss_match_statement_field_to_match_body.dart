@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WebAclRuleStatementXssMatchStatementFieldToMatchBody {
+class const WebAclRuleStatementXssMatchStatementFieldToMatchBody({
   /// How to handle requests with a body larger than the inspection limit. Valid values: `CONTINUE`, `MATCH`, `NO_MATCH`. Defaults to `CONTINUE`.
-  final pulumi.Input<String?>? oversizeHandling;
-
-  /// Creates a new [WebAclRuleStatementXssMatchStatementFieldToMatchBody].
-  /// [oversizeHandling] How to handle requests with a body larger than the inspection limit. Valid values: `CONTINUE`, `MATCH`, `NO_MATCH`. Defaults to `CONTINUE`.
-  const WebAclRuleStatementXssMatchStatementFieldToMatchBody({
-    this.oversizeHandling,
-  });
-
+  final pulumi.Input<String?>? oversizeHandling,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'oversizeHandling': ?oversizeHandling,
-    };
+    return <String, dynamic>{'oversizeHandling': ?oversizeHandling};
   }
 
-  factory WebAclRuleStatementXssMatchStatementFieldToMatchBody.fromMap(Map<String, dynamic> map) {
-    return WebAclRuleStatementXssMatchStatementFieldToMatchBody(
-      oversizeHandling: (() { final guardedValue = map['oversizeHandling']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      oversizeHandling: pulumi.decodeOptionalInput(
+        map['oversizeHandling'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

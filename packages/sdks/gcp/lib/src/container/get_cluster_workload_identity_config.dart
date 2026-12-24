@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterWorkloadIdentityConfig {
+class const GetClusterWorkloadIdentityConfig({
   /// The workload pool to attach all Kubernetes service accounts to.
-  final pulumi.Input<String> workloadPool;
-
-  /// Creates a new [GetClusterWorkloadIdentityConfig].
-  /// [workloadPool] The workload pool to attach all Kubernetes service accounts to.
-  const GetClusterWorkloadIdentityConfig({
-    required this.workloadPool,
-  });
-
+  required final pulumi.Input<String> workloadPool,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'workloadPool': workloadPool,
-    };
+    return <String, dynamic>{'workloadPool': workloadPool};
   }
 
-  factory GetClusterWorkloadIdentityConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterWorkloadIdentityConfig(
-      workloadPool: pulumi.Input.fromValue(map['workloadPool'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      workloadPool: pulumi.decodeInput(
+        map['workloadPool'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

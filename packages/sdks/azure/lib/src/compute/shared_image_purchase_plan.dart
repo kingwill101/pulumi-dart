@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SharedImagePurchasePlan {
+class const SharedImagePurchasePlan({
   /// The Purchase Plan Name for this Shared Image. Changing this forces a new resource to be created.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The Purchase Plan Product for this Gallery Image. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? product;
+  final pulumi.Input<String?>? product,
+
   /// The Purchase Plan Publisher for this Gallery Image. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? publisher;
-
-  /// Creates a new [SharedImagePurchasePlan].
-  /// [name] The Purchase Plan Name for this Shared Image. Changing this forces a new resource to be created.
-  /// [product] The Purchase Plan Product for this Gallery Image. Changing this forces a new resource to be created.
-  /// [publisher] The Purchase Plan Publisher for this Gallery Image. Changing this forces a new resource to be created.
-  const SharedImagePurchasePlan({
-    required this.name,
-    this.product,
-    this.publisher,
-  });
-
+  final pulumi.Input<String?>? publisher,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -28,11 +20,14 @@ class SharedImagePurchasePlan {
     };
   }
 
-  factory SharedImagePurchasePlan.fromMap(Map<String, dynamic> map) {
-    return SharedImagePurchasePlan(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      product: (() { final guardedValue = map['product']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publisher: (() { final guardedValue = map['publisher']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      product: pulumi.decodeOptionalInput(map['product'], pulumi.decodeString),
+      publisher: pulumi.decodeOptionalInput(
+        map['publisher'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

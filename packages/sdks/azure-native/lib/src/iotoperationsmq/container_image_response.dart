@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines the Docker image details
-class ContainerImageResponse {
+class const ContainerImageResponse({
   /// Image pull policy.
-  final pulumi.Input<String?>? pullPolicy;
+  final pulumi.Input<String?>? pullPolicy,
+
   /// Image pull secrets.
-  final pulumi.Input<String?>? pullSecrets;
+  final pulumi.Input<String?>? pullSecrets,
+
   /// The Docker image name.
-  final pulumi.Input<String> repository;
+  required final pulumi.Input<String> repository,
+
   /// The Docker  image tag.
-  final pulumi.Input<String> tag;
-
-  /// Creates a new [ContainerImageResponse].
-  /// [pullPolicy] Image pull policy.
-  /// [pullSecrets] Image pull secrets.
-  /// [repository] The Docker image name.
-  /// [tag] The Docker  image tag.
-  const ContainerImageResponse({
-    this.pullPolicy,
-    this.pullSecrets,
-    required this.repository,
-    required this.tag,
-  });
-
+  required final pulumi.Input<String> tag,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'pullPolicy': ?pullPolicy,
@@ -34,12 +25,18 @@ class ContainerImageResponse {
     };
   }
 
-  factory ContainerImageResponse.fromMap(Map<String, dynamic> map) {
-    return ContainerImageResponse(
-      pullPolicy: (() { final guardedValue = map['pullPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pullSecrets: (() { final guardedValue = map['pullSecrets']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repository: pulumi.Input.fromValue(map['repository'] as String),
-      tag: pulumi.Input.fromValue(map['tag'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pullPolicy: pulumi.decodeOptionalInput(
+        map['pullPolicy'],
+        pulumi.decodeString,
+      ),
+      pullSecrets: pulumi.decodeOptionalInput(
+        map['pullSecrets'],
+        pulumi.decodeString,
+      ),
+      repository: pulumi.decodeInput(map['repository'], pulumi.decodeString),
+      tag: pulumi.decodeInput(map['tag'], pulumi.decodeString),
     );
   }
 }

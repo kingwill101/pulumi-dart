@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_manager_scope_connection_args.dart';
 import 'network_manager_scope_connection_state.dart';
 
@@ -348,14 +349,19 @@ import 'network_manager_scope_connection_state.dart';
 class NetworkManagerScopeConnection extends pulumi.CustomResource {
   /// The Connection state of the Network Manager Scope Connection.
   late final pulumi.Output<String> connectionState;
+
   /// A description of the Network Manager Scope Connection.
   late final pulumi.Output<String?> description;
+
   /// Specifies the name which should be used for this Network Manager Scope Connection. Changing this forces a new Network Manager Scope Connection to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the ID of the Network Manager Scope Connection. Changing this forces a new Network Manager Scope Connection to be created.
   late final pulumi.Output<String> networkManagerId;
+
   /// Specifies the Resource ID of the target scope which the Network Manager is connected to. It should be either Subscription ID or Management Group ID.
   late final pulumi.Output<String> targetScopeId;
+
   /// Specifies the Tenant ID of the Resource which the Network Manager is connected to.
   late final pulumi.Output<String> tenantId;
 
@@ -368,11 +374,11 @@ class NetworkManagerScopeConnection extends pulumi.CustomResource {
     NetworkManagerScopeConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkManagerScopeConnection:NetworkManagerScopeConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:network/networkManagerScopeConnection:NetworkManagerScopeConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     connectionState = registerOutput<String>('connectionState');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
@@ -400,11 +406,11 @@ class NetworkManagerScopeConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkManagerScopeConnection:NetworkManagerScopeConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/networkManagerScopeConnection:NetworkManagerScopeConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     connectionState = registerOutput<String>('connectionState');
     description = registerOutput<String?>('description');
     this.name = registerOutput<String>('name');
@@ -424,7 +430,7 @@ class NetworkManagerScopeConnection extends pulumi.CustomResource {
       ) {
     connectionState = registerOutput<String>('connectionState');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     networkManagerId = registerOutput<String>('networkManagerId');
     targetScopeId = registerOutput<String>('targetScopeId');
     tenantId = registerOutput<String>('tenantId');

@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTcpRoute.
 /// {@endtemplate}
 /// {@macro pulumi_networkservices_v1_get_tcp_route_args_doc}
-class GetTcpRouteArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> tcpRouteId;
-
-  /// Creates a new [GetTcpRouteArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [tcpRouteId] Required.
-  const GetTcpRouteArgs({
-    required this.location,
-    this.project,
-    required this.tcpRouteId,
-  });
-
+class const GetTcpRouteArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> tcpRouteId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetTcpRouteArgs {
     };
   }
 
-  factory GetTcpRouteArgs.fromMap(Map<String, dynamic> map) {
-    return GetTcpRouteArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tcpRouteId: pulumi.Input.fromValue(map['tcpRouteId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      tcpRouteId: pulumi.decodeInput(map['tcpRouteId'], pulumi.decodeString),
     );
   }
 }

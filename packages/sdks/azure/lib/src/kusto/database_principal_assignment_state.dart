@@ -3,52 +3,37 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering DatabasePrincipalAssignment resources.
-class DatabasePrincipalAssignmentState {
+class const DatabasePrincipalAssignmentState({
   /// The name of the cluster in which to create the resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? clusterName;
+  final pulumi.Input<String?>? clusterName,
+
   /// The name of the database in which to create the resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? databaseName;
+  final pulumi.Input<String?>? databaseName,
+
   /// The name of the kusto principal assignment. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The object id of the principal. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? principalId;
+  final pulumi.Input<String?>? principalId,
+
   /// The name of the principal.
-  final pulumi.Input<String?>? principalName;
+  final pulumi.Input<String?>? principalName,
+
   /// The type of the principal. Valid values include `App`, `Group`, `User`. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? principalType;
+  final pulumi.Input<String?>? principalType,
+
   /// The name of the resource group in which to create the resource. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// The database role assigned to the principal. Valid values include `Admin`, `Ingestor`, `Monitor`, `UnrestrictedViewer`, `User` and `Viewer`. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? role;
+  final pulumi.Input<String?>? role,
+
   /// The tenant id in which the principal resides. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? tenantId;
+  final pulumi.Input<String?>? tenantId,
+
   /// The name of the tenant.
-  final pulumi.Input<String?>? tenantName;
-
-  /// Creates a new [DatabasePrincipalAssignmentState].
-  /// [clusterName] The name of the cluster in which to create the resource. Changing this forces a new resource to be created.
-  /// [databaseName] The name of the database in which to create the resource. Changing this forces a new resource to be created.
-  /// [name] The name of the kusto principal assignment. Changing this forces a new resource to be created.
-  /// [principalId] The object id of the principal. Changing this forces a new resource to be created.
-  /// [principalName] The name of the principal.
-  /// [principalType] The type of the principal. Valid values include `App`, `Group`, `User`. Changing this forces a new resource to be created.
-  /// [resourceGroupName] The name of the resource group in which to create the resource. Changing this forces a new resource to be created.
-  /// [role] The database role assigned to the principal. Valid values include `Admin`, `Ingestor`, `Monitor`, `UnrestrictedViewer`, `User` and `Viewer`. Changing this forces a new resource to be created.
-  /// [tenantId] The tenant id in which the principal resides. Changing this forces a new resource to be created.
-  /// [tenantName] The name of the tenant.
-  const DatabasePrincipalAssignmentState({
-    this.clusterName,
-    this.databaseName,
-    this.name,
-    this.principalId,
-    this.principalName,
-    this.principalType,
-    this.resourceGroupName,
-    this.role,
-    this.tenantId,
-    this.tenantName,
-  });
-
+  final pulumi.Input<String?>? tenantName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': ?clusterName,
@@ -64,18 +49,42 @@ class DatabasePrincipalAssignmentState {
     };
   }
 
-  factory DatabasePrincipalAssignmentState.fromMap(Map<String, dynamic> map) {
-    return DatabasePrincipalAssignmentState(
-      clusterName: (() { final guardedValue = map['clusterName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      databaseName: (() { final guardedValue = map['databaseName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalName: (() { final guardedValue = map['principalName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalType: (() { final guardedValue = map['principalType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantName: (() { final guardedValue = map['tenantName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeOptionalInput(
+        map['clusterName'],
+        pulumi.decodeString,
+      ),
+      databaseName: pulumi.decodeOptionalInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
+      principalName: pulumi.decodeOptionalInput(
+        map['principalName'],
+        pulumi.decodeString,
+      ),
+      principalType: pulumi.decodeOptionalInput(
+        map['principalType'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      tenantName: pulumi.decodeOptionalInput(
+        map['tenantName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

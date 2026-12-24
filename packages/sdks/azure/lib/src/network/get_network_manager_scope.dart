@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetNetworkManagerScope {
+class const GetNetworkManagerScope({
   /// A list of management group IDs used a scope for the Network Manager.
-  final pulumi.Input<List<String>> managementGroupIds;
+  required final pulumi.Input<List<String>> managementGroupIds,
+
   /// A list of subscription IDs used as the scope for the Network Manager.
-  final pulumi.Input<List<String>> subscriptionIds;
-
-  /// Creates a new [GetNetworkManagerScope].
-  /// [managementGroupIds] A list of management group IDs used a scope for the Network Manager.
-  /// [subscriptionIds] A list of subscription IDs used as the scope for the Network Manager.
-  const GetNetworkManagerScope({
-    required this.managementGroupIds,
-    required this.subscriptionIds,
-  });
-
+  required final pulumi.Input<List<String>> subscriptionIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managementGroupIds': managementGroupIds,
@@ -23,10 +16,16 @@ class GetNetworkManagerScope {
     };
   }
 
-  factory GetNetworkManagerScope.fromMap(Map<String, dynamic> map) {
-    return GetNetworkManagerScope(
-      managementGroupIds: pulumi.Input.fromValue((map['managementGroupIds'] as List).cast<String>()),
-      subscriptionIds: pulumi.Input.fromValue((map['subscriptionIds'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managementGroupIds: pulumi.decodeInput(
+        map['managementGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subscriptionIds: pulumi.decodeInput(
+        map['subscriptionIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

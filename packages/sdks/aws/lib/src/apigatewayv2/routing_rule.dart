@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'routing_rule_action.dart';
 import 'routing_rule_args.dart';
 import 'routing_rule_condition.dart';
@@ -290,18 +291,24 @@ import 'routing_rule_state.dart';
 class RoutingRule extends pulumi.CustomResource {
   /// Configuration of resulting action based on matching routing rules condition. See below.
   late final pulumi.Output<List<RoutingRuleAction>> actions;
+
   /// Conditions configuration. See below.
   late final pulumi.Output<List<RoutingRuleCondition>> conditions;
+
   /// Domain name. Must be between 1 and 512 characters in length.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> domainName;
+
   /// Order of rule evaluation. Priority is evaluated from the lowest value to the highest value. Rules can't have the same priority. Value must be between 1 and 1,000,000.
   late final pulumi.Output<int> priority;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the Routing Rule.
   late final pulumi.Output<String> routingRuleArn;
+
   /// ID of the Routing Rule.
   late final pulumi.Output<String> routingRuleId;
 
@@ -314,13 +321,25 @@ class RoutingRule extends pulumi.CustomResource {
     RoutingRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigatewayv2/routingRule:RoutingRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    actions = registerOutput<List<RoutingRuleAction>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingRuleAction>(guardedValue, (value) => RoutingRuleAction.fromMap((value as Map).cast<String, dynamic>())); });
-    conditions = registerOutput<List<RoutingRuleCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingRuleCondition>(guardedValue, (value) => RoutingRuleCondition.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:apigatewayv2/routingRule:RoutingRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    actions = registerOutput<List<RoutingRuleAction>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RoutingRuleAction.fromMap),
+      ),
+    );
+    conditions = registerOutput<List<RoutingRuleCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RoutingRuleCondition.fromMap),
+      ),
+    );
     domainName = registerOutput<String>('domainName');
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
@@ -347,13 +366,25 @@ class RoutingRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:apigatewayv2/routingRule:RoutingRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    actions = registerOutput<List<RoutingRuleAction>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingRuleAction>(guardedValue, (value) => RoutingRuleAction.fromMap((value as Map).cast<String, dynamic>())); });
-    conditions = registerOutput<List<RoutingRuleCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingRuleCondition>(guardedValue, (value) => RoutingRuleCondition.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:apigatewayv2/routingRule:RoutingRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    actions = registerOutput<List<RoutingRuleAction>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RoutingRuleAction.fromMap),
+      ),
+    );
+    conditions = registerOutput<List<RoutingRuleCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RoutingRuleCondition.fromMap),
+      ),
+    );
     domainName = registerOutput<String>('domainName');
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');
@@ -370,8 +401,20 @@ class RoutingRule extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    actions = registerOutput<List<RoutingRuleAction>>('actions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingRuleAction>(guardedValue, (value) => RoutingRuleAction.fromMap((value as Map).cast<String, dynamic>())); });
-    conditions = registerOutput<List<RoutingRuleCondition>>('conditions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RoutingRuleCondition>(guardedValue, (value) => RoutingRuleCondition.fromMap((value as Map).cast<String, dynamic>())); });
+    actions = registerOutput<List<RoutingRuleAction>>(
+      'actions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RoutingRuleAction.fromMap),
+      ),
+    );
+    conditions = registerOutput<List<RoutingRuleCondition>>(
+      'conditions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, RoutingRuleCondition.fromMap),
+      ),
+    );
     domainName = registerOutput<String>('domainName');
     priority = registerOutput<int>('priority');
     region = registerOutput<String>('region');

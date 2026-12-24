@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The start and end date for recurrence schedule.
-class ReportRecurrencePeriod {
+class const ReportRecurrencePeriod({
   /// The start date of recurrence.
-  final pulumi.Input<String> from;
+  required final pulumi.Input<String> from,
+
   /// The end date of recurrence.
-  final pulumi.Input<String?>? to;
-
-  /// Creates a new [ReportRecurrencePeriod].
-  /// [from] The start date of recurrence.
-  /// [to] The end date of recurrence.
-  const ReportRecurrencePeriod({
-    required this.from,
-    this.to,
-  });
-
+  final pulumi.Input<String?>? to,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'from': from,
-      'to': ?to,
-    };
+    return <String, dynamic>{'from': from, 'to': ?to};
   }
 
-  factory ReportRecurrencePeriod.fromMap(Map<String, dynamic> map) {
-    return ReportRecurrencePeriod(
-      from: pulumi.Input.fromValue(map['from'] as String),
-      to: (() { final guardedValue = map['to']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      from: pulumi.decodeInput(map['from'], pulumi.decodeString),
+      to: pulumi.decodeOptionalInput(map['to'], pulumi.decodeString),
     );
   }
 }

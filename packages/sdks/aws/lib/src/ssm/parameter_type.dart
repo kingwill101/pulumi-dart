@@ -1,20 +1,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum ParameterType implements pulumi.PulumiEnum<String> {
+enum ParameterType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueString("String"),
   valueStringList("StringList"),
   valueSecureString("SecureString");
 
-  const ParameterType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ParameterType fromValue(String value) {
-    for (final item in ParameterType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ParameterType value: $value');
-  }
+  static ParameterType fromValue(String value) => switch (value) {
+    "String" => .valueString,
+    "StringList" => .valueStringList,
+    "SecureString" => .valueSecureString,
+    _ => throw ArgumentError('Unknown ParameterType value: $value'),
+  };
 }

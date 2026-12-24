@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration to set whether network access from public internet to the endpoints are allowed.
-enum KnownPublicNetworkAccessOptions implements pulumi.PulumiEnum<String> {
+enum KnownPublicNetworkAccessOptions(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEnabled("Enabled"),
   valueDisabled("Disabled"),
   valueSecuredByPerimeter("SecuredByPerimeter");
 
-  const KnownPublicNetworkAccessOptions(this.wireValue);
-  @override
-  final String wireValue;
-
-  static KnownPublicNetworkAccessOptions fromValue(String value) {
-    for (final item in KnownPublicNetworkAccessOptions.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown KnownPublicNetworkAccessOptions value: $value');
-  }
+  static KnownPublicNetworkAccessOptions fromValue(String value) =>
+      switch (value) {
+        "Enabled" => .valueEnabled,
+        "Disabled" => .valueDisabled,
+        "SecuredByPerimeter" => .valueSecuredByPerimeter,
+        _ => throw ArgumentError(
+          'Unknown KnownPublicNetworkAccessOptions value: $value',
+        ),
+      };
 }

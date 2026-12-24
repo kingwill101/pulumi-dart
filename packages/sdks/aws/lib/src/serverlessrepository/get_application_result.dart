@@ -1,43 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getApplication.
-class GetApplicationResult {
+class const GetApplicationResult({
   /// ARN of the application.
-  final String? applicationId;
+  final String? applicationId,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Name of the application.
-  final String? name;
-  final String? region;
+  final String? name,
+  final String? region,
+
   /// A list of capabilities describing the permissions needed to deploy the application.
-  final List<String>? requiredCapabilities;
-  final String? semanticVersion;
+  final List<String>? requiredCapabilities,
+  final String? semanticVersion,
+
   /// URL pointing to the source code of the application version.
-  final String? sourceCodeUrl;
+  final String? sourceCodeUrl,
+
   /// URL pointing to the Cloud Formation template for the application version.
-  final String? templateUrl;
-
-  /// Creates a new [GetApplicationResult].
-  /// [applicationId] ARN of the application.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Name of the application.
-  /// [region] Optional.
-  /// [requiredCapabilities] A list of capabilities describing the permissions needed to deploy the application.
-  /// [semanticVersion] Optional.
-  /// [sourceCodeUrl] URL pointing to the source code of the application version.
-  /// [templateUrl] URL pointing to the Cloud Formation template for the application version.
-  const GetApplicationResult({
-    this.applicationId,
-    this.id,
-    this.name,
-    this.region,
-    this.requiredCapabilities,
-    this.semanticVersion,
-    this.sourceCodeUrl,
-    this.templateUrl,
-  });
-
+  final String? templateUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': ?applicationId,
@@ -51,16 +37,31 @@ class GetApplicationResult {
     };
   }
 
-  factory GetApplicationResult.fromMap(Map<String, dynamic> map) {
-    return GetApplicationResult(
-      applicationId: (() { final guardedValue = map['applicationId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      requiredCapabilities: (() { final guardedValue = map['requiredCapabilities']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      semanticVersion: (() { final guardedValue = map['semanticVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sourceCodeUrl: (() { final guardedValue = map['sourceCodeUrl']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      templateUrl: (() { final guardedValue = map['templateUrl']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeOptional(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      requiredCapabilities: pulumi.decodeOptional(
+        map['requiredCapabilities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      semanticVersion: pulumi.decodeOptional(
+        map['semanticVersion'],
+        pulumi.decodeString,
+      ),
+      sourceCodeUrl: pulumi.decodeOptional(
+        map['sourceCodeUrl'],
+        pulumi.decodeString,
+      ),
+      templateUrl: pulumi.decodeOptional(
+        map['templateUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'catalog_database_args.dart';
 import 'catalog_database_create_table_default_permission.dart';
 import 'catalog_database_federated_database.dart';
@@ -281,26 +282,38 @@ import 'catalog_database_target_database.dart';
 class CatalogDatabase extends pulumi.CustomResource {
   /// ARN of the Glue Catalog Database.
   late final pulumi.Output<String> arn;
+
   /// ID of the Glue Catalog to create the database in. If omitted, this defaults to the AWS Account ID.
   late final pulumi.Output<String> catalogId;
+
   /// Creates a set of default permissions on the table for principals. See `createTableDefaultPermission` Block below.
-  late final pulumi.Output<List<CatalogDatabaseCreateTableDefaultPermission>> createTableDefaultPermissions;
+  late final pulumi.Output<List<CatalogDatabaseCreateTableDefaultPermission>>
+  createTableDefaultPermissions;
+
   /// Description of the database.
   late final pulumi.Output<String?> description;
+
   /// Configuration block that references an entity outside the AWS Glue Data Catalog. See `federatedDatabase` Block below.
   late final pulumi.Output<CatalogDatabaseFederatedDatabase?> federatedDatabase;
+
   /// Location of the database (for example, an HDFS path).
   late final pulumi.Output<String> locationUri;
+
   /// Name of the database. The acceptable characters are lowercase letters, numbers, and the underscore character.
   late final pulumi.Output<String> name;
+
   /// List of key-value pairs that define parameters and properties of the database.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration block for a target database for resource linking. See `targetDatabase` Block below.
   late final pulumi.Output<CatalogDatabaseTargetDatabase?> targetDatabase;
 
@@ -313,23 +326,63 @@ class CatalogDatabase extends pulumi.CustomResource {
     CatalogDatabaseArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/catalogDatabase:CatalogDatabase',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:glue/catalogDatabase:CatalogDatabase',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     catalogId = registerOutput<String>('catalogId');
-    createTableDefaultPermissions = registerOutput<List<CatalogDatabaseCreateTableDefaultPermission>>('createTableDefaultPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CatalogDatabaseCreateTableDefaultPermission>(guardedValue, (value) => CatalogDatabaseCreateTableDefaultPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    createTableDefaultPermissions =
+        registerOutput<List<CatalogDatabaseCreateTableDefaultPermission>>(
+          'createTableDefaultPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CatalogDatabaseCreateTableDefaultPermission.fromMap,
+            ),
+          ),
+        );
     description = registerOutput<String?>('description');
-    federatedDatabase = registerOutput<CatalogDatabaseFederatedDatabase?>('federatedDatabase', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogDatabaseFederatedDatabase.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    federatedDatabase = registerOutput<CatalogDatabaseFederatedDatabase?>(
+      'federatedDatabase',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CatalogDatabaseFederatedDatabase.fromMap,
+      ),
+    );
     locationUri = registerOutput<String>('locationUri');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetDatabase = registerOutput<CatalogDatabaseTargetDatabase?>('targetDatabase', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogDatabaseTargetDatabase.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetDatabase = registerOutput<CatalogDatabaseTargetDatabase?>(
+      'targetDatabase',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CatalogDatabaseTargetDatabase.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [CatalogDatabase] resource's state with the given [name] and [id].
@@ -351,23 +404,63 @@ class CatalogDatabase extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/catalogDatabase:CatalogDatabase',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:glue/catalogDatabase:CatalogDatabase',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     catalogId = registerOutput<String>('catalogId');
-    createTableDefaultPermissions = registerOutput<List<CatalogDatabaseCreateTableDefaultPermission>>('createTableDefaultPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CatalogDatabaseCreateTableDefaultPermission>(guardedValue, (value) => CatalogDatabaseCreateTableDefaultPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    createTableDefaultPermissions =
+        registerOutput<List<CatalogDatabaseCreateTableDefaultPermission>>(
+          'createTableDefaultPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CatalogDatabaseCreateTableDefaultPermission.fromMap,
+            ),
+          ),
+        );
     description = registerOutput<String?>('description');
-    federatedDatabase = registerOutput<CatalogDatabaseFederatedDatabase?>('federatedDatabase', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogDatabaseFederatedDatabase.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    federatedDatabase = registerOutput<CatalogDatabaseFederatedDatabase?>(
+      'federatedDatabase',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CatalogDatabaseFederatedDatabase.fromMap,
+      ),
+    );
     locationUri = registerOutput<String>('locationUri');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetDatabase = registerOutput<CatalogDatabaseTargetDatabase?>('targetDatabase', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogDatabaseTargetDatabase.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetDatabase = registerOutput<CatalogDatabaseTargetDatabase?>(
+      'targetDatabase',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CatalogDatabaseTargetDatabase.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [CatalogDatabase] resource.
@@ -381,15 +474,55 @@ class CatalogDatabase extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     catalogId = registerOutput<String>('catalogId');
-    createTableDefaultPermissions = registerOutput<List<CatalogDatabaseCreateTableDefaultPermission>>('createTableDefaultPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CatalogDatabaseCreateTableDefaultPermission>(guardedValue, (value) => CatalogDatabaseCreateTableDefaultPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    createTableDefaultPermissions =
+        registerOutput<List<CatalogDatabaseCreateTableDefaultPermission>>(
+          'createTableDefaultPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CatalogDatabaseCreateTableDefaultPermission.fromMap,
+            ),
+          ),
+        );
     description = registerOutput<String?>('description');
-    federatedDatabase = registerOutput<CatalogDatabaseFederatedDatabase?>('federatedDatabase', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogDatabaseFederatedDatabase.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    federatedDatabase = registerOutput<CatalogDatabaseFederatedDatabase?>(
+      'federatedDatabase',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CatalogDatabaseFederatedDatabase.fromMap,
+      ),
+    );
     locationUri = registerOutput<String>('locationUri');
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetDatabase = registerOutput<CatalogDatabaseTargetDatabase?>('targetDatabase', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CatalogDatabaseTargetDatabase.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetDatabase = registerOutput<CatalogDatabaseTargetDatabase?>(
+      'targetDatabase',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CatalogDatabaseTargetDatabase.fromMap,
+      ),
+    );
   }
 }

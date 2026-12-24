@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInsight.
 /// {@endtemplate}
 /// {@macro pulumi_impact_get_insight_args_doc}
-class GetInsightArgs {
+class const GetInsightArgs({
   /// Name of the insight
-  final pulumi.Input<String> insightName;
+  required final pulumi.Input<String> insightName,
+
   /// workloadImpact resource
-  final pulumi.Input<String> workloadImpactName;
-
-  /// Creates a new [GetInsightArgs].
-  /// [insightName] Name of the insight
-  /// [workloadImpactName] workloadImpact resource
-  const GetInsightArgs({
-    required this.insightName,
-    required this.workloadImpactName,
-  });
-
+  required final pulumi.Input<String> workloadImpactName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'insightName': insightName,
@@ -27,10 +20,13 @@ class GetInsightArgs {
     };
   }
 
-  factory GetInsightArgs.fromMap(Map<String, dynamic> map) {
-    return GetInsightArgs(
-      insightName: pulumi.Input.fromValue(map['insightName'] as String),
-      workloadImpactName: pulumi.Input.fromValue(map['workloadImpactName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      insightName: pulumi.decodeInput(map['insightName'], pulumi.decodeString),
+      workloadImpactName: pulumi.decodeInput(
+        map['workloadImpactName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

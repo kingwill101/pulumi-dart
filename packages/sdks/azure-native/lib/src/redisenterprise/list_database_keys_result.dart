@@ -1,21 +1,15 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listDatabaseKeys.
-class ListDatabaseKeysResult {
+class const ListDatabaseKeysResult({
   /// The current primary key that clients can use to authenticate
-  final String? primaryKey;
+  final String? primaryKey,
+
   /// The current secondary key that clients can use to authenticate
-  final String? secondaryKey;
-
-  /// Creates a new [ListDatabaseKeysResult].
-  /// [primaryKey] The current primary key that clients can use to authenticate
-  /// [secondaryKey] The current secondary key that clients can use to authenticate
-  const ListDatabaseKeysResult({
-    this.primaryKey,
-    this.secondaryKey,
-  });
-
+  final String? secondaryKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'primaryKey': ?primaryKey,
@@ -23,10 +17,13 @@ class ListDatabaseKeysResult {
     };
   }
 
-  factory ListDatabaseKeysResult.fromMap(Map<String, dynamic> map) {
-    return ListDatabaseKeysResult(
-      primaryKey: (() { final guardedValue = map['primaryKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secondaryKey: (() { final guardedValue = map['secondaryKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      primaryKey: pulumi.decodeOptional(map['primaryKey'], pulumi.decodeString),
+      secondaryKey: pulumi.decodeOptional(
+        map['secondaryKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

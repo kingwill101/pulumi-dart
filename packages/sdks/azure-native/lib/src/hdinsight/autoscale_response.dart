@@ -1,35 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'autoscale_capacity_response.dart';
 import 'autoscale_recurrence_response.dart';
 
 /// The autoscale request parameters
-class AutoscaleResponse {
+class const AutoscaleResponse({
   /// Parameters for load-based autoscale
-  final pulumi.Input<AutoscaleCapacityResponse?>? capacity;
+  final pulumi.Input<AutoscaleCapacityResponse?>? capacity,
+
   /// Parameters for schedule-based autoscale
-  final pulumi.Input<AutoscaleRecurrenceResponse?>? recurrence;
-
-  /// Creates a new [AutoscaleResponse].
-  /// [capacity] Parameters for load-based autoscale
-  /// [recurrence] Parameters for schedule-based autoscale
-  const AutoscaleResponse({
-    this.capacity,
-    this.recurrence,
-  });
-
+  final pulumi.Input<AutoscaleRecurrenceResponse?>? recurrence,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'capacity': ?pulumi.Input.mapOptionalInputValue<AutoscaleCapacityResponse, Map<String, dynamic>>(capacity, (value) => value.toMap()),
-      'recurrence': ?pulumi.Input.mapOptionalInputValue<AutoscaleRecurrenceResponse, Map<String, dynamic>>(recurrence, (value) => value.toMap()),
+      'capacity':
+          ?pulumi.Input.mapOptionalInputValue<
+            AutoscaleCapacityResponse,
+            Map<String, dynamic>
+          >(capacity, (value) => value.toMap()),
+      'recurrence':
+          ?pulumi.Input.mapOptionalInputValue<
+            AutoscaleRecurrenceResponse,
+            Map<String, dynamic>
+          >(recurrence, (value) => value.toMap()),
     };
   }
 
-  factory AutoscaleResponse.fromMap(Map<String, dynamic> map) {
-    return AutoscaleResponse(
-      capacity: (() { final guardedValue = map['capacity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AutoscaleCapacityResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      recurrence: (() { final guardedValue = map['recurrence']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AutoscaleRecurrenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacity: pulumi.decodeOptionalObjectInput(
+        map['capacity'],
+        AutoscaleCapacityResponse.fromMap,
+      ),
+      recurrence: pulumi.decodeOptionalObjectInput(
+        map['recurrence'],
+        AutoscaleRecurrenceResponse.fromMap,
+      ),
     );
   }
 }

@@ -6,27 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateCloud.
 /// {@endtemplate}
 /// {@macro pulumi_vmwareengine_get_private_cloud_get_private_cloud_args_doc}
-class GetPrivateCloudArgs {
+class const GetPrivateCloudArgs({
   /// Location of the resource.
   ///
   /// - - -
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// Name of the resource.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetPrivateCloudArgs].
-  /// [location] Location of the resource.
-  /// [name] Name of the resource.
-  /// [project] The ID of the project in which the resource belongs. If it
-  const GetPrivateCloudArgs({
-    required this.location,
-    required this.name,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -35,11 +27,11 @@ class GetPrivateCloudArgs {
     };
   }
 
-  factory GetPrivateCloudArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateCloudArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

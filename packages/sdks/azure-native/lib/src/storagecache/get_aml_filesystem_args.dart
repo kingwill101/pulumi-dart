@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAmlFilesystem.
 /// {@endtemplate}
 /// {@macro pulumi_storagecache_get_aml_filesystem_args_doc}
-class GetAmlFilesystemArgs {
+class const GetAmlFilesystemArgs({
   /// Name for the AML file system. Allows alphanumerics, underscores, and hyphens. Start and end with alphanumeric.
-  final pulumi.Input<String> amlFilesystemName;
+  required final pulumi.Input<String> amlFilesystemName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetAmlFilesystemArgs].
-  /// [amlFilesystemName] Name for the AML file system. Allows alphanumerics, underscores, and hyphens. Start and end with alphanumeric.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetAmlFilesystemArgs({
-    required this.amlFilesystemName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'amlFilesystemName': amlFilesystemName,
@@ -27,10 +20,16 @@ class GetAmlFilesystemArgs {
     };
   }
 
-  factory GetAmlFilesystemArgs.fromMap(Map<String, dynamic> map) {
-    return GetAmlFilesystemArgs(
-      amlFilesystemName: pulumi.Input.fromValue(map['amlFilesystemName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      amlFilesystemName: pulumi.decodeInput(
+        map['amlFilesystemName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

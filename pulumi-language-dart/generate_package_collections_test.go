@@ -65,12 +65,12 @@ func TestGeneratePackageEmitsConfigClass(t *testing.T) {
 	assert.Contains(t, content, "bool? get enabled")
 	assert.Contains(t, content, "return (raw).toBool();")
 	assert.Contains(t, content, "WidgetMode? get mode")
-	assert.Contains(t, content, "return (() { final guardedValue = raw; if (guardedValue == null) return null; return WidgetMode.fromValue(guardedValue as String); })();")
+	assert.Contains(t, content, "return switch (raw) { null => null, final guardedValue => WidgetMode.fromValue(guardedValue as String) };")
 	assert.Contains(t, content, "WidgetMetadata? get metadata")
 	assert.Contains(
 		t,
 		content,
-		"return (() { final guardedValue = raw; if (guardedValue == null) return null; return WidgetMetadata.fromMap((jsonDecode(guardedValue) as Map).cast<String, dynamic>()); })();",
+		"return pulumi.decodeOptional(raw, (value) => pulumi.decodeObject(jsonDecode(value), WidgetMetadata.fromMap));",
 	)
 	assert.Contains(t, content, "bool get regionIsSecret => _isSecret('region');")
 	assert.NotContains(t, content, "_parseIntConfig(")
@@ -159,8 +159,8 @@ func TestGeneratePackageEmitsCollectionRefMappings(t *testing.T) {
 	assert.Contains(t, content, "// FILE: index/get_widget_details_result.dart")
 	assert.Contains(t, content, "// FILE: index/widget.dart")
 	assert.Contains(t, content, "// FILE: index/functions.dart")
-	assert.Contains(t, content, "final pulumi.Input<List<WidgetMode>> modes;")
-	assert.Contains(t, content, "final pulumi.Input<Map<String, WidgetMetadata>?>? metadataById;")
+	assert.Contains(t, content, "final pulumi.Input<List<WidgetMode>> modes,")
+	assert.Contains(t, content, "final pulumi.Input<Map<String, WidgetMetadata>?>? metadataById,")
 	assert.Contains(
 		t,
 		content,
@@ -172,30 +172,30 @@ func TestGeneratePackageEmitsCollectionRefMappings(t *testing.T) {
 		"'metadataById': ?pulumi.Input.mapOptionalInputValue<Map<String, WidgetMetadata>, Map<String, Map<String, dynamic>>>(metadataById, (value) => pulumi.Input.encodeMapValues<WidgetMetadata, Map<String, dynamic>>(value, (value) => value.toMap())),",
 	)
 
-	assert.Contains(t, content, "final List<WidgetMode>? modes;")
-	assert.Contains(t, content, "final Map<String, WidgetMetadata>? metadataById;")
+	assert.Contains(t, content, "final List<WidgetMode>? modes,")
+	assert.Contains(t, content, "final Map<String, WidgetMetadata>? metadataById,")
 	assert.Contains(
 		t,
 		content,
-		"return pulumi.Input.decodeList<WidgetMode>(guardedValue, (value) => WidgetMode.fromValue(value as String))",
+		"modes: pulumi.decodeOptional(map['modes'], (value) => pulumi.decodeEnumList(value, WidgetMode.fromValue))",
 	)
 	assert.Contains(
 		t,
 		content,
-		"return pulumi.Input.decodeMapValues<WidgetMetadata>(guardedValue, (value) => WidgetMetadata.fromMap((value as Map).cast<String, dynamic>()))",
+		"metadataById: pulumi.decodeOptional(map['metadataById'], (value) => pulumi.decodeObjectMap(value, WidgetMetadata.fromMap))",
 	)
 
 	assert.Contains(t, content, "List<WidgetMode>? get modeHistory")
 	assert.Contains(
 		t,
 		content,
-		"return (() { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WidgetMode>(jsonDecode(guardedValue), (value) => WidgetMode.fromValue(value as String)); })();",
+		"return pulumi.decodeOptional(raw, (value) => pulumi.decodeEnumList(jsonDecode(value), WidgetMode.fromValue));",
 	)
 	assert.Contains(t, content, "Map<String, WidgetMetadata>? get metadataById")
 	assert.Contains(
 		t,
 		content,
-		"return (() { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeMapValues<WidgetMetadata>(jsonDecode(guardedValue), (value) => WidgetMetadata.fromMap((value as Map).cast<String, dynamic>())); })();",
+		"return pulumi.decodeOptional(raw, (value) => pulumi.decodeObjectMap(jsonDecode(value), WidgetMetadata.fromMap));",
 	)
 }
 

@@ -1,35 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'autoscaler_autoscaling_policy_scale_down_control_max_scaled_down_replicas.dart';
 
-class AutoscalerAutoscalingPolicyScaleDownControl {
+class const AutoscalerAutoscalingPolicyScaleDownControl({
   /// A nested object resource.
   /// Structure is documented below.
-  final pulumi.Input<AutoscalerAutoscalingPolicyScaleDownControlMaxScaledDownReplicas?>? maxScaledDownReplicas;
+  final pulumi.Input<
+    AutoscalerAutoscalingPolicyScaleDownControlMaxScaledDownReplicas?
+  >?
+  maxScaledDownReplicas,
+
   /// How long back autoscaling should look when computing recommendations
   /// to include directives regarding slower scale down, as described above.
-  final pulumi.Input<int?>? timeWindowSec;
-
-  /// Creates a new [AutoscalerAutoscalingPolicyScaleDownControl].
-  /// [maxScaledDownReplicas] A nested object resource.
-  /// [timeWindowSec] How long back autoscaling should look when computing recommendations
-  const AutoscalerAutoscalingPolicyScaleDownControl({
-    this.maxScaledDownReplicas,
-    this.timeWindowSec,
-  });
-
+  final pulumi.Input<int?>? timeWindowSec,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'maxScaledDownReplicas': ?pulumi.Input.mapOptionalInputValue<AutoscalerAutoscalingPolicyScaleDownControlMaxScaledDownReplicas, Map<String, dynamic>>(maxScaledDownReplicas, (value) => value.toMap()),
+      'maxScaledDownReplicas':
+          ?pulumi.Input.mapOptionalInputValue<
+            AutoscalerAutoscalingPolicyScaleDownControlMaxScaledDownReplicas,
+            Map<String, dynamic>
+          >(maxScaledDownReplicas, (value) => value.toMap()),
       'timeWindowSec': ?timeWindowSec,
     };
   }
 
-  factory AutoscalerAutoscalingPolicyScaleDownControl.fromMap(Map<String, dynamic> map) {
-    return AutoscalerAutoscalingPolicyScaleDownControl(
-      maxScaledDownReplicas: (() { final guardedValue = map['maxScaledDownReplicas']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AutoscalerAutoscalingPolicyScaleDownControlMaxScaledDownReplicas.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      timeWindowSec: (() { final guardedValue = map['timeWindowSec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxScaledDownReplicas: pulumi.decodeOptionalObjectInput(
+        map['maxScaledDownReplicas'],
+        AutoscalerAutoscalingPolicyScaleDownControlMaxScaledDownReplicas
+            .fromMap,
+      ),
+      timeWindowSec: pulumi.decodeOptionalInput(
+        map['timeWindowSec'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

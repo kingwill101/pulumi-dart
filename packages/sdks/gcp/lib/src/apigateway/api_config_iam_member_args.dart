@@ -1,19 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_config_iam_member_condition.dart';
 
 /// {@template pulumi_apigateway_api_config_iam_member_api_config_iam_member_args_doc}
 /// The set of arguments for ApiConfigIamMember.
 /// {@endtemplate}
 /// {@macro pulumi_apigateway_api_config_iam_member_api_config_iam_member_args_doc}
-class ApiConfigIamMemberArgs {
+class const ApiConfigIamMemberArgs({
   /// The API to attach the config to.
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> api;
+  required final pulumi.Input<String> api,
+
   /// Used to find the parent resource to bind the IAM policy to
-  final pulumi.Input<String> apiConfig;
-  final pulumi.Input<ApiConfigIamMemberCondition?>? condition;
+  required final pulumi.Input<String> apiConfig,
+  final pulumi.Input<ApiConfigIamMemberCondition?>? condition,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -26,50 +29,43 @@ class ApiConfigIamMemberArgs {
   /// * **projectEditor:projectid**: Editors of the given project. For example, "projectEditor:my-example-project"
   /// * **projectViewer:projectid**: Viewers of the given project. For example, "projectViewer:my-example-project"
   /// * **Federated identities**: One or more federated identities in a workload or workforce identity pool, workload running on GKE, etc. Refer to the [Principal identifiers documentation](https://cloud.google.com/iam/docs/principal-identifiers#allow) for examples of targets and valid configuration. For example, "principal://iam.googleapis.com/locations/global/workforcePools/example-contractors/subject/joe@example.com"
-  final pulumi.Input<String> member;
+  required final pulumi.Input<String> member,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the project will be parsed from the identifier of the parent resource. If no project is provided in the parent identifier and no project is specified, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The role that should be applied. Only one
   /// `gcp.apigateway.ApiConfigIamBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String> role;
-
-  /// Creates a new [ApiConfigIamMemberArgs].
-  /// [api] The API to attach the config to.
-  /// [apiConfig] Used to find the parent resource to bind the IAM policy to
-  /// [condition] Optional.
-  /// [member] Identities that will be granted the privilege in `role`.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [role] The role that should be applied. Only one
-  const ApiConfigIamMemberArgs({
-    required this.api,
-    required this.apiConfig,
-    this.condition,
-    required this.member,
-    this.project,
-    required this.role,
-  });
-
+  required final pulumi.Input<String> role,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'api': api,
       'apiConfig': apiConfig,
-      'condition': ?pulumi.Input.mapOptionalInputValue<ApiConfigIamMemberCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            ApiConfigIamMemberCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'member': member,
       'project': ?project,
       'role': role,
     };
   }
 
-  factory ApiConfigIamMemberArgs.fromMap(Map<String, dynamic> map) {
-    return ApiConfigIamMemberArgs(
-      api: pulumi.Input.fromValue(map['api'] as String),
-      apiConfig: pulumi.Input.fromValue(map['apiConfig'] as String),
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ApiConfigIamMemberCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      member: pulumi.Input.fromValue(map['member'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      role: pulumi.Input.fromValue(map['role'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      api: pulumi.decodeInput(map['api'], pulumi.decodeString),
+      apiConfig: pulumi.decodeInput(map['apiConfig'], pulumi.decodeString),
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        ApiConfigIamMemberCondition.fromMap,
+      ),
+      member: pulumi.decodeInput(map['member'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
     );
   }
 }

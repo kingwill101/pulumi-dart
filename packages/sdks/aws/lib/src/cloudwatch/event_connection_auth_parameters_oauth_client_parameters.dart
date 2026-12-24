@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EventConnectionAuthParametersOauthClientParameters {
+class const EventConnectionAuthParametersOauthClientParameters({
   /// The client ID for the credentials to use for authorization. Created and stored in AWS Secrets Manager.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// The client secret for the credentials to use for authorization. Created and stored in AWS Secrets Manager.
-  final pulumi.Input<String> clientSecret;
-
-  /// Creates a new [EventConnectionAuthParametersOauthClientParameters].
-  /// [clientId] The client ID for the credentials to use for authorization. Created and stored in AWS Secrets Manager.
-  /// [clientSecret] The client secret for the credentials to use for authorization. Created and stored in AWS Secrets Manager.
-  const EventConnectionAuthParametersOauthClientParameters({
-    required this.clientId,
-    required this.clientSecret,
-  });
-
+  required final pulumi.Input<String> clientSecret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -23,10 +16,13 @@ class EventConnectionAuthParametersOauthClientParameters {
     };
   }
 
-  factory EventConnectionAuthParametersOauthClientParameters.fromMap(Map<String, dynamic> map) {
-    return EventConnectionAuthParametersOauthClientParameters(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecret: pulumi.Input.fromValue(map['clientSecret'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecret: pulumi.decodeInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LogDeliveryConfigurationLogConfigurationFirehoseConfiguration {
+class const LogDeliveryConfigurationLogConfigurationFirehoseConfiguration({
   /// The ARN of the Kinesis Data Firehose delivery stream to which the logs should be delivered.
-  final pulumi.Input<String?>? streamArn;
-
-  /// Creates a new [LogDeliveryConfigurationLogConfigurationFirehoseConfiguration].
-  /// [streamArn] The ARN of the Kinesis Data Firehose delivery stream to which the logs should be delivered.
-  const LogDeliveryConfigurationLogConfigurationFirehoseConfiguration({
-    this.streamArn,
-  });
-
+  final pulumi.Input<String?>? streamArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'streamArn': ?streamArn,
-    };
+    return <String, dynamic>{'streamArn': ?streamArn};
   }
 
-  factory LogDeliveryConfigurationLogConfigurationFirehoseConfiguration.fromMap(Map<String, dynamic> map) {
-    return LogDeliveryConfigurationLogConfigurationFirehoseConfiguration(
-      streamArn: (() { final guardedValue = map['streamArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      streamArn: pulumi.decodeOptionalInput(
+        map['streamArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

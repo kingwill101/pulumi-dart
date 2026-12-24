@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_firewall_rule_args.dart';
 import 'get_firewall_rule_result.dart';
 import 'get_mongo_cluster_args.dart';
@@ -34,11 +35,13 @@ pulumi.Output<GetFirewallRuleResult> getFirewallRuleOutput(
   GetFirewallRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mongocluster:getFirewallRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirewallRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mongocluster:getFirewallRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirewallRuleResult.fromMap);
 }
 
 /// Gets information about a mongo cluster.
@@ -65,11 +68,13 @@ pulumi.Output<GetMongoClusterResult> getMongoClusterOutput(
   GetMongoClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mongocluster:getMongoCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMongoClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mongocluster:getMongoCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMongoClusterResult.fromMap);
 }
 
 /// Get a specific private connection
@@ -92,15 +97,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mongocluster:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mongocluster:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Gets the defintion of a Mongo cluster user.
@@ -127,11 +135,13 @@ pulumi.Output<GetUserResult> getUserOutput(
   GetUserArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mongocluster:getUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mongocluster:getUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserResult.fromMap);
 }
 
 /// List mongo cluster connection strings. This includes the default connection string using SCRAM-SHA-256, as well as other connection strings supported by the cluster.
@@ -141,7 +151,8 @@ pulumi.Output<GetUserResult> getUserOutput(
 /// Other available API versions: 2024-03-01-preview, 2024-06-01-preview, 2024-10-01-preview, 2025-04-01-preview, 2025-07-01-preview, 2025-08-01-preview, 2025-09-01, 2026-02-01-preview, 2026-06-01, 2026-06-15-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native mongocluster [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_mongocluster_list_mongo_cluster_connection_strings_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListMongoClusterConnectionStringsResult> listMongoClusterConnectionStrings(
+Future<ListMongoClusterConnectionStringsResult>
+listMongoClusterConnectionStrings(
   ListMongoClusterConnectionStringsArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -154,13 +165,16 @@ Future<ListMongoClusterConnectionStringsResult> listMongoClusterConnectionString
   return ListMongoClusterConnectionStringsResult.fromMap(result);
 }
 
-pulumi.Output<ListMongoClusterConnectionStringsResult> listMongoClusterConnectionStringsOutput(
+pulumi.Output<ListMongoClusterConnectionStringsResult>
+listMongoClusterConnectionStringsOutput(
   ListMongoClusterConnectionStringsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:mongocluster:listMongoClusterConnectionStrings',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListMongoClusterConnectionStringsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:mongocluster:listMongoClusterConnectionStrings',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListMongoClusterConnectionStringsResult.fromMap);
 }

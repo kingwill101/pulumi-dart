@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_assigned_identity_args.dart';
 import 'user_assigned_identity_state.dart';
 
@@ -188,18 +189,25 @@ import 'user_assigned_identity_state.dart';
 class UserAssignedIdentity extends pulumi.CustomResource {
   /// The ID of the app associated with the Identity.
   late final pulumi.Output<String> clientId;
+
   /// The isolation scope for the User Assigned Identity. The only possible value is `Regional`.
   late final pulumi.Output<String?> isolationScope;
+
   /// The Azure Region where the User Assigned Identity should exist. Changing this forces a new User Assigned Identity to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of this User Assigned Identity. Changing this forces a new User Assigned Identity to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the Service Principal object associated with the created Identity.
   late final pulumi.Output<String> principalId;
+
   /// Specifies the name of the Resource Group within which this User Assigned Identity should exist. Changing this forces a new User Assigned Identity to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags which should be assigned to the User Assigned Identity.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The ID of the Tenant which the Identity belongs to.
   late final pulumi.Output<String> tenantId;
 
@@ -212,18 +220,24 @@ class UserAssignedIdentity extends pulumi.CustomResource {
     UserAssignedIdentityArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:authorization/userAssignedIdentity:UserAssignedIdentity',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:authorization/userAssignedIdentity:UserAssignedIdentity',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     clientId = registerOutput<String>('clientId');
     isolationScope = registerOutput<String?>('isolationScope');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     principalId = registerOutput<String>('principalId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tenantId = registerOutput<String>('tenantId');
   }
 
@@ -246,18 +260,24 @@ class UserAssignedIdentity extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:authorization/userAssignedIdentity:UserAssignedIdentity',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:authorization/userAssignedIdentity:UserAssignedIdentity',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clientId = registerOutput<String>('clientId');
     isolationScope = registerOutput<String?>('isolationScope');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     principalId = registerOutput<String>('principalId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tenantId = registerOutput<String>('tenantId');
   }
 
@@ -273,10 +293,16 @@ class UserAssignedIdentity extends pulumi.CustomResource {
     clientId = registerOutput<String>('clientId');
     isolationScope = registerOutput<String?>('isolationScope');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     principalId = registerOutput<String>('principalId');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tenantId = registerOutput<String>('tenantId');
   }
 }

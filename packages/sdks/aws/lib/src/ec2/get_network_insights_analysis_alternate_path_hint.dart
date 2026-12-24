@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetNetworkInsightsAnalysisAlternatePathHint {
-  final pulumi.Input<String> componentArn;
-  final pulumi.Input<String> componentId;
-
-  /// Creates a new [GetNetworkInsightsAnalysisAlternatePathHint].
-  /// [componentArn] Required.
-  /// [componentId] Required.
-  const GetNetworkInsightsAnalysisAlternatePathHint({
-    required this.componentArn,
-    required this.componentId,
-  });
-
+class const GetNetworkInsightsAnalysisAlternatePathHint({
+  required final pulumi.Input<String> componentArn,
+  required final pulumi.Input<String> componentId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'componentArn': componentArn,
@@ -21,10 +13,13 @@ class GetNetworkInsightsAnalysisAlternatePathHint {
     };
   }
 
-  factory GetNetworkInsightsAnalysisAlternatePathHint.fromMap(Map<String, dynamic> map) {
-    return GetNetworkInsightsAnalysisAlternatePathHint(
-      componentArn: pulumi.Input.fromValue(map['componentArn'] as String),
-      componentId: pulumi.Input.fromValue(map['componentId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      componentArn: pulumi.decodeInput(
+        map['componentArn'],
+        pulumi.decodeString,
+      ),
+      componentId: pulumi.decodeInput(map['componentId'], pulumi.decodeString),
     );
   }
 }

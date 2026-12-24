@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatabaseInstanceIpAddress {
+class const DatabaseInstanceIpAddress({
   /// The IPv4 address assigned.
-  final pulumi.Input<String?>? ipAddress;
+  final pulumi.Input<String?>? ipAddress,
+
   /// The time this IP address will be retired, in RFC
   /// 3339 format.
-  final pulumi.Input<String?>? timeToRetire;
+  final pulumi.Input<String?>? timeToRetire,
+
   /// The type of this IP address.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [DatabaseInstanceIpAddress].
-  /// [ipAddress] The IPv4 address assigned.
-  /// [timeToRetire] The time this IP address will be retired, in RFC
-  /// [type] The type of this IP address.
-  const DatabaseInstanceIpAddress({
-    this.ipAddress,
-    this.timeToRetire,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipAddress': ?ipAddress,
@@ -29,11 +21,17 @@ class DatabaseInstanceIpAddress {
     };
   }
 
-  factory DatabaseInstanceIpAddress.fromMap(Map<String, dynamic> map) {
-    return DatabaseInstanceIpAddress(
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      timeToRetire: (() { final guardedValue = map['timeToRetire']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddress: pulumi.decodeOptionalInput(
+        map['ipAddress'],
+        pulumi.decodeString,
+      ),
+      timeToRetire: pulumi.decodeOptionalInput(
+        map['timeToRetire'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

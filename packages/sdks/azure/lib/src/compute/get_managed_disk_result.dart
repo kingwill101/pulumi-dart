@@ -1,92 +1,66 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_managed_disk_encryption_setting.dart';
 
 /// Result data returned by getManagedDisk.
-class GetManagedDiskResult {
-  final String? createOption;
+class const GetManagedDiskResult({
+  final String? createOption,
+
   /// The ID of the disk access resource for using private endpoints on disks.
-  final String? diskAccessId;
+  final String? diskAccessId,
+
   /// The ID of the Disk Encryption Set used to encrypt this Managed Disk.
-  final String? diskEncryptionSetId;
+  final String? diskEncryptionSetId,
+
   /// The number of IOPS allowed for this disk, where one operation can transfer between 4k and 256k bytes.
-  final int? diskIopsReadWrite;
+  final int? diskIopsReadWrite,
+
   /// The bandwidth allowed for this disk.
-  final int? diskMbpsReadWrite;
+  final int? diskMbpsReadWrite,
+
   /// The size of the Managed Disk in gigabytes.
-  final int? diskSizeGb;
+  final int? diskSizeGb,
+
   /// A `encryptionSettings` block as defined below.
-  final List<GetManagedDiskEncryptionSetting>? encryptionSettings;
+  final List<GetManagedDiskEncryptionSetting>? encryptionSettings,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The ID of the source image used for creating this Managed Disk.
-  final String? imageReferenceId;
+  final String? imageReferenceId,
+
   /// The Azure location of the Managed Disk.
-  final String? location;
-  final String? name;
+  final String? location,
+  final String? name,
+
   /// Policy for accessing the disk via network.
-  final String? networkAccessPolicy;
+  final String? networkAccessPolicy,
+
   /// The operating system used for this Managed Disk.
-  final String? osType;
-  final String? resourceGroupName;
+  final String? osType,
+  final String? resourceGroupName,
+
   /// The ID of an existing Managed Disk which this Disk was created from.
-  final String? sourceResourceId;
+  final String? sourceResourceId,
+
   /// The Source URI for this Managed Disk.
-  final String? sourceUri;
+  final String? sourceUri,
+
   /// The ID of the Storage Account where the `sourceUri` is located.
-  final String? storageAccountId;
+  final String? storageAccountId,
+
   /// The storage account type for the Managed Disk.
-  final String? storageAccountType;
+  final String? storageAccountType,
+
   /// A mapping of tags assigned to the resource.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// A list of Availability Zones where the Managed Disk exists.
-  final List<String>? zones;
-
-  /// Creates a new [GetManagedDiskResult].
-  /// [createOption] Optional.
-  /// [diskAccessId] The ID of the disk access resource for using private endpoints on disks.
-  /// [diskEncryptionSetId] The ID of the Disk Encryption Set used to encrypt this Managed Disk.
-  /// [diskIopsReadWrite] The number of IOPS allowed for this disk, where one operation can transfer between 4k and 256k bytes.
-  /// [diskMbpsReadWrite] The bandwidth allowed for this disk.
-  /// [diskSizeGb] The size of the Managed Disk in gigabytes.
-  /// [encryptionSettings] A `encryptionSettings` block as defined below.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [imageReferenceId] The ID of the source image used for creating this Managed Disk.
-  /// [location] The Azure location of the Managed Disk.
-  /// [name] Optional.
-  /// [networkAccessPolicy] Policy for accessing the disk via network.
-  /// [osType] The operating system used for this Managed Disk.
-  /// [resourceGroupName] Optional.
-  /// [sourceResourceId] The ID of an existing Managed Disk which this Disk was created from.
-  /// [sourceUri] The Source URI for this Managed Disk.
-  /// [storageAccountId] The ID of the Storage Account where the `sourceUri` is located.
-  /// [storageAccountType] The storage account type for the Managed Disk.
-  /// [tags] A mapping of tags assigned to the resource.
-  /// [zones] A list of Availability Zones where the Managed Disk exists.
-  const GetManagedDiskResult({
-    this.createOption,
-    this.diskAccessId,
-    this.diskEncryptionSetId,
-    this.diskIopsReadWrite,
-    this.diskMbpsReadWrite,
-    this.diskSizeGb,
-    this.encryptionSettings,
-    this.id,
-    this.imageReferenceId,
-    this.location,
-    this.name,
-    this.networkAccessPolicy,
-    this.osType,
-    this.resourceGroupName,
-    this.sourceResourceId,
-    this.sourceUri,
-    this.storageAccountId,
-    this.storageAccountType,
-    this.tags,
-    this.zones,
-  });
-
+  final List<String>? zones,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createOption': ?createOption,
@@ -95,7 +69,14 @@ class GetManagedDiskResult {
       'diskIopsReadWrite': ?diskIopsReadWrite,
       'diskMbpsReadWrite': ?diskMbpsReadWrite,
       'diskSizeGb': ?diskSizeGb,
-      'encryptionSettings': ?(() { final guardedValue = encryptionSettings; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetManagedDiskEncryptionSetting, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'encryptionSettings': ?switch (encryptionSettings) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetManagedDiskEncryptionSetting,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'imageReferenceId': ?imageReferenceId,
       'location': ?location,
@@ -112,28 +93,73 @@ class GetManagedDiskResult {
     };
   }
 
-  factory GetManagedDiskResult.fromMap(Map<String, dynamic> map) {
-    return GetManagedDiskResult(
-      createOption: (() { final guardedValue = map['createOption']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      diskAccessId: (() { final guardedValue = map['diskAccessId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      diskEncryptionSetId: (() { final guardedValue = map['diskEncryptionSetId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      diskIopsReadWrite: (() { final guardedValue = map['diskIopsReadWrite']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      diskMbpsReadWrite: (() { final guardedValue = map['diskMbpsReadWrite']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      diskSizeGb: (() { final guardedValue = map['diskSizeGb']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      encryptionSettings: (() { final guardedValue = map['encryptionSettings']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetManagedDiskEncryptionSetting>(guardedValue, (value) => GetManagedDiskEncryptionSetting.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      imageReferenceId: (() { final guardedValue = map['imageReferenceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      networkAccessPolicy: (() { final guardedValue = map['networkAccessPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      osType: (() { final guardedValue = map['osType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sourceResourceId: (() { final guardedValue = map['sourceResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sourceUri: (() { final guardedValue = map['sourceUri']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageAccountId: (() { final guardedValue = map['storageAccountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      storageAccountType: (() { final guardedValue = map['storageAccountType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      zones: (() { final guardedValue = map['zones']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createOption: pulumi.decodeOptional(
+        map['createOption'],
+        pulumi.decodeString,
+      ),
+      diskAccessId: pulumi.decodeOptional(
+        map['diskAccessId'],
+        pulumi.decodeString,
+      ),
+      diskEncryptionSetId: pulumi.decodeOptional(
+        map['diskEncryptionSetId'],
+        pulumi.decodeString,
+      ),
+      diskIopsReadWrite: pulumi.decodeOptional(
+        map['diskIopsReadWrite'],
+        pulumi.decodeInt,
+      ),
+      diskMbpsReadWrite: pulumi.decodeOptional(
+        map['diskMbpsReadWrite'],
+        pulumi.decodeInt,
+      ),
+      diskSizeGb: pulumi.decodeOptional(map['diskSizeGb'], pulumi.decodeInt),
+      encryptionSettings: pulumi.decodeOptional(
+        map['encryptionSettings'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetManagedDiskEncryptionSetting.fromMap,
+        ),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      imageReferenceId: pulumi.decodeOptional(
+        map['imageReferenceId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      networkAccessPolicy: pulumi.decodeOptional(
+        map['networkAccessPolicy'],
+        pulumi.decodeString,
+      ),
+      osType: pulumi.decodeOptional(map['osType'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeOptional(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sourceResourceId: pulumi.decodeOptional(
+        map['sourceResourceId'],
+        pulumi.decodeString,
+      ),
+      sourceUri: pulumi.decodeOptional(map['sourceUri'], pulumi.decodeString),
+      storageAccountId: pulumi.decodeOptional(
+        map['storageAccountId'],
+        pulumi.decodeString,
+      ),
+      storageAccountType: pulumi.decodeOptional(
+        map['storageAccountType'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      zones: pulumi.decodeOptional(
+        map['zones'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationApplicationConfigurationSqlApplicationConfigurationOutputKinesisFirehoseOutput {
+class const ApplicationApplicationConfigurationSqlApplicationConfigurationOutputKinesisFirehoseOutput({
   /// ARN of the destination delivery stream to write to.
-  final pulumi.Input<String> resourceArn;
-
-  /// Creates a new [ApplicationApplicationConfigurationSqlApplicationConfigurationOutputKinesisFirehoseOutput].
-  /// [resourceArn] ARN of the destination delivery stream to write to.
-  const ApplicationApplicationConfigurationSqlApplicationConfigurationOutputKinesisFirehoseOutput({
-    required this.resourceArn,
-  });
-
+  required final pulumi.Input<String> resourceArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceArn': resourceArn,
-    };
+    return <String, dynamic>{'resourceArn': resourceArn};
   }
 
-  factory ApplicationApplicationConfigurationSqlApplicationConfigurationOutputKinesisFirehoseOutput.fromMap(Map<String, dynamic> map) {
-    return ApplicationApplicationConfigurationSqlApplicationConfigurationOutputKinesisFirehoseOutput(
-      resourceArn: pulumi.Input.fromValue(map['resourceArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceArn: pulumi.decodeInput(map['resourceArn'], pulumi.decodeString),
     );
   }
 }

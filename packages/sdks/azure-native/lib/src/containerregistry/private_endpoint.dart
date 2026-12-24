@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Private Endpoint resource.
-class PrivateEndpoint {
+class const PrivateEndpoint({
   /// This is private endpoint resource created with Microsoft.Network resource provider.
-  final pulumi.Input<String?>? id;
-
-  /// Creates a new [PrivateEndpoint].
-  /// [id] This is private endpoint resource created with Microsoft.Network resource provider.
-  const PrivateEndpoint({
-    this.id,
-  });
-
+  final pulumi.Input<String?>? id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': ?id,
-    };
+    return <String, dynamic>{'id': ?id};
   }
 
-  factory PrivateEndpoint.fromMap(Map<String, dynamic> map) {
-    return PrivateEndpoint(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString));
   }
 }

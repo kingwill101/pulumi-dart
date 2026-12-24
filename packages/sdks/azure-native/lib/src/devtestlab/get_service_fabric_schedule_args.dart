@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServiceFabricSchedule.
 /// {@endtemplate}
 /// {@macro pulumi_devtestlab_get_service_fabric_schedule_args_doc}
-class GetServiceFabricScheduleArgs {
+class const GetServiceFabricScheduleArgs({
   /// Specify the $expand query. Example: 'properties($select=status)'
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// labs
-  final pulumi.Input<String> labName;
+  required final pulumi.Input<String> labName,
+
   /// The name of the Schedule
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// servicefabrics
-  final pulumi.Input<String> serviceFabricName;
+  required final pulumi.Input<String> serviceFabricName,
+
   /// users
-  final pulumi.Input<String> userName;
-
-  /// Creates a new [GetServiceFabricScheduleArgs].
-  /// [expand] Specify the $expand query. Example: 'properties($select=status)'
-  /// [labName] labs
-  /// [name] The name of the Schedule
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceFabricName] servicefabrics
-  /// [userName] users
-  const GetServiceFabricScheduleArgs({
-    this.expand,
-    required this.labName,
-    required this.name,
-    required this.resourceGroupName,
-    required this.serviceFabricName,
-    required this.userName,
-  });
-
+  required final pulumi.Input<String> userName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -47,14 +36,20 @@ class GetServiceFabricScheduleArgs {
     };
   }
 
-  factory GetServiceFabricScheduleArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceFabricScheduleArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      labName: pulumi.Input.fromValue(map['labName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceFabricName: pulumi.Input.fromValue(map['serviceFabricName'] as String),
-      userName: pulumi.Input.fromValue(map['userName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      labName: pulumi.decodeInput(map['labName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceFabricName: pulumi.decodeInput(
+        map['serviceFabricName'],
+        pulumi.decodeString,
+      ),
+      userName: pulumi.decodeInput(map['userName'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TablePointInTimeRecovery {
+class const TablePointInTimeRecovery({
   /// Valid values: `ENABLED`, `DISABLED`. The default value is `DISABLED`.
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [TablePointInTimeRecovery].
-  /// [status] Valid values: `ENABLED`, `DISABLED`. The default value is `DISABLED`.
-  const TablePointInTimeRecovery({
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'status': ?status,
-    };
+    return <String, dynamic>{'status': ?status};
   }
 
-  factory TablePointInTimeRecovery.fromMap(Map<String, dynamic> map) {
-    return TablePointInTimeRecovery(
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

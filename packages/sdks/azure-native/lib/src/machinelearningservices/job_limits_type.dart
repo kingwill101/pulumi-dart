@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// [Required] JobLimit type.
-enum JobLimitsType implements pulumi.PulumiEnum<String> {
+enum JobLimitsType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   command("Command"),
   sweep("Sweep");
 
-  const JobLimitsType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static JobLimitsType fromValue(String value) {
-    for (final item in JobLimitsType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown JobLimitsType value: $value');
-  }
+  static JobLimitsType fromValue(String value) => switch (value) {
+    "Command" => .command,
+    "Sweep" => .sweep,
+    _ => throw ArgumentError('Unknown JobLimitsType value: $value'),
+  };
 }

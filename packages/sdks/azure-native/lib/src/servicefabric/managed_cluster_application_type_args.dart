@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ManagedClusterApplicationType.
 /// {@endtemplate}
 /// {@macro pulumi_servicefabric_managed_cluster_application_type_args_doc}
-class ManagedClusterApplicationTypeArgs {
+class const ManagedClusterApplicationTypeArgs({
   /// The name of the application type name resource.
-  final pulumi.Input<String?>? applicationTypeName;
+  final pulumi.Input<String?>? applicationTypeName,
+
   /// The name of the cluster resource.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// Resource location depends on the parent resource.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Azure resource tags.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [ManagedClusterApplicationTypeArgs].
-  /// [applicationTypeName] The name of the application type name resource.
-  /// [clusterName] The name of the cluster resource.
-  /// [location] Resource location depends on the parent resource.
-  /// [resourceGroupName] The name of the resource group.
-  /// [tags] Azure resource tags.
-  const ManagedClusterApplicationTypeArgs({
-    this.applicationTypeName,
-    required this.clusterName,
-    this.location,
-    required this.resourceGroupName,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationTypeName': ?applicationTypeName,
@@ -42,13 +32,25 @@ class ManagedClusterApplicationTypeArgs {
     };
   }
 
-  factory ManagedClusterApplicationTypeArgs.fromMap(Map<String, dynamic> map) {
-    return ManagedClusterApplicationTypeArgs(
-      applicationTypeName: (() { final guardedValue = map['applicationTypeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationTypeName: pulumi.decodeOptionalInput(
+        map['applicationTypeName'],
+        pulumi.decodeString,
+      ),
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

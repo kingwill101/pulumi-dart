@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTenantActionGroup.
 /// {@endtemplate}
 /// {@macro pulumi_monitor_get_tenant_action_group_args_doc}
-class GetTenantActionGroupArgs {
+class const GetTenantActionGroupArgs({
   /// The management group ID.
-  final pulumi.Input<String> managementGroupId;
+  required final pulumi.Input<String> managementGroupId,
+
   /// The name of the action group.
-  final pulumi.Input<String> tenantActionGroupName;
-
-  /// Creates a new [GetTenantActionGroupArgs].
-  /// [managementGroupId] The management group ID.
-  /// [tenantActionGroupName] The name of the action group.
-  const GetTenantActionGroupArgs({
-    required this.managementGroupId,
-    required this.tenantActionGroupName,
-  });
-
+  required final pulumi.Input<String> tenantActionGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managementGroupId': managementGroupId,
@@ -27,10 +20,16 @@ class GetTenantActionGroupArgs {
     };
   }
 
-  factory GetTenantActionGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetTenantActionGroupArgs(
-      managementGroupId: pulumi.Input.fromValue(map['managementGroupId'] as String),
-      tenantActionGroupName: pulumi.Input.fromValue(map['tenantActionGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managementGroupId: pulumi.decodeInput(
+        map['managementGroupId'],
+        pulumi.decodeString,
+      ),
+      tenantActionGroupName: pulumi.decodeInput(
+        map['tenantActionGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'channel_direct_line_args.dart';
 import 'channel_direct_line_site.dart';
 import 'channel_direct_line_state.dart';
@@ -290,14 +291,19 @@ import 'channel_direct_line_state.dart';
 class ChannelDirectLine extends pulumi.CustomResource {
   /// The name of the Bot Resource this channel will be associated with. Changing this forces a new resource to be created.
   late final pulumi.Output<String> botName;
+
   /// The first key for Directline App Service Extension.
   late final pulumi.Output<String> extensionKey1;
+
   /// The second key for Directline App Service Extension.
   late final pulumi.Output<String> extensionKey2;
+
   /// The supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the resource group in which to create the Bot Channel. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A site represents a client application that you want to connect to your bot. One or more `site` blocks as defined below.
   late final pulumi.Output<List<ChannelDirectLineSite>> sites;
 
@@ -310,18 +316,25 @@ class ChannelDirectLine extends pulumi.CustomResource {
     ChannelDirectLineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelDirectLine:ChannelDirectLine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['extensionKey1', 'extensionKey2'],
-        ) {
+         'azure:bot/channelDirectLine:ChannelDirectLine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['extensionKey1', 'extensionKey2'],
+       ) {
     botName = registerOutput<String>('botName');
     extensionKey1 = registerOutput<String>('extensionKey1', isSecret: true);
     extensionKey2 = registerOutput<String>('extensionKey2', isSecret: true);
     location = registerOutput<String>('location');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    sites = registerOutput<List<ChannelDirectLineSite>>('sites', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelDirectLineSite>(guardedValue, (value) => ChannelDirectLineSite.fromMap((value as Map).cast<String, dynamic>())); });
+    sites = registerOutput<List<ChannelDirectLineSite>>(
+      'sites',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ChannelDirectLineSite.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [ChannelDirectLine] resource's state with the given [name] and [id].
@@ -343,17 +356,24 @@ class ChannelDirectLine extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:bot/channelDirectLine:ChannelDirectLine',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:bot/channelDirectLine:ChannelDirectLine',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     botName = registerOutput<String>('botName');
     extensionKey1 = registerOutput<String>('extensionKey1', isSecret: true);
     extensionKey2 = registerOutput<String>('extensionKey2', isSecret: true);
     location = registerOutput<String>('location');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    sites = registerOutput<List<ChannelDirectLineSite>>('sites', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelDirectLineSite>(guardedValue, (value) => ChannelDirectLineSite.fromMap((value as Map).cast<String, dynamic>())); });
+    sites = registerOutput<List<ChannelDirectLineSite>>(
+      'sites',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ChannelDirectLineSite.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ChannelDirectLine] resource.
@@ -363,7 +383,7 @@ class ChannelDirectLine extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['extensionKey1', 'extensionKey2'],
+        additionalSecretOutputs: const ['extensionKey1', 'extensionKey2'],
         isResourceReference: true,
       ) {
     botName = registerOutput<String>('botName');
@@ -371,6 +391,13 @@ class ChannelDirectLine extends pulumi.CustomResource {
     extensionKey2 = registerOutput<String>('extensionKey2', isSecret: true);
     location = registerOutput<String>('location');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    sites = registerOutput<List<ChannelDirectLineSite>>('sites', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChannelDirectLineSite>(guardedValue, (value) => ChannelDirectLineSite.fromMap((value as Map).cast<String, dynamic>())); });
+    sites = registerOutput<List<ChannelDirectLineSite>>(
+      'sites',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ChannelDirectLineSite.fromMap),
+      ),
+    );
   }
 }

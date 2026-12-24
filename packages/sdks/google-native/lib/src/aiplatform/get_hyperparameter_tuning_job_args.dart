@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHyperparameterTuningJob.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1_get_hyperparameter_tuning_job_args_doc}
-class GetHyperparameterTuningJobArgs {
-  final pulumi.Input<String> hyperparameterTuningJobId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetHyperparameterTuningJobArgs].
-  /// [hyperparameterTuningJobId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetHyperparameterTuningJobArgs({
-    required this.hyperparameterTuningJobId,
-    required this.location,
-    this.project,
-  });
-
+class const GetHyperparameterTuningJobArgs({
+  required final pulumi.Input<String> hyperparameterTuningJobId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hyperparameterTuningJobId': hyperparameterTuningJobId,
@@ -29,11 +19,14 @@ class GetHyperparameterTuningJobArgs {
     };
   }
 
-  factory GetHyperparameterTuningJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetHyperparameterTuningJobArgs(
-      hyperparameterTuningJobId: pulumi.Input.fromValue(map['hyperparameterTuningJobId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hyperparameterTuningJobId: pulumi.decodeInput(
+        map['hyperparameterTuningJobId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

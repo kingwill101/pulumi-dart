@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GuardrailContextualGroundingPolicyConfigFiltersConfig {
+class const GuardrailContextualGroundingPolicyConfigFiltersConfig({
   /// Threshold for this filter.
-  final pulumi.Input<double> threshold;
+  required final pulumi.Input<double> threshold,
+
   /// Type of contextual grounding filter.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GuardrailContextualGroundingPolicyConfigFiltersConfig].
-  /// [threshold] Threshold for this filter.
-  /// [type] Type of contextual grounding filter.
-  const GuardrailContextualGroundingPolicyConfigFiltersConfig({
-    required this.threshold,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'threshold': threshold,
-      'type': type,
-    };
+    return <String, dynamic>{'threshold': threshold, 'type': type};
   }
 
-  factory GuardrailContextualGroundingPolicyConfigFiltersConfig.fromMap(Map<String, dynamic> map) {
-    return GuardrailContextualGroundingPolicyConfigFiltersConfig(
-      threshold: pulumi.Input.fromValue((map['threshold'] as num).toDouble()),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      threshold: pulumi.decodeInput(map['threshold'], pulumi.decodeNumber),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

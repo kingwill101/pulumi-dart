@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'project_args.dart';
 import 'project_service_catalog_provisioning_details.dart';
 import 'project_state.dart';
@@ -145,18 +146,26 @@ import 'project_state.dart';
 class Project extends pulumi.CustomResource {
   /// ARN assigned by AWS to this Project.
   late final pulumi.Output<String> arn;
+
   /// A description for the project.
   late final pulumi.Output<String?> projectDescription;
+
   /// The ID of the project.
   late final pulumi.Output<String> projectId;
+
   /// The name of the Project.
   late final pulumi.Output<String> projectName;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The product ID and provisioning artifact ID to provision a service catalog. See Service Catalog Provisioning Details below.
-  late final pulumi.Output<ProjectServiceCatalogProvisioningDetails> serviceCatalogProvisioningDetails;
+  late final pulumi.Output<ProjectServiceCatalogProvisioningDetails>
+  serviceCatalogProvisioningDetails;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -169,19 +178,38 @@ class Project extends pulumi.CustomResource {
     ProjectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/project:Project',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sagemaker/project:Project',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     projectDescription = registerOutput<String?>('projectDescription');
     projectId = registerOutput<String>('projectId');
     projectName = registerOutput<String>('projectName');
     region = registerOutput<String>('region');
-    serviceCatalogProvisioningDetails = registerOutput<ProjectServiceCatalogProvisioningDetails>('serviceCatalogProvisioningDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectServiceCatalogProvisioningDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceCatalogProvisioningDetails =
+        registerOutput<ProjectServiceCatalogProvisioningDetails>(
+          'serviceCatalogProvisioningDetails',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ProjectServiceCatalogProvisioningDetails.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Project] resource's state with the given [name] and [id].
@@ -203,19 +231,38 @@ class Project extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/project:Project',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sagemaker/project:Project',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     projectDescription = registerOutput<String?>('projectDescription');
     projectId = registerOutput<String>('projectId');
     projectName = registerOutput<String>('projectName');
     region = registerOutput<String>('region');
-    serviceCatalogProvisioningDetails = registerOutput<ProjectServiceCatalogProvisioningDetails>('serviceCatalogProvisioningDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectServiceCatalogProvisioningDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceCatalogProvisioningDetails =
+        registerOutput<ProjectServiceCatalogProvisioningDetails>(
+          'serviceCatalogProvisioningDetails',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ProjectServiceCatalogProvisioningDetails.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Project] resource.
@@ -232,8 +279,27 @@ class Project extends pulumi.CustomResource {
     projectId = registerOutput<String>('projectId');
     projectName = registerOutput<String>('projectName');
     region = registerOutput<String>('region');
-    serviceCatalogProvisioningDetails = registerOutput<ProjectServiceCatalogProvisioningDetails>('serviceCatalogProvisioningDetails', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProjectServiceCatalogProvisioningDetails.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    serviceCatalogProvisioningDetails =
+        registerOutput<ProjectServiceCatalogProvisioningDetails>(
+          'serviceCatalogProvisioningDetails',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ProjectServiceCatalogProvisioningDetails.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

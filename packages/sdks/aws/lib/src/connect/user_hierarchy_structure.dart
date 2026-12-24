@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_hierarchy_structure_args.dart';
 import 'user_hierarchy_structure_hierarchy_structure.dart';
 import 'user_hierarchy_structure_state.dart';
@@ -391,9 +392,12 @@ import 'user_hierarchy_structure_state.dart';
 /// ```
 class UserHierarchyStructure extends pulumi.CustomResource {
   /// A block that defines the hierarchy structure's levels. The `hierarchyStructure` block is documented below.
-  late final pulumi.Output<UserHierarchyStructureHierarchyStructure> hierarchyStructure;
+  late final pulumi.Output<UserHierarchyStructureHierarchyStructure>
+  hierarchyStructure;
+
   /// Specifies the identifier of the hosting Amazon Connect Instance.
   late final pulumi.Output<String> instanceId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -406,12 +410,19 @@ class UserHierarchyStructure extends pulumi.CustomResource {
     UserHierarchyStructureArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:connect/userHierarchyStructure:UserHierarchyStructure',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    hierarchyStructure = registerOutput<UserHierarchyStructureHierarchyStructure>('hierarchyStructure', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserHierarchyStructureHierarchyStructure.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:connect/userHierarchyStructure:UserHierarchyStructure',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    hierarchyStructure =
+        registerOutput<UserHierarchyStructureHierarchyStructure>(
+          'hierarchyStructure',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            UserHierarchyStructureHierarchyStructure.fromMap,
+          ),
+        );
     instanceId = registerOutput<String>('instanceId');
     region = registerOutput<String>('region');
   }
@@ -435,12 +446,19 @@ class UserHierarchyStructure extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:connect/userHierarchyStructure:UserHierarchyStructure',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    hierarchyStructure = registerOutput<UserHierarchyStructureHierarchyStructure>('hierarchyStructure', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserHierarchyStructureHierarchyStructure.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:connect/userHierarchyStructure:UserHierarchyStructure',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    hierarchyStructure =
+        registerOutput<UserHierarchyStructureHierarchyStructure>(
+          'hierarchyStructure',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            UserHierarchyStructureHierarchyStructure.fromMap,
+          ),
+        );
     instanceId = registerOutput<String>('instanceId');
     region = registerOutput<String>('region');
   }
@@ -454,7 +472,14 @@ class UserHierarchyStructure extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    hierarchyStructure = registerOutput<UserHierarchyStructureHierarchyStructure>('hierarchyStructure', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserHierarchyStructureHierarchyStructure.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    hierarchyStructure =
+        registerOutput<UserHierarchyStructureHierarchyStructure>(
+          'hierarchyStructure',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            UserHierarchyStructureHierarchyStructure.fromMap,
+          ),
+        );
     instanceId = registerOutput<String>('instanceId');
     region = registerOutput<String>('region');
   }

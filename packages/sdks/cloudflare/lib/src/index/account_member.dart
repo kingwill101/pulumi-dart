@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_member_args.dart';
 import 'account_member_policy.dart';
 import 'account_member_state.dart';
@@ -152,16 +153,21 @@ import 'account_member_user.dart';
 class AccountMember extends pulumi.CustomResource {
   /// Account identifier tag.
   late final pulumi.Output<String> accountId;
+
   /// The contact email address of the user.
   late final pulumi.Output<String> email;
+
   /// Array of policies associated with this member.
   late final pulumi.Output<List<AccountMemberPolicy>> policies;
+
   /// Set of roles associated with this member.
   late final pulumi.Output<List<String>> roles;
+
   /// Status of the member invitation. If not provided during creation, defaults to 'pending'.
   /// Changing from 'accepted' back to 'pending' will trigger a replacement of the member resource in Terraform.
   /// Available values: "accepted", "pending".
   late final pulumi.Output<String> status;
+
   /// Details of the user associated to the membership.
   late final pulumi.Output<AccountMemberUser> user;
 
@@ -174,17 +180,33 @@ class AccountMember extends pulumi.CustomResource {
     AccountMemberArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accountMember:AccountMember',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/accountMember:AccountMember',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     email = registerOutput<String>('email');
-    policies = registerOutput<List<AccountMemberPolicy>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountMemberPolicy>(guardedValue, (value) => AccountMemberPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    roles = registerOutput<List<String>>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policies = registerOutput<List<AccountMemberPolicy>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountMemberPolicy.fromMap),
+      ),
+    );
+    roles = registerOutput<List<String>>(
+      'roles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
-    user = registerOutput<AccountMemberUser>('user', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountMemberUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    user = registerOutput<AccountMemberUser>(
+      'user',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountMemberUser.fromMap),
+    );
   }
 
   /// Gets an existing [AccountMember] resource's state with the given [name] and [id].
@@ -206,17 +228,33 @@ class AccountMember extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accountMember:AccountMember',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/accountMember:AccountMember',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     email = registerOutput<String>('email');
-    policies = registerOutput<List<AccountMemberPolicy>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountMemberPolicy>(guardedValue, (value) => AccountMemberPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    roles = registerOutput<List<String>>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policies = registerOutput<List<AccountMemberPolicy>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountMemberPolicy.fromMap),
+      ),
+    );
+    roles = registerOutput<List<String>>(
+      'roles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
-    user = registerOutput<AccountMemberUser>('user', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountMemberUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    user = registerOutput<AccountMemberUser>(
+      'user',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountMemberUser.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [AccountMember] resource.
@@ -230,9 +268,25 @@ class AccountMember extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     email = registerOutput<String>('email');
-    policies = registerOutput<List<AccountMemberPolicy>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountMemberPolicy>(guardedValue, (value) => AccountMemberPolicy.fromMap((value as Map).cast<String, dynamic>())); });
-    roles = registerOutput<List<String>>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policies = registerOutput<List<AccountMemberPolicy>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountMemberPolicy.fromMap),
+      ),
+    );
+    roles = registerOutput<List<String>>(
+      'roles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     status = registerOutput<String>('status');
-    user = registerOutput<AccountMemberUser>('user', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountMemberUser.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    user = registerOutput<AccountMemberUser>(
+      'user',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountMemberUser.fromMap),
+    );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'traffic_manager_azure_endpoint_args.dart';
 import 'traffic_manager_azure_endpoint_custom_header.dart';
 import 'traffic_manager_azure_endpoint_state.dart';
@@ -411,22 +412,32 @@ import 'traffic_manager_azure_endpoint_subnet.dart';
 class TrafficManagerAzureEndpoint extends pulumi.CustomResource {
   /// If Always Serve is enabled, probing for endpoint health will be disabled and endpoints will be included in the traffic routing method. Defaults to `false`.
   late final pulumi.Output<bool?> alwaysServeEnabled;
+
   /// One or more `customHeader` blocks as defined below.
-  late final pulumi.Output<List<TrafficManagerAzureEndpointCustomHeader>?> customHeaders;
+  late final pulumi.Output<List<TrafficManagerAzureEndpointCustomHeader>?>
+  customHeaders;
+
   /// Is the endpoint enabled? Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// A list of Geographic Regions used to distribute traffic, such as `WORLD`, `UK` or `DE`. The same location can't be specified in two endpoints. [See the Geographic Hierarchies documentation for more information](https://docs.microsoft.com/rest/api/trafficmanager/geographichierarchies/getdefault).
   late final pulumi.Output<List<String>?> geoMappings;
+
   /// The name of the Azure Endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the priority of this Endpoint, this must be specified for Profiles using the `Priority` traffic routing method. Supports values between 1 and 1000, with no Endpoints sharing the same value. If omitted the value will be computed in order of creation.
   late final pulumi.Output<int> priority;
+
   /// The ID of the Traffic Manager Profile that this Azure Endpoint should be created within. Changing this forces a new resource to be created.
   late final pulumi.Output<String> profileId;
+
   /// One or more `subnet` blocks as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<List<TrafficManagerAzureEndpointSubnet>?> subnets;
+
   /// The ID of the Azure Resource which should be used as a target.
   late final pulumi.Output<String> targetResourceId;
+
   /// Specifies how much traffic should be distributed to this endpoint, this must be specified for Profiles using the Weighted traffic routing method. Valid values are between `1` and `1000`. Defaults to `1`.
   late final pulumi.Output<int?> weight;
 
@@ -439,19 +450,44 @@ class TrafficManagerAzureEndpoint extends pulumi.CustomResource {
     TrafficManagerAzureEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/trafficManagerAzureEndpoint:TrafficManagerAzureEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:network/trafficManagerAzureEndpoint:TrafficManagerAzureEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     alwaysServeEnabled = registerOutput<bool?>('alwaysServeEnabled');
-    customHeaders = registerOutput<List<TrafficManagerAzureEndpointCustomHeader>?>('customHeaders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficManagerAzureEndpointCustomHeader>(guardedValue, (value) => TrafficManagerAzureEndpointCustomHeader.fromMap((value as Map).cast<String, dynamic>())); });
+    customHeaders =
+        registerOutput<List<TrafficManagerAzureEndpointCustomHeader>?>(
+          'customHeaders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrafficManagerAzureEndpointCustomHeader.fromMap,
+            ),
+          ),
+        );
     enabled = registerOutput<bool?>('enabled');
-    geoMappings = registerOutput<List<String>?>('geoMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    geoMappings = registerOutput<List<String>?>(
+      'geoMappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     profileId = registerOutput<String>('profileId');
-    subnets = registerOutput<List<TrafficManagerAzureEndpointSubnet>?>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficManagerAzureEndpointSubnet>(guardedValue, (value) => TrafficManagerAzureEndpointSubnet.fromMap((value as Map).cast<String, dynamic>())); });
+    subnets = registerOutput<List<TrafficManagerAzureEndpointSubnet>?>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TrafficManagerAzureEndpointSubnet.fromMap,
+        ),
+      ),
+    );
     targetResourceId = registerOutput<String>('targetResourceId');
     weight = registerOutput<int?>('weight');
   }
@@ -475,19 +511,44 @@ class TrafficManagerAzureEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/trafficManagerAzureEndpoint:TrafficManagerAzureEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/trafficManagerAzureEndpoint:TrafficManagerAzureEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     alwaysServeEnabled = registerOutput<bool?>('alwaysServeEnabled');
-    customHeaders = registerOutput<List<TrafficManagerAzureEndpointCustomHeader>?>('customHeaders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficManagerAzureEndpointCustomHeader>(guardedValue, (value) => TrafficManagerAzureEndpointCustomHeader.fromMap((value as Map).cast<String, dynamic>())); });
+    customHeaders =
+        registerOutput<List<TrafficManagerAzureEndpointCustomHeader>?>(
+          'customHeaders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrafficManagerAzureEndpointCustomHeader.fromMap,
+            ),
+          ),
+        );
     enabled = registerOutput<bool?>('enabled');
-    geoMappings = registerOutput<List<String>?>('geoMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    geoMappings = registerOutput<List<String>?>(
+      'geoMappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     profileId = registerOutput<String>('profileId');
-    subnets = registerOutput<List<TrafficManagerAzureEndpointSubnet>?>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficManagerAzureEndpointSubnet>(guardedValue, (value) => TrafficManagerAzureEndpointSubnet.fromMap((value as Map).cast<String, dynamic>())); });
+    subnets = registerOutput<List<TrafficManagerAzureEndpointSubnet>?>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TrafficManagerAzureEndpointSubnet.fromMap,
+        ),
+      ),
+    );
     targetResourceId = registerOutput<String>('targetResourceId');
     weight = registerOutput<int?>('weight');
   }
@@ -502,13 +563,38 @@ class TrafficManagerAzureEndpoint extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     alwaysServeEnabled = registerOutput<bool?>('alwaysServeEnabled');
-    customHeaders = registerOutput<List<TrafficManagerAzureEndpointCustomHeader>?>('customHeaders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficManagerAzureEndpointCustomHeader>(guardedValue, (value) => TrafficManagerAzureEndpointCustomHeader.fromMap((value as Map).cast<String, dynamic>())); });
+    customHeaders =
+        registerOutput<List<TrafficManagerAzureEndpointCustomHeader>?>(
+          'customHeaders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              TrafficManagerAzureEndpointCustomHeader.fromMap,
+            ),
+          ),
+        );
     enabled = registerOutput<bool?>('enabled');
-    geoMappings = registerOutput<List<String>?>('geoMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    geoMappings = registerOutput<List<String>?>(
+      'geoMappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     priority = registerOutput<int>('priority');
     profileId = registerOutput<String>('profileId');
-    subnets = registerOutput<List<TrafficManagerAzureEndpointSubnet>?>('subnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TrafficManagerAzureEndpointSubnet>(guardedValue, (value) => TrafficManagerAzureEndpointSubnet.fromMap((value as Map).cast<String, dynamic>())); });
+    subnets = registerOutput<List<TrafficManagerAzureEndpointSubnet>?>(
+      'subnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          TrafficManagerAzureEndpointSubnet.fromMap,
+        ),
+      ),
+    );
     targetResourceId = registerOutput<String>('targetResourceId');
     weight = registerOutput<int?>('weight');
   }

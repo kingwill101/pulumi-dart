@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLandingZoneAccountOperation.
 /// {@endtemplate}
 /// {@macro pulumi_sovereign_get_landing_zone_account_operation_args_doc}
-class GetLandingZoneAccountOperationArgs {
+class const GetLandingZoneAccountOperationArgs({
   /// The landing zone account.
-  final pulumi.Input<String> landingZoneAccountName;
+  required final pulumi.Input<String> landingZoneAccountName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetLandingZoneAccountOperationArgs].
-  /// [landingZoneAccountName] The landing zone account.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetLandingZoneAccountOperationArgs({
-    required this.landingZoneAccountName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'landingZoneAccountName': landingZoneAccountName,
@@ -27,10 +20,16 @@ class GetLandingZoneAccountOperationArgs {
     };
   }
 
-  factory GetLandingZoneAccountOperationArgs.fromMap(Map<String, dynamic> map) {
-    return GetLandingZoneAccountOperationArgs(
-      landingZoneAccountName: pulumi.Input.fromValue(map['landingZoneAccountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      landingZoneAccountName: pulumi.decodeInput(
+        map['landingZoneAccountName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

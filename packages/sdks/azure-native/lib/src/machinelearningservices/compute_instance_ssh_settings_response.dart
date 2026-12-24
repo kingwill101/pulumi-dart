@@ -6,10 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ComputeInstanceSshSettingsResponse {
   /// Specifies the SSH rsa public key file as a string. Use "ssh-keygen -t rsa -b 2048" to generate your SSH key pairs.
   final pulumi.Input<String?>? adminPublicKey;
+
   /// Describes the admin user name.
   final pulumi.Input<String> adminUserName;
+
   /// Describes the port for connecting through SSH.
   final pulumi.Input<int> sshPort;
+
   /// State of the public SSH port. Possible values are: Disabled - Indicates that the public ssh port is closed on this instance. Enabled - Indicates that the public ssh port is open and accessible according to the VNet/subnet policy if applicable.
   final pulumi.Input<String?>? sshPublicAccess;
 
@@ -18,7 +21,7 @@ class ComputeInstanceSshSettingsResponse {
   /// [adminUserName] Describes the admin user name.
   /// [sshPort] Describes the port for connecting through SSH.
   /// [sshPublicAccess] State of the public SSH port. Possible values are: Disabled - Indicates that the public ssh port is closed on this instance. Enabled - Indicates that the public ssh port is open and accessible according to the VNet/subnet policy if applicable.
-  ComputeInstanceSshSettingsResponse({
+  new({
     this.adminPublicKey,
     required this.adminUserName,
     required this.sshPort,
@@ -34,12 +37,21 @@ class ComputeInstanceSshSettingsResponse {
     };
   }
 
-  factory ComputeInstanceSshSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return ComputeInstanceSshSettingsResponse(
-      adminPublicKey: (() { final guardedValue = map['adminPublicKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      adminUserName: pulumi.Input.fromValue(map['adminUserName'] as String),
-      sshPort: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['sshPort'])),
-      sshPublicAccess: (() { final guardedValue = map['sshPublicAccess']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      adminPublicKey: pulumi.decodeOptionalInput(
+        map['adminPublicKey'],
+        pulumi.decodeString,
+      ),
+      adminUserName: pulumi.decodeInput(
+        map['adminUserName'],
+        pulumi.decodeString,
+      ),
+      sshPort: pulumi.decodeInput(map['sshPort'], pulumi.decodeInt),
+      sshPublicAccess: pulumi.decodeOptionalInput(
+        map['sshPublicAccess'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

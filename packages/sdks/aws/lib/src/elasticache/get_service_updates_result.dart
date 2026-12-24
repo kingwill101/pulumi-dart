@@ -1,39 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_service_updates_service_update.dart';
 
 /// Result data returned by getServiceUpdates.
-class GetServiceUpdatesResult {
-  final String? region;
+class const GetServiceUpdatesResult({
+  final String? region,
+
   /// Set of Service Updates. Each element has the following attributes:
-  final List<GetServiceUpdatesServiceUpdate>? serviceUpdates;
+  final List<GetServiceUpdatesServiceUpdate>? serviceUpdates,
+
   /// Availability of the update. One of `available`, `cancelled`, or `expired`.
-  final List<String>? statuses;
-
-  /// Creates a new [GetServiceUpdatesResult].
-  /// [region] Optional.
-  /// [serviceUpdates] Set of Service Updates. Each element has the following attributes:
-  /// [statuses] Availability of the update. One of `available`, `cancelled`, or `expired`.
-  const GetServiceUpdatesResult({
-    this.region,
-    this.serviceUpdates,
-    this.statuses,
-  });
-
+  final List<String>? statuses,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
-      'serviceUpdates': ?(() { final guardedValue = serviceUpdates; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetServiceUpdatesServiceUpdate, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'serviceUpdates': ?switch (serviceUpdates) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetServiceUpdatesServiceUpdate,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'statuses': ?statuses,
     };
   }
 
-  factory GetServiceUpdatesResult.fromMap(Map<String, dynamic> map) {
-    return GetServiceUpdatesResult(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      serviceUpdates: (() { final guardedValue = map['serviceUpdates']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetServiceUpdatesServiceUpdate>(guardedValue, (value) => GetServiceUpdatesServiceUpdate.fromMap((value as Map).cast<String, dynamic>())); })(),
-      statuses: (() { final guardedValue = map['statuses']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      serviceUpdates: pulumi.decodeOptional(
+        map['serviceUpdates'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetServiceUpdatesServiceUpdate.fromMap,
+        ),
+      ),
+      statuses: pulumi.decodeOptional(
+        map['statuses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

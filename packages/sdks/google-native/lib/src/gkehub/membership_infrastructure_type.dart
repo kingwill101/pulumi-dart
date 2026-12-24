@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. The infrastructure type this Membership is running on.
-enum MembershipInfrastructureType implements pulumi.PulumiEnum<String> {
+enum MembershipInfrastructureType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   infrastructureTypeUnspecified("INFRASTRUCTURE_TYPE_UNSPECIFIED"),
   onPrem("ON_PREM"),
   multiCloud("MULTI_CLOUD");
 
-  const MembershipInfrastructureType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MembershipInfrastructureType fromValue(String value) {
-    for (final item in MembershipInfrastructureType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MembershipInfrastructureType value: $value');
-  }
+  static MembershipInfrastructureType fromValue(String value) =>
+      switch (value) {
+        "INFRASTRUCTURE_TYPE_UNSPECIFIED" => .infrastructureTypeUnspecified,
+        "ON_PREM" => .onPrem,
+        "MULTI_CLOUD" => .multiCloud,
+        _ => throw ArgumentError(
+          'Unknown MembershipInfrastructureType value: $value',
+        ),
+      };
 }

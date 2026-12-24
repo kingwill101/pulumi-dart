@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'default_kms_key_args.dart';
 import 'default_kms_key_state.dart';
 
@@ -124,6 +125,7 @@ import 'default_kms_key_state.dart';
 class DefaultKmsKey extends pulumi.CustomResource {
   /// ARN of the KMS customer master key (CMK) to use to encrypt the EBS volume.
   late final pulumi.Output<String> keyArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -136,11 +138,11 @@ class DefaultKmsKey extends pulumi.CustomResource {
     DefaultKmsKeyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ebs/defaultKmsKey:DefaultKmsKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ebs/defaultKmsKey:DefaultKmsKey',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     keyArn = registerOutput<String>('keyArn');
     region = registerOutput<String>('region');
   }
@@ -164,11 +166,11 @@ class DefaultKmsKey extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ebs/defaultKmsKey:DefaultKmsKey',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ebs/defaultKmsKey:DefaultKmsKey',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     keyArn = registerOutput<String>('keyArn');
     region = registerOutput<String>('region');
   }

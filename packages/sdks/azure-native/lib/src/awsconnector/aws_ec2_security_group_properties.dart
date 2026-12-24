@@ -1,71 +1,106 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ip_permission.dart';
 import 'tag.dart';
 
 /// Definition of awsEc2SecurityGroup
-class AwsEc2SecurityGroupProperties {
+class const AwsEc2SecurityGroupProperties({
   /// &lt;p&gt;A description of the security group.&lt;/p&gt;
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// &lt;p&gt;The ID of the security group.&lt;/p&gt;
-  final pulumi.Input<String?>? groupId;
+  final pulumi.Input<String?>? groupId,
+
   /// &lt;p&gt;The name of the security group.&lt;/p&gt;
-  final pulumi.Input<String?>? groupName;
+  final pulumi.Input<String?>? groupName,
+
   /// &lt;p&gt;The inbound rules associated with the security group.&lt;/p&gt;
-  final pulumi.Input<List<IpPermission>?>? ipPermissions;
+  final pulumi.Input<List<IpPermission>?>? ipPermissions,
+
   /// &lt;p&gt;The outbound rules associated with the security group.&lt;/p&gt;
-  final pulumi.Input<List<IpPermission>?>? ipPermissionsEgress;
+  final pulumi.Input<List<IpPermission>?>? ipPermissionsEgress,
+
   /// &lt;p&gt;The Amazon Web Services account ID of the owner of the security group.&lt;/p&gt;
-  final pulumi.Input<String?>? ownerId;
+  final pulumi.Input<String?>? ownerId,
+
   /// &lt;p&gt;Any tags assigned to the security group.&lt;/p&gt;
-  final pulumi.Input<List<Tag>?>? tags;
+  final pulumi.Input<List<Tag>?>? tags,
+
   /// &lt;p&gt;The ID of the VPC for the security group.&lt;/p&gt;
-  final pulumi.Input<String?>? vpcId;
-
-  /// Creates a new [AwsEc2SecurityGroupProperties].
-  /// [description] &lt;p&gt;A description of the security group.&lt;/p&gt;
-  /// [groupId] &lt;p&gt;The ID of the security group.&lt;/p&gt;
-  /// [groupName] &lt;p&gt;The name of the security group.&lt;/p&gt;
-  /// [ipPermissions] &lt;p&gt;The inbound rules associated with the security group.&lt;/p&gt;
-  /// [ipPermissionsEgress] &lt;p&gt;The outbound rules associated with the security group.&lt;/p&gt;
-  /// [ownerId] &lt;p&gt;The Amazon Web Services account ID of the owner of the security group.&lt;/p&gt;
-  /// [tags] &lt;p&gt;Any tags assigned to the security group.&lt;/p&gt;
-  /// [vpcId] &lt;p&gt;The ID of the VPC for the security group.&lt;/p&gt;
-  const AwsEc2SecurityGroupProperties({
-    this.description,
-    this.groupId,
-    this.groupName,
-    this.ipPermissions,
-    this.ipPermissionsEgress,
-    this.ownerId,
-    this.tags,
-    this.vpcId,
-  });
-
+  final pulumi.Input<String?>? vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
       'groupId': ?groupId,
       'groupName': ?groupName,
-      'ipPermissions': ?pulumi.Input.mapOptionalInputValue<List<IpPermission>, List<Map<String, dynamic>>>(ipPermissions, (value) => pulumi.Input.encodeList<IpPermission, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'ipPermissionsEgress': ?pulumi.Input.mapOptionalInputValue<List<IpPermission>, List<Map<String, dynamic>>>(ipPermissionsEgress, (value) => pulumi.Input.encodeList<IpPermission, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'ipPermissions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<IpPermission>,
+            List<Map<String, dynamic>>
+          >(
+            ipPermissions,
+            (value) =>
+                pulumi.Input.encodeList<IpPermission, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
+      'ipPermissionsEgress':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<IpPermission>,
+            List<Map<String, dynamic>>
+          >(
+            ipPermissionsEgress,
+            (value) =>
+                pulumi.Input.encodeList<IpPermission, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'ownerId': ?ownerId,
-      'tags': ?pulumi.Input.mapOptionalInputValue<List<Tag>, List<Map<String, dynamic>>>(tags, (value) => pulumi.Input.encodeList<Tag, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'tags':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<Tag>,
+            List<Map<String, dynamic>>
+          >(
+            tags,
+            (value) => pulumi.Input.encodeList<Tag, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
       'vpcId': ?vpcId,
     };
   }
 
-  factory AwsEc2SecurityGroupProperties.fromMap(Map<String, dynamic> map) {
-    return AwsEc2SecurityGroupProperties(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      groupId: (() { final guardedValue = map['groupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      groupName: (() { final guardedValue = map['groupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipPermissions: (() { final guardedValue = map['ipPermissions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<IpPermission>(guardedValue, (value) => IpPermission.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      ipPermissionsEgress: (() { final guardedValue = map['ipPermissionsEgress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<IpPermission>(guardedValue, (value) => IpPermission.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      ownerId: (() { final guardedValue = map['ownerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<Tag>(guardedValue, (value) => Tag.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      groupId: pulumi.decodeOptionalInput(map['groupId'], pulumi.decodeString),
+      groupName: pulumi.decodeOptionalInput(
+        map['groupName'],
+        pulumi.decodeString,
+      ),
+      ipPermissions: pulumi.decodeOptionalInput(
+        map['ipPermissions'],
+        (value) => pulumi.decodeObjectList(value, IpPermission.fromMap),
+      ),
+      ipPermissionsEgress: pulumi.decodeOptionalInput(
+        map['ipPermissionsEgress'],
+        (value) => pulumi.decodeObjectList(value, IpPermission.fromMap),
+      ),
+      ownerId: pulumi.decodeOptionalInput(map['ownerId'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeObjectList(value, Tag.fromMap),
+      ),
+      vpcId: pulumi.decodeOptionalInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

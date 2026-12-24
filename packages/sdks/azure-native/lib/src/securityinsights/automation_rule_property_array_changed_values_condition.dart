@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AutomationRulePropertyArrayChangedValuesCondition {
-  final pulumi.Input<dynamic>? arrayType;
-  final pulumi.Input<dynamic>? changeType;
-
-  /// Creates a new [AutomationRulePropertyArrayChangedValuesCondition].
-  /// [arrayType] Optional.
-  /// [changeType] Optional.
-  const AutomationRulePropertyArrayChangedValuesCondition({
-    this.arrayType,
-    this.changeType,
-  });
-
+class const AutomationRulePropertyArrayChangedValuesCondition({
+  final pulumi.Input<dynamic>? arrayType,
+  final pulumi.Input<dynamic>? changeType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arrayType': ?arrayType,
@@ -21,10 +13,13 @@ class AutomationRulePropertyArrayChangedValuesCondition {
     };
   }
 
-  factory AutomationRulePropertyArrayChangedValuesCondition.fromMap(Map<String, dynamic> map) {
-    return AutomationRulePropertyArrayChangedValuesCondition(
-      arrayType: (() { final guardedValue = map['arrayType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      changeType: (() { final guardedValue = map['changeType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arrayType: pulumi.decodeOptionalInput(map['arrayType'], (value) => value),
+      changeType: pulumi.decodeOptionalInput(
+        map['changeType'],
+        (value) => value,
+      ),
     );
   }
 }

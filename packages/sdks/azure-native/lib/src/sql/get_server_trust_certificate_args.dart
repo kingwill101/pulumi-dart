@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServerTrustCertificate.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_server_trust_certificate_args_doc}
-class GetServerTrustCertificateArgs {
+class const GetServerTrustCertificateArgs({
   /// Name of of the certificate to get.
-  final pulumi.Input<String> certificateName;
+  required final pulumi.Input<String> certificateName,
+
   /// The name of the managed instance.
-  final pulumi.Input<String> managedInstanceName;
+  required final pulumi.Input<String> managedInstanceName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetServerTrustCertificateArgs].
-  /// [certificateName] Name of of the certificate to get.
-  /// [managedInstanceName] The name of the managed instance.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  const GetServerTrustCertificateArgs({
-    required this.certificateName,
-    required this.managedInstanceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateName': certificateName,
@@ -32,11 +24,20 @@ class GetServerTrustCertificateArgs {
     };
   }
 
-  factory GetServerTrustCertificateArgs.fromMap(Map<String, dynamic> map) {
-    return GetServerTrustCertificateArgs(
-      certificateName: pulumi.Input.fromValue(map['certificateName'] as String),
-      managedInstanceName: pulumi.Input.fromValue(map['managedInstanceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateName: pulumi.decodeInput(
+        map['certificateName'],
+        pulumi.decodeString,
+      ),
+      managedInstanceName: pulumi.decodeInput(
+        map['managedInstanceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

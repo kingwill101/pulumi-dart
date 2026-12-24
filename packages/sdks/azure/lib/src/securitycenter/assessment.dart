@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'assessment_args.dart';
 import 'assessment_state.dart';
 import 'assessment_status.dart';
@@ -635,10 +636,13 @@ import 'assessment_status.dart';
 class Assessment extends pulumi.CustomResource {
   /// A map of additional data to associate with the assessment.
   late final pulumi.Output<Map<String, String>?> additionalData;
+
   /// The ID of the security Assessment policy to apply to this resource. Changing this forces a new security Assessment to be created.
   late final pulumi.Output<String> assessmentPolicyId;
+
   /// A `status` block as defined below.
   late final pulumi.Output<AssessmentStatus> status;
+
   /// The ID of the target resource. Changing this forces a new security Assessment to be created.
   late final pulumi.Output<String> targetResourceId;
 
@@ -651,14 +655,24 @@ class Assessment extends pulumi.CustomResource {
     AssessmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:securitycenter/assessment:Assessment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    additionalData = registerOutput<Map<String, String>?>('additionalData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'azure:securitycenter/assessment:Assessment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    additionalData = registerOutput<Map<String, String>?>(
+      'additionalData',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     assessmentPolicyId = registerOutput<String>('assessmentPolicyId');
-    status = registerOutput<AssessmentStatus>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    status = registerOutput<AssessmentStatus>(
+      'status',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssessmentStatus.fromMap),
+    );
     targetResourceId = registerOutput<String>('targetResourceId');
   }
 
@@ -681,14 +695,24 @@ class Assessment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:securitycenter/assessment:Assessment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalData = registerOutput<Map<String, String>?>('additionalData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'azure:securitycenter/assessment:Assessment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalData = registerOutput<Map<String, String>?>(
+      'additionalData',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     assessmentPolicyId = registerOutput<String>('assessmentPolicyId');
-    status = registerOutput<AssessmentStatus>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    status = registerOutput<AssessmentStatus>(
+      'status',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssessmentStatus.fromMap),
+    );
     targetResourceId = registerOutput<String>('targetResourceId');
   }
 
@@ -701,9 +725,19 @@ class Assessment extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalData = registerOutput<Map<String, String>?>('additionalData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    additionalData = registerOutput<Map<String, String>?>(
+      'additionalData',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     assessmentPolicyId = registerOutput<String>('assessmentPolicyId');
-    status = registerOutput<AssessmentStatus>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AssessmentStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    status = registerOutput<AssessmentStatus>(
+      'status',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AssessmentStatus.fromMap),
+    );
     targetResourceId = registerOutput<String>('targetResourceId');
   }
 }

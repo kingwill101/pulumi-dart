@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LightHouseAuthorizationResponse {
+class const LightHouseAuthorizationResponse({
   /// The principal id.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The role definition id.
-  final pulumi.Input<String> roleDefinitionId;
-
-  /// Creates a new [LightHouseAuthorizationResponse].
-  /// [principalId] The principal id.
-  /// [roleDefinitionId] The role definition id.
-  const LightHouseAuthorizationResponse({
-    required this.principalId,
-    required this.roleDefinitionId,
-  });
-
+  required final pulumi.Input<String> roleDefinitionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': principalId,
@@ -23,10 +16,13 @@ class LightHouseAuthorizationResponse {
     };
   }
 
-  factory LightHouseAuthorizationResponse.fromMap(Map<String, dynamic> map) {
-    return LightHouseAuthorizationResponse(
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      roleDefinitionId: pulumi.Input.fromValue(map['roleDefinitionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      roleDefinitionId: pulumi.decodeInput(
+        map['roleDefinitionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

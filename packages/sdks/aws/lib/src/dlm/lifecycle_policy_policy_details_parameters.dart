@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LifecyclePolicyPolicyDetailsParameters {
+class const LifecyclePolicyPolicyDetailsParameters({
   /// Indicates whether to exclude the root volume from snapshots created using CreateSnapshots. The default is `false`.
-  final pulumi.Input<bool?>? excludeBootVolume;
+  final pulumi.Input<bool?>? excludeBootVolume,
+
   /// Map specifies whether to exclude volumes that have specific tags.
-  final pulumi.Input<Map<String, String>?>? excludeDataVolumeTags;
+  final pulumi.Input<Map<String, String>?>? excludeDataVolumeTags,
+
   /// Applies to AMI lifecycle policies only. Indicates whether targeted instances are rebooted when the lifecycle policy runs. `true` indicates that targeted instances are not rebooted when the policy runs. `false` indicates that target instances are rebooted when the policy runs. The default is `true` (instances are not rebooted).
-  final pulumi.Input<bool?>? noReboot;
-
-  /// Creates a new [LifecyclePolicyPolicyDetailsParameters].
-  /// [excludeBootVolume] Indicates whether to exclude the root volume from snapshots created using CreateSnapshots. The default is `false`.
-  /// [excludeDataVolumeTags] Map specifies whether to exclude volumes that have specific tags.
-  /// [noReboot] Applies to AMI lifecycle policies only. Indicates whether targeted instances are rebooted when the lifecycle policy runs. `true` indicates that targeted instances are not rebooted when the policy runs. `false` indicates that target instances are rebooted when the policy runs. The default is `true` (instances are not rebooted).
-  const LifecyclePolicyPolicyDetailsParameters({
-    this.excludeBootVolume,
-    this.excludeDataVolumeTags,
-    this.noReboot,
-  });
-
+  final pulumi.Input<bool?>? noReboot,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'excludeBootVolume': ?excludeBootVolume,
@@ -28,11 +20,17 @@ class LifecyclePolicyPolicyDetailsParameters {
     };
   }
 
-  factory LifecyclePolicyPolicyDetailsParameters.fromMap(Map<String, dynamic> map) {
-    return LifecyclePolicyPolicyDetailsParameters(
-      excludeBootVolume: (() { final guardedValue = map['excludeBootVolume']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      excludeDataVolumeTags: (() { final guardedValue = map['excludeDataVolumeTags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      noReboot: (() { final guardedValue = map['noReboot']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      excludeBootVolume: pulumi.decodeOptionalInput(
+        map['excludeBootVolume'],
+        pulumi.decodeBool,
+      ),
+      excludeDataVolumeTags: pulumi.decodeOptionalInput(
+        map['excludeDataVolumeTags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      noReboot: pulumi.decodeOptionalInput(map['noReboot'], pulumi.decodeBool),
     );
   }
 }

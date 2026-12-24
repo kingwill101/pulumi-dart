@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GatewayRouteSpecHttp2RouteActionRewritePrefix {
+class const GatewayRouteSpecHttp2RouteActionRewritePrefix({
   /// Default prefix used to replace the incoming route prefix when rewritten. Valid values: `ENABLED`, `DISABLED`.
-  final pulumi.Input<String?>? defaultPrefix;
+  final pulumi.Input<String?>? defaultPrefix,
+
   /// Value used to replace the incoming route prefix when rewritten.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [GatewayRouteSpecHttp2RouteActionRewritePrefix].
-  /// [defaultPrefix] Default prefix used to replace the incoming route prefix when rewritten. Valid values: `ENABLED`, `DISABLED`.
-  /// [value] Value used to replace the incoming route prefix when rewritten.
-  const GatewayRouteSpecHttp2RouteActionRewritePrefix({
-    this.defaultPrefix,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'defaultPrefix': ?defaultPrefix,
-      'value': ?value,
-    };
+    return <String, dynamic>{'defaultPrefix': ?defaultPrefix, 'value': ?value};
   }
 
-  factory GatewayRouteSpecHttp2RouteActionRewritePrefix.fromMap(Map<String, dynamic> map) {
-    return GatewayRouteSpecHttp2RouteActionRewritePrefix(
-      defaultPrefix: (() { final guardedValue = map['defaultPrefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultPrefix: pulumi.decodeOptionalInput(
+        map['defaultPrefix'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

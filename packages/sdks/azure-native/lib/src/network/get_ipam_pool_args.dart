@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIpamPool.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_ipam_pool_args_doc}
-class GetIpamPoolArgs {
+class const GetIpamPoolArgs({
   /// The name of the network manager.
-  final pulumi.Input<String> networkManagerName;
+  required final pulumi.Input<String> networkManagerName,
+
   /// Pool resource name.
-  final pulumi.Input<String> poolName;
+  required final pulumi.Input<String> poolName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetIpamPoolArgs].
-  /// [networkManagerName] The name of the network manager.
-  /// [poolName] Pool resource name.
-  /// [resourceGroupName] The name of the resource group.
-  const GetIpamPoolArgs({
-    required this.networkManagerName,
-    required this.poolName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkManagerName': networkManagerName,
@@ -32,11 +24,17 @@ class GetIpamPoolArgs {
     };
   }
 
-  factory GetIpamPoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetIpamPoolArgs(
-      networkManagerName: pulumi.Input.fromValue(map['networkManagerName'] as String),
-      poolName: pulumi.Input.fromValue(map['poolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkManagerName: pulumi.decodeInput(
+        map['networkManagerName'],
+        pulumi.decodeString,
+      ),
+      poolName: pulumi.decodeInput(map['poolName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

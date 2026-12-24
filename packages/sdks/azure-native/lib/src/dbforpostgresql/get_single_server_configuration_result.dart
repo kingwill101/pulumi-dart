@@ -1,53 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSingleServerConfiguration.
-class GetSingleServerConfigurationResult {
+class const GetSingleServerConfigurationResult({
   /// Allowed values of the configuration.
-  final String? allowedValues;
+  final String? allowedValues,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Data type of the configuration.
-  final String? dataType;
+  final String? dataType,
+
   /// Default value of the configuration.
-  final String? defaultValue;
+  final String? defaultValue,
+
   /// Description of the configuration.
-  final String? description;
+  final String? description,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Source of the configuration.
-  final String? source;
+  final String? source,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
+  final String? type,
+
   /// Value of the configuration.
-  final String? value;
-
-  /// Creates a new [GetSingleServerConfigurationResult].
-  /// [allowedValues] Allowed values of the configuration.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [dataType] Data type of the configuration.
-  /// [defaultValue] Default value of the configuration.
-  /// [description] Description of the configuration.
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [name] The name of the resource
-  /// [source] Source of the configuration.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  /// [value] Value of the configuration.
-  const GetSingleServerConfigurationResult({
-    this.allowedValues,
-    this.azureApiVersion,
-    this.dataType,
-    this.defaultValue,
-    this.description,
-    this.id,
-    this.name,
-    this.source,
-    this.type,
-    this.value,
-  });
-
+  final String? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedValues': ?allowedValues,
@@ -63,18 +49,30 @@ class GetSingleServerConfigurationResult {
     };
   }
 
-  factory GetSingleServerConfigurationResult.fromMap(Map<String, dynamic> map) {
-    return GetSingleServerConfigurationResult(
-      allowedValues: (() { final guardedValue = map['allowedValues']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      dataType: (() { final guardedValue = map['dataType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      defaultValue: (() { final guardedValue = map['defaultValue']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      source: (() { final guardedValue = map['source']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedValues: pulumi.decodeOptional(
+        map['allowedValues'],
+        pulumi.decodeString,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      dataType: pulumi.decodeOptional(map['dataType'], pulumi.decodeString),
+      defaultValue: pulumi.decodeOptional(
+        map['defaultValue'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      source: pulumi.decodeOptional(map['source'], pulumi.decodeString),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptional(map['value'], pulumi.decodeString),
     );
   }
 }

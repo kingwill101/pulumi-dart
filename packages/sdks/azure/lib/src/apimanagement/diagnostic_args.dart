@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'diagnostic_backend_request.dart';
 import 'diagnostic_backend_response.dart';
 import 'diagnostic_frontend_request.dart';
@@ -10,77 +11,74 @@ import 'diagnostic_frontend_response.dart';
 /// The set of arguments for Diagnostic.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_diagnostic_diagnostic_args_doc}
-class DiagnosticArgs {
+class const DiagnosticArgs({
   /// Always log errors. Send telemetry if there is an erroneous condition, regardless of sampling settings.
-  final pulumi.Input<bool?>? alwaysLogErrors;
+  final pulumi.Input<bool?>? alwaysLogErrors,
+
   /// The id of the target API Management Logger where the API Management Diagnostic should be saved.
-  final pulumi.Input<String> apiManagementLoggerId;
+  required final pulumi.Input<String> apiManagementLoggerId,
+
   /// The Name of the API Management Service where this Diagnostic should be created. Changing this forces a new resource to be created.
-  final pulumi.Input<String> apiManagementName;
+  required final pulumi.Input<String> apiManagementName,
+
   /// A `backendRequest` block as defined below.
-  final pulumi.Input<DiagnosticBackendRequest?>? backendRequest;
+  final pulumi.Input<DiagnosticBackendRequest?>? backendRequest,
+
   /// A `backendResponse` block as defined below.
-  final pulumi.Input<DiagnosticBackendResponse?>? backendResponse;
+  final pulumi.Input<DiagnosticBackendResponse?>? backendResponse,
+
   /// A `frontendRequest` block as defined below.
-  final pulumi.Input<DiagnosticFrontendRequest?>? frontendRequest;
+  final pulumi.Input<DiagnosticFrontendRequest?>? frontendRequest,
+
   /// A `frontendResponse` block as defined below.
-  final pulumi.Input<DiagnosticFrontendResponse?>? frontendResponse;
+  final pulumi.Input<DiagnosticFrontendResponse?>? frontendResponse,
+
   /// The HTTP Correlation Protocol to use. Possible values are `None`, `Legacy` or `W3C`.
-  final pulumi.Input<String?>? httpCorrelationProtocol;
+  final pulumi.Input<String?>? httpCorrelationProtocol,
+
   /// The diagnostic identifier for the API Management Service. At this time the supported values are `applicationinsights` and `azuremonitor`. Changing this forces a new resource to be created.
-  final pulumi.Input<String> identifier;
+  required final pulumi.Input<String> identifier,
+
   /// Log client IP address.
-  final pulumi.Input<bool?>? logClientIp;
+  final pulumi.Input<bool?>? logClientIp,
+
   /// The format of the Operation Name for Application Insights telemetries. Possible values are `Name`, and `Url`.
-  final pulumi.Input<String?>? operationNameFormat;
+  final pulumi.Input<String?>? operationNameFormat,
+
   /// The Name of the Resource Group where the API Management Service exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Sampling (%). For high traffic APIs, please read this [documentation](https://docs.microsoft.com/azure/api-management/api-management-howto-app-insights#performance-implications-and-log-sampling) to understand performance implications and log sampling. Valid values are between `0.0` and `100.0`.
-  final pulumi.Input<double?>? samplingPercentage;
+  final pulumi.Input<double?>? samplingPercentage,
+
   /// Logging verbosity. Possible values are `verbose`, `information` or `error`.
-  final pulumi.Input<String?>? verbosity;
-
-  /// Creates a new [DiagnosticArgs].
-  /// [alwaysLogErrors] Always log errors. Send telemetry if there is an erroneous condition, regardless of sampling settings.
-  /// [apiManagementLoggerId] The id of the target API Management Logger where the API Management Diagnostic should be saved.
-  /// [apiManagementName] The Name of the API Management Service where this Diagnostic should be created. Changing this forces a new resource to be created.
-  /// [backendRequest] A `backendRequest` block as defined below.
-  /// [backendResponse] A `backendResponse` block as defined below.
-  /// [frontendRequest] A `frontendRequest` block as defined below.
-  /// [frontendResponse] A `frontendResponse` block as defined below.
-  /// [httpCorrelationProtocol] The HTTP Correlation Protocol to use. Possible values are `None`, `Legacy` or `W3C`.
-  /// [identifier] The diagnostic identifier for the API Management Service. At this time the supported values are `applicationinsights` and `azuremonitor`. Changing this forces a new resource to be created.
-  /// [logClientIp] Log client IP address.
-  /// [operationNameFormat] The format of the Operation Name for Application Insights telemetries. Possible values are `Name`, and `Url`.
-  /// [resourceGroupName] The Name of the Resource Group where the API Management Service exists. Changing this forces a new resource to be created.
-  /// [samplingPercentage] Sampling (%). For high traffic APIs, please read this [documentation](https://docs.microsoft.com/azure/api-management/api-management-howto-app-insights#performance-implications-and-log-sampling) to understand performance implications and log sampling. Valid values are between `0.0` and `100.0`.
-  /// [verbosity] Logging verbosity. Possible values are `verbose`, `information` or `error`.
-  const DiagnosticArgs({
-    this.alwaysLogErrors,
-    required this.apiManagementLoggerId,
-    required this.apiManagementName,
-    this.backendRequest,
-    this.backendResponse,
-    this.frontendRequest,
-    this.frontendResponse,
-    this.httpCorrelationProtocol,
-    required this.identifier,
-    this.logClientIp,
-    this.operationNameFormat,
-    required this.resourceGroupName,
-    this.samplingPercentage,
-    this.verbosity,
-  });
-
+  final pulumi.Input<String?>? verbosity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alwaysLogErrors': ?alwaysLogErrors,
       'apiManagementLoggerId': apiManagementLoggerId,
       'apiManagementName': apiManagementName,
-      'backendRequest': ?pulumi.Input.mapOptionalInputValue<DiagnosticBackendRequest, Map<String, dynamic>>(backendRequest, (value) => value.toMap()),
-      'backendResponse': ?pulumi.Input.mapOptionalInputValue<DiagnosticBackendResponse, Map<String, dynamic>>(backendResponse, (value) => value.toMap()),
-      'frontendRequest': ?pulumi.Input.mapOptionalInputValue<DiagnosticFrontendRequest, Map<String, dynamic>>(frontendRequest, (value) => value.toMap()),
-      'frontendResponse': ?pulumi.Input.mapOptionalInputValue<DiagnosticFrontendResponse, Map<String, dynamic>>(frontendResponse, (value) => value.toMap()),
+      'backendRequest':
+          ?pulumi.Input.mapOptionalInputValue<
+            DiagnosticBackendRequest,
+            Map<String, dynamic>
+          >(backendRequest, (value) => value.toMap()),
+      'backendResponse':
+          ?pulumi.Input.mapOptionalInputValue<
+            DiagnosticBackendResponse,
+            Map<String, dynamic>
+          >(backendResponse, (value) => value.toMap()),
+      'frontendRequest':
+          ?pulumi.Input.mapOptionalInputValue<
+            DiagnosticFrontendRequest,
+            Map<String, dynamic>
+          >(frontendRequest, (value) => value.toMap()),
+      'frontendResponse':
+          ?pulumi.Input.mapOptionalInputValue<
+            DiagnosticFrontendResponse,
+            Map<String, dynamic>
+          >(frontendResponse, (value) => value.toMap()),
       'httpCorrelationProtocol': ?httpCorrelationProtocol,
       'identifier': identifier,
       'logClientIp': ?logClientIp,
@@ -91,22 +89,61 @@ class DiagnosticArgs {
     };
   }
 
-  factory DiagnosticArgs.fromMap(Map<String, dynamic> map) {
-    return DiagnosticArgs(
-      alwaysLogErrors: (() { final guardedValue = map['alwaysLogErrors']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      apiManagementLoggerId: pulumi.Input.fromValue(map['apiManagementLoggerId'] as String),
-      apiManagementName: pulumi.Input.fromValue(map['apiManagementName'] as String),
-      backendRequest: (() { final guardedValue = map['backendRequest']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DiagnosticBackendRequest.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      backendResponse: (() { final guardedValue = map['backendResponse']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DiagnosticBackendResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      frontendRequest: (() { final guardedValue = map['frontendRequest']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DiagnosticFrontendRequest.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      frontendResponse: (() { final guardedValue = map['frontendResponse']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DiagnosticFrontendResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      httpCorrelationProtocol: (() { final guardedValue = map['httpCorrelationProtocol']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identifier: pulumi.Input.fromValue(map['identifier'] as String),
-      logClientIp: (() { final guardedValue = map['logClientIp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      operationNameFormat: (() { final guardedValue = map['operationNameFormat']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      samplingPercentage: (() { final guardedValue = map['samplingPercentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      verbosity: (() { final guardedValue = map['verbosity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alwaysLogErrors: pulumi.decodeOptionalInput(
+        map['alwaysLogErrors'],
+        pulumi.decodeBool,
+      ),
+      apiManagementLoggerId: pulumi.decodeInput(
+        map['apiManagementLoggerId'],
+        pulumi.decodeString,
+      ),
+      apiManagementName: pulumi.decodeInput(
+        map['apiManagementName'],
+        pulumi.decodeString,
+      ),
+      backendRequest: pulumi.decodeOptionalObjectInput(
+        map['backendRequest'],
+        DiagnosticBackendRequest.fromMap,
+      ),
+      backendResponse: pulumi.decodeOptionalObjectInput(
+        map['backendResponse'],
+        DiagnosticBackendResponse.fromMap,
+      ),
+      frontendRequest: pulumi.decodeOptionalObjectInput(
+        map['frontendRequest'],
+        DiagnosticFrontendRequest.fromMap,
+      ),
+      frontendResponse: pulumi.decodeOptionalObjectInput(
+        map['frontendResponse'],
+        DiagnosticFrontendResponse.fromMap,
+      ),
+      httpCorrelationProtocol: pulumi.decodeOptionalInput(
+        map['httpCorrelationProtocol'],
+        pulumi.decodeString,
+      ),
+      identifier: pulumi.decodeInput(map['identifier'], pulumi.decodeString),
+      logClientIp: pulumi.decodeOptionalInput(
+        map['logClientIp'],
+        pulumi.decodeBool,
+      ),
+      operationNameFormat: pulumi.decodeOptionalInput(
+        map['operationNameFormat'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      samplingPercentage: pulumi.decodeOptionalInput(
+        map['samplingPercentage'],
+        pulumi.decodeNumber,
+      ),
+      verbosity: pulumi.decodeOptionalInput(
+        map['verbosity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

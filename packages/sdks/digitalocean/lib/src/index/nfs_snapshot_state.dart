@@ -3,35 +3,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering NfsSnapshot resources.
-class NfsSnapshotState {
+class const NfsSnapshotState({
   /// The date and time when the snapshot was created.
-  final pulumi.Input<String?>? createdAt;
+  final pulumi.Input<String?>? createdAt,
+
   /// A name for the NFS snapshot. Must be lowercase and composed only of numbers, letters, and "-", up to a limit of 64 characters.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The region where the NFS snapshot will be created.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The ID of the NFS share to snapshot.
-  final pulumi.Input<String?>? shareId;
+  final pulumi.Input<String?>? shareId,
+
   /// The size of the snapshot in GiB.
-  final pulumi.Input<int?>? size;
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [NfsSnapshotState].
-  /// [createdAt] The date and time when the snapshot was created.
-  /// [name] A name for the NFS snapshot. Must be lowercase and composed only of numbers, letters, and "-", up to a limit of 64 characters.
-  /// [region] The region where the NFS snapshot will be created.
-  /// [shareId] The ID of the NFS share to snapshot.
-  /// [size] The size of the snapshot in GiB.
-  /// [status] Optional.
-  const NfsSnapshotState({
-    this.createdAt,
-    this.name,
-    this.region,
-    this.shareId,
-    this.size,
-    this.status,
-  });
-
+  final pulumi.Input<int?>? size,
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': ?createdAt,
@@ -43,14 +31,17 @@ class NfsSnapshotState {
     };
   }
 
-  factory NfsSnapshotState.fromMap(Map<String, dynamic> map) {
-    return NfsSnapshotState(
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      shareId: (() { final guardedValue = map['shareId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      size: (() { final guardedValue = map['size']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeOptionalInput(
+        map['createdAt'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      shareId: pulumi.decodeOptionalInput(map['shareId'], pulumi.decodeString),
+      size: pulumi.decodeOptionalInput(map['size'], pulumi.decodeInt),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

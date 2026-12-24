@@ -3,48 +3,34 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of SQL Server ESU license.
-class SqlServerEsuLicensePropertiesResponse {
+class const SqlServerEsuLicensePropertiesResponse({
   /// The timestamp of the activation of the SqlServerEsuLicense in ISO 8601 date-time format.
-  final pulumi.Input<String> activatedAt;
+  required final pulumi.Input<String> activatedAt,
+
   /// The activation state of the license.
-  final pulumi.Input<String> activationState;
+  required final pulumi.Input<String> activationState,
+
   /// SQL Server ESU license type.
-  final pulumi.Input<String> billingPlan;
+  required final pulumi.Input<String> billingPlan,
+
   /// The number of total cores of the license covers.
-  final pulumi.Input<int> physicalCores;
+  required final pulumi.Input<int> physicalCores,
+
   /// The Azure scope to which the license will apply.
-  final pulumi.Input<String> scopeType;
+  required final pulumi.Input<String> scopeType,
+
   /// The tenantId the SQL Server ESU license resource subscription resides in.
-  final pulumi.Input<String> tenantId;
+  required final pulumi.Input<String> tenantId,
+
   /// The timestamp of the termination of the SqlServerEsuLicense in ISO 8601 date-time format.
-  final pulumi.Input<String> terminatedAt;
+  required final pulumi.Input<String> terminatedAt,
+
   /// The unique ID of this license. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).
-  final pulumi.Input<String> uniqueId;
+  required final pulumi.Input<String> uniqueId,
+
   /// The SQL Server version the license covers.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [SqlServerEsuLicensePropertiesResponse].
-  /// [activatedAt] The timestamp of the activation of the SqlServerEsuLicense in ISO 8601 date-time format.
-  /// [activationState] The activation state of the license.
-  /// [billingPlan] SQL Server ESU license type.
-  /// [physicalCores] The number of total cores of the license covers.
-  /// [scopeType] The Azure scope to which the license will apply.
-  /// [tenantId] The tenantId the SQL Server ESU license resource subscription resides in.
-  /// [terminatedAt] The timestamp of the termination of the SqlServerEsuLicense in ISO 8601 date-time format.
-  /// [uniqueId] The unique ID of this license. This is a GUID-formatted string (e.g. 00000000-0000-0000-0000-000000000000).
-  /// [version] The SQL Server version the license covers.
-  const SqlServerEsuLicensePropertiesResponse({
-    required this.activatedAt,
-    required this.activationState,
-    required this.billingPlan,
-    required this.physicalCores,
-    required this.scopeType,
-    required this.tenantId,
-    required this.terminatedAt,
-    required this.uniqueId,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'activatedAt': activatedAt,
@@ -59,17 +45,23 @@ class SqlServerEsuLicensePropertiesResponse {
     };
   }
 
-  factory SqlServerEsuLicensePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return SqlServerEsuLicensePropertiesResponse(
-      activatedAt: pulumi.Input.fromValue(map['activatedAt'] as String),
-      activationState: pulumi.Input.fromValue(map['activationState'] as String),
-      billingPlan: pulumi.Input.fromValue(map['billingPlan'] as String),
-      physicalCores: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['physicalCores'])),
-      scopeType: pulumi.Input.fromValue(map['scopeType'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      terminatedAt: pulumi.Input.fromValue(map['terminatedAt'] as String),
-      uniqueId: pulumi.Input.fromValue(map['uniqueId'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activatedAt: pulumi.decodeInput(map['activatedAt'], pulumi.decodeString),
+      activationState: pulumi.decodeInput(
+        map['activationState'],
+        pulumi.decodeString,
+      ),
+      billingPlan: pulumi.decodeInput(map['billingPlan'], pulumi.decodeString),
+      physicalCores: pulumi.decodeInput(map['physicalCores'], pulumi.decodeInt),
+      scopeType: pulumi.decodeInput(map['scopeType'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      terminatedAt: pulumi.decodeInput(
+        map['terminatedAt'],
+        pulumi.decodeString,
+      ),
+      uniqueId: pulumi.decodeInput(map['uniqueId'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

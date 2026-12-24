@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'note_args.dart';
 import 'note_attestation_authority.dart';
 import 'note_related_url.dart';
@@ -414,8 +415,10 @@ class Note extends pulumi.CustomResource {
   /// project.
   /// Structure is documented below.
   late final pulumi.Output<NoteAttestationAuthority> attestationAuthority;
+
   /// The time this note was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -423,24 +426,33 @@ class Note extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Time of expiration for this note. Leave empty if note does not expire.
   late final pulumi.Output<String?> expirationTime;
+
   /// The type of analysis this note describes
   late final pulumi.Output<String> kind;
+
   /// A detailed description of the note
   late final pulumi.Output<String?> longDescription;
+
   /// The name of the note.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Names of other notes related to this note.
   late final pulumi.Output<List<String>?> relatedNoteNames;
+
   /// URLs associated with this note and related metadata.
   /// Structure is documented below.
   late final pulumi.Output<List<NoteRelatedUrl>?> relatedUrls;
+
   /// A one sentence description of the note.
   late final pulumi.Output<String?> shortDescription;
+
   /// The time this note was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -448,17 +460,18 @@ class Note extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Note]. {@macro pulumi_containeranalysis_note_note_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Note(
-    String name, {
-    NoteArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:containeranalysis/note:Note',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    attestationAuthority = registerOutput<NoteAttestationAuthority>('attestationAuthority', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NoteAttestationAuthority.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+  Note(String name, {NoteArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:containeranalysis/note:Note',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
+    attestationAuthority = registerOutput<NoteAttestationAuthority>(
+      'attestationAuthority',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NoteAttestationAuthority.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     expirationTime = registerOutput<String?>('expirationTime');
@@ -466,8 +479,20 @@ class Note extends pulumi.CustomResource {
     longDescription = registerOutput<String?>('longDescription');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    relatedNoteNames = registerOutput<List<String>?>('relatedNoteNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    relatedUrls = registerOutput<List<NoteRelatedUrl>?>('relatedUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NoteRelatedUrl>(guardedValue, (value) => NoteRelatedUrl.fromMap((value as Map).cast<String, dynamic>())); });
+    relatedNoteNames = registerOutput<List<String>?>(
+      'relatedNoteNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    relatedUrls = registerOutput<List<NoteRelatedUrl>?>(
+      'relatedUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NoteRelatedUrl.fromMap),
+      ),
+    );
     shortDescription = registerOutput<String?>('shortDescription');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -491,12 +516,16 @@ class Note extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:containeranalysis/note:Note',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    attestationAuthority = registerOutput<NoteAttestationAuthority>('attestationAuthority', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NoteAttestationAuthority.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:containeranalysis/note:Note',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    attestationAuthority = registerOutput<NoteAttestationAuthority>(
+      'attestationAuthority',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NoteAttestationAuthority.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     expirationTime = registerOutput<String?>('expirationTime');
@@ -504,8 +533,20 @@ class Note extends pulumi.CustomResource {
     longDescription = registerOutput<String?>('longDescription');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    relatedNoteNames = registerOutput<List<String>?>('relatedNoteNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    relatedUrls = registerOutput<List<NoteRelatedUrl>?>('relatedUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NoteRelatedUrl>(guardedValue, (value) => NoteRelatedUrl.fromMap((value as Map).cast<String, dynamic>())); });
+    relatedNoteNames = registerOutput<List<String>?>(
+      'relatedNoteNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    relatedUrls = registerOutput<List<NoteRelatedUrl>?>(
+      'relatedUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NoteRelatedUrl.fromMap),
+      ),
+    );
     shortDescription = registerOutput<String?>('shortDescription');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -519,16 +560,32 @@ class Note extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    attestationAuthority = registerOutput<NoteAttestationAuthority>('attestationAuthority', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return NoteAttestationAuthority.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    attestationAuthority = registerOutput<NoteAttestationAuthority>(
+      'attestationAuthority',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, NoteAttestationAuthority.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     expirationTime = registerOutput<String?>('expirationTime');
     kind = registerOutput<String>('kind');
     longDescription = registerOutput<String?>('longDescription');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    relatedNoteNames = registerOutput<List<String>?>('relatedNoteNames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    relatedUrls = registerOutput<List<NoteRelatedUrl>?>('relatedUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NoteRelatedUrl>(guardedValue, (value) => NoteRelatedUrl.fromMap((value as Map).cast<String, dynamic>())); });
+    relatedNoteNames = registerOutput<List<String>?>(
+      'relatedNoteNames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    relatedUrls = registerOutput<List<NoteRelatedUrl>?>(
+      'relatedUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, NoteRelatedUrl.fromMap),
+      ),
+    );
     shortDescription = registerOutput<String?>('shortDescription');
     updateTime = registerOutput<String>('updateTime');
   }

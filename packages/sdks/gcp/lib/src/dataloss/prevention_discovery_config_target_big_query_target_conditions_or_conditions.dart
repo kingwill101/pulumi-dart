@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PreventionDiscoveryConfigTargetBigQueryTargetConditionsOrConditions {
+class const PreventionDiscoveryConfigTargetBigQueryTargetConditionsOrConditions({
   /// Duration format. The minimum age a table must have before Cloud DLP can profile it. Value greater than 1.
-  final pulumi.Input<String?>? minAge;
+  final pulumi.Input<String?>? minAge,
+
   /// Minimum number of rows that should be present before Cloud DLP profiles as a table.
-  final pulumi.Input<int?>? minRowCount;
-
-  /// Creates a new [PreventionDiscoveryConfigTargetBigQueryTargetConditionsOrConditions].
-  /// [minAge] Duration format. The minimum age a table must have before Cloud DLP can profile it. Value greater than 1.
-  /// [minRowCount] Minimum number of rows that should be present before Cloud DLP profiles as a table.
-  const PreventionDiscoveryConfigTargetBigQueryTargetConditionsOrConditions({
-    this.minAge,
-    this.minRowCount,
-  });
-
+  final pulumi.Input<int?>? minRowCount,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'minAge': ?minAge,
-      'minRowCount': ?minRowCount,
-    };
+    return <String, dynamic>{'minAge': ?minAge, 'minRowCount': ?minRowCount};
   }
 
-  factory PreventionDiscoveryConfigTargetBigQueryTargetConditionsOrConditions.fromMap(Map<String, dynamic> map) {
-    return PreventionDiscoveryConfigTargetBigQueryTargetConditionsOrConditions(
-      minAge: (() { final guardedValue = map['minAge']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      minRowCount: (() { final guardedValue = map['minRowCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      minAge: pulumi.decodeOptionalInput(map['minAge'], pulumi.decodeString),
+      minRowCount: pulumi.decodeOptionalInput(
+        map['minRowCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

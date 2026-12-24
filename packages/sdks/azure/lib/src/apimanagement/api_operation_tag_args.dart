@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ApiOperationTag.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_api_operation_tag_api_operation_tag_args_doc}
-class ApiOperationTagArgs {
+class const ApiOperationTagArgs({
   /// The ID of the API Management API Operation. Changing this forces a new API Management API Operation Tag to be created.
-  final pulumi.Input<String> apiOperationId;
+  required final pulumi.Input<String> apiOperationId,
+
   /// The display name of the API Management API Operation Tag.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// The name which should be used for this API Management API Operation Tag. Changing this forces a new API Management API Operation Tag to be created. The name must be unique in the API Management Service.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [ApiOperationTagArgs].
-  /// [apiOperationId] The ID of the API Management API Operation. Changing this forces a new API Management API Operation Tag to be created.
-  /// [displayName] The display name of the API Management API Operation Tag.
-  /// [name] The name which should be used for this API Management API Operation Tag. Changing this forces a new API Management API Operation Tag to be created. The name must be unique in the API Management Service.
-  const ApiOperationTagArgs({
-    required this.apiOperationId,
-    required this.displayName,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiOperationId': apiOperationId,
@@ -32,11 +24,14 @@ class ApiOperationTagArgs {
     };
   }
 
-  factory ApiOperationTagArgs.fromMap(Map<String, dynamic> map) {
-    return ApiOperationTagArgs(
-      apiOperationId: pulumi.Input.fromValue(map['apiOperationId'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiOperationId: pulumi.decodeInput(
+        map['apiOperationId'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

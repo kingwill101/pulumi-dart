@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering LinkAssociation resources.
-class LinkAssociationState {
+class const LinkAssociationState({
   /// ID of the device.
-  final pulumi.Input<String?>? deviceId;
+  final pulumi.Input<String?>? deviceId,
+
   /// ID of the global network.
-  final pulumi.Input<String?>? globalNetworkId;
+  final pulumi.Input<String?>? globalNetworkId,
+
   /// ID of the link.
-  final pulumi.Input<String?>? linkId;
-
-  /// Creates a new [LinkAssociationState].
-  /// [deviceId] ID of the device.
-  /// [globalNetworkId] ID of the global network.
-  /// [linkId] ID of the link.
-  const LinkAssociationState({
-    this.deviceId,
-    this.globalNetworkId,
-    this.linkId,
-  });
-
+  final pulumi.Input<String?>? linkId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deviceId': ?deviceId,
@@ -29,11 +21,17 @@ class LinkAssociationState {
     };
   }
 
-  factory LinkAssociationState.fromMap(Map<String, dynamic> map) {
-    return LinkAssociationState(
-      deviceId: (() { final guardedValue = map['deviceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      globalNetworkId: (() { final guardedValue = map['globalNetworkId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      linkId: (() { final guardedValue = map['linkId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deviceId: pulumi.decodeOptionalInput(
+        map['deviceId'],
+        pulumi.decodeString,
+      ),
+      globalNetworkId: pulumi.decodeOptionalInput(
+        map['globalNetworkId'],
+        pulumi.decodeString,
+      ),
+      linkId: pulumi.decodeOptionalInput(map['linkId'], pulumi.decodeString),
     );
   }
 }

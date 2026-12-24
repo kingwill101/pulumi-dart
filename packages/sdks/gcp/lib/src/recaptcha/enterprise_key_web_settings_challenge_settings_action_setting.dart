@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnterpriseKeyWebSettingsChallengeSettingsActionSetting {
+class const EnterpriseKeyWebSettingsChallengeSettingsActionSetting({
   /// The action name.
-  final pulumi.Input<String> action;
+  required final pulumi.Input<String> action,
+
   /// A challenge is triggered if the end-user score is below that threshold. Value must be between 0 and 1 (inclusive).
-  final pulumi.Input<double> scoreThreshold;
-
-  /// Creates a new [EnterpriseKeyWebSettingsChallengeSettingsActionSetting].
-  /// [action] The action name.
-  /// [scoreThreshold] A challenge is triggered if the end-user score is below that threshold. Value must be between 0 and 1 (inclusive).
-  const EnterpriseKeyWebSettingsChallengeSettingsActionSetting({
-    required this.action,
-    required this.scoreThreshold,
-  });
-
+  required final pulumi.Input<double> scoreThreshold,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': action,
@@ -23,10 +16,13 @@ class EnterpriseKeyWebSettingsChallengeSettingsActionSetting {
     };
   }
 
-  factory EnterpriseKeyWebSettingsChallengeSettingsActionSetting.fromMap(Map<String, dynamic> map) {
-    return EnterpriseKeyWebSettingsChallengeSettingsActionSetting(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      scoreThreshold: pulumi.Input.fromValue((map['scoreThreshold'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      scoreThreshold: pulumi.decodeInput(
+        map['scoreThreshold'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

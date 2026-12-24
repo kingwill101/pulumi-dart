@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Range of numerical values within min and max.
-class GoogleMonitoringV3Range {
+class const GoogleMonitoringV3Range({
   /// Range maximum.
-  final pulumi.Input<double?>? max;
+  final pulumi.Input<double?>? max,
+
   /// Range minimum.
-  final pulumi.Input<double?>? min;
-
-  /// Creates a new [GoogleMonitoringV3Range].
-  /// [max] Range maximum.
-  /// [min] Range minimum.
-  const GoogleMonitoringV3Range({
-    this.max,
-    this.min,
-  });
-
+  final pulumi.Input<double?>? min,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'max': ?max,
-      'min': ?min,
-    };
+    return <String, dynamic>{'max': ?max, 'min': ?min};
   }
 
-  factory GoogleMonitoringV3Range.fromMap(Map<String, dynamic> map) {
-    return GoogleMonitoringV3Range(
-      max: (() { final guardedValue = map['max']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      min: (() { final guardedValue = map['min']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      max: pulumi.decodeOptionalInput(map['max'], pulumi.decodeNumber),
+      min: pulumi.decodeOptionalInput(map['min'], pulumi.decodeNumber),
     );
   }
 }

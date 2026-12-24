@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'group_args.dart';
 import 'group_state.dart';
 
@@ -191,22 +192,30 @@ import 'group_state.dart';
 class Group extends pulumi.CustomResource {
   /// Timestamp when the group was disabled from WorkMail use.
   late final pulumi.Output<String> disabledDate;
+
   /// Primary email address used to register the group with WorkMail.
   late final pulumi.Output<String> email;
+
   /// Timestamp when the group was enabled for WorkMail use.
   late final pulumi.Output<String> enabledDate;
+
   /// Identifier of the group.
   late final pulumi.Output<String> groupId;
+
   /// Whether to hide the group from the global address list.
   late final pulumi.Output<bool> hiddenFromGlobalAddressList;
+
   /// Name of the group.
   late final pulumi.Output<String> name;
+
   /// Identifier of the WorkMail organization where the group is managed.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> organizationId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Current WorkMail state of the group.
   late final pulumi.Output<String> state;
 
@@ -214,21 +223,20 @@ class Group extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Group]. {@macro pulumi_workmail_group_group_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Group(
-    String name, {
-    GroupArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:workmail/group:Group',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Group(String name, {GroupArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:workmail/group:Group',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     disabledDate = registerOutput<String>('disabledDate');
     email = registerOutput<String>('email');
     enabledDate = registerOutput<String>('enabledDate');
     groupId = registerOutput<String>('groupId');
-    hiddenFromGlobalAddressList = registerOutput<bool>('hiddenFromGlobalAddressList');
+    hiddenFromGlobalAddressList = registerOutput<bool>(
+      'hiddenFromGlobalAddressList',
+    );
     this.name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
     region = registerOutput<String>('region');
@@ -254,16 +262,18 @@ class Group extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workmail/group:Group',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:workmail/group:Group',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     disabledDate = registerOutput<String>('disabledDate');
     email = registerOutput<String>('email');
     enabledDate = registerOutput<String>('enabledDate');
     groupId = registerOutput<String>('groupId');
-    hiddenFromGlobalAddressList = registerOutput<bool>('hiddenFromGlobalAddressList');
+    hiddenFromGlobalAddressList = registerOutput<bool>(
+      'hiddenFromGlobalAddressList',
+    );
     this.name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
     region = registerOutput<String>('region');
@@ -283,8 +293,10 @@ class Group extends pulumi.CustomResource {
     email = registerOutput<String>('email');
     enabledDate = registerOutput<String>('enabledDate');
     groupId = registerOutput<String>('groupId');
-    hiddenFromGlobalAddressList = registerOutput<bool>('hiddenFromGlobalAddressList');
-    this.name = registerOutput<String>('name');
+    hiddenFromGlobalAddressList = registerOutput<bool>(
+      'hiddenFromGlobalAddressList',
+    );
+    name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');

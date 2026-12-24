@@ -1,29 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listQnAMakerEndpointKey.
-class ListQnAMakerEndpointKeyResult {
+class const ListQnAMakerEndpointKeyResult({
   /// Current version of runtime.
-  final String? installedVersion;
+  final String? installedVersion,
+
   /// Latest version of runtime.
-  final String? lastStableVersion;
+  final String? lastStableVersion,
+
   /// Primary Access Key.
-  final String? primaryEndpointKey;
+  final String? primaryEndpointKey,
+
   /// Secondary Access Key.
-  final String? secondaryEndpointKey;
-
-  /// Creates a new [ListQnAMakerEndpointKeyResult].
-  /// [installedVersion] Current version of runtime.
-  /// [lastStableVersion] Latest version of runtime.
-  /// [primaryEndpointKey] Primary Access Key.
-  /// [secondaryEndpointKey] Secondary Access Key.
-  const ListQnAMakerEndpointKeyResult({
-    this.installedVersion,
-    this.lastStableVersion,
-    this.primaryEndpointKey,
-    this.secondaryEndpointKey,
-  });
-
+  final String? secondaryEndpointKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'installedVersion': ?installedVersion,
@@ -33,12 +25,24 @@ class ListQnAMakerEndpointKeyResult {
     };
   }
 
-  factory ListQnAMakerEndpointKeyResult.fromMap(Map<String, dynamic> map) {
-    return ListQnAMakerEndpointKeyResult(
-      installedVersion: (() { final guardedValue = map['installedVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lastStableVersion: (() { final guardedValue = map['lastStableVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      primaryEndpointKey: (() { final guardedValue = map['primaryEndpointKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      secondaryEndpointKey: (() { final guardedValue = map['secondaryEndpointKey']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      installedVersion: pulumi.decodeOptional(
+        map['installedVersion'],
+        pulumi.decodeString,
+      ),
+      lastStableVersion: pulumi.decodeOptional(
+        map['lastStableVersion'],
+        pulumi.decodeString,
+      ),
+      primaryEndpointKey: pulumi.decodeOptional(
+        map['primaryEndpointKey'],
+        pulumi.decodeString,
+      ),
+      secondaryEndpointKey: pulumi.decodeOptional(
+        map['secondaryEndpointKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

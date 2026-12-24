@@ -1,29 +1,21 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getEnvgroupAttachment.
-class GetEnvgroupAttachmentResult {
+class const GetEnvgroupAttachmentResult({
   /// The time at which the environment group attachment was created as milliseconds since epoch.
-  final String? createdAt;
+  final String? createdAt,
+
   /// ID of the attached environment.
-  final String? environment;
+  final String? environment,
+
   /// ID of the environment group.
-  final String? environmentGroupId;
+  final String? environmentGroupId,
+
   /// ID of the environment group attachment.
-  final String? name;
-
-  /// Creates a new [GetEnvgroupAttachmentResult].
-  /// [createdAt] The time at which the environment group attachment was created as milliseconds since epoch.
-  /// [environment] ID of the attached environment.
-  /// [environmentGroupId] ID of the environment group.
-  /// [name] ID of the environment group attachment.
-  const GetEnvgroupAttachmentResult({
-    this.createdAt,
-    this.environment,
-    this.environmentGroupId,
-    this.name,
-  });
-
+  final String? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': ?createdAt,
@@ -33,12 +25,18 @@ class GetEnvgroupAttachmentResult {
     };
   }
 
-  factory GetEnvgroupAttachmentResult.fromMap(Map<String, dynamic> map) {
-    return GetEnvgroupAttachmentResult(
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      environment: (() { final guardedValue = map['environment']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      environmentGroupId: (() { final guardedValue = map['environmentGroupId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      environment: pulumi.decodeOptional(
+        map['environment'],
+        pulumi.decodeString,
+      ),
+      environmentGroupId: pulumi.decodeOptional(
+        map['environmentGroupId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
     );
   }
 }

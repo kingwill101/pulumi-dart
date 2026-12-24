@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSetting.
 /// {@endtemplate}
 /// {@macro pulumi_costmanagement_get_setting_args_doc}
-class GetSettingArgs {
+class const GetSettingArgs({
   /// Name of the setting. Allowed values: myscope
-  final pulumi.Input<String> settingName;
-
-  /// Creates a new [GetSettingArgs].
-  /// [settingName] Name of the setting. Allowed values: myscope
-  const GetSettingArgs({
-    required this.settingName,
-  });
-
+  required final pulumi.Input<String> settingName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'settingName': settingName,
-    };
+    return <String, dynamic>{'settingName': settingName};
   }
 
-  factory GetSettingArgs.fromMap(Map<String, dynamic> map) {
-    return GetSettingArgs(
-      settingName: pulumi.Input.fromValue(map['settingName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      settingName: pulumi.decodeInput(map['settingName'], pulumi.decodeString),
     );
   }
 }

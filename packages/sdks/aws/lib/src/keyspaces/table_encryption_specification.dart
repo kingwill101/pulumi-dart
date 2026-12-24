@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TableEncryptionSpecification {
+class const TableEncryptionSpecification({
   /// ARN of the customer managed KMS key.
-  final pulumi.Input<String?>? kmsKeyIdentifier;
+  final pulumi.Input<String?>? kmsKeyIdentifier,
+
   /// Encryption option specified for the table. Valid values: `AWS_OWNED_KMS_KEY`, `CUSTOMER_MANAGED_KMS_KEY`. The default value is `AWS_OWNED_KMS_KEY`.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [TableEncryptionSpecification].
-  /// [kmsKeyIdentifier] ARN of the customer managed KMS key.
-  /// [type] Encryption option specified for the table. Valid values: `AWS_OWNED_KMS_KEY`, `CUSTOMER_MANAGED_KMS_KEY`. The default value is `AWS_OWNED_KMS_KEY`.
-  const TableEncryptionSpecification({
-    this.kmsKeyIdentifier,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kmsKeyIdentifier': ?kmsKeyIdentifier,
@@ -23,10 +16,13 @@ class TableEncryptionSpecification {
     };
   }
 
-  factory TableEncryptionSpecification.fromMap(Map<String, dynamic> map) {
-    return TableEncryptionSpecification(
-      kmsKeyIdentifier: (() { final guardedValue = map['kmsKeyIdentifier']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyIdentifier: pulumi.decodeOptionalInput(
+        map['kmsKeyIdentifier'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

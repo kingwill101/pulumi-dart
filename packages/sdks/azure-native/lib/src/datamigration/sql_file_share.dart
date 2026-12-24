@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// File share
-class SqlFileShare {
+class const SqlFileShare({
   /// Password for username to access file share location.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// Location as SMB share or local drive where backups are placed.
-  final pulumi.Input<String?>? path;
+  final pulumi.Input<String?>? path,
+
   /// Username to access the file share location for backups.
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [SqlFileShare].
-  /// [password] Password for username to access file share location.
-  /// [path] Location as SMB share or local drive where backups are placed.
-  /// [username] Username to access the file share location for backups.
-  const SqlFileShare({
-    this.password,
-    this.path,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'password': ?password,
@@ -29,11 +21,17 @@ class SqlFileShare {
     };
   }
 
-  factory SqlFileShare.fromMap(Map<String, dynamic> map) {
-    return SqlFileShare(
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

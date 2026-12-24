@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SecurityConnectorApplication.
 /// {@endtemplate}
 /// {@macro pulumi_security_security_connector_application_args_doc}
-class SecurityConnectorApplicationArgs {
+class const SecurityConnectorApplicationArgs({
   /// The security Application key - unique key for the standard application
-  final pulumi.Input<String?>? applicationId;
+  final pulumi.Input<String?>? applicationId,
+
   /// The application conditionSets - see examples
-  final pulumi.Input<List<dynamic>> conditionSets;
+  required final pulumi.Input<List<dynamic>> conditionSets,
+
   /// description of the application
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// display name of the application
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The security connector name.
-  final pulumi.Input<String> securityConnectorName;
+  required final pulumi.Input<String> securityConnectorName,
+
   /// The application source, what it affects, e.g. Assessments
-  final pulumi.Input<dynamic> sourceResourceType;
-
-  /// Creates a new [SecurityConnectorApplicationArgs].
-  /// [applicationId] The security Application key - unique key for the standard application
-  /// [conditionSets] The application conditionSets - see examples
-  /// [description] description of the application
-  /// [displayName] display name of the application
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [securityConnectorName] The security connector name.
-  /// [sourceResourceType] The application source, what it affects, e.g. Assessments
-  const SecurityConnectorApplicationArgs({
-    this.applicationId,
-    required this.conditionSets,
-    this.description,
-    this.displayName,
-    required this.resourceGroupName,
-    required this.securityConnectorName,
-    required this.sourceResourceType,
-  });
-
+  required final pulumi.Input<dynamic> sourceResourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': ?applicationId,
@@ -52,15 +40,36 @@ class SecurityConnectorApplicationArgs {
     };
   }
 
-  factory SecurityConnectorApplicationArgs.fromMap(Map<String, dynamic> map) {
-    return SecurityConnectorApplicationArgs(
-      applicationId: (() { final guardedValue = map['applicationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      conditionSets: pulumi.Input.fromValue((map['conditionSets'] as List).cast<dynamic>()),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      securityConnectorName: pulumi.Input.fromValue(map['securityConnectorName'] as String),
-      sourceResourceType: pulumi.Input.fromValue(map['sourceResourceType']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeOptionalInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      conditionSets: pulumi.decodeInput(
+        map['conditionSets'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      securityConnectorName: pulumi.decodeInput(
+        map['securityConnectorName'],
+        pulumi.decodeString,
+      ),
+      sourceResourceType: pulumi.decodeInput(
+        map['sourceResourceType'],
+        (value) => value,
+      ),
     );
   }
 }

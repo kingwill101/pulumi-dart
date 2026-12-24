@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'snapshot_args.dart';
 import 'snapshot_state.dart';
 
@@ -198,34 +199,49 @@ import 'snapshot_state.dart';
 class Snapshot extends pulumi.CustomResource {
   /// ARN of the EBS Snapshot.
   late final pulumi.Output<String> arn;
+
   /// The data encryption key identifier for the snapshot.
   late final pulumi.Output<String> dataEncryptionKeyId;
+
   /// A description of what the snapshot is.
   late final pulumi.Output<String?> description;
+
   /// Whether the snapshot is encrypted.
   late final pulumi.Output<bool> encrypted;
+
   /// The ARN for the KMS encryption key.
   late final pulumi.Output<String> kmsKeyId;
+
   /// ARN of the Outpost on which to create a local snapshot.
   late final pulumi.Output<String?> outpostArn;
+
   /// Value from an Amazon-maintained list (`amazon`, `aws-marketplace`, `microsoft`) of snapshot owners.
   late final pulumi.Output<String> ownerAlias;
+
   /// The AWS account ID of the EBS snapshot owner.
   late final pulumi.Output<String> ownerId;
+
   /// Indicates whether to permanently restore an archived snapshot.
   late final pulumi.Output<bool?> permanentRestore;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// The name of the storage tier. Valid values are `archive` and `standard`. Default value is `standard`.
   late final pulumi.Output<String> storageTier;
+
   /// A map of tags to assign to the snapshot. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Specifies the number of days for which to temporarily restore an archived snapshot. Required for temporary restores only. The snapshot will be automatically re-archived after this period.
   late final pulumi.Output<int?> temporaryRestoreDays;
+
   /// The Volume ID of which to make a snapshot.
   late final pulumi.Output<String> volumeId;
+
   /// The size of the drive in GiBs.
   late final pulumi.Output<int> volumeSize;
 
@@ -238,11 +254,11 @@ class Snapshot extends pulumi.CustomResource {
     SnapshotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ebs/snapshot:Snapshot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ebs/snapshot:Snapshot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     dataEncryptionKeyId = registerOutput<String>('dataEncryptionKeyId');
     description = registerOutput<String?>('description');
@@ -254,8 +270,20 @@ class Snapshot extends pulumi.CustomResource {
     permanentRestore = registerOutput<bool?>('permanentRestore');
     region = registerOutput<String>('region');
     storageTier = registerOutput<String>('storageTier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     temporaryRestoreDays = registerOutput<int?>('temporaryRestoreDays');
     volumeId = registerOutput<String>('volumeId');
     volumeSize = registerOutput<int>('volumeSize');
@@ -280,11 +308,11 @@ class Snapshot extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ebs/snapshot:Snapshot',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ebs/snapshot:Snapshot',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     dataEncryptionKeyId = registerOutput<String>('dataEncryptionKeyId');
     description = registerOutput<String?>('description');
@@ -296,8 +324,20 @@ class Snapshot extends pulumi.CustomResource {
     permanentRestore = registerOutput<bool?>('permanentRestore');
     region = registerOutput<String>('region');
     storageTier = registerOutput<String>('storageTier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     temporaryRestoreDays = registerOutput<int?>('temporaryRestoreDays');
     volumeId = registerOutput<String>('volumeId');
     volumeSize = registerOutput<int>('volumeSize');
@@ -323,8 +363,20 @@ class Snapshot extends pulumi.CustomResource {
     permanentRestore = registerOutput<bool?>('permanentRestore');
     region = registerOutput<String>('region');
     storageTier = registerOutput<String>('storageTier');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     temporaryRestoreDays = registerOutput<int?>('temporaryRestoreDays');
     volumeId = registerOutput<String>('volumeId');
     volumeSize = registerOutput<int>('volumeSize');

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// AppLinkMember private connect profile.
-class PrivateConnectProfile {
+class const PrivateConnectProfile({
   /// Delegated Subnet to AppLink.
-  final pulumi.Input<String> subnetResourceId;
-
-  /// Creates a new [PrivateConnectProfile].
-  /// [subnetResourceId] Delegated Subnet to AppLink.
-  const PrivateConnectProfile({
-    required this.subnetResourceId,
-  });
-
+  required final pulumi.Input<String> subnetResourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'subnetResourceId': subnetResourceId,
-    };
+    return <String, dynamic>{'subnetResourceId': subnetResourceId};
   }
 
-  factory PrivateConnectProfile.fromMap(Map<String, dynamic> map) {
-    return PrivateConnectProfile(
-      subnetResourceId: pulumi.Input.fromValue(map['subnetResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      subnetResourceId: pulumi.decodeInput(
+        map['subnetResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

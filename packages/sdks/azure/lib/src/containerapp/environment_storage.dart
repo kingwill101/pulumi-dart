@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'environment_storage_args.dart';
 import 'environment_storage_state.dart';
 
@@ -428,16 +429,22 @@ import 'environment_storage_state.dart';
 class EnvironmentStorage extends pulumi.CustomResource {
   /// The Storage Account Access Key.
   late final pulumi.Output<String?> accessKey;
+
   /// The access mode to connect this storage to the Container App. Possible values include `ReadOnly` and `ReadWrite`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> accessMode;
+
   /// The Azure Storage Account in which the Share to be used is located. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> accountName;
+
   /// The ID of the Container App Environment to which this storage belongs. Changing this forces a new resource to be created.
   late final pulumi.Output<String> containerAppEnvironmentId;
+
   /// The name for this Container App Environment Storage. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The NFS server to use for the Azure File Share, the format will be `yourstorageaccountname.file.core.windows.net`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> nfsServerUrl;
+
   /// The name of the Azure Storage Share to use. Changing this forces a new resource to be created.
   late final pulumi.Output<String> shareName;
 
@@ -450,16 +457,18 @@ class EnvironmentStorage extends pulumi.CustomResource {
     EnvironmentStorageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerapp/environmentStorage:EnvironmentStorage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['accessKey'],
-        ) {
+         'azure:containerapp/environmentStorage:EnvironmentStorage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['accessKey'],
+       ) {
     accessKey = registerOutput<String?>('accessKey', isSecret: true);
     accessMode = registerOutput<String>('accessMode');
     accountName = registerOutput<String?>('accountName');
-    containerAppEnvironmentId = registerOutput<String>('containerAppEnvironmentId');
+    containerAppEnvironmentId = registerOutput<String>(
+      'containerAppEnvironmentId',
+    );
     this.name = registerOutput<String>('name');
     nfsServerUrl = registerOutput<String?>('nfsServerUrl');
     shareName = registerOutput<String>('shareName');
@@ -484,15 +493,17 @@ class EnvironmentStorage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerapp/environmentStorage:EnvironmentStorage',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:containerapp/environmentStorage:EnvironmentStorage',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessKey = registerOutput<String?>('accessKey', isSecret: true);
     accessMode = registerOutput<String>('accessMode');
     accountName = registerOutput<String?>('accountName');
-    containerAppEnvironmentId = registerOutput<String>('containerAppEnvironmentId');
+    containerAppEnvironmentId = registerOutput<String>(
+      'containerAppEnvironmentId',
+    );
     this.name = registerOutput<String>('name');
     nfsServerUrl = registerOutput<String?>('nfsServerUrl');
     shareName = registerOutput<String>('shareName');
@@ -505,14 +516,16 @@ class EnvironmentStorage extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['accessKey'],
+        additionalSecretOutputs: const ['accessKey'],
         isResourceReference: true,
       ) {
     accessKey = registerOutput<String?>('accessKey', isSecret: true);
     accessMode = registerOutput<String>('accessMode');
     accountName = registerOutput<String?>('accountName');
-    containerAppEnvironmentId = registerOutput<String>('containerAppEnvironmentId');
-    this.name = registerOutput<String>('name');
+    containerAppEnvironmentId = registerOutput<String>(
+      'containerAppEnvironmentId',
+    );
+    name = registerOutput<String>('name');
     nfsServerUrl = registerOutput<String?>('nfsServerUrl');
     shareName = registerOutput<String>('shareName');
   }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'frontdoor_route_args.dart';
 import 'frontdoor_route_cache.dart';
 import 'frontdoor_route_state.dart';
@@ -1052,34 +1053,47 @@ class FrontdoorRoute extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** To disable caching, do not provide the `cache` block in the configuration file.
   late final pulumi.Output<FrontdoorRouteCache?> cache;
+
   /// The IDs of the Front Door Custom Domains which are associated with this Front Door Route.
   late final pulumi.Output<List<String>?> cdnFrontdoorCustomDomainIds;
+
   /// The resource ID of the Front Door Endpoint where this Front Door Route should exist. Changing this forces a new Front Door Route to be created.
   late final pulumi.Output<String> cdnFrontdoorEndpointId;
+
   /// The resource ID of the Front Door Origin Group where this Front Door Route should be created.
   late final pulumi.Output<String> cdnFrontdoorOriginGroupId;
+
   /// One or more Front Door Origin resource IDs for this Front Door Route.
   ///
   /// &gt; **Note:** The `cdnFrontdoorOriginIds` field is not transmitted to the Azure API; it is used exclusively by Terraform to determine correct resource provisioning and destruction order. If this field is omitted, a `dependsOn` meta-argument referencing the corresponding `azure.cdn.FrontdoorOrigin` resource(s) is required. When importing an existing `azure.cdn.FrontdoorRoute resource`, you must manually add either the `cdnFrontdoorOriginIds` field or the `dependsOn` meta-argument to the configuration post-import.
   late final pulumi.Output<List<String>?> cdnFrontdoorOriginIds;
+
   /// A directory path on the Front Door Origin that can be used to retrieve content (e.g. `contoso.cloudapp.net/originpath`).
   late final pulumi.Output<String?> cdnFrontdoorOriginPath;
+
   /// A list of the Front Door Rule Set IDs which should be assigned to this Front Door Route.
   late final pulumi.Output<List<String>?> cdnFrontdoorRuleSetIds;
+
   /// Is this Front Door Route enabled? Possible values are `true` or `false`. Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// The Protocol that will be use when forwarding traffic to backends. Possible values are `HttpOnly`, `HttpsOnly` or `MatchRequest`. Defaults to `MatchRequest`.
   late final pulumi.Output<String?> forwardingProtocol;
+
   /// Automatically redirect HTTP traffic to HTTPS traffic? Possible values are `true` or `false`. Defaults to `true`.
   ///
   /// &gt; **Note:** The `httpsRedirectEnabled` rule is the first rule that will be executed.
   late final pulumi.Output<bool?> httpsRedirectEnabled;
+
   /// Should this Front Door Route be linked to the default endpoint? Possible values include `true` or `false`. Defaults to `true`.
   late final pulumi.Output<bool?> linkToDefaultDomain;
+
   /// The name which should be used for this Front Door Route. Valid values must begin with a letter or number, end with a letter or number and may only contain letters, numbers and hyphens with a maximum length of 90 characters. Changing this forces a new Front Door Route to be created.
   late final pulumi.Output<String> name;
+
   /// The route patterns of the rule.
   late final pulumi.Output<List<String>> patternsToMatches;
+
   /// One or more Protocols supported by this Front Door Route. Possible values are `Http` or `Https`.
   ///
   /// &gt; **Note:** If `httpsRedirectEnabled` is set to `true` the `supportedProtocols` field must contain both `Http` and `Https` values.
@@ -1094,25 +1108,61 @@ class FrontdoorRoute extends pulumi.CustomResource {
     FrontdoorRouteArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/frontdoorRoute:FrontdoorRoute',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    cache = registerOutput<FrontdoorRouteCache?>('cache', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorRouteCache.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cdnFrontdoorCustomDomainIds = registerOutput<List<String>?>('cdnFrontdoorCustomDomainIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:cdn/frontdoorRoute:FrontdoorRoute',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    cache = registerOutput<FrontdoorRouteCache?>(
+      'cache',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FrontdoorRouteCache.fromMap),
+    );
+    cdnFrontdoorCustomDomainIds = registerOutput<List<String>?>(
+      'cdnFrontdoorCustomDomainIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cdnFrontdoorEndpointId = registerOutput<String>('cdnFrontdoorEndpointId');
-    cdnFrontdoorOriginGroupId = registerOutput<String>('cdnFrontdoorOriginGroupId');
-    cdnFrontdoorOriginIds = registerOutput<List<String>?>('cdnFrontdoorOriginIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    cdnFrontdoorOriginGroupId = registerOutput<String>(
+      'cdnFrontdoorOriginGroupId',
+    );
+    cdnFrontdoorOriginIds = registerOutput<List<String>?>(
+      'cdnFrontdoorOriginIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cdnFrontdoorOriginPath = registerOutput<String?>('cdnFrontdoorOriginPath');
-    cdnFrontdoorRuleSetIds = registerOutput<List<String>?>('cdnFrontdoorRuleSetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    cdnFrontdoorRuleSetIds = registerOutput<List<String>?>(
+      'cdnFrontdoorRuleSetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
     forwardingProtocol = registerOutput<String?>('forwardingProtocol');
     httpsRedirectEnabled = registerOutput<bool?>('httpsRedirectEnabled');
     linkToDefaultDomain = registerOutput<bool?>('linkToDefaultDomain');
     this.name = registerOutput<String>('name');
-    patternsToMatches = registerOutput<List<String>>('patternsToMatches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportedProtocols = registerOutput<List<String>>('supportedProtocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    patternsToMatches = registerOutput<List<String>>(
+      'patternsToMatches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportedProtocols = registerOutput<List<String>>(
+      'supportedProtocols',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [FrontdoorRoute] resource's state with the given [name] and [id].
@@ -1134,25 +1184,61 @@ class FrontdoorRoute extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:cdn/frontdoorRoute:FrontdoorRoute',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    cache = registerOutput<FrontdoorRouteCache?>('cache', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorRouteCache.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cdnFrontdoorCustomDomainIds = registerOutput<List<String>?>('cdnFrontdoorCustomDomainIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:cdn/frontdoorRoute:FrontdoorRoute',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    cache = registerOutput<FrontdoorRouteCache?>(
+      'cache',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FrontdoorRouteCache.fromMap),
+    );
+    cdnFrontdoorCustomDomainIds = registerOutput<List<String>?>(
+      'cdnFrontdoorCustomDomainIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cdnFrontdoorEndpointId = registerOutput<String>('cdnFrontdoorEndpointId');
-    cdnFrontdoorOriginGroupId = registerOutput<String>('cdnFrontdoorOriginGroupId');
-    cdnFrontdoorOriginIds = registerOutput<List<String>?>('cdnFrontdoorOriginIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    cdnFrontdoorOriginGroupId = registerOutput<String>(
+      'cdnFrontdoorOriginGroupId',
+    );
+    cdnFrontdoorOriginIds = registerOutput<List<String>?>(
+      'cdnFrontdoorOriginIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cdnFrontdoorOriginPath = registerOutput<String?>('cdnFrontdoorOriginPath');
-    cdnFrontdoorRuleSetIds = registerOutput<List<String>?>('cdnFrontdoorRuleSetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    cdnFrontdoorRuleSetIds = registerOutput<List<String>?>(
+      'cdnFrontdoorRuleSetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
     forwardingProtocol = registerOutput<String?>('forwardingProtocol');
     httpsRedirectEnabled = registerOutput<bool?>('httpsRedirectEnabled');
     linkToDefaultDomain = registerOutput<bool?>('linkToDefaultDomain');
     this.name = registerOutput<String>('name');
-    patternsToMatches = registerOutput<List<String>>('patternsToMatches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportedProtocols = registerOutput<List<String>>('supportedProtocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    patternsToMatches = registerOutput<List<String>>(
+      'patternsToMatches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportedProtocols = registerOutput<List<String>>(
+      'supportedProtocols',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FrontdoorRoute] resource.
@@ -1164,19 +1250,55 @@ class FrontdoorRoute extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    cache = registerOutput<FrontdoorRouteCache?>('cache', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FrontdoorRouteCache.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    cdnFrontdoorCustomDomainIds = registerOutput<List<String>?>('cdnFrontdoorCustomDomainIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    cache = registerOutput<FrontdoorRouteCache?>(
+      'cache',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FrontdoorRouteCache.fromMap),
+    );
+    cdnFrontdoorCustomDomainIds = registerOutput<List<String>?>(
+      'cdnFrontdoorCustomDomainIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cdnFrontdoorEndpointId = registerOutput<String>('cdnFrontdoorEndpointId');
-    cdnFrontdoorOriginGroupId = registerOutput<String>('cdnFrontdoorOriginGroupId');
-    cdnFrontdoorOriginIds = registerOutput<List<String>?>('cdnFrontdoorOriginIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    cdnFrontdoorOriginGroupId = registerOutput<String>(
+      'cdnFrontdoorOriginGroupId',
+    );
+    cdnFrontdoorOriginIds = registerOutput<List<String>?>(
+      'cdnFrontdoorOriginIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     cdnFrontdoorOriginPath = registerOutput<String?>('cdnFrontdoorOriginPath');
-    cdnFrontdoorRuleSetIds = registerOutput<List<String>?>('cdnFrontdoorRuleSetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    cdnFrontdoorRuleSetIds = registerOutput<List<String>?>(
+      'cdnFrontdoorRuleSetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     enabled = registerOutput<bool?>('enabled');
     forwardingProtocol = registerOutput<String?>('forwardingProtocol');
     httpsRedirectEnabled = registerOutput<bool?>('httpsRedirectEnabled');
     linkToDefaultDomain = registerOutput<bool?>('linkToDefaultDomain');
-    this.name = registerOutput<String>('name');
-    patternsToMatches = registerOutput<List<String>>('patternsToMatches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportedProtocols = registerOutput<List<String>>('supportedProtocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    patternsToMatches = registerOutput<List<String>>(
+      'patternsToMatches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportedProtocols = registerOutput<List<String>>(
+      'supportedProtocols',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

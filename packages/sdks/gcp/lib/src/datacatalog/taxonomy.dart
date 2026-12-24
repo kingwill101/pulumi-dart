@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'taxonomy_args.dart';
 import 'taxonomy_state.dart';
 
@@ -159,6 +160,7 @@ class Taxonomy extends pulumi.CustomResource {
   /// defaults to an empty list.
   /// Each value may be one of: `POLICY_TYPE_UNSPECIFIED`, `FINE_GRAINED_ACCESS_CONTROL`.
   late final pulumi.Output<List<String>?> activatedPolicyTypes;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -166,22 +168,27 @@ class Taxonomy extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of this taxonomy. It must: contain only unicode characters,
   /// tabs, newlines, carriage returns and page breaks; and be at most 2000 bytes
   /// long when encoded in UTF-8. If not set, defaults to an empty description.
   late final pulumi.Output<String?> description;
+
   /// User defined name of this taxonomy.
   /// The taxonomy display name must be unique within an organization.
   /// It must: contain only unicode letters, numbers, underscores, dashes
   /// and spaces; not start or end with spaces; and be at most 200 bytes
   /// long when encoded in UTF-8.
   late final pulumi.Output<String> displayName;
+
   /// Resource name of this taxonomy, whose format is:
   /// "projects/{project}/locations/{region}/taxonomies/{taxonomy}".
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Taxonomy location region.
   late final pulumi.Output<String> region;
 
@@ -194,12 +201,18 @@ class Taxonomy extends pulumi.CustomResource {
     TaxonomyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:datacatalog/taxonomy:Taxonomy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    activatedPolicyTypes = registerOutput<List<String>?>('activatedPolicyTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:datacatalog/taxonomy:Taxonomy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    activatedPolicyTypes = registerOutput<List<String>?>(
+      'activatedPolicyTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
@@ -227,12 +240,18 @@ class Taxonomy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:datacatalog/taxonomy:Taxonomy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    activatedPolicyTypes = registerOutput<List<String>?>('activatedPolicyTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:datacatalog/taxonomy:Taxonomy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    activatedPolicyTypes = registerOutput<List<String>?>(
+      'activatedPolicyTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
@@ -250,11 +269,17 @@ class Taxonomy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    activatedPolicyTypes = registerOutput<List<String>?>('activatedPolicyTypes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    activatedPolicyTypes = registerOutput<List<String>?>(
+      'activatedPolicyTypes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String>('displayName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
   }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Migration Progress
-class MigrationProgressResponse {
+class const MigrationProgressResponse({
   /// Completion Percentage
-  final pulumi.Input<double?>? completionPercentage;
+  final pulumi.Input<double?>? completionPercentage,
+
   /// Progress Message
-  final pulumi.Input<String?>? progressMessage;
-
-  /// Creates a new [MigrationProgressResponse].
-  /// [completionPercentage] Completion Percentage
-  /// [progressMessage] Progress Message
-  const MigrationProgressResponse({
-    this.completionPercentage,
-    this.progressMessage,
-  });
-
+  final pulumi.Input<String?>? progressMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'completionPercentage': ?completionPercentage,
@@ -24,10 +17,16 @@ class MigrationProgressResponse {
     };
   }
 
-  factory MigrationProgressResponse.fromMap(Map<String, dynamic> map) {
-    return MigrationProgressResponse(
-      completionPercentage: (() { final guardedValue = map['completionPercentage']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      progressMessage: (() { final guardedValue = map['progressMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      completionPercentage: pulumi.decodeOptionalInput(
+        map['completionPercentage'],
+        pulumi.decodeNumber,
+      ),
+      progressMessage: pulumi.decodeOptionalInput(
+        map['progressMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

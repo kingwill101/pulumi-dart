@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of remediation that can be applied.
-enum RemediationRemediationTypeContaineranalysisV1beta1 implements pulumi.PulumiEnum<String> {
+enum RemediationRemediationTypeContaineranalysisV1beta1(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   remediationTypeUnspecified("REMEDIATION_TYPE_UNSPECIFIED"),
   mitigation("MITIGATION"),
   noFixPlanned("NO_FIX_PLANNED"),
@@ -9,16 +11,17 @@ enum RemediationRemediationTypeContaineranalysisV1beta1 implements pulumi.Pulumi
   vendorFix("VENDOR_FIX"),
   workaround("WORKAROUND");
 
-  const RemediationRemediationTypeContaineranalysisV1beta1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RemediationRemediationTypeContaineranalysisV1beta1 fromValue(String value) {
-    for (final item in RemediationRemediationTypeContaineranalysisV1beta1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RemediationRemediationTypeContaineranalysisV1beta1 value: $value');
-  }
+  static RemediationRemediationTypeContaineranalysisV1beta1 fromValue(
+    String value,
+  ) => switch (value) {
+    "REMEDIATION_TYPE_UNSPECIFIED" => .remediationTypeUnspecified,
+    "MITIGATION" => .mitigation,
+    "NO_FIX_PLANNED" => .noFixPlanned,
+    "NONE_AVAILABLE" => .noneAvailable,
+    "VENDOR_FIX" => .vendorFix,
+    "WORKAROUND" => .workaround,
+    _ => throw ArgumentError(
+      'Unknown RemediationRemediationTypeContaineranalysisV1beta1 value: $value',
+    ),
+  };
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A message representing a parameter to be tuned.
-class GoogleCloudAiplatformV1TrialParameterResponse {
+class const GoogleCloudAiplatformV1TrialParameterResponse({
   /// The ID of the parameter. The parameter should be defined in StudySpec's Parameters.
-  final pulumi.Input<String> parameterId;
+  required final pulumi.Input<String> parameterId,
+
   /// The value of the parameter. `number_value` will be set if a parameter defined in StudySpec is in type 'INTEGER', 'DOUBLE' or 'DISCRETE'. `string_value` will be set if a parameter defined in StudySpec is in type 'CATEGORICAL'.
-  final pulumi.Input<dynamic> value;
-
-  /// Creates a new [GoogleCloudAiplatformV1TrialParameterResponse].
-  /// [parameterId] The ID of the parameter. The parameter should be defined in StudySpec's Parameters.
-  /// [value] The value of the parameter. `number_value` will be set if a parameter defined in StudySpec is in type 'INTEGER', 'DOUBLE' or 'DISCRETE'. `string_value` will be set if a parameter defined in StudySpec is in type 'CATEGORICAL'.
-  const GoogleCloudAiplatformV1TrialParameterResponse({
-    required this.parameterId,
-    required this.value,
-  });
-
+  required final pulumi.Input<dynamic> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'parameterId': parameterId,
-      'value': value,
-    };
+    return <String, dynamic>{'parameterId': parameterId, 'value': value};
   }
 
-  factory GoogleCloudAiplatformV1TrialParameterResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudAiplatformV1TrialParameterResponse(
-      parameterId: pulumi.Input.fromValue(map['parameterId'] as String),
-      value: pulumi.Input.fromValue(map['value']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parameterId: pulumi.decodeInput(map['parameterId'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], (value) => value),
     );
   }
 }

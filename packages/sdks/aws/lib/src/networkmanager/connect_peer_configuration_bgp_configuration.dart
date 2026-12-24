@@ -2,30 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectPeerConfigurationBgpConfiguration {
+class const ConnectPeerConfigurationBgpConfiguration({
   /// Connect peer core network address.
-  final pulumi.Input<String?>? coreNetworkAddress;
+  final pulumi.Input<String?>? coreNetworkAddress,
+
   /// Core network ASN.
-  final pulumi.Input<int?>? coreNetworkAsn;
+  final pulumi.Input<int?>? coreNetworkAsn,
+
   /// Connect peer address.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? peerAddress;
+  final pulumi.Input<String?>? peerAddress,
+
   /// Peer ASN.
-  final pulumi.Input<String?>? peerAsn;
-
-  /// Creates a new [ConnectPeerConfigurationBgpConfiguration].
-  /// [coreNetworkAddress] Connect peer core network address.
-  /// [coreNetworkAsn] Core network ASN.
-  /// [peerAddress] Connect peer address.
-  /// [peerAsn] Peer ASN.
-  const ConnectPeerConfigurationBgpConfiguration({
-    this.coreNetworkAddress,
-    this.coreNetworkAsn,
-    this.peerAddress,
-    this.peerAsn,
-  });
-
+  final pulumi.Input<String?>? peerAsn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'coreNetworkAddress': ?coreNetworkAddress,
@@ -35,12 +26,21 @@ class ConnectPeerConfigurationBgpConfiguration {
     };
   }
 
-  factory ConnectPeerConfigurationBgpConfiguration.fromMap(Map<String, dynamic> map) {
-    return ConnectPeerConfigurationBgpConfiguration(
-      coreNetworkAddress: (() { final guardedValue = map['coreNetworkAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      coreNetworkAsn: (() { final guardedValue = map['coreNetworkAsn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      peerAddress: (() { final guardedValue = map['peerAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      peerAsn: (() { final guardedValue = map['peerAsn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      coreNetworkAddress: pulumi.decodeOptionalInput(
+        map['coreNetworkAddress'],
+        pulumi.decodeString,
+      ),
+      coreNetworkAsn: pulumi.decodeOptionalInput(
+        map['coreNetworkAsn'],
+        pulumi.decodeInt,
+      ),
+      peerAddress: pulumi.decodeOptionalInput(
+        map['peerAddress'],
+        pulumi.decodeString,
+      ),
+      peerAsn: pulumi.decodeOptionalInput(map['peerAsn'], pulumi.decodeString),
     );
   }
 }

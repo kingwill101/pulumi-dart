@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering WorkspaceServiceAccount resources.
-class WorkspaceServiceAccountState {
+class const WorkspaceServiceAccountState({
   /// Permission level to use for this service account. For more information about the roles and the permissions each has, see the [User roles](https://docs.aws.amazon.com/grafana/latest/userguide/Grafana-user-roles.html) documentation.
-  final pulumi.Input<String?>? grafanaRole;
+  final pulumi.Input<String?>? grafanaRole,
+
   /// Name for the service account. The name must be unique within the workspace, as it determines the ID associated with the service account.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Identifier of the service account in the given Grafana workspace
-  final pulumi.Input<String?>? serviceAccountId;
+  final pulumi.Input<String?>? serviceAccountId,
+
   /// Grafana workspace with which the service account is associated.
-  final pulumi.Input<String?>? workspaceId;
-
-  /// Creates a new [WorkspaceServiceAccountState].
-  /// [grafanaRole] Permission level to use for this service account. For more information about the roles and the permissions each has, see the [User roles](https://docs.aws.amazon.com/grafana/latest/userguide/Grafana-user-roles.html) documentation.
-  /// [name] Name for the service account. The name must be unique within the workspace, as it determines the ID associated with the service account.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [serviceAccountId] Identifier of the service account in the given Grafana workspace
-  /// [workspaceId] Grafana workspace with which the service account is associated.
-  const WorkspaceServiceAccountState({
-    this.grafanaRole,
-    this.name,
-    this.region,
-    this.serviceAccountId,
-    this.workspaceId,
-  });
-
+  final pulumi.Input<String?>? workspaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'grafanaRole': ?grafanaRole,
@@ -39,13 +29,22 @@ class WorkspaceServiceAccountState {
     };
   }
 
-  factory WorkspaceServiceAccountState.fromMap(Map<String, dynamic> map) {
-    return WorkspaceServiceAccountState(
-      grafanaRole: (() { final guardedValue = map['grafanaRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceAccountId: (() { final guardedValue = map['serviceAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceId: (() { final guardedValue = map['workspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      grafanaRole: pulumi.decodeOptionalInput(
+        map['grafanaRole'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      serviceAccountId: pulumi.decodeOptionalInput(
+        map['serviceAccountId'],
+        pulumi.decodeString,
+      ),
+      workspaceId: pulumi.decodeOptionalInput(
+        map['workspaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

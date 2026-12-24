@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_release_args.dart';
 import 'get_release_result.dart';
 import 'get_ruleset_args.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetReleaseResult> getReleaseOutput(
   GetReleaseArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firebaserules/v1:getRelease',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReleaseResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firebaserules/v1:getRelease',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReleaseResult.fromMap);
 }
 
 /// Get a `Ruleset` by name including the full `Source` contents.
@@ -51,9 +54,11 @@ pulumi.Output<GetRulesetResult> getRulesetOutput(
   GetRulesetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:firebaserules/v1:getRuleset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRulesetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:firebaserules/v1:getRuleset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRulesetResult.fromMap);
 }

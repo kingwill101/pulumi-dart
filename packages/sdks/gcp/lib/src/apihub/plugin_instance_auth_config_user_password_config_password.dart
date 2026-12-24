@@ -2,26 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PluginInstanceAuthConfigUserPasswordConfigPassword {
+class const PluginInstanceAuthConfigUserPasswordConfigPassword({
   /// The resource name of the secret version in the format,
   /// format as: `projects/*/secrets/*/versions/*`.
-  final pulumi.Input<String> secretVersion;
-
-  /// Creates a new [PluginInstanceAuthConfigUserPasswordConfigPassword].
-  /// [secretVersion] The resource name of the secret version in the format,
-  const PluginInstanceAuthConfigUserPasswordConfigPassword({
-    required this.secretVersion,
-  });
-
+  required final pulumi.Input<String> secretVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretVersion': secretVersion,
-    };
+    return <String, dynamic>{'secretVersion': secretVersion};
   }
 
-  factory PluginInstanceAuthConfigUserPasswordConfigPassword.fromMap(Map<String, dynamic> map) {
-    return PluginInstanceAuthConfigUserPasswordConfigPassword(
-      secretVersion: pulumi.Input.fromValue(map['secretVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretVersion: pulumi.decodeInput(
+        map['secretVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

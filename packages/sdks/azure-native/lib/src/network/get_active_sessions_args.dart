@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getActiveSessions.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_active_sessions_args_doc}
-class GetActiveSessionsArgs {
+class const GetActiveSessionsArgs({
   /// The name of the Bastion Host.
-  final pulumi.Input<String> bastionHostName;
+  required final pulumi.Input<String> bastionHostName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetActiveSessionsArgs].
-  /// [bastionHostName] The name of the Bastion Host.
-  /// [resourceGroupName] The name of the resource group.
-  const GetActiveSessionsArgs({
-    required this.bastionHostName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bastionHostName': bastionHostName,
@@ -27,10 +20,16 @@ class GetActiveSessionsArgs {
     };
   }
 
-  factory GetActiveSessionsArgs.fromMap(Map<String, dynamic> map) {
-    return GetActiveSessionsArgs(
-      bastionHostName: pulumi.Input.fromValue(map['bastionHostName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bastionHostName: pulumi.decodeInput(
+        map['bastionHostName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

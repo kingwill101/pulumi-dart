@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'scope_rbac_role_binding_args.dart';
 import 'scope_rbac_role_binding_gkehub_state.dart';
 import 'scope_rbac_role_binding_role.dart';
@@ -519,8 +520,10 @@ import 'scope_rbac_role_binding_state.dart';
 class ScopeRbacRoleBinding extends pulumi.CustomResource {
   /// Time the RBAC Role Binding was created in UTC.
   late final pulumi.Output<String> createTime;
+
   /// Time the RBAC Role Binding was deleted in UTC.
   late final pulumi.Output<String> deleteTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -528,39 +531,52 @@ class ScopeRbacRoleBinding extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Principal that is be authorized in the cluster (at least of one the oneof
   /// is required). Updating one will unset the other automatically.
   /// group is the group, as seen by the kubernetes cluster.
   late final pulumi.Output<String?> group;
+
   /// Labels for this ScopeRBACRoleBinding.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The resource name for the RBAC Role Binding
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Role to bind to the principal.
   /// Structure is documented below.
   late final pulumi.Output<ScopeRbacRoleBindingRole> role;
+
   /// Id of the scope
   late final pulumi.Output<String> scopeId;
+
   /// The client-provided identifier of the RBAC Role Binding.
   late final pulumi.Output<String> scopeRbacRoleBindingId;
+
   /// State of the RBAC Role Binding resource.
   /// Structure is documented below.
   late final pulumi.Output<List<ScopeRbacRoleBindingState>> states;
+
   /// Google-generated UUID for this resource.
   late final pulumi.Output<String> uid;
+
   /// Time the RBAC Role Binding was updated in UTC.
   late final pulumi.Output<String> updateTime;
+
   /// Principal that is be authorized in the cluster (at least of one the oneof
   /// is required). Updating one will unset the other automatically.
   /// user is the name of the user as seen by the kubernetes cluster, example
@@ -576,25 +592,56 @@ class ScopeRbacRoleBinding extends pulumi.CustomResource {
     ScopeRbacRoleBindingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:gkehub/scopeRbacRoleBinding:ScopeRbacRoleBinding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:gkehub/scopeRbacRoleBinding:ScopeRbacRoleBinding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     group = registerOutput<String?>('group');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    role = registerOutput<ScopeRbacRoleBindingRole>('role', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScopeRbacRoleBindingRole.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    role = registerOutput<ScopeRbacRoleBindingRole>(
+      'role',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScopeRbacRoleBindingRole.fromMap),
+    );
     scopeId = registerOutput<String>('scopeId');
     scopeRbacRoleBindingId = registerOutput<String>('scopeRbacRoleBindingId');
-    states = registerOutput<List<ScopeRbacRoleBindingState>>('states', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScopeRbacRoleBindingState>(guardedValue, (value) => ScopeRbacRoleBindingState.fromMap((value as Map).cast<String, dynamic>())); });
+    states = registerOutput<List<ScopeRbacRoleBindingState>>(
+      'states',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ScopeRbacRoleBindingState.fromMap),
+      ),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
     user = registerOutput<String?>('user');
@@ -619,24 +666,55 @@ class ScopeRbacRoleBinding extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:gkehub/scopeRbacRoleBinding:ScopeRbacRoleBinding',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:gkehub/scopeRbacRoleBinding:ScopeRbacRoleBinding',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     group = registerOutput<String?>('group');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    role = registerOutput<ScopeRbacRoleBindingRole>('role', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScopeRbacRoleBindingRole.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    role = registerOutput<ScopeRbacRoleBindingRole>(
+      'role',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScopeRbacRoleBindingRole.fromMap),
+    );
     scopeId = registerOutput<String>('scopeId');
     scopeRbacRoleBindingId = registerOutput<String>('scopeRbacRoleBindingId');
-    states = registerOutput<List<ScopeRbacRoleBindingState>>('states', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScopeRbacRoleBindingState>(guardedValue, (value) => ScopeRbacRoleBindingState.fromMap((value as Map).cast<String, dynamic>())); });
+    states = registerOutput<List<ScopeRbacRoleBindingState>>(
+      'states',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ScopeRbacRoleBindingState.fromMap),
+      ),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
     user = registerOutput<String?>('user');
@@ -649,22 +727,53 @@ class ScopeRbacRoleBinding extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     group = registerOutput<String?>('group');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    role = registerOutput<ScopeRbacRoleBindingRole>('role', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ScopeRbacRoleBindingRole.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    role = registerOutput<ScopeRbacRoleBindingRole>(
+      'role',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ScopeRbacRoleBindingRole.fromMap),
+    );
     scopeId = registerOutput<String>('scopeId');
     scopeRbacRoleBindingId = registerOutput<String>('scopeRbacRoleBindingId');
-    states = registerOutput<List<ScopeRbacRoleBindingState>>('states', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ScopeRbacRoleBindingState>(guardedValue, (value) => ScopeRbacRoleBindingState.fromMap((value as Map).cast<String, dynamic>())); });
+    states = registerOutput<List<ScopeRbacRoleBindingState>>(
+      'states',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ScopeRbacRoleBindingState.fromMap),
+      ),
+    );
     uid = registerOutput<String>('uid');
     updateTime = registerOutput<String>('updateTime');
     user = registerOutput<String?>('user');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_gateway_dynamic_routing_args.dart';
 import 'ai_gateway_dynamic_routing_deployment.dart';
 import 'ai_gateway_dynamic_routing_element.dart';
@@ -232,21 +233,48 @@ class AiGatewayDynamicRouting extends pulumi.CustomResource {
     AiGatewayDynamicRoutingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/aiGatewayDynamicRouting:AiGatewayDynamicRouting',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/aiGatewayDynamicRouting:AiGatewayDynamicRouting',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    deployment = registerOutput<AiGatewayDynamicRoutingDeployment>('deployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayDynamicRoutingDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    elements = registerOutput<List<AiGatewayDynamicRoutingElement>>('elements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiGatewayDynamicRoutingElement>(guardedValue, (value) => AiGatewayDynamicRoutingElement.fromMap((value as Map).cast<String, dynamic>())); });
+    deployment = registerOutput<AiGatewayDynamicRoutingDeployment>(
+      'deployment',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiGatewayDynamicRoutingDeployment.fromMap,
+      ),
+    );
+    elements = registerOutput<List<AiGatewayDynamicRoutingElement>>(
+      'elements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiGatewayDynamicRoutingElement.fromMap,
+        ),
+      ),
+    );
     gatewayId = registerOutput<String>('gatewayId');
     modifiedAt = registerOutput<String>('modifiedAt');
     this.name = registerOutput<String>('name');
-    route = registerOutput<AiGatewayDynamicRoutingRoute>('route', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayDynamicRoutingRoute.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    route = registerOutput<AiGatewayDynamicRoutingRoute>(
+      'route',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiGatewayDynamicRoutingRoute.fromMap,
+      ),
+    );
     success = registerOutput<bool>('success');
-    version = registerOutput<AiGatewayDynamicRoutingVersion>('version', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayDynamicRoutingVersion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    version = registerOutput<AiGatewayDynamicRoutingVersion>(
+      'version',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiGatewayDynamicRoutingVersion.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [AiGatewayDynamicRouting] resource's state with the given [name] and [id].
@@ -268,21 +296,48 @@ class AiGatewayDynamicRouting extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/aiGatewayDynamicRouting:AiGatewayDynamicRouting',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/aiGatewayDynamicRouting:AiGatewayDynamicRouting',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    deployment = registerOutput<AiGatewayDynamicRoutingDeployment>('deployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayDynamicRoutingDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    elements = registerOutput<List<AiGatewayDynamicRoutingElement>>('elements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiGatewayDynamicRoutingElement>(guardedValue, (value) => AiGatewayDynamicRoutingElement.fromMap((value as Map).cast<String, dynamic>())); });
+    deployment = registerOutput<AiGatewayDynamicRoutingDeployment>(
+      'deployment',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiGatewayDynamicRoutingDeployment.fromMap,
+      ),
+    );
+    elements = registerOutput<List<AiGatewayDynamicRoutingElement>>(
+      'elements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiGatewayDynamicRoutingElement.fromMap,
+        ),
+      ),
+    );
     gatewayId = registerOutput<String>('gatewayId');
     modifiedAt = registerOutput<String>('modifiedAt');
     this.name = registerOutput<String>('name');
-    route = registerOutput<AiGatewayDynamicRoutingRoute>('route', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayDynamicRoutingRoute.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    route = registerOutput<AiGatewayDynamicRoutingRoute>(
+      'route',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiGatewayDynamicRoutingRoute.fromMap,
+      ),
+    );
     success = registerOutput<bool>('success');
-    version = registerOutput<AiGatewayDynamicRoutingVersion>('version', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayDynamicRoutingVersion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    version = registerOutput<AiGatewayDynamicRoutingVersion>(
+      'version',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiGatewayDynamicRoutingVersion.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [AiGatewayDynamicRouting] resource.
@@ -296,13 +351,40 @@ class AiGatewayDynamicRouting extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     createdAt = registerOutput<String>('createdAt');
-    deployment = registerOutput<AiGatewayDynamicRoutingDeployment>('deployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayDynamicRoutingDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    elements = registerOutput<List<AiGatewayDynamicRoutingElement>>('elements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AiGatewayDynamicRoutingElement>(guardedValue, (value) => AiGatewayDynamicRoutingElement.fromMap((value as Map).cast<String, dynamic>())); });
+    deployment = registerOutput<AiGatewayDynamicRoutingDeployment>(
+      'deployment',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiGatewayDynamicRoutingDeployment.fromMap,
+      ),
+    );
+    elements = registerOutput<List<AiGatewayDynamicRoutingElement>>(
+      'elements',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AiGatewayDynamicRoutingElement.fromMap,
+        ),
+      ),
+    );
     gatewayId = registerOutput<String>('gatewayId');
     modifiedAt = registerOutput<String>('modifiedAt');
-    this.name = registerOutput<String>('name');
-    route = registerOutput<AiGatewayDynamicRoutingRoute>('route', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayDynamicRoutingRoute.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    route = registerOutput<AiGatewayDynamicRoutingRoute>(
+      'route',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiGatewayDynamicRoutingRoute.fromMap,
+      ),
+    );
     success = registerOutput<bool>('success');
-    version = registerOutput<AiGatewayDynamicRoutingVersion>('version', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiGatewayDynamicRoutingVersion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    version = registerOutput<AiGatewayDynamicRoutingVersion>(
+      'version',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiGatewayDynamicRoutingVersion.fromMap,
+      ),
+    );
   }
 }

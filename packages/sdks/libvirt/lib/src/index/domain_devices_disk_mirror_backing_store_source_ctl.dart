@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskMirrorBackingStoreSourceCtl {
-  final pulumi.Input<String> dev;
-
-  /// Creates a new [DomainDevicesDiskMirrorBackingStoreSourceCtl].
-  /// [dev] Required.
-  const DomainDevicesDiskMirrorBackingStoreSourceCtl({
-    required this.dev,
-  });
-
+class const DomainDevicesDiskMirrorBackingStoreSourceCtl({
+  required final pulumi.Input<String> dev,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dev': dev,
-    };
+    return <String, dynamic>{'dev': dev};
   }
 
-  factory DomainDevicesDiskMirrorBackingStoreSourceCtl.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskMirrorBackingStoreSourceCtl(
-      dev: pulumi.Input.fromValue(map['dev'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(dev: pulumi.decodeInput(map['dev'], pulumi.decodeString));
   }
 }

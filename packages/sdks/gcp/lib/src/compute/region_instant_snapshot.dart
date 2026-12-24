@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'region_instant_snapshot_args.dart';
 import 'region_instant_snapshot_params.dart';
 import 'region_instant_snapshot_resource_status.dart';
@@ -241,8 +242,10 @@ import 'region_instant_snapshot_state.dart';
 class RegionInstantSnapshot extends pulumi.CustomResource {
   /// The architecture of the instant snapshot.
   late final pulumi.Output<String> architecture;
+
   /// Creation timestamp in RFC3339 text format.
   late final pulumi.Output<String> creationTimestamp;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -250,19 +253,25 @@ class RegionInstantSnapshot extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource.
   late final pulumi.Output<String?> description;
+
   /// Size of the snapshot, specified in GB.
   late final pulumi.Output<int> diskSizeGb;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The fingerprint used for optimistic locking of this resource. Used
   /// internally during updates.
   late final pulumi.Output<String> labelFingerprint;
+
   /// Labels to apply to this InstantSnapshot.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Name of the resource; provided by the client when the resource is
   /// created. The name must be 1-63 characters long, and comply with
   /// RFC1035. Specifically, the name must be 1-63 characters long and match
@@ -271,30 +280,42 @@ class RegionInstantSnapshot extends pulumi.CustomResource {
   /// characters must be a dash, lowercase letter, or digit, except the last
   /// character, which cannot be a dash.
   late final pulumi.Output<String> name;
+
   /// Additional params passed with the request, but not persisted as part of resource payload
   /// Structure is documented below.
   late final pulumi.Output<RegionInstantSnapshotParams?> params;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// A reference to the region where the disk is located.
   late final pulumi.Output<String> region;
+
   /// Resource status for the instant snapshot.
   /// Structure is documented below.
-  late final pulumi.Output<List<RegionInstantSnapshotResourceStatus>> resourceStatuses;
+  late final pulumi.Output<List<RegionInstantSnapshotResourceStatus>>
+  resourceStatuses;
+
   /// The URI of the created resource.
   late final pulumi.Output<String> selfLink;
+
   /// The source disk used to create this instant snapshot. You can provide this as a partial or full URL to the resource.
   late final pulumi.Output<String> sourceDisk;
+
   /// The ID value of the disk used to create this InstantSnapshot.
   late final pulumi.Output<String> sourceDiskId;
+
   /// URL of the source instant snapshot group.
   late final pulumi.Output<String> sourceInstantSnapshotGroup;
+
   /// The unique ID of the source instant snapshot group.
   late final pulumi.Output<String> sourceInstantSnapshotGroupId;
+
   /// The status of the instant snapshot.
   late final pulumi.Output<String> status;
 
@@ -307,31 +328,69 @@ class RegionInstantSnapshot extends pulumi.CustomResource {
     RegionInstantSnapshotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionInstantSnapshot:RegionInstantSnapshot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:compute/regionInstantSnapshot:RegionInstantSnapshot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     architecture = registerOutput<String>('architecture');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     diskSizeGb = registerOutput<int>('diskSizeGb');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    params = registerOutput<RegionInstantSnapshotParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionInstantSnapshotParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<RegionInstantSnapshotParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegionInstantSnapshotParams.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
-    resourceStatuses = registerOutput<List<RegionInstantSnapshotResourceStatus>>('resourceStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionInstantSnapshotResourceStatus>(guardedValue, (value) => RegionInstantSnapshotResourceStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceStatuses =
+        registerOutput<List<RegionInstantSnapshotResourceStatus>>(
+          'resourceStatuses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RegionInstantSnapshotResourceStatus.fromMap,
+            ),
+          ),
+        );
     selfLink = registerOutput<String>('selfLink');
     sourceDisk = registerOutput<String>('sourceDisk');
     sourceDiskId = registerOutput<String>('sourceDiskId');
-    sourceInstantSnapshotGroup = registerOutput<String>('sourceInstantSnapshotGroup');
-    sourceInstantSnapshotGroupId = registerOutput<String>('sourceInstantSnapshotGroupId');
+    sourceInstantSnapshotGroup = registerOutput<String>(
+      'sourceInstantSnapshotGroup',
+    );
+    sourceInstantSnapshotGroupId = registerOutput<String>(
+      'sourceInstantSnapshotGroupId',
+    );
     status = registerOutput<String>('status');
   }
 
@@ -354,30 +413,68 @@ class RegionInstantSnapshot extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/regionInstantSnapshot:RegionInstantSnapshot',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:compute/regionInstantSnapshot:RegionInstantSnapshot',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     architecture = registerOutput<String>('architecture');
     creationTimestamp = registerOutput<String>('creationTimestamp');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     diskSizeGb = registerOutput<int>('diskSizeGb');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    params = registerOutput<RegionInstantSnapshotParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionInstantSnapshotParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    params = registerOutput<RegionInstantSnapshotParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegionInstantSnapshotParams.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
-    resourceStatuses = registerOutput<List<RegionInstantSnapshotResourceStatus>>('resourceStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionInstantSnapshotResourceStatus>(guardedValue, (value) => RegionInstantSnapshotResourceStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceStatuses =
+        registerOutput<List<RegionInstantSnapshotResourceStatus>>(
+          'resourceStatuses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RegionInstantSnapshotResourceStatus.fromMap,
+            ),
+          ),
+        );
     selfLink = registerOutput<String>('selfLink');
     sourceDisk = registerOutput<String>('sourceDisk');
     sourceDiskId = registerOutput<String>('sourceDiskId');
-    sourceInstantSnapshotGroup = registerOutput<String>('sourceInstantSnapshotGroup');
-    sourceInstantSnapshotGroupId = registerOutput<String>('sourceInstantSnapshotGroupId');
+    sourceInstantSnapshotGroup = registerOutput<String>(
+      'sourceInstantSnapshotGroup',
+    );
+    sourceInstantSnapshotGroupId = registerOutput<String>(
+      'sourceInstantSnapshotGroupId',
+    );
     status = registerOutput<String>('status');
   }
 
@@ -388,7 +485,7 @@ class RegionInstantSnapshot extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     architecture = registerOutput<String>('architecture');
@@ -396,20 +493,58 @@ class RegionInstantSnapshot extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     diskSizeGb = registerOutput<int>('diskSizeGb');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     labelFingerprint = registerOutput<String>('labelFingerprint');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
-    params = registerOutput<RegionInstantSnapshotParams?>('params', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegionInstantSnapshotParams.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    params = registerOutput<RegionInstantSnapshotParams?>(
+      'params',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegionInstantSnapshotParams.fromMap),
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
-    resourceStatuses = registerOutput<List<RegionInstantSnapshotResourceStatus>>('resourceStatuses', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegionInstantSnapshotResourceStatus>(guardedValue, (value) => RegionInstantSnapshotResourceStatus.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceStatuses =
+        registerOutput<List<RegionInstantSnapshotResourceStatus>>(
+          'resourceStatuses',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              RegionInstantSnapshotResourceStatus.fromMap,
+            ),
+          ),
+        );
     selfLink = registerOutput<String>('selfLink');
     sourceDisk = registerOutput<String>('sourceDisk');
     sourceDiskId = registerOutput<String>('sourceDiskId');
-    sourceInstantSnapshotGroup = registerOutput<String>('sourceInstantSnapshotGroup');
-    sourceInstantSnapshotGroupId = registerOutput<String>('sourceInstantSnapshotGroupId');
+    sourceInstantSnapshotGroup = registerOutput<String>(
+      'sourceInstantSnapshotGroup',
+    );
+    sourceInstantSnapshotGroupId = registerOutput<String>(
+      'sourceInstantSnapshotGroupId',
+    );
     status = registerOutput<String>('status');
   }
 }

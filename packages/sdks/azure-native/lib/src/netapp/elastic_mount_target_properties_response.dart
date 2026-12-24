@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains all the information needed to mount an elastic volume
-class ElasticMountTargetPropertiesResponse {
+class const ElasticMountTargetPropertiesResponse({
   /// The mount target's IPv4 address, used to mount the volume
-  final pulumi.Input<String> ipAddress;
+  required final pulumi.Input<String> ipAddress,
+
   /// The SMB server's Fully Qualified Domain Name, FQDN
-  final pulumi.Input<String> smbServerFqdn;
-
-  /// Creates a new [ElasticMountTargetPropertiesResponse].
-  /// [ipAddress] The mount target's IPv4 address, used to mount the volume
-  /// [smbServerFqdn] The SMB server's Fully Qualified Domain Name, FQDN
-  const ElasticMountTargetPropertiesResponse({
-    required this.ipAddress,
-    required this.smbServerFqdn,
-  });
-
+  required final pulumi.Input<String> smbServerFqdn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipAddress': ipAddress,
@@ -24,10 +17,13 @@ class ElasticMountTargetPropertiesResponse {
     };
   }
 
-  factory ElasticMountTargetPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return ElasticMountTargetPropertiesResponse(
-      ipAddress: pulumi.Input.fromValue(map['ipAddress'] as String),
-      smbServerFqdn: pulumi.Input.fromValue(map['smbServerFqdn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddress: pulumi.decodeInput(map['ipAddress'], pulumi.decodeString),
+      smbServerFqdn: pulumi.decodeInput(
+        map['smbServerFqdn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,40 +3,28 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering UserLoginProfile resources.
-class UserLoginProfileState {
+class const UserLoginProfileState({
   /// The encrypted password, base64 encoded. Only available if password was handled on resource creation, not import.
-  final pulumi.Input<String?>? encryptedPassword;
+  final pulumi.Input<String?>? encryptedPassword,
+
   /// The fingerprint of the PGP key used to encrypt the password. Only available if password was handled on this provider resource creation, not import.
-  final pulumi.Input<String?>? keyFingerprint;
+  final pulumi.Input<String?>? keyFingerprint,
+
   /// The plain text password, only available when `pgpKey` is not provided.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// The length of the generated password on resource creation. Only applies on resource creation. Drift detection is not possible with this argument. Default value is `20`.
-  final pulumi.Input<int?>? passwordLength;
+  final pulumi.Input<int?>? passwordLength,
+
   /// Whether the user should be forced to reset the generated password on resource creation. Only applies on resource creation.
-  final pulumi.Input<bool?>? passwordResetRequired;
+  final pulumi.Input<bool?>? passwordResetRequired,
+
   /// Either a base-64 encoded PGP public key, or a keybase username in the form `keybase:username`. Only applies on resource creation. Drift detection is not possible with this argument.
-  final pulumi.Input<String?>? pgpKey;
+  final pulumi.Input<String?>? pgpKey,
+
   /// The IAM user's name.
-  final pulumi.Input<String?>? user;
-
-  /// Creates a new [UserLoginProfileState].
-  /// [encryptedPassword] The encrypted password, base64 encoded. Only available if password was handled on resource creation, not import.
-  /// [keyFingerprint] The fingerprint of the PGP key used to encrypt the password. Only available if password was handled on this provider resource creation, not import.
-  /// [password] The plain text password, only available when `pgpKey` is not provided.
-  /// [passwordLength] The length of the generated password on resource creation. Only applies on resource creation. Drift detection is not possible with this argument. Default value is `20`.
-  /// [passwordResetRequired] Whether the user should be forced to reset the generated password on resource creation. Only applies on resource creation.
-  /// [pgpKey] Either a base-64 encoded PGP public key, or a keybase username in the form `keybase:username`. Only applies on resource creation. Drift detection is not possible with this argument.
-  /// [user] The IAM user's name.
-  const UserLoginProfileState({
-    this.encryptedPassword,
-    this.keyFingerprint,
-    this.password,
-    this.passwordLength,
-    this.passwordResetRequired,
-    this.pgpKey,
-    this.user,
-  });
-
+  final pulumi.Input<String?>? user,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encryptedPassword': ?encryptedPassword,
@@ -49,15 +37,30 @@ class UserLoginProfileState {
     };
   }
 
-  factory UserLoginProfileState.fromMap(Map<String, dynamic> map) {
-    return UserLoginProfileState(
-      encryptedPassword: (() { final guardedValue = map['encryptedPassword']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyFingerprint: (() { final guardedValue = map['keyFingerprint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      passwordLength: (() { final guardedValue = map['passwordLength']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      passwordResetRequired: (() { final guardedValue = map['passwordResetRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      pgpKey: (() { final guardedValue = map['pgpKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      user: (() { final guardedValue = map['user']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encryptedPassword: pulumi.decodeOptionalInput(
+        map['encryptedPassword'],
+        pulumi.decodeString,
+      ),
+      keyFingerprint: pulumi.decodeOptionalInput(
+        map['keyFingerprint'],
+        pulumi.decodeString,
+      ),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      passwordLength: pulumi.decodeOptionalInput(
+        map['passwordLength'],
+        pulumi.decodeInt,
+      ),
+      passwordResetRequired: pulumi.decodeOptionalInput(
+        map['passwordResetRequired'],
+        pulumi.decodeBool,
+      ),
+      pgpKey: pulumi.decodeOptionalInput(map['pgpKey'], pulumi.decodeString),
+      user: pulumi.decodeOptionalInput(map['user'], pulumi.decodeString),
     );
   }
 }

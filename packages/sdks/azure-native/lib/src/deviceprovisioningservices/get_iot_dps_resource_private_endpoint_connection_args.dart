@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIotDpsResourcePrivateEndpointConnection.
 /// {@endtemplate}
 /// {@macro pulumi_deviceprovisioningservices_get_iot_dps_resource_private_endpoint_connection_args_doc}
-class GetIotDpsResourcePrivateEndpointConnectionArgs {
+class const GetIotDpsResourcePrivateEndpointConnectionArgs({
   /// The name of the private endpoint connection
-  final pulumi.Input<String> privateEndpointConnectionName;
+  required final pulumi.Input<String> privateEndpointConnectionName,
+
   /// The name of the resource group that contains the provisioning service.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the provisioning service.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetIotDpsResourcePrivateEndpointConnectionArgs].
-  /// [privateEndpointConnectionName] The name of the private endpoint connection
-  /// [resourceGroupName] The name of the resource group that contains the provisioning service.
-  /// [resourceName] The name of the provisioning service.
-  const GetIotDpsResourcePrivateEndpointConnectionArgs({
-    required this.privateEndpointConnectionName,
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateEndpointConnectionName': privateEndpointConnectionName,
@@ -32,11 +24,20 @@ class GetIotDpsResourcePrivateEndpointConnectionArgs {
     };
   }
 
-  factory GetIotDpsResourcePrivateEndpointConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return GetIotDpsResourcePrivateEndpointConnectionArgs(
-      privateEndpointConnectionName: pulumi.Input.fromValue(map['privateEndpointConnectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateEndpointConnectionName: pulumi.decodeInput(
+        map['privateEndpointConnectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

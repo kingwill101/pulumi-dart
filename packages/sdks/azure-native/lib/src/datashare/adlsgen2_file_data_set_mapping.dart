@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'adlsgen2_file_data_set_mapping_args.dart';
 import 'system_data_response.dart';
 
@@ -775,31 +776,44 @@ import 'system_data_response.dart';
 class ADLSGen2FileDataSetMapping extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The id of the source data set.
   late final pulumi.Output<String> dataSetId;
+
   /// Gets the status of the data set mapping.
   late final pulumi.Output<String> dataSetMappingStatus;
+
   /// File path within the file system.
   late final pulumi.Output<String> filePath;
+
   /// File system to which the file belongs.
   late final pulumi.Output<String> fileSystem;
+
   /// Kind of data set mapping.
   /// Expected value is 'AdlsGen2File'.
   late final pulumi.Output<String> kind;
+
   /// Name of the azure resource
   late final pulumi.Output<String> name;
+
   /// Type of output file
   late final pulumi.Output<String?> outputType;
+
   /// Provisioning state of the data set mapping.
   late final pulumi.Output<String> provisioningState;
+
   /// Resource group of storage account.
   late final pulumi.Output<String> resourceGroup;
+
   /// Storage account name of the source data set.
   late final pulumi.Output<String> storageAccountName;
+
   /// Subscription id of storage account.
   late final pulumi.Output<String> subscriptionId;
+
   /// System Data of the Azure resource.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Type of the azure resource
   late final pulumi.Output<String> type;
 
@@ -812,11 +826,11 @@ class ADLSGen2FileDataSetMapping extends pulumi.CustomResource {
     ADLSGen2FileDataSetMappingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:datashare:ADLSGen2FileDataSetMapping',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:datashare:ADLSGen2FileDataSetMapping',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     dataSetId = registerOutput<String>('dataSetId');
     dataSetMappingStatus = registerOutput<String>('dataSetMappingStatus');
@@ -829,7 +843,11 @@ class ADLSGen2FileDataSetMapping extends pulumi.CustomResource {
     resourceGroup = registerOutput<String>('resourceGroup');
     storageAccountName = registerOutput<String>('storageAccountName');
     subscriptionId = registerOutput<String>('subscriptionId');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -848,13 +866,17 @@ class ADLSGen2FileDataSetMapping extends pulumi.CustomResource {
     filePath = registerOutput<String>('filePath');
     fileSystem = registerOutput<String>('fileSystem');
     kind = registerOutput<String>('kind');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     outputType = registerOutput<String?>('outputType');
     provisioningState = registerOutput<String>('provisioningState');
     resourceGroup = registerOutput<String>('resourceGroup');
     storageAccountName = registerOutput<String>('storageAccountName');
     subscriptionId = registerOutput<String>('subscriptionId');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

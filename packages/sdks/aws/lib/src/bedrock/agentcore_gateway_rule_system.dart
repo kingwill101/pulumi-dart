@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreGatewayRuleSystem {
+class const AgentcoreGatewayRuleSystem({
   /// Name of the system that manages the rule.
-  final pulumi.Input<String> managedBy;
-
-  /// Creates a new [AgentcoreGatewayRuleSystem].
-  /// [managedBy] Name of the system that manages the rule.
-  const AgentcoreGatewayRuleSystem({
-    required this.managedBy,
-  });
-
+  required final pulumi.Input<String> managedBy,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'managedBy': managedBy,
-    };
+    return <String, dynamic>{'managedBy': managedBy};
   }
 
-  factory AgentcoreGatewayRuleSystem.fromMap(Map<String, dynamic> map) {
-    return AgentcoreGatewayRuleSystem(
-      managedBy: pulumi.Input.fromValue(map['managedBy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedBy: pulumi.decodeInput(map['managedBy'], pulumi.decodeString),
     );
   }
 }

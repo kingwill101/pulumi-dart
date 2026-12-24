@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SqlTrigger.
 /// {@endtemplate}
 /// {@macro pulumi_cosmosdb_sql_trigger_sql_trigger_args_doc}
-class SqlTriggerArgs {
+class const SqlTriggerArgs({
   /// Body of the Trigger.
-  final pulumi.Input<String> body;
+  required final pulumi.Input<String> body,
+
   /// The id of the Cosmos DB SQL Container to create the SQL Trigger within. Changing this forces a new SQL Trigger to be created.
-  final pulumi.Input<String> containerId;
+  required final pulumi.Input<String> containerId,
+
   /// The name which should be used for this SQL Trigger. Changing this forces a new SQL Trigger to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The operation the trigger is associated with. Possible values are `All`, `Create`, `Update`, `Delete` and `Replace`.
-  final pulumi.Input<String> operation;
+  required final pulumi.Input<String> operation,
+
   /// Type of the Trigger. Possible values are `Pre` and `Post`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [SqlTriggerArgs].
-  /// [body] Body of the Trigger.
-  /// [containerId] The id of the Cosmos DB SQL Container to create the SQL Trigger within. Changing this forces a new SQL Trigger to be created.
-  /// [name] The name which should be used for this SQL Trigger. Changing this forces a new SQL Trigger to be created.
-  /// [operation] The operation the trigger is associated with. Possible values are `All`, `Create`, `Update`, `Delete` and `Replace`.
-  /// [type] Type of the Trigger. Possible values are `Pre` and `Post`.
-  const SqlTriggerArgs({
-    required this.body,
-    required this.containerId,
-    this.name,
-    required this.operation,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'body': body,
@@ -42,13 +32,13 @@ class SqlTriggerArgs {
     };
   }
 
-  factory SqlTriggerArgs.fromMap(Map<String, dynamic> map) {
-    return SqlTriggerArgs(
-      body: pulumi.Input.fromValue(map['body'] as String),
-      containerId: pulumi.Input.fromValue(map['containerId'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operation: pulumi.Input.fromValue(map['operation'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      body: pulumi.decodeInput(map['body'], pulumi.decodeString),
+      containerId: pulumi.decodeInput(map['containerId'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      operation: pulumi.decodeInput(map['operation'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

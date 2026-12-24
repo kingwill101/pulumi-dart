@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tunnel_virtual_network_args.dart';
 import 'tunnel_virtual_network_state.dart';
 
@@ -150,16 +151,22 @@ import 'tunnel_virtual_network_state.dart';
 class TunnelVirtualNetwork extends pulumi.CustomResource {
   /// Cloudflare account ID
   late final pulumi.Output<String> accountId;
+
   /// Optional remark describing the virtual network.
   late final pulumi.Output<String> comment;
+
   /// Timestamp of when the resource was created.
   late final pulumi.Output<String> createdAt;
+
   /// Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
   late final pulumi.Output<String> deletedAt;
+
   /// If `true`, this virtual network is the default for the account.
   late final pulumi.Output<bool?> isDefault;
+
   /// If `true`, this virtual network is the default for the account.
   late final pulumi.Output<bool> isDefaultNetwork;
+
   /// A user-friendly name for the virtual network.
   late final pulumi.Output<String> name;
 
@@ -172,11 +179,11 @@ class TunnelVirtualNetwork extends pulumi.CustomResource {
     TunnelVirtualNetworkArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/tunnelVirtualNetwork:TunnelVirtualNetwork',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/tunnelVirtualNetwork:TunnelVirtualNetwork',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     comment = registerOutput<String>('comment');
     createdAt = registerOutput<String>('createdAt');
@@ -205,11 +212,11 @@ class TunnelVirtualNetwork extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/tunnelVirtualNetwork:TunnelVirtualNetwork',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/tunnelVirtualNetwork:TunnelVirtualNetwork',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     comment = registerOutput<String>('comment');
     createdAt = registerOutput<String>('createdAt');
@@ -234,6 +241,6 @@ class TunnelVirtualNetwork extends pulumi.CustomResource {
     deletedAt = registerOutput<String>('deletedAt');
     isDefault = registerOutput<bool?>('isDefault');
     isDefaultNetwork = registerOutput<bool>('isDefaultNetwork');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

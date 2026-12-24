@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The workflow parameters.
-class WorkflowParameterResponse {
+class const WorkflowParameterResponse({
   /// The description.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The metadata.
-  final pulumi.Input<dynamic>? metadata;
+  final pulumi.Input<dynamic>? metadata,
+
   /// The type.
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// The value.
-  final pulumi.Input<dynamic>? value;
-
-  /// Creates a new [WorkflowParameterResponse].
-  /// [description] The description.
-  /// [metadata] The metadata.
-  /// [type] The type.
-  /// [value] The value.
-  const WorkflowParameterResponse({
-    this.description,
-    this.metadata,
-    this.type,
-    this.value,
-  });
-
+  final pulumi.Input<dynamic>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -34,12 +25,15 @@ class WorkflowParameterResponse {
     };
   }
 
-  factory WorkflowParameterResponse.fromMap(Map<String, dynamic> map) {
-    return WorkflowParameterResponse(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      metadata: pulumi.decodeOptionalInput(map['metadata'], (value) => value),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], (value) => value),
     );
   }
 }

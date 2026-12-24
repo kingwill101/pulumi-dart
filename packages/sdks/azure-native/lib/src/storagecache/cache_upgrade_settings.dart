@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Cache Upgrade Settings.
-class CacheUpgradeSettings {
+class const CacheUpgradeSettings({
   /// When upgradeScheduleEnabled is true, this field holds the user-chosen upgrade time. At the user-chosen time, the firmware update will automatically be installed on the cache.
-  final pulumi.Input<String?>? scheduledTime;
+  final pulumi.Input<String?>? scheduledTime,
+
   /// True if the user chooses to select an installation time between now and firmwareUpdateDeadline. Else the firmware will automatically be installed after firmwareUpdateDeadline if not triggered earlier via the upgrade operation.
-  final pulumi.Input<bool?>? upgradeScheduleEnabled;
-
-  /// Creates a new [CacheUpgradeSettings].
-  /// [scheduledTime] When upgradeScheduleEnabled is true, this field holds the user-chosen upgrade time. At the user-chosen time, the firmware update will automatically be installed on the cache.
-  /// [upgradeScheduleEnabled] True if the user chooses to select an installation time between now and firmwareUpdateDeadline. Else the firmware will automatically be installed after firmwareUpdateDeadline if not triggered earlier via the upgrade operation.
-  const CacheUpgradeSettings({
-    this.scheduledTime,
-    this.upgradeScheduleEnabled,
-  });
-
+  final pulumi.Input<bool?>? upgradeScheduleEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'scheduledTime': ?scheduledTime,
@@ -24,10 +17,16 @@ class CacheUpgradeSettings {
     };
   }
 
-  factory CacheUpgradeSettings.fromMap(Map<String, dynamic> map) {
-    return CacheUpgradeSettings(
-      scheduledTime: (() { final guardedValue = map['scheduledTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      upgradeScheduleEnabled: (() { final guardedValue = map['upgradeScheduleEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      scheduledTime: pulumi.decodeOptionalInput(
+        map['scheduledTime'],
+        pulumi.decodeString,
+      ),
+      upgradeScheduleEnabled: pulumi.decodeOptionalInput(
+        map['upgradeScheduleEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

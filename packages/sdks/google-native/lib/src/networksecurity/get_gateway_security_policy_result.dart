@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getGatewaySecurityPolicy.
-class GetGatewaySecurityPolicyResult {
+class const GetGatewaySecurityPolicyResult({
   /// The timestamp when the resource was created.
-  final String? createTime;
+  final String? createTime,
+
   /// Optional. Free-text description of the resource.
-  final String? description;
+  final String? description,
+
   /// Name of the resource. Name is of the form projects/{project}/locations/{location}/gatewaySecurityPolicies/{gateway_security_policy} gateway_security_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$).
-  final String? name;
+  final String? name,
+
   /// Optional. Name of a TLS Inspection Policy resource that defines how TLS inspection will be performed for any rule(s) which enables it.
-  final String? tlsInspectionPolicy;
+  final String? tlsInspectionPolicy,
+
   /// The timestamp when the resource was updated.
-  final String? updateTime;
-
-  /// Creates a new [GetGatewaySecurityPolicyResult].
-  /// [createTime] The timestamp when the resource was created.
-  /// [description] Optional. Free-text description of the resource.
-  /// [name] Name of the resource. Name is of the form projects/{project}/locations/{location}/gatewaySecurityPolicies/{gateway_security_policy} gateway_security_policy should match the pattern:(^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$).
-  /// [tlsInspectionPolicy] Optional. Name of a TLS Inspection Policy resource that defines how TLS inspection will be performed for any rule(s) which enables it.
-  /// [updateTime] The timestamp when the resource was updated.
-  const GetGatewaySecurityPolicyResult({
-    this.createTime,
-    this.description,
-    this.name,
-    this.tlsInspectionPolicy,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -38,13 +29,19 @@ class GetGatewaySecurityPolicyResult {
     };
   }
 
-  factory GetGatewaySecurityPolicyResult.fromMap(Map<String, dynamic> map) {
-    return GetGatewaySecurityPolicyResult(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tlsInspectionPolicy: (() { final guardedValue = map['tlsInspectionPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      tlsInspectionPolicy: pulumi.decodeOptional(
+        map['tlsInspectionPolicy'],
+        pulumi.decodeString,
+      ),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

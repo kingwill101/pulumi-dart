@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSession.
 /// {@endtemplate}
 /// {@macro pulumi_dataproc_v1_get_session_args_doc}
-class GetSessionArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> sessionId;
-
-  /// Creates a new [GetSessionArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [sessionId] Required.
-  const GetSessionArgs({
-    required this.location,
-    this.project,
-    required this.sessionId,
-  });
-
+class const GetSessionArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> sessionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,11 @@ class GetSessionArgs {
     };
   }
 
-  factory GetSessionArgs.fromMap(Map<String, dynamic> map) {
-    return GetSessionArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sessionId: pulumi.Input.fromValue(map['sessionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      sessionId: pulumi.decodeInput(map['sessionId'], pulumi.decodeString),
     );
   }
 }

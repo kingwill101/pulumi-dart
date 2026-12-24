@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_entity_args.dart';
 import 'get_entity_result.dart';
 import 'get_hierarchy_setting_args.dart';
@@ -36,11 +37,13 @@ pulumi.Output<GetEntityResult> getEntityOutput(
   GetEntityArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:management:getEntity',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEntityResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:management:getEntity',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEntityResult.fromMap);
 }
 
 /// Gets the hierarchy settings defined at the Management Group level. Settings can only be set on the root Management Group of the hierarchy.
@@ -67,11 +70,13 @@ pulumi.Output<GetHierarchySettingResult> getHierarchySettingOutput(
   GetHierarchySettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:management:getHierarchySetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHierarchySettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:management:getHierarchySetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHierarchySettingResult.fromMap);
 }
 
 /// Get the details of the management group.
@@ -98,11 +103,13 @@ pulumi.Output<GetManagementGroupResult> getManagementGroupOutput(
   GetManagementGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:management:getManagementGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagementGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:management:getManagementGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagementGroupResult.fromMap);
 }
 
 /// Retrieves details about given subscription which is associated with the management group.
@@ -125,15 +132,18 @@ Future<GetManagementGroupSubscriptionResult> getManagementGroupSubscription(
   return GetManagementGroupSubscriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetManagementGroupSubscriptionResult> getManagementGroupSubscriptionOutput(
+pulumi.Output<GetManagementGroupSubscriptionResult>
+getManagementGroupSubscriptionOutput(
   GetManagementGroupSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:management:getManagementGroupSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagementGroupSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:management:getManagementGroupSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagementGroupSubscriptionResult.fromMap);
 }
 
 /// Get the details of the serviceGroup
@@ -158,11 +168,13 @@ pulumi.Output<GetServiceGroupResult> getServiceGroupOutput(
   GetServiceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:management:getServiceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:management:getServiceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceGroupResult.fromMap);
 }
 
 /// Get the details of the serviceGroup's ancestors
@@ -187,9 +199,11 @@ pulumi.Output<ListServiceGroupAncestorsResult> listServiceGroupAncestorsOutput(
   ListServiceGroupAncestorsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:management:listServiceGroupAncestors',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListServiceGroupAncestorsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:management:listServiceGroupAncestors',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListServiceGroupAncestorsResult.fromMap);
 }

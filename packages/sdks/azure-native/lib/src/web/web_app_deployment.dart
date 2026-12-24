@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 import 'web_app_deployment_args.dart';
 
@@ -17,30 +18,43 @@ import 'web_app_deployment_args.dart';
 class WebAppDeployment extends pulumi.CustomResource {
   /// True if deployment is currently active, false if completed and null if not started.
   late final pulumi.Output<bool?> active;
+
   /// Who authored the deployment.
   late final pulumi.Output<String?> author;
+
   /// Author email.
   late final pulumi.Output<String?> authorEmail;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Who performed the deployment.
   late final pulumi.Output<String?> deployer;
+
   /// Details on deployment.
   late final pulumi.Output<String?> details;
+
   /// End time.
   late final pulumi.Output<String?> endTime;
+
   /// Kind of resource.
   late final pulumi.Output<String?> kind;
+
   /// Details about deployment status.
   late final pulumi.Output<String?> message;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Start time.
   late final pulumi.Output<String?> startTime;
+
   /// Deployment status.
   late final pulumi.Output<int?> status;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -53,11 +67,11 @@ class WebAppDeployment extends pulumi.CustomResource {
     WebAppDeploymentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:web:WebAppDeployment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:web:WebAppDeployment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     active = registerOutput<bool?>('active');
     author = registerOutput<String?>('author');
     authorEmail = registerOutput<String?>('authorEmail');
@@ -70,7 +84,11 @@ class WebAppDeployment extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     startTime = registerOutput<String?>('startTime');
     status = registerOutput<int?>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -92,10 +110,14 @@ class WebAppDeployment extends pulumi.CustomResource {
     endTime = registerOutput<String?>('endTime');
     kind = registerOutput<String?>('kind');
     message = registerOutput<String?>('message');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     startTime = registerOutput<String?>('startTime');
     status = registerOutput<int?>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

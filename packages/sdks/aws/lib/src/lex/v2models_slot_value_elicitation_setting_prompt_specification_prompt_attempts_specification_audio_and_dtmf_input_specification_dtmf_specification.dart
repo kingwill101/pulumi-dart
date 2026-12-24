@@ -2,24 +2,12 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class V2modelsSlotValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationDtmfSpecification {
-  final pulumi.Input<String> deletionCharacter;
-  final pulumi.Input<String> endCharacter;
-  final pulumi.Input<int> endTimeoutMs;
-  final pulumi.Input<int> maxLength;
-
-  /// Creates a new [V2modelsSlotValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationDtmfSpecification].
-  /// [deletionCharacter] Required.
-  /// [endCharacter] Required.
-  /// [endTimeoutMs] Required.
-  /// [maxLength] Required.
-  const V2modelsSlotValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationDtmfSpecification({
-    required this.deletionCharacter,
-    required this.endCharacter,
-    required this.endTimeoutMs,
-    required this.maxLength,
-  });
-
+class const V2modelsSlotValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationDtmfSpecification({
+  required final pulumi.Input<String> deletionCharacter,
+  required final pulumi.Input<String> endCharacter,
+  required final pulumi.Input<int> endTimeoutMs,
+  required final pulumi.Input<int> maxLength,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deletionCharacter': deletionCharacter,
@@ -29,12 +17,18 @@ class V2modelsSlotValueElicitationSettingPromptSpecificationPromptAttemptsSpecif
     };
   }
 
-  factory V2modelsSlotValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationDtmfSpecification.fromMap(Map<String, dynamic> map) {
-    return V2modelsSlotValueElicitationSettingPromptSpecificationPromptAttemptsSpecificationAudioAndDtmfInputSpecificationDtmfSpecification(
-      deletionCharacter: pulumi.Input.fromValue(map['deletionCharacter'] as String),
-      endCharacter: pulumi.Input.fromValue(map['endCharacter'] as String),
-      endTimeoutMs: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['endTimeoutMs'])),
-      maxLength: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maxLength'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deletionCharacter: pulumi.decodeInput(
+        map['deletionCharacter'],
+        pulumi.decodeString,
+      ),
+      endCharacter: pulumi.decodeInput(
+        map['endCharacter'],
+        pulumi.decodeString,
+      ),
+      endTimeoutMs: pulumi.decodeInput(map['endTimeoutMs'], pulumi.decodeInt),
+      maxLength: pulumi.decodeInput(map['maxLength'], pulumi.decodeInt),
     );
   }
 }

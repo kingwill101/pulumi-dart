@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getExperiment.
 /// {@endtemplate}
 /// {@macro pulumi_dialogflow_v3_get_experiment_args_doc}
-class GetExperimentArgs {
-  final pulumi.Input<String> agentId;
-  final pulumi.Input<String> environmentId;
-  final pulumi.Input<String> experimentId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetExperimentArgs].
-  /// [agentId] Required.
-  /// [environmentId] Required.
-  /// [experimentId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetExperimentArgs({
-    required this.agentId,
-    required this.environmentId,
-    required this.experimentId,
-    required this.location,
-    this.project,
-  });
-
+class const GetExperimentArgs({
+  required final pulumi.Input<String> agentId,
+  required final pulumi.Input<String> environmentId,
+  required final pulumi.Input<String> experimentId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentId': agentId,
@@ -37,13 +23,19 @@ class GetExperimentArgs {
     };
   }
 
-  factory GetExperimentArgs.fromMap(Map<String, dynamic> map) {
-    return GetExperimentArgs(
-      agentId: pulumi.Input.fromValue(map['agentId'] as String),
-      environmentId: pulumi.Input.fromValue(map['environmentId'] as String),
-      experimentId: pulumi.Input.fromValue(map['experimentId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentId: pulumi.decodeInput(map['agentId'], pulumi.decodeString),
+      environmentId: pulumi.decodeInput(
+        map['environmentId'],
+        pulumi.decodeString,
+      ),
+      experimentId: pulumi.decodeInput(
+        map['experimentId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

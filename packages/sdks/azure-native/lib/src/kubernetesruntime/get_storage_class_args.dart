@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStorageClass.
 /// {@endtemplate}
 /// {@macro pulumi_kubernetesruntime_get_storage_class_args_doc}
-class GetStorageClassArgs {
+class const GetStorageClassArgs({
   /// The fully qualified Azure Resource manager identifier of the resource.
-  final pulumi.Input<String> resourceUri;
+  required final pulumi.Input<String> resourceUri,
+
   /// The name of the the storage class
-  final pulumi.Input<String> storageClassName;
-
-  /// Creates a new [GetStorageClassArgs].
-  /// [resourceUri] The fully qualified Azure Resource manager identifier of the resource.
-  /// [storageClassName] The name of the the storage class
-  const GetStorageClassArgs({
-    required this.resourceUri,
-    required this.storageClassName,
-  });
-
+  required final pulumi.Input<String> storageClassName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceUri': resourceUri,
@@ -27,10 +20,13 @@ class GetStorageClassArgs {
     };
   }
 
-  factory GetStorageClassArgs.fromMap(Map<String, dynamic> map) {
-    return GetStorageClassArgs(
-      resourceUri: pulumi.Input.fromValue(map['resourceUri'] as String),
-      storageClassName: pulumi.Input.fromValue(map['storageClassName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceUri: pulumi.decodeInput(map['resourceUri'], pulumi.decodeString),
+      storageClassName: pulumi.decodeInput(
+        map['storageClassName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

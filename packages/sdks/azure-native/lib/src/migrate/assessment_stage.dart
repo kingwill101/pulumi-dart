@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// User configurable setting that describes the status of the assessment.
-enum AssessmentStage implements pulumi.PulumiEnum<String> {
+enum AssessmentStage(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueInProgress("InProgress"),
   valueUnderReview("UnderReview"),
   valueApproved("Approved");
 
-  const AssessmentStage(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AssessmentStage fromValue(String value) {
-    for (final item in AssessmentStage.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AssessmentStage value: $value');
-  }
+  static AssessmentStage fromValue(String value) => switch (value) {
+    "InProgress" => .valueInProgress,
+    "UnderReview" => .valueUnderReview,
+    "Approved" => .valueApproved,
+    _ => throw ArgumentError('Unknown AssessmentStage value: $value'),
+  };
 }

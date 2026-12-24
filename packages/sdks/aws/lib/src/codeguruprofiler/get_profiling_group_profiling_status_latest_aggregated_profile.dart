@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetProfilingGroupProfilingStatusLatestAggregatedProfile {
-  final pulumi.Input<String> period;
-  final pulumi.Input<String> start;
-
-  /// Creates a new [GetProfilingGroupProfilingStatusLatestAggregatedProfile].
-  /// [period] Required.
-  /// [start] Required.
-  const GetProfilingGroupProfilingStatusLatestAggregatedProfile({
-    required this.period,
-    required this.start,
-  });
-
+class const GetProfilingGroupProfilingStatusLatestAggregatedProfile({
+  required final pulumi.Input<String> period,
+  required final pulumi.Input<String> start,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'period': period,
-      'start': start,
-    };
+    return <String, dynamic>{'period': period, 'start': start};
   }
 
-  factory GetProfilingGroupProfilingStatusLatestAggregatedProfile.fromMap(Map<String, dynamic> map) {
-    return GetProfilingGroupProfilingStatusLatestAggregatedProfile(
-      period: pulumi.Input.fromValue(map['period'] as String),
-      start: pulumi.Input.fromValue(map['start'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      period: pulumi.decodeInput(map['period'], pulumi.decodeString),
+      start: pulumi.decodeInput(map['start'], pulumi.decodeString),
     );
   }
 }

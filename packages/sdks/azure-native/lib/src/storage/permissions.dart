@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The signed permissions for the service SAS. Possible values include: Read (r), Write (w), Delete (d), List (l), Add (a), Create (c), Update (u) and Process (p).
-enum Permissions implements pulumi.PulumiEnum<String> {
+enum Permissions(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueR("r"),
   valueD("d"),
   valueW("w"),
@@ -11,16 +12,15 @@ enum Permissions implements pulumi.PulumiEnum<String> {
   valueU("u"),
   valueP("p");
 
-  const Permissions(this.wireValue);
-  @override
-  final String wireValue;
-
-  static Permissions fromValue(String value) {
-    for (final item in Permissions.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown Permissions value: $value');
-  }
+  static Permissions fromValue(String value) => switch (value) {
+    "r" => .valueR,
+    "d" => .valueD,
+    "w" => .valueW,
+    "l" => .valueL,
+    "a" => .valueA,
+    "c" => .valueC,
+    "u" => .valueU,
+    "p" => .valueP,
+    _ => throw ArgumentError('Unknown Permissions value: $value'),
+  };
 }

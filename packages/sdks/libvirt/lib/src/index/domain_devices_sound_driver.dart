@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesSoundDriver {
+class const DomainDevicesSoundDriver({
   /// This field determines whether the ATS feature is enabled for the sound device driver in the domain.
-  final pulumi.Input<String?>? ats;
+  final pulumi.Input<String?>? ats,
+
   /// This field configures the IOMMU settings for the sound device driver in the guest domain.
-  final pulumi.Input<String?>? iommu;
+  final pulumi.Input<String?>? iommu,
+
   /// This field enables or disables packed mode for the sound device driver configuration in the domain.
-  final pulumi.Input<String?>? packed;
+  final pulumi.Input<String?>? packed,
+
   /// This field sets the page per virtual queue attribute for the sound device driver in the domain.
-  final pulumi.Input<String?>? pagePerVq;
-
-  /// Creates a new [DomainDevicesSoundDriver].
-  /// [ats] This field determines whether the ATS feature is enabled for the sound device driver in the domain.
-  /// [iommu] This field configures the IOMMU settings for the sound device driver in the guest domain.
-  /// [packed] This field enables or disables packed mode for the sound device driver configuration in the domain.
-  /// [pagePerVq] This field sets the page per virtual queue attribute for the sound device driver in the domain.
-  const DomainDevicesSoundDriver({
-    this.ats,
-    this.iommu,
-    this.packed,
-    this.pagePerVq,
-  });
-
+  final pulumi.Input<String?>? pagePerVq,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ats': ?ats,
@@ -33,12 +24,15 @@ class DomainDevicesSoundDriver {
     };
   }
 
-  factory DomainDevicesSoundDriver.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesSoundDriver(
-      ats: (() { final guardedValue = map['ats']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      iommu: (() { final guardedValue = map['iommu']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      packed: (() { final guardedValue = map['packed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pagePerVq: (() { final guardedValue = map['pagePerVq']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ats: pulumi.decodeOptionalInput(map['ats'], pulumi.decodeString),
+      iommu: pulumi.decodeOptionalInput(map['iommu'], pulumi.decodeString),
+      packed: pulumi.decodeOptionalInput(map['packed'], pulumi.decodeString),
+      pagePerVq: pulumi.decodeOptionalInput(
+        map['pagePerVq'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

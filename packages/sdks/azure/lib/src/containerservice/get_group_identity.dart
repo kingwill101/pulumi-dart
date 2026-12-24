@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGroupIdentity {
+class const GetGroupIdentity({
   /// The list of User Assigned Managed Identity IDs assigned to this Container Group.
-  final pulumi.Input<List<String>> identityIds;
+  required final pulumi.Input<List<String>> identityIds,
+
   /// The Principal ID of the System Assigned Managed Service Identity that is configured on this Container Group.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The Tenant ID of the System Assigned Managed Service Identity that is configured on this Container Group.
-  final pulumi.Input<String> tenantId;
+  required final pulumi.Input<String> tenantId,
+
   /// Type of Managed Service Identity configured on this Container Group.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetGroupIdentity].
-  /// [identityIds] The list of User Assigned Managed Identity IDs assigned to this Container Group.
-  /// [principalId] The Principal ID of the System Assigned Managed Service Identity that is configured on this Container Group.
-  /// [tenantId] The Tenant ID of the System Assigned Managed Service Identity that is configured on this Container Group.
-  /// [type] Type of Managed Service Identity configured on this Container Group.
-  const GetGroupIdentity({
-    required this.identityIds,
-    required this.principalId,
-    required this.tenantId,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityIds': identityIds,
@@ -33,12 +24,15 @@ class GetGroupIdentity {
     };
   }
 
-  factory GetGroupIdentity.fromMap(Map<String, dynamic> map) {
-    return GetGroupIdentity(
-      identityIds: pulumi.Input.fromValue((map['identityIds'] as List).cast<String>()),
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityIds: pulumi.decodeInput(
+        map['identityIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

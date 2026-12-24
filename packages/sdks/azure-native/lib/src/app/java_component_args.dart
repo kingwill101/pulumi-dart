@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for JavaComponent.
 /// {@endtemplate}
 /// {@macro pulumi_app_java_component_args_doc}
-class JavaComponentArgs {
+class const JavaComponentArgs({
   /// Name of the Managed Environment.
-  final pulumi.Input<String> environmentName;
+  required final pulumi.Input<String> environmentName,
+
   /// Name of the Java Component.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Java Component resource specific properties
-  final pulumi.Input<dynamic>? properties;
+  final pulumi.Input<dynamic>? properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [JavaComponentArgs].
-  /// [environmentName] Name of the Managed Environment.
-  /// [name] Name of the Java Component.
-  /// [properties] Java Component resource specific properties
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const JavaComponentArgs({
-    required this.environmentName,
-    this.name,
-    this.properties,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentName': environmentName,
@@ -37,12 +28,21 @@ class JavaComponentArgs {
     };
   }
 
-  factory JavaComponentArgs.fromMap(Map<String, dynamic> map) {
-    return JavaComponentArgs(
-      environmentName: pulumi.Input.fromValue(map['environmentName'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentName: pulumi.decodeInput(
+        map['environmentName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => value,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

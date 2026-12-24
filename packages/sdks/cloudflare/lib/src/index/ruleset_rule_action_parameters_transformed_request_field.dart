@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RulesetRuleActionParametersTransformedRequestField {
+class const RulesetRuleActionParametersTransformedRequestField({
   /// The name of the header.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [RulesetRuleActionParametersTransformedRequestField].
-  /// [name] The name of the header.
-  const RulesetRuleActionParametersTransformedRequestField({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory RulesetRuleActionParametersTransformedRequestField.fromMap(Map<String, dynamic> map) {
-    return RulesetRuleActionParametersTransformedRequestField(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

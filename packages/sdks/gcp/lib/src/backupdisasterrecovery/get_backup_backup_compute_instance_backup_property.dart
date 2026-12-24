@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBackupBackupComputeInstanceBackupProperty {
+class const GetBackupBackupComputeInstanceBackupProperty({
   /// Indicates if the backup was created with guest flush enabled.
-  final pulumi.Input<bool> guestFlush;
-
-  /// Creates a new [GetBackupBackupComputeInstanceBackupProperty].
-  /// [guestFlush] Indicates if the backup was created with guest flush enabled.
-  const GetBackupBackupComputeInstanceBackupProperty({
-    required this.guestFlush,
-  });
-
+  required final pulumi.Input<bool> guestFlush,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'guestFlush': guestFlush,
-    };
+    return <String, dynamic>{'guestFlush': guestFlush};
   }
 
-  factory GetBackupBackupComputeInstanceBackupProperty.fromMap(Map<String, dynamic> map) {
-    return GetBackupBackupComputeInstanceBackupProperty(
-      guestFlush: pulumi.Input.fromValue(map['guestFlush'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      guestFlush: pulumi.decodeInput(map['guestFlush'], pulumi.decodeBool),
     );
   }
 }

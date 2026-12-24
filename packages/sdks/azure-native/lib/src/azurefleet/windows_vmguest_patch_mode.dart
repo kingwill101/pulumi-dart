@@ -11,21 +11,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// must be true. &lt;br /&gt;&lt;br /&gt; **AutomaticByPlatform** - the virtual machine will
 /// automatically updated by the platform. The properties provisionVMAgent and
 /// WindowsConfiguration.enableAutomaticUpdates must be true
-enum WindowsVMGuestPatchMode implements pulumi.PulumiEnum<String> {
+enum WindowsVMGuestPatchMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   manual("Manual"),
   automaticByOS("AutomaticByOS"),
   automaticByPlatform("AutomaticByPlatform");
 
-  const WindowsVMGuestPatchMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WindowsVMGuestPatchMode fromValue(String value) {
-    for (final item in WindowsVMGuestPatchMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WindowsVMGuestPatchMode value: $value');
-  }
+  static WindowsVMGuestPatchMode fromValue(String value) => switch (value) {
+    "Manual" => .manual,
+    "AutomaticByOS" => .automaticByOS,
+    "AutomaticByPlatform" => .automaticByPlatform,
+    _ => throw ArgumentError('Unknown WindowsVMGuestPatchMode value: $value'),
+  };
 }

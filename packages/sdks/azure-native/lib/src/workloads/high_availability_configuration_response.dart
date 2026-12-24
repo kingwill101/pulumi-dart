@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets the high availability configuration.
-class HighAvailabilityConfigurationResponse {
+class const HighAvailabilityConfigurationResponse({
   /// The high availability type.
-  final pulumi.Input<String> highAvailabilityType;
-
-  /// Creates a new [HighAvailabilityConfigurationResponse].
-  /// [highAvailabilityType] The high availability type.
-  const HighAvailabilityConfigurationResponse({
-    required this.highAvailabilityType,
-  });
-
+  required final pulumi.Input<String> highAvailabilityType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'highAvailabilityType': highAvailabilityType,
-    };
+    return <String, dynamic>{'highAvailabilityType': highAvailabilityType};
   }
 
-  factory HighAvailabilityConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return HighAvailabilityConfigurationResponse(
-      highAvailabilityType: pulumi.Input.fromValue(map['highAvailabilityType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      highAvailabilityType: pulumi.decodeInput(
+        map['highAvailabilityType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterManagedMachineLearningDiagnosticsConfig {
+class const GetClusterManagedMachineLearningDiagnosticsConfig({
   /// Enable Managed Machine Learning Diagnostics.
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetClusterManagedMachineLearningDiagnosticsConfig].
-  /// [enabled] Enable Managed Machine Learning Diagnostics.
-  const GetClusterManagedMachineLearningDiagnosticsConfig({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetClusterManagedMachineLearningDiagnosticsConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterManagedMachineLearningDiagnosticsConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

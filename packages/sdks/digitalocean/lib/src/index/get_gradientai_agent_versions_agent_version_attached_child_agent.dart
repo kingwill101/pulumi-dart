@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGradientaiAgentVersionsAgentVersionAttachedChildAgent {
+class const GetGradientaiAgentVersionsAgentVersionAttachedChildAgent({
   /// Name of the child agent
-  final pulumi.Input<String> agentName;
+  required final pulumi.Input<String> agentName,
+
   /// Child agent unique identifier
-  final pulumi.Input<String> childAgentUuid;
+  required final pulumi.Input<String> childAgentUuid,
+
   /// If case
-  final pulumi.Input<String> ifCase;
+  required final pulumi.Input<String> ifCase,
+
   /// Child agent is deleted
-  final pulumi.Input<bool> isDeleted;
+  required final pulumi.Input<bool> isDeleted,
+
   /// Route name
-  final pulumi.Input<String> routeName;
-
-  /// Creates a new [GetGradientaiAgentVersionsAgentVersionAttachedChildAgent].
-  /// [agentName] Name of the child agent
-  /// [childAgentUuid] Child agent unique identifier
-  /// [ifCase] If case
-  /// [isDeleted] Child agent is deleted
-  /// [routeName] Route name
-  const GetGradientaiAgentVersionsAgentVersionAttachedChildAgent({
-    required this.agentName,
-    required this.childAgentUuid,
-    required this.ifCase,
-    required this.isDeleted,
-    required this.routeName,
-  });
-
+  required final pulumi.Input<String> routeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'agentName': agentName,
@@ -38,13 +28,16 @@ class GetGradientaiAgentVersionsAgentVersionAttachedChildAgent {
     };
   }
 
-  factory GetGradientaiAgentVersionsAgentVersionAttachedChildAgent.fromMap(Map<String, dynamic> map) {
-    return GetGradientaiAgentVersionsAgentVersionAttachedChildAgent(
-      agentName: pulumi.Input.fromValue(map['agentName'] as String),
-      childAgentUuid: pulumi.Input.fromValue(map['childAgentUuid'] as String),
-      ifCase: pulumi.Input.fromValue(map['ifCase'] as String),
-      isDeleted: pulumi.Input.fromValue(map['isDeleted'] as bool),
-      routeName: pulumi.Input.fromValue(map['routeName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      agentName: pulumi.decodeInput(map['agentName'], pulumi.decodeString),
+      childAgentUuid: pulumi.decodeInput(
+        map['childAgentUuid'],
+        pulumi.decodeString,
+      ),
+      ifCase: pulumi.decodeInput(map['ifCase'], pulumi.decodeString),
+      isDeleted: pulumi.decodeInput(map['isDeleted'], pulumi.decodeBool),
+      routeName: pulumi.decodeInput(map['routeName'], pulumi.decodeString),
     );
   }
 }

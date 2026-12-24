@@ -2,33 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecurityScanConfigAuthenticationGoogleAccount {
+class const SecurityScanConfigAuthenticationGoogleAccount({
   /// The password of the Google account. The credential is stored encrypted
   /// in GCP.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
-  final pulumi.Input<String> password;
+  required final pulumi.Input<String> password,
+
   /// The user name of the Google account.
-  final pulumi.Input<String> username;
-
-  /// Creates a new [SecurityScanConfigAuthenticationGoogleAccount].
-  /// [password] The password of the Google account. The credential is stored encrypted
-  /// [username] The user name of the Google account.
-  const SecurityScanConfigAuthenticationGoogleAccount({
-    required this.password,
-    required this.username,
-  });
-
+  required final pulumi.Input<String> username,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'password': password,
-      'username': username,
-    };
+    return <String, dynamic>{'password': password, 'username': username};
   }
 
-  factory SecurityScanConfigAuthenticationGoogleAccount.fromMap(Map<String, dynamic> map) {
-    return SecurityScanConfigAuthenticationGoogleAccount(
-      password: pulumi.Input.fromValue(map['password'] as String),
-      username: pulumi.Input.fromValue(map['username'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
+      username: pulumi.decodeInput(map['username'], pulumi.decodeString),
     );
   }
 }

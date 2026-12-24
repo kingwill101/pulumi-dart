@@ -2,29 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetGatewayRouteSpecHttpRouteActionRewritePrefix {
-  final pulumi.Input<String> defaultPrefix;
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetGatewayRouteSpecHttpRouteActionRewritePrefix].
-  /// [defaultPrefix] Required.
-  /// [value] Required.
-  const GetGatewayRouteSpecHttpRouteActionRewritePrefix({
-    required this.defaultPrefix,
-    required this.value,
-  });
-
+class const GetGatewayRouteSpecHttpRouteActionRewritePrefix({
+  required final pulumi.Input<String> defaultPrefix,
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'defaultPrefix': defaultPrefix,
-      'value': value,
-    };
+    return <String, dynamic>{'defaultPrefix': defaultPrefix, 'value': value};
   }
 
-  factory GetGatewayRouteSpecHttpRouteActionRewritePrefix.fromMap(Map<String, dynamic> map) {
-    return GetGatewayRouteSpecHttpRouteActionRewritePrefix(
-      defaultPrefix: pulumi.Input.fromValue(map['defaultPrefix'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultPrefix: pulumi.decodeInput(
+        map['defaultPrefix'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

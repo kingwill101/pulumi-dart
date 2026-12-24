@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum RbacEnvironmentScope implements pulumi.PulumiEnum<String> {
+enum RbacEnvironmentScope(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   changeGateCreate("change_gate:create"),
   changeGateDelete("change_gate:delete"),
   changeGateUpdate("change_gate:update"),
@@ -36,16 +37,41 @@ enum RbacEnvironmentScope implements pulumi.PulumiEnum<String> {
   environmentWebhookRead("environment_webhook:read"),
   environmentWebhookUpdate("environment_webhook:update");
 
-  const RbacEnvironmentScope(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RbacEnvironmentScope fromValue(String value) {
-    for (final item in RbacEnvironmentScope.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RbacEnvironmentScope value: $value');
-  }
+  static RbacEnvironmentScope fromValue(String value) => switch (value) {
+    "change_gate:create" => .changeGateCreate,
+    "change_gate:delete" => .changeGateDelete,
+    "change_gate:update" => .changeGateUpdate,
+    "environment:clone" => .environmentClone,
+    "environment:delete" => .environmentDelete,
+    "environment:open" => .environmentOpen,
+    "environment:read" => .environmentRead,
+    "environment:rotate" => .environmentRotate,
+    "environment:rotate_history" => .environmentRotateHistory,
+    "environment:write" => .environmentWrite,
+    "environment_access:read" => .environmentAccessRead,
+    "environment_access:update" => .environmentAccessUpdate,
+    "environment_schedule:create" => .environmentScheduleCreate,
+    "environment_schedule:delete" => .environmentScheduleDelete,
+    "environment_schedule:pause" => .environmentSchedulePause,
+    "environment_schedule:read" => .environmentScheduleRead,
+    "environment_schedule:resume" => .environmentScheduleResume,
+    "environment_schedule:update" => .environmentScheduleUpdate,
+    "environment_settings:read" => .environmentSettingsRead,
+    "environment_settings:update" => .environmentSettingsUpdate,
+    "environment_tag:create" => .environmentTagCreate,
+    "environment_tag:delete" => .environmentTagDelete,
+    "environment_tag:read" => .environmentTagRead,
+    "environment_tag:update" => .environmentTagUpdate,
+    "environment_version:create" => .environmentVersionCreate,
+    "environment_version:delete" => .environmentVersionDelete,
+    "environment_version:open" => .environmentVersionOpen,
+    "environment_version:read" => .environmentVersionRead,
+    "environment_version:retract" => .environmentVersionRetract,
+    "environment_version:update" => .environmentVersionUpdate,
+    "environment_webhook:create" => .environmentWebhookCreate,
+    "environment_webhook:delete" => .environmentWebhookDelete,
+    "environment_webhook:read" => .environmentWebhookRead,
+    "environment_webhook:update" => .environmentWebhookUpdate,
+    _ => throw ArgumentError('Unknown RbacEnvironmentScope value: $value'),
+  };
 }

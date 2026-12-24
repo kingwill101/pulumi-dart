@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Wiki documentation details.
-class WikiDocumentationContractResponse {
+class const WikiDocumentationContractResponse({
   /// Documentation Identifier
-  final pulumi.Input<String?>? documentationId;
-
-  /// Creates a new [WikiDocumentationContractResponse].
-  /// [documentationId] Documentation Identifier
-  const WikiDocumentationContractResponse({
-    this.documentationId,
-  });
-
+  final pulumi.Input<String?>? documentationId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'documentationId': ?documentationId,
-    };
+    return <String, dynamic>{'documentationId': ?documentationId};
   }
 
-  factory WikiDocumentationContractResponse.fromMap(Map<String, dynamic> map) {
-    return WikiDocumentationContractResponse(
-      documentationId: (() { final guardedValue = map['documentationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      documentationId: pulumi.decodeOptionalInput(
+        map['documentationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

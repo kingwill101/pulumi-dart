@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InferenceComponentSpecificationDataCacheConfig {
+class const InferenceComponentSpecificationDataCacheConfig({
   /// Whether the endpoint caches model artifacts and container images.
-  final pulumi.Input<bool> enableCaching;
-
-  /// Creates a new [InferenceComponentSpecificationDataCacheConfig].
-  /// [enableCaching] Whether the endpoint caches model artifacts and container images.
-  const InferenceComponentSpecificationDataCacheConfig({
-    required this.enableCaching,
-  });
-
+  required final pulumi.Input<bool> enableCaching,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enableCaching': enableCaching,
-    };
+    return <String, dynamic>{'enableCaching': enableCaching};
   }
 
-  factory InferenceComponentSpecificationDataCacheConfig.fromMap(Map<String, dynamic> map) {
-    return InferenceComponentSpecificationDataCacheConfig(
-      enableCaching: pulumi.Input.fromValue(map['enableCaching'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableCaching: pulumi.decodeInput(
+        map['enableCaching'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

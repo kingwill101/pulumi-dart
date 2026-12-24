@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_service_account_args.dart';
 import 'get_service_account_result.dart';
 
@@ -420,9 +421,11 @@ pulumi.Output<GetServiceAccountResult> getServiceAccountOutput(
   GetServiceAccountArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:cloudtrail/getServiceAccount:getServiceAccount',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceAccountResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:cloudtrail/getServiceAccount:getServiceAccount',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceAccountResult.fromMap);
 }

@@ -3,26 +3,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VolumeError captures an error encountered during a volume operation.
-class VolumeError {
+class const VolumeError({
   /// errorCode is a numeric gRPC code representing the error encountered during Attach or Detach operations.
   ///
   /// This field requires the MutableCSINodeAllocatableCount feature gate being enabled to be set.
-  final pulumi.Input<int?>? errorCode;
+  final pulumi.Input<int?>? errorCode,
+
   /// message represents the error encountered during Attach or Detach operation. This string may be logged, so it should not contain sensitive information.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// time represents the time the error was encountered.
-  final pulumi.Input<String?>? time;
-
-  /// Creates a new [VolumeError].
-  /// [errorCode] errorCode is a numeric gRPC code representing the error encountered during Attach or Detach operations.
-  /// [message] message represents the error encountered during Attach or Detach operation. This string may be logged, so it should not contain sensitive information.
-  /// [time] time represents the time the error was encountered.
-  const VolumeError({
-    this.errorCode,
-    this.message,
-    this.time,
-  });
-
+  final pulumi.Input<String?>? time,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'errorCode': ?errorCode,
@@ -31,11 +23,11 @@ class VolumeError {
     };
   }
 
-  factory VolumeError.fromMap(Map<String, dynamic> map) {
-    return VolumeError(
-      errorCode: (() { final guardedValue = map['errorCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      time: (() { final guardedValue = map['time']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errorCode: pulumi.decodeOptionalInput(map['errorCode'], pulumi.decodeInt),
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      time: pulumi.decodeOptionalInput(map['time'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PartitionStorageDescriptorSkewedInfo {
+class const PartitionStorageDescriptorSkewedInfo({
   /// List of names of columns that contain skewed values.
-  final pulumi.Input<List<String>?>? skewedColumnNames;
+  final pulumi.Input<List<String>?>? skewedColumnNames,
+
   /// List of values that appear so frequently as to be considered skewed.
-  final pulumi.Input<Map<String, String>?>? skewedColumnValueLocationMaps;
+  final pulumi.Input<Map<String, String>?>? skewedColumnValueLocationMaps,
+
   /// Map of skewed values to the columns that contain them.
-  final pulumi.Input<List<String>?>? skewedColumnValues;
-
-  /// Creates a new [PartitionStorageDescriptorSkewedInfo].
-  /// [skewedColumnNames] List of names of columns that contain skewed values.
-  /// [skewedColumnValueLocationMaps] List of values that appear so frequently as to be considered skewed.
-  /// [skewedColumnValues] Map of skewed values to the columns that contain them.
-  const PartitionStorageDescriptorSkewedInfo({
-    this.skewedColumnNames,
-    this.skewedColumnValueLocationMaps,
-    this.skewedColumnValues,
-  });
-
+  final pulumi.Input<List<String>?>? skewedColumnValues,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'skewedColumnNames': ?skewedColumnNames,
@@ -28,11 +20,20 @@ class PartitionStorageDescriptorSkewedInfo {
     };
   }
 
-  factory PartitionStorageDescriptorSkewedInfo.fromMap(Map<String, dynamic> map) {
-    return PartitionStorageDescriptorSkewedInfo(
-      skewedColumnNames: (() { final guardedValue = map['skewedColumnNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      skewedColumnValueLocationMaps: (() { final guardedValue = map['skewedColumnValueLocationMaps']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      skewedColumnValues: (() { final guardedValue = map['skewedColumnValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      skewedColumnNames: pulumi.decodeOptionalInput(
+        map['skewedColumnNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      skewedColumnValueLocationMaps: pulumi.decodeOptionalInput(
+        map['skewedColumnValueLocationMaps'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      skewedColumnValues: pulumi.decodeOptionalInput(
+        map['skewedColumnValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

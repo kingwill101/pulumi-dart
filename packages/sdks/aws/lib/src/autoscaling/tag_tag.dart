@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TagTag {
+class const TagTag({
   /// Tag name.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Whether to propagate the tags to instances launched by the ASG.
-  final pulumi.Input<bool> propagateAtLaunch;
+  required final pulumi.Input<bool> propagateAtLaunch,
+
   /// Tag value.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [TagTag].
-  /// [key] Tag name.
-  /// [propagateAtLaunch] Whether to propagate the tags to instances launched by the ASG.
-  /// [value] Tag value.
-  const TagTag({
-    required this.key,
-    required this.propagateAtLaunch,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': key,
@@ -28,11 +20,14 @@ class TagTag {
     };
   }
 
-  factory TagTag.fromMap(Map<String, dynamic> map) {
-    return TagTag(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      propagateAtLaunch: pulumi.Input.fromValue(map['propagateAtLaunch'] as bool),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      propagateAtLaunch: pulumi.decodeInput(
+        map['propagateAtLaunch'],
+        pulumi.decodeBool,
+      ),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

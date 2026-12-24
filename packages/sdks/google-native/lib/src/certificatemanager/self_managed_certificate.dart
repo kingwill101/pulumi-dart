@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Certificate data for a SelfManaged Certificate. SelfManaged Certificates are uploaded by the user. Updating such certificates before they expire remains the user's responsibility.
-class SelfManagedCertificate {
+class const SelfManagedCertificate({
   /// Input only. The PEM-encoded certificate chain. Leaf certificate comes first, followed by intermediate ones if any.
-  final pulumi.Input<String?>? pemCertificate;
+  final pulumi.Input<String?>? pemCertificate,
+
   /// Input only. The PEM-encoded private key of the leaf certificate.
-  final pulumi.Input<String?>? pemPrivateKey;
-
-  /// Creates a new [SelfManagedCertificate].
-  /// [pemCertificate] Input only. The PEM-encoded certificate chain. Leaf certificate comes first, followed by intermediate ones if any.
-  /// [pemPrivateKey] Input only. The PEM-encoded private key of the leaf certificate.
-  const SelfManagedCertificate({
-    this.pemCertificate,
-    this.pemPrivateKey,
-  });
-
+  final pulumi.Input<String?>? pemPrivateKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'pemCertificate': ?pemCertificate,
@@ -24,10 +17,16 @@ class SelfManagedCertificate {
     };
   }
 
-  factory SelfManagedCertificate.fromMap(Map<String, dynamic> map) {
-    return SelfManagedCertificate(
-      pemCertificate: (() { final guardedValue = map['pemCertificate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      pemPrivateKey: (() { final guardedValue = map['pemPrivateKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pemCertificate: pulumi.decodeOptionalInput(
+        map['pemCertificate'],
+        pulumi.decodeString,
+      ),
+      pemPrivateKey: pulumi.decodeOptionalInput(
+        map['pemPrivateKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

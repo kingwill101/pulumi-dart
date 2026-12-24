@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Source server type used for the migration: ApsaraDB_RDS, AWS, AWS_AURORA, AWS_EC2, AWS_RDS, AzureVM, Crunchy_PostgreSQL, Digital_Ocean_Droplets, Digital_Ocean_PostgreSQL, EDB, EDB_Oracle_Server, EDB_PostgreSQL, GCP, GCP_AlloyDB, GCP_CloudSQL, GCP_Compute, Heroku_PostgreSQL, Huawei_Compute, Huawei_RDS, OnPremises, PostgreSQLCosmosDB, PostgreSQLFlexibleServer, PostgreSQLSingleServer, or Supabase_PostgreSQL
-enum SourceType implements pulumi.PulumiEnum<String> {
+enum SourceType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   onPremises("OnPremises"),
   aWS("AWS"),
   gCP("GCP"),
@@ -27,16 +28,31 @@ enum SourceType implements pulumi.PulumiEnum<String> {
   digitalOceanPostgreSQL("Digital_Ocean_PostgreSQL"),
   supabasePostgreSQL("Supabase_PostgreSQL");
 
-  const SourceType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SourceType fromValue(String value) {
-    for (final item in SourceType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SourceType value: $value');
-  }
+  static SourceType fromValue(String value) => switch (value) {
+    "OnPremises" => .onPremises,
+    "AWS" => .aWS,
+    "GCP" => .gCP,
+    "AzureVM" => .azureVM,
+    "PostgreSQLSingleServer" => .postgreSQLSingleServer,
+    "AWS_RDS" => .aWSRDS,
+    "AWS_AURORA" => .aWSAURORA,
+    "AWS_EC2" => .aWSEC2,
+    "GCP_CloudSQL" => .gCPCloudSQL,
+    "GCP_AlloyDB" => .gCPAlloyDB,
+    "GCP_Compute" => .gCPCompute,
+    "EDB" => .eDB,
+    "EDB_Oracle_Server" => .eDBOracleServer,
+    "EDB_PostgreSQL" => .eDBPostgreSQL,
+    "PostgreSQLFlexibleServer" => .postgreSQLFlexibleServer,
+    "PostgreSQLCosmosDB" => .postgreSQLCosmosDB,
+    "Huawei_RDS" => .huaweiRDS,
+    "Huawei_Compute" => .huaweiCompute,
+    "Heroku_PostgreSQL" => .herokuPostgreSQL,
+    "Crunchy_PostgreSQL" => .crunchyPostgreSQL,
+    "ApsaraDB_RDS" => .apsaraDBRDS,
+    "Digital_Ocean_Droplets" => .digitalOceanDroplets,
+    "Digital_Ocean_PostgreSQL" => .digitalOceanPostgreSQL,
+    "Supabase_PostgreSQL" => .supabasePostgreSQL,
+    _ => throw ArgumentError('Unknown SourceType value: $value'),
+  };
 }

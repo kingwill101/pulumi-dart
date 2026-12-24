@@ -1,82 +1,91 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ontap_storage_virtual_machine_active_directory_configuration.dart';
 import 'get_ontap_storage_virtual_machine_endpoint.dart';
 import 'get_ontap_storage_virtual_machine_filter.dart';
 import 'get_ontap_storage_virtual_machine_lifecycle_transition_reason.dart';
 
 /// Result data returned by getOntapStorageVirtualMachine.
-class GetOntapStorageVirtualMachineResult {
+class const GetOntapStorageVirtualMachineResult({
   /// Microsoft Active Directory configuration to which the SVM is joined, if applicable. See `activeDirectoryConfiguration` Block below.
-  final List<GetOntapStorageVirtualMachineActiveDirectoryConfiguration>? activeDirectoryConfigurations;
+  final List<GetOntapStorageVirtualMachineActiveDirectoryConfiguration>?
+  activeDirectoryConfigurations,
+
   /// ARN of the SVM.
-  final String? arn;
+  final String? arn,
+
   /// Time that the SVM was created.
-  final String? creationTime;
+  final String? creationTime,
+
   /// Endpoints that are used to access data or to manage the SVM using the NetApp ONTAP CLI, REST API, or NetApp CloudManager. See `endpoints` Block below.
-  final List<GetOntapStorageVirtualMachineEndpoint>? endpoints;
+  final List<GetOntapStorageVirtualMachineEndpoint>? endpoints,
+
   /// Identifier of the file system (e.g. `fs-12345678`).
-  final String? fileSystemId;
-  final List<GetOntapStorageVirtualMachineFilter>? filters;
-  final String? id;
+  final String? fileSystemId,
+  final List<GetOntapStorageVirtualMachineFilter>? filters,
+  final String? id,
+
   /// SVM's lifecycle status.
-  final String? lifecycleStatus;
+  final String? lifecycleStatus,
+
   /// Reason why the SVM lifecycle state changed. See `lifecycleTransitionReason` Block below.
-  final List<GetOntapStorageVirtualMachineLifecycleTransitionReason>? lifecycleTransitionReasons;
+  final List<GetOntapStorageVirtualMachineLifecycleTransitionReason>?
+  lifecycleTransitionReasons,
+
   /// Name of the SVM, if provisioned.
-  final String? name;
-  final String? region;
+  final String? name,
+  final String? region,
+
   /// SVM's subtype.
-  final String? subtype;
+  final String? subtype,
+
   /// Map of tags assigned to the resource.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// SVM's UUID.
-  final String? uuid;
-
-  /// Creates a new [GetOntapStorageVirtualMachineResult].
-  /// [activeDirectoryConfigurations] Microsoft Active Directory configuration to which the SVM is joined, if applicable. See `activeDirectoryConfiguration` Block below.
-  /// [arn] ARN of the SVM.
-  /// [creationTime] Time that the SVM was created.
-  /// [endpoints] Endpoints that are used to access data or to manage the SVM using the NetApp ONTAP CLI, REST API, or NetApp CloudManager. See `endpoints` Block below.
-  /// [fileSystemId] Identifier of the file system (e.g. `fs-12345678`).
-  /// [filters] Optional.
-  /// [id] Optional.
-  /// [lifecycleStatus] SVM's lifecycle status.
-  /// [lifecycleTransitionReasons] Reason why the SVM lifecycle state changed. See `lifecycleTransitionReason` Block below.
-  /// [name] Name of the SVM, if provisioned.
-  /// [region] Optional.
-  /// [subtype] SVM's subtype.
-  /// [tags] Map of tags assigned to the resource.
-  /// [uuid] SVM's UUID.
-  const GetOntapStorageVirtualMachineResult({
-    this.activeDirectoryConfigurations,
-    this.arn,
-    this.creationTime,
-    this.endpoints,
-    this.fileSystemId,
-    this.filters,
-    this.id,
-    this.lifecycleStatus,
-    this.lifecycleTransitionReasons,
-    this.name,
-    this.region,
-    this.subtype,
-    this.tags,
-    this.uuid,
-  });
-
+  final String? uuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'activeDirectoryConfigurations': ?(() { final guardedValue = activeDirectoryConfigurations; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetOntapStorageVirtualMachineActiveDirectoryConfiguration, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'activeDirectoryConfigurations': ?switch (activeDirectoryConfigurations) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetOntapStorageVirtualMachineActiveDirectoryConfiguration,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'arn': ?arn,
       'creationTime': ?creationTime,
-      'endpoints': ?(() { final guardedValue = endpoints; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetOntapStorageVirtualMachineEndpoint, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'endpoints': ?switch (endpoints) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetOntapStorageVirtualMachineEndpoint,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'fileSystemId': ?fileSystemId,
-      'filters': ?(() { final guardedValue = filters; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetOntapStorageVirtualMachineFilter, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'filters': ?switch (filters) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetOntapStorageVirtualMachineFilter,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'id': ?id,
       'lifecycleStatus': ?lifecycleStatus,
-      'lifecycleTransitionReasons': ?(() { final guardedValue = lifecycleTransitionReasons; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetOntapStorageVirtualMachineLifecycleTransitionReason, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'lifecycleTransitionReasons': ?switch (lifecycleTransitionReasons) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<
+            GetOntapStorageVirtualMachineLifecycleTransitionReason,
+            Map<String, dynamic>
+          >(guardedValue, (value) => value.toMap()),
+      },
       'name': ?name,
       'region': ?region,
       'subtype': ?subtype,
@@ -85,22 +94,58 @@ class GetOntapStorageVirtualMachineResult {
     };
   }
 
-  factory GetOntapStorageVirtualMachineResult.fromMap(Map<String, dynamic> map) {
-    return GetOntapStorageVirtualMachineResult(
-      activeDirectoryConfigurations: (() { final guardedValue = map['activeDirectoryConfigurations']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetOntapStorageVirtualMachineActiveDirectoryConfiguration>(guardedValue, (value) => GetOntapStorageVirtualMachineActiveDirectoryConfiguration.fromMap((value as Map).cast<String, dynamic>())); })(),
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      creationTime: (() { final guardedValue = map['creationTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      endpoints: (() { final guardedValue = map['endpoints']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetOntapStorageVirtualMachineEndpoint>(guardedValue, (value) => GetOntapStorageVirtualMachineEndpoint.fromMap((value as Map).cast<String, dynamic>())); })(),
-      fileSystemId: (() { final guardedValue = map['fileSystemId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetOntapStorageVirtualMachineFilter>(guardedValue, (value) => GetOntapStorageVirtualMachineFilter.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lifecycleStatus: (() { final guardedValue = map['lifecycleStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      lifecycleTransitionReasons: (() { final guardedValue = map['lifecycleTransitionReasons']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetOntapStorageVirtualMachineLifecycleTransitionReason>(guardedValue, (value) => GetOntapStorageVirtualMachineLifecycleTransitionReason.fromMap((value as Map).cast<String, dynamic>())); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      subtype: (() { final guardedValue = map['subtype']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      uuid: (() { final guardedValue = map['uuid']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activeDirectoryConfigurations: pulumi.decodeOptional(
+        map['activeDirectoryConfigurations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetOntapStorageVirtualMachineActiveDirectoryConfiguration.fromMap,
+        ),
+      ),
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      creationTime: pulumi.decodeOptional(
+        map['creationTime'],
+        pulumi.decodeString,
+      ),
+      endpoints: pulumi.decodeOptional(
+        map['endpoints'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetOntapStorageVirtualMachineEndpoint.fromMap,
+        ),
+      ),
+      fileSystemId: pulumi.decodeOptional(
+        map['fileSystemId'],
+        pulumi.decodeString,
+      ),
+      filters: pulumi.decodeOptional(
+        map['filters'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetOntapStorageVirtualMachineFilter.fromMap,
+        ),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      lifecycleStatus: pulumi.decodeOptional(
+        map['lifecycleStatus'],
+        pulumi.decodeString,
+      ),
+      lifecycleTransitionReasons: pulumi.decodeOptional(
+        map['lifecycleTransitionReasons'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetOntapStorageVirtualMachineLifecycleTransitionReason.fromMap,
+        ),
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      subtype: pulumi.decodeOptional(map['subtype'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      uuid: pulumi.decodeOptional(map['uuid'], pulumi.decodeString),
     );
   }
 }

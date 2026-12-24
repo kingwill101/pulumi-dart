@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates the indexing mode.
-enum IndexingMode implements pulumi.PulumiEnum<String> {
+enum IndexingMode(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueConsistent("consistent"),
   valueLazy("lazy"),
   valueNone("none");
 
-  const IndexingMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static IndexingMode fromValue(String value) {
-    for (final item in IndexingMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown IndexingMode value: $value');
-  }
+  static IndexingMode fromValue(String value) => switch (value) {
+    "consistent" => .valueConsistent,
+    "lazy" => .valueLazy,
+    "none" => .valueNone,
+    _ => throw ArgumentError('Unknown IndexingMode value: $value'),
+  };
 }

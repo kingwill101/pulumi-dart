@@ -6,10 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class EncryptionResponse {
   /// The name of KeyVault key.
   final pulumi.Input<String?>? keyName;
+
   /// The encryption keySource (provider). Possible values (case-insensitive):  Default, Microsoft.Keyvault
   final pulumi.Input<String?>? keySource;
+
   /// The Uri of KeyVault.
   final pulumi.Input<String?>? keyVaultUri;
+
   /// The version of KeyVault key.
   final pulumi.Input<String?>? keyVersion;
 
@@ -18,7 +21,7 @@ class EncryptionResponse {
   /// [keySource] The encryption keySource (provider). Possible values (case-insensitive):  Default, Microsoft.Keyvault
   /// [keyVaultUri] The Uri of KeyVault.
   /// [keyVersion] The version of KeyVault key.
-  EncryptionResponse({
+  new({
     this.keyName,
     pulumi.Input<String?>? keySource,
     this.keyVaultUri,
@@ -34,12 +37,21 @@ class EncryptionResponse {
     };
   }
 
-  factory EncryptionResponse.fromMap(Map<String, dynamic> map) {
-    return EncryptionResponse(
-      keyName: (() { final guardedValue = map['keyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keySource: (() { final guardedValue = map['keySource']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVaultUri: (() { final guardedValue = map['keyVaultUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      keyVersion: (() { final guardedValue = map['keyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyName: pulumi.decodeOptionalInput(map['keyName'], pulumi.decodeString),
+      keySource: pulumi.decodeOptionalInput(
+        map['keySource'],
+        pulumi.decodeString,
+      ),
+      keyVaultUri: pulumi.decodeOptionalInput(
+        map['keyVaultUri'],
+        pulumi.decodeString,
+      ),
+      keyVersion: pulumi.decodeOptionalInput(
+        map['keyVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

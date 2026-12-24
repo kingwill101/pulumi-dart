@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class EnvironmentStorageConfigurationFsx {
+class const EnvironmentStorageConfigurationFsx({
   /// ID of the FSx filesystem to mount.
-  final pulumi.Input<String> fileSystemId;
+  required final pulumi.Input<String> fileSystemId,
+
   /// Path to mount the filesystem on, must start with `/m2/mount/`.
-  final pulumi.Input<String> mountPoint;
-
-  /// Creates a new [EnvironmentStorageConfigurationFsx].
-  /// [fileSystemId] ID of the FSx filesystem to mount.
-  /// [mountPoint] Path to mount the filesystem on, must start with `/m2/mount/`.
-  const EnvironmentStorageConfigurationFsx({
-    required this.fileSystemId,
-    required this.mountPoint,
-  });
-
+  required final pulumi.Input<String> mountPoint,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fileSystemId': fileSystemId,
@@ -23,10 +16,13 @@ class EnvironmentStorageConfigurationFsx {
     };
   }
 
-  factory EnvironmentStorageConfigurationFsx.fromMap(Map<String, dynamic> map) {
-    return EnvironmentStorageConfigurationFsx(
-      fileSystemId: pulumi.Input.fromValue(map['fileSystemId'] as String),
-      mountPoint: pulumi.Input.fromValue(map['mountPoint'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fileSystemId: pulumi.decodeInput(
+        map['fileSystemId'],
+        pulumi.decodeString,
+      ),
+      mountPoint: pulumi.decodeInput(map['mountPoint'], pulumi.decodeString),
     );
   }
 }

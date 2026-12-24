@@ -1,33 +1,48 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_spec_alert_destinations_slack_webhook.dart';
 
-class AppSpecAlertDestinations {
+class const AppSpecAlertDestinations({
   /// Determines which emails receive alerts. The emails must be team members. If not set, the team's email is used by default.
-  final pulumi.Input<List<String>?>? emails;
+  final pulumi.Input<List<String>?>? emails,
+
   /// Determines which slack channels or users receive alerts.
-  final pulumi.Input<List<AppSpecAlertDestinationsSlackWebhook>?>? slackWebhooks;
-
-  /// Creates a new [AppSpecAlertDestinations].
-  /// [emails] Determines which emails receive alerts. The emails must be team members. If not set, the team's email is used by default.
-  /// [slackWebhooks] Determines which slack channels or users receive alerts.
-  const AppSpecAlertDestinations({
-    this.emails,
-    this.slackWebhooks,
-  });
-
+  final pulumi.Input<List<AppSpecAlertDestinationsSlackWebhook>?>?
+  slackWebhooks,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'emails': ?emails,
-      'slackWebhooks': ?pulumi.Input.mapOptionalInputValue<List<AppSpecAlertDestinationsSlackWebhook>, List<Map<String, dynamic>>>(slackWebhooks, (value) => pulumi.Input.encodeList<AppSpecAlertDestinationsSlackWebhook, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'slackWebhooks':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<AppSpecAlertDestinationsSlackWebhook>,
+            List<Map<String, dynamic>>
+          >(
+            slackWebhooks,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AppSpecAlertDestinationsSlackWebhook,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory AppSpecAlertDestinations.fromMap(Map<String, dynamic> map) {
-    return AppSpecAlertDestinations(
-      emails: (() { final guardedValue = map['emails']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      slackWebhooks: (() { final guardedValue = map['slackWebhooks']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<AppSpecAlertDestinationsSlackWebhook>(guardedValue, (value) => AppSpecAlertDestinationsSlackWebhook.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      emails: pulumi.decodeOptionalInput(
+        map['emails'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      slackWebhooks: pulumi.decodeOptionalInput(
+        map['slackWebhooks'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          AppSpecAlertDestinationsSlackWebhook.fromMap,
+        ),
+      ),
     );
   }
 }

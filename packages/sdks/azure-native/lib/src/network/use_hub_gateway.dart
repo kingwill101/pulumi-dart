@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Flag if need to use hub gateway.
-enum UseHubGateway implements pulumi.PulumiEnum<String> {
+enum UseHubGateway(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueFalse("False"),
   valueTrue("True");
 
-  const UseHubGateway(this.wireValue);
-  @override
-  final String wireValue;
-
-  static UseHubGateway fromValue(String value) {
-    for (final item in UseHubGateway.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown UseHubGateway value: $value');
-  }
+  static UseHubGateway fromValue(String value) => switch (value) {
+    "False" => .valueFalse,
+    "True" => .valueTrue,
+    _ => throw ArgumentError('Unknown UseHubGateway value: $value'),
+  };
 }

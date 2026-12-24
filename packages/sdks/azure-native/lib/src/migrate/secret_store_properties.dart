@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SecretStoreProperties {
-  final pulumi.Input<String?>? secretStoreId;
-
-  /// Creates a new [SecretStoreProperties].
-  /// [secretStoreId] Optional.
-  const SecretStoreProperties({
-    this.secretStoreId,
-  });
-
+class const SecretStoreProperties({
+  final pulumi.Input<String?>? secretStoreId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretStoreId': ?secretStoreId,
-    };
+    return <String, dynamic>{'secretStoreId': ?secretStoreId};
   }
 
-  factory SecretStoreProperties.fromMap(Map<String, dynamic> map) {
-    return SecretStoreProperties(
-      secretStoreId: (() { final guardedValue = map['secretStoreId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretStoreId: pulumi.decodeOptionalInput(
+        map['secretStoreId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

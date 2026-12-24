@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resource_share_args.dart';
 import 'resource_share_resource_share_configuration.dart';
 import 'resource_share_state.dart';
@@ -147,18 +148,26 @@ import 'resource_share_state.dart';
 class ResourceShare extends pulumi.CustomResource {
   /// Whether principals outside your organization can be associated with a resource share.
   late final pulumi.Output<bool?> allowExternalPrincipals;
+
   /// ARN of the resource share.
   late final pulumi.Output<String> arn;
+
   /// Name of the resource share.
   late final pulumi.Output<String> name;
+
   /// ARNs of the RAM permission to associate with the resource share. If you do not specify an ARN for the permission, RAM automatically attaches the default version of the permission for each resource type. You can associate only one permission with each resource type included in the resource share.
   late final pulumi.Output<List<String>> permissionArns;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration block for the resource share. See `resourceShareConfiguration` Block for details.
-  late final pulumi.Output<ResourceShareResourceShareConfiguration> resourceShareConfiguration;
+  late final pulumi.Output<ResourceShareResourceShareConfiguration>
+  resourceShareConfiguration;
+
   /// Map of tags to assign to the resource share. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -171,19 +180,44 @@ class ResourceShare extends pulumi.CustomResource {
     ResourceShareArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ram/resourceShare:ResourceShare',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ram/resourceShare:ResourceShare',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     allowExternalPrincipals = registerOutput<bool?>('allowExternalPrincipals');
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
-    permissionArns = registerOutput<List<String>>('permissionArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    permissionArns = registerOutput<List<String>>(
+      'permissionArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    resourceShareConfiguration = registerOutput<ResourceShareResourceShareConfiguration>('resourceShareConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceShareResourceShareConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    resourceShareConfiguration =
+        registerOutput<ResourceShareResourceShareConfiguration>(
+          'resourceShareConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ResourceShareResourceShareConfiguration.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ResourceShare] resource's state with the given [name] and [id].
@@ -205,19 +239,44 @@ class ResourceShare extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ram/resourceShare:ResourceShare',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ram/resourceShare:ResourceShare',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowExternalPrincipals = registerOutput<bool?>('allowExternalPrincipals');
     arn = registerOutput<String>('arn');
     this.name = registerOutput<String>('name');
-    permissionArns = registerOutput<List<String>>('permissionArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    permissionArns = registerOutput<List<String>>(
+      'permissionArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    resourceShareConfiguration = registerOutput<ResourceShareResourceShareConfiguration>('resourceShareConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceShareResourceShareConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    resourceShareConfiguration =
+        registerOutput<ResourceShareResourceShareConfiguration>(
+          'resourceShareConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ResourceShareResourceShareConfiguration.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ResourceShare] resource.
@@ -231,11 +290,36 @@ class ResourceShare extends pulumi.CustomResource {
       ) {
     allowExternalPrincipals = registerOutput<bool?>('allowExternalPrincipals');
     arn = registerOutput<String>('arn');
-    this.name = registerOutput<String>('name');
-    permissionArns = registerOutput<List<String>>('permissionArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    permissionArns = registerOutput<List<String>>(
+      'permissionArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    resourceShareConfiguration = registerOutput<ResourceShareResourceShareConfiguration>('resourceShareConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ResourceShareResourceShareConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    resourceShareConfiguration =
+        registerOutput<ResourceShareResourceShareConfiguration>(
+          'resourceShareConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ResourceShareResourceShareConfiguration.fromMap,
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

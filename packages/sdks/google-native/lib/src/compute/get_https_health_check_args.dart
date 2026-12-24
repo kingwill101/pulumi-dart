@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHttpsHealthCheck.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_https_health_check_args_doc}
-class GetHttpsHealthCheckArgs {
-  final pulumi.Input<String> httpsHealthCheck;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetHttpsHealthCheckArgs].
-  /// [httpsHealthCheck] Required.
-  /// [project] Optional.
-  const GetHttpsHealthCheckArgs({
-    required this.httpsHealthCheck,
-    this.project,
-  });
-
+class const GetHttpsHealthCheckArgs({
+  required final pulumi.Input<String> httpsHealthCheck,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'httpsHealthCheck': httpsHealthCheck,
@@ -25,10 +17,13 @@ class GetHttpsHealthCheckArgs {
     };
   }
 
-  factory GetHttpsHealthCheckArgs.fromMap(Map<String, dynamic> map) {
-    return GetHttpsHealthCheckArgs(
-      httpsHealthCheck: pulumi.Input.fromValue(map['httpsHealthCheck'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      httpsHealthCheck: pulumi.decodeInput(
+        map['httpsHealthCheck'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

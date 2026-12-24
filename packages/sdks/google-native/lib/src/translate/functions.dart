@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_dataset_args.dart';
 import 'get_dataset_result.dart';
 import 'get_glossary_args.dart';
@@ -30,11 +31,13 @@ pulumi.Output<GetDatasetResult> getDatasetOutput(
   GetDatasetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:translate/v3:getDataset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDatasetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:translate/v3:getDataset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDatasetResult.fromMap);
 }
 
 /// Gets a glossary. Returns NOT_FOUND, if the glossary doesn't exist.
@@ -57,11 +60,13 @@ pulumi.Output<GetGlossaryResult> getGlossaryOutput(
   GetGlossaryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:translate/v3:getGlossary',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlossaryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:translate/v3:getGlossary',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlossaryResult.fromMap);
 }
 
 /// Gets a single glossary entry by the given id.
@@ -84,11 +89,13 @@ pulumi.Output<GetGlossaryEntryResult> getGlossaryEntryOutput(
   GetGlossaryEntryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:translate/v3:getGlossaryEntry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlossaryEntryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:translate/v3:getGlossaryEntry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlossaryEntryResult.fromMap);
 }
 
 /// Gets a model.
@@ -111,11 +118,13 @@ pulumi.Output<GetModelResult> getModelOutput(
   GetModelArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:translate/v3:getModel',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetModelResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:translate/v3:getModel',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetModelResult.fromMap);
 }
 
 /// Gets a glossary. Returns NOT_FOUND, if the glossary doesn't exist.
@@ -134,13 +143,16 @@ Future<GetGlossaryTranslateV3beta1Result> getGlossaryTranslateV3beta1(
   return GetGlossaryTranslateV3beta1Result.fromMap(result);
 }
 
-pulumi.Output<GetGlossaryTranslateV3beta1Result> getGlossaryTranslateV3beta1Output(
+pulumi.Output<GetGlossaryTranslateV3beta1Result>
+getGlossaryTranslateV3beta1Output(
   GetGlossaryTranslateV3beta1Args args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:translate/v3beta1:getGlossary',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGlossaryTranslateV3beta1Result.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:translate/v3beta1:getGlossary',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGlossaryTranslateV3beta1Result.fromMap);
 }

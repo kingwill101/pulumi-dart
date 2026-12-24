@@ -1,54 +1,41 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'system_data_response.dart';
 
 /// Result data returned by getManagedPrivateEndpoint.
-class GetManagedPrivateEndpointResult {
+class const GetManagedPrivateEndpointResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The groupId in which the managed private endpoint is created.
-  final String? groupId;
+  final String? groupId,
+
   /// Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  final String? id;
+  final String? id,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The ARM resource ID of the resource for which the managed private endpoint is created.
-  final String? privateLinkResourceId;
+  final String? privateLinkResourceId,
+
   /// The region of the resource to which the managed private endpoint is created.
-  final String? privateLinkResourceRegion;
+  final String? privateLinkResourceRegion,
+
   /// The provisioned state of the resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// The user request message.
-  final String? requestMessage;
+  final String? requestMessage,
+
   /// Metadata pertaining to creation and last modification of the resource.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetManagedPrivateEndpointResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [groupId] The groupId in which the managed private endpoint is created.
-  /// [id] Fully qualified resource ID for the resource. Ex - /subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}
-  /// [name] The name of the resource
-  /// [privateLinkResourceId] The ARM resource ID of the resource for which the managed private endpoint is created.
-  /// [privateLinkResourceRegion] The region of the resource to which the managed private endpoint is created.
-  /// [provisioningState] The provisioned state of the resource.
-  /// [requestMessage] The user request message.
-  /// [systemData] Metadata pertaining to creation and last modification of the resource.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetManagedPrivateEndpointResult({
-    this.azureApiVersion,
-    this.groupId,
-    this.id,
-    this.name,
-    this.privateLinkResourceId,
-    this.privateLinkResourceRegion,
-    this.provisioningState,
-    this.requestMessage,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -64,18 +51,36 @@ class GetManagedPrivateEndpointResult {
     };
   }
 
-  factory GetManagedPrivateEndpointResult.fromMap(Map<String, dynamic> map) {
-    return GetManagedPrivateEndpointResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      groupId: (() { final guardedValue = map['groupId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      privateLinkResourceId: (() { final guardedValue = map['privateLinkResourceId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      privateLinkResourceRegion: (() { final guardedValue = map['privateLinkResourceRegion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      requestMessage: (() { final guardedValue = map['requestMessage']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      groupId: pulumi.decodeOptional(map['groupId'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      privateLinkResourceId: pulumi.decodeOptional(
+        map['privateLinkResourceId'],
+        pulumi.decodeString,
+      ),
+      privateLinkResourceRegion: pulumi.decodeOptional(
+        map['privateLinkResourceRegion'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      requestMessage: pulumi.decodeOptional(
+        map['requestMessage'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

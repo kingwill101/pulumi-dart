@@ -1,53 +1,70 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pipe_log_configuration_cloudwatch_logs_log_destination.dart';
 import 'pipe_log_configuration_firehose_log_destination.dart';
 import 'pipe_log_configuration_s3_log_destination.dart';
 
-class PipeLogConfiguration {
+class const PipeLogConfiguration({
   /// Amazon CloudWatch Logs logging configuration settings for the pipe. See `cloudwatchLogsLogDestination` Block for details.
-  final pulumi.Input<PipeLogConfigurationCloudwatchLogsLogDestination?>? cloudwatchLogsLogDestination;
+  final pulumi.Input<PipeLogConfigurationCloudwatchLogsLogDestination?>?
+  cloudwatchLogsLogDestination,
+
   /// Amazon Kinesis Data Firehose logging configuration settings for the pipe. See `firehoseLogDestination` Block for details.
-  final pulumi.Input<PipeLogConfigurationFirehoseLogDestination?>? firehoseLogDestination;
+  final pulumi.Input<PipeLogConfigurationFirehoseLogDestination?>?
+  firehoseLogDestination,
+
   /// String list that specifies whether the execution data (specifically, the `payload`, `awsRequest`, and `awsResponse` fields) is included in the log messages for this pipe. This applies to all log destinations for the pipe. Valid values `ALL`.
-  final pulumi.Input<List<String>?>? includeExecutionDatas;
+  final pulumi.Input<List<String>?>? includeExecutionDatas,
+
   /// Level of logging detail to include. Valid values `OFF`, `ERROR`, `INFO` and `TRACE`.
-  final pulumi.Input<String> level;
+  required final pulumi.Input<String> level,
+
   /// Amazon S3 logging configuration settings for the pipe. See `s3LogDestination` Block for details.
-  final pulumi.Input<PipeLogConfigurationS3LogDestination?>? s3LogDestination;
-
-  /// Creates a new [PipeLogConfiguration].
-  /// [cloudwatchLogsLogDestination] Amazon CloudWatch Logs logging configuration settings for the pipe. See `cloudwatchLogsLogDestination` Block for details.
-  /// [firehoseLogDestination] Amazon Kinesis Data Firehose logging configuration settings for the pipe. See `firehoseLogDestination` Block for details.
-  /// [includeExecutionDatas] String list that specifies whether the execution data (specifically, the `payload`, `awsRequest`, and `awsResponse` fields) is included in the log messages for this pipe. This applies to all log destinations for the pipe. Valid values `ALL`.
-  /// [level] Level of logging detail to include. Valid values `OFF`, `ERROR`, `INFO` and `TRACE`.
-  /// [s3LogDestination] Amazon S3 logging configuration settings for the pipe. See `s3LogDestination` Block for details.
-  const PipeLogConfiguration({
-    this.cloudwatchLogsLogDestination,
-    this.firehoseLogDestination,
-    this.includeExecutionDatas,
-    required this.level,
-    this.s3LogDestination,
-  });
-
+  final pulumi.Input<PipeLogConfigurationS3LogDestination?>? s3LogDestination,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'cloudwatchLogsLogDestination': ?pulumi.Input.mapOptionalInputValue<PipeLogConfigurationCloudwatchLogsLogDestination, Map<String, dynamic>>(cloudwatchLogsLogDestination, (value) => value.toMap()),
-      'firehoseLogDestination': ?pulumi.Input.mapOptionalInputValue<PipeLogConfigurationFirehoseLogDestination, Map<String, dynamic>>(firehoseLogDestination, (value) => value.toMap()),
+      'cloudwatchLogsLogDestination':
+          ?pulumi.Input.mapOptionalInputValue<
+            PipeLogConfigurationCloudwatchLogsLogDestination,
+            Map<String, dynamic>
+          >(cloudwatchLogsLogDestination, (value) => value.toMap()),
+      'firehoseLogDestination':
+          ?pulumi.Input.mapOptionalInputValue<
+            PipeLogConfigurationFirehoseLogDestination,
+            Map<String, dynamic>
+          >(firehoseLogDestination, (value) => value.toMap()),
       'includeExecutionDatas': ?includeExecutionDatas,
       'level': level,
-      's3LogDestination': ?pulumi.Input.mapOptionalInputValue<PipeLogConfigurationS3LogDestination, Map<String, dynamic>>(s3LogDestination, (value) => value.toMap()),
+      's3LogDestination':
+          ?pulumi.Input.mapOptionalInputValue<
+            PipeLogConfigurationS3LogDestination,
+            Map<String, dynamic>
+          >(s3LogDestination, (value) => value.toMap()),
     };
   }
 
-  factory PipeLogConfiguration.fromMap(Map<String, dynamic> map) {
-    return PipeLogConfiguration(
-      cloudwatchLogsLogDestination: (() { final guardedValue = map['cloudwatchLogsLogDestination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PipeLogConfigurationCloudwatchLogsLogDestination.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      firehoseLogDestination: (() { final guardedValue = map['firehoseLogDestination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PipeLogConfigurationFirehoseLogDestination.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      includeExecutionDatas: (() { final guardedValue = map['includeExecutionDatas']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      level: pulumi.Input.fromValue(map['level'] as String),
-      s3LogDestination: (() { final guardedValue = map['s3LogDestination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PipeLogConfigurationS3LogDestination.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudwatchLogsLogDestination: pulumi.decodeOptionalObjectInput(
+        map['cloudwatchLogsLogDestination'],
+        PipeLogConfigurationCloudwatchLogsLogDestination.fromMap,
+      ),
+      firehoseLogDestination: pulumi.decodeOptionalObjectInput(
+        map['firehoseLogDestination'],
+        PipeLogConfigurationFirehoseLogDestination.fromMap,
+      ),
+      includeExecutionDatas: pulumi.decodeOptionalInput(
+        map['includeExecutionDatas'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      level: pulumi.decodeInput(map['level'], pulumi.decodeString),
+      s3LogDestination: pulumi.decodeOptionalObjectInput(
+        map['s3LogDestination'],
+        PipeLogConfigurationS3LogDestination.fromMap,
+      ),
     );
   }
 }

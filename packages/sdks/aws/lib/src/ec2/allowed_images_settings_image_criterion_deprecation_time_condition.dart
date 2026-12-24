@@ -2,25 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AllowedImagesSettingsImageCriterionDeprecationTimeCondition {
+class const AllowedImagesSettingsImageCriterionDeprecationTimeCondition({
   /// Maximum number of days since the AMI was deprecated. Setting this to `0` means no deprecated images are allowed.
-  final pulumi.Input<int?>? maximumDaysSinceDeprecated;
-
-  /// Creates a new [AllowedImagesSettingsImageCriterionDeprecationTimeCondition].
-  /// [maximumDaysSinceDeprecated] Maximum number of days since the AMI was deprecated. Setting this to `0` means no deprecated images are allowed.
-  const AllowedImagesSettingsImageCriterionDeprecationTimeCondition({
-    this.maximumDaysSinceDeprecated,
-  });
-
+  final pulumi.Input<int?>? maximumDaysSinceDeprecated,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maximumDaysSinceDeprecated': ?maximumDaysSinceDeprecated,
     };
   }
 
-  factory AllowedImagesSettingsImageCriterionDeprecationTimeCondition.fromMap(Map<String, dynamic> map) {
-    return AllowedImagesSettingsImageCriterionDeprecationTimeCondition(
-      maximumDaysSinceDeprecated: (() { final guardedValue = map['maximumDaysSinceDeprecated']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maximumDaysSinceDeprecated: pulumi.decodeOptionalInput(
+        map['maximumDaysSinceDeprecated'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

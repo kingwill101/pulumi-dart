@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sdkvoice_global_settings_args.dart';
 import 'sdkvoice_global_settings_state.dart';
 import 'sdkvoice_global_settings_voice_connector.dart';
@@ -145,12 +146,18 @@ class SdkvoiceGlobalSettings extends pulumi.CustomResource {
     SdkvoiceGlobalSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/sdkvoiceGlobalSettings:SdkvoiceGlobalSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    voiceConnector = registerOutput<SdkvoiceGlobalSettingsVoiceConnector>('voiceConnector', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SdkvoiceGlobalSettingsVoiceConnector.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:chime/sdkvoiceGlobalSettings:SdkvoiceGlobalSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    voiceConnector = registerOutput<SdkvoiceGlobalSettingsVoiceConnector>(
+      'voiceConnector',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SdkvoiceGlobalSettingsVoiceConnector.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [SdkvoiceGlobalSettings] resource's state with the given [name] and [id].
@@ -172,12 +179,18 @@ class SdkvoiceGlobalSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/sdkvoiceGlobalSettings:SdkvoiceGlobalSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    voiceConnector = registerOutput<SdkvoiceGlobalSettingsVoiceConnector>('voiceConnector', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SdkvoiceGlobalSettingsVoiceConnector.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:chime/sdkvoiceGlobalSettings:SdkvoiceGlobalSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    voiceConnector = registerOutput<SdkvoiceGlobalSettingsVoiceConnector>(
+      'voiceConnector',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SdkvoiceGlobalSettingsVoiceConnector.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [SdkvoiceGlobalSettings] resource.
@@ -189,6 +202,12 @@ class SdkvoiceGlobalSettings extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    voiceConnector = registerOutput<SdkvoiceGlobalSettingsVoiceConnector>('voiceConnector', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SdkvoiceGlobalSettingsVoiceConnector.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    voiceConnector = registerOutput<SdkvoiceGlobalSettingsVoiceConnector>(
+      'voiceConnector',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SdkvoiceGlobalSettingsVoiceConnector.fromMap,
+      ),
+    );
   }
 }

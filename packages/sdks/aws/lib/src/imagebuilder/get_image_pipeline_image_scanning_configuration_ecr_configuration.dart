@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetImagePipelineImageScanningConfigurationEcrConfiguration {
+class const GetImagePipelineImageScanningConfigurationEcrConfiguration({
   /// Tags that are added to the output containers that are scanned
-  final pulumi.Input<List<String>> containerTags;
+  required final pulumi.Input<List<String>> containerTags,
+
   /// The name of the container repository that Amazon Inspector scans
-  final pulumi.Input<String> repositoryName;
-
-  /// Creates a new [GetImagePipelineImageScanningConfigurationEcrConfiguration].
-  /// [containerTags] Tags that are added to the output containers that are scanned
-  /// [repositoryName] The name of the container repository that Amazon Inspector scans
-  const GetImagePipelineImageScanningConfigurationEcrConfiguration({
-    required this.containerTags,
-    required this.repositoryName,
-  });
-
+  required final pulumi.Input<String> repositoryName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerTags': containerTags,
@@ -23,10 +16,16 @@ class GetImagePipelineImageScanningConfigurationEcrConfiguration {
     };
   }
 
-  factory GetImagePipelineImageScanningConfigurationEcrConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetImagePipelineImageScanningConfigurationEcrConfiguration(
-      containerTags: pulumi.Input.fromValue((map['containerTags'] as List).cast<String>()),
-      repositoryName: pulumi.Input.fromValue(map['repositoryName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerTags: pulumi.decodeInput(
+        map['containerTags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      repositoryName: pulumi.decodeInput(
+        map['repositoryName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

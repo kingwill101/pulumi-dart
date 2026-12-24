@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// `File` containing source content.
-class FileResponse {
+class const FileResponse({
   /// Textual Content.
-  final pulumi.Input<String> content;
+  required final pulumi.Input<String> content,
+
   /// Fingerprint (e.g. github sha) associated with the `File`.
-  final pulumi.Input<String> fingerprint;
+  required final pulumi.Input<String> fingerprint,
+
   /// File name.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [FileResponse].
-  /// [content] Textual Content.
-  /// [fingerprint] Fingerprint (e.g. github sha) associated with the `File`.
-  /// [name] File name.
-  const FileResponse({
-    required this.content,
-    required this.fingerprint,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'content': content,
@@ -29,11 +21,11 @@ class FileResponse {
     };
   }
 
-  factory FileResponse.fromMap(Map<String, dynamic> map) {
-    return FileResponse(
-      content: pulumi.Input.fromValue(map['content'] as String),
-      fingerprint: pulumi.Input.fromValue(map['fingerprint'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      content: pulumi.decodeInput(map['content'], pulumi.decodeString),
+      fingerprint: pulumi.decodeInput(map['fingerprint'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

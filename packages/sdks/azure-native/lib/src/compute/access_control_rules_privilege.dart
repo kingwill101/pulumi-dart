@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of an Access Control Rule Privilege.
-class AccessControlRulesPrivilege {
+class const AccessControlRulesPrivilege({
   /// The name of the privilege.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The HTTP path corresponding to the privilege.
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// The query parameters to match in the path.
-  final pulumi.Input<Map<String, String>?>? queryParameters;
-
-  /// Creates a new [AccessControlRulesPrivilege].
-  /// [name] The name of the privilege.
-  /// [path] The HTTP path corresponding to the privilege.
-  /// [queryParameters] The query parameters to match in the path.
-  const AccessControlRulesPrivilege({
-    required this.name,
-    required this.path,
-    this.queryParameters,
-  });
-
+  final pulumi.Input<Map<String, String>?>? queryParameters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -29,11 +21,14 @@ class AccessControlRulesPrivilege {
     };
   }
 
-  factory AccessControlRulesPrivilege.fromMap(Map<String, dynamic> map) {
-    return AccessControlRulesPrivilege(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      path: pulumi.Input.fromValue(map['path'] as String),
-      queryParameters: (() { final guardedValue = map['queryParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      queryParameters: pulumi.decodeOptionalInput(
+        map['queryParameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

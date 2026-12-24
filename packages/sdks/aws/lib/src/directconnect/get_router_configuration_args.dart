@@ -6,9 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRouterConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_directconnect_get_router_configuration_get_router_configuration_args_doc}
-class GetRouterConfigurationArgs {
+class const GetRouterConfigurationArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the Router Type. For example: `CiscoSystemsInc-2900SeriesRouters-IOS124`
   ///
   /// There is currently no AWS API to retrieve the full list of `routerTypeIdentifier` values. Here is a list of known `RouterType` objects that can be used:
@@ -27,20 +28,11 @@ class GetRouterConfigurationArgs {
   /// {"platform":"PA-3000+ and 5000+ series","routerTypeIdentifier":"PaloAltoNetworks-PA3000and5000series-PANOS803","software":"PAN-OS 8.0.3+","vendor":"Palo Alto Networks","xsltTemplateName":"customer-router-palo-alto-generic.xslt","xsltTemplateNameForMacSec":""}]
   /// }
   /// ```
-  final pulumi.Input<String> routerTypeIdentifier;
+  required final pulumi.Input<String> routerTypeIdentifier,
+
   /// ID of the Direct Connect Virtual Interface
-  final pulumi.Input<String> virtualInterfaceId;
-
-  /// Creates a new [GetRouterConfigurationArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [routerTypeIdentifier] ID of the Router Type. For example: `CiscoSystemsInc-2900SeriesRouters-IOS124`
-  /// [virtualInterfaceId] ID of the Direct Connect Virtual Interface
-  const GetRouterConfigurationArgs({
-    this.region,
-    required this.routerTypeIdentifier,
-    required this.virtualInterfaceId,
-  });
-
+  required final pulumi.Input<String> virtualInterfaceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -49,11 +41,17 @@ class GetRouterConfigurationArgs {
     };
   }
 
-  factory GetRouterConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetRouterConfigurationArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routerTypeIdentifier: pulumi.Input.fromValue(map['routerTypeIdentifier'] as String),
-      virtualInterfaceId: pulumi.Input.fromValue(map['virtualInterfaceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      routerTypeIdentifier: pulumi.decodeInput(
+        map['routerTypeIdentifier'],
+        pulumi.decodeString,
+      ),
+      virtualInterfaceId: pulumi.decodeInput(
+        map['virtualInterfaceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

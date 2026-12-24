@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zip_blob_args.dart';
 import 'zip_blob_state.dart';
 
@@ -30,18 +31,24 @@ class ZipBlob extends pulumi.CustomResource {
     ZipBlobArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/zipBlob:ZipBlob',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:storage/zipBlob:ZipBlob',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     accessTier = registerOutput<String>('accessTier');
     cacheControl = registerOutput<String?>('cacheControl');
     content = registerOutput<dynamic>('content');
     contentMd5 = registerOutput<String?>('contentMd5');
     contentType = registerOutput<String?>('contentType');
     encryptionScope = registerOutput<String?>('encryptionScope');
-    metadata = registerOutput<Map<String, String>>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     parallelism = registerOutput<int?>('parallelism');
     size = registerOutput<int?>('size');
@@ -73,18 +80,24 @@ class ZipBlob extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:storage/zipBlob:ZipBlob',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:storage/zipBlob:ZipBlob',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessTier = registerOutput<String>('accessTier');
     cacheControl = registerOutput<String?>('cacheControl');
     content = registerOutput<dynamic>('content');
     contentMd5 = registerOutput<String?>('contentMd5');
     contentType = registerOutput<String?>('contentType');
     encryptionScope = registerOutput<String?>('encryptionScope');
-    metadata = registerOutput<Map<String, String>>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    metadata = registerOutput<Map<String, String>>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     parallelism = registerOutput<int?>('parallelism');
     size = registerOutput<int?>('size');
@@ -112,8 +125,14 @@ class ZipBlob extends pulumi.CustomResource {
     contentMd5 = registerOutput<String?>('contentMd5');
     contentType = registerOutput<String?>('contentType');
     encryptionScope = registerOutput<String?>('encryptionScope');
-    metadata = registerOutput<Map<String, String>>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    metadata = registerOutput<Map<String, String>>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     parallelism = registerOutput<int?>('parallelism');
     size = registerOutput<int?>('size');
     sourceContent = registerOutput<String?>('sourceContent');

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Destination of the view data. This is optional. Currently only CSV format is supported.
-class FileDestinationResponse {
+class const FileDestinationResponse({
   /// Destination of the view data. Currently only CSV format is supported.
-  final pulumi.Input<List<String>?>? fileFormats;
-
-  /// Creates a new [FileDestinationResponse].
-  /// [fileFormats] Destination of the view data. Currently only CSV format is supported.
-  const FileDestinationResponse({
-    this.fileFormats,
-  });
-
+  final pulumi.Input<List<String>?>? fileFormats,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fileFormats': ?fileFormats,
-    };
+    return <String, dynamic>{'fileFormats': ?fileFormats};
   }
 
-  factory FileDestinationResponse.fromMap(Map<String, dynamic> map) {
-    return FileDestinationResponse(
-      fileFormats: (() { final guardedValue = map['fileFormats']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fileFormats: pulumi.decodeOptionalInput(
+        map['fileFormats'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

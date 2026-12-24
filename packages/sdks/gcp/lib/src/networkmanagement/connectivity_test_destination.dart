@@ -2,32 +2,42 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectivityTestDestination {
+class const ConnectivityTestDestination({
   /// A Cloud SQL instance URI.
-  final pulumi.Input<String?>? cloudSqlInstance;
+  final pulumi.Input<String?>? cloudSqlInstance,
+
   /// Forwarding rule URI. Forwarding rules are frontends for load balancers,
   /// PSC endpoints, and Protocol Forwarding.
-  final pulumi.Input<String?>? forwardingRule;
+  final pulumi.Input<String?>? forwardingRule,
+
   /// A DNS endpoint of Google Kubernetes Engine cluster control plane.
   /// Requires gkeMasterCluster to be set, can't be used simultaneoulsly with
   /// ipAddress or network. Applicable only to destination endpoint.
-  final pulumi.Input<String?>? fqdn;
+  final pulumi.Input<String?>? fqdn,
+
   /// A cluster URI for Google Kubernetes Engine cluster control plane.
-  final pulumi.Input<String?>? gkeMasterCluster;
+  final pulumi.Input<String?>? gkeMasterCluster,
+
   /// A [GKE Pod](https://cloud.google.com/kubernetes-engine/docs/concepts/pod) URI.
-  final pulumi.Input<String?>? gkePod;
+  final pulumi.Input<String?>? gkePod,
+
   /// A Compute Engine instance URI.
-  final pulumi.Input<String?>? instance;
+  final pulumi.Input<String?>? instance,
+
   /// The IP address of the endpoint, which can be an external or internal IP.
-  final pulumi.Input<String?>? ipAddress;
+  final pulumi.Input<String?>? ipAddress,
+
   /// A VPC network URI.
-  final pulumi.Input<String?>? network;
+  final pulumi.Input<String?>? network,
+
   /// For source endpoints, type of the network where the endpoint is located. Not relevant for destination endpoints.
   /// Possible values are: `GCP_NETWORK`, `NON_GCP_NETWORK`, `INTERNET`.
-  final pulumi.Input<String?>? networkType;
+  final pulumi.Input<String?>? networkType,
+
   /// The IP protocol port of the endpoint. Only applicable when protocol is
   /// TCP or UDP.
-  final pulumi.Input<int?>? port;
+  final pulumi.Input<int?>? port,
+
   /// Project ID where the endpoint is located.
   /// The project ID can be derived from the URI if you provide a endpoint or
   /// network URI.
@@ -37,42 +47,14 @@ class ConnectivityTestDestination {
   /// 2. When you are using Shared VPC and the IP address that you provide is
   /// from the service project. In this case, the network that the IP address
   /// resides in is defined in the host project.
-  final pulumi.Input<String?>? projectId;
+  final pulumi.Input<String?>? projectId,
+
   /// A Redis Cluster URI.
-  final pulumi.Input<String?>? redisCluster;
+  final pulumi.Input<String?>? redisCluster,
+
   /// A Redis Instance URI.
-  final pulumi.Input<String?>? redisInstance;
-
-  /// Creates a new [ConnectivityTestDestination].
-  /// [cloudSqlInstance] A Cloud SQL instance URI.
-  /// [forwardingRule] Forwarding rule URI. Forwarding rules are frontends for load balancers,
-  /// [fqdn] A DNS endpoint of Google Kubernetes Engine cluster control plane.
-  /// [gkeMasterCluster] A cluster URI for Google Kubernetes Engine cluster control plane.
-  /// [gkePod] A [GKE Pod](https://cloud.google.com/kubernetes-engine/docs/concepts/pod) URI.
-  /// [instance] A Compute Engine instance URI.
-  /// [ipAddress] The IP address of the endpoint, which can be an external or internal IP.
-  /// [network] A VPC network URI.
-  /// [networkType] For source endpoints, type of the network where the endpoint is located. Not relevant for destination endpoints.
-  /// [port] The IP protocol port of the endpoint. Only applicable when protocol is
-  /// [projectId] Project ID where the endpoint is located.
-  /// [redisCluster] A Redis Cluster URI.
-  /// [redisInstance] A Redis Instance URI.
-  const ConnectivityTestDestination({
-    this.cloudSqlInstance,
-    this.forwardingRule,
-    this.fqdn,
-    this.gkeMasterCluster,
-    this.gkePod,
-    this.instance,
-    this.ipAddress,
-    this.network,
-    this.networkType,
-    this.port,
-    this.projectId,
-    this.redisCluster,
-    this.redisInstance,
-  });
-
+  final pulumi.Input<String?>? redisInstance,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudSqlInstance': ?cloudSqlInstance,
@@ -91,21 +73,48 @@ class ConnectivityTestDestination {
     };
   }
 
-  factory ConnectivityTestDestination.fromMap(Map<String, dynamic> map) {
-    return ConnectivityTestDestination(
-      cloudSqlInstance: (() { final guardedValue = map['cloudSqlInstance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      forwardingRule: (() { final guardedValue = map['forwardingRule']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fqdn: (() { final guardedValue = map['fqdn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      gkeMasterCluster: (() { final guardedValue = map['gkeMasterCluster']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      gkePod: (() { final guardedValue = map['gkePod']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instance: (() { final guardedValue = map['instance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ipAddress: (() { final guardedValue = map['ipAddress']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      network: (() { final guardedValue = map['network']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkType: (() { final guardedValue = map['networkType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      projectId: (() { final guardedValue = map['projectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      redisCluster: (() { final guardedValue = map['redisCluster']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      redisInstance: (() { final guardedValue = map['redisInstance']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudSqlInstance: pulumi.decodeOptionalInput(
+        map['cloudSqlInstance'],
+        pulumi.decodeString,
+      ),
+      forwardingRule: pulumi.decodeOptionalInput(
+        map['forwardingRule'],
+        pulumi.decodeString,
+      ),
+      fqdn: pulumi.decodeOptionalInput(map['fqdn'], pulumi.decodeString),
+      gkeMasterCluster: pulumi.decodeOptionalInput(
+        map['gkeMasterCluster'],
+        pulumi.decodeString,
+      ),
+      gkePod: pulumi.decodeOptionalInput(map['gkePod'], pulumi.decodeString),
+      instance: pulumi.decodeOptionalInput(
+        map['instance'],
+        pulumi.decodeString,
+      ),
+      ipAddress: pulumi.decodeOptionalInput(
+        map['ipAddress'],
+        pulumi.decodeString,
+      ),
+      network: pulumi.decodeOptionalInput(map['network'], pulumi.decodeString),
+      networkType: pulumi.decodeOptionalInput(
+        map['networkType'],
+        pulumi.decodeString,
+      ),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
+      projectId: pulumi.decodeOptionalInput(
+        map['projectId'],
+        pulumi.decodeString,
+      ),
+      redisCluster: pulumi.decodeOptionalInput(
+        map['redisCluster'],
+        pulumi.decodeString,
+      ),
+      redisInstance: pulumi.decodeOptionalInput(
+        map['redisInstance'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

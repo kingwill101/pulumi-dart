@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainCpuTuneEmulatorSched {
+class const DomainCpuTuneEmulatorSched({
   /// Sets the priority level for the emulator's scheduling, influencing its responsiveness relative to other processes.
-  final pulumi.Input<double?>? priority;
+  final pulumi.Input<double?>? priority,
+
   /// Specifies the scheduler type for the emulator, determining how tasks are scheduled and executed on CPUs.
-  final pulumi.Input<String?>? scheduler;
-
-  /// Creates a new [DomainCpuTuneEmulatorSched].
-  /// [priority] Sets the priority level for the emulator's scheduling, influencing its responsiveness relative to other processes.
-  /// [scheduler] Specifies the scheduler type for the emulator, determining how tasks are scheduled and executed on CPUs.
-  const DomainCpuTuneEmulatorSched({
-    this.priority,
-    this.scheduler,
-  });
-
+  final pulumi.Input<String?>? scheduler,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'priority': ?priority,
-      'scheduler': ?scheduler,
-    };
+    return <String, dynamic>{'priority': ?priority, 'scheduler': ?scheduler};
   }
 
-  factory DomainCpuTuneEmulatorSched.fromMap(Map<String, dynamic> map) {
-    return DomainCpuTuneEmulatorSched(
-      priority: (() { final guardedValue = map['priority']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      scheduler: (() { final guardedValue = map['scheduler']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      priority: pulumi.decodeOptionalInput(
+        map['priority'],
+        pulumi.decodeNumber,
+      ),
+      scheduler: pulumi.decodeOptionalInput(
+        map['scheduler'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

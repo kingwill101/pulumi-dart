@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'configuration_policy_group_args.dart';
 import 'sub_resource_response.dart';
 import 'vpn_server_configuration_policy_group_member_response.dart';
@@ -250,20 +251,32 @@ import 'vpn_server_configuration_policy_group_member_response.dart';
 class ConfigurationPolicyGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A unique read-only string that changes whenever the resource is updated.
   late final pulumi.Output<String> etag;
+
   /// Shows if this is a Default VpnServerConfigurationPolicyGroup or not.
   late final pulumi.Output<bool?> isDefault;
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
   late final pulumi.Output<String?> name;
+
   /// List of references to P2SConnectionConfigurations.
-  late final pulumi.Output<List<SubResourceResponse>> p2SConnectionConfigurations;
+  late final pulumi.Output<List<SubResourceResponse>>
+  p2SConnectionConfigurations;
+
   /// Multiple PolicyMembers for VpnServerConfigurationPolicyGroup.
-  late final pulumi.Output<List<VpnServerConfigurationPolicyGroupMemberResponse>?> policyMembers;
+  late final pulumi.Output<
+    List<VpnServerConfigurationPolicyGroupMemberResponse>?
+  >
+  policyMembers;
+
   /// Priority for VpnServerConfigurationPolicyGroup.
   late final pulumi.Output<int?> priority;
+
   /// The provisioning state of the VpnServerConfigurationPolicyGroup resource.
   late final pulumi.Output<String> provisioningState;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -276,17 +289,33 @@ class ConfigurationPolicyGroup extends pulumi.CustomResource {
     ConfigurationPolicyGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:network:ConfigurationPolicyGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:network:ConfigurationPolicyGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
     isDefault = registerOutput<bool?>('isDefault');
     this.name = registerOutput<String?>('name');
-    p2SConnectionConfigurations = registerOutput<List<SubResourceResponse>>('p2SConnectionConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    policyMembers = registerOutput<List<VpnServerConfigurationPolicyGroupMemberResponse>?>('policyMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnServerConfigurationPolicyGroupMemberResponse>(guardedValue, (value) => VpnServerConfigurationPolicyGroupMemberResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    p2SConnectionConfigurations = registerOutput<List<SubResourceResponse>>(
+      'p2SConnectionConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    policyMembers =
+        registerOutput<List<VpnServerConfigurationPolicyGroupMemberResponse>?>(
+          'policyMembers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpnServerConfigurationPolicyGroupMemberResponse.fromMap,
+            ),
+          ),
+        );
     priority = registerOutput<int?>('priority');
     provisioningState = registerOutput<String>('provisioningState');
     type = registerOutput<String>('type');
@@ -304,9 +333,25 @@ class ConfigurationPolicyGroup extends pulumi.CustomResource {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     etag = registerOutput<String>('etag');
     isDefault = registerOutput<bool?>('isDefault');
-    this.name = registerOutput<String?>('name');
-    p2SConnectionConfigurations = registerOutput<List<SubResourceResponse>>('p2SConnectionConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubResourceResponse>(guardedValue, (value) => SubResourceResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    policyMembers = registerOutput<List<VpnServerConfigurationPolicyGroupMemberResponse>?>('policyMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VpnServerConfigurationPolicyGroupMemberResponse>(guardedValue, (value) => VpnServerConfigurationPolicyGroupMemberResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String?>('name');
+    p2SConnectionConfigurations = registerOutput<List<SubResourceResponse>>(
+      'p2SConnectionConfigurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SubResourceResponse.fromMap),
+      ),
+    );
+    policyMembers =
+        registerOutput<List<VpnServerConfigurationPolicyGroupMemberResponse>?>(
+          'policyMembers',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              VpnServerConfigurationPolicyGroupMemberResponse.fromMap,
+            ),
+          ),
+        );
     priority = registerOutput<int?>('priority');
     provisioningState = registerOutput<String>('provisioningState');
     type = registerOutput<String>('type');

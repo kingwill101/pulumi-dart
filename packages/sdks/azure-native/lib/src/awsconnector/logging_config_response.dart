@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of LoggingConfig
-class LoggingConfigResponse {
+class const LoggingConfigResponse({
   /// Set this property to filter the application logs for your function that Lambda sends to CloudWatch. Lambda only sends application logs at the selected level of detail and lower, where ``TRACE`` is the highest level and ``FATAL`` is the lowest.
-  final pulumi.Input<String?>? applicationLogLevel;
+  final pulumi.Input<String?>? applicationLogLevel,
+
   /// The format in which Lambda sends your function's application and system logs to CloudWatch. Select between plain text and structured JSON.
-  final pulumi.Input<String?>? logFormat;
+  final pulumi.Input<String?>? logFormat,
+
   /// The name of the Amazon CloudWatch log group the function sends logs to. By default, Lambda functions send logs to a default log group named ``/aws/lambda/&lt;function name&gt;``. To use a different log group, enter an existing log group or enter a new log group name.
-  final pulumi.Input<String?>? logGroup;
+  final pulumi.Input<String?>? logGroup,
+
   /// Set this property to filter the system logs for your function that Lambda sends to CloudWatch. Lambda only sends system logs at the selected level of detail and lower, where ``DEBUG`` is the highest level and ``WARN`` is the lowest.
-  final pulumi.Input<String?>? systemLogLevel;
-
-  /// Creates a new [LoggingConfigResponse].
-  /// [applicationLogLevel] Set this property to filter the application logs for your function that Lambda sends to CloudWatch. Lambda only sends application logs at the selected level of detail and lower, where ``TRACE`` is the highest level and ``FATAL`` is the lowest.
-  /// [logFormat] The format in which Lambda sends your function's application and system logs to CloudWatch. Select between plain text and structured JSON.
-  /// [logGroup] The name of the Amazon CloudWatch log group the function sends logs to. By default, Lambda functions send logs to a default log group named ``/aws/lambda/&lt;function name&gt;``. To use a different log group, enter an existing log group or enter a new log group name.
-  /// [systemLogLevel] Set this property to filter the system logs for your function that Lambda sends to CloudWatch. Lambda only sends system logs at the selected level of detail and lower, where ``DEBUG`` is the highest level and ``WARN`` is the lowest.
-  const LoggingConfigResponse({
-    this.applicationLogLevel,
-    this.logFormat,
-    this.logGroup,
-    this.systemLogLevel,
-  });
-
+  final pulumi.Input<String?>? systemLogLevel,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationLogLevel': ?applicationLogLevel,
@@ -34,12 +25,24 @@ class LoggingConfigResponse {
     };
   }
 
-  factory LoggingConfigResponse.fromMap(Map<String, dynamic> map) {
-    return LoggingConfigResponse(
-      applicationLogLevel: (() { final guardedValue = map['applicationLogLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logFormat: (() { final guardedValue = map['logFormat']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logGroup: (() { final guardedValue = map['logGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      systemLogLevel: (() { final guardedValue = map['systemLogLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationLogLevel: pulumi.decodeOptionalInput(
+        map['applicationLogLevel'],
+        pulumi.decodeString,
+      ),
+      logFormat: pulumi.decodeOptionalInput(
+        map['logFormat'],
+        pulumi.decodeString,
+      ),
+      logGroup: pulumi.decodeOptionalInput(
+        map['logGroup'],
+        pulumi.decodeString,
+      ),
+      systemLogLevel: pulumi.decodeOptionalInput(
+        map['systemLogLevel'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

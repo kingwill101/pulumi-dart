@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Private Connectivity
-class PrivateConnectivity {
+class const PrivateConnectivity({
   /// A reference to a private connection resource. Format: `projects/{project}/locations/{location}/privateConnections/{name}`
-  final pulumi.Input<String> privateConnection;
-
-  /// Creates a new [PrivateConnectivity].
-  /// [privateConnection] A reference to a private connection resource. Format: `projects/{project}/locations/{location}/privateConnections/{name}`
-  const PrivateConnectivity({
-    required this.privateConnection,
-  });
-
+  required final pulumi.Input<String> privateConnection,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'privateConnection': privateConnection,
-    };
+    return <String, dynamic>{'privateConnection': privateConnection};
   }
 
-  factory PrivateConnectivity.fromMap(Map<String, dynamic> map) {
-    return PrivateConnectivity(
-      privateConnection: pulumi.Input.fromValue(map['privateConnection'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateConnection: pulumi.decodeInput(
+        map['privateConnection'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

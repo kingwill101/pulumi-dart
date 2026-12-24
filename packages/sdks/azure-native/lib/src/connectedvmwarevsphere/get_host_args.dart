@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHost.
 /// {@endtemplate}
 /// {@macro pulumi_connectedvmwarevsphere_get_host_args_doc}
-class GetHostArgs {
+class const GetHostArgs({
   /// Name of the host.
-  final pulumi.Input<String> hostName;
+  required final pulumi.Input<String> hostName,
+
   /// The Resource Group Name.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetHostArgs].
-  /// [hostName] Name of the host.
-  /// [resourceGroupName] The Resource Group Name.
-  const GetHostArgs({
-    required this.hostName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hostName': hostName,
@@ -27,10 +20,13 @@ class GetHostArgs {
     };
   }
 
-  factory GetHostArgs.fromMap(Map<String, dynamic> map) {
-    return GetHostArgs(
-      hostName: pulumi.Input.fromValue(map['hostName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hostName: pulumi.decodeInput(map['hostName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

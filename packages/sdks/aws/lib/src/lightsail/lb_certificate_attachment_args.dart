@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for LbCertificateAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_lightsail_lb_certificate_attachment_lb_certificate_attachment_args_doc}
-class LbCertificateAttachmentArgs {
+class const LbCertificateAttachmentArgs({
   /// Name of your SSL/TLS certificate.
-  final pulumi.Input<String> certificateName;
+  required final pulumi.Input<String> certificateName,
+
   /// Name of the load balancer to which you want to associate the SSL/TLS certificate.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> lbName;
+  required final pulumi.Input<String> lbName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [LbCertificateAttachmentArgs].
-  /// [certificateName] Name of your SSL/TLS certificate.
-  /// [lbName] Name of the load balancer to which you want to associate the SSL/TLS certificate.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const LbCertificateAttachmentArgs({
-    required this.certificateName,
-    required this.lbName,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateName': certificateName,
@@ -34,11 +26,14 @@ class LbCertificateAttachmentArgs {
     };
   }
 
-  factory LbCertificateAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return LbCertificateAttachmentArgs(
-      certificateName: pulumi.Input.fromValue(map['certificateName'] as String),
-      lbName: pulumi.Input.fromValue(map['lbName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateName: pulumi.decodeInput(
+        map['certificateName'],
+        pulumi.decodeString,
+      ),
+      lbName: pulumi.decodeInput(map['lbName'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

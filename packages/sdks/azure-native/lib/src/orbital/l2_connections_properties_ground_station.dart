@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A reference to an Microsoft.Orbital/groundStations resource to route traffic for.
-class L2ConnectionsPropertiesGroundStation {
+class const L2ConnectionsPropertiesGroundStation({
   /// Resource ID.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [L2ConnectionsPropertiesGroundStation].
-  /// [id] Resource ID.
-  const L2ConnectionsPropertiesGroundStation({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory L2ConnectionsPropertiesGroundStation.fromMap(Map<String, dynamic> map) {
-    return L2ConnectionsPropertiesGroundStation(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

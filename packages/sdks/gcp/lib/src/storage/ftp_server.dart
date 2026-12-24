@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ftp_server_args.dart';
 import 'ftp_server_external_config.dart';
 import 'ftp_server_internal_config.dart';
@@ -450,6 +451,7 @@ class FtpServer extends pulumi.CustomResource {
   /// The access type for this SFTP server. Possible values: INTERNAL, EXTERNAL
   /// Possible values are: `INTERNAL`, `EXTERNAL`.
   late final pulumi.Output<String> accessType;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -457,33 +459,44 @@ class FtpServer extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A display name for the server.
   late final pulumi.Output<String?> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Configuration for external access type SFTP servers.
   /// Structure is documented below.
   late final pulumi.Output<FtpServerExternalConfig?> externalConfig;
+
   /// Configuration for internal access type SFTP servers.
   /// Structure is documented below.
   late final pulumi.Output<FtpServerInternalConfig?> internalConfig;
+
   /// A set of key/value label pairs to assign to the Storage FTP Server.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location (region) of the Storage FTP Server.
   late final pulumi.Output<String> location;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// A unique ID for the server. Must start with a lowercase letter, and end with a lowercase letter or number. Can contain lowercase letters, numbers, and hyphens. Maximum 30 characters.
   late final pulumi.Output<String> serverId;
+
   /// The email address of the service agent associated with the SFTP server.
   late final pulumi.Output<String> serviceAgent;
+
   /// The operational lifecycle state of the SFTP server.
   late final pulumi.Output<String> state;
 
@@ -496,22 +509,50 @@ class FtpServer extends pulumi.CustomResource {
     FtpServerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/ftpServer:FtpServer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:storage/ftpServer:FtpServer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     accessType = registerOutput<String>('accessType');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    externalConfig = registerOutput<FtpServerExternalConfig?>('externalConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FtpServerExternalConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    internalConfig = registerOutput<FtpServerInternalConfig?>('internalConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FtpServerInternalConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    externalConfig = registerOutput<FtpServerExternalConfig?>(
+      'externalConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FtpServerExternalConfig.fromMap),
+    );
+    internalConfig = registerOutput<FtpServerInternalConfig?>(
+      'internalConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FtpServerInternalConfig.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serverId = registerOutput<String>('serverId');
     serviceAgent = registerOutput<String>('serviceAgent');
     state = registerOutput<String>('state');
@@ -536,21 +577,49 @@ class FtpServer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/ftpServer:FtpServer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:storage/ftpServer:FtpServer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessType = registerOutput<String>('accessType');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    externalConfig = registerOutput<FtpServerExternalConfig?>('externalConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FtpServerExternalConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    internalConfig = registerOutput<FtpServerInternalConfig?>('internalConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FtpServerInternalConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    externalConfig = registerOutput<FtpServerExternalConfig?>(
+      'externalConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FtpServerExternalConfig.fromMap),
+    );
+    internalConfig = registerOutput<FtpServerInternalConfig?>(
+      'internalConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FtpServerInternalConfig.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serverId = registerOutput<String>('serverId');
     serviceAgent = registerOutput<String>('serviceAgent');
     this.state = registerOutput<String>('state');
@@ -563,19 +632,47 @@ class FtpServer extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     accessType = registerOutput<String>('accessType');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    externalConfig = registerOutput<FtpServerExternalConfig?>('externalConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FtpServerExternalConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    internalConfig = registerOutput<FtpServerInternalConfig?>('internalConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FtpServerInternalConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    externalConfig = registerOutput<FtpServerExternalConfig?>(
+      'externalConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FtpServerExternalConfig.fromMap),
+    );
+    internalConfig = registerOutput<FtpServerInternalConfig?>(
+      'internalConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FtpServerInternalConfig.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serverId = registerOutput<String>('serverId');
     serviceAgent = registerOutput<String>('serviceAgent');
     state = registerOutput<String>('state');

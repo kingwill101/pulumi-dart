@@ -1,33 +1,24 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getStack.
-class GetStackResult {
+class const GetStackResult({
   /// The Pulumi Cloud organization name.
-  final String? organizationName;
+  final String? organizationName,
+
   /// The project name.
-  final String? projectName;
+  final String? projectName,
+
   /// The stack's unique Pulumi Cloud identifier, which is distinct from the `organization/project/stack` name.
-  final String? stackId;
+  final String? stackId,
+
   /// The stack name.
-  final String? stackName;
+  final String? stackName,
+
   /// The stack's tags.
-  final Map<String, String>? tags;
-
-  /// Creates a new [GetStackResult].
-  /// [organizationName] The Pulumi Cloud organization name.
-  /// [projectName] The project name.
-  /// [stackId] The stack's unique Pulumi Cloud identifier, which is distinct from the `organization/project/stack` name.
-  /// [stackName] The stack name.
-  /// [tags] The stack's tags.
-  const GetStackResult({
-    this.organizationName,
-    this.projectName,
-    this.stackId,
-    this.stackName,
-    this.tags,
-  });
-
+  final Map<String, String>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'organizationName': ?organizationName,
@@ -38,13 +29,22 @@ class GetStackResult {
     };
   }
 
-  factory GetStackResult.fromMap(Map<String, dynamic> map) {
-    return GetStackResult(
-      organizationName: (() { final guardedValue = map['organizationName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      projectName: (() { final guardedValue = map['projectName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      stackId: (() { final guardedValue = map['stackId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      stackName: (() { final guardedValue = map['stackName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationName: pulumi.decodeOptional(
+        map['organizationName'],
+        pulumi.decodeString,
+      ),
+      projectName: pulumi.decodeOptional(
+        map['projectName'],
+        pulumi.decodeString,
+      ),
+      stackId: pulumi.decodeOptional(map['stackId'], pulumi.decodeString),
+      stackName: pulumi.decodeOptional(map['stackName'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

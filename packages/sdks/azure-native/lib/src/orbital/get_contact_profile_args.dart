@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getContactProfile.
 /// {@endtemplate}
 /// {@macro pulumi_orbital_get_contact_profile_args_doc}
-class GetContactProfileArgs {
+class const GetContactProfileArgs({
   /// Contact Profile name.
-  final pulumi.Input<String> contactProfileName;
+  required final pulumi.Input<String> contactProfileName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetContactProfileArgs].
-  /// [contactProfileName] Contact Profile name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetContactProfileArgs({
-    required this.contactProfileName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contactProfileName': contactProfileName,
@@ -27,10 +20,16 @@ class GetContactProfileArgs {
     };
   }
 
-  factory GetContactProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetContactProfileArgs(
-      contactProfileName: pulumi.Input.fromValue(map['contactProfileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contactProfileName: pulumi.decodeInput(
+        map['contactProfileName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

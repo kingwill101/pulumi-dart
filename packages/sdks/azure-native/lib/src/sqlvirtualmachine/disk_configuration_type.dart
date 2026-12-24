@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Disk configuration to apply to SQL Server.
-enum DiskConfigurationType implements pulumi.PulumiEnum<String> {
+enum DiskConfigurationType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   nEW("NEW"),
   eXTEND("EXTEND"),
   aDD("ADD");
 
-  const DiskConfigurationType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DiskConfigurationType fromValue(String value) {
-    for (final item in DiskConfigurationType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DiskConfigurationType value: $value');
-  }
+  static DiskConfigurationType fromValue(String value) => switch (value) {
+    "NEW" => .nEW,
+    "EXTEND" => .eXTEND,
+    "ADD" => .aDD,
+    _ => throw ArgumentError('Unknown DiskConfigurationType value: $value'),
+  };
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPlan.
 /// {@endtemplate}
 /// {@macro pulumi_devcenter_get_plan_args_doc}
-class GetPlanArgs {
+class const GetPlanArgs({
   /// The name of the devcenter plan.
-  final pulumi.Input<String> planName;
+  required final pulumi.Input<String> planName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPlanArgs].
-  /// [planName] The name of the devcenter plan.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetPlanArgs({
-    required this.planName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'planName': planName,
@@ -27,10 +20,13 @@ class GetPlanArgs {
     };
   }
 
-  factory GetPlanArgs.fromMap(Map<String, dynamic> map) {
-    return GetPlanArgs(
-      planName: pulumi.Input.fromValue(map['planName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      planName: pulumi.decodeInput(map['planName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

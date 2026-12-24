@@ -1,27 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_v2_server_side_encryption_configuration_rule.dart';
 
-class BucketV2ServerSideEncryptionConfiguration {
+class const BucketV2ServerSideEncryptionConfiguration({
   /// Single object for server-side encryption by default configuration. See `server_side_encryption_configuration.rule` Block below for details.
-  final pulumi.Input<List<BucketV2ServerSideEncryptionConfigurationRule>> rules;
-
-  /// Creates a new [BucketV2ServerSideEncryptionConfiguration].
-  /// [rules] Single object for server-side encryption by default configuration. See `server_side_encryption_configuration.rule` Block below for details.
-  const BucketV2ServerSideEncryptionConfiguration({
-    required this.rules,
-  });
-
+  required final pulumi.Input<
+    List<BucketV2ServerSideEncryptionConfigurationRule>
+  >
+  rules,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'rules': pulumi.Input.mapInputValue<List<BucketV2ServerSideEncryptionConfigurationRule>, List<Map<String, dynamic>>>(rules, (value) => pulumi.Input.encodeList<BucketV2ServerSideEncryptionConfigurationRule, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'rules':
+          pulumi.Input.mapInputValue<
+            List<BucketV2ServerSideEncryptionConfigurationRule>,
+            List<Map<String, dynamic>>
+          >(
+            rules,
+            (value) =>
+                pulumi.Input.encodeList<
+                  BucketV2ServerSideEncryptionConfigurationRule,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory BucketV2ServerSideEncryptionConfiguration.fromMap(Map<String, dynamic> map) {
-    return BucketV2ServerSideEncryptionConfiguration(
-      rules: pulumi.Input.fromValue(pulumi.Input.decodeList<BucketV2ServerSideEncryptionConfigurationRule>(map['rules']!, (value) => BucketV2ServerSideEncryptionConfigurationRule.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      rules: pulumi.decodeInput(
+        map['rules'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          BucketV2ServerSideEncryptionConfigurationRule.fromMap,
+        ),
+      ),
     );
   }
 }

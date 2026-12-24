@@ -1,55 +1,59 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'transparent_data_encryption_state.dart';
 
 /// {@template pulumi_sql_transparent_data_encryption_args_doc}
 /// The set of arguments for TransparentDataEncryption.
 /// {@endtemplate}
 /// {@macro pulumi_sql_transparent_data_encryption_args_doc}
-class TransparentDataEncryptionArgs {
+class const TransparentDataEncryptionArgs({
   /// The name of the logical database for which the security alert policy is defined.
-  final pulumi.Input<String> databaseName;
+  required final pulumi.Input<String> databaseName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the server.
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// Specifies the state of the transparent data encryption.
-  final pulumi.Input<TransparentDataEncryptionState> state;
+  required final pulumi.Input<TransparentDataEncryptionState> state,
+
   /// The name of the transparent data encryption configuration.
-  final pulumi.Input<String?>? tdeName;
-
-  /// Creates a new [TransparentDataEncryptionArgs].
-  /// [databaseName] The name of the logical database for which the security alert policy is defined.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [serverName] The name of the server.
-  /// [state] Specifies the state of the transparent data encryption.
-  /// [tdeName] The name of the transparent data encryption configuration.
-  const TransparentDataEncryptionArgs({
-    required this.databaseName,
-    required this.resourceGroupName,
-    required this.serverName,
-    required this.state,
-    this.tdeName,
-  });
-
+  final pulumi.Input<String?>? tdeName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'databaseName': databaseName,
       'resourceGroupName': resourceGroupName,
       'serverName': serverName,
-      'state': pulumi.Input.mapInputValue<TransparentDataEncryptionState, String>(state, (value) => value.wireValue),
+      'state':
+          pulumi.Input.mapInputValue<TransparentDataEncryptionState, String>(
+            state,
+            (value) => value.wireValue,
+          ),
       'tdeName': ?tdeName,
     };
   }
 
-  factory TransparentDataEncryptionArgs.fromMap(Map<String, dynamic> map) {
-    return TransparentDataEncryptionArgs(
-      databaseName: pulumi.Input.fromValue(map['databaseName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      state: pulumi.Input.fromValue(TransparentDataEncryptionState.fromValue(map['state']! as String)),
-      tdeName: (() { final guardedValue = map['tdeName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      databaseName: pulumi.decodeInput(
+        map['databaseName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      state: pulumi.decodeEnumInput(
+        map['state'],
+        TransparentDataEncryptionState.fromValue,
+      ),
+      tdeName: pulumi.decodeOptionalInput(map['tdeName'], pulumi.decodeString),
     );
   }
 }

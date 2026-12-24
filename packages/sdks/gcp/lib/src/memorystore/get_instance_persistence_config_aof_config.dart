@@ -2,29 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInstancePersistenceConfigAofConfig {
+class const GetInstancePersistenceConfigAofConfig({
   /// Optional. The fsync mode.
   /// Possible values:
   /// NEVER
   /// EVERY_SEC
   /// ALWAYS
-  final pulumi.Input<String> appendFsync;
-
-  /// Creates a new [GetInstancePersistenceConfigAofConfig].
-  /// [appendFsync] Optional. The fsync mode.
-  const GetInstancePersistenceConfigAofConfig({
-    required this.appendFsync,
-  });
-
+  required final pulumi.Input<String> appendFsync,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'appendFsync': appendFsync,
-    };
+    return <String, dynamic>{'appendFsync': appendFsync};
   }
 
-  factory GetInstancePersistenceConfigAofConfig.fromMap(Map<String, dynamic> map) {
-    return GetInstancePersistenceConfigAofConfig(
-      appendFsync: pulumi.Input.fromValue(map['appendFsync'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      appendFsync: pulumi.decodeInput(map['appendFsync'], pulumi.decodeString),
     );
   }
 }

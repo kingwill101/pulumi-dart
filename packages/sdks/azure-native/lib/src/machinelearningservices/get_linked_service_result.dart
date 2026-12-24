@@ -1,43 +1,33 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'identity_response.dart';
 import 'linked_service_props_response.dart';
 
 /// Result data returned by getLinkedService.
-class GetLinkedServiceResult {
+class const GetLinkedServiceResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// ResourceId of the link of the linked service.
-  final String? id;
+  final String? id,
+
   /// Identity for the resource.
-  final IdentityResponse? identity;
+  final IdentityResponse? identity,
+
   /// location of the linked service.
-  final String? location;
+  final String? location,
+
   /// Friendly name of the linked service.
-  final String? name;
+  final String? name,
+
   /// LinkedService specific properties.
-  final LinkedServicePropsResponse? properties;
+  final LinkedServicePropsResponse? properties,
+
   /// Resource type of linked service.
-  final String? type;
-
-  /// Creates a new [GetLinkedServiceResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [id] ResourceId of the link of the linked service.
-  /// [identity] Identity for the resource.
-  /// [location] location of the linked service.
-  /// [name] Friendly name of the linked service.
-  /// [properties] LinkedService specific properties.
-  /// [type] Resource type of linked service.
-  const GetLinkedServiceResult({
-    this.azureApiVersion,
-    this.id,
-    this.identity,
-    this.location,
-    this.name,
-    this.properties,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -50,15 +40,24 @@ class GetLinkedServiceResult {
     };
   }
 
-  factory GetLinkedServiceResult.fromMap(Map<String, dynamic> map) {
-    return GetLinkedServiceResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return IdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return LinkedServicePropsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        IdentityResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        LinkedServicePropsResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

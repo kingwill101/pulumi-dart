@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesDiskTransient {
+class const DomainDevicesDiskTransient({
   /// Indicates if the transient disk device shares backing storage with other devices.
-  final pulumi.Input<String?>? shareBacking;
-
-  /// Creates a new [DomainDevicesDiskTransient].
-  /// [shareBacking] Indicates if the transient disk device shares backing storage with other devices.
-  const DomainDevicesDiskTransient({
-    this.shareBacking,
-  });
-
+  final pulumi.Input<String?>? shareBacking,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'shareBacking': ?shareBacking,
-    };
+    return <String, dynamic>{'shareBacking': ?shareBacking};
   }
 
-  factory DomainDevicesDiskTransient.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesDiskTransient(
-      shareBacking: (() { final guardedValue = map['shareBacking']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      shareBacking: pulumi.decodeOptionalInput(
+        map['shareBacking'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

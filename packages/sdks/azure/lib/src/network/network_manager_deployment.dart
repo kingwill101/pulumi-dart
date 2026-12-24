@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'network_manager_deployment_args.dart';
 import 'network_manager_deployment_state.dart';
 
@@ -1278,12 +1279,16 @@ import 'network_manager_deployment_state.dart';
 class NetworkManagerDeployment extends pulumi.CustomResource {
   /// A list of Network Manager Configuration IDs which should be aligned with `scopeAccess`.
   late final pulumi.Output<List<String>> configurationIds;
+
   /// Specifies the location which the configurations will be deployed to. Changing this forces a new Network Manager Deployment to be created.
   late final pulumi.Output<String> location;
+
   /// Specifies the ID of the Network Manager. Changing this forces a new Network Manager Deployment to be created.
   late final pulumi.Output<String> networkManagerId;
+
   /// Specifies the configuration deployment type. Possible values are `Connectivity`, `SecurityAdmin` and `Routing`. Changing this forces a new Network Manager Deployment to be created.
   late final pulumi.Output<String> scopeAccess;
+
   /// A mapping of key values pairs that can be used to keep the deployment up with the Network Manager configurations and rules.
   late final pulumi.Output<Map<String, String>?> triggers;
 
@@ -1296,16 +1301,28 @@ class NetworkManagerDeployment extends pulumi.CustomResource {
     NetworkManagerDeploymentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkManagerDeployment:NetworkManagerDeployment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    configurationIds = registerOutput<List<String>>('configurationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/networkManagerDeployment:NetworkManagerDeployment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    configurationIds = registerOutput<List<String>>(
+      'configurationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     networkManagerId = registerOutput<String>('networkManagerId');
     scopeAccess = registerOutput<String>('scopeAccess');
-    triggers = registerOutput<Map<String, String>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    triggers = registerOutput<Map<String, String>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [NetworkManagerDeployment] resource's state with the given [name] and [id].
@@ -1327,16 +1344,28 @@ class NetworkManagerDeployment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/networkManagerDeployment:NetworkManagerDeployment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    configurationIds = registerOutput<List<String>>('configurationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/networkManagerDeployment:NetworkManagerDeployment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    configurationIds = registerOutput<List<String>>(
+      'configurationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     networkManagerId = registerOutput<String>('networkManagerId');
     scopeAccess = registerOutput<String>('scopeAccess');
-    triggers = registerOutput<Map<String, String>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    triggers = registerOutput<Map<String, String>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [NetworkManagerDeployment] resource.
@@ -1348,10 +1377,22 @@ class NetworkManagerDeployment extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    configurationIds = registerOutput<List<String>>('configurationIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    configurationIds = registerOutput<List<String>>(
+      'configurationIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     networkManagerId = registerOutput<String>('networkManagerId');
     scopeAccess = registerOutput<String>('scopeAccess');
-    triggers = registerOutput<Map<String, String>?>('triggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    triggers = registerOutput<Map<String, String>?>(
+      'triggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

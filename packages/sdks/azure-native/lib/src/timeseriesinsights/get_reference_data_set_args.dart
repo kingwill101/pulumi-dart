@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReferenceDataSet.
 /// {@endtemplate}
 /// {@macro pulumi_timeseriesinsights_get_reference_data_set_args_doc}
-class GetReferenceDataSetArgs {
+class const GetReferenceDataSetArgs({
   /// The name of the Time Series Insights environment associated with the specified resource group.
-  final pulumi.Input<String> environmentName;
+  required final pulumi.Input<String> environmentName,
+
   /// The name of the Time Series Insights reference data set associated with the specified environment.
-  final pulumi.Input<String> referenceDataSetName;
+  required final pulumi.Input<String> referenceDataSetName,
+
   /// Name of an Azure Resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetReferenceDataSetArgs].
-  /// [environmentName] The name of the Time Series Insights environment associated with the specified resource group.
-  /// [referenceDataSetName] The name of the Time Series Insights reference data set associated with the specified environment.
-  /// [resourceGroupName] Name of an Azure Resource group.
-  const GetReferenceDataSetArgs({
-    required this.environmentName,
-    required this.referenceDataSetName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environmentName': environmentName,
@@ -32,11 +24,20 @@ class GetReferenceDataSetArgs {
     };
   }
 
-  factory GetReferenceDataSetArgs.fromMap(Map<String, dynamic> map) {
-    return GetReferenceDataSetArgs(
-      environmentName: pulumi.Input.fromValue(map['environmentName'] as String),
-      referenceDataSetName: pulumi.Input.fromValue(map['referenceDataSetName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environmentName: pulumi.decodeInput(
+        map['environmentName'],
+        pulumi.decodeString,
+      ),
+      referenceDataSetName: pulumi.decodeInput(
+        map['referenceDataSetName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

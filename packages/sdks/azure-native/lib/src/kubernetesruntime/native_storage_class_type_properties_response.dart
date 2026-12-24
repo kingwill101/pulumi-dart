@@ -3,26 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of Native StorageClass
-class NativeStorageClassTypePropertiesResponse {
+class const NativeStorageClassTypePropertiesResponse({
   /// Type of a storage class
   /// Expected value is 'Native'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [NativeStorageClassTypePropertiesResponse].
-  /// [type] Type of a storage class
-  const NativeStorageClassTypePropertiesResponse({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory NativeStorageClassTypePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return NativeStorageClassTypePropertiesResponse(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

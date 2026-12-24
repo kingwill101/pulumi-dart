@@ -1,69 +1,70 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'memcache_parameters_response.dart';
 
-class NodeResponse {
+class const NodeResponse({
   /// Hostname or IP address of the Memcached node used by the clients to connect to the Memcached server on this node.
-  final pulumi.Input<String> host;
+  required final pulumi.Input<String> host,
+
   /// The full version of memcached server running on this node. e.g. - memcached-1.5.16
-  final pulumi.Input<String> memcacheFullVersion;
+  required final pulumi.Input<String> memcacheFullVersion,
+
   /// Major version of memcached server running on this node, e.g. MEMCACHE_1_5
-  final pulumi.Input<String> memcacheVersion;
+  required final pulumi.Input<String> memcacheVersion,
+
   /// Identifier of the Memcached node. The node id does not include project or location like the Memcached instance name.
-  final pulumi.Input<String> nodeId;
+  required final pulumi.Input<String> nodeId,
+
   /// User defined parameters currently applied to the node.
-  final pulumi.Input<MemcacheParametersResponse> parameters;
+  required final pulumi.Input<MemcacheParametersResponse> parameters,
+
   /// The port number of the Memcached server on this node.
-  final pulumi.Input<int> port;
+  required final pulumi.Input<int> port,
+
   /// Current state of the Memcached node.
-  final pulumi.Input<String> state;
+  required final pulumi.Input<String> state,
+
   /// Location (GCP Zone) for the Memcached node.
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [NodeResponse].
-  /// [host] Hostname or IP address of the Memcached node used by the clients to connect to the Memcached server on this node.
-  /// [memcacheFullVersion] The full version of memcached server running on this node. e.g. - memcached-1.5.16
-  /// [memcacheVersion] Major version of memcached server running on this node, e.g. MEMCACHE_1_5
-  /// [nodeId] Identifier of the Memcached node. The node id does not include project or location like the Memcached instance name.
-  /// [parameters] User defined parameters currently applied to the node.
-  /// [port] The port number of the Memcached server on this node.
-  /// [state] Current state of the Memcached node.
-  /// [zone] Location (GCP Zone) for the Memcached node.
-  const NodeResponse({
-    required this.host,
-    required this.memcacheFullVersion,
-    required this.memcacheVersion,
-    required this.nodeId,
-    required this.parameters,
-    required this.port,
-    required this.state,
-    required this.zone,
-  });
-
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'host': host,
       'memcacheFullVersion': memcacheFullVersion,
       'memcacheVersion': memcacheVersion,
       'nodeId': nodeId,
-      'parameters': pulumi.Input.mapInputValue<MemcacheParametersResponse, Map<String, dynamic>>(parameters, (value) => value.toMap()),
+      'parameters':
+          pulumi.Input.mapInputValue<
+            MemcacheParametersResponse,
+            Map<String, dynamic>
+          >(parameters, (value) => value.toMap()),
       'port': port,
       'state': state,
       'zone': zone,
     };
   }
 
-  factory NodeResponse.fromMap(Map<String, dynamic> map) {
-    return NodeResponse(
-      host: pulumi.Input.fromValue(map['host'] as String),
-      memcacheFullVersion: pulumi.Input.fromValue(map['memcacheFullVersion'] as String),
-      memcacheVersion: pulumi.Input.fromValue(map['memcacheVersion'] as String),
-      nodeId: pulumi.Input.fromValue(map['nodeId'] as String),
-      parameters: pulumi.Input.fromValue(MemcacheParametersResponse.fromMap((map['parameters']! as Map).cast<String, dynamic>())),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
-      state: pulumi.Input.fromValue(map['state'] as String),
-      zone: pulumi.Input.fromValue(map['zone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      host: pulumi.decodeInput(map['host'], pulumi.decodeString),
+      memcacheFullVersion: pulumi.decodeInput(
+        map['memcacheFullVersion'],
+        pulumi.decodeString,
+      ),
+      memcacheVersion: pulumi.decodeInput(
+        map['memcacheVersion'],
+        pulumi.decodeString,
+      ),
+      nodeId: pulumi.decodeInput(map['nodeId'], pulumi.decodeString),
+      parameters: pulumi.decodeObjectInput(
+        map['parameters'],
+        MemcacheParametersResponse.fromMap,
+      ),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
+      state: pulumi.decodeInput(map['state'], pulumi.decodeString),
+      zone: pulumi.decodeInput(map['zone'], pulumi.decodeString),
     );
   }
 }

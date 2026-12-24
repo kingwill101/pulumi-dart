@@ -1,27 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'agent_agent_action_group_function_schema_member_functions.dart';
 
-class AgentAgentActionGroupFunctionSchema {
+class const AgentAgentActionGroupFunctionSchema({
   /// List of functions. Each function describes an action in the action group. See `memberFunctions` Block for details.
-  final pulumi.Input<AgentAgentActionGroupFunctionSchemaMemberFunctions?>? memberFunctions;
-
-  /// Creates a new [AgentAgentActionGroupFunctionSchema].
-  /// [memberFunctions] List of functions. Each function describes an action in the action group. See `memberFunctions` Block for details.
-  const AgentAgentActionGroupFunctionSchema({
-    this.memberFunctions,
-  });
-
+  final pulumi.Input<AgentAgentActionGroupFunctionSchemaMemberFunctions?>?
+  memberFunctions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'memberFunctions': ?pulumi.Input.mapOptionalInputValue<AgentAgentActionGroupFunctionSchemaMemberFunctions, Map<String, dynamic>>(memberFunctions, (value) => value.toMap()),
+      'memberFunctions':
+          ?pulumi.Input.mapOptionalInputValue<
+            AgentAgentActionGroupFunctionSchemaMemberFunctions,
+            Map<String, dynamic>
+          >(memberFunctions, (value) => value.toMap()),
     };
   }
 
-  factory AgentAgentActionGroupFunctionSchema.fromMap(Map<String, dynamic> map) {
-    return AgentAgentActionGroupFunctionSchema(
-      memberFunctions: (() { final guardedValue = map['memberFunctions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AgentAgentActionGroupFunctionSchemaMemberFunctions.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      memberFunctions: pulumi.decodeOptionalObjectInput(
+        map['memberFunctions'],
+        AgentAgentActionGroupFunctionSchemaMemberFunctions.fromMap,
+      ),
     );
   }
 }

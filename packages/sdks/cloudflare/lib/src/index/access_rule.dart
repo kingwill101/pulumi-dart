@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_rule_args.dart';
 import 'access_rule_configuration.dart';
 import 'access_rule_scope.dart';
@@ -167,21 +168,29 @@ import 'access_rule_state.dart';
 class AccessRule extends pulumi.CustomResource {
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
   late final pulumi.Output<String?> accountId;
+
   /// The available actions that a rule can apply to a matched request.
   late final pulumi.Output<List<String>> allowedModes;
+
   /// The rule configuration.
   late final pulumi.Output<AccessRuleConfiguration> configuration;
+
   /// The timestamp of when the rule was created.
   late final pulumi.Output<String> createdOn;
+
   /// The action to apply to a matched request.
   /// Available values: "block", "challenge", "whitelist", "js*challenge", "managed*challenge".
   late final pulumi.Output<String> mode;
+
   /// The timestamp of when the rule was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// An informative summary of the rule, typically used as a reminder or explanation.
   late final pulumi.Output<String> notes;
+
   /// All zones owned by the user will have the rule applied.
   late final pulumi.Output<AccessRuleScope> scope;
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
   late final pulumi.Output<String?> zoneId;
 
@@ -194,19 +203,33 @@ class AccessRule extends pulumi.CustomResource {
     AccessRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessRule:AccessRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/accessRule:AccessRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String?>('accountId');
-    allowedModes = registerOutput<List<String>>('allowedModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    configuration = registerOutput<AccessRuleConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessRuleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allowedModes = registerOutput<List<String>>(
+      'allowedModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    configuration = registerOutput<AccessRuleConfiguration>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessRuleConfiguration.fromMap),
+    );
     createdOn = registerOutput<String>('createdOn');
     mode = registerOutput<String>('mode');
     modifiedOn = registerOutput<String>('modifiedOn');
     notes = registerOutput<String>('notes');
-    scope = registerOutput<AccessRuleScope>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessRuleScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scope = registerOutput<AccessRuleScope>(
+      'scope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessRuleScope.fromMap),
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 
@@ -229,19 +252,33 @@ class AccessRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessRule:AccessRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/accessRule:AccessRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
-    allowedModes = registerOutput<List<String>>('allowedModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    configuration = registerOutput<AccessRuleConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessRuleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allowedModes = registerOutput<List<String>>(
+      'allowedModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    configuration = registerOutput<AccessRuleConfiguration>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessRuleConfiguration.fromMap),
+    );
     createdOn = registerOutput<String>('createdOn');
     mode = registerOutput<String>('mode');
     modifiedOn = registerOutput<String>('modifiedOn');
     notes = registerOutput<String>('notes');
-    scope = registerOutput<AccessRuleScope>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessRuleScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scope = registerOutput<AccessRuleScope>(
+      'scope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessRuleScope.fromMap),
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 
@@ -255,13 +292,27 @@ class AccessRule extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String?>('accountId');
-    allowedModes = registerOutput<List<String>>('allowedModes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    configuration = registerOutput<AccessRuleConfiguration>('configuration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessRuleConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    allowedModes = registerOutput<List<String>>(
+      'allowedModes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    configuration = registerOutput<AccessRuleConfiguration>(
+      'configuration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessRuleConfiguration.fromMap),
+    );
     createdOn = registerOutput<String>('createdOn');
     mode = registerOutput<String>('mode');
     modifiedOn = registerOutput<String>('modifiedOn');
     notes = registerOutput<String>('notes');
-    scope = registerOutput<AccessRuleScope>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessRuleScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scope = registerOutput<AccessRuleScope>(
+      'scope',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessRuleScope.fromMap),
+    );
     zoneId = registerOutput<String?>('zoneId');
   }
 }

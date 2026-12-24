@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Properties of a shared resource.
-class StorageDataShareAsset {
+class const StorageDataShareAsset({
   /// Source Path to be shared. It can be a folder or a blob.
   /// The asset path should contain container name followed by path within the container, e.g. /container1/logs/external.
-  final pulumi.Input<String> assetPath;
+  required final pulumi.Input<String> assetPath,
+
   /// Consumer visible name of the original path.
-  final pulumi.Input<String> displayName;
-
-  /// Creates a new [StorageDataShareAsset].
-  /// [assetPath] Source Path to be shared. It can be a folder or a blob.
-  /// [displayName] Consumer visible name of the original path.
-  const StorageDataShareAsset({
-    required this.assetPath,
-    required this.displayName,
-  });
-
+  required final pulumi.Input<String> displayName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assetPath': assetPath,
@@ -25,10 +18,10 @@ class StorageDataShareAsset {
     };
   }
 
-  factory StorageDataShareAsset.fromMap(Map<String, dynamic> map) {
-    return StorageDataShareAsset(
-      assetPath: pulumi.Input.fromValue(map['assetPath'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assetPath: pulumi.decodeInput(map['assetPath'], pulumi.decodeString),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
     );
   }
 }

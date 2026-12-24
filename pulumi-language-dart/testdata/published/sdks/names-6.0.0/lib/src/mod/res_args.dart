@@ -6,24 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Res.
 /// {@endtemplate}
 /// {@macro pulumi_mod_nested_res_args_doc}
-class ResArgs {
-  final pulumi.Input<bool> value;
-
-  /// Creates a new [ResArgs].
-  /// [value] Required.
-  const ResArgs({
-    required this.value,
-  });
-
+class const ResArgs({
+  required final pulumi.Input<bool> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'value': value,
     };
   }
 
-  factory ResArgs.fromMap(Map<String, dynamic> map) {
-    return ResArgs(
-      value: pulumi.Input.fromValue(map['value'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeInput(map['value'], pulumi.decodeBool),
     );
   }
 }

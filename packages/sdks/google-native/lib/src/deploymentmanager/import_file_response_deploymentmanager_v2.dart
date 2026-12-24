@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ImportFileResponseDeploymentmanagerV2 {
+class const ImportFileResponseDeploymentmanagerV2({
   /// The contents of the file.
-  final pulumi.Input<String> content;
+  required final pulumi.Input<String> content,
+
   /// The name of the file.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [ImportFileResponseDeploymentmanagerV2].
-  /// [content] The contents of the file.
-  /// [name] The name of the file.
-  const ImportFileResponseDeploymentmanagerV2({
-    required this.content,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'content': content,
-      'name': name,
-    };
+    return <String, dynamic>{'content': content, 'name': name};
   }
 
-  factory ImportFileResponseDeploymentmanagerV2.fromMap(Map<String, dynamic> map) {
-    return ImportFileResponseDeploymentmanagerV2(
-      content: pulumi.Input.fromValue(map['content'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      content: pulumi.decodeInput(map['content'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

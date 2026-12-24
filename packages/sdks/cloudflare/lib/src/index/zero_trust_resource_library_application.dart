@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_resource_library_application_args.dart';
 import 'zero_trust_resource_library_application_state.dart';
 
@@ -240,38 +241,55 @@ import 'zero_trust_resource_library_application_state.dart';
 /// ```
 class ZeroTrustResourceLibraryApplication extends pulumi.CustomResource {
   late final pulumi.Output<String> accountId;
+
   /// Confidence score for the application. Returns -1 when no score is available.
   late final pulumi.Output<double> applicationConfidenceScore;
+
   /// Returns the score composition breakdown for the application.
   late final pulumi.Output<String> applicationScoreComposition;
+
   /// Returns the application source.
   late final pulumi.Output<String> applicationSource;
+
   /// Returns the application type.
   late final pulumi.Output<String> applicationType;
+
   /// Returns the application type description.
   late final pulumi.Output<String> applicationTypeDescription;
+
   /// Numeric identifier for an application category.
   late final pulumi.Output<int?> categoryId;
+
   /// Returns the application creation time.
   late final pulumi.Output<String> createdAt;
+
   /// GenAI score for the application. Returns -1 when no score is available.
   late final pulumi.Output<double> genAiScore;
+
   /// Hostnames matched by the application.
   late final pulumi.Output<List<String>?> hostnames;
+
   /// Human-readable identifier for the application.
   late final pulumi.Output<String?> humanId;
+
   /// IP subnets for this application. Custom application create and update requests accept IPv4 prefix lengths /8 through /32 and IPv6 prefix lengths /32 through /128.
   late final pulumi.Output<List<String>?> ipSubnets;
+
   /// Application name.
   late final pulumi.Output<String?> name;
+
   /// Ports matched by the application, in `protocol/port` or inclusive `protocol/start-end` format (for example, `tcp/443` or `udp/10000-20000`). TCP and UDP ports must be between 0 and 65535.
   late final pulumi.Output<List<String>?> portProtocols;
+
   /// Support domains matched by the application.
   late final pulumi.Output<List<String>?> supportDomains;
+
   /// Cloudflare products that support this application.
   late final pulumi.Output<List<String>> supporteds;
+
   /// Returns the application update time.
   late final pulumi.Output<String> updatedAt;
+
   /// Returns the application version.
   late final pulumi.Output<String> version;
 
@@ -284,27 +302,63 @@ class ZeroTrustResourceLibraryApplication extends pulumi.CustomResource {
     ZeroTrustResourceLibraryApplicationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustResourceLibraryApplication:ZeroTrustResourceLibraryApplication',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustResourceLibraryApplication:ZeroTrustResourceLibraryApplication',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    applicationConfidenceScore = registerOutput<double>('applicationConfidenceScore');
-    applicationScoreComposition = registerOutput<String>('applicationScoreComposition');
+    applicationConfidenceScore = registerOutput<double>(
+      'applicationConfidenceScore',
+    );
+    applicationScoreComposition = registerOutput<String>(
+      'applicationScoreComposition',
+    );
     applicationSource = registerOutput<String>('applicationSource');
     applicationType = registerOutput<String>('applicationType');
-    applicationTypeDescription = registerOutput<String>('applicationTypeDescription');
+    applicationTypeDescription = registerOutput<String>(
+      'applicationTypeDescription',
+    );
     categoryId = registerOutput<int?>('categoryId');
     createdAt = registerOutput<String>('createdAt');
     genAiScore = registerOutput<double>('genAiScore');
-    hostnames = registerOutput<List<String>?>('hostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hostnames = registerOutput<List<String>?>(
+      'hostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     humanId = registerOutput<String?>('humanId');
-    ipSubnets = registerOutput<List<String>?>('ipSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ipSubnets = registerOutput<List<String>?>(
+      'ipSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String?>('name');
-    portProtocols = registerOutput<List<String>?>('portProtocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportDomains = registerOutput<List<String>?>('supportDomains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supporteds = registerOutput<List<String>>('supporteds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    portProtocols = registerOutput<List<String>?>(
+      'portProtocols',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportDomains = registerOutput<List<String>?>(
+      'supportDomains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supporteds = registerOutput<List<String>>(
+      'supporteds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     version = registerOutput<String>('version');
   }
@@ -328,27 +382,63 @@ class ZeroTrustResourceLibraryApplication extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustResourceLibraryApplication:ZeroTrustResourceLibraryApplication',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustResourceLibraryApplication:ZeroTrustResourceLibraryApplication',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    applicationConfidenceScore = registerOutput<double>('applicationConfidenceScore');
-    applicationScoreComposition = registerOutput<String>('applicationScoreComposition');
+    applicationConfidenceScore = registerOutput<double>(
+      'applicationConfidenceScore',
+    );
+    applicationScoreComposition = registerOutput<String>(
+      'applicationScoreComposition',
+    );
     applicationSource = registerOutput<String>('applicationSource');
     applicationType = registerOutput<String>('applicationType');
-    applicationTypeDescription = registerOutput<String>('applicationTypeDescription');
+    applicationTypeDescription = registerOutput<String>(
+      'applicationTypeDescription',
+    );
     categoryId = registerOutput<int?>('categoryId');
     createdAt = registerOutput<String>('createdAt');
     genAiScore = registerOutput<double>('genAiScore');
-    hostnames = registerOutput<List<String>?>('hostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hostnames = registerOutput<List<String>?>(
+      'hostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     humanId = registerOutput<String?>('humanId');
-    ipSubnets = registerOutput<List<String>?>('ipSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ipSubnets = registerOutput<List<String>?>(
+      'ipSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String?>('name');
-    portProtocols = registerOutput<List<String>?>('portProtocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportDomains = registerOutput<List<String>?>('supportDomains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supporteds = registerOutput<List<String>>('supporteds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    portProtocols = registerOutput<List<String>?>(
+      'portProtocols',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportDomains = registerOutput<List<String>?>(
+      'supportDomains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supporteds = registerOutput<List<String>>(
+      'supporteds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     version = registerOutput<String>('version');
   }
@@ -363,21 +453,57 @@ class ZeroTrustResourceLibraryApplication extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    applicationConfidenceScore = registerOutput<double>('applicationConfidenceScore');
-    applicationScoreComposition = registerOutput<String>('applicationScoreComposition');
+    applicationConfidenceScore = registerOutput<double>(
+      'applicationConfidenceScore',
+    );
+    applicationScoreComposition = registerOutput<String>(
+      'applicationScoreComposition',
+    );
     applicationSource = registerOutput<String>('applicationSource');
     applicationType = registerOutput<String>('applicationType');
-    applicationTypeDescription = registerOutput<String>('applicationTypeDescription');
+    applicationTypeDescription = registerOutput<String>(
+      'applicationTypeDescription',
+    );
     categoryId = registerOutput<int?>('categoryId');
     createdAt = registerOutput<String>('createdAt');
     genAiScore = registerOutput<double>('genAiScore');
-    hostnames = registerOutput<List<String>?>('hostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    hostnames = registerOutput<List<String>?>(
+      'hostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     humanId = registerOutput<String?>('humanId');
-    ipSubnets = registerOutput<List<String>?>('ipSubnets', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String?>('name');
-    portProtocols = registerOutput<List<String>?>('portProtocols', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supportDomains = registerOutput<List<String>?>('supportDomains', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    supporteds = registerOutput<List<String>>('supporteds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ipSubnets = registerOutput<List<String>?>(
+      'ipSubnets',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String?>('name');
+    portProtocols = registerOutput<List<String>?>(
+      'portProtocols',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supportDomains = registerOutput<List<String>?>(
+      'supportDomains',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    supporteds = registerOutput<List<String>>(
+      'supporteds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     version = registerOutput<String>('version');
   }

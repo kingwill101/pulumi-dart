@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'route_server_args.dart';
 import 'route_server_state.dart';
 import 'route_server_timeouts.dart';
@@ -290,22 +291,31 @@ class RouteServer extends pulumi.CustomResource {
   ///
   /// The following arguments are optional:
   late final pulumi.Output<int> amazonSideAsn;
+
   /// ARN of the route server.
   late final pulumi.Output<String> arn;
+
   /// Whether routes should be persisted after all BGP sessions are terminated. Valid values are `enable`, `disable`, `reset`
   late final pulumi.Output<String> persistRoutes;
+
   /// Number of minutes a route server will wait after BGP is re-established to unpersist the routes in the FIB and RIB. Value must be in the range of 1-5. Required if `persistRoutes` is enabled.
   late final pulumi.Output<int?> persistRoutesDuration;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Unique identifier of the route server.
   late final pulumi.Output<String> routeServerId;
+
   /// Whether to enable SNS notifications for route server events. Enabling SNS notifications persists BGP status changes to an SNS topic provisioned by AWS.
   late final pulumi.Output<bool> snsNotificationsEnabled;
+
   /// ARN of the SNS topic where notifications are published.
   late final pulumi.Output<String> snsTopicArn;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<RouteServerTimeouts?> timeouts;
@@ -319,11 +329,11 @@ class RouteServer extends pulumi.CustomResource {
     RouteServerArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpc/routeServer:RouteServer',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:vpc/routeServer:RouteServer',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     amazonSideAsn = registerOutput<int>('amazonSideAsn');
     arn = registerOutput<String>('arn');
     persistRoutes = registerOutput<String>('persistRoutes');
@@ -332,9 +342,25 @@ class RouteServer extends pulumi.CustomResource {
     routeServerId = registerOutput<String>('routeServerId');
     snsNotificationsEnabled = registerOutput<bool>('snsNotificationsEnabled');
     snsTopicArn = registerOutput<String>('snsTopicArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<RouteServerTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteServerTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<RouteServerTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouteServerTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [RouteServer] resource's state with the given [name] and [id].
@@ -356,11 +382,11 @@ class RouteServer extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpc/routeServer:RouteServer',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:vpc/routeServer:RouteServer',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     amazonSideAsn = registerOutput<int>('amazonSideAsn');
     arn = registerOutput<String>('arn');
     persistRoutes = registerOutput<String>('persistRoutes');
@@ -369,9 +395,25 @@ class RouteServer extends pulumi.CustomResource {
     routeServerId = registerOutput<String>('routeServerId');
     snsNotificationsEnabled = registerOutput<bool>('snsNotificationsEnabled');
     snsTopicArn = registerOutput<String>('snsTopicArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<RouteServerTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteServerTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<RouteServerTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouteServerTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [RouteServer] resource.
@@ -391,8 +433,24 @@ class RouteServer extends pulumi.CustomResource {
     routeServerId = registerOutput<String>('routeServerId');
     snsNotificationsEnabled = registerOutput<bool>('snsNotificationsEnabled');
     snsTopicArn = registerOutput<String>('snsTopicArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<RouteServerTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteServerTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<RouteServerTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouteServerTimeouts.fromMap),
+    );
   }
 }

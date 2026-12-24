@@ -3,32 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// IsNullOrUndefined Filter.
-class IsNullOrUndefinedFilter {
+class const IsNullOrUndefinedFilter({
   /// The field/property in the event based on which you want to filter.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// The operator type used for filtering, e.g., NumberIn, StringContains, BoolEquals and others.
   /// Expected value is 'IsNullOrUndefined'.
-  final pulumi.Input<String> operatorType;
-
-  /// Creates a new [IsNullOrUndefinedFilter].
-  /// [key] The field/property in the event based on which you want to filter.
-  /// [operatorType] The operator type used for filtering, e.g., NumberIn, StringContains, BoolEquals and others.
-  const IsNullOrUndefinedFilter({
-    this.key,
-    required this.operatorType,
-  });
-
+  required final pulumi.Input<String> operatorType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'operatorType': operatorType,
-    };
+    return <String, dynamic>{'key': ?key, 'operatorType': operatorType};
   }
 
-  factory IsNullOrUndefinedFilter.fromMap(Map<String, dynamic> map) {
-    return IsNullOrUndefinedFilter(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operatorType: pulumi.Input.fromValue(map['operatorType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      operatorType: pulumi.decodeInput(
+        map['operatorType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

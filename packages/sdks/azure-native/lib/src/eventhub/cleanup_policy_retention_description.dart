@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enumerates the possible values for cleanup policy
-enum CleanupPolicyRetentionDescription implements pulumi.PulumiEnum<String> {
+enum CleanupPolicyRetentionDescription(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDelete("Delete"),
   valueCompact("Compact");
 
-  const CleanupPolicyRetentionDescription(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CleanupPolicyRetentionDescription fromValue(String value) {
-    for (final item in CleanupPolicyRetentionDescription.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CleanupPolicyRetentionDescription value: $value');
-  }
+  static CleanupPolicyRetentionDescription fromValue(String value) =>
+      switch (value) {
+        "Delete" => .valueDelete,
+        "Compact" => .valueCompact,
+        _ => throw ArgumentError(
+          'Unknown CleanupPolicyRetentionDescription value: $value',
+        ),
+      };
 }

@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBillingAccountExclusion.
 /// {@endtemplate}
 /// {@macro pulumi_logging_v2_get_billing_account_exclusion_args_doc}
-class GetBillingAccountExclusionArgs {
-  final pulumi.Input<String> billingAccountId;
-  final pulumi.Input<String> exclusionId;
-
-  /// Creates a new [GetBillingAccountExclusionArgs].
-  /// [billingAccountId] Required.
-  /// [exclusionId] Required.
-  const GetBillingAccountExclusionArgs({
-    required this.billingAccountId,
-    required this.exclusionId,
-  });
-
+class const GetBillingAccountExclusionArgs({
+  required final pulumi.Input<String> billingAccountId,
+  required final pulumi.Input<String> exclusionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountId': billingAccountId,
@@ -25,10 +17,13 @@ class GetBillingAccountExclusionArgs {
     };
   }
 
-  factory GetBillingAccountExclusionArgs.fromMap(Map<String, dynamic> map) {
-    return GetBillingAccountExclusionArgs(
-      billingAccountId: pulumi.Input.fromValue(map['billingAccountId'] as String),
-      exclusionId: pulumi.Input.fromValue(map['exclusionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountId: pulumi.decodeInput(
+        map['billingAccountId'],
+        pulumi.decodeString,
+      ),
+      exclusionId: pulumi.decodeInput(map['exclusionId'], pulumi.decodeString),
     );
   }
 }

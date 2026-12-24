@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DTO object representing compute resource
-class MaterializationComputeResourceResponse {
+class const MaterializationComputeResourceResponse({
   /// Specifies the instance type
-  final pulumi.Input<String?>? instanceType;
-
-  /// Creates a new [MaterializationComputeResourceResponse].
-  /// [instanceType] Specifies the instance type
-  const MaterializationComputeResourceResponse({
-    this.instanceType,
-  });
-
+  final pulumi.Input<String?>? instanceType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'instanceType': ?instanceType,
-    };
+    return <String, dynamic>{'instanceType': ?instanceType};
   }
 
-  factory MaterializationComputeResourceResponse.fromMap(Map<String, dynamic> map) {
-    return MaterializationComputeResourceResponse(
-      instanceType: (() { final guardedValue = map['instanceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceType: pulumi.decodeOptionalInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

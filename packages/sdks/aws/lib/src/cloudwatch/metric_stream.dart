@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'metric_stream_args.dart';
 import 'metric_stream_exclude_filter.dart';
 import 'metric_stream_include_filter.dart';
@@ -1226,36 +1227,52 @@ import 'metric_stream_statistics_configuration.dart';
 class MetricStream extends pulumi.CustomResource {
   /// ARN of the metric stream.
   late final pulumi.Output<String> arn;
+
   /// Date and time in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8) that the metric stream was created.
   late final pulumi.Output<String> creationDate;
+
   /// List of exclusive metric filters. If you specify this parameter, the stream sends metrics from all metric namespaces except for the namespaces and the conditional metric names that you specify here. If you don't specify metric names or provide empty metric names whole metric namespace is excluded. Conflicts with `includeFilter`.
   late final pulumi.Output<List<MetricStreamExcludeFilter>?> excludeFilters;
+
   /// ARN of the Amazon Kinesis Firehose delivery stream to use for this metric stream.
   late final pulumi.Output<String> firehoseArn;
+
   /// List of inclusive metric filters. If you specify this parameter, the stream sends only the conditional metric names from the metric namespaces that you specify here. If you don't specify metric names or provide empty metric names whole metric namespace is included. Conflicts with `excludeFilter`.
   late final pulumi.Output<List<MetricStreamIncludeFilter>?> includeFilters;
+
   /// If you are creating a metric stream in a monitoring account, specify true to include metrics from source accounts that are linked to this monitoring account, in the metric stream. The default is false. For more information about linking accounts, see [CloudWatch cross-account observability](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Unified-Cross-Account.html).
   late final pulumi.Output<bool?> includeLinkedAccountsMetrics;
+
   /// Date and time in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8) that the metric stream was last updated.
   late final pulumi.Output<String> lastUpdateDate;
+
   /// Friendly name of the metric stream. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
   late final pulumi.Output<String> name;
+
   /// Creates a unique friendly name beginning with the specified prefix. Conflicts with `name`.
   late final pulumi.Output<String> namePrefix;
+
   /// Output format for the stream. Possible values are `json`, `opentelemetry0.7`, and `opentelemetry1.0`. For more information about output formats, see [Metric streams output formats](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-metric-streams-formats.html).
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> outputFormat;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the IAM role that this metric stream will use to access Amazon Kinesis Firehose resources. For more information about role permissions, see [Trust between CloudWatch and Kinesis Data Firehose](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-metric-streams-trustpolicy.html).
   late final pulumi.Output<String> roleArn;
+
   /// State of the metric stream. Possible values are `running` and `stopped`.
   late final pulumi.Output<String> state;
+
   /// For each entry in this array, you specify one or more metrics and the list of additional statistics to stream for those metrics. The additional statistics that you can stream depend on the stream's `outputFormat`. If the OutputFormat is `json`, you can stream any additional statistic that is supported by CloudWatch, listed in [CloudWatch statistics definitions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Statistics-definitions.html.html). If the OutputFormat is `opentelemetry0.7` or `opentelemetry1.0`, you can stream percentile statistics (p99 etc.). See details below.
-  late final pulumi.Output<List<MetricStreamStatisticsConfiguration>?> statisticsConfigurations;
+  late final pulumi.Output<List<MetricStreamStatisticsConfiguration>?>
+  statisticsConfigurations;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -1268,17 +1285,33 @@ class MetricStream extends pulumi.CustomResource {
     MetricStreamArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/metricStream:MetricStream',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudwatch/metricStream:MetricStream',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     creationDate = registerOutput<String>('creationDate');
-    excludeFilters = registerOutput<List<MetricStreamExcludeFilter>?>('excludeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricStreamExcludeFilter>(guardedValue, (value) => MetricStreamExcludeFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    excludeFilters = registerOutput<List<MetricStreamExcludeFilter>?>(
+      'excludeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MetricStreamExcludeFilter.fromMap),
+      ),
+    );
     firehoseArn = registerOutput<String>('firehoseArn');
-    includeFilters = registerOutput<List<MetricStreamIncludeFilter>?>('includeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricStreamIncludeFilter>(guardedValue, (value) => MetricStreamIncludeFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    includeLinkedAccountsMetrics = registerOutput<bool?>('includeLinkedAccountsMetrics');
+    includeFilters = registerOutput<List<MetricStreamIncludeFilter>?>(
+      'includeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MetricStreamIncludeFilter.fromMap),
+      ),
+    );
+    includeLinkedAccountsMetrics = registerOutput<bool?>(
+      'includeLinkedAccountsMetrics',
+    );
     lastUpdateDate = registerOutput<String>('lastUpdateDate');
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
@@ -1286,9 +1319,31 @@ class MetricStream extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     state = registerOutput<String>('state');
-    statisticsConfigurations = registerOutput<List<MetricStreamStatisticsConfiguration>?>('statisticsConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricStreamStatisticsConfiguration>(guardedValue, (value) => MetricStreamStatisticsConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    statisticsConfigurations =
+        registerOutput<List<MetricStreamStatisticsConfiguration>?>(
+          'statisticsConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MetricStreamStatisticsConfiguration.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [MetricStream] resource's state with the given [name] and [id].
@@ -1310,17 +1365,33 @@ class MetricStream extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatch/metricStream:MetricStream',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatch/metricStream:MetricStream',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     creationDate = registerOutput<String>('creationDate');
-    excludeFilters = registerOutput<List<MetricStreamExcludeFilter>?>('excludeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricStreamExcludeFilter>(guardedValue, (value) => MetricStreamExcludeFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    excludeFilters = registerOutput<List<MetricStreamExcludeFilter>?>(
+      'excludeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MetricStreamExcludeFilter.fromMap),
+      ),
+    );
     firehoseArn = registerOutput<String>('firehoseArn');
-    includeFilters = registerOutput<List<MetricStreamIncludeFilter>?>('includeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricStreamIncludeFilter>(guardedValue, (value) => MetricStreamIncludeFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    includeLinkedAccountsMetrics = registerOutput<bool?>('includeLinkedAccountsMetrics');
+    includeFilters = registerOutput<List<MetricStreamIncludeFilter>?>(
+      'includeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MetricStreamIncludeFilter.fromMap),
+      ),
+    );
+    includeLinkedAccountsMetrics = registerOutput<bool?>(
+      'includeLinkedAccountsMetrics',
+    );
     lastUpdateDate = registerOutput<String>('lastUpdateDate');
     this.name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
@@ -1328,9 +1399,31 @@ class MetricStream extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     this.state = registerOutput<String>('state');
-    statisticsConfigurations = registerOutput<List<MetricStreamStatisticsConfiguration>?>('statisticsConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricStreamStatisticsConfiguration>(guardedValue, (value) => MetricStreamStatisticsConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    statisticsConfigurations =
+        registerOutput<List<MetricStreamStatisticsConfiguration>?>(
+          'statisticsConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MetricStreamStatisticsConfiguration.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [MetricStream] resource.
@@ -1344,19 +1437,57 @@ class MetricStream extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     creationDate = registerOutput<String>('creationDate');
-    excludeFilters = registerOutput<List<MetricStreamExcludeFilter>?>('excludeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricStreamExcludeFilter>(guardedValue, (value) => MetricStreamExcludeFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    excludeFilters = registerOutput<List<MetricStreamExcludeFilter>?>(
+      'excludeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MetricStreamExcludeFilter.fromMap),
+      ),
+    );
     firehoseArn = registerOutput<String>('firehoseArn');
-    includeFilters = registerOutput<List<MetricStreamIncludeFilter>?>('includeFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricStreamIncludeFilter>(guardedValue, (value) => MetricStreamIncludeFilter.fromMap((value as Map).cast<String, dynamic>())); });
-    includeLinkedAccountsMetrics = registerOutput<bool?>('includeLinkedAccountsMetrics');
+    includeFilters = registerOutput<List<MetricStreamIncludeFilter>?>(
+      'includeFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MetricStreamIncludeFilter.fromMap),
+      ),
+    );
+    includeLinkedAccountsMetrics = registerOutput<bool?>(
+      'includeLinkedAccountsMetrics',
+    );
     lastUpdateDate = registerOutput<String>('lastUpdateDate');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namePrefix = registerOutput<String>('namePrefix');
     outputFormat = registerOutput<String>('outputFormat');
     region = registerOutput<String>('region');
     roleArn = registerOutput<String>('roleArn');
     state = registerOutput<String>('state');
-    statisticsConfigurations = registerOutput<List<MetricStreamStatisticsConfiguration>?>('statisticsConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MetricStreamStatisticsConfiguration>(guardedValue, (value) => MetricStreamStatisticsConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    statisticsConfigurations =
+        registerOutput<List<MetricStreamStatisticsConfiguration>?>(
+          'statisticsConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MetricStreamStatisticsConfiguration.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

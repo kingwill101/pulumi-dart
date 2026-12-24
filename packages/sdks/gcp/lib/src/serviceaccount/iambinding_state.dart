@@ -1,15 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'iambinding_condition.dart';
 
 /// Input properties used for looking up and filtering IAMBinding resources.
-class IAMBindingState {
+class const IAMBindingState({
   /// An [IAM Condition](https://cloud.google.com/iam/docs/conditions-overview) for a given binding.
   /// Structure is documented below.
-  final pulumi.Input<IAMBindingCondition?>? condition;
+  final pulumi.Input<IAMBindingCondition?>? condition,
+
   /// (Computed) The etag of the service account IAM policy.
-  final pulumi.Input<String?>? etag;
+  final pulumi.Input<String?>? etag,
+
   /// Identities that will be granted the privilege in `role`.
   /// Each entry can have one of the following values:
   /// * **allUsers**: A special identifier that represents anyone who is on the internet; with or without a Google account.
@@ -18,33 +21,25 @@ class IAMBindingState {
   /// * **serviceAccount:{emailid}**: An email address that represents a service account. For example, my-other-app@appspot.gserviceaccount.com.
   /// * **group:{emailid}**: An email address that represents a Google group. For example, admins@example.com.
   /// * **domain:{domain}**: A G Suite domain (primary, instead of alias) name that represents all the users of that domain. For example, google.com or example.com.
-  final pulumi.Input<List<String>?>? members;
+  final pulumi.Input<List<String>?>? members,
+
   /// The role that should be applied. Only one
   /// `gcp.serviceaccount.IAMBinding` can be used per role. Note that custom roles must be of the format
   /// `[projects|organizations]/{parent-name}/roles/{role-name}`.
-  final pulumi.Input<String?>? role;
+  final pulumi.Input<String?>? role,
+
   /// The fully-qualified name of the service account to apply policy to,
   /// in the form `projects/{project}/serviceAccounts/{email}` or `projects/{project}/serviceAccounts/{unique_id}`.
   /// Unlike an email, a unique ID never refers to a later account recreated with the same email.
-  final pulumi.Input<String?>? serviceAccountId;
-
-  /// Creates a new [IAMBindingState].
-  /// [condition] An [IAM Condition](https://cloud.google.com/iam/docs/conditions-overview) for a given binding.
-  /// [etag] (Computed) The etag of the service account IAM policy.
-  /// [members] Identities that will be granted the privilege in `role`.
-  /// [role] The role that should be applied. Only one
-  /// [serviceAccountId] The fully-qualified name of the service account to apply policy to,
-  const IAMBindingState({
-    this.condition,
-    this.etag,
-    this.members,
-    this.role,
-    this.serviceAccountId,
-  });
-
+  final pulumi.Input<String?>? serviceAccountId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'condition': ?pulumi.Input.mapOptionalInputValue<IAMBindingCondition, Map<String, dynamic>>(condition, (value) => value.toMap()),
+      'condition':
+          ?pulumi.Input.mapOptionalInputValue<
+            IAMBindingCondition,
+            Map<String, dynamic>
+          >(condition, (value) => value.toMap()),
       'etag': ?etag,
       'members': ?members,
       'role': ?role,
@@ -52,13 +47,22 @@ class IAMBindingState {
     };
   }
 
-  factory IAMBindingState.fromMap(Map<String, dynamic> map) {
-    return IAMBindingState(
-      condition: (() { final guardedValue = map['condition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IAMBindingCondition.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      members: (() { final guardedValue = map['members']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      role: (() { final guardedValue = map['role']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceAccountId: (() { final guardedValue = map['serviceAccountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      condition: pulumi.decodeOptionalObjectInput(
+        map['condition'],
+        IAMBindingCondition.fromMap,
+      ),
+      etag: pulumi.decodeOptionalInput(map['etag'], pulumi.decodeString),
+      members: pulumi.decodeOptionalInput(
+        map['members'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      role: pulumi.decodeOptionalInput(map['role'], pulumi.decodeString),
+      serviceAccountId: pulumi.decodeOptionalInput(
+        map['serviceAccountId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

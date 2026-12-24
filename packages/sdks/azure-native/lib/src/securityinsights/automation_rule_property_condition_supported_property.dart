@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The property to evaluate in an automation rule property condition.
-enum AutomationRulePropertyConditionSupportedProperty implements pulumi.PulumiEnum<String> {
+enum AutomationRulePropertyConditionSupportedProperty(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   valueIncidentTitle("IncidentTitle"),
   valueIncidentDescription("IncidentDescription"),
   valueIncidentSeverity("IncidentSeverity"),
@@ -61,16 +63,69 @@ enum AutomationRulePropertyConditionSupportedProperty implements pulumi.PulumiEn
   valueRegistryValueData("RegistryValueData"),
   valueUrl("Url");
 
-  const AutomationRulePropertyConditionSupportedProperty(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AutomationRulePropertyConditionSupportedProperty fromValue(String value) {
-    for (final item in AutomationRulePropertyConditionSupportedProperty.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AutomationRulePropertyConditionSupportedProperty value: $value');
-  }
+  static AutomationRulePropertyConditionSupportedProperty fromValue(
+    String value,
+  ) => switch (value) {
+    "IncidentTitle" => .valueIncidentTitle,
+    "IncidentDescription" => .valueIncidentDescription,
+    "IncidentSeverity" => .valueIncidentSeverity,
+    "IncidentStatus" => .valueIncidentStatus,
+    "IncidentRelatedAnalyticRuleIds" => .valueIncidentRelatedAnalyticRuleIds,
+    "IncidentTactics" => .valueIncidentTactics,
+    "IncidentLabel" => .valueIncidentLabel,
+    "IncidentProviderName" => .valueIncidentProviderName,
+    "IncidentUpdatedBySource" => .valueIncidentUpdatedBySource,
+    "IncidentCustomDetailsKey" => .valueIncidentCustomDetailsKey,
+    "IncidentCustomDetailsValue" => .valueIncidentCustomDetailsValue,
+    "AccountAadTenantId" => .valueAccountAadTenantId,
+    "AccountAadUserId" => .valueAccountAadUserId,
+    "AccountName" => .valueAccountName,
+    "AccountNTDomain" => .valueAccountNTDomain,
+    "AccountPUID" => .valueAccountPUID,
+    "AccountSid" => .valueAccountSid,
+    "AccountObjectGuid" => .valueAccountObjectGuid,
+    "AccountUPNSuffix" => .valueAccountUPNSuffix,
+    "AlertProductNames" => .valueAlertProductNames,
+    "AlertAnalyticRuleIds" => .valueAlertAnalyticRuleIds,
+    "AzureResourceResourceId" => .valueAzureResourceResourceId,
+    "AzureResourceSubscriptionId" => .valueAzureResourceSubscriptionId,
+    "CloudApplicationAppId" => .valueCloudApplicationAppId,
+    "CloudApplicationAppName" => .valueCloudApplicationAppName,
+    "DNSDomainName" => .valueDNSDomainName,
+    "FileDirectory" => .valueFileDirectory,
+    "FileName" => .valueFileName,
+    "FileHashValue" => .valueFileHashValue,
+    "HostAzureID" => .valueHostAzureID,
+    "HostName" => .valueHostName,
+    "HostNetBiosName" => .valueHostNetBiosName,
+    "HostNTDomain" => .valueHostNTDomain,
+    "HostOSVersion" => .valueHostOSVersion,
+    "IoTDeviceId" => .valueIoTDeviceId,
+    "IoTDeviceName" => .valueIoTDeviceName,
+    "IoTDeviceType" => .valueIoTDeviceType,
+    "IoTDeviceVendor" => .valueIoTDeviceVendor,
+    "IoTDeviceModel" => .valueIoTDeviceModel,
+    "IoTDeviceOperatingSystem" => .valueIoTDeviceOperatingSystem,
+    "IPAddress" => .valueIPAddress,
+    "MailboxDisplayName" => .valueMailboxDisplayName,
+    "MailboxPrimaryAddress" => .valueMailboxPrimaryAddress,
+    "MailboxUPN" => .valueMailboxUPN,
+    "MailMessageDeliveryAction" => .valueMailMessageDeliveryAction,
+    "MailMessageDeliveryLocation" => .valueMailMessageDeliveryLocation,
+    "MailMessageRecipient" => .valueMailMessageRecipient,
+    "MailMessageSenderIP" => .valueMailMessageSenderIP,
+    "MailMessageSubject" => .valueMailMessageSubject,
+    "MailMessageP1Sender" => .valueMailMessageP1Sender,
+    "MailMessageP2Sender" => .valueMailMessageP2Sender,
+    "MalwareCategory" => .valueMalwareCategory,
+    "MalwareName" => .valueMalwareName,
+    "ProcessCommandLine" => .valueProcessCommandLine,
+    "ProcessId" => .valueProcessId,
+    "RegistryKey" => .valueRegistryKey,
+    "RegistryValueData" => .valueRegistryValueData,
+    "Url" => .valueUrl,
+    _ => throw ArgumentError(
+      'Unknown AutomationRulePropertyConditionSupportedProperty value: $value',
+    ),
+  };
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of workload for the backup management
-enum WorkloadType implements pulumi.PulumiEnum<String> {
+enum WorkloadType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueInvalid("Invalid"),
   valueVM("VM"),
   valueFileFolder("FileFolder"),
@@ -19,16 +20,23 @@ enum WorkloadType implements pulumi.PulumiEnum<String> {
   valueSAPAseDatabase("SAPAseDatabase"),
   valueSAPHanaDBInstance("SAPHanaDBInstance");
 
-  const WorkloadType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WorkloadType fromValue(String value) {
-    for (final item in WorkloadType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WorkloadType value: $value');
-  }
+  static WorkloadType fromValue(String value) => switch (value) {
+    "Invalid" => .valueInvalid,
+    "VM" => .valueVM,
+    "FileFolder" => .valueFileFolder,
+    "AzureSqlDb" => .valueAzureSqlDb,
+    "SQLDB" => .valueSQLDB,
+    "Exchange" => .valueExchange,
+    "Sharepoint" => .valueSharepoint,
+    "VMwareVM" => .valueVMwareVM,
+    "SystemState" => .valueSystemState,
+    "Client" => .valueClient,
+    "GenericDataSource" => .valueGenericDataSource,
+    "SQLDataBase" => .valueSQLDataBase,
+    "AzureFileShare" => .valueAzureFileShare,
+    "SAPHanaDatabase" => .valueSAPHanaDatabase,
+    "SAPAseDatabase" => .valueSAPAseDatabase,
+    "SAPHanaDBInstance" => .valueSAPHanaDBInstance,
+    _ => throw ArgumentError('Unknown WorkloadType value: $value'),
+  };
 }

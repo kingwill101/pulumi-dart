@@ -9,14 +9,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class SecuritySettingArgs {
   /// The name of the cluster.
   final pulumi.Input<String> clusterName;
+
   /// The name of the resource group. The name is case insensitive.
   final pulumi.Input<String> resourceGroupName;
+
   /// Secured Core Compliance Assignment
   final pulumi.Input<dynamic>? securedCoreComplianceAssignment;
+
   /// Name of security setting
   final pulumi.Input<String?>? securitySettingsName;
+
   /// SMB encryption for intra-cluster traffic Compliance Assignment
-  final pulumi.Input<dynamic>? smbEncryptionForIntraClusterTrafficComplianceAssignment;
+  final pulumi.Input<dynamic>?
+  smbEncryptionForIntraClusterTrafficComplianceAssignment;
+
   /// WDAC Compliance Assignment
   final pulumi.Input<dynamic>? wdacComplianceAssignment;
 
@@ -27,14 +33,21 @@ class SecuritySettingArgs {
   /// [securitySettingsName] Name of security setting
   /// [smbEncryptionForIntraClusterTrafficComplianceAssignment] SMB encryption for intra-cluster traffic Compliance Assignment
   /// [wdacComplianceAssignment] WDAC Compliance Assignment
-  SecuritySettingArgs({
+  new({
     required this.clusterName,
     required this.resourceGroupName,
     pulumi.Input<dynamic>? securedCoreComplianceAssignment,
     this.securitySettingsName,
-    pulumi.Input<dynamic>? smbEncryptionForIntraClusterTrafficComplianceAssignment,
+    pulumi.Input<dynamic>?
+    smbEncryptionForIntraClusterTrafficComplianceAssignment,
     pulumi.Input<dynamic>? wdacComplianceAssignment,
-  }) : securedCoreComplianceAssignment = securedCoreComplianceAssignment ?? pulumi.Input.fromValue('Audit'), smbEncryptionForIntraClusterTrafficComplianceAssignment = smbEncryptionForIntraClusterTrafficComplianceAssignment ?? pulumi.Input.fromValue('Audit'), wdacComplianceAssignment = wdacComplianceAssignment ?? pulumi.Input.fromValue('Audit');
+  }) : securedCoreComplianceAssignment =
+           securedCoreComplianceAssignment ?? pulumi.Input.fromValue('Audit'),
+       smbEncryptionForIntraClusterTrafficComplianceAssignment =
+           smbEncryptionForIntraClusterTrafficComplianceAssignment ??
+           pulumi.Input.fromValue('Audit'),
+       wdacComplianceAssignment =
+           wdacComplianceAssignment ?? pulumi.Input.fromValue('Audit');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -42,19 +55,36 @@ class SecuritySettingArgs {
       'resourceGroupName': resourceGroupName,
       'securedCoreComplianceAssignment': ?securedCoreComplianceAssignment,
       'securitySettingsName': ?securitySettingsName,
-      'smbEncryptionForIntraClusterTrafficComplianceAssignment': ?smbEncryptionForIntraClusterTrafficComplianceAssignment,
+      'smbEncryptionForIntraClusterTrafficComplianceAssignment':
+          ?smbEncryptionForIntraClusterTrafficComplianceAssignment,
       'wdacComplianceAssignment': ?wdacComplianceAssignment,
     };
   }
 
-  factory SecuritySettingArgs.fromMap(Map<String, dynamic> map) {
-    return SecuritySettingArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      securedCoreComplianceAssignment: (() { final guardedValue = map['securedCoreComplianceAssignment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      securitySettingsName: (() { final guardedValue = map['securitySettingsName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      smbEncryptionForIntraClusterTrafficComplianceAssignment: (() { final guardedValue = map['smbEncryptionForIntraClusterTrafficComplianceAssignment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      wdacComplianceAssignment: (() { final guardedValue = map['wdacComplianceAssignment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      securedCoreComplianceAssignment: pulumi.decodeOptionalInput(
+        map['securedCoreComplianceAssignment'],
+        (value) => value,
+      ),
+      securitySettingsName: pulumi.decodeOptionalInput(
+        map['securitySettingsName'],
+        pulumi.decodeString,
+      ),
+      smbEncryptionForIntraClusterTrafficComplianceAssignment: pulumi
+          .decodeOptionalInput(
+            map['smbEncryptionForIntraClusterTrafficComplianceAssignment'],
+            (value) => value,
+          ),
+      wdacComplianceAssignment: pulumi.decodeOptionalInput(
+        map['wdacComplianceAssignment'],
+        (value) => value,
+      ),
     );
   }
 }

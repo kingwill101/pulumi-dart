@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A postdeploy Job.
-class PostdeployJobResponse {
+class const PostdeployJobResponse({
   /// The custom actions that the postdeploy Job executes.
-  final pulumi.Input<List<String>> actions;
-
-  /// Creates a new [PostdeployJobResponse].
-  /// [actions] The custom actions that the postdeploy Job executes.
-  const PostdeployJobResponse({
-    required this.actions,
-  });
-
+  required final pulumi.Input<List<String>> actions,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'actions': actions,
-    };
+    return <String, dynamic>{'actions': actions};
   }
 
-  factory PostdeployJobResponse.fromMap(Map<String, dynamic> map) {
-    return PostdeployJobResponse(
-      actions: pulumi.Input.fromValue((map['actions'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actions: pulumi.decodeInput(
+        map['actions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

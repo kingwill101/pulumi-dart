@@ -3,36 +3,26 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering DataConnectorMicrosoftCloudAppSecurity resources.
-class DataConnectorMicrosoftCloudAppSecurityState {
+class const DataConnectorMicrosoftCloudAppSecurityState({
   /// Should the alerts be enabled? Defaults to `true`.
-  final pulumi.Input<bool?>? alertsEnabled;
+  final pulumi.Input<bool?>? alertsEnabled,
+
   /// Should the Discovery Logs be enabled? Defaults to `true`.
   ///
   /// &gt; **Note:** One of either `alertsEnabled` or `discoveryLogsEnabled` has to be specified.
-  final pulumi.Input<bool?>? discoveryLogsEnabled;
+  final pulumi.Input<bool?>? discoveryLogsEnabled,
+
   /// The ID of the Log Analytics Workspace that this Microsoft Cloud App Security Data Connector resides in. Changing this forces a new Microsoft Cloud App Security Data Connector to be created.
-  final pulumi.Input<String?>? logAnalyticsWorkspaceId;
+  final pulumi.Input<String?>? logAnalyticsWorkspaceId,
+
   /// The name which should be used for this Microsoft Cloud App Security Data Connector. Changing this forces a new Microsoft Cloud App Security Data Connector to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the Tenant that this Microsoft Cloud App Security Data Connector connects to.
   ///
   /// &gt; **Note:** Currently, only the same tenant as the running account is allowed. Cross-tenant scenario is not supported yet.
-  final pulumi.Input<String?>? tenantId;
-
-  /// Creates a new [DataConnectorMicrosoftCloudAppSecurityState].
-  /// [alertsEnabled] Should the alerts be enabled? Defaults to `true`.
-  /// [discoveryLogsEnabled] Should the Discovery Logs be enabled? Defaults to `true`.
-  /// [logAnalyticsWorkspaceId] The ID of the Log Analytics Workspace that this Microsoft Cloud App Security Data Connector resides in. Changing this forces a new Microsoft Cloud App Security Data Connector to be created.
-  /// [name] The name which should be used for this Microsoft Cloud App Security Data Connector. Changing this forces a new Microsoft Cloud App Security Data Connector to be created.
-  /// [tenantId] The ID of the Tenant that this Microsoft Cloud App Security Data Connector connects to.
-  const DataConnectorMicrosoftCloudAppSecurityState({
-    this.alertsEnabled,
-    this.discoveryLogsEnabled,
-    this.logAnalyticsWorkspaceId,
-    this.name,
-    this.tenantId,
-  });
-
+  final pulumi.Input<String?>? tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alertsEnabled': ?alertsEnabled,
@@ -43,13 +33,25 @@ class DataConnectorMicrosoftCloudAppSecurityState {
     };
   }
 
-  factory DataConnectorMicrosoftCloudAppSecurityState.fromMap(Map<String, dynamic> map) {
-    return DataConnectorMicrosoftCloudAppSecurityState(
-      alertsEnabled: (() { final guardedValue = map['alertsEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      discoveryLogsEnabled: (() { final guardedValue = map['discoveryLogsEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      logAnalyticsWorkspaceId: (() { final guardedValue = map['logAnalyticsWorkspaceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alertsEnabled: pulumi.decodeOptionalInput(
+        map['alertsEnabled'],
+        pulumi.decodeBool,
+      ),
+      discoveryLogsEnabled: pulumi.decodeOptionalInput(
+        map['discoveryLogsEnabled'],
+        pulumi.decodeBool,
+      ),
+      logAnalyticsWorkspaceId: pulumi.decodeOptionalInput(
+        map['logAnalyticsWorkspaceId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'windows_web_app_slot_auth_settings_active_directory.dart';
 import 'windows_web_app_slot_auth_settings_facebook.dart';
 import 'windows_web_app_slot_auth_settings_github.dart';
@@ -8,113 +9,157 @@ import 'windows_web_app_slot_auth_settings_google.dart';
 import 'windows_web_app_slot_auth_settings_microsoft.dart';
 import 'windows_web_app_slot_auth_settings_twitter.dart';
 
-class WindowsWebAppSlotAuthSettings {
+class const WindowsWebAppSlotAuthSettings({
   /// An `activeDirectory` block as defined above.
-  final pulumi.Input<WindowsWebAppSlotAuthSettingsActiveDirectory?>? activeDirectory;
+  final pulumi.Input<WindowsWebAppSlotAuthSettingsActiveDirectory?>?
+  activeDirectory,
+
   /// Specifies a map of login Parameters to send to the OpenID Connect authorization endpoint when a user logs in.
-  final pulumi.Input<Map<String, String>?>? additionalLoginParameters;
+  final pulumi.Input<Map<String, String>?>? additionalLoginParameters,
+
   /// Specifies a list of External URLs that can be redirected to as part of logging in or logging out of the Windows Web App Slot.
-  final pulumi.Input<List<String>?>? allowedExternalRedirectUrls;
+  final pulumi.Input<List<String>?>? allowedExternalRedirectUrls,
+
   /// The default authentication provider to use when multiple providers are configured. Possible values include: `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount`, `Twitter`, `Github`.
   ///
   /// &gt; **Note:** This setting is only needed if multiple providers are configured, and the `unauthenticatedClientAction` is set to "RedirectToLoginPage".
-  final pulumi.Input<String?>? defaultProvider;
+  final pulumi.Input<String?>? defaultProvider,
+
   /// Should the Authentication / Authorization feature be enabled for the Windows Web App?
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<bool> enabled,
+
   /// A `facebook` block as defined below.
-  final pulumi.Input<WindowsWebAppSlotAuthSettingsFacebook?>? facebook;
+  final pulumi.Input<WindowsWebAppSlotAuthSettingsFacebook?>? facebook,
+
   /// A `github` block as defined below.
-  final pulumi.Input<WindowsWebAppSlotAuthSettingsGithub?>? github;
+  final pulumi.Input<WindowsWebAppSlotAuthSettingsGithub?>? github,
+
   /// A `google` block as defined below.
-  final pulumi.Input<WindowsWebAppSlotAuthSettingsGoogle?>? google;
+  final pulumi.Input<WindowsWebAppSlotAuthSettingsGoogle?>? google,
+
   /// The OpenID Connect Issuer URI that represents the entity which issues access tokens for this Windows Web App Slot.
   ///
   /// &gt; **Note:** When using Azure Active Directory, this value is the URI of the directory tenant, e.g. &lt;https://sts.windows.net/{tenant-guid}/&gt;.
-  final pulumi.Input<String?>? issuer;
+  final pulumi.Input<String?>? issuer,
+
   /// A `microsoft` block as defined below.
-  final pulumi.Input<WindowsWebAppSlotAuthSettingsMicrosoft?>? microsoft;
+  final pulumi.Input<WindowsWebAppSlotAuthSettingsMicrosoft?>? microsoft,
+
   /// The RuntimeVersion of the Authentication / Authorization feature in use for the Windows Web App Slot.
-  final pulumi.Input<String?>? runtimeVersion;
+  final pulumi.Input<String?>? runtimeVersion,
+
   /// The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72` hours.
-  final pulumi.Input<double?>? tokenRefreshExtensionHours;
+  final pulumi.Input<double?>? tokenRefreshExtensionHours,
+
   /// Should the Windows Web App Slot durably store platform-specific security tokens that are obtained during login flows? Defaults to `false`.
-  final pulumi.Input<bool?>? tokenStoreEnabled;
+  final pulumi.Input<bool?>? tokenStoreEnabled,
+
   /// A `twitter` block as defined below.
-  final pulumi.Input<WindowsWebAppSlotAuthSettingsTwitter?>? twitter;
+  final pulumi.Input<WindowsWebAppSlotAuthSettingsTwitter?>? twitter,
+
   /// The action to take when an unauthenticated client attempts to access the app. Possible values include: `RedirectToLoginPage`, `AllowAnonymous`.
-  final pulumi.Input<String?>? unauthenticatedClientAction;
-
-  /// Creates a new [WindowsWebAppSlotAuthSettings].
-  /// [activeDirectory] An `activeDirectory` block as defined above.
-  /// [additionalLoginParameters] Specifies a map of login Parameters to send to the OpenID Connect authorization endpoint when a user logs in.
-  /// [allowedExternalRedirectUrls] Specifies a list of External URLs that can be redirected to as part of logging in or logging out of the Windows Web App Slot.
-  /// [defaultProvider] The default authentication provider to use when multiple providers are configured. Possible values include: `AzureActiveDirectory`, `Facebook`, `Google`, `MicrosoftAccount`, `Twitter`, `Github`.
-  /// [enabled] Should the Authentication / Authorization feature be enabled for the Windows Web App?
-  /// [facebook] A `facebook` block as defined below.
-  /// [github] A `github` block as defined below.
-  /// [google] A `google` block as defined below.
-  /// [issuer] The OpenID Connect Issuer URI that represents the entity which issues access tokens for this Windows Web App Slot.
-  /// [microsoft] A `microsoft` block as defined below.
-  /// [runtimeVersion] The RuntimeVersion of the Authentication / Authorization feature in use for the Windows Web App Slot.
-  /// [tokenRefreshExtensionHours] The number of hours after session token expiration that a session token can be used to call the token refresh API. Defaults to `72` hours.
-  /// [tokenStoreEnabled] Should the Windows Web App Slot durably store platform-specific security tokens that are obtained during login flows? Defaults to `false`.
-  /// [twitter] A `twitter` block as defined below.
-  /// [unauthenticatedClientAction] The action to take when an unauthenticated client attempts to access the app. Possible values include: `RedirectToLoginPage`, `AllowAnonymous`.
-  const WindowsWebAppSlotAuthSettings({
-    this.activeDirectory,
-    this.additionalLoginParameters,
-    this.allowedExternalRedirectUrls,
-    this.defaultProvider,
-    required this.enabled,
-    this.facebook,
-    this.github,
-    this.google,
-    this.issuer,
-    this.microsoft,
-    this.runtimeVersion,
-    this.tokenRefreshExtensionHours,
-    this.tokenStoreEnabled,
-    this.twitter,
-    this.unauthenticatedClientAction,
-  });
-
+  final pulumi.Input<String?>? unauthenticatedClientAction,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'activeDirectory': ?pulumi.Input.mapOptionalInputValue<WindowsWebAppSlotAuthSettingsActiveDirectory, Map<String, dynamic>>(activeDirectory, (value) => value.toMap()),
+      'activeDirectory':
+          ?pulumi.Input.mapOptionalInputValue<
+            WindowsWebAppSlotAuthSettingsActiveDirectory,
+            Map<String, dynamic>
+          >(activeDirectory, (value) => value.toMap()),
       'additionalLoginParameters': ?additionalLoginParameters,
       'allowedExternalRedirectUrls': ?allowedExternalRedirectUrls,
       'defaultProvider': ?defaultProvider,
       'enabled': enabled,
-      'facebook': ?pulumi.Input.mapOptionalInputValue<WindowsWebAppSlotAuthSettingsFacebook, Map<String, dynamic>>(facebook, (value) => value.toMap()),
-      'github': ?pulumi.Input.mapOptionalInputValue<WindowsWebAppSlotAuthSettingsGithub, Map<String, dynamic>>(github, (value) => value.toMap()),
-      'google': ?pulumi.Input.mapOptionalInputValue<WindowsWebAppSlotAuthSettingsGoogle, Map<String, dynamic>>(google, (value) => value.toMap()),
+      'facebook':
+          ?pulumi.Input.mapOptionalInputValue<
+            WindowsWebAppSlotAuthSettingsFacebook,
+            Map<String, dynamic>
+          >(facebook, (value) => value.toMap()),
+      'github':
+          ?pulumi.Input.mapOptionalInputValue<
+            WindowsWebAppSlotAuthSettingsGithub,
+            Map<String, dynamic>
+          >(github, (value) => value.toMap()),
+      'google':
+          ?pulumi.Input.mapOptionalInputValue<
+            WindowsWebAppSlotAuthSettingsGoogle,
+            Map<String, dynamic>
+          >(google, (value) => value.toMap()),
       'issuer': ?issuer,
-      'microsoft': ?pulumi.Input.mapOptionalInputValue<WindowsWebAppSlotAuthSettingsMicrosoft, Map<String, dynamic>>(microsoft, (value) => value.toMap()),
+      'microsoft':
+          ?pulumi.Input.mapOptionalInputValue<
+            WindowsWebAppSlotAuthSettingsMicrosoft,
+            Map<String, dynamic>
+          >(microsoft, (value) => value.toMap()),
       'runtimeVersion': ?runtimeVersion,
       'tokenRefreshExtensionHours': ?tokenRefreshExtensionHours,
       'tokenStoreEnabled': ?tokenStoreEnabled,
-      'twitter': ?pulumi.Input.mapOptionalInputValue<WindowsWebAppSlotAuthSettingsTwitter, Map<String, dynamic>>(twitter, (value) => value.toMap()),
+      'twitter':
+          ?pulumi.Input.mapOptionalInputValue<
+            WindowsWebAppSlotAuthSettingsTwitter,
+            Map<String, dynamic>
+          >(twitter, (value) => value.toMap()),
       'unauthenticatedClientAction': ?unauthenticatedClientAction,
     };
   }
 
-  factory WindowsWebAppSlotAuthSettings.fromMap(Map<String, dynamic> map) {
-    return WindowsWebAppSlotAuthSettings(
-      activeDirectory: (() { final guardedValue = map['activeDirectory']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WindowsWebAppSlotAuthSettingsActiveDirectory.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      additionalLoginParameters: (() { final guardedValue = map['additionalLoginParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      allowedExternalRedirectUrls: (() { final guardedValue = map['allowedExternalRedirectUrls']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      defaultProvider: (() { final guardedValue = map['defaultProvider']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      facebook: (() { final guardedValue = map['facebook']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WindowsWebAppSlotAuthSettingsFacebook.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      github: (() { final guardedValue = map['github']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WindowsWebAppSlotAuthSettingsGithub.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      google: (() { final guardedValue = map['google']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WindowsWebAppSlotAuthSettingsGoogle.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      issuer: (() { final guardedValue = map['issuer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      microsoft: (() { final guardedValue = map['microsoft']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WindowsWebAppSlotAuthSettingsMicrosoft.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      runtimeVersion: (() { final guardedValue = map['runtimeVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tokenRefreshExtensionHours: (() { final guardedValue = map['tokenRefreshExtensionHours']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      tokenStoreEnabled: (() { final guardedValue = map['tokenStoreEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      twitter: (() { final guardedValue = map['twitter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WindowsWebAppSlotAuthSettingsTwitter.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      unauthenticatedClientAction: (() { final guardedValue = map['unauthenticatedClientAction']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      activeDirectory: pulumi.decodeOptionalObjectInput(
+        map['activeDirectory'],
+        WindowsWebAppSlotAuthSettingsActiveDirectory.fromMap,
+      ),
+      additionalLoginParameters: pulumi.decodeOptionalInput(
+        map['additionalLoginParameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      allowedExternalRedirectUrls: pulumi.decodeOptionalInput(
+        map['allowedExternalRedirectUrls'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      defaultProvider: pulumi.decodeOptionalInput(
+        map['defaultProvider'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      facebook: pulumi.decodeOptionalObjectInput(
+        map['facebook'],
+        WindowsWebAppSlotAuthSettingsFacebook.fromMap,
+      ),
+      github: pulumi.decodeOptionalObjectInput(
+        map['github'],
+        WindowsWebAppSlotAuthSettingsGithub.fromMap,
+      ),
+      google: pulumi.decodeOptionalObjectInput(
+        map['google'],
+        WindowsWebAppSlotAuthSettingsGoogle.fromMap,
+      ),
+      issuer: pulumi.decodeOptionalInput(map['issuer'], pulumi.decodeString),
+      microsoft: pulumi.decodeOptionalObjectInput(
+        map['microsoft'],
+        WindowsWebAppSlotAuthSettingsMicrosoft.fromMap,
+      ),
+      runtimeVersion: pulumi.decodeOptionalInput(
+        map['runtimeVersion'],
+        pulumi.decodeString,
+      ),
+      tokenRefreshExtensionHours: pulumi.decodeOptionalInput(
+        map['tokenRefreshExtensionHours'],
+        pulumi.decodeNumber,
+      ),
+      tokenStoreEnabled: pulumi.decodeOptionalInput(
+        map['tokenStoreEnabled'],
+        pulumi.decodeBool,
+      ),
+      twitter: pulumi.decodeOptionalObjectInput(
+        map['twitter'],
+        WindowsWebAppSlotAuthSettingsTwitter.fromMap,
+      ),
+      unauthenticatedClientAction: pulumi.decodeOptionalInput(
+        map['unauthenticatedClientAction'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

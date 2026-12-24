@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Azure Key Vault reference.
-class KeyVaultReferenceResponse {
+class const KeyVaultReferenceResponse({
   /// Azure Key Vault resourceId.
-  final pulumi.Input<String> id;
-
-  /// Creates a new [KeyVaultReferenceResponse].
-  /// [id] Azure Key Vault resourceId.
-  const KeyVaultReferenceResponse({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory KeyVaultReferenceResponse.fromMap(Map<String, dynamic> map) {
-    return KeyVaultReferenceResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

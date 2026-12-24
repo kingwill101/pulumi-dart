@@ -6,10 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ManualJobTriggerConfig {
   /// Number of parallel replicas of a job execution can run.
   final pulumi.Input<int?>? parallelism;
+
   /// Maximum number of retries before failing the job.
   final pulumi.Input<int?>? retryLimit;
+
   /// Maximum number of seconds an execution is allowed to run.
   final pulumi.Input<int?>? timeoutInSeconds;
+
   /// Type of job trigger
   /// Expected value is 'Manual'.
   final pulumi.Input<String> triggerType;
@@ -19,7 +22,7 @@ class ManualJobTriggerConfig {
   /// [retryLimit] Maximum number of retries before failing the job.
   /// [timeoutInSeconds] Maximum number of seconds an execution is allowed to run.
   /// [triggerType] Type of job trigger
-  ManualJobTriggerConfig({
+  new({
     this.parallelism,
     this.retryLimit,
     this.timeoutInSeconds,
@@ -35,12 +38,21 @@ class ManualJobTriggerConfig {
     };
   }
 
-  factory ManualJobTriggerConfig.fromMap(Map<String, dynamic> map) {
-    return ManualJobTriggerConfig(
-      parallelism: (() { final guardedValue = map['parallelism']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      retryLimit: (() { final guardedValue = map['retryLimit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      timeoutInSeconds: (() { final guardedValue = map['timeoutInSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      triggerType: pulumi.Input.fromValue(map['triggerType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parallelism: pulumi.decodeOptionalInput(
+        map['parallelism'],
+        pulumi.decodeInt,
+      ),
+      retryLimit: pulumi.decodeOptionalInput(
+        map['retryLimit'],
+        pulumi.decodeInt,
+      ),
+      timeoutInSeconds: pulumi.decodeOptionalInput(
+        map['timeoutInSeconds'],
+        pulumi.decodeInt,
+      ),
+      triggerType: pulumi.decodeInput(map['triggerType'], pulumi.decodeString),
     );
   }
 }

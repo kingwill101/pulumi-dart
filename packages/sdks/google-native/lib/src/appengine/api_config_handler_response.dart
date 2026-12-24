@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Google Cloud Endpoints (https://cloud.google.com/endpoints) configuration for API handlers.
-class ApiConfigHandlerResponse {
+class const ApiConfigHandlerResponse({
   /// Action to take when users access resources that require authentication. Defaults to redirect.
-  final pulumi.Input<String> authFailAction;
+  required final pulumi.Input<String> authFailAction,
+
   /// Level of login required to access this resource. Defaults to optional.
-  final pulumi.Input<String> login;
+  required final pulumi.Input<String> login,
+
   /// Path to the script from the application root directory.
-  final pulumi.Input<String> script;
+  required final pulumi.Input<String> script,
+
   /// Security (HTTPS) enforcement for this URL.
-  final pulumi.Input<String> securityLevel;
+  required final pulumi.Input<String> securityLevel,
+
   /// URL to serve the endpoint at.
-  final pulumi.Input<String> url;
-
-  /// Creates a new [ApiConfigHandlerResponse].
-  /// [authFailAction] Action to take when users access resources that require authentication. Defaults to redirect.
-  /// [login] Level of login required to access this resource. Defaults to optional.
-  /// [script] Path to the script from the application root directory.
-  /// [securityLevel] Security (HTTPS) enforcement for this URL.
-  /// [url] URL to serve the endpoint at.
-  const ApiConfigHandlerResponse({
-    required this.authFailAction,
-    required this.login,
-    required this.script,
-    required this.securityLevel,
-    required this.url,
-  });
-
+  required final pulumi.Input<String> url,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authFailAction': authFailAction,
@@ -39,13 +29,19 @@ class ApiConfigHandlerResponse {
     };
   }
 
-  factory ApiConfigHandlerResponse.fromMap(Map<String, dynamic> map) {
-    return ApiConfigHandlerResponse(
-      authFailAction: pulumi.Input.fromValue(map['authFailAction'] as String),
-      login: pulumi.Input.fromValue(map['login'] as String),
-      script: pulumi.Input.fromValue(map['script'] as String),
-      securityLevel: pulumi.Input.fromValue(map['securityLevel'] as String),
-      url: pulumi.Input.fromValue(map['url'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authFailAction: pulumi.decodeInput(
+        map['authFailAction'],
+        pulumi.decodeString,
+      ),
+      login: pulumi.decodeInput(map['login'], pulumi.decodeString),
+      script: pulumi.decodeInput(map['script'], pulumi.decodeString),
+      securityLevel: pulumi.decodeInput(
+        map['securityLevel'],
+        pulumi.decodeString,
+      ),
+      url: pulumi.decodeInput(map['url'], pulumi.decodeString),
     );
   }
 }

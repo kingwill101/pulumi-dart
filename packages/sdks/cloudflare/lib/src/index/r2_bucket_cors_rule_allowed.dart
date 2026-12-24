@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class R2BucketCorsRuleAllowed {
+class const R2BucketCorsRuleAllowed({
   /// Specifies the value for the Access-Control-Allow-Headers header R2 sets when requesting objects in this bucket from a browser. Cross-origin requests that include custom headers (e.g. x-user-id) should specify these headers as AllowedHeaders.
-  final pulumi.Input<List<String>?>? headers;
+  final pulumi.Input<List<String>?>? headers,
+
   /// Specifies the value for the Access-Control-Allow-Methods header R2 sets when requesting objects in a bucket from a browser.
-  final pulumi.Input<List<String>> methods;
+  required final pulumi.Input<List<String>> methods,
+
   /// Specifies the value for the Access-Control-Allow-Origin header R2 sets when requesting objects in a bucket from a browser.
-  final pulumi.Input<List<String>> origins;
-
-  /// Creates a new [R2BucketCorsRuleAllowed].
-  /// [headers] Specifies the value for the Access-Control-Allow-Headers header R2 sets when requesting objects in this bucket from a browser. Cross-origin requests that include custom headers (e.g. x-user-id) should specify these headers as AllowedHeaders.
-  /// [methods] Specifies the value for the Access-Control-Allow-Methods header R2 sets when requesting objects in a bucket from a browser.
-  /// [origins] Specifies the value for the Access-Control-Allow-Origin header R2 sets when requesting objects in a bucket from a browser.
-  const R2BucketCorsRuleAllowed({
-    this.headers,
-    required this.methods,
-    required this.origins,
-  });
-
+  required final pulumi.Input<List<String>> origins,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'headers': ?headers,
@@ -28,11 +20,20 @@ class R2BucketCorsRuleAllowed {
     };
   }
 
-  factory R2BucketCorsRuleAllowed.fromMap(Map<String, dynamic> map) {
-    return R2BucketCorsRuleAllowed(
-      headers: (() { final guardedValue = map['headers']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      methods: pulumi.Input.fromValue((map['methods'] as List).cast<String>()),
-      origins: pulumi.Input.fromValue((map['origins'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      headers: pulumi.decodeOptionalInput(
+        map['headers'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      methods: pulumi.decodeInput(
+        map['methods'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      origins: pulumi.decodeInput(
+        map['origins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

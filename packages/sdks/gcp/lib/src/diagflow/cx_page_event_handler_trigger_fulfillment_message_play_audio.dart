@@ -2,23 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CxPageEventHandlerTriggerFulfillmentMessagePlayAudio {
+class const CxPageEventHandlerTriggerFulfillmentMessagePlayAudio({
   /// (Output)
   /// Whether the playback of this message can be interrupted by the end user's speech and the client can then starts the next Dialogflow request.
   ///
   /// &lt;a name="nestedKnowledgeConnectorSettingsTriggerFulfillmentMessagesMixedAudio"&gt;&lt;/a&gt;The `mixedAudio` block contains:
-  final pulumi.Input<bool?>? allowPlaybackInterruption;
+  final pulumi.Input<bool?>? allowPlaybackInterruption,
+
   /// URI of the audio clip. Dialogflow does not impose any validation on this value. It is specific to the client that reads it.
-  final pulumi.Input<String> audioUri;
-
-  /// Creates a new [CxPageEventHandlerTriggerFulfillmentMessagePlayAudio].
-  /// [allowPlaybackInterruption] (Output)
-  /// [audioUri] URI of the audio clip. Dialogflow does not impose any validation on this value. It is specific to the client that reads it.
-  const CxPageEventHandlerTriggerFulfillmentMessagePlayAudio({
-    this.allowPlaybackInterruption,
-    required this.audioUri,
-  });
-
+  required final pulumi.Input<String> audioUri,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowPlaybackInterruption': ?allowPlaybackInterruption,
@@ -26,10 +19,13 @@ class CxPageEventHandlerTriggerFulfillmentMessagePlayAudio {
     };
   }
 
-  factory CxPageEventHandlerTriggerFulfillmentMessagePlayAudio.fromMap(Map<String, dynamic> map) {
-    return CxPageEventHandlerTriggerFulfillmentMessagePlayAudio(
-      allowPlaybackInterruption: (() { final guardedValue = map['allowPlaybackInterruption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      audioUri: pulumi.Input.fromValue(map['audioUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowPlaybackInterruption: pulumi.decodeOptionalInput(
+        map['allowPlaybackInterruption'],
+        pulumi.decodeBool,
+      ),
+      audioUri: pulumi.decodeInput(map['audioUri'], pulumi.decodeString),
     );
   }
 }

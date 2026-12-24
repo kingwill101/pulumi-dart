@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'volume_snapshot_args.dart';
 import 'volume_snapshot_state.dart';
 
@@ -181,16 +182,22 @@ import 'volume_snapshot_state.dart';
 class VolumeSnapshot extends pulumi.CustomResource {
   /// The date and time the volume snapshot was created.
   late final pulumi.Output<String> createdAt;
+
   /// The minimum size in gigabytes required for a volume to be created based on this volume snapshot.
   late final pulumi.Output<int> minDiskSize;
+
   /// A name for the volume snapshot.
   late final pulumi.Output<String> name;
+
   /// A list of DigitalOcean region "slugs" indicating where the volume snapshot is available.
   late final pulumi.Output<List<String>> regions;
+
   /// The billable size of the volume snapshot in gigabytes.
   late final pulumi.Output<double> size;
+
   /// A list of the tags to be applied to this volume snapshot.
   late final pulumi.Output<List<String>?> tags;
+
   /// The ID of the volume from which the volume snapshot originated.
   late final pulumi.Output<String> volumeId;
 
@@ -203,17 +210,29 @@ class VolumeSnapshot extends pulumi.CustomResource {
     VolumeSnapshotArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/volumeSnapshot:VolumeSnapshot',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/volumeSnapshot:VolumeSnapshot',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     minDiskSize = registerOutput<int>('minDiskSize');
     this.name = registerOutput<String>('name');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     size = registerOutput<double>('size');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     volumeId = registerOutput<String>('volumeId');
   }
 
@@ -236,17 +255,29 @@ class VolumeSnapshot extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/volumeSnapshot:VolumeSnapshot',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/volumeSnapshot:VolumeSnapshot',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     minDiskSize = registerOutput<int>('minDiskSize');
     this.name = registerOutput<String>('name');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     size = registerOutput<double>('size');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     volumeId = registerOutput<String>('volumeId');
   }
 
@@ -261,10 +292,22 @@ class VolumeSnapshot extends pulumi.CustomResource {
       ) {
     createdAt = registerOutput<String>('createdAt');
     minDiskSize = registerOutput<int>('minDiskSize');
-    this.name = registerOutput<String>('name');
-    regions = registerOutput<List<String>>('regions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    regions = registerOutput<List<String>>(
+      'regions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     size = registerOutput<double>('size');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     volumeId = registerOutput<String>('volumeId');
   }
 }

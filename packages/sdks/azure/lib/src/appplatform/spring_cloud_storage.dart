@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spring_cloud_storage_args.dart';
 import 'spring_cloud_storage_state.dart';
 
@@ -293,10 +294,13 @@ import 'spring_cloud_storage_state.dart';
 class SpringCloudStorage extends pulumi.CustomResource {
   /// The name which should be used for this Spring Cloud Storage. Changing this forces a new Spring Cloud Storage to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the Spring Cloud Service where the Spring Cloud Storage should exist. Changing this forces a new Spring Cloud Storage to be created.
   late final pulumi.Output<String> springCloudServiceId;
+
   /// The access key of the Azure Storage Account.
   late final pulumi.Output<String> storageAccountKey;
+
   /// The account name of the Azure Storage Account.
   late final pulumi.Output<String> storageAccountName;
 
@@ -309,11 +313,11 @@ class SpringCloudStorage extends pulumi.CustomResource {
     SpringCloudStorageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appplatform/springCloudStorage:SpringCloudStorage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:appplatform/springCloudStorage:SpringCloudStorage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     springCloudServiceId = registerOutput<String>('springCloudServiceId');
     storageAccountKey = registerOutput<String>('storageAccountKey');
@@ -339,11 +343,11 @@ class SpringCloudStorage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appplatform/springCloudStorage:SpringCloudStorage',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appplatform/springCloudStorage:SpringCloudStorage',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     springCloudServiceId = registerOutput<String>('springCloudServiceId');
     storageAccountKey = registerOutput<String>('storageAccountKey');
@@ -359,7 +363,7 @@ class SpringCloudStorage extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     springCloudServiceId = registerOutput<String>('springCloudServiceId');
     storageAccountKey = registerOutput<String>('storageAccountKey');
     storageAccountName = registerOutput<String>('storageAccountName');

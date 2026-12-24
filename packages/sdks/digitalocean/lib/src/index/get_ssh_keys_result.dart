@@ -1,46 +1,67 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ssh_keys_filter.dart';
 import 'get_ssh_keys_sort.dart';
 import 'get_ssh_keys_ssh_key.dart';
 
 /// Result data returned by getSshKeys.
-class GetSshKeysResult {
-  final List<GetSshKeysFilter>? filters;
+class const GetSshKeysResult({
+  final List<GetSshKeysFilter>? filters,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final List<GetSshKeysSort>? sorts;
+  final String? id,
+  final List<GetSshKeysSort>? sorts,
+
   /// A list of SSH Keys. Each SSH Key has the following attributes:
-  final List<GetSshKeysSshKey>? sshKeys;
-
-  /// Creates a new [GetSshKeysResult].
-  /// [filters] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [sorts] Optional.
-  /// [sshKeys] A list of SSH Keys. Each SSH Key has the following attributes:
-  const GetSshKeysResult({
-    this.filters,
-    this.id,
-    this.sorts,
-    this.sshKeys,
-  });
-
+  final List<GetSshKeysSshKey>? sshKeys,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'filters': ?(() { final guardedValue = filters; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetSshKeysFilter, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'filters': ?switch (filters) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetSshKeysFilter, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
       'id': ?id,
-      'sorts': ?(() { final guardedValue = sorts; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetSshKeysSort, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
-      'sshKeys': ?(() { final guardedValue = sshKeys; if (guardedValue == null) return null; return pulumi.Input.encodeList<GetSshKeysSshKey, Map<String, dynamic>>(guardedValue, (value) => value.toMap()); })(),
+      'sorts': ?switch (sorts) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetSshKeysSort, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
+      'sshKeys': ?switch (sshKeys) {
+        null => null,
+        final guardedValue =>
+          pulumi.Input.encodeList<GetSshKeysSshKey, Map<String, dynamic>>(
+            guardedValue,
+            (value) => value.toMap(),
+          ),
+      },
     };
   }
 
-  factory GetSshKeysResult.fromMap(Map<String, dynamic> map) {
-    return GetSshKeysResult(
-      filters: (() { final guardedValue = map['filters']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetSshKeysFilter>(guardedValue, (value) => GetSshKeysFilter.fromMap((value as Map).cast<String, dynamic>())); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sorts: (() { final guardedValue = map['sorts']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetSshKeysSort>(guardedValue, (value) => GetSshKeysSort.fromMap((value as Map).cast<String, dynamic>())); })(),
-      sshKeys: (() { final guardedValue = map['sshKeys']; if (guardedValue == null) return null; return pulumi.Input.decodeList<GetSshKeysSshKey>(guardedValue, (value) => GetSshKeysSshKey.fromMap((value as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filters: pulumi.decodeOptional(
+        map['filters'],
+        (value) => pulumi.decodeObjectList(value, GetSshKeysFilter.fromMap),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      sorts: pulumi.decodeOptional(
+        map['sorts'],
+        (value) => pulumi.decodeObjectList(value, GetSshKeysSort.fromMap),
+      ),
+      sshKeys: pulumi.decodeOptional(
+        map['sshKeys'],
+        (value) => pulumi.decodeObjectList(value, GetSshKeysSshKey.fromMap),
+      ),
     );
   }
 }

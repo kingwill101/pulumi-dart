@@ -1,5 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'auth_platform_response.dart';
 import 'global_validation_response.dart';
 import 'http_settings_response.dart';
@@ -8,56 +10,40 @@ import 'login_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getWebAppAuthSettingsV2WithoutSecrets.
-class GetWebAppAuthSettingsV2WithoutSecretsResult {
+class const GetWebAppAuthSettingsV2WithoutSecretsResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The configuration settings that determines the validation flow of users using App Service Authentication/Authorization.
-  final GlobalValidationResponse? globalValidation;
+  final GlobalValidationResponse? globalValidation,
+
   /// The configuration settings of the HTTP requests for authentication and authorization requests made against App Service Authentication/Authorization.
-  final HttpSettingsResponse? httpSettings;
+  final HttpSettingsResponse? httpSettings,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// The configuration settings of each of the identity providers used to configure App Service Authentication/Authorization.
-  final IdentityProvidersResponse? identityProviders;
+  final IdentityProvidersResponse? identityProviders,
+
   /// Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind.
-  final String? kind;
+  final String? kind,
+
   /// The configuration settings of the login flow of users using App Service Authentication/Authorization.
-  final LoginResponse? login;
+  final LoginResponse? login,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// The configuration settings of the platform of App Service Authentication/Authorization.
-  final AuthPlatformResponse? platform;
+  final AuthPlatformResponse? platform,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetWebAppAuthSettingsV2WithoutSecretsResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [globalValidation] The configuration settings that determines the validation flow of users using App Service Authentication/Authorization.
-  /// [httpSettings] The configuration settings of the HTTP requests for authentication and authorization requests made against App Service Authentication/Authorization.
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [identityProviders] The configuration settings of each of the identity providers used to configure App Service Authentication/Authorization.
-  /// [kind] Kind of resource. If the resource is an app, you can refer to https://github.com/Azure/app-service-linux-docs/blob/master/Things_You_Should_Know/kind_property.md#app-service-resource-kind-reference for details supported values for kind.
-  /// [login] The configuration settings of the login flow of users using App Service Authentication/Authorization.
-  /// [name] The name of the resource
-  /// [platform] The configuration settings of the platform of App Service Authentication/Authorization.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetWebAppAuthSettingsV2WithoutSecretsResult({
-    this.azureApiVersion,
-    this.globalValidation,
-    this.httpSettings,
-    this.id,
-    this.identityProviders,
-    this.kind,
-    this.login,
-    this.name,
-    this.platform,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -74,19 +60,37 @@ class GetWebAppAuthSettingsV2WithoutSecretsResult {
     };
   }
 
-  factory GetWebAppAuthSettingsV2WithoutSecretsResult.fromMap(Map<String, dynamic> map) {
-    return GetWebAppAuthSettingsV2WithoutSecretsResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      globalValidation: (() { final guardedValue = map['globalValidation']; if (guardedValue == null) return null; return GlobalValidationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      httpSettings: (() { final guardedValue = map['httpSettings']; if (guardedValue == null) return null; return HttpSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identityProviders: (() { final guardedValue = map['identityProviders']; if (guardedValue == null) return null; return IdentityProvidersResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      login: (() { final guardedValue = map['login']; if (guardedValue == null) return null; return LoginResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      platform: (() { final guardedValue = map['platform']; if (guardedValue == null) return null; return AuthPlatformResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      globalValidation: pulumi.decodeNullableObject(
+        map['globalValidation'],
+        GlobalValidationResponse.fromMap,
+      ),
+      httpSettings: pulumi.decodeNullableObject(
+        map['httpSettings'],
+        HttpSettingsResponse.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identityProviders: pulumi.decodeNullableObject(
+        map['identityProviders'],
+        IdentityProvidersResponse.fromMap,
+      ),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      login: pulumi.decodeNullableObject(map['login'], LoginResponse.fromMap),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      platform: pulumi.decodeNullableObject(
+        map['platform'],
+        AuthPlatformResponse.fromMap,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

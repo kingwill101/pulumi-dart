@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Qos Traffic Profiler Port range properties.
-class QosPortRange {
+class const QosPortRange({
   /// Qos Port Range end.
-  final pulumi.Input<int?>? end;
+  final pulumi.Input<int?>? end,
+
   /// Qos Port Range start.
-  final pulumi.Input<int?>? start;
-
-  /// Creates a new [QosPortRange].
-  /// [end] Qos Port Range end.
-  /// [start] Qos Port Range start.
-  const QosPortRange({
-    this.end,
-    this.start,
-  });
-
+  final pulumi.Input<int?>? start,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'end': ?end,
-      'start': ?start,
-    };
+    return <String, dynamic>{'end': ?end, 'start': ?start};
   }
 
-  factory QosPortRange.fromMap(Map<String, dynamic> map) {
-    return QosPortRange(
-      end: (() { final guardedValue = map['end']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      start: (() { final guardedValue = map['start']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      end: pulumi.decodeOptionalInput(map['end'], pulumi.decodeInt),
+      start: pulumi.decodeOptionalInput(map['start'], pulumi.decodeInt),
     );
   }
 }

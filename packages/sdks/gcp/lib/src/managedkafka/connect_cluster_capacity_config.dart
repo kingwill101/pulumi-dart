@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectClusterCapacityConfig {
+class const ConnectClusterCapacityConfig({
   /// The memory to provision for the cluster in bytes. The CPU:memory ratio (vCPU:GiB) must be between 1:1 and 1:8. Minimum: 3221225472 (3 GiB).
-  final pulumi.Input<String> memoryBytes;
+  required final pulumi.Input<String> memoryBytes,
+
   /// The number of vCPUs to provision for the cluster. The minimum is 3.
-  final pulumi.Input<String> vcpuCount;
-
-  /// Creates a new [ConnectClusterCapacityConfig].
-  /// [memoryBytes] The memory to provision for the cluster in bytes. The CPU:memory ratio (vCPU:GiB) must be between 1:1 and 1:8. Minimum: 3221225472 (3 GiB).
-  /// [vcpuCount] The number of vCPUs to provision for the cluster. The minimum is 3.
-  const ConnectClusterCapacityConfig({
-    required this.memoryBytes,
-    required this.vcpuCount,
-  });
-
+  required final pulumi.Input<String> vcpuCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'memoryBytes': memoryBytes,
@@ -23,10 +16,10 @@ class ConnectClusterCapacityConfig {
     };
   }
 
-  factory ConnectClusterCapacityConfig.fromMap(Map<String, dynamic> map) {
-    return ConnectClusterCapacityConfig(
-      memoryBytes: pulumi.Input.fromValue(map['memoryBytes'] as String),
-      vcpuCount: pulumi.Input.fromValue(map['vcpuCount'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      memoryBytes: pulumi.decodeInput(map['memoryBytes'], pulumi.decodeString),
+      vcpuCount: pulumi.decodeInput(map['vcpuCount'], pulumi.decodeString),
     );
   }
 }

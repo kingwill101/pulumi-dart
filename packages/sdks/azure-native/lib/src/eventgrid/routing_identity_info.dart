@@ -3,19 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Routing identity info for topic spaces configuration.
-class RoutingIdentityInfo {
+class const RoutingIdentityInfo({
   /// Routing identity type for topic spaces configuration.
-  final pulumi.Input<dynamic>? type;
-  final pulumi.Input<String?>? userAssignedIdentity;
-
-  /// Creates a new [RoutingIdentityInfo].
-  /// [type] Routing identity type for topic spaces configuration.
-  /// [userAssignedIdentity] Optional.
-  const RoutingIdentityInfo({
-    this.type,
-    this.userAssignedIdentity,
-  });
-
+  final pulumi.Input<dynamic>? type,
+  final pulumi.Input<String?>? userAssignedIdentity,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'type': ?type,
@@ -23,10 +15,13 @@ class RoutingIdentityInfo {
     };
   }
 
-  factory RoutingIdentityInfo.fromMap(Map<String, dynamic> map) {
-    return RoutingIdentityInfo(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      userAssignedIdentity: (() { final guardedValue = map['userAssignedIdentity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
+      userAssignedIdentity: pulumi.decodeOptionalInput(
+        map['userAssignedIdentity'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

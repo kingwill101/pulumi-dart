@@ -6,34 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCase.
 /// {@endtemplate}
 /// {@macro pulumi_cloudsupport_v2_get_case_args_doc}
-class GetCaseArgs {
-  final pulumi.Input<String> caseId;
-  final pulumi.Input<String> v2Id;
-  final pulumi.Input<String> v2Id1;
-
-  /// Creates a new [GetCaseArgs].
-  /// [caseId] Required.
-  /// [v2Id] Required.
-  /// [v2Id1] Required.
-  const GetCaseArgs({
-    required this.caseId,
-    required this.v2Id,
-    required this.v2Id1,
-  });
-
+class const GetCaseArgs({
+  required final pulumi.Input<String> caseId,
+  required final pulumi.Input<String> v2Id,
+  required final pulumi.Input<String> v2Id1,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'caseId': caseId,
-      'v2Id': v2Id,
-      'v2Id1': v2Id1,
-    };
+    return <String, dynamic>{'caseId': caseId, 'v2Id': v2Id, 'v2Id1': v2Id1};
   }
 
-  factory GetCaseArgs.fromMap(Map<String, dynamic> map) {
-    return GetCaseArgs(
-      caseId: pulumi.Input.fromValue(map['caseId'] as String),
-      v2Id: pulumi.Input.fromValue(map['v2Id'] as String),
-      v2Id1: pulumi.Input.fromValue(map['v2Id1'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      caseId: pulumi.decodeInput(map['caseId'], pulumi.decodeString),
+      v2Id: pulumi.decodeInput(map['v2Id'], pulumi.decodeString),
+      v2Id1: pulumi.decodeInput(map['v2Id1'], pulumi.decodeString),
     );
   }
 }

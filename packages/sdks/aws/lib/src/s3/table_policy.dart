@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'table_policy_args.dart';
 import 'table_policy_state.dart';
 
@@ -105,12 +106,16 @@ import 'table_policy_state.dart';
 class TablePolicy extends pulumi.CustomResource {
   /// Name of the table. Must be between 1 and 255 characters in length. Can consist of lowercase letters, numbers, and underscores, and must begin and end with a lowercase letter or number.
   late final pulumi.Output<String> name;
+
   /// Name of the namespace for this table. Must be between 1 and 255 characters in length. Can consist of lowercase letters, numbers, and underscores, and must begin and end with a lowercase letter or number.
   late final pulumi.Output<String> namespace;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Amazon Web Services resource-based policy document in JSON format.
   late final pulumi.Output<String> resourcePolicy;
+
   /// ARN referencing the Table Bucket that contains this Namespace.
   late final pulumi.Output<String> tableBucketArn;
 
@@ -123,11 +128,11 @@ class TablePolicy extends pulumi.CustomResource {
     TablePolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3tables/tablePolicy:TablePolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3tables/tablePolicy:TablePolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     this.name = registerOutput<String>('name');
     namespace = registerOutput<String>('namespace');
     region = registerOutput<String>('region');
@@ -154,11 +159,11 @@ class TablePolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3tables/tablePolicy:TablePolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3tables/tablePolicy:TablePolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     this.name = registerOutput<String>('name');
     namespace = registerOutput<String>('namespace');
     region = registerOutput<String>('region');
@@ -175,7 +180,7 @@ class TablePolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namespace = registerOutput<String>('namespace');
     region = registerOutput<String>('region');
     resourcePolicy = registerOutput<String>('resourcePolicy');

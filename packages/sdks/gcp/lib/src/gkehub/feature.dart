@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'feature_args.dart';
 import 'feature_fleet_default_member_config.dart';
 import 'feature_gkehub_state.dart';
@@ -3037,8 +3038,10 @@ import 'feature_state.dart';
 class Feature extends pulumi.CustomResource {
   /// Output only. When the Feature resource was created.
   late final pulumi.Output<String> createTime;
+
   /// Output only. When the Feature resource was deleted.
   late final pulumi.Output<String> deleteTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -3046,35 +3049,47 @@ class Feature extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Optional. Fleet Default Membership Configuration.
   /// Structure is documented below.
-  late final pulumi.Output<FeatureFleetDefaultMemberConfig?> fleetDefaultMemberConfig;
+  late final pulumi.Output<FeatureFleetDefaultMemberConfig?>
+  fleetDefaultMemberConfig;
+
   /// GCP labels for this Feature.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location for the resource
   late final pulumi.Output<String> location;
+
   /// The full, unique name of this Feature resource
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// State of the Feature resource itself.
   /// Structure is documented below.
   late final pulumi.Output<List<FeatureResourceState>> resourceStates;
+
   /// Optional. Hub-wide Feature configuration. If this Feature does not support any Hub-wide configuration, this field may be unused.
   /// Structure is documented below.
   late final pulumi.Output<FeatureSpec?> spec;
+
   /// (Output)
   /// Output only. The "running state" of the Feature in this Hub.
   /// Structure is documented below.
   late final pulumi.Output<List<FeatureState>> states;
+
   /// (Output)
   /// The time this status and any related Feature-specific details were updated. A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z"
   late final pulumi.Output<String> updateTime;
@@ -3088,25 +3103,66 @@ class Feature extends pulumi.CustomResource {
     FeatureArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:gkehub/feature:Feature',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:gkehub/feature:Feature',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    fleetDefaultMemberConfig = registerOutput<FeatureFleetDefaultMemberConfig?>('fleetDefaultMemberConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureFleetDefaultMemberConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    fleetDefaultMemberConfig = registerOutput<FeatureFleetDefaultMemberConfig?>(
+      'fleetDefaultMemberConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureFleetDefaultMemberConfig.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    resourceStates = registerOutput<List<FeatureResourceState>>('resourceStates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureResourceState>(guardedValue, (value) => FeatureResourceState.fromMap((value as Map).cast<String, dynamic>())); });
-    spec = registerOutput<FeatureSpec?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    states = registerOutput<List<FeatureState>>('states', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureState>(guardedValue, (value) => FeatureState.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    resourceStates = registerOutput<List<FeatureResourceState>>(
+      'resourceStates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FeatureResourceState.fromMap),
+      ),
+    );
+    spec = registerOutput<FeatureSpec?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, FeatureSpec.fromMap),
+    );
+    states = registerOutput<List<FeatureState>>(
+      'states',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FeatureState.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -3129,24 +3185,65 @@ class Feature extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:gkehub/feature:Feature',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:gkehub/feature:Feature',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    fleetDefaultMemberConfig = registerOutput<FeatureFleetDefaultMemberConfig?>('fleetDefaultMemberConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureFleetDefaultMemberConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    fleetDefaultMemberConfig = registerOutput<FeatureFleetDefaultMemberConfig?>(
+      'fleetDefaultMemberConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureFleetDefaultMemberConfig.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    resourceStates = registerOutput<List<FeatureResourceState>>('resourceStates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureResourceState>(guardedValue, (value) => FeatureResourceState.fromMap((value as Map).cast<String, dynamic>())); });
-    spec = registerOutput<FeatureSpec?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    states = registerOutput<List<FeatureState>>('states', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureState>(guardedValue, (value) => FeatureState.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    resourceStates = registerOutput<List<FeatureResourceState>>(
+      'resourceStates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FeatureResourceState.fromMap),
+      ),
+    );
+    spec = registerOutput<FeatureSpec?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, FeatureSpec.fromMap),
+    );
+    states = registerOutput<List<FeatureState>>(
+      'states',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FeatureState.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -3157,22 +3254,63 @@ class Feature extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
     deleteTime = registerOutput<String>('deleteTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    fleetDefaultMemberConfig = registerOutput<FeatureFleetDefaultMemberConfig?>('fleetDefaultMemberConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureFleetDefaultMemberConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    fleetDefaultMemberConfig = registerOutput<FeatureFleetDefaultMemberConfig?>(
+      'fleetDefaultMemberConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FeatureFleetDefaultMemberConfig.fromMap,
+      ),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    resourceStates = registerOutput<List<FeatureResourceState>>('resourceStates', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureResourceState>(guardedValue, (value) => FeatureResourceState.fromMap((value as Map).cast<String, dynamic>())); });
-    spec = registerOutput<FeatureSpec?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FeatureSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    states = registerOutput<List<FeatureState>>('states', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FeatureState>(guardedValue, (value) => FeatureState.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    resourceStates = registerOutput<List<FeatureResourceState>>(
+      'resourceStates',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FeatureResourceState.fromMap),
+      ),
+    );
+    spec = registerOutput<FeatureSpec?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, FeatureSpec.fromMap),
+    );
+    states = registerOutput<List<FeatureState>>(
+      'states',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FeatureState.fromMap),
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

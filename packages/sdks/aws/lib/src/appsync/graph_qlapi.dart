@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'graph_qlapi_additional_authentication_provider.dart';
 import 'graph_qlapi_args.dart';
 import 'graph_qlapi_enhanced_metrics_config.dart';
@@ -1882,49 +1883,72 @@ import 'graph_qlapi_user_pool_config.dart';
 /// ```
 class GraphQLApi extends pulumi.CustomResource {
   /// One or more additional authentication providers for the GraphQL API. See `additionalAuthenticationProvider` Block for details.
-  late final pulumi.Output<List<GraphQLApiAdditionalAuthenticationProvider>?> additionalAuthenticationProviders;
+  late final pulumi.Output<List<GraphQLApiAdditionalAuthenticationProvider>?>
+  additionalAuthenticationProviders;
+
   /// API type. Valid values are `GRAPHQL` or `MERGED`. A `MERGED` type requires `mergedApiExecutionRoleArn` to be set.
   late final pulumi.Output<String?> apiType;
+
   /// ARN
   late final pulumi.Output<String> arn;
+
   /// Authentication type. Valid values: `API_KEY`, `AWS_IAM`, `AMAZON_COGNITO_USER_POOLS`, `OPENID_CONNECT`, `AWS_LAMBDA`
   late final pulumi.Output<String> authenticationType;
+
   /// Enables and controls the enhanced metrics feature. See `enhancedMetricsConfig` Block for details.
-  late final pulumi.Output<GraphQLApiEnhancedMetricsConfig?> enhancedMetricsConfig;
+  late final pulumi.Output<GraphQLApiEnhancedMetricsConfig?>
+  enhancedMetricsConfig;
+
   /// Sets the value of the GraphQL API to enable (`ENABLED`) or disable (`DISABLED`) introspection. If no value is provided, the introspection configuration will be set to ENABLED by default. This field will produce an error if the operation attempts to use the introspection feature while this field is disabled. For more information about introspection, see [GraphQL introspection](https://graphql.org/learn/introspection/).
   late final pulumi.Output<String?> introspectionConfig;
+
   /// Nested argument containing Lambda authorizer configuration. See `lambdaAuthorizerConfig` Block for details.
-  late final pulumi.Output<GraphQLApiLambdaAuthorizerConfig?> lambdaAuthorizerConfig;
+  late final pulumi.Output<GraphQLApiLambdaAuthorizerConfig?>
+  lambdaAuthorizerConfig;
+
   /// Nested argument containing logging configuration. See `logConfig` Block for details.
   late final pulumi.Output<GraphQLApiLogConfig?> logConfig;
+
   /// ARN of the execution role when `apiType` is set to `MERGED`.
   late final pulumi.Output<String?> mergedApiExecutionRoleArn;
+
   /// User-supplied name for the GraphQL API.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Nested argument containing OpenID Connect configuration. See `openidConnectConfig` Block for details.
   late final pulumi.Output<GraphQLApiOpenidConnectConfig?> openidConnectConfig;
+
   /// Maximum depth a query can have in a single request. Depth refers to the amount of nested levels allowed in the body of query. The default value is `0` (or unspecified), which indicates there's no depth limit. If you set a limit, it can be between `1` and `75` nested levels. This field will produce a limit error if the operation falls out of bounds.
   ///
   /// Note that fields can still be set to nullable or non-nullable. If a non-nullable field produces an error, the error will be thrown upwards to the first nullable field available.
   late final pulumi.Output<int?> queryDepthLimit;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Maximum number of resolvers that can be invoked in a single request. The default value is `0` (or unspecified), which will set the limit to `10000`. When specified, the limit value can be between `1` and `10000`. This field will produce a limit error if the operation falls out of bounds.
   late final pulumi.Output<int?> resolverCountLimit;
+
   /// Schema definition, in GraphQL schema language format. This provider cannot perform drift detection of this configuration.
   late final pulumi.Output<String?> schema;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Map of URIs associated with the API E.g., `uris["GRAPHQL"] = https://ID.appsync-api.REGION.amazonaws.com/graphql`
   late final pulumi.Output<Map<String, String>> uris;
+
   /// Amazon Cognito User Pool configuration. See `userPoolConfig` Block for details.
   late final pulumi.Output<GraphQLApiUserPoolConfig?> userPoolConfig;
+
   /// Sets the value of the GraphQL API to public (`GLOBAL`) or private (`PRIVATE`). If no value is provided, the visibility will be set to `GLOBAL` by default. This value cannot be changed once the API has been created.
   late final pulumi.Output<String?> visibility;
+
   /// Whether tracing with X-ray is enabled. Defaults to false.
   late final pulumi.Output<bool?> xrayEnabled;
 
@@ -1937,30 +1961,86 @@ class GraphQLApi extends pulumi.CustomResource {
     GraphQLApiArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appsync/graphQLApi:GraphQLApi',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    additionalAuthenticationProviders = registerOutput<List<GraphQLApiAdditionalAuthenticationProvider>?>('additionalAuthenticationProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GraphQLApiAdditionalAuthenticationProvider>(guardedValue, (value) => GraphQLApiAdditionalAuthenticationProvider.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:appsync/graphQLApi:GraphQLApi',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    additionalAuthenticationProviders =
+        registerOutput<List<GraphQLApiAdditionalAuthenticationProvider>?>(
+          'additionalAuthenticationProviders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GraphQLApiAdditionalAuthenticationProvider.fromMap,
+            ),
+          ),
+        );
     apiType = registerOutput<String?>('apiType');
     arn = registerOutput<String>('arn');
     authenticationType = registerOutput<String>('authenticationType');
-    enhancedMetricsConfig = registerOutput<GraphQLApiEnhancedMetricsConfig?>('enhancedMetricsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GraphQLApiEnhancedMetricsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    enhancedMetricsConfig = registerOutput<GraphQLApiEnhancedMetricsConfig?>(
+      'enhancedMetricsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GraphQLApiEnhancedMetricsConfig.fromMap,
+      ),
+    );
     introspectionConfig = registerOutput<String?>('introspectionConfig');
-    lambdaAuthorizerConfig = registerOutput<GraphQLApiLambdaAuthorizerConfig?>('lambdaAuthorizerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GraphQLApiLambdaAuthorizerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logConfig = registerOutput<GraphQLApiLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GraphQLApiLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    mergedApiExecutionRoleArn = registerOutput<String?>('mergedApiExecutionRoleArn');
+    lambdaAuthorizerConfig = registerOutput<GraphQLApiLambdaAuthorizerConfig?>(
+      'lambdaAuthorizerConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GraphQLApiLambdaAuthorizerConfig.fromMap,
+      ),
+    );
+    logConfig = registerOutput<GraphQLApiLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GraphQLApiLogConfig.fromMap),
+    );
+    mergedApiExecutionRoleArn = registerOutput<String?>(
+      'mergedApiExecutionRoleArn',
+    );
     this.name = registerOutput<String>('name');
-    openidConnectConfig = registerOutput<GraphQLApiOpenidConnectConfig?>('openidConnectConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GraphQLApiOpenidConnectConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    openidConnectConfig = registerOutput<GraphQLApiOpenidConnectConfig?>(
+      'openidConnectConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GraphQLApiOpenidConnectConfig.fromMap,
+      ),
+    );
     queryDepthLimit = registerOutput<int?>('queryDepthLimit');
     region = registerOutput<String>('region');
     resolverCountLimit = registerOutput<int?>('resolverCountLimit');
     schema = registerOutput<String?>('schema');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    uris = registerOutput<Map<String, String>>('uris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    userPoolConfig = registerOutput<GraphQLApiUserPoolConfig?>('userPoolConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GraphQLApiUserPoolConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    uris = registerOutput<Map<String, String>>(
+      'uris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    userPoolConfig = registerOutput<GraphQLApiUserPoolConfig?>(
+      'userPoolConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GraphQLApiUserPoolConfig.fromMap),
+    );
     visibility = registerOutput<String?>('visibility');
     xrayEnabled = registerOutput<bool?>('xrayEnabled');
   }
@@ -1984,30 +2064,86 @@ class GraphQLApi extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appsync/graphQLApi:GraphQLApi',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalAuthenticationProviders = registerOutput<List<GraphQLApiAdditionalAuthenticationProvider>?>('additionalAuthenticationProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GraphQLApiAdditionalAuthenticationProvider>(guardedValue, (value) => GraphQLApiAdditionalAuthenticationProvider.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:appsync/graphQLApi:GraphQLApi',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalAuthenticationProviders =
+        registerOutput<List<GraphQLApiAdditionalAuthenticationProvider>?>(
+          'additionalAuthenticationProviders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GraphQLApiAdditionalAuthenticationProvider.fromMap,
+            ),
+          ),
+        );
     apiType = registerOutput<String?>('apiType');
     arn = registerOutput<String>('arn');
     authenticationType = registerOutput<String>('authenticationType');
-    enhancedMetricsConfig = registerOutput<GraphQLApiEnhancedMetricsConfig?>('enhancedMetricsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GraphQLApiEnhancedMetricsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    enhancedMetricsConfig = registerOutput<GraphQLApiEnhancedMetricsConfig?>(
+      'enhancedMetricsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GraphQLApiEnhancedMetricsConfig.fromMap,
+      ),
+    );
     introspectionConfig = registerOutput<String?>('introspectionConfig');
-    lambdaAuthorizerConfig = registerOutput<GraphQLApiLambdaAuthorizerConfig?>('lambdaAuthorizerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GraphQLApiLambdaAuthorizerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logConfig = registerOutput<GraphQLApiLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GraphQLApiLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    mergedApiExecutionRoleArn = registerOutput<String?>('mergedApiExecutionRoleArn');
+    lambdaAuthorizerConfig = registerOutput<GraphQLApiLambdaAuthorizerConfig?>(
+      'lambdaAuthorizerConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GraphQLApiLambdaAuthorizerConfig.fromMap,
+      ),
+    );
+    logConfig = registerOutput<GraphQLApiLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GraphQLApiLogConfig.fromMap),
+    );
+    mergedApiExecutionRoleArn = registerOutput<String?>(
+      'mergedApiExecutionRoleArn',
+    );
     this.name = registerOutput<String>('name');
-    openidConnectConfig = registerOutput<GraphQLApiOpenidConnectConfig?>('openidConnectConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GraphQLApiOpenidConnectConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    openidConnectConfig = registerOutput<GraphQLApiOpenidConnectConfig?>(
+      'openidConnectConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GraphQLApiOpenidConnectConfig.fromMap,
+      ),
+    );
     queryDepthLimit = registerOutput<int?>('queryDepthLimit');
     region = registerOutput<String>('region');
     resolverCountLimit = registerOutput<int?>('resolverCountLimit');
     schema = registerOutput<String?>('schema');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    uris = registerOutput<Map<String, String>>('uris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    userPoolConfig = registerOutput<GraphQLApiUserPoolConfig?>('userPoolConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GraphQLApiUserPoolConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    uris = registerOutput<Map<String, String>>(
+      'uris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    userPoolConfig = registerOutput<GraphQLApiUserPoolConfig?>(
+      'userPoolConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GraphQLApiUserPoolConfig.fromMap),
+    );
     visibility = registerOutput<String?>('visibility');
     xrayEnabled = registerOutput<bool?>('xrayEnabled');
   }
@@ -2021,25 +2157,81 @@ class GraphQLApi extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalAuthenticationProviders = registerOutput<List<GraphQLApiAdditionalAuthenticationProvider>?>('additionalAuthenticationProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GraphQLApiAdditionalAuthenticationProvider>(guardedValue, (value) => GraphQLApiAdditionalAuthenticationProvider.fromMap((value as Map).cast<String, dynamic>())); });
+    additionalAuthenticationProviders =
+        registerOutput<List<GraphQLApiAdditionalAuthenticationProvider>?>(
+          'additionalAuthenticationProviders',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GraphQLApiAdditionalAuthenticationProvider.fromMap,
+            ),
+          ),
+        );
     apiType = registerOutput<String?>('apiType');
     arn = registerOutput<String>('arn');
     authenticationType = registerOutput<String>('authenticationType');
-    enhancedMetricsConfig = registerOutput<GraphQLApiEnhancedMetricsConfig?>('enhancedMetricsConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GraphQLApiEnhancedMetricsConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    enhancedMetricsConfig = registerOutput<GraphQLApiEnhancedMetricsConfig?>(
+      'enhancedMetricsConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GraphQLApiEnhancedMetricsConfig.fromMap,
+      ),
+    );
     introspectionConfig = registerOutput<String?>('introspectionConfig');
-    lambdaAuthorizerConfig = registerOutput<GraphQLApiLambdaAuthorizerConfig?>('lambdaAuthorizerConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GraphQLApiLambdaAuthorizerConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    logConfig = registerOutput<GraphQLApiLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GraphQLApiLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    mergedApiExecutionRoleArn = registerOutput<String?>('mergedApiExecutionRoleArn');
-    this.name = registerOutput<String>('name');
-    openidConnectConfig = registerOutput<GraphQLApiOpenidConnectConfig?>('openidConnectConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GraphQLApiOpenidConnectConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    lambdaAuthorizerConfig = registerOutput<GraphQLApiLambdaAuthorizerConfig?>(
+      'lambdaAuthorizerConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GraphQLApiLambdaAuthorizerConfig.fromMap,
+      ),
+    );
+    logConfig = registerOutput<GraphQLApiLogConfig?>(
+      'logConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GraphQLApiLogConfig.fromMap),
+    );
+    mergedApiExecutionRoleArn = registerOutput<String?>(
+      'mergedApiExecutionRoleArn',
+    );
+    name = registerOutput<String>('name');
+    openidConnectConfig = registerOutput<GraphQLApiOpenidConnectConfig?>(
+      'openidConnectConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GraphQLApiOpenidConnectConfig.fromMap,
+      ),
+    );
     queryDepthLimit = registerOutput<int?>('queryDepthLimit');
     region = registerOutput<String>('region');
     resolverCountLimit = registerOutput<int?>('resolverCountLimit');
     schema = registerOutput<String?>('schema');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    uris = registerOutput<Map<String, String>>('uris', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    userPoolConfig = registerOutput<GraphQLApiUserPoolConfig?>('userPoolConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GraphQLApiUserPoolConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    uris = registerOutput<Map<String, String>>(
+      'uris',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    userPoolConfig = registerOutput<GraphQLApiUserPoolConfig?>(
+      'userPoolConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GraphQLApiUserPoolConfig.fromMap),
+    );
     visibility = registerOutput<String?>('visibility');
     xrayEnabled = registerOutput<bool?>('xrayEnabled');
   }

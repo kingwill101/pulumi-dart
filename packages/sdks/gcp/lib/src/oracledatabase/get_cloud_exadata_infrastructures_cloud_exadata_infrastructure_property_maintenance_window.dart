@@ -2,13 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCloudExadataInfrastructuresCloudExadataInfrastructurePropertyMaintenanceWindow {
+class const GetCloudExadataInfrastructuresCloudExadataInfrastructurePropertyMaintenanceWindow({
   /// Determines the amount of time the system will wait before the start of each
   /// database server patching operation. Custom action timeout is in minutes and
   /// valid value is between 15 to 120 (inclusive).
-  final pulumi.Input<int> customActionTimeoutMins;
+  required final pulumi.Input<int> customActionTimeoutMins,
+
   /// Days during the week when maintenance should be performed.
-  final pulumi.Input<List<String>> daysOfWeeks;
+  required final pulumi.Input<List<String>> daysOfWeeks,
+
   /// The window of hours during the day when maintenance should be performed.
   /// The window is a 4 hour slot. Valid values are:
   /// 0 - represents time slot 0:00 - 3:59 UTC
@@ -17,55 +19,39 @@ class GetCloudExadataInfrastructuresCloudExadataInfrastructurePropertyMaintenanc
   /// 12 - represents time slot 12:00 - 15:59 UTC
   /// 16 - represents time slot 16:00 - 19:59 UTC
   /// 20 - represents time slot 20:00 - 23:59 UTC
-  final pulumi.Input<List<int>> hoursOfDays;
+  required final pulumi.Input<List<int>> hoursOfDays,
+
   /// If true, enables the configuration of a custom action timeout (waiting
   /// period) between database server patching operations.
-  final pulumi.Input<bool> isCustomActionTimeoutEnabled;
+  required final pulumi.Input<bool> isCustomActionTimeoutEnabled,
+
   /// Lead time window allows user to set a lead time to prepare for a down time.
   /// The lead time is in weeks and valid value is between 1 to 4.
-  final pulumi.Input<int> leadTimeWeek;
+  required final pulumi.Input<int> leadTimeWeek,
+
   /// Months during the year when maintenance should be performed.
-  final pulumi.Input<List<String>> months;
+  required final pulumi.Input<List<String>> months,
+
   /// Cloud CloudExadataInfrastructure node patching method, either "ROLLING"
   /// or "NONROLLING". Default value is ROLLING.
   /// Possible values:
   /// PATCHING_MODE_UNSPECIFIED
   /// ROLLING
   /// NON_ROLLING
-  final pulumi.Input<String> patchingMode;
+  required final pulumi.Input<String> patchingMode,
+
   /// The maintenance window scheduling preference.
   /// Possible values:
   /// MAINTENANCE_WINDOW_PREFERENCE_UNSPECIFIED
   /// CUSTOM_PREFERENCE
   /// NO_PREFERENCE
-  final pulumi.Input<String> preference;
+  required final pulumi.Input<String> preference,
+
   /// Weeks during the month when maintenance should be performed. Weeks start on
   /// the 1st, 8th, 15th, and 22nd days of the month, and have a duration of 7
   /// days. Weeks start and end based on calendar dates, not days of the week.
-  final pulumi.Input<List<int>> weeksOfMonths;
-
-  /// Creates a new [GetCloudExadataInfrastructuresCloudExadataInfrastructurePropertyMaintenanceWindow].
-  /// [customActionTimeoutMins] Determines the amount of time the system will wait before the start of each
-  /// [daysOfWeeks] Days during the week when maintenance should be performed.
-  /// [hoursOfDays] The window of hours during the day when maintenance should be performed.
-  /// [isCustomActionTimeoutEnabled] If true, enables the configuration of a custom action timeout (waiting
-  /// [leadTimeWeek] Lead time window allows user to set a lead time to prepare for a down time.
-  /// [months] Months during the year when maintenance should be performed.
-  /// [patchingMode] Cloud CloudExadataInfrastructure node patching method, either "ROLLING"
-  /// [preference] The maintenance window scheduling preference.
-  /// [weeksOfMonths] Weeks during the month when maintenance should be performed. Weeks start on
-  const GetCloudExadataInfrastructuresCloudExadataInfrastructurePropertyMaintenanceWindow({
-    required this.customActionTimeoutMins,
-    required this.daysOfWeeks,
-    required this.hoursOfDays,
-    required this.isCustomActionTimeoutEnabled,
-    required this.leadTimeWeek,
-    required this.months,
-    required this.patchingMode,
-    required this.preference,
-    required this.weeksOfMonths,
-  });
-
+  required final pulumi.Input<List<int>> weeksOfMonths,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customActionTimeoutMins': customActionTimeoutMins,
@@ -80,17 +66,38 @@ class GetCloudExadataInfrastructuresCloudExadataInfrastructurePropertyMaintenanc
     };
   }
 
-  factory GetCloudExadataInfrastructuresCloudExadataInfrastructurePropertyMaintenanceWindow.fromMap(Map<String, dynamic> map) {
-    return GetCloudExadataInfrastructuresCloudExadataInfrastructurePropertyMaintenanceWindow(
-      customActionTimeoutMins: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['customActionTimeoutMins'])),
-      daysOfWeeks: pulumi.Input.fromValue((map['daysOfWeeks'] as List).cast<String>()),
-      hoursOfDays: pulumi.Input.fromValue((map['hoursOfDays'] as List).cast<int>()),
-      isCustomActionTimeoutEnabled: pulumi.Input.fromValue(map['isCustomActionTimeoutEnabled'] as bool),
-      leadTimeWeek: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['leadTimeWeek'])),
-      months: pulumi.Input.fromValue((map['months'] as List).cast<String>()),
-      patchingMode: pulumi.Input.fromValue(map['patchingMode'] as String),
-      preference: pulumi.Input.fromValue(map['preference'] as String),
-      weeksOfMonths: pulumi.Input.fromValue((map['weeksOfMonths'] as List).cast<int>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customActionTimeoutMins: pulumi.decodeInput(
+        map['customActionTimeoutMins'],
+        pulumi.decodeInt,
+      ),
+      daysOfWeeks: pulumi.decodeInput(
+        map['daysOfWeeks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      hoursOfDays: pulumi.decodeInput(
+        map['hoursOfDays'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+      isCustomActionTimeoutEnabled: pulumi.decodeInput(
+        map['isCustomActionTimeoutEnabled'],
+        pulumi.decodeBool,
+      ),
+      leadTimeWeek: pulumi.decodeInput(map['leadTimeWeek'], pulumi.decodeInt),
+      months: pulumi.decodeInput(
+        map['months'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      patchingMode: pulumi.decodeInput(
+        map['patchingMode'],
+        pulumi.decodeString,
+      ),
+      preference: pulumi.decodeInput(map['preference'], pulumi.decodeString),
+      weeksOfMonths: pulumi.decodeInput(
+        map['weeksOfMonths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
     );
   }
 }

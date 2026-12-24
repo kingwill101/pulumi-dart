@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Type of the install script.
-enum InstallScriptType implements pulumi.PulumiEnum<String> {
+enum InstallScriptType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   remoteAzureBlob("RemoteAzureBlob"),
   platformStorage("PlatformStorage");
 
-  const InstallScriptType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static InstallScriptType fromValue(String value) {
-    for (final item in InstallScriptType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown InstallScriptType value: $value');
-  }
+  static InstallScriptType fromValue(String value) => switch (value) {
+    "RemoteAzureBlob" => .remoteAzureBlob,
+    "PlatformStorage" => .platformStorage,
+    _ => throw ArgumentError('Unknown InstallScriptType value: $value'),
+  };
 }

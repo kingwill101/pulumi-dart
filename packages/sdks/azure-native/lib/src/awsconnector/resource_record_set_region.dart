@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum ResourceRecordSetRegion implements pulumi.PulumiEnum<String> {
+enum ResourceRecordSetRegion(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   afSouth1("af-south-1"),
   apEast1("ap-east-1"),
   apNortheast1("ap-northeast-1"),
@@ -34,16 +35,38 @@ enum ResourceRecordSetRegion implements pulumi.PulumiEnum<String> {
   usWest1("us-west-1"),
   usWest2("us-west-2");
 
-  const ResourceRecordSetRegion(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ResourceRecordSetRegion fromValue(String value) {
-    for (final item in ResourceRecordSetRegion.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ResourceRecordSetRegion value: $value');
-  }
+  static ResourceRecordSetRegion fromValue(String value) => switch (value) {
+    "af-south-1" => .afSouth1,
+    "ap-east-1" => .apEast1,
+    "ap-northeast-1" => .apNortheast1,
+    "ap-northeast-2" => .apNortheast2,
+    "ap-northeast-3" => .apNortheast3,
+    "ap-south-1" => .apSouth1,
+    "ap-south-2" => .apSouth2,
+    "ap-southeast-1" => .apSoutheast1,
+    "ap-southeast-2" => .apSoutheast2,
+    "ap-southeast-3" => .apSoutheast3,
+    "ap-southeast-4" => .apSoutheast4,
+    "ca-central-1" => .caCentral1,
+    "ca-west-1" => .caWest1,
+    "cn-north-1" => .cnNorth1,
+    "cn-northwest-1" => .cnNorthwest1,
+    "eu-central-1" => .euCentral1,
+    "eu-central-2" => .euCentral2,
+    "eu-north-1" => .euNorth1,
+    "eu-south-1" => .euSouth1,
+    "eu-south-2" => .euSouth2,
+    "eu-west-1" => .euWest1,
+    "eu-west-2" => .euWest2,
+    "eu-west-3" => .euWest3,
+    "il-central-1" => .ilCentral1,
+    "me-central-1" => .meCentral1,
+    "me-south-1" => .meSouth1,
+    "sa-east-1" => .saEast1,
+    "us-east-1" => .usEast1,
+    "us-east-2" => .usEast2,
+    "us-west-1" => .usWest1,
+    "us-west-2" => .usWest2,
+    _ => throw ArgumentError('Unknown ResourceRecordSetRegion value: $value'),
+  };
 }

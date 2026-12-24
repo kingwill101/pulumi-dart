@@ -1,40 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cost_allocation_rule_details.dart';
 
 /// The properties of a cost allocation rule
-class CostAllocationRuleProperties {
+class const CostAllocationRuleProperties({
   /// Description of a cost allocation rule.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Resource information for the cost allocation rule
-  final pulumi.Input<CostAllocationRuleDetails> details;
+  required final pulumi.Input<CostAllocationRuleDetails> details,
+
   /// Status of the rule
-  final pulumi.Input<dynamic> status;
-
-  /// Creates a new [CostAllocationRuleProperties].
-  /// [description] Description of a cost allocation rule.
-  /// [details] Resource information for the cost allocation rule
-  /// [status] Status of the rule
-  const CostAllocationRuleProperties({
-    this.description,
-    required this.details,
-    required this.status,
-  });
-
+  required final pulumi.Input<dynamic> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
-      'details': pulumi.Input.mapInputValue<CostAllocationRuleDetails, Map<String, dynamic>>(details, (value) => value.toMap()),
+      'details':
+          pulumi.Input.mapInputValue<
+            CostAllocationRuleDetails,
+            Map<String, dynamic>
+          >(details, (value) => value.toMap()),
       'status': status,
     };
   }
 
-  factory CostAllocationRuleProperties.fromMap(Map<String, dynamic> map) {
-    return CostAllocationRuleProperties(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      details: pulumi.Input.fromValue(CostAllocationRuleDetails.fromMap((map['details']! as Map).cast<String, dynamic>())),
-      status: pulumi.Input.fromValue(map['status']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      details: pulumi.decodeObjectInput(
+        map['details'],
+        CostAllocationRuleDetails.fromMap,
+      ),
+      status: pulumi.decodeInput(map['status'], (value) => value),
     );
   }
 }

@@ -2,21 +2,11 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSigningJobRevocationRecord {
-  final pulumi.Input<String> reason;
-  final pulumi.Input<String> revokedAt;
-  final pulumi.Input<String> revokedBy;
-
-  /// Creates a new [GetSigningJobRevocationRecord].
-  /// [reason] Required.
-  /// [revokedAt] Required.
-  /// [revokedBy] Required.
-  const GetSigningJobRevocationRecord({
-    required this.reason,
-    required this.revokedAt,
-    required this.revokedBy,
-  });
-
+class const GetSigningJobRevocationRecord({
+  required final pulumi.Input<String> reason,
+  required final pulumi.Input<String> revokedAt,
+  required final pulumi.Input<String> revokedBy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'reason': reason,
@@ -25,11 +15,11 @@ class GetSigningJobRevocationRecord {
     };
   }
 
-  factory GetSigningJobRevocationRecord.fromMap(Map<String, dynamic> map) {
-    return GetSigningJobRevocationRecord(
-      reason: pulumi.Input.fromValue(map['reason'] as String),
-      revokedAt: pulumi.Input.fromValue(map['revokedAt'] as String),
-      revokedBy: pulumi.Input.fromValue(map['revokedBy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      reason: pulumi.decodeInput(map['reason'], pulumi.decodeString),
+      revokedAt: pulumi.decodeInput(map['revokedAt'], pulumi.decodeString),
+      revokedBy: pulumi.decodeInput(map['revokedBy'], pulumi.decodeString),
     );
   }
 }

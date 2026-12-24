@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Global Parameter type.
-enum GlobalParameterType implements pulumi.PulumiEnum<String> {
+enum GlobalParameterType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   object_("Object"),
   string_("String"),
   int_("Int"),
@@ -9,16 +10,13 @@ enum GlobalParameterType implements pulumi.PulumiEnum<String> {
   bool_("Bool"),
   array("Array");
 
-  const GlobalParameterType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static GlobalParameterType fromValue(String value) {
-    for (final item in GlobalParameterType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown GlobalParameterType value: $value');
-  }
+  static GlobalParameterType fromValue(String value) => switch (value) {
+    "Object" => .object_,
+    "String" => .string_,
+    "Int" => .int_,
+    "Float" => .float,
+    "Bool" => .bool_,
+    "Array" => .array,
+    _ => throw ArgumentError('Unknown GlobalParameterType value: $value'),
+  };
 }

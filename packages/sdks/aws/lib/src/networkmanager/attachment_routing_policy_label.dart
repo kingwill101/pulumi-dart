@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'attachment_routing_policy_label_args.dart';
 import 'attachment_routing_policy_label_state.dart';
 
@@ -134,8 +135,10 @@ import 'attachment_routing_policy_label_state.dart';
 class AttachmentRoutingPolicyLabel extends pulumi.CustomResource {
   /// ID of the attachment to apply the routing policy label to.
   late final pulumi.Output<String> attachmentId;
+
   /// ID of the core network containing the attachment.
   late final pulumi.Output<String> coreNetworkId;
+
   /// Routing policy label to apply to the attachment.
   late final pulumi.Output<String> routingPolicyLabel;
 
@@ -148,11 +151,11 @@ class AttachmentRoutingPolicyLabel extends pulumi.CustomResource {
     AttachmentRoutingPolicyLabelArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/attachmentRoutingPolicyLabel:AttachmentRoutingPolicyLabel',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:networkmanager/attachmentRoutingPolicyLabel:AttachmentRoutingPolicyLabel',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     attachmentId = registerOutput<String>('attachmentId');
     coreNetworkId = registerOutput<String>('coreNetworkId');
     routingPolicyLabel = registerOutput<String>('routingPolicyLabel');
@@ -177,11 +180,11 @@ class AttachmentRoutingPolicyLabel extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:networkmanager/attachmentRoutingPolicyLabel:AttachmentRoutingPolicyLabel',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:networkmanager/attachmentRoutingPolicyLabel:AttachmentRoutingPolicyLabel',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     attachmentId = registerOutput<String>('attachmentId');
     coreNetworkId = registerOutput<String>('coreNetworkId');
     routingPolicyLabel = registerOutput<String>('routingPolicyLabel');

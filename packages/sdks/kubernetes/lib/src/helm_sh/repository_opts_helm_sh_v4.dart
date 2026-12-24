@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specification defining the Helm chart repository to use.
-class RepositoryOptsHelmShV4 {
+class const RepositoryOptsHelmShV4({
   /// The Repository's CA File
-  final pulumi.Input<dynamic>? caFile;
+  final pulumi.Input<dynamic>? caFile,
+
   /// The repository's cert file
-  final pulumi.Input<dynamic>? certFile;
+  final pulumi.Input<dynamic>? certFile,
+
   /// The repository's cert key file
-  final pulumi.Input<dynamic>? keyFile;
+  final pulumi.Input<dynamic>? keyFile,
+
   /// Password for HTTP basic authentication
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// Repository where to locate the requested chart. If it's a URL the chart is installed without installing the repository.
-  final pulumi.Input<String?>? repo;
+  final pulumi.Input<String?>? repo,
+
   /// Username for HTTP basic authentication
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [RepositoryOptsHelmShV4].
-  /// [caFile] The Repository's CA File
-  /// [certFile] The repository's cert file
-  /// [keyFile] The repository's cert key file
-  /// [password] Password for HTTP basic authentication
-  /// [repo] Repository where to locate the requested chart. If it's a URL the chart is installed without installing the repository.
-  /// [username] Username for HTTP basic authentication
-  const RepositoryOptsHelmShV4({
-    this.caFile,
-    this.certFile,
-    this.keyFile,
-    this.password,
-    this.repo,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'caFile': ?caFile,
@@ -44,14 +33,20 @@ class RepositoryOptsHelmShV4 {
     };
   }
 
-  factory RepositoryOptsHelmShV4.fromMap(Map<String, dynamic> map) {
-    return RepositoryOptsHelmShV4(
-      caFile: (() { final guardedValue = map['caFile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      certFile: (() { final guardedValue = map['certFile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      keyFile: (() { final guardedValue = map['keyFile']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repo: (() { final guardedValue = map['repo']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      caFile: pulumi.decodeOptionalInput(map['caFile'], (value) => value),
+      certFile: pulumi.decodeOptionalInput(map['certFile'], (value) => value),
+      keyFile: pulumi.decodeOptionalInput(map['keyFile'], (value) => value),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      repo: pulumi.decodeOptionalInput(map['repo'], pulumi.decodeString),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

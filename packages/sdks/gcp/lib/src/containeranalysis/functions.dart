@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_note_iam_policy_args.dart';
 import 'get_note_iam_policy_result.dart';
 
@@ -132,9 +133,11 @@ pulumi.Output<GetNoteIamPolicyResult> getNoteIamPolicyOutput(
   GetNoteIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:containeranalysis/getNoteIamPolicy:getNoteIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNoteIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:containeranalysis/getNoteIamPolicy:getNoteIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNoteIamPolicyResult.fromMap);
 }

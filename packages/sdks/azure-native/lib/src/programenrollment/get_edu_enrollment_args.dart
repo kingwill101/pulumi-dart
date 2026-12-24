@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getEduEnrollment.
 /// {@endtemplate}
 /// {@macro pulumi_programenrollment_get_edu_enrollment_args_doc}
-class GetEduEnrollmentArgs {
+class const GetEduEnrollmentArgs({
   /// The name of the edu enrollment
-  final pulumi.Input<String> enrollmentName;
+  required final pulumi.Input<String> enrollmentName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetEduEnrollmentArgs].
-  /// [enrollmentName] The name of the edu enrollment
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetEduEnrollmentArgs({
-    required this.enrollmentName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enrollmentName': enrollmentName,
@@ -27,10 +20,16 @@ class GetEduEnrollmentArgs {
     };
   }
 
-  factory GetEduEnrollmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetEduEnrollmentArgs(
-      enrollmentName: pulumi.Input.fromValue(map['enrollmentName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enrollmentName: pulumi.decodeInput(
+        map['enrollmentName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

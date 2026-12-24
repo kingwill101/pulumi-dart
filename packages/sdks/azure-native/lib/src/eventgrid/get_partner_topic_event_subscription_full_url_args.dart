@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPartnerTopicEventSubscriptionFullUrl.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_get_partner_topic_event_subscription_full_url_args_doc}
-class GetPartnerTopicEventSubscriptionFullUrlArgs {
+class const GetPartnerTopicEventSubscriptionFullUrlArgs({
   /// Name of the event subscription.
-  final pulumi.Input<String> eventSubscriptionName;
+  required final pulumi.Input<String> eventSubscriptionName,
+
   /// Name of the partner topic.
-  final pulumi.Input<String> partnerTopicName;
+  required final pulumi.Input<String> partnerTopicName,
+
   /// The name of the resource group within the user's subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPartnerTopicEventSubscriptionFullUrlArgs].
-  /// [eventSubscriptionName] Name of the event subscription.
-  /// [partnerTopicName] Name of the partner topic.
-  /// [resourceGroupName] The name of the resource group within the user's subscription.
-  const GetPartnerTopicEventSubscriptionFullUrlArgs({
-    required this.eventSubscriptionName,
-    required this.partnerTopicName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventSubscriptionName': eventSubscriptionName,
@@ -32,11 +24,20 @@ class GetPartnerTopicEventSubscriptionFullUrlArgs {
     };
   }
 
-  factory GetPartnerTopicEventSubscriptionFullUrlArgs.fromMap(Map<String, dynamic> map) {
-    return GetPartnerTopicEventSubscriptionFullUrlArgs(
-      eventSubscriptionName: pulumi.Input.fromValue(map['eventSubscriptionName'] as String),
-      partnerTopicName: pulumi.Input.fromValue(map['partnerTopicName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventSubscriptionName: pulumi.decodeInput(
+        map['eventSubscriptionName'],
+        pulumi.decodeString,
+      ),
+      partnerTopicName: pulumi.decodeInput(
+        map['partnerTopicName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

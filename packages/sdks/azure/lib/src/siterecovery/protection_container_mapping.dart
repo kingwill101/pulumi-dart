@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'protection_container_mapping_args.dart';
 import 'protection_container_mapping_automatic_update.dart';
 import 'protection_container_mapping_state.dart';
@@ -502,19 +503,27 @@ import 'protection_container_mapping_state.dart';
 /// ```
 class ProtectionContainerMapping extends pulumi.CustomResource {
   /// a `automaticUpdate` block defined as below.
-  late final pulumi.Output<ProtectionContainerMappingAutomaticUpdate> automaticUpdate;
+  late final pulumi.Output<ProtectionContainerMappingAutomaticUpdate>
+  automaticUpdate;
+
   /// The name of the protection container mapping. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Name of fabric that should contains the protection container to map. Changing this forces a new resource to be created.
   late final pulumi.Output<String> recoveryFabricName;
+
   /// Id of the policy to use for this mapping. Changing this forces a new resource to be created.
   late final pulumi.Output<String> recoveryReplicationPolicyId;
+
   /// Name of the source protection container to map. Changing this forces a new resource to be created.
   late final pulumi.Output<String> recoverySourceProtectionContainerName;
+
   /// Id of target protection container to map to. Changing this forces a new resource to be created.
   late final pulumi.Output<String> recoveryTargetProtectionContainerId;
+
   /// The name of the vault that should be updated. Changing this forces a new resource to be created.
   late final pulumi.Output<String> recoveryVaultName;
+
   /// Name of the resource group where the vault that should be updated is located. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
 
@@ -527,17 +536,29 @@ class ProtectionContainerMapping extends pulumi.CustomResource {
     ProtectionContainerMappingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:siterecovery/protectionContainerMapping:ProtectionContainerMapping',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    automaticUpdate = registerOutput<ProtectionContainerMappingAutomaticUpdate>('automaticUpdate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProtectionContainerMappingAutomaticUpdate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:siterecovery/protectionContainerMapping:ProtectionContainerMapping',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    automaticUpdate = registerOutput<ProtectionContainerMappingAutomaticUpdate>(
+      'automaticUpdate',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProtectionContainerMappingAutomaticUpdate.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     recoveryFabricName = registerOutput<String>('recoveryFabricName');
-    recoveryReplicationPolicyId = registerOutput<String>('recoveryReplicationPolicyId');
-    recoverySourceProtectionContainerName = registerOutput<String>('recoverySourceProtectionContainerName');
-    recoveryTargetProtectionContainerId = registerOutput<String>('recoveryTargetProtectionContainerId');
+    recoveryReplicationPolicyId = registerOutput<String>(
+      'recoveryReplicationPolicyId',
+    );
+    recoverySourceProtectionContainerName = registerOutput<String>(
+      'recoverySourceProtectionContainerName',
+    );
+    recoveryTargetProtectionContainerId = registerOutput<String>(
+      'recoveryTargetProtectionContainerId',
+    );
     recoveryVaultName = registerOutput<String>('recoveryVaultName');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
@@ -561,17 +582,29 @@ class ProtectionContainerMapping extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:siterecovery/protectionContainerMapping:ProtectionContainerMapping',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    automaticUpdate = registerOutput<ProtectionContainerMappingAutomaticUpdate>('automaticUpdate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProtectionContainerMappingAutomaticUpdate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:siterecovery/protectionContainerMapping:ProtectionContainerMapping',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    automaticUpdate = registerOutput<ProtectionContainerMappingAutomaticUpdate>(
+      'automaticUpdate',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProtectionContainerMappingAutomaticUpdate.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
     recoveryFabricName = registerOutput<String>('recoveryFabricName');
-    recoveryReplicationPolicyId = registerOutput<String>('recoveryReplicationPolicyId');
-    recoverySourceProtectionContainerName = registerOutput<String>('recoverySourceProtectionContainerName');
-    recoveryTargetProtectionContainerId = registerOutput<String>('recoveryTargetProtectionContainerId');
+    recoveryReplicationPolicyId = registerOutput<String>(
+      'recoveryReplicationPolicyId',
+    );
+    recoverySourceProtectionContainerName = registerOutput<String>(
+      'recoverySourceProtectionContainerName',
+    );
+    recoveryTargetProtectionContainerId = registerOutput<String>(
+      'recoveryTargetProtectionContainerId',
+    );
     recoveryVaultName = registerOutput<String>('recoveryVaultName');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }
@@ -585,12 +618,24 @@ class ProtectionContainerMapping extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    automaticUpdate = registerOutput<ProtectionContainerMappingAutomaticUpdate>('automaticUpdate', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ProtectionContainerMappingAutomaticUpdate.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    automaticUpdate = registerOutput<ProtectionContainerMappingAutomaticUpdate>(
+      'automaticUpdate',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ProtectionContainerMappingAutomaticUpdate.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
     recoveryFabricName = registerOutput<String>('recoveryFabricName');
-    recoveryReplicationPolicyId = registerOutput<String>('recoveryReplicationPolicyId');
-    recoverySourceProtectionContainerName = registerOutput<String>('recoverySourceProtectionContainerName');
-    recoveryTargetProtectionContainerId = registerOutput<String>('recoveryTargetProtectionContainerId');
+    recoveryReplicationPolicyId = registerOutput<String>(
+      'recoveryReplicationPolicyId',
+    );
+    recoverySourceProtectionContainerName = registerOutput<String>(
+      'recoverySourceProtectionContainerName',
+    );
+    recoveryTargetProtectionContainerId = registerOutput<String>(
+      'recoveryTargetProtectionContainerId',
+    );
     recoveryVaultName = registerOutput<String>('recoveryVaultName');
     resourceGroupName = registerOutput<String>('resourceGroupName');
   }

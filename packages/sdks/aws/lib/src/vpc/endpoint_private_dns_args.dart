@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for EndpointPrivateDns.
 /// {@endtemplate}
 /// {@macro pulumi_vpc_endpoint_private_dns_endpoint_private_dns_args_doc}
-class EndpointPrivateDnsArgs {
+class const EndpointPrivateDnsArgs({
   /// Whether to associate a private hosted zone with the VPC. Only applicable for `Interface` endpoints.
-  final pulumi.Input<bool> privateDnsEnabled;
+  required final pulumi.Input<bool> privateDnsEnabled,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// VPC endpoint identifier.
-  final pulumi.Input<String> vpcEndpointId;
-
-  /// Creates a new [EndpointPrivateDnsArgs].
-  /// [privateDnsEnabled] Whether to associate a private hosted zone with the VPC. Only applicable for `Interface` endpoints.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [vpcEndpointId] VPC endpoint identifier.
-  const EndpointPrivateDnsArgs({
-    required this.privateDnsEnabled,
-    this.region,
-    required this.vpcEndpointId,
-  });
-
+  required final pulumi.Input<String> vpcEndpointId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateDnsEnabled': privateDnsEnabled,
@@ -32,11 +24,17 @@ class EndpointPrivateDnsArgs {
     };
   }
 
-  factory EndpointPrivateDnsArgs.fromMap(Map<String, dynamic> map) {
-    return EndpointPrivateDnsArgs(
-      privateDnsEnabled: pulumi.Input.fromValue(map['privateDnsEnabled'] as bool),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcEndpointId: pulumi.Input.fromValue(map['vpcEndpointId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateDnsEnabled: pulumi.decodeInput(
+        map['privateDnsEnabled'],
+        pulumi.decodeBool,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      vpcEndpointId: pulumi.decodeInput(
+        map['vpcEndpointId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

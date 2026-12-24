@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReplicationPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_siterecovery_get_replication_policy_get_replication_policy_args_doc}
-class GetReplicationPolicyArgs {
+class const GetReplicationPolicyArgs({
   /// Specifies the name of the Azure Site Recovery replication policy.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Recovery Services Vault that the Azure Site Recovery replication policy is associated witth.
-  final pulumi.Input<String> recoveryVaultName;
+  required final pulumi.Input<String> recoveryVaultName,
+
   /// The name of the resource group in which the associated Azure Site Recovery replication policy resides.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetReplicationPolicyArgs].
-  /// [name] Specifies the name of the Azure Site Recovery replication policy.
-  /// [recoveryVaultName] The name of the Recovery Services Vault that the Azure Site Recovery replication policy is associated witth.
-  /// [resourceGroupName] The name of the resource group in which the associated Azure Site Recovery replication policy resides.
-  const GetReplicationPolicyArgs({
-    required this.name,
-    required this.recoveryVaultName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,17 @@ class GetReplicationPolicyArgs {
     };
   }
 
-  factory GetReplicationPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetReplicationPolicyArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      recoveryVaultName: pulumi.Input.fromValue(map['recoveryVaultName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      recoveryVaultName: pulumi.decodeInput(
+        map['recoveryVaultName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

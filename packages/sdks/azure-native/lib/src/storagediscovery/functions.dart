@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_storage_discovery_workspace_args.dart';
 import 'get_storage_discovery_workspace_result.dart';
 
@@ -22,13 +23,16 @@ Future<GetStorageDiscoveryWorkspaceResult> getStorageDiscoveryWorkspace(
   return GetStorageDiscoveryWorkspaceResult.fromMap(result);
 }
 
-pulumi.Output<GetStorageDiscoveryWorkspaceResult> getStorageDiscoveryWorkspaceOutput(
+pulumi.Output<GetStorageDiscoveryWorkspaceResult>
+getStorageDiscoveryWorkspaceOutput(
   GetStorageDiscoveryWorkspaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:storagediscovery:getStorageDiscoveryWorkspace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageDiscoveryWorkspaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:storagediscovery:getStorageDiscoveryWorkspace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageDiscoveryWorkspaceResult.fromMap);
 }

@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for WorkspaceAadAdmin.
 /// {@endtemplate}
 /// {@macro pulumi_synapse_workspace_aad_admin_args_doc}
-class WorkspaceAadAdminArgs {
+class const WorkspaceAadAdminArgs({
   /// Workspace active directory administrator type
-  final pulumi.Input<String?>? administratorType;
+  final pulumi.Input<String?>? administratorType,
+
   /// Login of the workspace active directory administrator
-  final pulumi.Input<String?>? login;
+  final pulumi.Input<String?>? login,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Object ID of the workspace active directory administrator
-  final pulumi.Input<String?>? sid;
+  final pulumi.Input<String?>? sid,
+
   /// Tenant ID of the workspace active directory administrator
-  final pulumi.Input<String?>? tenantId;
+  final pulumi.Input<String?>? tenantId,
+
   /// The name of the workspace.
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [WorkspaceAadAdminArgs].
-  /// [administratorType] Workspace active directory administrator type
-  /// [login] Login of the workspace active directory administrator
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sid] Object ID of the workspace active directory administrator
-  /// [tenantId] Tenant ID of the workspace active directory administrator
-  /// [workspaceName] The name of the workspace.
-  const WorkspaceAadAdminArgs({
-    this.administratorType,
-    this.login,
-    required this.resourceGroupName,
-    this.sid,
-    this.tenantId,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'administratorType': ?administratorType,
@@ -47,14 +36,26 @@ class WorkspaceAadAdminArgs {
     };
   }
 
-  factory WorkspaceAadAdminArgs.fromMap(Map<String, dynamic> map) {
-    return WorkspaceAadAdminArgs(
-      administratorType: (() { final guardedValue = map['administratorType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      login: (() { final guardedValue = map['login']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sid: (() { final guardedValue = map['sid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      administratorType: pulumi.decodeOptionalInput(
+        map['administratorType'],
+        pulumi.decodeString,
+      ),
+      login: pulumi.decodeOptionalInput(map['login'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sid: pulumi.decodeOptionalInput(map['sid'], pulumi.decodeString),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

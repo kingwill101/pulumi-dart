@@ -6,68 +6,49 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for CapacityReservation.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_capacity_reservation_capacity_reservation_args_doc}
-class CapacityReservationArgs {
+class const CapacityReservationArgs({
   /// The Availability Zone in which to create the Capacity Reservation.
-  final pulumi.Input<String> availabilityZone;
+  required final pulumi.Input<String> availabilityZone,
+
   /// Indicates whether the Capacity Reservation supports EBS-optimized instances.
-  final pulumi.Input<bool?>? ebsOptimized;
+  final pulumi.Input<bool?>? ebsOptimized,
+
   /// The date and time at which the Capacity Reservation expires. When a Capacity Reservation expires, the reserved capacity is released and you can no longer launch instances into it. Valid values: [RFC3339 time string](https://tools.ietf.org/html/rfc3339#section-5.8) (`YYYY-MM-DDTHH:MM:SSZ`)
-  final pulumi.Input<String?>? endDate;
+  final pulumi.Input<String?>? endDate,
+
   /// Indicates the way in which the Capacity Reservation ends. Specify either `unlimited` or `limited`.
-  final pulumi.Input<String?>? endDateType;
+  final pulumi.Input<String?>? endDateType,
+
   /// Indicates whether the Capacity Reservation supports instances with temporary, block-level storage.
-  final pulumi.Input<bool?>? ephemeralStorage;
+  final pulumi.Input<bool?>? ephemeralStorage,
+
   /// The number of instances for which to reserve capacity.
-  final pulumi.Input<int> instanceCount;
+  required final pulumi.Input<int> instanceCount,
+
   /// Indicates the type of instance launches that the Capacity Reservation accepts. Specify either `open` or `targeted`.
-  final pulumi.Input<String?>? instanceMatchCriteria;
+  final pulumi.Input<String?>? instanceMatchCriteria,
+
   /// The type of operating system for which to reserve capacity. Valid options are `Linux/UNIX`, `Red Hat Enterprise Linux`, `SUSE Linux`, `Windows`, `Windows with SQL Server`, `Windows with SQL Server Enterprise`, `Windows with SQL Server Standard` or `Windows with SQL Server Web`.
-  final pulumi.Input<dynamic> instancePlatform;
+  required final pulumi.Input<dynamic> instancePlatform,
+
   /// The instance type for which to reserve capacity.
-  final pulumi.Input<dynamic> instanceType;
+  required final pulumi.Input<dynamic> instanceType,
+
   /// ARN of the Outpost on which to create the Capacity Reservation.
-  final pulumi.Input<String?>? outpostArn;
+  final pulumi.Input<String?>? outpostArn,
+
   /// ARN of the cluster placement group in which to create the Capacity Reservation.
-  final pulumi.Input<String?>? placementGroupArn;
+  final pulumi.Input<String?>? placementGroupArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// Indicates the tenancy of the Capacity Reservation. Specify either `default` or `dedicated`.
-  final pulumi.Input<dynamic>? tenancy;
-
-  /// Creates a new [CapacityReservationArgs].
-  /// [availabilityZone] The Availability Zone in which to create the Capacity Reservation.
-  /// [ebsOptimized] Indicates whether the Capacity Reservation supports EBS-optimized instances.
-  /// [endDate] The date and time at which the Capacity Reservation expires. When a Capacity Reservation expires, the reserved capacity is released and you can no longer launch instances into it. Valid values: [RFC3339 time string](https://tools.ietf.org/html/rfc3339#section-5.8) (`YYYY-MM-DDTHH:MM:SSZ`)
-  /// [endDateType] Indicates the way in which the Capacity Reservation ends. Specify either `unlimited` or `limited`.
-  /// [ephemeralStorage] Indicates whether the Capacity Reservation supports instances with temporary, block-level storage.
-  /// [instanceCount] The number of instances for which to reserve capacity.
-  /// [instanceMatchCriteria] Indicates the type of instance launches that the Capacity Reservation accepts. Specify either `open` or `targeted`.
-  /// [instancePlatform] The type of operating system for which to reserve capacity. Valid options are `Linux/UNIX`, `Red Hat Enterprise Linux`, `SUSE Linux`, `Windows`, `Windows with SQL Server`, `Windows with SQL Server Enterprise`, `Windows with SQL Server Standard` or `Windows with SQL Server Web`.
-  /// [instanceType] The instance type for which to reserve capacity.
-  /// [outpostArn] ARN of the Outpost on which to create the Capacity Reservation.
-  /// [placementGroupArn] ARN of the cluster placement group in which to create the Capacity Reservation.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tenancy] Indicates the tenancy of the Capacity Reservation. Specify either `default` or `dedicated`.
-  const CapacityReservationArgs({
-    required this.availabilityZone,
-    this.ebsOptimized,
-    this.endDate,
-    this.endDateType,
-    this.ephemeralStorage,
-    required this.instanceCount,
-    this.instanceMatchCriteria,
-    required this.instancePlatform,
-    required this.instanceType,
-    this.outpostArn,
-    this.placementGroupArn,
-    this.region,
-    this.tags,
-    this.tenancy,
-  });
-
+  final pulumi.Input<dynamic>? tenancy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityZone': availabilityZone,
@@ -87,22 +68,49 @@ class CapacityReservationArgs {
     };
   }
 
-  factory CapacityReservationArgs.fromMap(Map<String, dynamic> map) {
-    return CapacityReservationArgs(
-      availabilityZone: pulumi.Input.fromValue(map['availabilityZone'] as String),
-      ebsOptimized: (() { final guardedValue = map['ebsOptimized']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      endDate: (() { final guardedValue = map['endDate']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endDateType: (() { final guardedValue = map['endDateType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ephemeralStorage: (() { final guardedValue = map['ephemeralStorage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      instanceCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['instanceCount'])),
-      instanceMatchCriteria: (() { final guardedValue = map['instanceMatchCriteria']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instancePlatform: pulumi.Input.fromValue(map['instancePlatform']),
-      instanceType: pulumi.Input.fromValue(map['instanceType']),
-      outpostArn: (() { final guardedValue = map['outpostArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      placementGroupArn: (() { final guardedValue = map['placementGroupArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tenancy: (() { final guardedValue = map['tenancy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityZone: pulumi.decodeInput(
+        map['availabilityZone'],
+        pulumi.decodeString,
+      ),
+      ebsOptimized: pulumi.decodeOptionalInput(
+        map['ebsOptimized'],
+        pulumi.decodeBool,
+      ),
+      endDate: pulumi.decodeOptionalInput(map['endDate'], pulumi.decodeString),
+      endDateType: pulumi.decodeOptionalInput(
+        map['endDateType'],
+        pulumi.decodeString,
+      ),
+      ephemeralStorage: pulumi.decodeOptionalInput(
+        map['ephemeralStorage'],
+        pulumi.decodeBool,
+      ),
+      instanceCount: pulumi.decodeInput(map['instanceCount'], pulumi.decodeInt),
+      instanceMatchCriteria: pulumi.decodeOptionalInput(
+        map['instanceMatchCriteria'],
+        pulumi.decodeString,
+      ),
+      instancePlatform: pulumi.decodeInput(
+        map['instancePlatform'],
+        (value) => value,
+      ),
+      instanceType: pulumi.decodeInput(map['instanceType'], (value) => value),
+      outpostArn: pulumi.decodeOptionalInput(
+        map['outpostArn'],
+        pulumi.decodeString,
+      ),
+      placementGroupArn: pulumi.decodeOptionalInput(
+        map['placementGroupArn'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tenancy: pulumi.decodeOptionalInput(map['tenancy'], (value) => value),
     );
   }
 }

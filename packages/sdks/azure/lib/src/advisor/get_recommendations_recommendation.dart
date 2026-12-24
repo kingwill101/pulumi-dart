@@ -2,52 +2,37 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRecommendationsRecommendation {
+class const GetRecommendationsRecommendation({
   /// The category of the recommendation.
-  final pulumi.Input<String> category;
+  required final pulumi.Input<String> category,
+
   /// The description of the issue or the opportunity identified by the recommendation.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The name of the Advisor Recommendation.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The business impact of the recommendation.
-  final pulumi.Input<String> impact;
+  required final pulumi.Input<String> impact,
+
   /// The name of the Advisor Recommendation.
-  final pulumi.Input<String> recommendationName;
+  required final pulumi.Input<String> recommendationName,
+
   /// The recommendation type id of the Advisor Recommendation.
-  final pulumi.Input<String> recommendationTypeId;
+  required final pulumi.Input<String> recommendationTypeId,
+
   /// The name of the identified resource of the Advisor Recommendation.
-  final pulumi.Input<String> resourceName;
+  required final pulumi.Input<String> resourceName,
+
   /// The type of the identified resource of the Advisor Recommendation.
-  final pulumi.Input<String> resourceType;
+  required final pulumi.Input<String> resourceType,
+
   /// A list of Advisor Suppression names of the Advisor Recommendation.
-  final pulumi.Input<List<String>> suppressionNames;
+  required final pulumi.Input<List<String>> suppressionNames,
+
   /// The most recent time that Advisor checked the validity of the recommendation..
-  final pulumi.Input<String> updatedTime;
-
-  /// Creates a new [GetRecommendationsRecommendation].
-  /// [category] The category of the recommendation.
-  /// [description] The description of the issue or the opportunity identified by the recommendation.
-  /// [id] The name of the Advisor Recommendation.
-  /// [impact] The business impact of the recommendation.
-  /// [recommendationName] The name of the Advisor Recommendation.
-  /// [recommendationTypeId] The recommendation type id of the Advisor Recommendation.
-  /// [resourceName] The name of the identified resource of the Advisor Recommendation.
-  /// [resourceType] The type of the identified resource of the Advisor Recommendation.
-  /// [suppressionNames] A list of Advisor Suppression names of the Advisor Recommendation.
-  /// [updatedTime] The most recent time that Advisor checked the validity of the recommendation..
-  const GetRecommendationsRecommendation({
-    required this.category,
-    required this.description,
-    required this.id,
-    required this.impact,
-    required this.recommendationName,
-    required this.recommendationTypeId,
-    required this.resourceName,
-    required this.resourceType,
-    required this.suppressionNames,
-    required this.updatedTime,
-  });
-
+  required final pulumi.Input<String> updatedTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'category': category,
@@ -63,18 +48,33 @@ class GetRecommendationsRecommendation {
     };
   }
 
-  factory GetRecommendationsRecommendation.fromMap(Map<String, dynamic> map) {
-    return GetRecommendationsRecommendation(
-      category: pulumi.Input.fromValue(map['category'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      impact: pulumi.Input.fromValue(map['impact'] as String),
-      recommendationName: pulumi.Input.fromValue(map['recommendationName'] as String),
-      recommendationTypeId: pulumi.Input.fromValue(map['recommendationTypeId'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
-      resourceType: pulumi.Input.fromValue(map['resourceType'] as String),
-      suppressionNames: pulumi.Input.fromValue((map['suppressionNames'] as List).cast<String>()),
-      updatedTime: pulumi.Input.fromValue(map['updatedTime'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      category: pulumi.decodeInput(map['category'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      impact: pulumi.decodeInput(map['impact'], pulumi.decodeString),
+      recommendationName: pulumi.decodeInput(
+        map['recommendationName'],
+        pulumi.decodeString,
+      ),
+      recommendationTypeId: pulumi.decodeInput(
+        map['recommendationTypeId'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
+      resourceType: pulumi.decodeInput(
+        map['resourceType'],
+        pulumi.decodeString,
+      ),
+      suppressionNames: pulumi.decodeInput(
+        map['suppressionNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      updatedTime: pulumi.decodeInput(map['updatedTime'], pulumi.decodeString),
     );
   }
 }

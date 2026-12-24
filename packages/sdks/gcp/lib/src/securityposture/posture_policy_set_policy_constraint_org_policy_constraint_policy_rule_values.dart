@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PosturePolicySetPolicyConstraintOrgPolicyConstraintPolicyRuleValues {
+class const PosturePolicySetPolicyConstraintOrgPolicyConstraintPolicyRuleValues({
   /// List of values allowed at this resource.
-  final pulumi.Input<List<String>?>? allowedValues;
+  final pulumi.Input<List<String>?>? allowedValues,
+
   /// List of values denied at this resource.
-  final pulumi.Input<List<String>?>? deniedValues;
-
-  /// Creates a new [PosturePolicySetPolicyConstraintOrgPolicyConstraintPolicyRuleValues].
-  /// [allowedValues] List of values allowed at this resource.
-  /// [deniedValues] List of values denied at this resource.
-  const PosturePolicySetPolicyConstraintOrgPolicyConstraintPolicyRuleValues({
-    this.allowedValues,
-    this.deniedValues,
-  });
-
+  final pulumi.Input<List<String>?>? deniedValues,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedValues': ?allowedValues,
@@ -23,10 +16,16 @@ class PosturePolicySetPolicyConstraintOrgPolicyConstraintPolicyRuleValues {
     };
   }
 
-  factory PosturePolicySetPolicyConstraintOrgPolicyConstraintPolicyRuleValues.fromMap(Map<String, dynamic> map) {
-    return PosturePolicySetPolicyConstraintOrgPolicyConstraintPolicyRuleValues(
-      allowedValues: (() { final guardedValue = map['allowedValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      deniedValues: (() { final guardedValue = map['deniedValues']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedValues: pulumi.decodeOptionalInput(
+        map['allowedValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      deniedValues: pulumi.decodeOptionalInput(
+        map['deniedValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

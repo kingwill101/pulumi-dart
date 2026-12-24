@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Reference to a LoadBalancer backend address pool reference
-class LoadBalancerBackendAddressPoolReference {
+class const LoadBalancerBackendAddressPoolReference({
   /// name of the backend address pool
-  final pulumi.Input<String> name;
-
-  /// Creates a new [LoadBalancerBackendAddressPoolReference].
-  /// [name] name of the backend address pool
-  const LoadBalancerBackendAddressPoolReference({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory LoadBalancerBackendAddressPoolReference.fromMap(Map<String, dynamic> map) {
-    return LoadBalancerBackendAddressPoolReference(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCloudServicesNetwork.
 /// {@endtemplate}
 /// {@macro pulumi_networkcloud_get_cloud_services_network_args_doc}
-class GetCloudServicesNetworkArgs {
+class const GetCloudServicesNetworkArgs({
   /// The name of the cloud services network.
-  final pulumi.Input<String> cloudServicesNetworkName;
+  required final pulumi.Input<String> cloudServicesNetworkName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCloudServicesNetworkArgs].
-  /// [cloudServicesNetworkName] The name of the cloud services network.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCloudServicesNetworkArgs({
-    required this.cloudServicesNetworkName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudServicesNetworkName': cloudServicesNetworkName,
@@ -27,10 +20,16 @@ class GetCloudServicesNetworkArgs {
     };
   }
 
-  factory GetCloudServicesNetworkArgs.fromMap(Map<String, dynamic> map) {
-    return GetCloudServicesNetworkArgs(
-      cloudServicesNetworkName: pulumi.Input.fromValue(map['cloudServicesNetworkName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudServicesNetworkName: pulumi.decodeInput(
+        map['cloudServicesNetworkName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

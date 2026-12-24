@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNote.
 /// {@endtemplate}
 /// {@macro pulumi_containeranalysis_v1_get_note_args_doc}
-class GetNoteArgs {
-  final pulumi.Input<String> noteId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetNoteArgs].
-  /// [noteId] Required.
-  /// [project] Optional.
-  const GetNoteArgs({
-    required this.noteId,
-    this.project,
-  });
-
+class const GetNoteArgs({
+  required final pulumi.Input<String> noteId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'noteId': noteId,
-      'project': ?project,
-    };
+    return <String, dynamic>{'noteId': noteId, 'project': ?project};
   }
 
-  factory GetNoteArgs.fromMap(Map<String, dynamic> map) {
-    return GetNoteArgs(
-      noteId: pulumi.Input.fromValue(map['noteId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      noteId: pulumi.decodeInput(map['noteId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

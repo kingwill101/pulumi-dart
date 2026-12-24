@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSshPublicKey.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_ssh_public_key_args_doc}
-class GetSshPublicKeyArgs {
+class const GetSshPublicKeyArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the SSH public key.
-  final pulumi.Input<String> sshPublicKeyName;
-
-  /// Creates a new [GetSshPublicKeyArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [sshPublicKeyName] The name of the SSH public key.
-  const GetSshPublicKeyArgs({
-    required this.resourceGroupName,
-    required this.sshPublicKeyName,
-  });
-
+  required final pulumi.Input<String> sshPublicKeyName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSshPublicKeyArgs {
     };
   }
 
-  factory GetSshPublicKeyArgs.fromMap(Map<String, dynamic> map) {
-    return GetSshPublicKeyArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sshPublicKeyName: pulumi.Input.fromValue(map['sshPublicKeyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sshPublicKeyName: pulumi.decodeInput(
+        map['sshPublicKeyName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

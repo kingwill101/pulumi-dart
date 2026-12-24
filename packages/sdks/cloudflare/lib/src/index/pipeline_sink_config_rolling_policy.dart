@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipelineSinkConfigRollingPolicy {
+class const PipelineSinkConfigRollingPolicy({
   /// Files will be rolled after reaching this number of bytes
-  final pulumi.Input<int?>? fileSizeBytes;
+  final pulumi.Input<int?>? fileSizeBytes,
+
   /// Number of seconds of inactivity to wait before rolling over to a new file
-  final pulumi.Input<int?>? inactivitySeconds;
+  final pulumi.Input<int?>? inactivitySeconds,
+
   /// Number of seconds to wait before rolling over to a new file
-  final pulumi.Input<int?>? intervalSeconds;
-
-  /// Creates a new [PipelineSinkConfigRollingPolicy].
-  /// [fileSizeBytes] Files will be rolled after reaching this number of bytes
-  /// [inactivitySeconds] Number of seconds of inactivity to wait before rolling over to a new file
-  /// [intervalSeconds] Number of seconds to wait before rolling over to a new file
-  const PipelineSinkConfigRollingPolicy({
-    this.fileSizeBytes,
-    this.inactivitySeconds,
-    this.intervalSeconds,
-  });
-
+  final pulumi.Input<int?>? intervalSeconds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fileSizeBytes': ?fileSizeBytes,
@@ -28,11 +20,20 @@ class PipelineSinkConfigRollingPolicy {
     };
   }
 
-  factory PipelineSinkConfigRollingPolicy.fromMap(Map<String, dynamic> map) {
-    return PipelineSinkConfigRollingPolicy(
-      fileSizeBytes: (() { final guardedValue = map['fileSizeBytes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      inactivitySeconds: (() { final guardedValue = map['inactivitySeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      intervalSeconds: (() { final guardedValue = map['intervalSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fileSizeBytes: pulumi.decodeOptionalInput(
+        map['fileSizeBytes'],
+        pulumi.decodeInt,
+      ),
+      inactivitySeconds: pulumi.decodeOptionalInput(
+        map['inactivitySeconds'],
+        pulumi.decodeInt,
+      ),
+      intervalSeconds: pulumi.decodeOptionalInput(
+        map['intervalSeconds'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. The allowed OS type.
-enum OsConstraintOsType implements pulumi.PulumiEnum<String> {
+enum OsConstraintOsType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   osUnspecified("OS_UNSPECIFIED"),
   desktopMac("DESKTOP_MAC"),
   desktopWindows("DESKTOP_WINDOWS"),
@@ -10,16 +11,14 @@ enum OsConstraintOsType implements pulumi.PulumiEnum<String> {
   android("ANDROID"),
   ios("IOS");
 
-  const OsConstraintOsType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static OsConstraintOsType fromValue(String value) {
-    for (final item in OsConstraintOsType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown OsConstraintOsType value: $value');
-  }
+  static OsConstraintOsType fromValue(String value) => switch (value) {
+    "OS_UNSPECIFIED" => .osUnspecified,
+    "DESKTOP_MAC" => .desktopMac,
+    "DESKTOP_WINDOWS" => .desktopWindows,
+    "DESKTOP_LINUX" => .desktopLinux,
+    "DESKTOP_CHROME_OS" => .desktopChromeOs,
+    "ANDROID" => .android,
+    "IOS" => .ios,
+    _ => throw ArgumentError('Unknown OsConstraintOsType value: $value'),
+  };
 }

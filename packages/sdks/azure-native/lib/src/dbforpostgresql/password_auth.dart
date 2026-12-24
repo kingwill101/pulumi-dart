@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum PasswordAuth implements pulumi.PulumiEnum<String> {
+enum PasswordAuth(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   enabled("enabled"),
   disabled("disabled");
 
-  const PasswordAuth(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PasswordAuth fromValue(String value) {
-    for (final item in PasswordAuth.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PasswordAuth value: $value');
-  }
+  static PasswordAuth fromValue(String value) => switch (value) {
+    "enabled" => .enabled,
+    "disabled" => .disabled,
+    _ => throw ArgumentError('Unknown PasswordAuth value: $value'),
+  };
 }

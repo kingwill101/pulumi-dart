@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessApplicationsResultPolicyRequireDevicePosture {
+class const GetZeroTrustAccessApplicationsResultPolicyRequireDevicePosture({
   /// The ID of a device posture integration.
-  final pulumi.Input<String> integrationUid;
-
-  /// Creates a new [GetZeroTrustAccessApplicationsResultPolicyRequireDevicePosture].
-  /// [integrationUid] The ID of a device posture integration.
-  const GetZeroTrustAccessApplicationsResultPolicyRequireDevicePosture({
-    required this.integrationUid,
-  });
-
+  required final pulumi.Input<String> integrationUid,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'integrationUid': integrationUid,
-    };
+    return <String, dynamic>{'integrationUid': integrationUid};
   }
 
-  factory GetZeroTrustAccessApplicationsResultPolicyRequireDevicePosture.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessApplicationsResultPolicyRequireDevicePosture(
-      integrationUid: pulumi.Input.fromValue(map['integrationUid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      integrationUid: pulumi.decodeInput(
+        map['integrationUid'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

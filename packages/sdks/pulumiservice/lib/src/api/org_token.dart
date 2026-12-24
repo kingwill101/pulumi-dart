@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'org_token_args.dart';
 
 /// Generates a new access token scoped to the organization for use in CI/CD pipelines and automated workflows. Organization tokens belong to the organization rather than individual users, ensuring that access is not disrupted when team members leave.
@@ -11,6 +12,7 @@ import 'org_token_args.dart';
 class OrgToken extends pulumi.CustomResource {
   /// The unique identifier
   late final pulumi.Output<String> tokenId;
+
   /// The token value
   late final pulumi.Output<String> tokenValue;
 
@@ -23,12 +25,12 @@ class OrgToken extends pulumi.CustomResource {
     OrgTokenArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'pulumiservice:api/tokens:OrgToken',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-          additionalSecretOutputs: const ['tokenValue'],
-        ) {
+         'pulumiservice:api/tokens:OrgToken',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+         additionalSecretOutputs: const ['tokenValue'],
+       ) {
     tokenId = registerOutput<String>('tokenId');
     tokenValue = registerOutput<String>('tokenValue', isSecret: true);
   }
@@ -40,7 +42,7 @@ class OrgToken extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['tokenValue'],
+        additionalSecretOutputs: const ['tokenValue'],
         isResourceReference: true,
       ) {
     tokenId = registerOutput<String>('tokenId');

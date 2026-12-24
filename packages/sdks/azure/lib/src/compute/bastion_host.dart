@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bastion_host_args.dart';
 import 'bastion_host_ip_configuration.dart';
 import 'bastion_host_state.dart';
@@ -403,54 +404,71 @@ import 'bastion_host_state.dart';
 class BastionHost extends pulumi.CustomResource {
   /// Is Copy/Paste feature enabled for the Bastion Host. Defaults to `true`.
   late final pulumi.Output<bool?> copyPasteEnabled;
+
   /// The FQDN for the Bastion Host.
   late final pulumi.Output<String> dnsName;
+
   /// Is File Copy feature enabled for the Bastion Host. Defaults to `false`.
   ///
   /// &gt; **Note:** `fileCopyEnabled` is only supported when `sku` is `Standard` or `Premium`.
   late final pulumi.Output<bool?> fileCopyEnabled;
+
   /// A `ipConfiguration` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<BastionHostIpConfiguration?> ipConfiguration;
+
   /// Is IP Connect feature enabled for the Bastion Host. Defaults to `false`.
   ///
   /// &gt; **Note:** `ipConnectEnabled` is only supported when `sku` is `Standard` or `Premium`.
   late final pulumi.Output<bool?> ipConnectEnabled;
+
   /// Is Kerberos authentication feature enabled for the Bastion Host. Defaults to `false`.
   ///
   /// &gt; **Note:** `kerberosEnabled` is only supported when `sku` is `Standard` or `Premium`.
   late final pulumi.Output<bool?> kerberosEnabled;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created. Review [Azure Bastion Host FAQ](https://docs.microsoft.com/azure/bastion/bastion-faq) for supported locations.
   late final pulumi.Output<String> location;
+
   /// Specifies the name of the Bastion Host. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Whether Private-Only deployment is enabled for the Bastion Host.
   late final pulumi.Output<bool> privateOnlyEnabled;
+
   /// The name of the resource group in which to create the Bastion Host. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The number of scale units with which to provision the Bastion Host. Possible values are between `2` and `50`. Defaults to `2`.
   ///
   /// &gt; **Note:** `scaleUnits` only can be changed when `sku` is `Standard` or `Premium`. `scaleUnits` is always `2` when `sku` is `Basic`.
   late final pulumi.Output<int?> scaleUnits;
+
   /// Is Session Recording feature enabled for the Bastion Host. Defaults to `false`.
   ///
   /// &gt; **Note:** `sessionRecordingEnabled` is only supported when `sku` is `Premium`.
   late final pulumi.Output<bool?> sessionRecordingEnabled;
+
   /// Is Shareable Link feature enabled for the Bastion Host. Defaults to `false`.
   ///
   /// &gt; **Note:** `shareableLinkEnabled` is only supported when `sku` is `Standard` or `Premium`.
   late final pulumi.Output<bool?> shareableLinkEnabled;
+
   /// The SKU of the Bastion Host. Accepted values are `Developer`, `Basic`, `Standard` and `Premium`. Defaults to `Basic`.
   ///
   /// &gt; **Note:** Downgrading the SKU will force a new resource to be created.
   late final pulumi.Output<String?> sku;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Is Tunneling feature enabled for the Bastion Host. Defaults to `false`.
   ///
   /// &gt; **Note:** `tunnelingEnabled` is only supported when `sku` is `Standard` or `Premium`.
   late final pulumi.Output<bool?> tunnelingEnabled;
+
   /// The ID of the Virtual Network for the Developer Bastion Host. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> virtualNetworkId;
+
   /// Specifies a list of Availability Zones in which this Public Bastion Host should be located. Changing this forces a new resource to be created.
   late final pulumi.Output<List<String>?> zones;
 
@@ -463,15 +481,19 @@ class BastionHost extends pulumi.CustomResource {
     BastionHostArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/bastionHost:BastionHost',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:compute/bastionHost:BastionHost',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     copyPasteEnabled = registerOutput<bool?>('copyPasteEnabled');
     dnsName = registerOutput<String>('dnsName');
     fileCopyEnabled = registerOutput<bool?>('fileCopyEnabled');
-    ipConfiguration = registerOutput<BastionHostIpConfiguration?>('ipConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BastionHostIpConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ipConfiguration = registerOutput<BastionHostIpConfiguration?>(
+      'ipConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BastionHostIpConfiguration.fromMap),
+    );
     ipConnectEnabled = registerOutput<bool?>('ipConnectEnabled');
     kerberosEnabled = registerOutput<bool?>('kerberosEnabled');
     location = registerOutput<String>('location');
@@ -482,10 +504,22 @@ class BastionHost extends pulumi.CustomResource {
     sessionRecordingEnabled = registerOutput<bool?>('sessionRecordingEnabled');
     shareableLinkEnabled = registerOutput<bool?>('shareableLinkEnabled');
     sku = registerOutput<String?>('sku');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tunnelingEnabled = registerOutput<bool?>('tunnelingEnabled');
     virtualNetworkId = registerOutput<String?>('virtualNetworkId');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [BastionHost] resource's state with the given [name] and [id].
@@ -507,15 +541,19 @@ class BastionHost extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:compute/bastionHost:BastionHost',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:compute/bastionHost:BastionHost',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     copyPasteEnabled = registerOutput<bool?>('copyPasteEnabled');
     dnsName = registerOutput<String>('dnsName');
     fileCopyEnabled = registerOutput<bool?>('fileCopyEnabled');
-    ipConfiguration = registerOutput<BastionHostIpConfiguration?>('ipConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BastionHostIpConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ipConfiguration = registerOutput<BastionHostIpConfiguration?>(
+      'ipConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BastionHostIpConfiguration.fromMap),
+    );
     ipConnectEnabled = registerOutput<bool?>('ipConnectEnabled');
     kerberosEnabled = registerOutput<bool?>('kerberosEnabled');
     location = registerOutput<String>('location');
@@ -526,10 +564,22 @@ class BastionHost extends pulumi.CustomResource {
     sessionRecordingEnabled = registerOutput<bool?>('sessionRecordingEnabled');
     shareableLinkEnabled = registerOutput<bool?>('shareableLinkEnabled');
     sku = registerOutput<String?>('sku');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tunnelingEnabled = registerOutput<bool?>('tunnelingEnabled');
     virtualNetworkId = registerOutput<String?>('virtualNetworkId');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [BastionHost] resource.
@@ -544,20 +594,36 @@ class BastionHost extends pulumi.CustomResource {
     copyPasteEnabled = registerOutput<bool?>('copyPasteEnabled');
     dnsName = registerOutput<String>('dnsName');
     fileCopyEnabled = registerOutput<bool?>('fileCopyEnabled');
-    ipConfiguration = registerOutput<BastionHostIpConfiguration?>('ipConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BastionHostIpConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    ipConfiguration = registerOutput<BastionHostIpConfiguration?>(
+      'ipConfiguration',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BastionHostIpConfiguration.fromMap),
+    );
     ipConnectEnabled = registerOutput<bool?>('ipConnectEnabled');
     kerberosEnabled = registerOutput<bool?>('kerberosEnabled');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     privateOnlyEnabled = registerOutput<bool>('privateOnlyEnabled');
     resourceGroupName = registerOutput<String>('resourceGroupName');
     scaleUnits = registerOutput<int?>('scaleUnits');
     sessionRecordingEnabled = registerOutput<bool?>('sessionRecordingEnabled');
     shareableLinkEnabled = registerOutput<bool?>('shareableLinkEnabled');
     sku = registerOutput<String?>('sku');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tunnelingEnabled = registerOutput<bool?>('tunnelingEnabled');
     virtualNetworkId = registerOutput<String?>('virtualNetworkId');
-    zones = registerOutput<List<String>?>('zones', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    zones = registerOutput<List<String>?>(
+      'zones',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

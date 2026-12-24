@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VpcIpamPoolCidrCidrAuthorizationContext {
+class const VpcIpamPoolCidrCidrAuthorizationContext({
   /// Plain-text authorization message for the prefix and account.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// Signed authorization message for the prefix and account.
-  final pulumi.Input<String?>? signature;
-
-  /// Creates a new [VpcIpamPoolCidrCidrAuthorizationContext].
-  /// [message] Plain-text authorization message for the prefix and account.
-  /// [signature] Signed authorization message for the prefix and account.
-  const VpcIpamPoolCidrCidrAuthorizationContext({
-    this.message,
-    this.signature,
-  });
-
+  final pulumi.Input<String?>? signature,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'message': ?message,
-      'signature': ?signature,
-    };
+    return <String, dynamic>{'message': ?message, 'signature': ?signature};
   }
 
-  factory VpcIpamPoolCidrCidrAuthorizationContext.fromMap(Map<String, dynamic> map) {
-    return VpcIpamPoolCidrCidrAuthorizationContext(
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      signature: (() { final guardedValue = map['signature']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      signature: pulumi.decodeOptionalInput(
+        map['signature'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

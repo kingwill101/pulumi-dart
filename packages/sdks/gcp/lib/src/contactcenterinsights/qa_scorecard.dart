@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'qa_scorecard_args.dart';
 import 'qa_scorecard_state.dart';
 
@@ -28,6 +29,7 @@ import 'qa_scorecard_state.dart';
 class QaScorecard extends pulumi.CustomResource {
   /// The time at which this scorecard was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -35,33 +37,42 @@ class QaScorecard extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A text description explaining the intent of the scorecard.
   late final pulumi.Output<String?> description;
+
   /// The user-specified display name of the scorecard.
   late final pulumi.Output<String?> displayName;
+
   /// Whether the scorecard is the default one for the project.
   /// A default scorecard cannot be deleted and will always appear first in
   /// scorecard selector.
   late final pulumi.Output<bool?> isDefault;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Identifier. The scorecard name.
   /// Format:
   /// projects/{project}/locations/{location}/qaScorecards/{qa_scorecard}
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// A unique ID for the new QaScorecard. This ID will become the final
   /// component of the QaScorecard's resource name. If no ID is specified, a
   /// server-generated ID will be used.
   /// This value should be 4-64 characters and must match the regular
   /// expression `^[a-z0-9-]{4,64}$`. Valid characters are `a-z-`.
   late final pulumi.Output<String> qaScorecardId;
+
   /// Possible values:
   /// QA_SCORECARD_SOURCE_CUSTOMER_DEFINED
   /// QA_SCORECARD_SOURCE_DISCOVERY_ENGINE
   late final pulumi.Output<String?> source;
+
   /// The most recent time at which the scorecard was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -74,11 +85,11 @@ class QaScorecard extends pulumi.CustomResource {
     QaScorecardArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:contactcenterinsights/qaScorecard:QaScorecard',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:contactcenterinsights/qaScorecard:QaScorecard',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -111,11 +122,11 @@ class QaScorecard extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:contactcenterinsights/qaScorecard:QaScorecard',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:contactcenterinsights/qaScorecard:QaScorecard',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -144,7 +155,7 @@ class QaScorecard extends pulumi.CustomResource {
     displayName = registerOutput<String?>('displayName');
     isDefault = registerOutput<bool?>('isDefault');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     qaScorecardId = registerOutput<String>('qaScorecardId');
     source = registerOutput<String?>('source');

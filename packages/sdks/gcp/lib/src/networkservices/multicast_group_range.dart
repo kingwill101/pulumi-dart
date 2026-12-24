@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'multicast_group_range_args.dart';
 import 'multicast_group_range_log_config.dart';
 import 'multicast_group_range_networkservices_state.dart';
@@ -366,9 +367,11 @@ class MulticastGroupRange extends pulumi.CustomResource {
   /// associated to the multicast domain. The current max length of the accept
   /// list is 100.
   late final pulumi.Output<List<String>?> consumerAcceptLists;
+
   /// [Output only] The timestamp when the multicast group range was
   /// created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -376,8 +379,10 @@ class MulticastGroupRange extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional text description of the multicast group range.
   late final pulumi.Output<String?> description;
+
   /// Multicast group range's distribution scope. Intra-zone or intra-region
   /// cross-zone is supported, with default value being intra-region. Cross
   /// region distribution is not supported.
@@ -385,41 +390,53 @@ class MulticastGroupRange extends pulumi.CustomResource {
   /// INTRA_ZONE
   /// INTRA_REGION
   late final pulumi.Output<String?> distributionScope;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// [Output only] The multicast group IP address range.
   late final pulumi.Output<String> ipCidrRange;
+
   /// Labels as key-value pairs.
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// The logging configuration.
   /// Structure is documented below.
   late final pulumi.Output<MulticastGroupRangeLogConfig?> logConfig;
+
   /// The resource name of the multicast domain in which to create this
   /// multicast group range.
   /// Use the following format:
   /// `projects/*/locations/global/multicastDomains/*`.
   late final pulumi.Output<String> multicastDomain;
+
   /// A unique name for the multicast group range.
   /// The name is restricted to letters, numbers, and hyphen, with the first
   /// character a letter, and the last a letter or a number. The name must not
   /// exceed 48 characters.
   late final pulumi.Output<String> multicastGroupRangeId;
+
   /// Identifier. The resource name of the multicast group range.
   /// Use the following format:
   /// `projects/*/locations/global/multicastGroupRanges/*`.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// Whether an empty consumerAcceptList will deny all consumer projects.
   late final pulumi.Output<bool?> requireExplicitAccept;
+
   /// The resource name of the internal range reserved for this
   /// multicast group range.
   /// The internal range must be a Class D address (224.0.0.0 to 239.255.255.255)
@@ -427,6 +444,7 @@ class MulticastGroupRange extends pulumi.CustomResource {
   /// Use the following format:
   /// `projects/*/locations/global/internalRanges/*`.
   late final pulumi.Output<String> reservedInternalRange;
+
   /// (Output)
   /// The state of the multicast resource.
   /// Possible values:
@@ -438,11 +456,13 @@ class MulticastGroupRange extends pulumi.CustomResource {
   /// UPDATE_FAILED
   /// INACTIVE
   late final pulumi.Output<List<MulticastGroupRangeState>> states;
+
   /// [Output only] The Google-generated UUID for the resource. This value is
   /// unique across all multicast group range resources. If a group
   /// range is deleted and another with the same name is created, the new
   /// group range is assigned a different unique_id.
   late final pulumi.Output<String> uniqueId;
+
   /// [Output only] The timestamp when the multicast group range was most
   /// recently updated.
   late final pulumi.Output<String> updateTime;
@@ -456,30 +476,69 @@ class MulticastGroupRange extends pulumi.CustomResource {
     MulticastGroupRangeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkservices/multicastGroupRange:MulticastGroupRange',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    consumerAcceptLists = registerOutput<List<String>?>('consumerAcceptLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:networkservices/multicastGroupRange:MulticastGroupRange',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    consumerAcceptLists = registerOutput<List<String>?>(
+      'consumerAcceptLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     distributionScope = registerOutput<String?>('distributionScope');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     ipCidrRange = registerOutput<String>('ipCidrRange');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    logConfig = registerOutput<MulticastGroupRangeLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MulticastGroupRangeLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logConfig = registerOutput<MulticastGroupRangeLogConfig?>(
+      'logConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MulticastGroupRangeLogConfig.fromMap,
+      ),
+    );
     multicastDomain = registerOutput<String>('multicastDomain');
     multicastGroupRangeId = registerOutput<String>('multicastGroupRangeId');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     requireExplicitAccept = registerOutput<bool?>('requireExplicitAccept');
     reservedInternalRange = registerOutput<String>('reservedInternalRange');
-    states = registerOutput<List<MulticastGroupRangeState>>('states', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MulticastGroupRangeState>(guardedValue, (value) => MulticastGroupRangeState.fromMap((value as Map).cast<String, dynamic>())); });
+    states = registerOutput<List<MulticastGroupRangeState>>(
+      'states',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MulticastGroupRangeState.fromMap),
+      ),
+    );
     uniqueId = registerOutput<String>('uniqueId');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -503,29 +562,68 @@ class MulticastGroupRange extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkservices/multicastGroupRange:MulticastGroupRange',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    consumerAcceptLists = registerOutput<List<String>?>('consumerAcceptLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:networkservices/multicastGroupRange:MulticastGroupRange',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    consumerAcceptLists = registerOutput<List<String>?>(
+      'consumerAcceptLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     distributionScope = registerOutput<String?>('distributionScope');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     ipCidrRange = registerOutput<String>('ipCidrRange');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    logConfig = registerOutput<MulticastGroupRangeLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MulticastGroupRangeLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logConfig = registerOutput<MulticastGroupRangeLogConfig?>(
+      'logConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MulticastGroupRangeLogConfig.fromMap,
+      ),
+    );
     multicastDomain = registerOutput<String>('multicastDomain');
     multicastGroupRangeId = registerOutput<String>('multicastGroupRangeId');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     requireExplicitAccept = registerOutput<bool?>('requireExplicitAccept');
     reservedInternalRange = registerOutput<String>('reservedInternalRange');
-    states = registerOutput<List<MulticastGroupRangeState>>('states', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MulticastGroupRangeState>(guardedValue, (value) => MulticastGroupRangeState.fromMap((value as Map).cast<String, dynamic>())); });
+    states = registerOutput<List<MulticastGroupRangeState>>(
+      'states',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MulticastGroupRangeState.fromMap),
+      ),
+    );
     uniqueId = registerOutput<String>('uniqueId');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -537,27 +635,66 @@ class MulticastGroupRange extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    consumerAcceptLists = registerOutput<List<String>?>('consumerAcceptLists', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    consumerAcceptLists = registerOutput<List<String>?>(
+      'consumerAcceptLists',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     distributionScope = registerOutput<String?>('distributionScope');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     ipCidrRange = registerOutput<String>('ipCidrRange');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
-    logConfig = registerOutput<MulticastGroupRangeLogConfig?>('logConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MulticastGroupRangeLogConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    logConfig = registerOutput<MulticastGroupRangeLogConfig?>(
+      'logConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        MulticastGroupRangeLogConfig.fromMap,
+      ),
+    );
     multicastDomain = registerOutput<String>('multicastDomain');
     multicastGroupRangeId = registerOutput<String>('multicastGroupRangeId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     requireExplicitAccept = registerOutput<bool?>('requireExplicitAccept');
     reservedInternalRange = registerOutput<String>('reservedInternalRange');
-    states = registerOutput<List<MulticastGroupRangeState>>('states', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MulticastGroupRangeState>(guardedValue, (value) => MulticastGroupRangeState.fromMap((value as Map).cast<String, dynamic>())); });
+    states = registerOutput<List<MulticastGroupRangeState>>(
+      'states',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, MulticastGroupRangeState.fromMap),
+      ),
+    );
     uniqueId = registerOutput<String>('uniqueId');
     updateTime = registerOutput<String>('updateTime');
   }

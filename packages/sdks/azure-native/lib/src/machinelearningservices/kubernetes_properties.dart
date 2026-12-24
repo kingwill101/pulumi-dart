@@ -1,24 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_type_schema.dart';
 
 /// Kubernetes properties
 class KubernetesProperties {
   /// Default instance type
   final pulumi.Input<String?>? defaultInstanceType;
+
   /// Extension instance release train.
   final pulumi.Input<String?>? extensionInstanceReleaseTrain;
+
   /// Extension principal-id.
   final pulumi.Input<String?>? extensionPrincipalId;
+
   /// Instance Type Schema
   final pulumi.Input<Map<String, InstanceTypeSchema>?>? instanceTypes;
+
   /// Compute namespace
   final pulumi.Input<String?>? namespace;
+
   /// Relay connection string.
   final pulumi.Input<String?>? relayConnectionString;
+
   /// ServiceBus connection string.
   final pulumi.Input<String?>? serviceBusConnectionString;
+
   /// VC name.
   final pulumi.Input<String?>? vcName;
 
@@ -31,7 +39,7 @@ class KubernetesProperties {
   /// [relayConnectionString] Relay connection string.
   /// [serviceBusConnectionString] ServiceBus connection string.
   /// [vcName] VC name.
-  KubernetesProperties({
+  new({
     this.defaultInstanceType,
     this.extensionInstanceReleaseTrain,
     this.extensionPrincipalId,
@@ -47,7 +55,18 @@ class KubernetesProperties {
       'defaultInstanceType': ?defaultInstanceType,
       'extensionInstanceReleaseTrain': ?extensionInstanceReleaseTrain,
       'extensionPrincipalId': ?extensionPrincipalId,
-      'instanceTypes': ?pulumi.Input.mapOptionalInputValue<Map<String, InstanceTypeSchema>, Map<String, Map<String, dynamic>>>(instanceTypes, (value) => pulumi.Input.encodeMapValues<InstanceTypeSchema, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'instanceTypes':
+          ?pulumi.Input.mapOptionalInputValue<
+            Map<String, InstanceTypeSchema>,
+            Map<String, Map<String, dynamic>>
+          >(
+            instanceTypes,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  InstanceTypeSchema,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'namespace': ?namespace,
       'relayConnectionString': ?relayConnectionString,
       'serviceBusConnectionString': ?serviceBusConnectionString,
@@ -55,16 +74,37 @@ class KubernetesProperties {
     };
   }
 
-  factory KubernetesProperties.fromMap(Map<String, dynamic> map) {
-    return KubernetesProperties(
-      defaultInstanceType: (() { final guardedValue = map['defaultInstanceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      extensionInstanceReleaseTrain: (() { final guardedValue = map['extensionInstanceReleaseTrain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      extensionPrincipalId: (() { final guardedValue = map['extensionPrincipalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceTypes: (() { final guardedValue = map['instanceTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeMapValues<InstanceTypeSchema>(guardedValue, (value) => InstanceTypeSchema.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      namespace: (() { final guardedValue = map['namespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      relayConnectionString: (() { final guardedValue = map['relayConnectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceBusConnectionString: (() { final guardedValue = map['serviceBusConnectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vcName: (() { final guardedValue = map['vcName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      defaultInstanceType: pulumi.decodeOptionalInput(
+        map['defaultInstanceType'],
+        pulumi.decodeString,
+      ),
+      extensionInstanceReleaseTrain: pulumi.decodeOptionalInput(
+        map['extensionInstanceReleaseTrain'],
+        pulumi.decodeString,
+      ),
+      extensionPrincipalId: pulumi.decodeOptionalInput(
+        map['extensionPrincipalId'],
+        pulumi.decodeString,
+      ),
+      instanceTypes: pulumi.decodeOptionalInput(
+        map['instanceTypes'],
+        (value) => pulumi.decodeObjectMap(value, InstanceTypeSchema.fromMap),
+      ),
+      namespace: pulumi.decodeOptionalInput(
+        map['namespace'],
+        pulumi.decodeString,
+      ),
+      relayConnectionString: pulumi.decodeOptionalInput(
+        map['relayConnectionString'],
+        pulumi.decodeString,
+      ),
+      serviceBusConnectionString: pulumi.decodeOptionalInput(
+        map['serviceBusConnectionString'],
+        pulumi.decodeString,
+      ),
+      vcName: pulumi.decodeOptionalInput(map['vcName'], pulumi.decodeString),
     );
   }
 }

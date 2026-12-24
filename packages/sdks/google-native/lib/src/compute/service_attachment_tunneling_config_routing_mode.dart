@@ -1,21 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// How this Service Attachment will treat traffic sent to the tunnel_ip, destined for the consumer network.
-enum ServiceAttachmentTunnelingConfigRoutingMode implements pulumi.PulumiEnum<String> {
+enum ServiceAttachmentTunnelingConfigRoutingMode(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   packetInjection("PACKET_INJECTION"),
   standardRouting("STANDARD_ROUTING"),
   unspecifiedRoutingMode("UNSPECIFIED_ROUTING_MODE");
 
-  const ServiceAttachmentTunnelingConfigRoutingMode(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ServiceAttachmentTunnelingConfigRoutingMode fromValue(String value) {
-    for (final item in ServiceAttachmentTunnelingConfigRoutingMode.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ServiceAttachmentTunnelingConfigRoutingMode value: $value');
-  }
+  static ServiceAttachmentTunnelingConfigRoutingMode fromValue(String value) =>
+      switch (value) {
+        "PACKET_INJECTION" => .packetInjection,
+        "STANDARD_ROUTING" => .standardRouting,
+        "UNSPECIFIED_ROUTING_MODE" => .unspecifiedRoutingMode,
+        _ => throw ArgumentError(
+          'Unknown ServiceAttachmentTunnelingConfigRoutingMode value: $value',
+        ),
+      };
 }

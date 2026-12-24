@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DomainName.
 /// {@endtemplate}
 /// {@macro pulumi_appsync_domain_name_domain_name_args_doc}
-class DomainNameArgs {
+class const DomainNameArgs({
   /// ARN of the certificate. This can be an Certificate Manager (ACM) certificate or an Identity and Access Management (IAM) server certificate. The certifiacte must reside in us-east-1.
-  final pulumi.Input<String> certificateArn;
+  required final pulumi.Input<String> certificateArn,
+
   /// Description of the Domain Name.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Domain name.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [DomainNameArgs].
-  /// [certificateArn] ARN of the certificate. This can be an Certificate Manager (ACM) certificate or an Identity and Access Management (IAM) server certificate. The certifiacte must reside in us-east-1.
-  /// [description] Description of the Domain Name.
-  /// [domainName] Domain name.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const DomainNameArgs({
-    required this.certificateArn,
-    this.description,
-    required this.domainName,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificateArn': certificateArn,
@@ -37,12 +28,18 @@ class DomainNameArgs {
     };
   }
 
-  factory DomainNameArgs.fromMap(Map<String, dynamic> map) {
-    return DomainNameArgs(
-      certificateArn: pulumi.Input.fromValue(map['certificateArn'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateArn: pulumi.decodeInput(
+        map['certificateArn'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

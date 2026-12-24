@@ -2,32 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionEventingRuntimeDataStatus {
+class const ConnectionEventingRuntimeDataStatus({
   /// An arbitrary description for the Connection.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// (Output)
   /// State of the Eventing
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [ConnectionEventingRuntimeDataStatus].
-  /// [description] An arbitrary description for the Connection.
-  /// [state] (Output)
-  const ConnectionEventingRuntimeDataStatus({
-    this.description,
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': ?description,
-      'state': ?state,
-    };
+    return <String, dynamic>{'description': ?description, 'state': ?state};
   }
 
-  factory ConnectionEventingRuntimeDataStatus.fromMap(Map<String, dynamic> map) {
-    return ConnectionEventingRuntimeDataStatus(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

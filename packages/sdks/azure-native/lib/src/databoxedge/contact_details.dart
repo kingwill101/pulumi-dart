@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains all the contact details of the customer.
-class ContactDetails {
+class const ContactDetails({
   /// The name of the company.
-  final pulumi.Input<String> companyName;
+  required final pulumi.Input<String> companyName,
+
   /// The contact person name.
-  final pulumi.Input<String> contactPerson;
+  required final pulumi.Input<String> contactPerson,
+
   /// The email list.
-  final pulumi.Input<List<String>> emailList;
+  required final pulumi.Input<List<String>> emailList,
+
   /// The phone number.
-  final pulumi.Input<String> phone;
-
-  /// Creates a new [ContactDetails].
-  /// [companyName] The name of the company.
-  /// [contactPerson] The contact person name.
-  /// [emailList] The email list.
-  /// [phone] The phone number.
-  const ContactDetails({
-    required this.companyName,
-    required this.contactPerson,
-    required this.emailList,
-    required this.phone,
-  });
-
+  required final pulumi.Input<String> phone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'companyName': companyName,
@@ -34,12 +25,18 @@ class ContactDetails {
     };
   }
 
-  factory ContactDetails.fromMap(Map<String, dynamic> map) {
-    return ContactDetails(
-      companyName: pulumi.Input.fromValue(map['companyName'] as String),
-      contactPerson: pulumi.Input.fromValue(map['contactPerson'] as String),
-      emailList: pulumi.Input.fromValue((map['emailList'] as List).cast<String>()),
-      phone: pulumi.Input.fromValue(map['phone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      companyName: pulumi.decodeInput(map['companyName'], pulumi.decodeString),
+      contactPerson: pulumi.decodeInput(
+        map['contactPerson'],
+        pulumi.decodeString,
+      ),
+      emailList: pulumi.decodeInput(
+        map['emailList'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      phone: pulumi.decodeInput(map['phone'], pulumi.decodeString),
     );
   }
 }

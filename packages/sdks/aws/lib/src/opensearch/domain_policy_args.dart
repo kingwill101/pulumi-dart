@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DomainPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_opensearch_domain_policy_domain_policy_args_doc}
-class DomainPolicyArgs {
+class const DomainPolicyArgs({
   /// IAM policy document specifying the access policies for the domain.
-  final pulumi.Input<String> accessPolicies;
+  required final pulumi.Input<String> accessPolicies,
+
   /// Name of the domain.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [DomainPolicyArgs].
-  /// [accessPolicies] IAM policy document specifying the access policies for the domain.
-  /// [domainName] Name of the domain.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const DomainPolicyArgs({
-    required this.accessPolicies,
-    required this.domainName,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accessPolicies': accessPolicies,
@@ -32,11 +24,14 @@ class DomainPolicyArgs {
     };
   }
 
-  factory DomainPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return DomainPolicyArgs(
-      accessPolicies: pulumi.Input.fromValue(map['accessPolicies'] as String),
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accessPolicies: pulumi.decodeInput(
+        map['accessPolicies'],
+        pulumi.decodeString,
+      ),
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

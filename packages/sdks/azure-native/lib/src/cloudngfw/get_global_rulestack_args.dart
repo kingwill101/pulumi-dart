@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGlobalRulestack.
 /// {@endtemplate}
 /// {@macro pulumi_cloudngfw_get_global_rulestack_args_doc}
-class GetGlobalRulestackArgs {
+class const GetGlobalRulestackArgs({
   /// GlobalRulestack resource name
-  final pulumi.Input<String> globalRulestackName;
-
-  /// Creates a new [GetGlobalRulestackArgs].
-  /// [globalRulestackName] GlobalRulestack resource name
-  const GetGlobalRulestackArgs({
-    required this.globalRulestackName,
-  });
-
+  required final pulumi.Input<String> globalRulestackName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'globalRulestackName': globalRulestackName,
-    };
+    return <String, dynamic>{'globalRulestackName': globalRulestackName};
   }
 
-  factory GetGlobalRulestackArgs.fromMap(Map<String, dynamic> map) {
-    return GetGlobalRulestackArgs(
-      globalRulestackName: pulumi.Input.fromValue(map['globalRulestackName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      globalRulestackName: pulumi.decodeInput(
+        map['globalRulestackName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

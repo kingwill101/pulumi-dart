@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_configuration_assignment_args.dart';
 import 'get_configuration_assignment_parent_args.dart';
 import 'get_configuration_assignment_parent_result.dart';
@@ -30,15 +31,18 @@ Future<GetConfigurationAssignmentResult> getConfigurationAssignment(
   return GetConfigurationAssignmentResult.fromMap(result);
 }
 
-pulumi.Output<GetConfigurationAssignmentResult> getConfigurationAssignmentOutput(
+pulumi.Output<GetConfigurationAssignmentResult>
+getConfigurationAssignmentOutput(
   GetConfigurationAssignmentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:maintenance:getConfigurationAssignment',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationAssignmentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:maintenance:getConfigurationAssignment',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationAssignmentResult.fromMap);
 }
 
 /// Get configuration assignment for resource..
@@ -61,15 +65,18 @@ Future<GetConfigurationAssignmentParentResult> getConfigurationAssignmentParent(
   return GetConfigurationAssignmentParentResult.fromMap(result);
 }
 
-pulumi.Output<GetConfigurationAssignmentParentResult> getConfigurationAssignmentParentOutput(
+pulumi.Output<GetConfigurationAssignmentParentResult>
+getConfigurationAssignmentParentOutput(
   GetConfigurationAssignmentParentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:maintenance:getConfigurationAssignmentParent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationAssignmentParentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:maintenance:getConfigurationAssignmentParent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationAssignmentParentResult.fromMap);
 }
 
 /// Get configuration assignment for resource..
@@ -79,7 +86,8 @@ pulumi.Output<GetConfigurationAssignmentParentResult> getConfigurationAssignment
 /// Other available API versions: 2023-04-01, 2023-09-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native maintenance [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_maintenance_get_configuration_assignments_for_resource_group_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetConfigurationAssignmentsForResourceGroupResult> getConfigurationAssignmentsForResourceGroup(
+Future<GetConfigurationAssignmentsForResourceGroupResult>
+getConfigurationAssignmentsForResourceGroup(
   GetConfigurationAssignmentsForResourceGroupArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -92,15 +100,18 @@ Future<GetConfigurationAssignmentsForResourceGroupResult> getConfigurationAssign
   return GetConfigurationAssignmentsForResourceGroupResult.fromMap(result);
 }
 
-pulumi.Output<GetConfigurationAssignmentsForResourceGroupResult> getConfigurationAssignmentsForResourceGroupOutput(
+pulumi.Output<GetConfigurationAssignmentsForResourceGroupResult>
+getConfigurationAssignmentsForResourceGroupOutput(
   GetConfigurationAssignmentsForResourceGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:maintenance:getConfigurationAssignmentsForResourceGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationAssignmentsForResourceGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:maintenance:getConfigurationAssignmentsForResourceGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationAssignmentsForResourceGroupResult.fromMap);
 }
 
 /// Get configuration assignment for resource.
@@ -110,7 +121,8 @@ pulumi.Output<GetConfigurationAssignmentsForResourceGroupResult> getConfiguratio
 /// Other available API versions: 2023-04-01, 2023-09-01-preview, 2025-10-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native maintenance [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_maintenance_get_configuration_assignments_for_subscription_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetConfigurationAssignmentsForSubscriptionResult> getConfigurationAssignmentsForSubscription(
+Future<GetConfigurationAssignmentsForSubscriptionResult>
+getConfigurationAssignmentsForSubscription(
   GetConfigurationAssignmentsForSubscriptionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -123,15 +135,18 @@ Future<GetConfigurationAssignmentsForSubscriptionResult> getConfigurationAssignm
   return GetConfigurationAssignmentsForSubscriptionResult.fromMap(result);
 }
 
-pulumi.Output<GetConfigurationAssignmentsForSubscriptionResult> getConfigurationAssignmentsForSubscriptionOutput(
+pulumi.Output<GetConfigurationAssignmentsForSubscriptionResult>
+getConfigurationAssignmentsForSubscriptionOutput(
   GetConfigurationAssignmentsForSubscriptionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:maintenance:getConfigurationAssignmentsForSubscription',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetConfigurationAssignmentsForSubscriptionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:maintenance:getConfigurationAssignmentsForSubscription',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetConfigurationAssignmentsForSubscriptionResult.fromMap);
 }
 
 /// Get Configuration record
@@ -154,13 +169,16 @@ Future<GetMaintenanceConfigurationResult> getMaintenanceConfiguration(
   return GetMaintenanceConfigurationResult.fromMap(result);
 }
 
-pulumi.Output<GetMaintenanceConfigurationResult> getMaintenanceConfigurationOutput(
+pulumi.Output<GetMaintenanceConfigurationResult>
+getMaintenanceConfigurationOutput(
   GetMaintenanceConfigurationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:maintenance:getMaintenanceConfiguration',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMaintenanceConfigurationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:maintenance:getMaintenanceConfiguration',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMaintenanceConfigurationResult.fromMap);
 }

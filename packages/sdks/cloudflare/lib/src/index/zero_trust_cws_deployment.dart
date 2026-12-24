@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_cws_deployment_args.dart';
 import 'zero_trust_cws_deployment_state.dart';
 
@@ -204,25 +205,34 @@ import 'zero_trust_cws_deployment_state.dart';
 class ZeroTrustCwsDeployment extends pulumi.CustomResource {
   /// Cloudflare account ID (32-character hexadecimal string)
   late final pulumi.Output<String> accountId;
+
   /// IDs of basic-auth credentials to attach
   late final pulumi.Output<List<String>> basicAuthCredentialIds;
   late final pulumi.Output<String> createdAt;
+
   /// Default traffic mode: ALLOW or BLOCK
   /// Available values: "ALLOW", "BLOCK".
   late final pulumi.Output<String> defaultMode;
+
   /// Optional free-form description.
   late final pulumi.Output<String?> description;
+
   /// ID of the domain ACL to attach (omit or null for none)
   late final pulumi.Output<String?> domainAclId;
+
   /// Name of the deployment
   late final pulumi.Output<String> name;
+
   /// Action for runtime Rego errors. Omit to use BLOCK.
   /// Available values: "BLOCK", "SKIP".
   late final pulumi.Output<String> onErrorAction;
+
   /// IDs of policy sets to attach
   late final pulumi.Output<List<String>> policySetIds;
+
   /// Whether OPA builtin failures are raised as runtime evaluation errors. Omit to use the default true value.
   late final pulumi.Output<bool> regoRaiseError;
+
   /// Tags to attach. Keys are limited to 256 UTF-8 bytes and values to 1024 UTF-8 bytes.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<String> updatedAt;
@@ -236,22 +246,40 @@ class ZeroTrustCwsDeployment extends pulumi.CustomResource {
     ZeroTrustCwsDeploymentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsDeployment:ZeroTrustCwsDeployment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustCwsDeployment:ZeroTrustCwsDeployment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    basicAuthCredentialIds = registerOutput<List<String>>('basicAuthCredentialIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    basicAuthCredentialIds = registerOutput<List<String>>(
+      'basicAuthCredentialIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     defaultMode = registerOutput<String>('defaultMode');
     description = registerOutput<String?>('description');
     domainAclId = registerOutput<String?>('domainAclId');
     this.name = registerOutput<String>('name');
     onErrorAction = registerOutput<String>('onErrorAction');
-    policySetIds = registerOutput<List<String>>('policySetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policySetIds = registerOutput<List<String>>(
+      'policySetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     regoRaiseError = registerOutput<bool>('regoRaiseError');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -274,22 +302,40 @@ class ZeroTrustCwsDeployment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustCwsDeployment:ZeroTrustCwsDeployment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustCwsDeployment:ZeroTrustCwsDeployment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    basicAuthCredentialIds = registerOutput<List<String>>('basicAuthCredentialIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    basicAuthCredentialIds = registerOutput<List<String>>(
+      'basicAuthCredentialIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     defaultMode = registerOutput<String>('defaultMode');
     description = registerOutput<String?>('description');
     domainAclId = registerOutput<String?>('domainAclId');
     this.name = registerOutput<String>('name');
     onErrorAction = registerOutput<String>('onErrorAction');
-    policySetIds = registerOutput<List<String>>('policySetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policySetIds = registerOutput<List<String>>(
+      'policySetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     regoRaiseError = registerOutput<bool>('regoRaiseError');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 
@@ -303,16 +349,34 @@ class ZeroTrustCwsDeployment extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    basicAuthCredentialIds = registerOutput<List<String>>('basicAuthCredentialIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    basicAuthCredentialIds = registerOutput<List<String>>(
+      'basicAuthCredentialIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     createdAt = registerOutput<String>('createdAt');
     defaultMode = registerOutput<String>('defaultMode');
     description = registerOutput<String?>('description');
     domainAclId = registerOutput<String?>('domainAclId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     onErrorAction = registerOutput<String>('onErrorAction');
-    policySetIds = registerOutput<List<String>>('policySetIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    policySetIds = registerOutput<List<String>>(
+      'policySetIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     regoRaiseError = registerOutput<bool>('regoRaiseError');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
   }
 }

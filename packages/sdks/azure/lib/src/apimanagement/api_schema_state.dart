@@ -3,44 +3,31 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ApiSchema resources.
-class ApiSchemaState {
+class const ApiSchemaState({
   /// The Name of the API Management Service where the API exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? apiManagementName;
+  final pulumi.Input<String?>? apiManagementName,
+
   /// The name of the API within the API Management Service where this API Schema should be created. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? apiName;
+  final pulumi.Input<String?>? apiName,
+
   /// Types definitions. Used for Swagger/OpenAPI v2/v3 schemas only.
-  final pulumi.Input<String?>? components;
+  final pulumi.Input<String?>? components,
+
   /// The content type of the API Schema.
-  final pulumi.Input<String?>? contentType;
+  final pulumi.Input<String?>? contentType,
+
   /// Types definitions. Used for Swagger/OpenAPI v1 schemas only.
-  final pulumi.Input<String?>? definitions;
+  final pulumi.Input<String?>? definitions,
+
   /// The Name of the Resource Group in which the API Management Service exists. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? resourceGroupName;
+  final pulumi.Input<String?>? resourceGroupName,
+
   /// A unique identifier for this API Schema. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? schemaId;
+  final pulumi.Input<String?>? schemaId,
+
   /// The JSON escaped string defining the document representing the Schema.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [ApiSchemaState].
-  /// [apiManagementName] The Name of the API Management Service where the API exists. Changing this forces a new resource to be created.
-  /// [apiName] The name of the API within the API Management Service where this API Schema should be created. Changing this forces a new resource to be created.
-  /// [components] Types definitions. Used for Swagger/OpenAPI v2/v3 schemas only.
-  /// [contentType] The content type of the API Schema.
-  /// [definitions] Types definitions. Used for Swagger/OpenAPI v1 schemas only.
-  /// [resourceGroupName] The Name of the Resource Group in which the API Management Service exists. Changing this forces a new resource to be created.
-  /// [schemaId] A unique identifier for this API Schema. Changing this forces a new resource to be created.
-  /// [value] The JSON escaped string defining the document representing the Schema.
-  const ApiSchemaState({
-    this.apiManagementName,
-    this.apiName,
-    this.components,
-    this.contentType,
-    this.definitions,
-    this.resourceGroupName,
-    this.schemaId,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiManagementName': ?apiManagementName,
@@ -54,16 +41,34 @@ class ApiSchemaState {
     };
   }
 
-  factory ApiSchemaState.fromMap(Map<String, dynamic> map) {
-    return ApiSchemaState(
-      apiManagementName: (() { final guardedValue = map['apiManagementName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      apiName: (() { final guardedValue = map['apiName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      components: (() { final guardedValue = map['components']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      contentType: (() { final guardedValue = map['contentType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      definitions: (() { final guardedValue = map['definitions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: (() { final guardedValue = map['resourceGroupName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      schemaId: (() { final guardedValue = map['schemaId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiManagementName: pulumi.decodeOptionalInput(
+        map['apiManagementName'],
+        pulumi.decodeString,
+      ),
+      apiName: pulumi.decodeOptionalInput(map['apiName'], pulumi.decodeString),
+      components: pulumi.decodeOptionalInput(
+        map['components'],
+        pulumi.decodeString,
+      ),
+      contentType: pulumi.decodeOptionalInput(
+        map['contentType'],
+        pulumi.decodeString,
+      ),
+      definitions: pulumi.decodeOptionalInput(
+        map['definitions'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeOptionalInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaId: pulumi.decodeOptionalInput(
+        map['schemaId'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

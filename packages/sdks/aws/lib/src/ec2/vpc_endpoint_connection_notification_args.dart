@@ -6,34 +6,24 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for VpcEndpointConnectionNotification.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_vpc_endpoint_connection_notification_vpc_endpoint_connection_notification_args_doc}
-class VpcEndpointConnectionNotificationArgs {
+class const VpcEndpointConnectionNotificationArgs({
   /// One or more endpoint [events](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVpcEndpointConnectionNotification.html#API_CreateVpcEndpointConnectionNotification_RequestParameters) for which to receive notifications.
-  final pulumi.Input<List<String>> connectionEvents;
+  required final pulumi.Input<List<String>> connectionEvents,
+
   /// ARN of the SNS topic for the notifications.
-  final pulumi.Input<String> connectionNotificationArn;
+  required final pulumi.Input<String> connectionNotificationArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the VPC Endpoint to receive notifications for.
-  final pulumi.Input<String?>? vpcEndpointId;
+  final pulumi.Input<String?>? vpcEndpointId,
+
   /// ID of the VPC Endpoint Service to receive notifications for.
   ///
   /// &gt; **NOTE:** One of `vpcEndpointServiceId` or `vpcEndpointId` must be specified.
-  final pulumi.Input<String?>? vpcEndpointServiceId;
-
-  /// Creates a new [VpcEndpointConnectionNotificationArgs].
-  /// [connectionEvents] One or more endpoint [events](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVpcEndpointConnectionNotification.html#API_CreateVpcEndpointConnectionNotification_RequestParameters) for which to receive notifications.
-  /// [connectionNotificationArn] ARN of the SNS topic for the notifications.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [vpcEndpointId] ID of the VPC Endpoint to receive notifications for.
-  /// [vpcEndpointServiceId] ID of the VPC Endpoint Service to receive notifications for.
-  const VpcEndpointConnectionNotificationArgs({
-    required this.connectionEvents,
-    required this.connectionNotificationArn,
-    this.region,
-    this.vpcEndpointId,
-    this.vpcEndpointServiceId,
-  });
-
+  final pulumi.Input<String?>? vpcEndpointServiceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionEvents': connectionEvents,
@@ -44,13 +34,25 @@ class VpcEndpointConnectionNotificationArgs {
     };
   }
 
-  factory VpcEndpointConnectionNotificationArgs.fromMap(Map<String, dynamic> map) {
-    return VpcEndpointConnectionNotificationArgs(
-      connectionEvents: pulumi.Input.fromValue((map['connectionEvents'] as List).cast<String>()),
-      connectionNotificationArn: pulumi.Input.fromValue(map['connectionNotificationArn'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcEndpointId: (() { final guardedValue = map['vpcEndpointId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcEndpointServiceId: (() { final guardedValue = map['vpcEndpointServiceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionEvents: pulumi.decodeInput(
+        map['connectionEvents'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      connectionNotificationArn: pulumi.decodeInput(
+        map['connectionNotificationArn'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      vpcEndpointId: pulumi.decodeOptionalInput(
+        map['vpcEndpointId'],
+        pulumi.decodeString,
+      ),
+      vpcEndpointServiceId: pulumi.decodeOptionalInput(
+        map['vpcEndpointServiceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

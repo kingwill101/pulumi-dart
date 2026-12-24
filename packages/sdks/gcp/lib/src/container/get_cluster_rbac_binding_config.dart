@@ -2,31 +2,32 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterRbacBindingConfig {
+class const GetClusterRbacBindingConfig({
   /// Setting this to true will allow any ClusterRoleBinding and RoleBinding with subjects system:authenticated.
-  final pulumi.Input<bool> enableInsecureBindingSystemAuthenticated;
+  required final pulumi.Input<bool> enableInsecureBindingSystemAuthenticated,
+
   /// Setting this to true will allow any ClusterRoleBinding and RoleBinding with subjects system:anonymous or system:unauthenticated.
-  final pulumi.Input<bool> enableInsecureBindingSystemUnauthenticated;
-
-  /// Creates a new [GetClusterRbacBindingConfig].
-  /// [enableInsecureBindingSystemAuthenticated] Setting this to true will allow any ClusterRoleBinding and RoleBinding with subjects system:authenticated.
-  /// [enableInsecureBindingSystemUnauthenticated] Setting this to true will allow any ClusterRoleBinding and RoleBinding with subjects system:anonymous or system:unauthenticated.
-  const GetClusterRbacBindingConfig({
-    required this.enableInsecureBindingSystemAuthenticated,
-    required this.enableInsecureBindingSystemUnauthenticated,
-  });
-
+  required final pulumi.Input<bool> enableInsecureBindingSystemUnauthenticated,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'enableInsecureBindingSystemAuthenticated': enableInsecureBindingSystemAuthenticated,
-      'enableInsecureBindingSystemUnauthenticated': enableInsecureBindingSystemUnauthenticated,
+      'enableInsecureBindingSystemAuthenticated':
+          enableInsecureBindingSystemAuthenticated,
+      'enableInsecureBindingSystemUnauthenticated':
+          enableInsecureBindingSystemUnauthenticated,
     };
   }
 
-  factory GetClusterRbacBindingConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterRbacBindingConfig(
-      enableInsecureBindingSystemAuthenticated: pulumi.Input.fromValue(map['enableInsecureBindingSystemAuthenticated'] as bool),
-      enableInsecureBindingSystemUnauthenticated: pulumi.Input.fromValue(map['enableInsecureBindingSystemUnauthenticated'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableInsecureBindingSystemAuthenticated: pulumi.decodeInput(
+        map['enableInsecureBindingSystemAuthenticated'],
+        pulumi.decodeBool,
+      ),
+      enableInsecureBindingSystemUnauthenticated: pulumi.decodeInput(
+        map['enableInsecureBindingSystemUnauthenticated'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

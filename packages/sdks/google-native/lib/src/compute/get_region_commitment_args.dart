@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionCommitment.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_region_commitment_args_doc}
-class GetRegionCommitmentArgs {
-  final pulumi.Input<String> commitment;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetRegionCommitmentArgs].
-  /// [commitment] Required.
-  /// [project] Optional.
-  /// [region] Required.
-  const GetRegionCommitmentArgs({
-    required this.commitment,
-    this.project,
-    required this.region,
-  });
-
+class const GetRegionCommitmentArgs({
+  required final pulumi.Input<String> commitment,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'commitment': commitment,
@@ -29,11 +19,11 @@ class GetRegionCommitmentArgs {
     };
   }
 
-  factory GetRegionCommitmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionCommitmentArgs(
-      commitment: pulumi.Input.fromValue(map['commitment'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commitment: pulumi.decodeInput(map['commitment'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'binding_args.dart';
 import 'binding_auth_provider_binding.dart';
 import 'binding_source.dart';
@@ -708,10 +709,13 @@ class Binding extends pulumi.CustomResource {
   /// The auth provider of the Binding.
   /// Structure is documented below.
   late final pulumi.Output<BindingAuthProviderBinding> authProviderBinding;
+
   /// The name of the Binding.
   late final pulumi.Output<String> bindingId;
+
   /// The timestamp when the resource was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -719,23 +723,31 @@ class Binding extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The description of the Binding.
   late final pulumi.Output<String?> description;
+
   /// User-defined display name for the Binding.
   late final pulumi.Output<String?> displayName;
+
   /// The location of the resource.
   late final pulumi.Output<String> location;
+
   /// The resource name of the Binding.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The source of the Binding.
   /// Structure is documented below.
   late final pulumi.Output<BindingSource?> source;
+
   /// The target of the Binding.
   /// Structure is documented below.
   late final pulumi.Output<BindingTarget> target;
+
   /// The timestamp when the resource was updated.
   late final pulumi.Output<String> updateTime;
 
@@ -748,12 +760,16 @@ class Binding extends pulumi.CustomResource {
     BindingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:agentregistry/binding:Binding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    authProviderBinding = registerOutput<BindingAuthProviderBinding>('authProviderBinding', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BindingAuthProviderBinding.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:agentregistry/binding:Binding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    authProviderBinding = registerOutput<BindingAuthProviderBinding>(
+      'authProviderBinding',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BindingAuthProviderBinding.fromMap),
+    );
     bindingId = registerOutput<String>('bindingId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -762,8 +778,14 @@ class Binding extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    source = registerOutput<BindingSource?>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BindingSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    target = registerOutput<BindingTarget>('target', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BindingTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<BindingSource?>(
+      'source',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BindingSource.fromMap),
+    );
+    target = registerOutput<BindingTarget>(
+      'target',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BindingTarget.fromMap),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -786,12 +808,16 @@ class Binding extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:agentregistry/binding:Binding',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    authProviderBinding = registerOutput<BindingAuthProviderBinding>('authProviderBinding', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BindingAuthProviderBinding.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:agentregistry/binding:Binding',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    authProviderBinding = registerOutput<BindingAuthProviderBinding>(
+      'authProviderBinding',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BindingAuthProviderBinding.fromMap),
+    );
     bindingId = registerOutput<String>('bindingId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
@@ -800,8 +826,14 @@ class Binding extends pulumi.CustomResource {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    source = registerOutput<BindingSource?>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BindingSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    target = registerOutput<BindingTarget>('target', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BindingTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<BindingSource?>(
+      'source',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BindingSource.fromMap),
+    );
+    target = registerOutput<BindingTarget>(
+      'target',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BindingTarget.fromMap),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 
@@ -814,17 +846,27 @@ class Binding extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    authProviderBinding = registerOutput<BindingAuthProviderBinding>('authProviderBinding', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BindingAuthProviderBinding.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authProviderBinding = registerOutput<BindingAuthProviderBinding>(
+      'authProviderBinding',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, BindingAuthProviderBinding.fromMap),
+    );
     bindingId = registerOutput<String>('bindingId');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    source = registerOutput<BindingSource?>('source', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BindingSource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    target = registerOutput<BindingTarget>('target', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return BindingTarget.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    source = registerOutput<BindingSource?>(
+      'source',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BindingSource.fromMap),
+    );
+    target = registerOutput<BindingTarget>(
+      'target',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, BindingTarget.fromMap),
+    );
     updateTime = registerOutput<String>('updateTime');
   }
 }

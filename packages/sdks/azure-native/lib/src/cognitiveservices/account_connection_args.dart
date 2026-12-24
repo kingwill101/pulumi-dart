@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for AccountConnection.
 /// {@endtemplate}
 /// {@macro pulumi_cognitiveservices_account_connection_args_doc}
-class AccountConnectionArgs {
+class const AccountConnectionArgs({
   /// The name of Cognitive Services account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// Friendly name of the connection
-  final pulumi.Input<String?>? connectionName;
+  final pulumi.Input<String?>? connectionName,
+
   /// Connection property base schema.
-  final pulumi.Input<dynamic> properties;
+  required final pulumi.Input<dynamic> properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [AccountConnectionArgs].
-  /// [accountName] The name of Cognitive Services account.
-  /// [connectionName] Friendly name of the connection
-  /// [properties] Connection property base schema.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const AccountConnectionArgs({
-    required this.accountName,
-    this.connectionName,
-    required this.properties,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -37,12 +28,18 @@ class AccountConnectionArgs {
     };
   }
 
-  factory AccountConnectionArgs.fromMap(Map<String, dynamic> map) {
-    return AccountConnectionArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      connectionName: (() { final guardedValue = map['connectionName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: pulumi.Input.fromValue(map['properties']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      connectionName: pulumi.decodeOptionalInput(
+        map['connectionName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeInput(map['properties'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

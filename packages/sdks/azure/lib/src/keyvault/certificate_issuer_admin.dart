@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CertificateIssuerAdmin {
+class const CertificateIssuerAdmin({
   /// E-mail address of the admin.
-  final pulumi.Input<String> emailAddress;
+  required final pulumi.Input<String> emailAddress,
+
   /// First name of the admin.
-  final pulumi.Input<String?>? firstName;
+  final pulumi.Input<String?>? firstName,
+
   /// Last name of the admin.
-  final pulumi.Input<String?>? lastName;
+  final pulumi.Input<String?>? lastName,
+
   /// Phone number of the admin.
-  final pulumi.Input<String?>? phone;
-
-  /// Creates a new [CertificateIssuerAdmin].
-  /// [emailAddress] E-mail address of the admin.
-  /// [firstName] First name of the admin.
-  /// [lastName] Last name of the admin.
-  /// [phone] Phone number of the admin.
-  const CertificateIssuerAdmin({
-    required this.emailAddress,
-    this.firstName,
-    this.lastName,
-    this.phone,
-  });
-
+  final pulumi.Input<String?>? phone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'emailAddress': emailAddress,
@@ -33,12 +24,21 @@ class CertificateIssuerAdmin {
     };
   }
 
-  factory CertificateIssuerAdmin.fromMap(Map<String, dynamic> map) {
-    return CertificateIssuerAdmin(
-      emailAddress: pulumi.Input.fromValue(map['emailAddress'] as String),
-      firstName: (() { final guardedValue = map['firstName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastName: (() { final guardedValue = map['lastName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      phone: (() { final guardedValue = map['phone']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      emailAddress: pulumi.decodeInput(
+        map['emailAddress'],
+        pulumi.decodeString,
+      ),
+      firstName: pulumi.decodeOptionalInput(
+        map['firstName'],
+        pulumi.decodeString,
+      ),
+      lastName: pulumi.decodeOptionalInput(
+        map['lastName'],
+        pulumi.decodeString,
+      ),
+      phone: pulumi.decodeOptionalInput(map['phone'], pulumi.decodeString),
     );
   }
 }

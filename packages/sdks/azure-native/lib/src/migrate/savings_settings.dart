@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Savings settings class.
-class SavingsSettings {
+class const SavingsSettings({
   /// Gets or sets the Azure offer code.
-  final pulumi.Input<dynamic>? azureOfferCode;
+  final pulumi.Input<dynamic>? azureOfferCode,
+
   /// Gets or sets the savings options.
-  final pulumi.Input<dynamic>? savingsOptions;
-
-  /// Creates a new [SavingsSettings].
-  /// [azureOfferCode] Gets or sets the Azure offer code.
-  /// [savingsOptions] Gets or sets the savings options.
-  const SavingsSettings({
-    this.azureOfferCode,
-    this.savingsOptions,
-  });
-
+  final pulumi.Input<dynamic>? savingsOptions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureOfferCode': ?azureOfferCode,
@@ -24,10 +17,16 @@ class SavingsSettings {
     };
   }
 
-  factory SavingsSettings.fromMap(Map<String, dynamic> map) {
-    return SavingsSettings(
-      azureOfferCode: (() { final guardedValue = map['azureOfferCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      savingsOptions: (() { final guardedValue = map['savingsOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureOfferCode: pulumi.decodeOptionalInput(
+        map['azureOfferCode'],
+        (value) => value,
+      ),
+      savingsOptions: pulumi.decodeOptionalInput(
+        map['savingsOptions'],
+        (value) => value,
+      ),
     );
   }
 }

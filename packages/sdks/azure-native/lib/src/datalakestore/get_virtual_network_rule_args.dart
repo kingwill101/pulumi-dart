@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVirtualNetworkRule.
 /// {@endtemplate}
 /// {@macro pulumi_datalakestore_get_virtual_network_rule_args_doc}
-class GetVirtualNetworkRuleArgs {
+class const GetVirtualNetworkRuleArgs({
   /// The name of the Data Lake Store account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the Azure resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the virtual network rule to retrieve.
-  final pulumi.Input<String> virtualNetworkRuleName;
-
-  /// Creates a new [GetVirtualNetworkRuleArgs].
-  /// [accountName] The name of the Data Lake Store account.
-  /// [resourceGroupName] The name of the Azure resource group.
-  /// [virtualNetworkRuleName] The name of the virtual network rule to retrieve.
-  const GetVirtualNetworkRuleArgs({
-    required this.accountName,
-    required this.resourceGroupName,
-    required this.virtualNetworkRuleName,
-  });
-
+  required final pulumi.Input<String> virtualNetworkRuleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,17 @@ class GetVirtualNetworkRuleArgs {
     };
   }
 
-  factory GetVirtualNetworkRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetVirtualNetworkRuleArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      virtualNetworkRuleName: pulumi.Input.fromValue(map['virtualNetworkRuleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      virtualNetworkRuleName: pulumi.decodeInput(
+        map['virtualNetworkRuleName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

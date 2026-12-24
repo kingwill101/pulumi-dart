@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesTpmBackendEmulatorActivePcrBanks {
+class const DomainDevicesTpmBackendEmulatorActivePcrBanks({
   /// Configures the SHA-1 PCR bank as active for the emulator TPM settings.
-  final pulumi.Input<bool?>? sha1;
+  final pulumi.Input<bool?>? sha1,
+
   /// Configures the SHA-256 PCR bank as active for the emulator TPM settings.
-  final pulumi.Input<bool?>? sha256;
+  final pulumi.Input<bool?>? sha256,
+
   /// Configures the SHA-384 PCR bank as active for the emulator TPM settings.
-  final pulumi.Input<bool?>? sha384;
+  final pulumi.Input<bool?>? sha384,
+
   /// Configures the SHA-512 PCR bank as active for the emulator TPM settings.
-  final pulumi.Input<bool?>? sha512;
-
-  /// Creates a new [DomainDevicesTpmBackendEmulatorActivePcrBanks].
-  /// [sha1] Configures the SHA-1 PCR bank as active for the emulator TPM settings.
-  /// [sha256] Configures the SHA-256 PCR bank as active for the emulator TPM settings.
-  /// [sha384] Configures the SHA-384 PCR bank as active for the emulator TPM settings.
-  /// [sha512] Configures the SHA-512 PCR bank as active for the emulator TPM settings.
-  const DomainDevicesTpmBackendEmulatorActivePcrBanks({
-    this.sha1,
-    this.sha256,
-    this.sha384,
-    this.sha512,
-  });
-
+  final pulumi.Input<bool?>? sha512,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'sha1': ?sha1,
@@ -33,12 +24,12 @@ class DomainDevicesTpmBackendEmulatorActivePcrBanks {
     };
   }
 
-  factory DomainDevicesTpmBackendEmulatorActivePcrBanks.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesTpmBackendEmulatorActivePcrBanks(
-      sha1: (() { final guardedValue = map['sha1']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sha256: (() { final guardedValue = map['sha256']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sha384: (() { final guardedValue = map['sha384']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      sha512: (() { final guardedValue = map['sha512']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      sha1: pulumi.decodeOptionalInput(map['sha1'], pulumi.decodeBool),
+      sha256: pulumi.decodeOptionalInput(map['sha256'], pulumi.decodeBool),
+      sha384: pulumi.decodeOptionalInput(map['sha384'], pulumi.decodeBool),
+      sha512: pulumi.decodeOptionalInput(map['sha512'], pulumi.decodeBool),
     );
   }
 }

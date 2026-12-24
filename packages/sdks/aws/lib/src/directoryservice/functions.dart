@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_directory_args.dart';
 import 'get_directory_result.dart';
 
@@ -124,9 +125,11 @@ pulumi.Output<GetDirectoryResult> getDirectoryOutput(
   GetDirectoryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:directoryservice/getDirectory:getDirectory',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDirectoryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:directoryservice/getDirectory:getDirectory',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDirectoryResult.fromMap);
 }

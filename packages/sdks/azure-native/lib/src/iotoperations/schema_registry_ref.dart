@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The reference to the Schema Registry for this AIO Instance.
-class SchemaRegistryRef {
+class const SchemaRegistryRef({
   /// The resource ID of the Schema Registry.
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [SchemaRegistryRef].
-  /// [resourceId] The resource ID of the Schema Registry.
-  const SchemaRegistryRef({
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'resourceId': resourceId,
-    };
+    return <String, dynamic>{'resourceId': resourceId};
   }
 
-  factory SchemaRegistryRef.fromMap(Map<String, dynamic> map) {
-    return SchemaRegistryRef(
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

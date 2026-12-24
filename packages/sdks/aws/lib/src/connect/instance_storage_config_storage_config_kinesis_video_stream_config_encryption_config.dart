@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceStorageConfigStorageConfigKinesisVideoStreamConfigEncryptionConfig {
+class const InstanceStorageConfigStorageConfigKinesisVideoStreamConfigEncryptionConfig({
   /// The type of encryption. Valid Values: `KMS`.
-  final pulumi.Input<String> encryptionType;
+  required final pulumi.Input<String> encryptionType,
+
   /// The full ARN of the encryption key. Be sure to provide the full ARN of the encryption key, not just the ID.
-  final pulumi.Input<String> keyId;
-
-  /// Creates a new [InstanceStorageConfigStorageConfigKinesisVideoStreamConfigEncryptionConfig].
-  /// [encryptionType] The type of encryption. Valid Values: `KMS`.
-  /// [keyId] The full ARN of the encryption key. Be sure to provide the full ARN of the encryption key, not just the ID.
-  const InstanceStorageConfigStorageConfigKinesisVideoStreamConfigEncryptionConfig({
-    required this.encryptionType,
-    required this.keyId,
-  });
-
+  required final pulumi.Input<String> keyId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'encryptionType': encryptionType,
-      'keyId': keyId,
-    };
+    return <String, dynamic>{'encryptionType': encryptionType, 'keyId': keyId};
   }
 
-  factory InstanceStorageConfigStorageConfigKinesisVideoStreamConfigEncryptionConfig.fromMap(Map<String, dynamic> map) {
-    return InstanceStorageConfigStorageConfigKinesisVideoStreamConfigEncryptionConfig(
-      encryptionType: pulumi.Input.fromValue(map['encryptionType'] as String),
-      keyId: pulumi.Input.fromValue(map['keyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encryptionType: pulumi.decodeInput(
+        map['encryptionType'],
+        pulumi.decodeString,
+      ),
+      keyId: pulumi.decodeInput(map['keyId'], pulumi.decodeString),
     );
   }
 }

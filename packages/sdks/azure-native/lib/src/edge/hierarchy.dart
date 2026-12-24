@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Hierarchy, to tag Sites / Hierarchy Provider nodes with what they represent
-class Hierarchy {
+class const Hierarchy({
   /// Description of Hierarchy
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Name of Hierarchy
-  final pulumi.Input<String> name;
-
-  /// Creates a new [Hierarchy].
-  /// [description] Description of Hierarchy
-  /// [name] Name of Hierarchy
-  const Hierarchy({
-    required this.description,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'description': description,
-      'name': name,
-    };
+    return <String, dynamic>{'description': description, 'name': name};
   }
 
-  factory Hierarchy.fromMap(Map<String, dynamic> map) {
-    return Hierarchy(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

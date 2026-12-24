@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pipeline_args.dart';
 import 'pipeline_content_config.dart';
 import 'pipeline_content_config_permission.dart';
@@ -199,26 +200,38 @@ import 'pipeline_thumbnail_config_permission.dart';
 class Pipeline extends pulumi.CustomResource {
   /// The ARN of the Elastictranscoder pipeline.
   late final pulumi.Output<String> arn;
+
   /// KMS key that you want to use with this pipeline.
   late final pulumi.Output<String?> awsKmsKeyArn;
+
   /// The ContentConfig object specifies information about the Amazon S3 bucket in which you want Elastic Transcoder to save transcoded files and playlists. (documented below)
   late final pulumi.Output<PipelineContentConfig> contentConfig;
+
   /// The permissions for the `contentConfig` object. (documented below)
-  late final pulumi.Output<List<PipelineContentConfigPermission>?> contentConfigPermissions;
+  late final pulumi.Output<List<PipelineContentConfigPermission>?>
+  contentConfigPermissions;
+
   /// The Amazon S3 bucket in which you saved the media files that you want to transcode and the graphics that you want to use as watermarks.
   late final pulumi.Output<String> inputBucket;
+
   /// The name of the pipeline. Maximum 40 characters
   late final pulumi.Output<String> name;
+
   /// The Amazon Simple Notification Service (Amazon SNS) topic that you want to notify to report job status. (documented below)
   late final pulumi.Output<PipelineNotifications?> notifications;
+
   /// The Amazon S3 bucket in which you want Elastic Transcoder to save the transcoded files.
   late final pulumi.Output<String> outputBucket;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// IAM ARN for the role that you want Elastic Transcoder to use to transcode jobs for this pipeline.
   late final pulumi.Output<String> role;
+
   /// The ThumbnailConfig object specifies information about the Amazon S3 bucket in which you want Elastic Transcoder to save thumbnail files. (documented below)
   late final pulumi.Output<PipelineThumbnailConfig> thumbnailConfig;
+
   /// The permissions for the `thumbnailConfig` object. (documented below)
   ///
   /// See ["Create Pipeline"](http://docs.aws.amazon.com/elastictranscoder/latest/developerguide/create-pipeline.html) in the AWS docs for reference.
@@ -229,7 +242,8 @@ class Pipeline extends pulumi.CustomResource {
   /// you specify values for `contentConfig`, you must also specify values for
   /// `thumbnailConfig`. If you specify values for `contentConfig` and
   /// `thumbnailConfig`, omit the `outputBucket` object.
-  late final pulumi.Output<List<PipelineThumbnailConfigPermission>?> thumbnailConfigPermissions;
+  late final pulumi.Output<List<PipelineThumbnailConfigPermission>?>
+  thumbnailConfigPermissions;
 
   /// Creates a new [Pipeline].
   /// [name] The Pulumi resource name.
@@ -240,23 +254,55 @@ class Pipeline extends pulumi.CustomResource {
     PipelineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elastictranscoder/pipeline:Pipeline',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:elastictranscoder/pipeline:Pipeline',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     awsKmsKeyArn = registerOutput<String?>('awsKmsKeyArn');
-    contentConfig = registerOutput<PipelineContentConfig>('contentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineContentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    contentConfigPermissions = registerOutput<List<PipelineContentConfigPermission>?>('contentConfigPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineContentConfigPermission>(guardedValue, (value) => PipelineContentConfigPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    contentConfig = registerOutput<PipelineContentConfig>(
+      'contentConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineContentConfig.fromMap),
+    );
+    contentConfigPermissions =
+        registerOutput<List<PipelineContentConfigPermission>?>(
+          'contentConfigPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PipelineContentConfigPermission.fromMap,
+            ),
+          ),
+        );
     inputBucket = registerOutput<String>('inputBucket');
     this.name = registerOutput<String>('name');
-    notifications = registerOutput<PipelineNotifications?>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineNotifications.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    notifications = registerOutput<PipelineNotifications?>(
+      'notifications',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineNotifications.fromMap),
+    );
     outputBucket = registerOutput<String>('outputBucket');
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');
-    thumbnailConfig = registerOutput<PipelineThumbnailConfig>('thumbnailConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineThumbnailConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    thumbnailConfigPermissions = registerOutput<List<PipelineThumbnailConfigPermission>?>('thumbnailConfigPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineThumbnailConfigPermission>(guardedValue, (value) => PipelineThumbnailConfigPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    thumbnailConfig = registerOutput<PipelineThumbnailConfig>(
+      'thumbnailConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineThumbnailConfig.fromMap),
+    );
+    thumbnailConfigPermissions =
+        registerOutput<List<PipelineThumbnailConfigPermission>?>(
+          'thumbnailConfigPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PipelineThumbnailConfigPermission.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Gets an existing [Pipeline] resource's state with the given [name] and [id].
@@ -278,23 +324,55 @@ class Pipeline extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elastictranscoder/pipeline:Pipeline',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:elastictranscoder/pipeline:Pipeline',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     awsKmsKeyArn = registerOutput<String?>('awsKmsKeyArn');
-    contentConfig = registerOutput<PipelineContentConfig>('contentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineContentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    contentConfigPermissions = registerOutput<List<PipelineContentConfigPermission>?>('contentConfigPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineContentConfigPermission>(guardedValue, (value) => PipelineContentConfigPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    contentConfig = registerOutput<PipelineContentConfig>(
+      'contentConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineContentConfig.fromMap),
+    );
+    contentConfigPermissions =
+        registerOutput<List<PipelineContentConfigPermission>?>(
+          'contentConfigPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PipelineContentConfigPermission.fromMap,
+            ),
+          ),
+        );
     inputBucket = registerOutput<String>('inputBucket');
     this.name = registerOutput<String>('name');
-    notifications = registerOutput<PipelineNotifications?>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineNotifications.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    notifications = registerOutput<PipelineNotifications?>(
+      'notifications',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineNotifications.fromMap),
+    );
     outputBucket = registerOutput<String>('outputBucket');
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');
-    thumbnailConfig = registerOutput<PipelineThumbnailConfig>('thumbnailConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineThumbnailConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    thumbnailConfigPermissions = registerOutput<List<PipelineThumbnailConfigPermission>?>('thumbnailConfigPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineThumbnailConfigPermission>(guardedValue, (value) => PipelineThumbnailConfigPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    thumbnailConfig = registerOutput<PipelineThumbnailConfig>(
+      'thumbnailConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineThumbnailConfig.fromMap),
+    );
+    thumbnailConfigPermissions =
+        registerOutput<List<PipelineThumbnailConfigPermission>?>(
+          'thumbnailConfigPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PipelineThumbnailConfigPermission.fromMap,
+            ),
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [Pipeline] resource.
@@ -308,15 +386,47 @@ class Pipeline extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     awsKmsKeyArn = registerOutput<String?>('awsKmsKeyArn');
-    contentConfig = registerOutput<PipelineContentConfig>('contentConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineContentConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    contentConfigPermissions = registerOutput<List<PipelineContentConfigPermission>?>('contentConfigPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineContentConfigPermission>(guardedValue, (value) => PipelineContentConfigPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    contentConfig = registerOutput<PipelineContentConfig>(
+      'contentConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineContentConfig.fromMap),
+    );
+    contentConfigPermissions =
+        registerOutput<List<PipelineContentConfigPermission>?>(
+          'contentConfigPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PipelineContentConfigPermission.fromMap,
+            ),
+          ),
+        );
     inputBucket = registerOutput<String>('inputBucket');
-    this.name = registerOutput<String>('name');
-    notifications = registerOutput<PipelineNotifications?>('notifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineNotifications.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    notifications = registerOutput<PipelineNotifications?>(
+      'notifications',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineNotifications.fromMap),
+    );
     outputBucket = registerOutput<String>('outputBucket');
     region = registerOutput<String>('region');
     role = registerOutput<String>('role');
-    thumbnailConfig = registerOutput<PipelineThumbnailConfig>('thumbnailConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PipelineThumbnailConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    thumbnailConfigPermissions = registerOutput<List<PipelineThumbnailConfigPermission>?>('thumbnailConfigPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PipelineThumbnailConfigPermission>(guardedValue, (value) => PipelineThumbnailConfigPermission.fromMap((value as Map).cast<String, dynamic>())); });
+    thumbnailConfig = registerOutput<PipelineThumbnailConfig>(
+      'thumbnailConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PipelineThumbnailConfig.fromMap),
+    );
+    thumbnailConfigPermissions =
+        registerOutput<List<PipelineThumbnailConfigPermission>?>(
+          'thumbnailConfigPermissions',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PipelineThumbnailConfigPermission.fromMap,
+            ),
+          ),
+        );
   }
 }

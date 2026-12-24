@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NfsFileShareNfsFileShareDefaults {
+class const NfsFileShareNfsFileShareDefaults({
   /// The Unix directory mode in the string form "nnnn". Defaults to `"0777"`.
-  final pulumi.Input<String?>? directoryMode;
+  final pulumi.Input<String?>? directoryMode,
+
   /// The Unix file mode in the string form "nnnn". Defaults to `"0666"`.
-  final pulumi.Input<String?>? fileMode;
+  final pulumi.Input<String?>? fileMode,
+
   /// The default group ID for the file share (unless the files have another group ID specified). Defaults to `65534` (`nfsnobody`). Valid values: `0` through `4294967294`.
-  final pulumi.Input<String?>? groupId;
+  final pulumi.Input<String?>? groupId,
+
   /// The default owner ID for the file share (unless the files have another owner ID specified). Defaults to `65534` (`nfsnobody`). Valid values: `0` through `4294967294`.
-  final pulumi.Input<String?>? ownerId;
-
-  /// Creates a new [NfsFileShareNfsFileShareDefaults].
-  /// [directoryMode] The Unix directory mode in the string form "nnnn". Defaults to `"0777"`.
-  /// [fileMode] The Unix file mode in the string form "nnnn". Defaults to `"0666"`.
-  /// [groupId] The default group ID for the file share (unless the files have another group ID specified). Defaults to `65534` (`nfsnobody`). Valid values: `0` through `4294967294`.
-  /// [ownerId] The default owner ID for the file share (unless the files have another owner ID specified). Defaults to `65534` (`nfsnobody`). Valid values: `0` through `4294967294`.
-  const NfsFileShareNfsFileShareDefaults({
-    this.directoryMode,
-    this.fileMode,
-    this.groupId,
-    this.ownerId,
-  });
-
+  final pulumi.Input<String?>? ownerId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'directoryMode': ?directoryMode,
@@ -33,12 +24,18 @@ class NfsFileShareNfsFileShareDefaults {
     };
   }
 
-  factory NfsFileShareNfsFileShareDefaults.fromMap(Map<String, dynamic> map) {
-    return NfsFileShareNfsFileShareDefaults(
-      directoryMode: (() { final guardedValue = map['directoryMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      fileMode: (() { final guardedValue = map['fileMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      groupId: (() { final guardedValue = map['groupId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ownerId: (() { final guardedValue = map['ownerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      directoryMode: pulumi.decodeOptionalInput(
+        map['directoryMode'],
+        pulumi.decodeString,
+      ),
+      fileMode: pulumi.decodeOptionalInput(
+        map['fileMode'],
+        pulumi.decodeString,
+      ),
+      groupId: pulumi.decodeOptionalInput(map['groupId'], pulumi.decodeString),
+      ownerId: pulumi.decodeOptionalInput(map['ownerId'], pulumi.decodeString),
     );
   }
 }

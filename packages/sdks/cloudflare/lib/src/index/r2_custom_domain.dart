@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'r2_custom_domain_args.dart';
 import 'r2_custom_domain_state.dart';
 import 'r2_custom_domain_status.dart';
@@ -182,22 +183,30 @@ import 'r2_custom_domain_status.dart';
 class R2CustomDomain extends pulumi.CustomResource {
   /// Cloudflare account ID that owns the R2 resource.
   late final pulumi.Output<String> accountId;
+
   /// Name of the bucket.
   late final pulumi.Output<String> bucketName;
+
   /// An allowlist of ciphers for TLS termination. These ciphers must be in the BoringSSL format.
   late final pulumi.Output<List<String>?> ciphers;
+
   /// Name of the custom domain to be added.
   late final pulumi.Output<String> domain;
+
   /// Whether to enable public bucket access at the custom domain. If undefined, the domain will be enabled.
   late final pulumi.Output<bool> enabled;
+
   /// Jurisdiction of the bucket
   late final pulumi.Output<String> jurisdiction;
+
   /// Minimum TLS Version the custom domain will accept for incoming connections. If not set, defaults to 1.0.
   /// Available values: "1.0", "1.1", "1.2", "1.3".
   late final pulumi.Output<String?> minTls;
   late final pulumi.Output<R2CustomDomainStatus> status;
+
   /// Zone ID of the custom domain.
   late final pulumi.Output<String> zoneId;
+
   /// Zone that the custom domain resides in.
   late final pulumi.Output<String> zoneName;
 
@@ -210,19 +219,29 @@ class R2CustomDomain extends pulumi.CustomResource {
     R2CustomDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/r2CustomDomain:R2CustomDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/r2CustomDomain:R2CustomDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     bucketName = registerOutput<String>('bucketName');
-    ciphers = registerOutput<List<String>?>('ciphers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ciphers = registerOutput<List<String>?>(
+      'ciphers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     domain = registerOutput<String>('domain');
     enabled = registerOutput<bool>('enabled');
     jurisdiction = registerOutput<String>('jurisdiction');
     minTls = registerOutput<String?>('minTls');
-    status = registerOutput<R2CustomDomainStatus>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return R2CustomDomainStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    status = registerOutput<R2CustomDomainStatus>(
+      'status',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, R2CustomDomainStatus.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
     zoneName = registerOutput<String>('zoneName');
   }
@@ -246,19 +265,29 @@ class R2CustomDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/r2CustomDomain:R2CustomDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/r2CustomDomain:R2CustomDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     bucketName = registerOutput<String>('bucketName');
-    ciphers = registerOutput<List<String>?>('ciphers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ciphers = registerOutput<List<String>?>(
+      'ciphers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     domain = registerOutput<String>('domain');
     enabled = registerOutput<bool>('enabled');
     jurisdiction = registerOutput<String>('jurisdiction');
     minTls = registerOutput<String?>('minTls');
-    status = registerOutput<R2CustomDomainStatus>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return R2CustomDomainStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    status = registerOutput<R2CustomDomainStatus>(
+      'status',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, R2CustomDomainStatus.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
     zoneName = registerOutput<String>('zoneName');
   }
@@ -274,12 +303,22 @@ class R2CustomDomain extends pulumi.CustomResource {
       ) {
     accountId = registerOutput<String>('accountId');
     bucketName = registerOutput<String>('bucketName');
-    ciphers = registerOutput<List<String>?>('ciphers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    ciphers = registerOutput<List<String>?>(
+      'ciphers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     domain = registerOutput<String>('domain');
     enabled = registerOutput<bool>('enabled');
     jurisdiction = registerOutput<String>('jurisdiction');
     minTls = registerOutput<String?>('minTls');
-    status = registerOutput<R2CustomDomainStatus>('status', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return R2CustomDomainStatus.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    status = registerOutput<R2CustomDomainStatus>(
+      'status',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, R2CustomDomainStatus.fromMap),
+    );
     zoneId = registerOutput<String>('zoneId');
     zoneName = registerOutput<String>('zoneName');
   }

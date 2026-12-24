@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines autoscaling behaviour.
-enum ClusterAutoscalingAutoscalingProfile implements pulumi.PulumiEnum<String> {
+enum ClusterAutoscalingAutoscalingProfile(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   profileUnspecified("PROFILE_UNSPECIFIED"),
   optimizeUtilization("OPTIMIZE_UTILIZATION"),
   balanced("BALANCED");
 
-  const ClusterAutoscalingAutoscalingProfile(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ClusterAutoscalingAutoscalingProfile fromValue(String value) {
-    for (final item in ClusterAutoscalingAutoscalingProfile.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ClusterAutoscalingAutoscalingProfile value: $value');
-  }
+  static ClusterAutoscalingAutoscalingProfile fromValue(String value) =>
+      switch (value) {
+        "PROFILE_UNSPECIFIED" => .profileUnspecified,
+        "OPTIMIZE_UTILIZATION" => .optimizeUtilization,
+        "BALANCED" => .balanced,
+        _ => throw ArgumentError(
+          'Unknown ClusterAutoscalingAutoscalingProfile value: $value',
+        ),
+      };
 }

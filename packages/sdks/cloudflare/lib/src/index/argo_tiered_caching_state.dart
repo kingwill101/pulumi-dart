@@ -3,29 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ArgoTieredCaching resources.
-class ArgoTieredCachingState {
+class const ArgoTieredCachingState({
   /// Whether the setting is editable.
-  final pulumi.Input<bool?>? editable;
+  final pulumi.Input<bool?>? editable,
+
   /// Last time this setting was modified.
-  final pulumi.Input<String?>? modifiedOn;
+  final pulumi.Input<String?>? modifiedOn,
+
   /// Enables or disables Tiered Cache.
   /// Available values: "on", "off".
-  final pulumi.Input<String?>? value;
+  final pulumi.Input<String?>? value,
+
   /// Identifier.
-  final pulumi.Input<String?>? zoneId;
-
-  /// Creates a new [ArgoTieredCachingState].
-  /// [editable] Whether the setting is editable.
-  /// [modifiedOn] Last time this setting was modified.
-  /// [value] Enables or disables Tiered Cache.
-  /// [zoneId] Identifier.
-  const ArgoTieredCachingState({
-    this.editable,
-    this.modifiedOn,
-    this.value,
-    this.zoneId,
-  });
-
+  final pulumi.Input<String?>? zoneId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'editable': ?editable,
@@ -35,12 +26,15 @@ class ArgoTieredCachingState {
     };
   }
 
-  factory ArgoTieredCachingState.fromMap(Map<String, dynamic> map) {
-    return ArgoTieredCachingState(
-      editable: (() { final guardedValue = map['editable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      modifiedOn: (() { final guardedValue = map['modifiedOn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      zoneId: (() { final guardedValue = map['zoneId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      editable: pulumi.decodeOptionalInput(map['editable'], pulumi.decodeBool),
+      modifiedOn: pulumi.decodeOptionalInput(
+        map['modifiedOn'],
+        pulumi.decodeString,
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
+      zoneId: pulumi.decodeOptionalInput(map['zoneId'], pulumi.decodeString),
     );
   }
 }

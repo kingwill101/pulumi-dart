@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'vpc_ipam_resource_discovery_operating_region.dart';
 import 'vpc_ipam_resource_discovery_organizational_unit_exclusion.dart';
 
@@ -8,49 +9,83 @@ import 'vpc_ipam_resource_discovery_organizational_unit_exclusion.dart';
 /// The set of arguments for VpcIpamResourceDiscovery.
 /// {@endtemplate}
 /// {@macro pulumi_ec2_vpc_ipam_resource_discovery_vpc_ipam_resource_discovery_args_doc}
-class VpcIpamResourceDiscoveryArgs {
+class const VpcIpamResourceDiscoveryArgs({
   /// Description for the IPAM Resource Discovery.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Regions the Resource Discovery will enable IPAM features for usage and monitoring. Locale is the Region where you want to make an IPAM pool available for allocations. You can only create pools with locales that match the operating Regions of the IPAM Resource Discovery. You can only create VPCs from a pool whose locale matches the VPC's Region. You specify a region using the regionName parameter. **You must set your provider block region as an operating_region.**
-  final pulumi.Input<List<VpcIpamResourceDiscoveryOperatingRegion>> operatingRegions;
+  required final pulumi.Input<List<VpcIpamResourceDiscoveryOperatingRegion>>
+  operatingRegions,
+
   /// Add an Organizational Unit (OU) exclusion to IPAM. If IPAM is integrated with AWS Organizations and OU exclusion is added, IPAM will not manage the IP addresses in accounts in the OU exclusion. Refer to [IPAM Quotas](https://docs.aws.amazon.com/vpc/latest/ipam/quotas-ipam.html) for the limit of exclusions that can be created.
-  final pulumi.Input<List<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>?>? organizationalUnitExclusions;
+  final pulumi.Input<
+    List<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>?
+  >?
+  organizationalUnitExclusions,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [VpcIpamResourceDiscoveryArgs].
-  /// [description] Description for the IPAM Resource Discovery.
-  /// [operatingRegions] Regions the Resource Discovery will enable IPAM features for usage and monitoring. Locale is the Region where you want to make an IPAM pool available for allocations. You can only create pools with locales that match the operating Regions of the IPAM Resource Discovery. You can only create VPCs from a pool whose locale matches the VPC's Region. You specify a region using the regionName parameter. **You must set your provider block region as an operating_region.**
-  /// [organizationalUnitExclusions] Add an Organizational Unit (OU) exclusion to IPAM. If IPAM is integrated with AWS Organizations and OU exclusion is added, IPAM will not manage the IP addresses in accounts in the OU exclusion. Refer to [IPAM Quotas](https://docs.aws.amazon.com/vpc/latest/ipam/quotas-ipam.html) for the limit of exclusions that can be created.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  const VpcIpamResourceDiscoveryArgs({
-    this.description,
-    required this.operatingRegions,
-    this.organizationalUnitExclusions,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
-      'operatingRegions': pulumi.Input.mapInputValue<List<VpcIpamResourceDiscoveryOperatingRegion>, List<Map<String, dynamic>>>(operatingRegions, (value) => pulumi.Input.encodeList<VpcIpamResourceDiscoveryOperatingRegion, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'organizationalUnitExclusions': ?pulumi.Input.mapOptionalInputValue<List<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>, List<Map<String, dynamic>>>(organizationalUnitExclusions, (value) => pulumi.Input.encodeList<VpcIpamResourceDiscoveryOrganizationalUnitExclusion, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'operatingRegions':
+          pulumi.Input.mapInputValue<
+            List<VpcIpamResourceDiscoveryOperatingRegion>,
+            List<Map<String, dynamic>>
+          >(
+            operatingRegions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  VpcIpamResourceDiscoveryOperatingRegion,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'organizationalUnitExclusions':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>,
+            List<Map<String, dynamic>>
+          >(
+            organizationalUnitExclusions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  VpcIpamResourceDiscoveryOrganizationalUnitExclusion,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'region': ?region,
       'tags': ?tags,
     };
   }
 
-  factory VpcIpamResourceDiscoveryArgs.fromMap(Map<String, dynamic> map) {
-    return VpcIpamResourceDiscoveryArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operatingRegions: pulumi.Input.fromValue(pulumi.Input.decodeList<VpcIpamResourceDiscoveryOperatingRegion>(map['operatingRegions']!, (value) => VpcIpamResourceDiscoveryOperatingRegion.fromMap((value as Map).cast<String, dynamic>()))),
-      organizationalUnitExclusions: (() { final guardedValue = map['organizationalUnitExclusions']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<VpcIpamResourceDiscoveryOrganizationalUnitExclusion>(guardedValue, (value) => VpcIpamResourceDiscoveryOrganizationalUnitExclusion.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      operatingRegions: pulumi.decodeInput(
+        map['operatingRegions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          VpcIpamResourceDiscoveryOperatingRegion.fromMap,
+        ),
+      ),
+      organizationalUnitExclusions: pulumi.decodeOptionalInput(
+        map['organizationalUnitExclusions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          VpcIpamResourceDiscoveryOrganizationalUnitExclusion.fromMap,
+        ),
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

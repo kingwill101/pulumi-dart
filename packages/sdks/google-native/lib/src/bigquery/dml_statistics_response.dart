@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DmlStatisticsResponse {
+class const DmlStatisticsResponse({
   /// Number of deleted Rows. populated by DML DELETE, MERGE and TRUNCATE statements.
-  final pulumi.Input<String> deletedRowCount;
+  required final pulumi.Input<String> deletedRowCount,
+
   /// Number of inserted Rows. Populated by DML INSERT and MERGE statements.
-  final pulumi.Input<String> insertedRowCount;
+  required final pulumi.Input<String> insertedRowCount,
+
   /// Number of updated Rows. Populated by DML UPDATE and MERGE statements.
-  final pulumi.Input<String> updatedRowCount;
-
-  /// Creates a new [DmlStatisticsResponse].
-  /// [deletedRowCount] Number of deleted Rows. populated by DML DELETE, MERGE and TRUNCATE statements.
-  /// [insertedRowCount] Number of inserted Rows. Populated by DML INSERT and MERGE statements.
-  /// [updatedRowCount] Number of updated Rows. Populated by DML UPDATE and MERGE statements.
-  const DmlStatisticsResponse({
-    required this.deletedRowCount,
-    required this.insertedRowCount,
-    required this.updatedRowCount,
-  });
-
+  required final pulumi.Input<String> updatedRowCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deletedRowCount': deletedRowCount,
@@ -28,11 +20,20 @@ class DmlStatisticsResponse {
     };
   }
 
-  factory DmlStatisticsResponse.fromMap(Map<String, dynamic> map) {
-    return DmlStatisticsResponse(
-      deletedRowCount: pulumi.Input.fromValue(map['deletedRowCount'] as String),
-      insertedRowCount: pulumi.Input.fromValue(map['insertedRowCount'] as String),
-      updatedRowCount: pulumi.Input.fromValue(map['updatedRowCount'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deletedRowCount: pulumi.decodeInput(
+        map['deletedRowCount'],
+        pulumi.decodeString,
+      ),
+      insertedRowCount: pulumi.decodeInput(
+        map['insertedRowCount'],
+        pulumi.decodeString,
+      ),
+      updatedRowCount: pulumi.decodeInput(
+        map['updatedRowCount'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

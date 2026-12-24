@@ -1,21 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum ContainerDependencyCondition implements pulumi.PulumiEnum<String> {
+enum ContainerDependencyCondition(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   sTART("START"),
   cOMPLETE("COMPLETE"),
   sUCCESS("SUCCESS"),
   hEALTHY("HEALTHY");
 
-  const ContainerDependencyCondition(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ContainerDependencyCondition fromValue(String value) {
-    for (final item in ContainerDependencyCondition.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ContainerDependencyCondition value: $value');
-  }
+  static ContainerDependencyCondition fromValue(String value) =>
+      switch (value) {
+        "START" => .sTART,
+        "COMPLETE" => .cOMPLETE,
+        "SUCCESS" => .sUCCESS,
+        "HEALTHY" => .hEALTHY,
+        _ => throw ArgumentError(
+          'Unknown ContainerDependencyCondition value: $value',
+        ),
+      };
 }

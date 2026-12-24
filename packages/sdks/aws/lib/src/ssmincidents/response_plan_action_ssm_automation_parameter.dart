@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResponsePlanActionSsmAutomationParameter {
+class const ResponsePlanActionSsmAutomationParameter({
   /// The name of parameter.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The values for the associated parameter name.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [ResponsePlanActionSsmAutomationParameter].
-  /// [name] The name of parameter.
-  /// [values] The values for the associated parameter name.
-  const ResponsePlanActionSsmAutomationParameter({
-    required this.name,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'values': values,
-    };
+    return <String, dynamic>{'name': name, 'values': values};
   }
 
-  factory ResponsePlanActionSsmAutomationParameter.fromMap(Map<String, dynamic> map) {
-    return ResponsePlanActionSsmAutomationParameter(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -2,40 +2,28 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TunnelConnection {
+class const TunnelConnection({
   /// UUID of the Cloudflare Tunnel connector.
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// The cloudflared version used to establish this connection.
-  final pulumi.Input<String?>? clientVersion;
+  final pulumi.Input<String?>? clientVersion,
+
   /// The Cloudflare data center used for this connection.
-  final pulumi.Input<String?>? coloName;
+  final pulumi.Input<String?>? coloName,
+
   /// UUID of the Cloudflare Tunnel connection.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Timestamp of when the connection was established.
-  final pulumi.Input<String?>? openedAt;
+  final pulumi.Input<String?>? openedAt,
+
   /// The public IP address of the host running cloudflared.
-  final pulumi.Input<String?>? originIp;
+  final pulumi.Input<String?>? originIp,
+
   /// UUID of the Cloudflare Tunnel connection.
-  final pulumi.Input<String?>? uuid;
-
-  /// Creates a new [TunnelConnection].
-  /// [clientId] UUID of the Cloudflare Tunnel connector.
-  /// [clientVersion] The cloudflared version used to establish this connection.
-  /// [coloName] The Cloudflare data center used for this connection.
-  /// [id] UUID of the Cloudflare Tunnel connection.
-  /// [openedAt] Timestamp of when the connection was established.
-  /// [originIp] The public IP address of the host running cloudflared.
-  /// [uuid] UUID of the Cloudflare Tunnel connection.
-  const TunnelConnection({
-    this.clientId,
-    this.clientVersion,
-    this.coloName,
-    this.id,
-    this.openedAt,
-    this.originIp,
-    this.uuid,
-  });
-
+  final pulumi.Input<String?>? uuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': ?clientId,
@@ -48,15 +36,30 @@ class TunnelConnection {
     };
   }
 
-  factory TunnelConnection.fromMap(Map<String, dynamic> map) {
-    return TunnelConnection(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientVersion: (() { final guardedValue = map['clientVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      coloName: (() { final guardedValue = map['coloName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      openedAt: (() { final guardedValue = map['openedAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      originIp: (() { final guardedValue = map['originIp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uuid: (() { final guardedValue = map['uuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      clientVersion: pulumi.decodeOptionalInput(
+        map['clientVersion'],
+        pulumi.decodeString,
+      ),
+      coloName: pulumi.decodeOptionalInput(
+        map['coloName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      openedAt: pulumi.decodeOptionalInput(
+        map['openedAt'],
+        pulumi.decodeString,
+      ),
+      originIp: pulumi.decodeOptionalInput(
+        map['originIp'],
+        pulumi.decodeString,
+      ),
+      uuid: pulumi.decodeOptionalInput(map['uuid'], pulumi.decodeString),
     );
   }
 }

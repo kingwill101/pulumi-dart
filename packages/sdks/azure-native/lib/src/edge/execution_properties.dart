@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Execution Properties
-class ExecutionProperties {
+class const ExecutionProperties({
   /// Execution specification
-  final pulumi.Input<dynamic>? specification;
+  final pulumi.Input<dynamic>? specification,
+
   /// Workflow version of execution
-  final pulumi.Input<String> workflowVersionId;
-
-  /// Creates a new [ExecutionProperties].
-  /// [specification] Execution specification
-  /// [workflowVersionId] Workflow version of execution
-  const ExecutionProperties({
-    this.specification,
-    required this.workflowVersionId,
-  });
-
+  required final pulumi.Input<String> workflowVersionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'specification': ?specification,
@@ -24,10 +17,16 @@ class ExecutionProperties {
     };
   }
 
-  factory ExecutionProperties.fromMap(Map<String, dynamic> map) {
-    return ExecutionProperties(
-      specification: (() { final guardedValue = map['specification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      workflowVersionId: pulumi.Input.fromValue(map['workflowVersionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      specification: pulumi.decodeOptionalInput(
+        map['specification'],
+        (value) => value,
+      ),
+      workflowVersionId: pulumi.decodeInput(
+        map['workflowVersionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

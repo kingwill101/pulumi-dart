@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'app_vnet_addons.dart';
 import 'custom_persistent_disk_resource.dart';
 import 'ingress_settings.dart';
@@ -13,28 +14,41 @@ import 'temporary_disk.dart';
 class AppResourceProperties {
   /// Collection of addons
   final pulumi.Input<Map<String, dynamic>?>? addonConfigs;
+
   /// List of custom persistent disks
-  final pulumi.Input<List<CustomPersistentDiskResource>?>? customPersistentDisks;
+  final pulumi.Input<List<CustomPersistentDiskResource>?>?
+  customPersistentDisks;
+
   /// Indicate if end to end TLS is enabled.
   final pulumi.Input<bool?>? enableEndToEndTLS;
+
   /// Indicate if only https is allowed.
   final pulumi.Input<bool?>? httpsOnly;
+
   /// App ingress settings payload.
   final pulumi.Input<IngressSettings?>? ingressSettings;
+
   /// Collection of loaded certificates
   final pulumi.Input<List<LoadedCertificate>?>? loadedCertificates;
+
   /// Persistent disk settings
   final pulumi.Input<PersistentDisk?>? persistentDisk;
+
   /// Indicates whether the App exposes public endpoint
   final pulumi.Input<bool?>? public;
+
   /// Collection of auth secrets
   final pulumi.Input<List<Secret>?>? secrets;
+
   /// Temporary disk settings
   final pulumi.Input<TemporaryDisk?>? temporaryDisk;
+
   /// State of test endpoint auth.
   final pulumi.Input<dynamic>? testEndpointAuthState;
+
   /// Additional App settings in vnet injection instance
   final pulumi.Input<AppVNetAddons?>? vnetAddons;
+
   /// The workload profile used for this app. Supported for Consumption + Dedicated plan.
   final pulumi.Input<String?>? workloadProfileName;
 
@@ -52,7 +66,7 @@ class AppResourceProperties {
   /// [testEndpointAuthState] State of test endpoint auth.
   /// [vnetAddons] Additional App settings in vnet injection instance
   /// [workloadProfileName] The workload profile used for this app. Supported for Consumption + Dedicated plan.
-  AppResourceProperties({
+  new({
     this.addonConfigs,
     this.customPersistentDisks,
     pulumi.Input<bool?>? enableEndToEndTLS,
@@ -66,41 +80,131 @@ class AppResourceProperties {
     pulumi.Input<dynamic>? testEndpointAuthState,
     this.vnetAddons,
     this.workloadProfileName,
-  }) : enableEndToEndTLS = enableEndToEndTLS ?? pulumi.Input.fromValue(false), httpsOnly = httpsOnly ?? pulumi.Input.fromValue(false), testEndpointAuthState = testEndpointAuthState ?? pulumi.Input.fromValue('Enabled');
+  }) : enableEndToEndTLS = enableEndToEndTLS ?? pulumi.Input.fromValue(false),
+       httpsOnly = httpsOnly ?? pulumi.Input.fromValue(false),
+       testEndpointAuthState =
+           testEndpointAuthState ?? pulumi.Input.fromValue('Enabled');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addonConfigs': ?addonConfigs,
-      'customPersistentDisks': ?pulumi.Input.mapOptionalInputValue<List<CustomPersistentDiskResource>, List<Map<String, dynamic>>>(customPersistentDisks, (value) => pulumi.Input.encodeList<CustomPersistentDiskResource, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'customPersistentDisks':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<CustomPersistentDiskResource>,
+            List<Map<String, dynamic>>
+          >(
+            customPersistentDisks,
+            (value) =>
+                pulumi.Input.encodeList<
+                  CustomPersistentDiskResource,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'enableEndToEndTLS': ?enableEndToEndTLS,
       'httpsOnly': ?httpsOnly,
-      'ingressSettings': ?pulumi.Input.mapOptionalInputValue<IngressSettings, Map<String, dynamic>>(ingressSettings, (value) => value.toMap()),
-      'loadedCertificates': ?pulumi.Input.mapOptionalInputValue<List<LoadedCertificate>, List<Map<String, dynamic>>>(loadedCertificates, (value) => pulumi.Input.encodeList<LoadedCertificate, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'persistentDisk': ?pulumi.Input.mapOptionalInputValue<PersistentDisk, Map<String, dynamic>>(persistentDisk, (value) => value.toMap()),
+      'ingressSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            IngressSettings,
+            Map<String, dynamic>
+          >(ingressSettings, (value) => value.toMap()),
+      'loadedCertificates':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<LoadedCertificate>,
+            List<Map<String, dynamic>>
+          >(
+            loadedCertificates,
+            (value) =>
+                pulumi.Input.encodeList<
+                  LoadedCertificate,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'persistentDisk':
+          ?pulumi.Input.mapOptionalInputValue<
+            PersistentDisk,
+            Map<String, dynamic>
+          >(persistentDisk, (value) => value.toMap()),
       'public': ?public,
-      'secrets': ?pulumi.Input.mapOptionalInputValue<List<Secret>, List<Map<String, dynamic>>>(secrets, (value) => pulumi.Input.encodeList<Secret, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'temporaryDisk': ?pulumi.Input.mapOptionalInputValue<TemporaryDisk, Map<String, dynamic>>(temporaryDisk, (value) => value.toMap()),
+      'secrets':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<Secret>,
+            List<Map<String, dynamic>>
+          >(
+            secrets,
+            (value) => pulumi.Input.encodeList<Secret, Map<String, dynamic>>(
+              value,
+              (value) => value.toMap(),
+            ),
+          ),
+      'temporaryDisk':
+          ?pulumi.Input.mapOptionalInputValue<
+            TemporaryDisk,
+            Map<String, dynamic>
+          >(temporaryDisk, (value) => value.toMap()),
       'testEndpointAuthState': ?testEndpointAuthState,
-      'vnetAddons': ?pulumi.Input.mapOptionalInputValue<AppVNetAddons, Map<String, dynamic>>(vnetAddons, (value) => value.toMap()),
+      'vnetAddons':
+          ?pulumi.Input.mapOptionalInputValue<
+            AppVNetAddons,
+            Map<String, dynamic>
+          >(vnetAddons, (value) => value.toMap()),
       'workloadProfileName': ?workloadProfileName,
     };
   }
 
-  factory AppResourceProperties.fromMap(Map<String, dynamic> map) {
-    return AppResourceProperties(
-      addonConfigs: (() { final guardedValue = map['addonConfigs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      customPersistentDisks: (() { final guardedValue = map['customPersistentDisks']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<CustomPersistentDiskResource>(guardedValue, (value) => CustomPersistentDiskResource.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      enableEndToEndTLS: (() { final guardedValue = map['enableEndToEndTLS']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      httpsOnly: (() { final guardedValue = map['httpsOnly']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      ingressSettings: (() { final guardedValue = map['ingressSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(IngressSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      loadedCertificates: (() { final guardedValue = map['loadedCertificates']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<LoadedCertificate>(guardedValue, (value) => LoadedCertificate.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      persistentDisk: (() { final guardedValue = map['persistentDisk']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PersistentDisk.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      public: (() { final guardedValue = map['public']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      secrets: (() { final guardedValue = map['secrets']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<Secret>(guardedValue, (value) => Secret.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      temporaryDisk: (() { final guardedValue = map['temporaryDisk']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TemporaryDisk.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      testEndpointAuthState: (() { final guardedValue = map['testEndpointAuthState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      vnetAddons: (() { final guardedValue = map['vnetAddons']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AppVNetAddons.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      workloadProfileName: (() { final guardedValue = map['workloadProfileName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addonConfigs: pulumi.decodeOptionalInput(
+        map['addonConfigs'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+      customPersistentDisks: pulumi.decodeOptionalInput(
+        map['customPersistentDisks'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          CustomPersistentDiskResource.fromMap,
+        ),
+      ),
+      enableEndToEndTLS: pulumi.decodeOptionalInput(
+        map['enableEndToEndTLS'],
+        pulumi.decodeBool,
+      ),
+      httpsOnly: pulumi.decodeOptionalInput(
+        map['httpsOnly'],
+        pulumi.decodeBool,
+      ),
+      ingressSettings: pulumi.decodeOptionalObjectInput(
+        map['ingressSettings'],
+        IngressSettings.fromMap,
+      ),
+      loadedCertificates: pulumi.decodeOptionalInput(
+        map['loadedCertificates'],
+        (value) => pulumi.decodeObjectList(value, LoadedCertificate.fromMap),
+      ),
+      persistentDisk: pulumi.decodeOptionalObjectInput(
+        map['persistentDisk'],
+        PersistentDisk.fromMap,
+      ),
+      public: pulumi.decodeOptionalInput(map['public'], pulumi.decodeBool),
+      secrets: pulumi.decodeOptionalInput(
+        map['secrets'],
+        (value) => pulumi.decodeObjectList(value, Secret.fromMap),
+      ),
+      temporaryDisk: pulumi.decodeOptionalObjectInput(
+        map['temporaryDisk'],
+        TemporaryDisk.fromMap,
+      ),
+      testEndpointAuthState: pulumi.decodeOptionalInput(
+        map['testEndpointAuthState'],
+        (value) => value,
+      ),
+      vnetAddons: pulumi.decodeOptionalObjectInput(
+        map['vnetAddons'],
+        AppVNetAddons.fromMap,
+      ),
+      workloadProfileName: pulumi.decodeOptionalInput(
+        map['workloadProfileName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

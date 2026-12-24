@@ -6,27 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCutoverJob.
 /// {@endtemplate}
 /// {@macro pulumi_vmmigration_v1_get_cutover_job_args_doc}
-class GetCutoverJobArgs {
-  final pulumi.Input<String> cutoverJobId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> migratingVmId;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> sourceId;
-
-  /// Creates a new [GetCutoverJobArgs].
-  /// [cutoverJobId] Required.
-  /// [location] Required.
-  /// [migratingVmId] Required.
-  /// [project] Optional.
-  /// [sourceId] Required.
-  const GetCutoverJobArgs({
-    required this.cutoverJobId,
-    required this.location,
-    required this.migratingVmId,
-    this.project,
-    required this.sourceId,
-  });
-
+class const GetCutoverJobArgs({
+  required final pulumi.Input<String> cutoverJobId,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> migratingVmId,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> sourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cutoverJobId': cutoverJobId,
@@ -37,13 +23,19 @@ class GetCutoverJobArgs {
     };
   }
 
-  factory GetCutoverJobArgs.fromMap(Map<String, dynamic> map) {
-    return GetCutoverJobArgs(
-      cutoverJobId: pulumi.Input.fromValue(map['cutoverJobId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      migratingVmId: pulumi.Input.fromValue(map['migratingVmId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceId: pulumi.Input.fromValue(map['sourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cutoverJobId: pulumi.decodeInput(
+        map['cutoverJobId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      migratingVmId: pulumi.decodeInput(
+        map['migratingVmId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      sourceId: pulumi.decodeInput(map['sourceId'], pulumi.decodeString),
     );
   }
 }

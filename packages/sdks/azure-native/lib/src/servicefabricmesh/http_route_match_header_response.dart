@@ -3,37 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes header information for http route matching.
-class HttpRouteMatchHeaderResponse {
+class const HttpRouteMatchHeaderResponse({
   /// Name of header to match in request.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// how to match header value
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// Value of header to match in request.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [HttpRouteMatchHeaderResponse].
-  /// [name] Name of header to match in request.
-  /// [type] how to match header value
-  /// [value] Value of header to match in request.
-  const HttpRouteMatchHeaderResponse({
-    required this.name,
-    this.type,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'type': ?type,
-      'value': ?value,
-    };
+    return <String, dynamic>{'name': name, 'type': ?type, 'value': ?value};
   }
 
-  factory HttpRouteMatchHeaderResponse.fromMap(Map<String, dynamic> map) {
-    return HttpRouteMatchHeaderResponse(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

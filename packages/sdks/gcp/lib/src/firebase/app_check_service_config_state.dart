@@ -3,14 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering AppCheckServiceConfig resources.
-class AppCheckServiceConfigState {
+class const AppCheckServiceConfigState({
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// The App Check enforcement mode for a service supported by App Check. Valid values are
   /// (Unset)
   /// Firebase App Check is not enforced for the service, nor are App Check metrics collected.
@@ -37,33 +38,22 @@ class AppCheckServiceConfigState {
   /// If your app has not launched yet, you should enable enforcement immediately, since there are no outdated
   /// clients in use.
   /// Possible values are: `UNENFORCED`, `ENFORCED`.
-  final pulumi.Input<String?>? enforcementMode;
+  final pulumi.Input<String?>? enforcementMode,
+
   /// The fully-qualified resource name of the service enforcement configuration.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The identifier of the service to configure enforcement. Currently, the following service IDs are supported:
   /// firebasestorage.googleapis.com (Cloud Storage for Firebase)
   /// firebasedatabase.googleapis.com (Firebase Realtime Database)
   /// firestore.googleapis.com (Cloud Firestore)
   /// identitytoolkit.googleapis.com (Authentication)
-  final pulumi.Input<String?>? serviceId;
-
-  /// Creates a new [AppCheckServiceConfigState].
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [enforcementMode] The App Check enforcement mode for a service supported by App Check. Valid values are
-  /// [name] The fully-qualified resource name of the service enforcement configuration.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [serviceId] The identifier of the service to configure enforcement. Currently, the following service IDs are supported:
-  const AppCheckServiceConfigState({
-    this.deletionPolicy,
-    this.enforcementMode,
-    this.name,
-    this.project,
-    this.serviceId,
-  });
-
+  final pulumi.Input<String?>? serviceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deletionPolicy': ?deletionPolicy,
@@ -74,13 +64,22 @@ class AppCheckServiceConfigState {
     };
   }
 
-  factory AppCheckServiceConfigState.fromMap(Map<String, dynamic> map) {
-    return AppCheckServiceConfigState(
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enforcementMode: (() { final guardedValue = map['enforcementMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serviceId: (() { final guardedValue = map['serviceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      enforcementMode: pulumi.decodeOptionalInput(
+        map['enforcementMode'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      serviceId: pulumi.decodeOptionalInput(
+        map['serviceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

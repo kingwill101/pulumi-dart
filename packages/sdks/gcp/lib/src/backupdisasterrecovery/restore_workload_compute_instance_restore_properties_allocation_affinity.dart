@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RestoreWorkloadComputeInstanceRestorePropertiesAllocationAffinity {
+class const RestoreWorkloadComputeInstanceRestorePropertiesAllocationAffinity({
   /// Possible values are: `TYPE_UNSPECIFIED`, `NO_RESERVATION`, `ANY_RESERVATION`, `SPECIFIC_RESERVATION`.
-  final pulumi.Input<String?>? consumeAllocationType;
-  /// (Optional)
-  final pulumi.Input<String?>? key;
-  /// (Optional)
-  final pulumi.Input<List<String>?>? values;
+  final pulumi.Input<String?>? consumeAllocationType,
 
-  /// Creates a new [RestoreWorkloadComputeInstanceRestorePropertiesAllocationAffinity].
-  /// [consumeAllocationType] Possible values are: `TYPE_UNSPECIFIED`, `NO_RESERVATION`, `ANY_RESERVATION`, `SPECIFIC_RESERVATION`.
-  /// [key] (Optional)
-  /// [values] (Optional)
-  const RestoreWorkloadComputeInstanceRestorePropertiesAllocationAffinity({
-    this.consumeAllocationType,
-    this.key,
-    this.values,
-  });
+  /// (Optional)
+  final pulumi.Input<String?>? key,
 
+  /// (Optional)
+  final pulumi.Input<List<String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'consumeAllocationType': ?consumeAllocationType,
@@ -28,11 +20,17 @@ class RestoreWorkloadComputeInstanceRestorePropertiesAllocationAffinity {
     };
   }
 
-  factory RestoreWorkloadComputeInstanceRestorePropertiesAllocationAffinity.fromMap(Map<String, dynamic> map) {
-    return RestoreWorkloadComputeInstanceRestorePropertiesAllocationAffinity(
-      consumeAllocationType: (() { final guardedValue = map['consumeAllocationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      consumeAllocationType: pulumi.decodeOptionalInput(
+        map['consumeAllocationType'],
+        pulumi.decodeString,
+      ),
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

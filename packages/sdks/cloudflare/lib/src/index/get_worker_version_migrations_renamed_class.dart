@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWorkerVersionMigrationsRenamedClass {
-  final pulumi.Input<String> from;
-  final pulumi.Input<String> to;
-
-  /// Creates a new [GetWorkerVersionMigrationsRenamedClass].
-  /// [from] Required.
-  /// [to] Required.
-  const GetWorkerVersionMigrationsRenamedClass({
-    required this.from,
-    required this.to,
-  });
-
+class const GetWorkerVersionMigrationsRenamedClass({
+  required final pulumi.Input<String> from,
+  required final pulumi.Input<String> to,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'from': from,
-      'to': to,
-    };
+    return <String, dynamic>{'from': from, 'to': to};
   }
 
-  factory GetWorkerVersionMigrationsRenamedClass.fromMap(Map<String, dynamic> map) {
-    return GetWorkerVersionMigrationsRenamedClass(
-      from: pulumi.Input.fromValue(map['from'] as String),
-      to: pulumi.Input.fromValue(map['to'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      from: pulumi.decodeInput(map['from'], pulumi.decodeString),
+      to: pulumi.decodeInput(map['to'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class Registry {
+class const Registry({
   /// The registry's address (e.g. "docker.io").
-  final pulumi.Input<String> address;
+  required final pulumi.Input<String> address,
+
   /// Password or token for the registry.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// Username for the registry.
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [Registry].
-  /// [address] The registry's address (e.g. "docker.io").
-  /// [password] Password or token for the registry.
-  /// [username] Username for the registry.
-  const Registry({
-    required this.address,
-    this.password,
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'address': address,
@@ -28,11 +20,17 @@ class Registry {
     };
   }
 
-  factory Registry.fromMap(Map<String, dynamic> map) {
-    return Registry(
-      address: pulumi.Input.fromValue(map['address'] as String),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeInput(map['address'], pulumi.decodeString),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

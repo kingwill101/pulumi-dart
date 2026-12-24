@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes how input data is compressed
-class Compression {
+class const Compression({
   /// Indicates the type of compression that the input uses. Required on PUT (CreateOrReplace) requests.
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [Compression].
-  /// [type] Indicates the type of compression that the input uses. Required on PUT (CreateOrReplace) requests.
-  const Compression({
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory Compression.fromMap(Map<String, dynamic> map) {
-    return Compression(
-      type: pulumi.Input.fromValue(map['type']),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], (value) => value));
   }
 }

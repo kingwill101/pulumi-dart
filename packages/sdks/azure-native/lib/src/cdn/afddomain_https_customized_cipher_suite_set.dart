@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Customized cipher suite set object that will be used for Https when cipherSuiteSetType is Customized.
-class AFDDomainHttpsCustomizedCipherSuiteSet {
+class const AFDDomainHttpsCustomizedCipherSuiteSet({
   /// Cipher suites for TLS 1.2. Required at least one in minimumTlsVersion TLS 1.2.
-  final pulumi.Input<List<dynamic>?>? cipherSuiteSetForTls12;
+  final pulumi.Input<List<dynamic>?>? cipherSuiteSetForTls12,
+
   /// Cipher suites for TLS 1.3. Required at least one in minimumTlsVersion TLS 1.2, TLS 1.3.
-  final pulumi.Input<List<dynamic>?>? cipherSuiteSetForTls13;
-
-  /// Creates a new [AFDDomainHttpsCustomizedCipherSuiteSet].
-  /// [cipherSuiteSetForTls12] Cipher suites for TLS 1.2. Required at least one in minimumTlsVersion TLS 1.2.
-  /// [cipherSuiteSetForTls13] Cipher suites for TLS 1.3. Required at least one in minimumTlsVersion TLS 1.2, TLS 1.3.
-  const AFDDomainHttpsCustomizedCipherSuiteSet({
-    this.cipherSuiteSetForTls12,
-    this.cipherSuiteSetForTls13,
-  });
-
+  final pulumi.Input<List<dynamic>?>? cipherSuiteSetForTls13,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cipherSuiteSetForTls12': ?cipherSuiteSetForTls12,
@@ -24,10 +17,16 @@ class AFDDomainHttpsCustomizedCipherSuiteSet {
     };
   }
 
-  factory AFDDomainHttpsCustomizedCipherSuiteSet.fromMap(Map<String, dynamic> map) {
-    return AFDDomainHttpsCustomizedCipherSuiteSet(
-      cipherSuiteSetForTls12: (() { final guardedValue = map['cipherSuiteSetForTls12']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
-      cipherSuiteSetForTls13: (() { final guardedValue = map['cipherSuiteSetForTls13']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cipherSuiteSetForTls12: pulumi.decodeOptionalInput(
+        map['cipherSuiteSetForTls12'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
+      cipherSuiteSetForTls13: pulumi.decodeOptionalInput(
+        map['cipherSuiteSetForTls13'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

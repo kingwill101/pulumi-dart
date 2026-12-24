@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTrainingPipeline.
 /// {@endtemplate}
 /// {@macro pulumi_aiplatform_v1_get_training_pipeline_args_doc}
-class GetTrainingPipelineArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> trainingPipelineId;
-
-  /// Creates a new [GetTrainingPipelineArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [trainingPipelineId] Required.
-  const GetTrainingPipelineArgs({
-    required this.location,
-    this.project,
-    required this.trainingPipelineId,
-  });
-
+class const GetTrainingPipelineArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> trainingPipelineId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetTrainingPipelineArgs {
     };
   }
 
-  factory GetTrainingPipelineArgs.fromMap(Map<String, dynamic> map) {
-    return GetTrainingPipelineArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      trainingPipelineId: pulumi.Input.fromValue(map['trainingPipelineId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      trainingPipelineId: pulumi.decodeInput(
+        map['trainingPipelineId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

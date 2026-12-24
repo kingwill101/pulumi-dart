@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum PropagateTags implements pulumi.PulumiEnum<String> {
+enum PropagateTags(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   sERVICE("SERVICE"),
   tASKDEFINITION("TASK_DEFINITION");
 
-  const PropagateTags(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PropagateTags fromValue(String value) {
-    for (final item in PropagateTags.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PropagateTags value: $value');
-  }
+  static PropagateTags fromValue(String value) => switch (value) {
+    "SERVICE" => .sERVICE,
+    "TASK_DEFINITION" => .tASKDEFINITION,
+    _ => throw ArgumentError('Unknown PropagateTags value: $value'),
+  };
 }

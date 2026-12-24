@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'data_cells_filter_args.dart';
 import 'data_cells_filter_state.dart';
 import 'data_cells_filter_table_data.dart';
@@ -785,6 +786,7 @@ import 'data_cells_filter_timeouts.dart';
 class DataCellsFilter extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Information about the data cells filter. See Table Data below for details.
   late final pulumi.Output<DataCellsFilterTableData> tableData;
   late final pulumi.Output<DataCellsFilterTimeouts?> timeouts;
@@ -798,14 +800,22 @@ class DataCellsFilter extends pulumi.CustomResource {
     DataCellsFilterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lakeformation/dataCellsFilter:DataCellsFilter',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:lakeformation/dataCellsFilter:DataCellsFilter',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
-    tableData = registerOutput<DataCellsFilterTableData>('tableData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataCellsFilterTableData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<DataCellsFilterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataCellsFilterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tableData = registerOutput<DataCellsFilterTableData>(
+      'tableData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataCellsFilterTableData.fromMap),
+    );
+    timeouts = registerOutput<DataCellsFilterTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataCellsFilterTimeouts.fromMap),
+    );
   }
 
   /// Gets an existing [DataCellsFilter] resource's state with the given [name] and [id].
@@ -827,14 +837,22 @@ class DataCellsFilter extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lakeformation/dataCellsFilter:DataCellsFilter',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:lakeformation/dataCellsFilter:DataCellsFilter',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
-    tableData = registerOutput<DataCellsFilterTableData>('tableData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataCellsFilterTableData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<DataCellsFilterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataCellsFilterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tableData = registerOutput<DataCellsFilterTableData>(
+      'tableData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataCellsFilterTableData.fromMap),
+    );
+    timeouts = registerOutput<DataCellsFilterTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataCellsFilterTimeouts.fromMap),
+    );
   }
 
   /// Creates a typed reference to an existing [DataCellsFilter] resource.
@@ -847,7 +865,15 @@ class DataCellsFilter extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     region = registerOutput<String>('region');
-    tableData = registerOutput<DataCellsFilterTableData>('tableData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataCellsFilterTableData.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    timeouts = registerOutput<DataCellsFilterTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DataCellsFilterTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tableData = registerOutput<DataCellsFilterTableData>(
+      'tableData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataCellsFilterTableData.fromMap),
+    );
+    timeouts = registerOutput<DataCellsFilterTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, DataCellsFilterTimeouts.fromMap),
+    );
   }
 }

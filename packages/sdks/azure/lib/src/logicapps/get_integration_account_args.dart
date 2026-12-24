@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIntegrationAccount.
 /// {@endtemplate}
 /// {@macro pulumi_logicapps_get_integration_account_get_integration_account_args_doc}
-class GetIntegrationAccountArgs {
+class const GetIntegrationAccountArgs({
   /// The name of this Logic App Integration Account.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Logic App Integration Account exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetIntegrationAccountArgs].
-  /// [name] The name of this Logic App Integration Account.
-  /// [resourceGroupName] The name of the Resource Group where the Logic App Integration Account exists.
-  const GetIntegrationAccountArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetIntegrationAccountArgs {
     };
   }
 
-  factory GetIntegrationAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetIntegrationAccountArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

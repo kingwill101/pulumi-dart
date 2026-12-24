@@ -1,49 +1,36 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_zero_trust_tunnel_cloudflared_virtual_network_filter.dart';
 
 /// Result data returned by getZeroTrustTunnelCloudflaredVirtualNetwork.
-class GetZeroTrustTunnelCloudflaredVirtualNetworkResult {
+class const GetZeroTrustTunnelCloudflaredVirtualNetworkResult({
   /// Cloudflare account ID
-  final String? accountId;
+  final String? accountId,
+
   /// Optional remark describing the virtual network.
-  final String? comment;
+  final String? comment,
+
   /// Timestamp of when the resource was created.
-  final String? createdAt;
+  final String? createdAt,
+
   /// Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
-  final String? deletedAt;
-  final GetZeroTrustTunnelCloudflaredVirtualNetworkFilter? filter;
+  final String? deletedAt,
+  final GetZeroTrustTunnelCloudflaredVirtualNetworkFilter? filter,
+
   /// UUID of the virtual network.
-  final String? id;
+  final String? id,
+
   /// If `true`, this virtual network is the default for the account.
-  final bool? isDefaultNetwork;
+  final bool? isDefaultNetwork,
+
   /// A user-friendly name for the virtual network.
-  final String? name;
+  final String? name,
+
   /// UUID of the virtual network.
-  final String? virtualNetworkId;
-
-  /// Creates a new [GetZeroTrustTunnelCloudflaredVirtualNetworkResult].
-  /// [accountId] Cloudflare account ID
-  /// [comment] Optional remark describing the virtual network.
-  /// [createdAt] Timestamp of when the resource was created.
-  /// [deletedAt] Timestamp of when the resource was deleted. If `null`, the resource has not been deleted.
-  /// [filter] Optional.
-  /// [id] UUID of the virtual network.
-  /// [isDefaultNetwork] If `true`, this virtual network is the default for the account.
-  /// [name] A user-friendly name for the virtual network.
-  /// [virtualNetworkId] UUID of the virtual network.
-  const GetZeroTrustTunnelCloudflaredVirtualNetworkResult({
-    this.accountId,
-    this.comment,
-    this.createdAt,
-    this.deletedAt,
-    this.filter,
-    this.id,
-    this.isDefaultNetwork,
-    this.name,
-    this.virtualNetworkId,
-  });
-
+  final String? virtualNetworkId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -58,17 +45,26 @@ class GetZeroTrustTunnelCloudflaredVirtualNetworkResult {
     };
   }
 
-  factory GetZeroTrustTunnelCloudflaredVirtualNetworkResult.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustTunnelCloudflaredVirtualNetworkResult(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      comment: (() { final guardedValue = map['comment']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deletedAt: (() { final guardedValue = map['deletedAt']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return GetZeroTrustTunnelCloudflaredVirtualNetworkFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isDefaultNetwork: (() { final guardedValue = map['isDefaultNetwork']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      virtualNetworkId: (() { final guardedValue = map['virtualNetworkId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptional(map['accountId'], pulumi.decodeString),
+      comment: pulumi.decodeOptional(map['comment'], pulumi.decodeString),
+      createdAt: pulumi.decodeOptional(map['createdAt'], pulumi.decodeString),
+      deletedAt: pulumi.decodeOptional(map['deletedAt'], pulumi.decodeString),
+      filter: pulumi.decodeNullableObject(
+        map['filter'],
+        GetZeroTrustTunnelCloudflaredVirtualNetworkFilter.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      isDefaultNetwork: pulumi.decodeOptional(
+        map['isDefaultNetwork'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      virtualNetworkId: pulumi.decodeOptional(
+        map['virtualNetworkId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Server information of the environment.
-class EnvironmentServer {
+class const EnvironmentServer({
   /// The location of the management portal
-  final pulumi.Input<List<String>?>? managementPortalUri;
+  final pulumi.Input<List<String>?>? managementPortalUri,
+
   /// Type of the server that represents the environment.
-  final pulumi.Input<dynamic>? type;
-
-  /// Creates a new [EnvironmentServer].
-  /// [managementPortalUri] The location of the management portal
-  /// [type] Type of the server that represents the environment.
-  const EnvironmentServer({
-    this.managementPortalUri,
-    this.type,
-  });
-
+  final pulumi.Input<dynamic>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managementPortalUri': ?managementPortalUri,
@@ -24,10 +17,13 @@ class EnvironmentServer {
     };
   }
 
-  factory EnvironmentServer.fromMap(Map<String, dynamic> map) {
-    return EnvironmentServer(
-      managementPortalUri: (() { final guardedValue = map['managementPortalUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managementPortalUri: pulumi.decodeOptionalInput(
+        map['managementPortalUri'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], (value) => value),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResponseHeadersPolicySecurityHeadersConfigReferrerPolicy {
+class const ResponseHeadersPolicySecurityHeadersConfigReferrerPolicy({
   /// Whether CloudFront overrides the `Referrer-Policy` HTTP response header received from the origin with the one specified in this response headers policy.
-  final pulumi.Input<bool> override;
+  required final pulumi.Input<bool> override,
+
   /// The value of the `Referrer-Policy` HTTP response header. Valid Values: `no-referrer` | `no-referrer-when-downgrade` | `origin` | `origin-when-cross-origin` | `same-origin` | `strict-origin` | `strict-origin-when-cross-origin` | `unsafe-url`
-  final pulumi.Input<String> referrerPolicy;
-
-  /// Creates a new [ResponseHeadersPolicySecurityHeadersConfigReferrerPolicy].
-  /// [override] Whether CloudFront overrides the `Referrer-Policy` HTTP response header received from the origin with the one specified in this response headers policy.
-  /// [referrerPolicy] The value of the `Referrer-Policy` HTTP response header. Valid Values: `no-referrer` | `no-referrer-when-downgrade` | `origin` | `origin-when-cross-origin` | `same-origin` | `strict-origin` | `strict-origin-when-cross-origin` | `unsafe-url`
-  const ResponseHeadersPolicySecurityHeadersConfigReferrerPolicy({
-    required this.override,
-    required this.referrerPolicy,
-  });
-
+  required final pulumi.Input<String> referrerPolicy,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'override': override,
@@ -23,10 +16,13 @@ class ResponseHeadersPolicySecurityHeadersConfigReferrerPolicy {
     };
   }
 
-  factory ResponseHeadersPolicySecurityHeadersConfigReferrerPolicy.fromMap(Map<String, dynamic> map) {
-    return ResponseHeadersPolicySecurityHeadersConfigReferrerPolicy(
-      override: pulumi.Input.fromValue(map['override'] as bool),
-      referrerPolicy: pulumi.Input.fromValue(map['referrerPolicy'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      override: pulumi.decodeInput(map['override'], pulumi.decodeBool),
+      referrerPolicy: pulumi.decodeInput(
+        map['referrerPolicy'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

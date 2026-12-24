@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Billing settings class.
-class BillingSettings {
+class const BillingSettings({
   /// Gets or sets the licensing program.
-  final pulumi.Input<dynamic>? licensingProgram;
+  final pulumi.Input<dynamic>? licensingProgram,
+
   /// Gets or sets the subscription ID for licensing program selected.
-  final pulumi.Input<String?>? subscriptionId;
-
-  /// Creates a new [BillingSettings].
-  /// [licensingProgram] Gets or sets the licensing program.
-  /// [subscriptionId] Gets or sets the subscription ID for licensing program selected.
-  const BillingSettings({
-    this.licensingProgram,
-    this.subscriptionId,
-  });
-
+  final pulumi.Input<String?>? subscriptionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'licensingProgram': ?licensingProgram,
@@ -24,10 +17,16 @@ class BillingSettings {
     };
   }
 
-  factory BillingSettings.fromMap(Map<String, dynamic> map) {
-    return BillingSettings(
-      licensingProgram: (() { final guardedValue = map['licensingProgram']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      licensingProgram: pulumi.decodeOptionalInput(
+        map['licensingProgram'],
+        (value) => value,
+      ),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

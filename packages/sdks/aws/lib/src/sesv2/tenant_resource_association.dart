@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'tenant_resource_association_args.dart';
 import 'tenant_resource_association_state.dart';
 
@@ -129,8 +130,10 @@ import 'tenant_resource_association_state.dart';
 class TenantResourceAssociation extends pulumi.CustomResource {
   /// AWS region for SESv2 operations. If not specified, the default provider region is used.
   late final pulumi.Output<String> region;
+
   /// ARN of the SES resource to associate with the tenant.
   late final pulumi.Output<String> resourceArn;
+
   /// Name of SES Tenant.
   ///
   /// The following arguments are optional:
@@ -145,11 +148,11 @@ class TenantResourceAssociation extends pulumi.CustomResource {
     TenantResourceAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/tenantResourceAssociation:TenantResourceAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sesv2/tenantResourceAssociation:TenantResourceAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
     tenantName = registerOutput<String>('tenantName');
@@ -174,11 +177,11 @@ class TenantResourceAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sesv2/tenantResourceAssociation:TenantResourceAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sesv2/tenantResourceAssociation:TenantResourceAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
     resourceArn = registerOutput<String>('resourceArn');
     tenantName = registerOutput<String>('tenantName');

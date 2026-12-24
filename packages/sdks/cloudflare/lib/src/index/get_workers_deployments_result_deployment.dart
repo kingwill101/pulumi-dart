@@ -1,68 +1,90 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_workers_deployments_result_deployment_annotations.dart';
 import 'get_workers_deployments_result_deployment_code_update_strategy.dart';
 import 'get_workers_deployments_result_deployment_version.dart';
 
-class GetWorkersDeploymentsResultDeployment {
+class const GetWorkersDeploymentsResultDeployment({
   /// Metadata attached to the deployment.
-  final pulumi.Input<GetWorkersDeploymentsResultDeploymentAnnotations> annotations;
-  final pulumi.Input<String> authorEmail;
+  required final pulumi.Input<GetWorkersDeploymentsResultDeploymentAnnotations>
+  annotations,
+  required final pulumi.Input<String> authorEmail,
+
   /// Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies.
-  final pulumi.Input<GetWorkersDeploymentsResultDeploymentCodeUpdateStrategy> codeUpdateStrategy;
-  final pulumi.Input<String> createdOn;
-  final pulumi.Input<String> id;
-  final pulumi.Input<String> source;
+  required final pulumi.Input<
+    GetWorkersDeploymentsResultDeploymentCodeUpdateStrategy
+  >
+  codeUpdateStrategy,
+  required final pulumi.Input<String> createdOn,
+  required final pulumi.Input<String> id,
+  required final pulumi.Input<String> source,
+
   /// Strategy for routing traffic across the listed versions. `percentage` splits traffic according to each version's `percentage`.
   /// Available values: "percentage".
-  final pulumi.Input<String> strategy;
+  required final pulumi.Input<String> strategy,
+
   /// Worker versions included in this deployment. Each object must contain a `versionId` UUID and a `percentage`; percentages across all objects must total 100. In the `cf` CLI, pass the entire array as one JSON value to `--versions`, either inline, for example `--versions '[{"versionId":"023e105f-2a42-4f8b-a1c1-73f6a2a30c0f","percentage":100}]'`, or from a JSON file with `--versions @versions.json`.
-  final pulumi.Input<List<GetWorkersDeploymentsResultDeploymentVersion>> versions;
-
-  /// Creates a new [GetWorkersDeploymentsResultDeployment].
-  /// [annotations] Metadata attached to the deployment.
-  /// [authorEmail] Required.
-  /// [codeUpdateStrategy] Choose whether to apply Durable Object code updates immediately or defer them. When omitted, the default strategy applies.
-  /// [createdOn] Required.
-  /// [id] Required.
-  /// [source] Required.
-  /// [strategy] Strategy for routing traffic across the listed versions. `percentage` splits traffic according to each version's `percentage`.
-  /// [versions] Worker versions included in this deployment. Each object must contain a `versionId` UUID and a `percentage`; percentages across all objects must total 100. In the `cf` CLI, pass the entire array as one JSON value to `--versions`, either inline, for example `--versions '[{"versionId":"023e105f-2a42-4f8b-a1c1-73f6a2a30c0f","percentage":100}]'`, or from a JSON file with `--versions @versions.json`.
-  const GetWorkersDeploymentsResultDeployment({
-    required this.annotations,
-    required this.authorEmail,
-    required this.codeUpdateStrategy,
-    required this.createdOn,
-    required this.id,
-    required this.source,
-    required this.strategy,
-    required this.versions,
-  });
-
+  required final pulumi.Input<
+    List<GetWorkersDeploymentsResultDeploymentVersion>
+  >
+  versions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'annotations': pulumi.Input.mapInputValue<GetWorkersDeploymentsResultDeploymentAnnotations, Map<String, dynamic>>(annotations, (value) => value.toMap()),
+      'annotations':
+          pulumi.Input.mapInputValue<
+            GetWorkersDeploymentsResultDeploymentAnnotations,
+            Map<String, dynamic>
+          >(annotations, (value) => value.toMap()),
       'authorEmail': authorEmail,
-      'codeUpdateStrategy': pulumi.Input.mapInputValue<GetWorkersDeploymentsResultDeploymentCodeUpdateStrategy, Map<String, dynamic>>(codeUpdateStrategy, (value) => value.toMap()),
+      'codeUpdateStrategy':
+          pulumi.Input.mapInputValue<
+            GetWorkersDeploymentsResultDeploymentCodeUpdateStrategy,
+            Map<String, dynamic>
+          >(codeUpdateStrategy, (value) => value.toMap()),
       'createdOn': createdOn,
       'id': id,
       'source': source,
       'strategy': strategy,
-      'versions': pulumi.Input.mapInputValue<List<GetWorkersDeploymentsResultDeploymentVersion>, List<Map<String, dynamic>>>(versions, (value) => pulumi.Input.encodeList<GetWorkersDeploymentsResultDeploymentVersion, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'versions':
+          pulumi.Input.mapInputValue<
+            List<GetWorkersDeploymentsResultDeploymentVersion>,
+            List<Map<String, dynamic>>
+          >(
+            versions,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetWorkersDeploymentsResultDeploymentVersion,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory GetWorkersDeploymentsResultDeployment.fromMap(Map<String, dynamic> map) {
-    return GetWorkersDeploymentsResultDeployment(
-      annotations: pulumi.Input.fromValue(GetWorkersDeploymentsResultDeploymentAnnotations.fromMap((map['annotations']! as Map).cast<String, dynamic>())),
-      authorEmail: pulumi.Input.fromValue(map['authorEmail'] as String),
-      codeUpdateStrategy: pulumi.Input.fromValue(GetWorkersDeploymentsResultDeploymentCodeUpdateStrategy.fromMap((map['codeUpdateStrategy']! as Map).cast<String, dynamic>())),
-      createdOn: pulumi.Input.fromValue(map['createdOn'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      source: pulumi.Input.fromValue(map['source'] as String),
-      strategy: pulumi.Input.fromValue(map['strategy'] as String),
-      versions: pulumi.Input.fromValue(pulumi.Input.decodeList<GetWorkersDeploymentsResultDeploymentVersion>(map['versions']!, (value) => GetWorkersDeploymentsResultDeploymentVersion.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      annotations: pulumi.decodeObjectInput(
+        map['annotations'],
+        GetWorkersDeploymentsResultDeploymentAnnotations.fromMap,
+      ),
+      authorEmail: pulumi.decodeInput(map['authorEmail'], pulumi.decodeString),
+      codeUpdateStrategy: pulumi.decodeObjectInput(
+        map['codeUpdateStrategy'],
+        GetWorkersDeploymentsResultDeploymentCodeUpdateStrategy.fromMap,
+      ),
+      createdOn: pulumi.decodeInput(map['createdOn'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      source: pulumi.decodeInput(map['source'], pulumi.decodeString),
+      strategy: pulumi.decodeInput(map['strategy'], pulumi.decodeString),
+      versions: pulumi.decodeInput(
+        map['versions'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetWorkersDeploymentsResultDeploymentVersion.fromMap,
+        ),
+      ),
     );
   }
 }

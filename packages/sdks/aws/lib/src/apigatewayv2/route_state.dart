@@ -1,67 +1,50 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'route_request_parameter.dart';
 
 /// Input properties used for looking up and filtering Route resources.
-class RouteState {
+class const RouteState({
   /// API identifier.
-  final pulumi.Input<String?>? apiId;
+  final pulumi.Input<String?>? apiId,
+
   /// Whether an API key is required for the route. Defaults to `false`. Supported only for WebSocket APIs.
-  final pulumi.Input<bool?>? apiKeyRequired;
+  final pulumi.Input<bool?>? apiKeyRequired,
+
   /// Authorization scopes supported by this route. The scopes are used with a JWT authorizer to authorize the method invocation.
-  final pulumi.Input<List<String>?>? authorizationScopes;
+  final pulumi.Input<List<String>?>? authorizationScopes,
+
   /// Authorization type for the route. For WebSocket APIs, valid values are `NONE` for open access, `AWS_IAM` for using AWS IAM permissions, and `CUSTOM` for using a Lambda authorizer. For HTTP APIs, valid values are `NONE` for open access, `JWT` for using JSON Web Tokens, `AWS_IAM` for using AWS IAM permissions, and `CUSTOM` for using a Lambda authorizer. Defaults to `NONE`.
-  final pulumi.Input<String?>? authorizationType;
+  final pulumi.Input<String?>? authorizationType,
+
   /// Identifier of the `aws.apigatewayv2.Authorizer` resource to be associated with this route.
-  final pulumi.Input<String?>? authorizerId;
+  final pulumi.Input<String?>? authorizerId,
+
   /// [Model selection expression](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-selection-expressions.html#apigateway-websocket-api-model-selection-expressions) for the route. Supported only for WebSocket APIs.
-  final pulumi.Input<String?>? modelSelectionExpression;
+  final pulumi.Input<String?>? modelSelectionExpression,
+
   /// Operation name for the route. Must be between 1 and 64 characters in length.
-  final pulumi.Input<String?>? operationName;
+  final pulumi.Input<String?>? operationName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Request models for the route. Supported only for WebSocket APIs.
-  final pulumi.Input<Map<String, String>?>? requestModels;
+  final pulumi.Input<Map<String, String>?>? requestModels,
+
   /// Request parameters for the route. Supported only for WebSocket APIs. See `requestParameter` Block below.
-  final pulumi.Input<List<RouteRequestParameter>?>? requestParameters;
+  final pulumi.Input<List<RouteRequestParameter>?>? requestParameters,
+
   /// Route key for the route. For HTTP APIs, the route key can be either `$default`, or a combination of an HTTP method and resource path, for example, `GET /pets`.
-  final pulumi.Input<String?>? routeKey;
+  final pulumi.Input<String?>? routeKey,
+
   /// [Route response selection expression](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-selection-expressions.html#apigateway-websocket-api-route-response-selection-expressions) for the route. Supported only for WebSocket APIs.
-  final pulumi.Input<String?>? routeResponseSelectionExpression;
+  final pulumi.Input<String?>? routeResponseSelectionExpression,
+
   /// Target for the route, of the form `integrations/`*`IntegrationID`*, where *`IntegrationID`* is the identifier of an `aws.apigatewayv2.Integration` resource.
-  final pulumi.Input<String?>? target;
-
-  /// Creates a new [RouteState].
-  /// [apiId] API identifier.
-  /// [apiKeyRequired] Whether an API key is required for the route. Defaults to `false`. Supported only for WebSocket APIs.
-  /// [authorizationScopes] Authorization scopes supported by this route. The scopes are used with a JWT authorizer to authorize the method invocation.
-  /// [authorizationType] Authorization type for the route. For WebSocket APIs, valid values are `NONE` for open access, `AWS_IAM` for using AWS IAM permissions, and `CUSTOM` for using a Lambda authorizer. For HTTP APIs, valid values are `NONE` for open access, `JWT` for using JSON Web Tokens, `AWS_IAM` for using AWS IAM permissions, and `CUSTOM` for using a Lambda authorizer. Defaults to `NONE`.
-  /// [authorizerId] Identifier of the `aws.apigatewayv2.Authorizer` resource to be associated with this route.
-  /// [modelSelectionExpression] [Model selection expression](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-selection-expressions.html#apigateway-websocket-api-model-selection-expressions) for the route. Supported only for WebSocket APIs.
-  /// [operationName] Operation name for the route. Must be between 1 and 64 characters in length.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [requestModels] Request models for the route. Supported only for WebSocket APIs.
-  /// [requestParameters] Request parameters for the route. Supported only for WebSocket APIs. See `requestParameter` Block below.
-  /// [routeKey] Route key for the route. For HTTP APIs, the route key can be either `$default`, or a combination of an HTTP method and resource path, for example, `GET /pets`.
-  /// [routeResponseSelectionExpression] [Route response selection expression](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-selection-expressions.html#apigateway-websocket-api-route-response-selection-expressions) for the route. Supported only for WebSocket APIs.
-  /// [target] Target for the route, of the form `integrations/`*`IntegrationID`*, where *`IntegrationID`* is the identifier of an `aws.apigatewayv2.Integration` resource.
-  const RouteState({
-    this.apiId,
-    this.apiKeyRequired,
-    this.authorizationScopes,
-    this.authorizationType,
-    this.authorizerId,
-    this.modelSelectionExpression,
-    this.operationName,
-    this.region,
-    this.requestModels,
-    this.requestParameters,
-    this.routeKey,
-    this.routeResponseSelectionExpression,
-    this.target,
-  });
-
+  final pulumi.Input<String?>? target,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiId': ?apiId,
@@ -73,28 +56,70 @@ class RouteState {
       'operationName': ?operationName,
       'region': ?region,
       'requestModels': ?requestModels,
-      'requestParameters': ?pulumi.Input.mapOptionalInputValue<List<RouteRequestParameter>, List<Map<String, dynamic>>>(requestParameters, (value) => pulumi.Input.encodeList<RouteRequestParameter, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'requestParameters':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<RouteRequestParameter>,
+            List<Map<String, dynamic>>
+          >(
+            requestParameters,
+            (value) =>
+                pulumi.Input.encodeList<
+                  RouteRequestParameter,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'routeKey': ?routeKey,
       'routeResponseSelectionExpression': ?routeResponseSelectionExpression,
       'target': ?target,
     };
   }
 
-  factory RouteState.fromMap(Map<String, dynamic> map) {
-    return RouteState(
-      apiId: (() { final guardedValue = map['apiId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      apiKeyRequired: (() { final guardedValue = map['apiKeyRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      authorizationScopes: (() { final guardedValue = map['authorizationScopes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      authorizationType: (() { final guardedValue = map['authorizationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authorizerId: (() { final guardedValue = map['authorizerId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      modelSelectionExpression: (() { final guardedValue = map['modelSelectionExpression']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operationName: (() { final guardedValue = map['operationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      requestModels: (() { final guardedValue = map['requestModels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      requestParameters: (() { final guardedValue = map['requestParameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<RouteRequestParameter>(guardedValue, (value) => RouteRequestParameter.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      routeKey: (() { final guardedValue = map['routeKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routeResponseSelectionExpression: (() { final guardedValue = map['routeResponseSelectionExpression']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      target: (() { final guardedValue = map['target']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeOptionalInput(map['apiId'], pulumi.decodeString),
+      apiKeyRequired: pulumi.decodeOptionalInput(
+        map['apiKeyRequired'],
+        pulumi.decodeBool,
+      ),
+      authorizationScopes: pulumi.decodeOptionalInput(
+        map['authorizationScopes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      authorizationType: pulumi.decodeOptionalInput(
+        map['authorizationType'],
+        pulumi.decodeString,
+      ),
+      authorizerId: pulumi.decodeOptionalInput(
+        map['authorizerId'],
+        pulumi.decodeString,
+      ),
+      modelSelectionExpression: pulumi.decodeOptionalInput(
+        map['modelSelectionExpression'],
+        pulumi.decodeString,
+      ),
+      operationName: pulumi.decodeOptionalInput(
+        map['operationName'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      requestModels: pulumi.decodeOptionalInput(
+        map['requestModels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      requestParameters: pulumi.decodeOptionalInput(
+        map['requestParameters'],
+        (value) =>
+            pulumi.decodeObjectList(value, RouteRequestParameter.fromMap),
+      ),
+      routeKey: pulumi.decodeOptionalInput(
+        map['routeKey'],
+        pulumi.decodeString,
+      ),
+      routeResponseSelectionExpression: pulumi.decodeOptionalInput(
+        map['routeResponseSelectionExpression'],
+        pulumi.decodeString,
+      ),
+      target: pulumi.decodeOptionalInput(map['target'], pulumi.decodeString),
     );
   }
 }

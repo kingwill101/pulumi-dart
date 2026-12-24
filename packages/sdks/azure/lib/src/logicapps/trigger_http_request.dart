@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'trigger_http_request_args.dart';
 import 'trigger_http_request_state.dart';
 
@@ -283,18 +284,23 @@ import 'trigger_http_request_state.dart';
 class TriggerHttpRequest extends pulumi.CustomResource {
   /// The URL of the Trigger within the Logic App Workflow. For use with certain resources like monitorActionGroup and security_center_automation.
   late final pulumi.Output<String> callbackUrl;
+
   /// Specifies the ID of the Logic App Workflow. Changing this forces a new resource to be created.
   late final pulumi.Output<String> logicAppId;
+
   /// Specifies the HTTP Method which the request be using. Possible values include `DELETE`, `GET`, `PATCH`, `POST` or `PUT`.
   late final pulumi.Output<String?> method;
+
   /// Specifies the name of the HTTP Request Trigger to be created within the Logic App Workflow. Changing this forces a new resource to be created.
   ///
   /// &gt; **NOTE:** This name must be unique across all Triggers within the Logic App Workflow.
   late final pulumi.Output<String> name;
+
   /// Specifies the Relative Path used for this Request.
   ///
   /// &gt; **NOTE:** When `relativePath` is set a `method` must also be set.
   late final pulumi.Output<String?> relativePath;
+
   /// A JSON Blob defining the Schema of the incoming request. This needs to be valid JSON.
   late final pulumi.Output<String> schema;
 
@@ -307,11 +313,11 @@ class TriggerHttpRequest extends pulumi.CustomResource {
     TriggerHttpRequestArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:logicapps/triggerHttpRequest:TriggerHttpRequest',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:logicapps/triggerHttpRequest:TriggerHttpRequest',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     callbackUrl = registerOutput<String>('callbackUrl');
     logicAppId = registerOutput<String>('logicAppId');
     method = registerOutput<String?>('method');
@@ -339,11 +345,11 @@ class TriggerHttpRequest extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:logicapps/triggerHttpRequest:TriggerHttpRequest',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:logicapps/triggerHttpRequest:TriggerHttpRequest',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     callbackUrl = registerOutput<String>('callbackUrl');
     logicAppId = registerOutput<String>('logicAppId');
     method = registerOutput<String?>('method');
@@ -364,7 +370,7 @@ class TriggerHttpRequest extends pulumi.CustomResource {
     callbackUrl = registerOutput<String>('callbackUrl');
     logicAppId = registerOutput<String>('logicAppId');
     method = registerOutput<String?>('method');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     relativePath = registerOutput<String?>('relativePath');
     schema = registerOutput<String>('schema');
   }

@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Artifact policy configuration for the repository contents.
-class UpstreamPolicy {
+class const UpstreamPolicy({
   /// The user-provided ID of the upstream policy.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Entries with a greater priority value take precedence in the pull order.
-  final pulumi.Input<int?>? priority;
+  final pulumi.Input<int?>? priority,
+
   /// A reference to the repository resource, for example: `projects/p1/locations/us-central1/repositories/repo1`.
-  final pulumi.Input<String?>? repository;
-
-  /// Creates a new [UpstreamPolicy].
-  /// [id] The user-provided ID of the upstream policy.
-  /// [priority] Entries with a greater priority value take precedence in the pull order.
-  /// [repository] A reference to the repository resource, for example: `projects/p1/locations/us-central1/repositories/repo1`.
-  const UpstreamPolicy({
-    this.id,
-    this.priority,
-    this.repository,
-  });
-
+  final pulumi.Input<String?>? repository,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -29,11 +21,14 @@ class UpstreamPolicy {
     };
   }
 
-  factory UpstreamPolicy.fromMap(Map<String, dynamic> map) {
-    return UpstreamPolicy(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      priority: (() { final guardedValue = map['priority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      repository: (() { final guardedValue = map['repository']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      priority: pulumi.decodeOptionalInput(map['priority'], pulumi.decodeInt),
+      repository: pulumi.decodeOptionalInput(
+        map['repository'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

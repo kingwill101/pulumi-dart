@@ -5,8 +5,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class DeploymentResourceConfiguration {
   /// Optional number of instances or nodes used by the compute target.
   final pulumi.Input<int?>? instanceCount;
+
   /// Optional type of VM used as supported by the compute target.
   final pulumi.Input<String?>? instanceType;
+
   /// Additional properties bag.
   final pulumi.Input<Map<String, dynamic>?>? properties;
 
@@ -14,11 +16,8 @@ class DeploymentResourceConfiguration {
   /// [instanceCount] Optional number of instances or nodes used by the compute target.
   /// [instanceType] Optional type of VM used as supported by the compute target.
   /// [properties] Additional properties bag.
-  DeploymentResourceConfiguration({
-    pulumi.Input<int?>? instanceCount,
-    this.instanceType,
-    this.properties,
-  }) : instanceCount = instanceCount ?? pulumi.Input.fromValue(1);
+  new({pulumi.Input<int?>? instanceCount, this.instanceType, this.properties})
+    : instanceCount = instanceCount ?? pulumi.Input.fromValue(1);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -28,11 +27,20 @@ class DeploymentResourceConfiguration {
     };
   }
 
-  factory DeploymentResourceConfiguration.fromMap(Map<String, dynamic> map) {
-    return DeploymentResourceConfiguration(
-      instanceCount: (() { final guardedValue = map['instanceCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      instanceType: (() { final guardedValue = map['instanceType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instanceCount: pulumi.decodeOptionalInput(
+        map['instanceCount'],
+        pulumi.decodeInt,
+      ),
+      instanceType: pulumi.decodeOptionalInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
     );
   }
 }

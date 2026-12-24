@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'snippet_rules_args.dart';
 import 'snippet_rules_rule.dart';
 import 'snippet_rules_state.dart';
@@ -171,6 +172,7 @@ import 'snippet_rules_state.dart';
 class SnippetRules extends pulumi.CustomResource {
   /// Lists snippet rules.
   late final pulumi.Output<List<SnippetRulesRule>> rules;
+
   /// Use this field to specify the unique ID of the zone.
   late final pulumi.Output<String> zoneId;
 
@@ -183,12 +185,18 @@ class SnippetRules extends pulumi.CustomResource {
     SnippetRulesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/snippetRules:SnippetRules',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    rules = registerOutput<List<SnippetRulesRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SnippetRulesRule>(guardedValue, (value) => SnippetRulesRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/snippetRules:SnippetRules',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    rules = registerOutput<List<SnippetRulesRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SnippetRulesRule.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -211,12 +219,18 @@ class SnippetRules extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/snippetRules:SnippetRules',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    rules = registerOutput<List<SnippetRulesRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SnippetRulesRule>(guardedValue, (value) => SnippetRulesRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/snippetRules:SnippetRules',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    rules = registerOutput<List<SnippetRulesRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SnippetRulesRule.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -229,7 +243,13 @@ class SnippetRules extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    rules = registerOutput<List<SnippetRulesRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SnippetRulesRule>(guardedValue, (value) => SnippetRulesRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<SnippetRulesRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SnippetRulesRule.fromMap),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

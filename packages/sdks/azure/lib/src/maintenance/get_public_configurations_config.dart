@@ -2,44 +2,31 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPublicConfigurationsConfig {
+class const GetPublicConfigurationsConfig({
   /// A description of the Public Maintenance Configuration.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The duration of the Public Maintenance Configuration window.
-  final pulumi.Input<String> duration;
+  required final pulumi.Input<String> duration,
+
   /// The id of the Public Maintenance Configuration.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The Azure location to filter the list of Public Maintenance Configurations against.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The scope of the Public Maintenance Configuration.
-  final pulumi.Input<String> maintenanceScope;
+  required final pulumi.Input<String> maintenanceScope,
+
   /// The name of the Public Maintenance Configuration.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The recurring window to filter the list of Public Maintenance Configurations against. Possible values are `Monday-Thursday` and `Friday-Sunday`
-  final pulumi.Input<String> recurEvery;
+  required final pulumi.Input<String> recurEvery,
+
   /// The time zone for the maintenance window.
-  final pulumi.Input<String> timeZone;
-
-  /// Creates a new [GetPublicConfigurationsConfig].
-  /// [description] A description of the Public Maintenance Configuration.
-  /// [duration] The duration of the Public Maintenance Configuration window.
-  /// [id] The id of the Public Maintenance Configuration.
-  /// [location] The Azure location to filter the list of Public Maintenance Configurations against.
-  /// [maintenanceScope] The scope of the Public Maintenance Configuration.
-  /// [name] The name of the Public Maintenance Configuration.
-  /// [recurEvery] The recurring window to filter the list of Public Maintenance Configurations against. Possible values are `Monday-Thursday` and `Friday-Sunday`
-  /// [timeZone] The time zone for the maintenance window.
-  const GetPublicConfigurationsConfig({
-    required this.description,
-    required this.duration,
-    required this.id,
-    required this.location,
-    required this.maintenanceScope,
-    required this.name,
-    required this.recurEvery,
-    required this.timeZone,
-  });
-
+  required final pulumi.Input<String> timeZone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -53,16 +40,19 @@ class GetPublicConfigurationsConfig {
     };
   }
 
-  factory GetPublicConfigurationsConfig.fromMap(Map<String, dynamic> map) {
-    return GetPublicConfigurationsConfig(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      duration: pulumi.Input.fromValue(map['duration'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      maintenanceScope: pulumi.Input.fromValue(map['maintenanceScope'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      recurEvery: pulumi.Input.fromValue(map['recurEvery'] as String),
-      timeZone: pulumi.Input.fromValue(map['timeZone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      duration: pulumi.decodeInput(map['duration'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      maintenanceScope: pulumi.decodeInput(
+        map['maintenanceScope'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      recurEvery: pulumi.decodeInput(map['recurEvery'], pulumi.decodeString),
+      timeZone: pulumi.decodeInput(map['timeZone'], pulumi.decodeString),
     );
   }
 }

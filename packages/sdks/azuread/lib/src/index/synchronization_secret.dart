@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'synchronization_secret_args.dart';
 import 'synchronization_secret_credential.dart';
 import 'synchronization_secret_state.dart';
@@ -288,6 +289,7 @@ import 'synchronization_secret_state.dart';
 class SynchronizationSecret extends pulumi.CustomResource {
   /// One or more `credential` blocks as documented below.
   late final pulumi.Output<List<SynchronizationSecretCredential>?> credentials;
+
   /// The ID of the service principal for which this synchronization secrets should be stored. Changing this field forces a new resource to be created.
   late final pulumi.Output<String> servicePrincipalId;
 
@@ -300,12 +302,21 @@ class SynchronizationSecret extends pulumi.CustomResource {
     SynchronizationSecretArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/synchronizationSecret:SynchronizationSecret',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
-        ) {
-    credentials = registerOutput<List<SynchronizationSecretCredential>?>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SynchronizationSecretCredential>(guardedValue, (value) => SynchronizationSecretCredential.fromMap((value as Map).cast<String, dynamic>())); });
+         'azuread:index/synchronizationSecret:SynchronizationSecret',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.11.4').merge(options),
+       ) {
+    credentials = registerOutput<List<SynchronizationSecretCredential>?>(
+      'credentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SynchronizationSecretCredential.fromMap,
+        ),
+      ),
+    );
     servicePrincipalId = registerOutput<String>('servicePrincipalId');
   }
 
@@ -328,12 +339,21 @@ class SynchronizationSecret extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azuread:index/synchronizationSecret:SynchronizationSecret',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    credentials = registerOutput<List<SynchronizationSecretCredential>?>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SynchronizationSecretCredential>(guardedValue, (value) => SynchronizationSecretCredential.fromMap((value as Map).cast<String, dynamic>())); });
+         'azuread:index/synchronizationSecret:SynchronizationSecret',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    credentials = registerOutput<List<SynchronizationSecretCredential>?>(
+      'credentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SynchronizationSecretCredential.fromMap,
+        ),
+      ),
+    );
     servicePrincipalId = registerOutput<String>('servicePrincipalId');
   }
 
@@ -346,7 +366,16 @@ class SynchronizationSecret extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    credentials = registerOutput<List<SynchronizationSecretCredential>?>('credentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SynchronizationSecretCredential>(guardedValue, (value) => SynchronizationSecretCredential.fromMap((value as Map).cast<String, dynamic>())); });
+    credentials = registerOutput<List<SynchronizationSecretCredential>?>(
+      'credentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SynchronizationSecretCredential.fromMap,
+        ),
+      ),
+    );
     servicePrincipalId = registerOutput<String>('servicePrincipalId');
   }
 }

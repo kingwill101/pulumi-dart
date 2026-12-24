@@ -1,27 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connector_log_delivery_worker_log_delivery.dart';
 
-class ConnectorLogDelivery {
+class const ConnectorLogDelivery({
   /// Workers can send worker logs to different destination types. This configuration specifies the details of these destinations. See `workerLogDelivery` Block for details.
-  final pulumi.Input<ConnectorLogDeliveryWorkerLogDelivery> workerLogDelivery;
-
-  /// Creates a new [ConnectorLogDelivery].
-  /// [workerLogDelivery] Workers can send worker logs to different destination types. This configuration specifies the details of these destinations. See `workerLogDelivery` Block for details.
-  const ConnectorLogDelivery({
-    required this.workerLogDelivery,
-  });
-
+  required final pulumi.Input<ConnectorLogDeliveryWorkerLogDelivery>
+  workerLogDelivery,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'workerLogDelivery': pulumi.Input.mapInputValue<ConnectorLogDeliveryWorkerLogDelivery, Map<String, dynamic>>(workerLogDelivery, (value) => value.toMap()),
+      'workerLogDelivery':
+          pulumi.Input.mapInputValue<
+            ConnectorLogDeliveryWorkerLogDelivery,
+            Map<String, dynamic>
+          >(workerLogDelivery, (value) => value.toMap()),
     };
   }
 
-  factory ConnectorLogDelivery.fromMap(Map<String, dynamic> map) {
-    return ConnectorLogDelivery(
-      workerLogDelivery: pulumi.Input.fromValue(ConnectorLogDeliveryWorkerLogDelivery.fromMap((map['workerLogDelivery']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      workerLogDelivery: pulumi.decodeObjectInput(
+        map['workerLogDelivery'],
+        ConnectorLogDeliveryWorkerLogDelivery.fromMap,
+      ),
     );
   }
 }

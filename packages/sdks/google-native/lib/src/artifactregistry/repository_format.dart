@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. The format of packages that are stored in the repository.
-enum RepositoryFormat implements pulumi.PulumiEnum<String> {
+enum RepositoryFormat(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   formatUnspecified("FORMAT_UNSPECIFIED"),
   docker("DOCKER"),
   maven("MAVEN"),
@@ -13,16 +14,17 @@ enum RepositoryFormat implements pulumi.PulumiEnum<String> {
   kfp("KFP"),
   go("GO");
 
-  const RepositoryFormat(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RepositoryFormat fromValue(String value) {
-    for (final item in RepositoryFormat.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RepositoryFormat value: $value');
-  }
+  static RepositoryFormat fromValue(String value) => switch (value) {
+    "FORMAT_UNSPECIFIED" => .formatUnspecified,
+    "DOCKER" => .docker,
+    "MAVEN" => .maven,
+    "NPM" => .npm,
+    "APT" => .apt,
+    "YUM" => .yum,
+    "GOOGET" => .googet,
+    "PYTHON" => .python,
+    "KFP" => .kfp,
+    "GO" => .go,
+    _ => throw ArgumentError('Unknown RepositoryFormat value: $value'),
+  };
 }

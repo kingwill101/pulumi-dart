@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirewallPolicyAssociationResponseComputeV1 {
+class const FirewallPolicyAssociationResponseComputeV1({
   /// The target that the firewall policy is attached to.
-  final pulumi.Input<String> attachmentTarget;
+  required final pulumi.Input<String> attachmentTarget,
+
   /// Deprecated, please use short name instead. The display name of the firewall policy of the association.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// The firewall policy ID of the association.
-  final pulumi.Input<String> firewallPolicyId;
+  required final pulumi.Input<String> firewallPolicyId,
+
   /// The name for an association.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The short name of the firewall policy of the association.
-  final pulumi.Input<String> shortName;
-
-  /// Creates a new [FirewallPolicyAssociationResponseComputeV1].
-  /// [attachmentTarget] The target that the firewall policy is attached to.
-  /// [displayName] Deprecated, please use short name instead. The display name of the firewall policy of the association.
-  /// [firewallPolicyId] The firewall policy ID of the association.
-  /// [name] The name for an association.
-  /// [shortName] The short name of the firewall policy of the association.
-  const FirewallPolicyAssociationResponseComputeV1({
-    required this.attachmentTarget,
-    required this.displayName,
-    required this.firewallPolicyId,
-    required this.name,
-    required this.shortName,
-  });
-
+  required final pulumi.Input<String> shortName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attachmentTarget': attachmentTarget,
@@ -38,13 +28,19 @@ class FirewallPolicyAssociationResponseComputeV1 {
     };
   }
 
-  factory FirewallPolicyAssociationResponseComputeV1.fromMap(Map<String, dynamic> map) {
-    return FirewallPolicyAssociationResponseComputeV1(
-      attachmentTarget: pulumi.Input.fromValue(map['attachmentTarget'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      firewallPolicyId: pulumi.Input.fromValue(map['firewallPolicyId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      shortName: pulumi.Input.fromValue(map['shortName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attachmentTarget: pulumi.decodeInput(
+        map['attachmentTarget'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      firewallPolicyId: pulumi.decodeInput(
+        map['firewallPolicyId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      shortName: pulumi.decodeInput(map['shortName'], pulumi.decodeString),
     );
   }
 }

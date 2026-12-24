@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectivityDirectoryServiceHostNetwork {
-  final pulumi.Input<String> tunnelId;
-
-  /// Creates a new [ConnectivityDirectoryServiceHostNetwork].
-  /// [tunnelId] Required.
-  const ConnectivityDirectoryServiceHostNetwork({
-    required this.tunnelId,
-  });
-
+class const ConnectivityDirectoryServiceHostNetwork({
+  required final pulumi.Input<String> tunnelId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tunnelId': tunnelId,
-    };
+    return <String, dynamic>{'tunnelId': tunnelId};
   }
 
-  factory ConnectivityDirectoryServiceHostNetwork.fromMap(Map<String, dynamic> map) {
-    return ConnectivityDirectoryServiceHostNetwork(
-      tunnelId: pulumi.Input.fromValue(map['tunnelId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tunnelId: pulumi.decodeInput(map['tunnelId'], pulumi.decodeString),
     );
   }
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of Endpoint
-class RedshiftClusterEndpoint {
+class const RedshiftClusterEndpoint({
   /// Property address
-  final pulumi.Input<String?>? address;
+  final pulumi.Input<String?>? address,
+
   /// Property port
-  final pulumi.Input<String?>? port;
-
-  /// Creates a new [RedshiftClusterEndpoint].
-  /// [address] Property address
-  /// [port] Property port
-  const RedshiftClusterEndpoint({
-    this.address,
-    this.port,
-  });
-
+  final pulumi.Input<String?>? port,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'address': ?address,
-      'port': ?port,
-    };
+    return <String, dynamic>{'address': ?address, 'port': ?port};
   }
 
-  factory RedshiftClusterEndpoint.fromMap(Map<String, dynamic> map) {
-    return RedshiftClusterEndpoint(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptionalInput(map['address'], pulumi.decodeString),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeString),
     );
   }
 }

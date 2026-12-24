@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getChannel.
 /// {@endtemplate}
 /// {@macro pulumi_eventgrid_get_channel_args_doc}
-class GetChannelArgs {
+class const GetChannelArgs({
   /// Name of the channel.
-  final pulumi.Input<String> channelName;
+  required final pulumi.Input<String> channelName,
+
   /// Name of the partner namespace.
-  final pulumi.Input<String> partnerNamespaceName;
+  required final pulumi.Input<String> partnerNamespaceName,
+
   /// The name of the resource group within the partners subscription.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetChannelArgs].
-  /// [channelName] Name of the channel.
-  /// [partnerNamespaceName] Name of the partner namespace.
-  /// [resourceGroupName] The name of the resource group within the partners subscription.
-  const GetChannelArgs({
-    required this.channelName,
-    required this.partnerNamespaceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'channelName': channelName,
@@ -32,11 +24,17 @@ class GetChannelArgs {
     };
   }
 
-  factory GetChannelArgs.fromMap(Map<String, dynamic> map) {
-    return GetChannelArgs(
-      channelName: pulumi.Input.fromValue(map['channelName'] as String),
-      partnerNamespaceName: pulumi.Input.fromValue(map['partnerNamespaceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelName: pulumi.decodeInput(map['channelName'], pulumi.decodeString),
+      partnerNamespaceName: pulumi.decodeInput(
+        map['partnerNamespaceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

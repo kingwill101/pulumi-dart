@@ -1,37 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getIPv6FirewallRule.
-class GetIPv6FirewallRuleResult {
+class const GetIPv6FirewallRuleResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The end IP address of the firewall rule. Must be IPv6 format. Must be greater than or equal to startIpv6Address.
-  final String? endIPv6Address;
+  final String? endIPv6Address,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// The start IP address of the firewall rule. Must be IPv6 format.
-  final String? startIPv6Address;
+  final String? startIPv6Address,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetIPv6FirewallRuleResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [endIPv6Address] The end IP address of the firewall rule. Must be IPv6 format. Must be greater than or equal to startIpv6Address.
-  /// [id] Resource ID.
-  /// [name] Resource name.
-  /// [startIPv6Address] The start IP address of the firewall rule. Must be IPv6 format.
-  /// [type] Resource type.
-  const GetIPv6FirewallRuleResult({
-    this.azureApiVersion,
-    this.endIPv6Address,
-    this.id,
-    this.name,
-    this.startIPv6Address,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -43,14 +33,23 @@ class GetIPv6FirewallRuleResult {
     };
   }
 
-  factory GetIPv6FirewallRuleResult.fromMap(Map<String, dynamic> map) {
-    return GetIPv6FirewallRuleResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      endIPv6Address: (() { final guardedValue = map['endIPv6Address']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      startIPv6Address: (() { final guardedValue = map['startIPv6Address']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      endIPv6Address: pulumi.decodeOptional(
+        map['endIPv6Address'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      startIPv6Address: pulumi.decodeOptional(
+        map['startIPv6Address'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

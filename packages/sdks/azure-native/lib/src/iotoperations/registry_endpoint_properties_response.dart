@@ -1,46 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'registry_endpoint_trusted_settings_response.dart';
 
 /// RegistryEndpoint properties
-class RegistryEndpointPropertiesResponse {
+class const RegistryEndpointPropertiesResponse({
   /// The authentication settings for the Azure Container Registry.
-  final pulumi.Input<dynamic> authentication;
+  required final pulumi.Input<dynamic> authentication,
+
   /// The Container Registry endpoint hostname.
-  final pulumi.Input<String> host;
+  required final pulumi.Input<String> host,
+
   /// The status of the last operation.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// Trust settings for the registry endpoint
-  final pulumi.Input<RegistryEndpointTrustedSettingsResponse?>? trustSettings;
-
-  /// Creates a new [RegistryEndpointPropertiesResponse].
-  /// [authentication] The authentication settings for the Azure Container Registry.
-  /// [host] The Container Registry endpoint hostname.
-  /// [provisioningState] The status of the last operation.
-  /// [trustSettings] Trust settings for the registry endpoint
-  const RegistryEndpointPropertiesResponse({
-    required this.authentication,
-    required this.host,
-    required this.provisioningState,
-    this.trustSettings,
-  });
-
+  final pulumi.Input<RegistryEndpointTrustedSettingsResponse?>? trustSettings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authentication': authentication,
       'host': host,
       'provisioningState': provisioningState,
-      'trustSettings': ?pulumi.Input.mapOptionalInputValue<RegistryEndpointTrustedSettingsResponse, Map<String, dynamic>>(trustSettings, (value) => value.toMap()),
+      'trustSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            RegistryEndpointTrustedSettingsResponse,
+            Map<String, dynamic>
+          >(trustSettings, (value) => value.toMap()),
     };
   }
 
-  factory RegistryEndpointPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return RegistryEndpointPropertiesResponse(
-      authentication: pulumi.Input.fromValue(map['authentication']),
-      host: pulumi.Input.fromValue(map['host'] as String),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      trustSettings: (() { final guardedValue = map['trustSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(RegistryEndpointTrustedSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authentication: pulumi.decodeInput(
+        map['authentication'],
+        (value) => value,
+      ),
+      host: pulumi.decodeInput(map['host'], pulumi.decodeString),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      trustSettings: pulumi.decodeOptionalObjectInput(
+        map['trustSettings'],
+        RegistryEndpointTrustedSettingsResponse.fromMap,
+      ),
     );
   }
 }

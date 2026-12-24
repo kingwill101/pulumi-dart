@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// cert-manager private key rotationPolicy.
-enum PrivateKeyRotationPolicy implements pulumi.PulumiEnum<String> {
+enum PrivateKeyRotationPolicy(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   always("Always"),
   never_("Never");
 
-  const PrivateKeyRotationPolicy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static PrivateKeyRotationPolicy fromValue(String value) {
-    for (final item in PrivateKeyRotationPolicy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown PrivateKeyRotationPolicy value: $value');
-  }
+  static PrivateKeyRotationPolicy fromValue(String value) => switch (value) {
+    "Always" => .always,
+    "Never" => .never_,
+    _ => throw ArgumentError('Unknown PrivateKeyRotationPolicy value: $value'),
+  };
 }

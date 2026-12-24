@@ -2,32 +2,23 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainMappingStatusCondition {
+class const DomainMappingStatusCondition({
   /// (Output)
   /// Human readable message indicating details about the current status.
-  final pulumi.Input<String?>? message;
+  final pulumi.Input<String?>? message,
+
   /// (Output)
   /// One-word CamelCase reason for the condition's current status.
-  final pulumi.Input<String?>? reason;
+  final pulumi.Input<String?>? reason,
+
   /// (Output)
   /// Status of the condition, one of True, False, Unknown.
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// Resource record type. Example: `AAAA`.
   /// Possible values are: `A`, `AAAA`, `CNAME`.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [DomainMappingStatusCondition].
-  /// [message] (Output)
-  /// [reason] (Output)
-  /// [status] (Output)
-  /// [type] Resource record type. Example: `AAAA`.
-  const DomainMappingStatusCondition({
-    this.message,
-    this.reason,
-    this.status,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'message': ?message,
@@ -37,12 +28,12 @@ class DomainMappingStatusCondition {
     };
   }
 
-  factory DomainMappingStatusCondition.fromMap(Map<String, dynamic> map) {
-    return DomainMappingStatusCondition(
-      message: (() { final guardedValue = map['message']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      reason: (() { final guardedValue = map['reason']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      message: pulumi.decodeOptionalInput(map['message'], pulumi.decodeString),
+      reason: pulumi.decodeOptionalInput(map['reason'], pulumi.decodeString),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

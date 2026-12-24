@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetWindowsWebAppSiteConfigAutoHealSettingActionCustomAction {
+class const GetWindowsWebAppSiteConfigAutoHealSettingActionCustomAction({
   /// The command run when this `autoHeal` action is triggered.
-  final pulumi.Input<String> executable;
+  required final pulumi.Input<String> executable,
+
   /// The parameters passed to the `executable`.
-  final pulumi.Input<String> parameters;
-
-  /// Creates a new [GetWindowsWebAppSiteConfigAutoHealSettingActionCustomAction].
-  /// [executable] The command run when this `autoHeal` action is triggered.
-  /// [parameters] The parameters passed to the `executable`.
-  const GetWindowsWebAppSiteConfigAutoHealSettingActionCustomAction({
-    required this.executable,
-    required this.parameters,
-  });
-
+  required final pulumi.Input<String> parameters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'executable': executable,
@@ -23,10 +16,10 @@ class GetWindowsWebAppSiteConfigAutoHealSettingActionCustomAction {
     };
   }
 
-  factory GetWindowsWebAppSiteConfigAutoHealSettingActionCustomAction.fromMap(Map<String, dynamic> map) {
-    return GetWindowsWebAppSiteConfigAutoHealSettingActionCustomAction(
-      executable: pulumi.Input.fromValue(map['executable'] as String),
-      parameters: pulumi.Input.fromValue(map['parameters'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      executable: pulumi.decodeInput(map['executable'], pulumi.decodeString),
+      parameters: pulumi.decodeInput(map['parameters'], pulumi.decodeString),
     );
   }
 }

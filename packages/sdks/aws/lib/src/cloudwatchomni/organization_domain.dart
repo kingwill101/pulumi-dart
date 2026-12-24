@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_domain_args.dart';
 import 'organization_domain_identity_provider_configuration.dart';
 import 'organization_domain_state.dart';
@@ -630,34 +631,49 @@ import 'organization_domain_state.dart';
 class OrganizationDomain extends pulumi.CustomResource {
   /// ARN of the organization domain.
   late final pulumi.Output<String> arn;
+
   /// Additional endpoint URLs derived from the domain name.
   late final pulumi.Output<List<String>> customEndpointUrls;
+
   /// ARN of the IAM role that CloudWatch Omni assumes to access the organization. The role must be in the management account, trust `cloudwatch.amazonaws.com` for `sts:AssumeRole` and `sts:TagSession`, and have the `CloudWatchOmniDomainAccessPolicy` AWS managed policy attached.
   late final pulumi.Output<String> domainAccessRoleArn;
+
   /// HTTPS endpoint URL for accessing the domain.
   late final pulumi.Output<String> domainEndpointUrl;
+
   /// Unique identifier of the organization domain.
   late final pulumi.Output<String> domainId;
+
   /// ARN of the IAM Identity Center application. Only set when `identityProviders` includes `IDC`.
   late final pulumi.Output<String> identityCenterApplicationArn;
+
   /// Identity provider configuration. Required when `identityProviders` includes `IDC`. See below.
-  late final pulumi.Output<OrganizationDomainIdentityProviderConfiguration?> identityProviderConfiguration;
+  late final pulumi.Output<OrganizationDomainIdentityProviderConfiguration?>
+  identityProviderConfiguration;
+
   /// Set of identity providers that users can sign in with. Valid values: `IAM`, `IDC`.
   late final pulumi.Output<List<String>> identityProviders;
+
   /// Name of the domain. Must be 3-63 characters, contain only lowercase letters, numbers, and hyphens, begin and end with a letter or number, and not contain consecutive hyphens. Changing the name changes the domain's custom endpoint URLs.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// ID of the organization that the domain belongs to.
   late final pulumi.Output<String> organizationId;
+
   /// ID of the management account that owns the domain.
   late final pulumi.Output<String> ownerAccountId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Status of the domain.
   late final pulumi.Output<String> status;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -670,26 +686,59 @@ class OrganizationDomain extends pulumi.CustomResource {
     OrganizationDomainArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatchomni/organizationDomain:OrganizationDomain',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudwatchomni/organizationDomain:OrganizationDomain',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    customEndpointUrls = registerOutput<List<String>>('customEndpointUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    customEndpointUrls = registerOutput<List<String>>(
+      'customEndpointUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     domainAccessRoleArn = registerOutput<String>('domainAccessRoleArn');
     domainEndpointUrl = registerOutput<String>('domainEndpointUrl');
     domainId = registerOutput<String>('domainId');
-    identityCenterApplicationArn = registerOutput<String>('identityCenterApplicationArn');
-    identityProviderConfiguration = registerOutput<OrganizationDomainIdentityProviderConfiguration?>('identityProviderConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationDomainIdentityProviderConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identityProviders = registerOutput<List<String>>('identityProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    identityCenterApplicationArn = registerOutput<String>(
+      'identityCenterApplicationArn',
+    );
+    identityProviderConfiguration =
+        registerOutput<OrganizationDomainIdentityProviderConfiguration?>(
+          'identityProviderConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrganizationDomainIdentityProviderConfiguration.fromMap,
+          ),
+        );
+    identityProviders = registerOutput<List<String>>(
+      'identityProviders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
     ownerAccountId = registerOutput<String>('ownerAccountId');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [OrganizationDomain] resource's state with the given [name] and [id].
@@ -711,26 +760,59 @@ class OrganizationDomain extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudwatchomni/organizationDomain:OrganizationDomain',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudwatchomni/organizationDomain:OrganizationDomain',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    customEndpointUrls = registerOutput<List<String>>('customEndpointUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    customEndpointUrls = registerOutput<List<String>>(
+      'customEndpointUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     domainAccessRoleArn = registerOutput<String>('domainAccessRoleArn');
     domainEndpointUrl = registerOutput<String>('domainEndpointUrl');
     domainId = registerOutput<String>('domainId');
-    identityCenterApplicationArn = registerOutput<String>('identityCenterApplicationArn');
-    identityProviderConfiguration = registerOutput<OrganizationDomainIdentityProviderConfiguration?>('identityProviderConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationDomainIdentityProviderConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identityProviders = registerOutput<List<String>>('identityProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    identityCenterApplicationArn = registerOutput<String>(
+      'identityCenterApplicationArn',
+    );
+    identityProviderConfiguration =
+        registerOutput<OrganizationDomainIdentityProviderConfiguration?>(
+          'identityProviderConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrganizationDomainIdentityProviderConfiguration.fromMap,
+          ),
+        );
+    identityProviders = registerOutput<List<String>>(
+      'identityProviders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
     ownerAccountId = registerOutput<String>('ownerAccountId');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [OrganizationDomain] resource.
@@ -743,19 +825,52 @@ class OrganizationDomain extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    customEndpointUrls = registerOutput<List<String>>('customEndpointUrls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    customEndpointUrls = registerOutput<List<String>>(
+      'customEndpointUrls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     domainAccessRoleArn = registerOutput<String>('domainAccessRoleArn');
     domainEndpointUrl = registerOutput<String>('domainEndpointUrl');
     domainId = registerOutput<String>('domainId');
-    identityCenterApplicationArn = registerOutput<String>('identityCenterApplicationArn');
-    identityProviderConfiguration = registerOutput<OrganizationDomainIdentityProviderConfiguration?>('identityProviderConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return OrganizationDomainIdentityProviderConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identityProviders = registerOutput<List<String>>('identityProviders', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    identityCenterApplicationArn = registerOutput<String>(
+      'identityCenterApplicationArn',
+    );
+    identityProviderConfiguration =
+        registerOutput<OrganizationDomainIdentityProviderConfiguration?>(
+          'identityProviderConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            OrganizationDomainIdentityProviderConfiguration.fromMap,
+          ),
+        );
+    identityProviders = registerOutput<List<String>>(
+      'identityProviders',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     organizationId = registerOutput<String>('organizationId');
     ownerAccountId = registerOutput<String>('ownerAccountId');
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

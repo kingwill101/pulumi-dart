@@ -6,25 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_nginx_get_configuration_get_configuration_args_doc}
-class GetConfigurationArgs {
+class const GetConfigurationArgs({
   /// The ID of the Nginx Deployment.
-  final pulumi.Input<String> nginxDeploymentId;
-
-  /// Creates a new [GetConfigurationArgs].
-  /// [nginxDeploymentId] The ID of the Nginx Deployment.
-  const GetConfigurationArgs({
-    required this.nginxDeploymentId,
-  });
-
+  required final pulumi.Input<String> nginxDeploymentId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'nginxDeploymentId': nginxDeploymentId,
-    };
+    return <String, dynamic>{'nginxDeploymentId': nginxDeploymentId};
   }
 
-  factory GetConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetConfigurationArgs(
-      nginxDeploymentId: pulumi.Input.fromValue(map['nginxDeploymentId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      nginxDeploymentId: pulumi.decodeInput(
+        map['nginxDeploymentId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

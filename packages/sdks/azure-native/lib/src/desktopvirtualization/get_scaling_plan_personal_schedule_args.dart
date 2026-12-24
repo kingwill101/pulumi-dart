@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getScalingPlanPersonalSchedule.
 /// {@endtemplate}
 /// {@macro pulumi_desktopvirtualization_get_scaling_plan_personal_schedule_args_doc}
-class GetScalingPlanPersonalScheduleArgs {
+class const GetScalingPlanPersonalScheduleArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the scaling plan.
-  final pulumi.Input<String> scalingPlanName;
+  required final pulumi.Input<String> scalingPlanName,
+
   /// The name of the ScalingPlanSchedule
-  final pulumi.Input<String> scalingPlanScheduleName;
-
-  /// Creates a new [GetScalingPlanPersonalScheduleArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [scalingPlanName] The name of the scaling plan.
-  /// [scalingPlanScheduleName] The name of the ScalingPlanSchedule
-  const GetScalingPlanPersonalScheduleArgs({
-    required this.resourceGroupName,
-    required this.scalingPlanName,
-    required this.scalingPlanScheduleName,
-  });
-
+  required final pulumi.Input<String> scalingPlanScheduleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,20 @@ class GetScalingPlanPersonalScheduleArgs {
     };
   }
 
-  factory GetScalingPlanPersonalScheduleArgs.fromMap(Map<String, dynamic> map) {
-    return GetScalingPlanPersonalScheduleArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      scalingPlanName: pulumi.Input.fromValue(map['scalingPlanName'] as String),
-      scalingPlanScheduleName: pulumi.Input.fromValue(map['scalingPlanScheduleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      scalingPlanName: pulumi.decodeInput(
+        map['scalingPlanName'],
+        pulumi.decodeString,
+      ),
+      scalingPlanScheduleName: pulumi.decodeInput(
+        map['scalingPlanScheduleName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

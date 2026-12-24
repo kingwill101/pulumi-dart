@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'solution_args.dart';
 import 'solution_plan_response.dart';
 import 'solution_properties_response.dart';
@@ -267,16 +268,22 @@ import 'solution_properties_response.dart';
 class Solution extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Resource location
   late final pulumi.Output<String?> location;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Plan for solution object supported by the OperationsManagement resource provider.
   late final pulumi.Output<SolutionPlanResponse?> plan;
+
   /// Properties for solution object supported by the OperationsManagement resource provider.
   late final pulumi.Output<SolutionPropertiesResponse> properties;
+
   /// Resource tags
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -289,17 +296,31 @@ class Solution extends pulumi.CustomResource {
     SolutionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:operationsmanagement:Solution',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:operationsmanagement:Solution',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String?>('location');
     this.name = registerOutput<String>('name');
-    plan = registerOutput<SolutionPlanResponse?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SolutionPlanResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    properties = registerOutput<SolutionPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SolutionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    plan = registerOutput<SolutionPlanResponse?>(
+      'plan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SolutionPlanResponse.fromMap),
+    );
+    properties = registerOutput<SolutionPropertiesResponse>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SolutionPropertiesResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -314,10 +335,24 @@ class Solution extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     location = registerOutput<String?>('location');
-    this.name = registerOutput<String>('name');
-    plan = registerOutput<SolutionPlanResponse?>('plan', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SolutionPlanResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    properties = registerOutput<SolutionPropertiesResponse>('properties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SolutionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    plan = registerOutput<SolutionPlanResponse?>(
+      'plan',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SolutionPlanResponse.fromMap),
+    );
+    properties = registerOutput<SolutionPropertiesResponse>(
+      'properties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SolutionPropertiesResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

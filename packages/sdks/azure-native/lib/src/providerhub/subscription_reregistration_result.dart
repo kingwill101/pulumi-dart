@@ -1,22 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The subscription reregistration result.
-enum SubscriptionReregistrationResult implements pulumi.PulumiEnum<String> {
+enum SubscriptionReregistrationResult(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   notApplicable("NotApplicable"),
   conditionalUpdate("ConditionalUpdate"),
   forcedUpdate("ForcedUpdate"),
   failed("Failed");
 
-  const SubscriptionReregistrationResult(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SubscriptionReregistrationResult fromValue(String value) {
-    for (final item in SubscriptionReregistrationResult.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SubscriptionReregistrationResult value: $value');
-  }
+  static SubscriptionReregistrationResult fromValue(String value) =>
+      switch (value) {
+        "NotApplicable" => .notApplicable,
+        "ConditionalUpdate" => .conditionalUpdate,
+        "ForcedUpdate" => .forcedUpdate,
+        "Failed" => .failed,
+        _ => throw ArgumentError(
+          'Unknown SubscriptionReregistrationResult value: $value',
+        ),
+      };
 }

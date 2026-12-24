@@ -1,7 +1,9 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'dart:convert';
+
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'proxy.dart';
 
 /// Configuration values for the tls package.
@@ -21,11 +23,13 @@ class TlsConfig {
   /// Proxy used by resources and data sources that connect to external endpoints.
   Proxy? get proxy {
     final raw = _raw('proxy');
-    return (() { final guardedValue = raw; if (guardedValue == null) return null; return Proxy.fromMap((jsonDecode(guardedValue) as Map).cast<String, dynamic>()); })();
+    return pulumi.decodeOptional(
+      raw,
+      (value) => pulumi.decodeObject(jsonDecode(value), Proxy.fromMap),
+    );
   }
 
   bool get proxyIsSecret => _isSecret('proxy');
-
 }
 
 const config = TlsConfig();

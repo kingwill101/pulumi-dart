@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The resource move policy.
-class ResourceTypeRegistrationPropertiesResourceMovePolicyResponse {
+class const ResourceTypeRegistrationPropertiesResourceMovePolicyResponse({
   /// Whether cross resource group move is enabled.
-  final pulumi.Input<bool?>? crossResourceGroupMoveEnabled;
+  final pulumi.Input<bool?>? crossResourceGroupMoveEnabled,
+
   /// Whether cross subscription move is enabled.
-  final pulumi.Input<bool?>? crossSubscriptionMoveEnabled;
+  final pulumi.Input<bool?>? crossSubscriptionMoveEnabled,
+
   /// Whether validation is required.
-  final pulumi.Input<bool?>? validationRequired;
-
-  /// Creates a new [ResourceTypeRegistrationPropertiesResourceMovePolicyResponse].
-  /// [crossResourceGroupMoveEnabled] Whether cross resource group move is enabled.
-  /// [crossSubscriptionMoveEnabled] Whether cross subscription move is enabled.
-  /// [validationRequired] Whether validation is required.
-  const ResourceTypeRegistrationPropertiesResourceMovePolicyResponse({
-    this.crossResourceGroupMoveEnabled,
-    this.crossSubscriptionMoveEnabled,
-    this.validationRequired,
-  });
-
+  final pulumi.Input<bool?>? validationRequired,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'crossResourceGroupMoveEnabled': ?crossResourceGroupMoveEnabled,
@@ -29,11 +21,20 @@ class ResourceTypeRegistrationPropertiesResourceMovePolicyResponse {
     };
   }
 
-  factory ResourceTypeRegistrationPropertiesResourceMovePolicyResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationPropertiesResourceMovePolicyResponse(
-      crossResourceGroupMoveEnabled: (() { final guardedValue = map['crossResourceGroupMoveEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      crossSubscriptionMoveEnabled: (() { final guardedValue = map['crossSubscriptionMoveEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      validationRequired: (() { final guardedValue = map['validationRequired']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      crossResourceGroupMoveEnabled: pulumi.decodeOptionalInput(
+        map['crossResourceGroupMoveEnabled'],
+        pulumi.decodeBool,
+      ),
+      crossSubscriptionMoveEnabled: pulumi.decodeOptionalInput(
+        map['crossSubscriptionMoveEnabled'],
+        pulumi.decodeBool,
+      ),
+      validationRequired: pulumi.decodeOptionalInput(
+        map['validationRequired'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDlsPrefixBindingsResult {
+class const GetDlsPrefixBindingsResult({
   /// The CIDR that is bound.
-  final pulumi.Input<String> cidr;
+  required final pulumi.Input<String> cidr,
+
   /// The ID of the binding.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The ID of the parent prefix.
-  final pulumi.Input<String> prefixId;
+  required final pulumi.Input<String> prefixId,
+
   /// The region key used for the binding.
-  final pulumi.Input<String> regionKey;
-
-  /// Creates a new [GetDlsPrefixBindingsResult].
-  /// [cidr] The CIDR that is bound.
-  /// [id] The ID of the binding.
-  /// [prefixId] The ID of the parent prefix.
-  /// [regionKey] The region key used for the binding.
-  const GetDlsPrefixBindingsResult({
-    required this.cidr,
-    required this.id,
-    required this.prefixId,
-    required this.regionKey,
-  });
-
+  required final pulumi.Input<String> regionKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cidr': cidr,
@@ -33,12 +24,12 @@ class GetDlsPrefixBindingsResult {
     };
   }
 
-  factory GetDlsPrefixBindingsResult.fromMap(Map<String, dynamic> map) {
-    return GetDlsPrefixBindingsResult(
-      cidr: pulumi.Input.fromValue(map['cidr'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      prefixId: pulumi.Input.fromValue(map['prefixId'] as String),
-      regionKey: pulumi.Input.fromValue(map['regionKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cidr: pulumi.decodeInput(map['cidr'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      prefixId: pulumi.decodeInput(map['prefixId'], pulumi.decodeString),
+      regionKey: pulumi.decodeInput(map['regionKey'], pulumi.decodeString),
     );
   }
 }

@@ -3,19 +3,11 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Status of Compliance Security Profile feature.
-class ComplianceSecurityProfileDefinitionResponse {
+class const ComplianceSecurityProfileDefinitionResponse({
   /// Compliance standards associated with the workspace.
-  final pulumi.Input<List<String>?>? complianceStandards;
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [ComplianceSecurityProfileDefinitionResponse].
-  /// [complianceStandards] Compliance standards associated with the workspace.
-  /// [value] Optional.
-  const ComplianceSecurityProfileDefinitionResponse({
-    this.complianceStandards,
-    this.value,
-  });
-
+  final pulumi.Input<List<String>?>? complianceStandards,
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'complianceStandards': ?complianceStandards,
@@ -23,10 +15,13 @@ class ComplianceSecurityProfileDefinitionResponse {
     };
   }
 
-  factory ComplianceSecurityProfileDefinitionResponse.fromMap(Map<String, dynamic> map) {
-    return ComplianceSecurityProfileDefinitionResponse(
-      complianceStandards: (() { final guardedValue = map['complianceStandards']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      complianceStandards: pulumi.decodeOptionalInput(
+        map['complianceStandards'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

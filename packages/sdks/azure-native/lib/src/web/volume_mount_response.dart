@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VolumeMountResponse {
+class const VolumeMountResponse({
   /// Target path on the container where volume is mounted on
-  final pulumi.Input<String> containerMountPath;
+  required final pulumi.Input<String> containerMountPath,
+
   /// Config Data to be mounted on the volume
-  final pulumi.Input<String?>? data;
+  final pulumi.Input<String?>? data,
+
   /// Boolean to specify if the mount is read only on the container
-  final pulumi.Input<bool?>? readOnly;
+  final pulumi.Input<bool?>? readOnly,
+
   /// Sub path in the volume where volume is mounted from.
-  final pulumi.Input<String> volumeSubPath;
-
-  /// Creates a new [VolumeMountResponse].
-  /// [containerMountPath] Target path on the container where volume is mounted on
-  /// [data] Config Data to be mounted on the volume
-  /// [readOnly] Boolean to specify if the mount is read only on the container
-  /// [volumeSubPath] Sub path in the volume where volume is mounted from.
-  const VolumeMountResponse({
-    required this.containerMountPath,
-    this.data,
-    this.readOnly,
-    required this.volumeSubPath,
-  });
-
+  required final pulumi.Input<String> volumeSubPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'containerMountPath': containerMountPath,
@@ -33,12 +24,18 @@ class VolumeMountResponse {
     };
   }
 
-  factory VolumeMountResponse.fromMap(Map<String, dynamic> map) {
-    return VolumeMountResponse(
-      containerMountPath: pulumi.Input.fromValue(map['containerMountPath'] as String),
-      data: (() { final guardedValue = map['data']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      readOnly: (() { final guardedValue = map['readOnly']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      volumeSubPath: pulumi.Input.fromValue(map['volumeSubPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      containerMountPath: pulumi.decodeInput(
+        map['containerMountPath'],
+        pulumi.decodeString,
+      ),
+      data: pulumi.decodeOptionalInput(map['data'], pulumi.decodeString),
+      readOnly: pulumi.decodeOptionalInput(map['readOnly'], pulumi.decodeBool),
+      volumeSubPath: pulumi.decodeInput(
+        map['volumeSubPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

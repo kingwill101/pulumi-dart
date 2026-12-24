@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'algorithm_args.dart';
 import 'algorithm_inference_specification.dart';
 import 'algorithm_state.dart';
@@ -3143,31 +3144,46 @@ import 'algorithm_validation_specification.dart';
 class Algorithm extends pulumi.CustomResource {
   /// Description of the algorithm.
   late final pulumi.Output<String?> algorithmDescription;
+
   /// Name of the algorithm.
   late final pulumi.Output<String> algorithmName;
+
   /// Status of the algorithm.
   late final pulumi.Output<String> algorithmStatus;
+
   /// ARN of the algorithm.
   late final pulumi.Output<String> arn;
+
   /// Whether to certify the algorithm for AWS Marketplace.
   late final pulumi.Output<bool> certifyForMarketplace;
+
   /// Time when the algorithm was created, in RFC3339 format.
   late final pulumi.Output<String> creationTime;
+
   /// Configuration for inference jobs that use this algorithm. See Inference Specification.
-  late final pulumi.Output<AlgorithmInferenceSpecification?> inferenceSpecification;
+  late final pulumi.Output<AlgorithmInferenceSpecification?>
+  inferenceSpecification;
+
   /// AWS Marketplace product ID associated with the algorithm.
   late final pulumi.Output<String> productId;
+
   /// Region where this resource is managed. Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including tags inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<AlgorithmTimeouts?> timeouts;
+
   /// Configuration for training jobs that use this algorithm. See Training Specification.
-  late final pulumi.Output<AlgorithmTrainingSpecification> trainingSpecification;
+  late final pulumi.Output<AlgorithmTrainingSpecification>
+  trainingSpecification;
+
   /// Configuration used to validate the algorithm. See Validation Specification.
-  late final pulumi.Output<AlgorithmValidationSpecification?> validationSpecification;
+  late final pulumi.Output<AlgorithmValidationSpecification?>
+  validationSpecification;
 
   /// Creates a new [Algorithm].
   /// [name] The Pulumi resource name.
@@ -3178,25 +3194,59 @@ class Algorithm extends pulumi.CustomResource {
     AlgorithmArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/algorithm:Algorithm',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sagemaker/algorithm:Algorithm',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     algorithmDescription = registerOutput<String?>('algorithmDescription');
     algorithmName = registerOutput<String>('algorithmName');
     algorithmStatus = registerOutput<String>('algorithmStatus');
     arn = registerOutput<String>('arn');
     certifyForMarketplace = registerOutput<bool>('certifyForMarketplace');
     creationTime = registerOutput<String>('creationTime');
-    inferenceSpecification = registerOutput<AlgorithmInferenceSpecification?>('inferenceSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlgorithmInferenceSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inferenceSpecification = registerOutput<AlgorithmInferenceSpecification?>(
+      'inferenceSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AlgorithmInferenceSpecification.fromMap,
+      ),
+    );
     productId = registerOutput<String>('productId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AlgorithmTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlgorithmTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trainingSpecification = registerOutput<AlgorithmTrainingSpecification>('trainingSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlgorithmTrainingSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    validationSpecification = registerOutput<AlgorithmValidationSpecification?>('validationSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlgorithmValidationSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AlgorithmTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AlgorithmTimeouts.fromMap),
+    );
+    trainingSpecification = registerOutput<AlgorithmTrainingSpecification>(
+      'trainingSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AlgorithmTrainingSpecification.fromMap,
+      ),
+    );
+    validationSpecification = registerOutput<AlgorithmValidationSpecification?>(
+      'validationSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AlgorithmValidationSpecification.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [Algorithm] resource's state with the given [name] and [id].
@@ -3218,25 +3268,59 @@ class Algorithm extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/algorithm:Algorithm',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sagemaker/algorithm:Algorithm',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     algorithmDescription = registerOutput<String?>('algorithmDescription');
     algorithmName = registerOutput<String>('algorithmName');
     algorithmStatus = registerOutput<String>('algorithmStatus');
     arn = registerOutput<String>('arn');
     certifyForMarketplace = registerOutput<bool>('certifyForMarketplace');
     creationTime = registerOutput<String>('creationTime');
-    inferenceSpecification = registerOutput<AlgorithmInferenceSpecification?>('inferenceSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlgorithmInferenceSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inferenceSpecification = registerOutput<AlgorithmInferenceSpecification?>(
+      'inferenceSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AlgorithmInferenceSpecification.fromMap,
+      ),
+    );
     productId = registerOutput<String>('productId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AlgorithmTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlgorithmTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trainingSpecification = registerOutput<AlgorithmTrainingSpecification>('trainingSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlgorithmTrainingSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    validationSpecification = registerOutput<AlgorithmValidationSpecification?>('validationSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlgorithmValidationSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AlgorithmTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AlgorithmTimeouts.fromMap),
+    );
+    trainingSpecification = registerOutput<AlgorithmTrainingSpecification>(
+      'trainingSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AlgorithmTrainingSpecification.fromMap,
+      ),
+    );
+    validationSpecification = registerOutput<AlgorithmValidationSpecification?>(
+      'validationSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AlgorithmValidationSpecification.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Algorithm] resource.
@@ -3254,13 +3338,47 @@ class Algorithm extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     certifyForMarketplace = registerOutput<bool>('certifyForMarketplace');
     creationTime = registerOutput<String>('creationTime');
-    inferenceSpecification = registerOutput<AlgorithmInferenceSpecification?>('inferenceSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlgorithmInferenceSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inferenceSpecification = registerOutput<AlgorithmInferenceSpecification?>(
+      'inferenceSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AlgorithmInferenceSpecification.fromMap,
+      ),
+    );
     productId = registerOutput<String>('productId');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<AlgorithmTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlgorithmTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    trainingSpecification = registerOutput<AlgorithmTrainingSpecification>('trainingSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlgorithmTrainingSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    validationSpecification = registerOutput<AlgorithmValidationSpecification?>('validationSpecification', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AlgorithmValidationSpecification.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<AlgorithmTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AlgorithmTimeouts.fromMap),
+    );
+    trainingSpecification = registerOutput<AlgorithmTrainingSpecification>(
+      'trainingSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AlgorithmTrainingSpecification.fromMap,
+      ),
+    );
+    validationSpecification = registerOutput<AlgorithmValidationSpecification?>(
+      'validationSpecification',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AlgorithmValidationSpecification.fromMap,
+      ),
+    );
   }
 }

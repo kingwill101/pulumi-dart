@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_args.dart';
 import 'user_state.dart';
 
@@ -199,60 +200,87 @@ import 'user_state.dart';
 class User extends pulumi.CustomResource {
   /// City where the user is located.
   late final pulumi.Output<String?> city;
+
   /// Company associated with the user.
   late final pulumi.Output<String?> company;
+
   /// Country where the user is located.
   late final pulumi.Output<String?> country;
+
   /// Department associated with the user.
   late final pulumi.Output<String?> department;
+
   /// Timestamp when the user was disabled from WorkMail use.
   late final pulumi.Output<String> disabledDate;
+
   /// Display name of the user.
   late final pulumi.Output<String> displayName;
+
   /// Primary email address used to register the user with WorkMail. Changing this value forces replacement.
   late final pulumi.Output<String> email;
+
   /// Timestamp when the user was enabled for WorkMail use.
   late final pulumi.Output<String> enabledDate;
+
   /// First name of the user.
   late final pulumi.Output<String?> firstName;
+
   /// Whether to hide the user from the global address list. Defaults to `false`.
   late final pulumi.Output<bool> hiddenFromGlobalAddressList;
+
   /// Identity store ID from IAM Identity Center associated with the user.
   late final pulumi.Output<String> identityProviderIdentityStoreId;
+
   /// User ID from IAM Identity Center associated with the user.
   late final pulumi.Output<String?> identityProviderUserId;
+
   /// Initials of the user.
   late final pulumi.Output<String?> initials;
+
   /// Job title of the user.
   late final pulumi.Output<String?> jobTitle;
+
   /// Last name of the user.
   late final pulumi.Output<String?> lastName;
+
   /// Timestamp when the mailbox was removed for the user.
   late final pulumi.Output<String> mailboxDeprovisionedDate;
+
   /// Timestamp when the mailbox was created for the user.
   late final pulumi.Output<String> mailboxProvisionedDate;
+
   /// Username of the user.
   late final pulumi.Output<String> name;
+
   /// Office where the user is located.
   late final pulumi.Output<String?> office;
+
   /// Identifier of the WorkMail organization where the user is managed.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> organizationId;
+
   /// Password to set for the user.
   late final pulumi.Output<String?> password;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Current WorkMail state of the user.
   late final pulumi.Output<String> state;
+
   /// Street address of the user.
   late final pulumi.Output<String?> street;
+
   /// Telephone number of the user.
   late final pulumi.Output<String?> telephone;
+
   /// Identifier of the user.
   late final pulumi.Output<String> userId;
+
   /// Role assigned to the user. Valid values are `USER`, `REMOTE_USER`, `RESOURCE`, and `SYSTEM_USER`.
   late final pulumi.Output<String> userRole;
+
   /// ZIP or postal code of the user.
   late final pulumi.Output<String?> zipCode;
 
@@ -260,17 +288,14 @@ class User extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [User]. {@macro pulumi_workmail_user_user_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  User(
-    String name, {
-    UserArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:workmail/user:User',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
+  User(String name, {UserArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:workmail/user:User',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+        additionalSecretOutputs: const ['password'],
+      ) {
     city = registerOutput<String?>('city');
     company = registerOutput<String?>('company');
     country = registerOutput<String?>('country');
@@ -280,13 +305,19 @@ class User extends pulumi.CustomResource {
     email = registerOutput<String>('email');
     enabledDate = registerOutput<String>('enabledDate');
     firstName = registerOutput<String?>('firstName');
-    hiddenFromGlobalAddressList = registerOutput<bool>('hiddenFromGlobalAddressList');
-    identityProviderIdentityStoreId = registerOutput<String>('identityProviderIdentityStoreId');
+    hiddenFromGlobalAddressList = registerOutput<bool>(
+      'hiddenFromGlobalAddressList',
+    );
+    identityProviderIdentityStoreId = registerOutput<String>(
+      'identityProviderIdentityStoreId',
+    );
     identityProviderUserId = registerOutput<String?>('identityProviderUserId');
     initials = registerOutput<String?>('initials');
     jobTitle = registerOutput<String?>('jobTitle');
     lastName = registerOutput<String?>('lastName');
-    mailboxDeprovisionedDate = registerOutput<String>('mailboxDeprovisionedDate');
+    mailboxDeprovisionedDate = registerOutput<String>(
+      'mailboxDeprovisionedDate',
+    );
     mailboxProvisionedDate = registerOutput<String>('mailboxProvisionedDate');
     this.name = registerOutput<String>('name');
     office = registerOutput<String?>('office');
@@ -320,11 +351,11 @@ class User extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workmail/user:User',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:workmail/user:User',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     city = registerOutput<String?>('city');
     company = registerOutput<String?>('company');
     country = registerOutput<String?>('country');
@@ -334,13 +365,19 @@ class User extends pulumi.CustomResource {
     email = registerOutput<String>('email');
     enabledDate = registerOutput<String>('enabledDate');
     firstName = registerOutput<String?>('firstName');
-    hiddenFromGlobalAddressList = registerOutput<bool>('hiddenFromGlobalAddressList');
-    identityProviderIdentityStoreId = registerOutput<String>('identityProviderIdentityStoreId');
+    hiddenFromGlobalAddressList = registerOutput<bool>(
+      'hiddenFromGlobalAddressList',
+    );
+    identityProviderIdentityStoreId = registerOutput<String>(
+      'identityProviderIdentityStoreId',
+    );
     identityProviderUserId = registerOutput<String?>('identityProviderUserId');
     initials = registerOutput<String?>('initials');
     jobTitle = registerOutput<String?>('jobTitle');
     lastName = registerOutput<String?>('lastName');
-    mailboxDeprovisionedDate = registerOutput<String>('mailboxDeprovisionedDate');
+    mailboxDeprovisionedDate = registerOutput<String>(
+      'mailboxDeprovisionedDate',
+    );
     mailboxProvisionedDate = registerOutput<String>('mailboxProvisionedDate');
     this.name = registerOutput<String>('name');
     office = registerOutput<String?>('office');
@@ -362,7 +399,7 @@ class User extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
     city = registerOutput<String?>('city');
@@ -374,15 +411,21 @@ class User extends pulumi.CustomResource {
     email = registerOutput<String>('email');
     enabledDate = registerOutput<String>('enabledDate');
     firstName = registerOutput<String?>('firstName');
-    hiddenFromGlobalAddressList = registerOutput<bool>('hiddenFromGlobalAddressList');
-    identityProviderIdentityStoreId = registerOutput<String>('identityProviderIdentityStoreId');
+    hiddenFromGlobalAddressList = registerOutput<bool>(
+      'hiddenFromGlobalAddressList',
+    );
+    identityProviderIdentityStoreId = registerOutput<String>(
+      'identityProviderIdentityStoreId',
+    );
     identityProviderUserId = registerOutput<String?>('identityProviderUserId');
     initials = registerOutput<String?>('initials');
     jobTitle = registerOutput<String?>('jobTitle');
     lastName = registerOutput<String?>('lastName');
-    mailboxDeprovisionedDate = registerOutput<String>('mailboxDeprovisionedDate');
+    mailboxDeprovisionedDate = registerOutput<String>(
+      'mailboxDeprovisionedDate',
+    );
     mailboxProvisionedDate = registerOutput<String>('mailboxProvisionedDate');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     office = registerOutput<String?>('office');
     organizationId = registerOutput<String>('organizationId');
     password = registerOutput<String?>('password', isSecret: true);

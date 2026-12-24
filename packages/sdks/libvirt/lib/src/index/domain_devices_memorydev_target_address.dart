@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesMemorydevTargetAddress {
+class const DomainDevicesMemorydevTargetAddress({
   /// Configures the base address for the target of the memory device, specifying where it starts in memory.
-  final pulumi.Input<double?>? base;
-
-  /// Creates a new [DomainDevicesMemorydevTargetAddress].
-  /// [base] Configures the base address for the target of the memory device, specifying where it starts in memory.
-  const DomainDevicesMemorydevTargetAddress({
-    this.base,
-  });
-
+  final pulumi.Input<double?>? base,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'base': ?base,
-    };
+    return <String, dynamic>{'base': ?base};
   }
 
-  factory DomainDevicesMemorydevTargetAddress.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesMemorydevTargetAddress(
-      base: (() { final guardedValue = map['base']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      base: pulumi.decodeOptionalInput(map['base'], pulumi.decodeNumber),
     );
   }
 }

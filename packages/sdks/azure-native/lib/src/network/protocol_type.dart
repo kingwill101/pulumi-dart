@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// RNM supported protocol types.
-enum ProtocolType implements pulumi.PulumiEnum<String> {
+enum ProtocolType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDoNotUse("DoNotUse"),
   valueIcmp("Icmp"),
   valueTcp("Tcp"),
@@ -12,16 +13,16 @@ enum ProtocolType implements pulumi.PulumiEnum<String> {
   valueVxlan("Vxlan"),
   valueAll("All");
 
-  const ProtocolType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ProtocolType fromValue(String value) {
-    for (final item in ProtocolType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ProtocolType value: $value');
-  }
+  static ProtocolType fromValue(String value) => switch (value) {
+    "DoNotUse" => .valueDoNotUse,
+    "Icmp" => .valueIcmp,
+    "Tcp" => .valueTcp,
+    "Udp" => .valueUdp,
+    "Gre" => .valueGre,
+    "Esp" => .valueEsp,
+    "Ah" => .valueAh,
+    "Vxlan" => .valueVxlan,
+    "All" => .valueAll,
+    _ => throw ArgumentError('Unknown ProtocolType value: $value'),
+  };
 }

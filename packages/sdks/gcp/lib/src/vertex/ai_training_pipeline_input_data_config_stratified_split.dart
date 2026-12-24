@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AiTrainingPipelineInputDataConfigStratifiedSplit {
+class const AiTrainingPipelineInputDataConfigStratifiedSplit({
   /// The key is a name of one of the Dataset's data columns.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// The fraction of the input data that is to be used to evaluate the Model.
-  final pulumi.Input<double?>? testFraction;
+  final pulumi.Input<double?>? testFraction,
+
   /// The fraction of the input data that is to be used to train the Model.
-  final pulumi.Input<double?>? trainingFraction;
+  final pulumi.Input<double?>? trainingFraction,
+
   /// The fraction of the input data that is to be used to validate the Model.
-  final pulumi.Input<double?>? validationFraction;
-
-  /// Creates a new [AiTrainingPipelineInputDataConfigStratifiedSplit].
-  /// [key] The key is a name of one of the Dataset's data columns.
-  /// [testFraction] The fraction of the input data that is to be used to evaluate the Model.
-  /// [trainingFraction] The fraction of the input data that is to be used to train the Model.
-  /// [validationFraction] The fraction of the input data that is to be used to validate the Model.
-  const AiTrainingPipelineInputDataConfigStratifiedSplit({
-    required this.key,
-    this.testFraction,
-    this.trainingFraction,
-    this.validationFraction,
-  });
-
+  final pulumi.Input<double?>? validationFraction,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': key,
@@ -33,12 +24,21 @@ class AiTrainingPipelineInputDataConfigStratifiedSplit {
     };
   }
 
-  factory AiTrainingPipelineInputDataConfigStratifiedSplit.fromMap(Map<String, dynamic> map) {
-    return AiTrainingPipelineInputDataConfigStratifiedSplit(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      testFraction: (() { final guardedValue = map['testFraction']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      trainingFraction: (() { final guardedValue = map['trainingFraction']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      validationFraction: (() { final guardedValue = map['validationFraction']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      testFraction: pulumi.decodeOptionalInput(
+        map['testFraction'],
+        pulumi.decodeNumber,
+      ),
+      trainingFraction: pulumi.decodeOptionalInput(
+        map['trainingFraction'],
+        pulumi.decodeNumber,
+      ),
+      validationFraction: pulumi.decodeOptionalInput(
+        map['validationFraction'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

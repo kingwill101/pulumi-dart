@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMetricAlert.
 /// {@endtemplate}
 /// {@macro pulumi_monitor_get_metric_alert_args_doc}
-class GetMetricAlertArgs {
+class const GetMetricAlertArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the rule.
-  final pulumi.Input<String> ruleName;
-
-  /// Creates a new [GetMetricAlertArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [ruleName] The name of the rule.
-  const GetMetricAlertArgs({
-    required this.resourceGroupName,
-    required this.ruleName,
-  });
-
+  required final pulumi.Input<String> ruleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetMetricAlertArgs {
     };
   }
 
-  factory GetMetricAlertArgs.fromMap(Map<String, dynamic> map) {
-    return GetMetricAlertArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      ruleName: pulumi.Input.fromValue(map['ruleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      ruleName: pulumi.decodeInput(map['ruleName'], pulumi.decodeString),
     );
   }
 }

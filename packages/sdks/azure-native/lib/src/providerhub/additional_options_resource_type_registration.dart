@@ -1,20 +1,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The additional options.
-enum AdditionalOptionsResourceTypeRegistration implements pulumi.PulumiEnum<String> {
+enum AdditionalOptionsResourceTypeRegistration(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   protectedAsyncOperationPolling("ProtectedAsyncOperationPolling"),
-  protectedAsyncOperationPollingAuditOnly("ProtectedAsyncOperationPollingAuditOnly");
+  protectedAsyncOperationPollingAuditOnly(
+    "ProtectedAsyncOperationPollingAuditOnly",
+  );
 
-  const AdditionalOptionsResourceTypeRegistration(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AdditionalOptionsResourceTypeRegistration fromValue(String value) {
-    for (final item in AdditionalOptionsResourceTypeRegistration.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AdditionalOptionsResourceTypeRegistration value: $value');
-  }
+  static AdditionalOptionsResourceTypeRegistration fromValue(String value) =>
+      switch (value) {
+        "ProtectedAsyncOperationPolling" => .protectedAsyncOperationPolling,
+        "ProtectedAsyncOperationPollingAuditOnly" =>
+          .protectedAsyncOperationPollingAuditOnly,
+        _ => throw ArgumentError(
+          'Unknown AdditionalOptionsResourceTypeRegistration value: $value',
+        ),
+      };
 }

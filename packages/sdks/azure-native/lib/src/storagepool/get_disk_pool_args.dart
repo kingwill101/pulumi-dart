@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDiskPool.
 /// {@endtemplate}
 /// {@macro pulumi_storagepool_get_disk_pool_args_doc}
-class GetDiskPoolArgs {
+class const GetDiskPoolArgs({
   /// The name of the Disk Pool.
-  final pulumi.Input<String> diskPoolName;
+  required final pulumi.Input<String> diskPoolName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDiskPoolArgs].
-  /// [diskPoolName] The name of the Disk Pool.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDiskPoolArgs({
-    required this.diskPoolName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskPoolName': diskPoolName,
@@ -27,10 +20,16 @@ class GetDiskPoolArgs {
     };
   }
 
-  factory GetDiskPoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetDiskPoolArgs(
-      diskPoolName: pulumi.Input.fromValue(map['diskPoolName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskPoolName: pulumi.decodeInput(
+        map['diskPoolName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

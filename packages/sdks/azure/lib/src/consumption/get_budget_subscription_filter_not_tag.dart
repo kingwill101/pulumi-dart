@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBudgetSubscriptionFilterNotTag {
+class const GetBudgetSubscriptionFilterNotTag({
   /// The name of this Consumption Budget.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The operator to used for comparison.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// A list of values for the tag.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [GetBudgetSubscriptionFilterNotTag].
-  /// [name] The name of this Consumption Budget.
-  /// [operator] The operator to used for comparison.
-  /// [values] A list of values for the tag.
-  const GetBudgetSubscriptionFilterNotTag({
-    required this.name,
-    required this.operator,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -28,11 +20,14 @@ class GetBudgetSubscriptionFilterNotTag {
     };
   }
 
-  factory GetBudgetSubscriptionFilterNotTag.fromMap(Map<String, dynamic> map) {
-    return GetBudgetSubscriptionFilterNotTag(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

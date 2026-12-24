@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'created_by_response.dart';
 import 'default_catalog_properties_response.dart';
 import 'enhanced_security_compliance_definition_response.dart';
@@ -2259,63 +2260,98 @@ import 'workspace_provider_authorization_response.dart';
 /// ```
 class Workspace extends pulumi.CustomResource {
   /// Access Connector Resource that is going to be associated with Databricks Workspace. Not allowed in Serverless ComputeMode workspace.
-  late final pulumi.Output<WorkspacePropertiesAccessConnectorResponse?> accessConnector;
+  late final pulumi.Output<WorkspacePropertiesAccessConnectorResponse?>
+  accessConnector;
+
   /// The workspace provider authorizations.
-  late final pulumi.Output<List<WorkspaceProviderAuthorizationResponse>?> authorizations;
+  late final pulumi.Output<List<WorkspaceProviderAuthorizationResponse>?>
+  authorizations;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The workspace compute mode. Required on create, cannot be changed. Possible values include: 'Serverless', 'Hybrid'
   late final pulumi.Output<String> computeMode;
+
   /// Indicates the Object ID, PUID and Application ID of entity that created the workspace.
   late final pulumi.Output<CreatedByResponse?> createdBy;
+
   /// Specifies the date and time when the workspace is created.
   late final pulumi.Output<String> createdDateTime;
+
   /// Properties for Default Catalog configuration during workspace creation. Not allowed in Serverless ComputeMode workspace.
   late final pulumi.Output<DefaultCatalogPropertiesResponse?> defaultCatalog;
+
   /// Gets or Sets Default Storage Firewall configuration information. Not allowed in Serverless ComputeMode workspace.
   late final pulumi.Output<String?> defaultStorageFirewall;
+
   /// The resource Id of the managed disk encryption set. Not allowed in Serverless ComputeMode workspace.
   late final pulumi.Output<String> diskEncryptionSetId;
+
   /// Encryption properties for databricks workspace. Supported in both Serverless and Hybrid ComputeMode workspace.
   late final pulumi.Output<WorkspacePropertiesEncryptionResponse?> encryption;
+
   /// Contains settings related to the Enhanced Security and Compliance Add-On. Supported in both Serverless and Hybrid ComputeMode workspace.
-  late final pulumi.Output<EnhancedSecurityComplianceDefinitionResponse?> enhancedSecurityCompliance;
+  late final pulumi.Output<EnhancedSecurityComplianceDefinitionResponse?>
+  enhancedSecurityCompliance;
+
   /// Indicates whether unity catalog enabled for the workspace or not. Set as true in Serverless ComputeMode workspace.
   late final pulumi.Output<bool> isUcEnabled;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The details of Managed Identity of Disk Encryption Set used for Managed Disk Encryption. Only returned in Hybrid ComputeMode workspace.
-  late final pulumi.Output<ManagedIdentityConfigurationResponse?> managedDiskIdentity;
+  late final pulumi.Output<ManagedIdentityConfigurationResponse?>
+  managedDiskIdentity;
+
   /// The managed resource group Id. Required in Hybrid ComputeMode workspace. Not allowed in Serverless ComputeMode workspace.
   late final pulumi.Output<String?> managedResourceGroupId;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The workspace's custom parameters.
   late final pulumi.Output<WorkspaceCustomParametersResponse?> parameters;
+
   /// Private endpoint connections created on the workspace. Supported in both Serverless and Hybrid ComputeMode workspace.
-  late final pulumi.Output<List<PrivateEndpointConnectionResponse>> privateEndpointConnections;
+  late final pulumi.Output<List<PrivateEndpointConnectionResponse>>
+  privateEndpointConnections;
+
   /// The workspace provisioning state.
   late final pulumi.Output<String> provisioningState;
+
   /// The network access type for accessing workspace. Set value to disabled to access workspace only via private link. Used to configure front-end only private link for Serverless ComputeMode workspace.
   late final pulumi.Output<String?> publicNetworkAccess;
+
   /// Gets or sets a value indicating whether data plane (clusters) to control plane communication happen over private endpoint. Supported values are 'AllRules' and 'NoAzureDatabricksRules'. 'NoAzureServiceRules' value is for internal use only. Not allowed in Serverless ComputeMode workspace.
   late final pulumi.Output<String?> requiredNsgRules;
+
   /// The SKU of the resource.
   late final pulumi.Output<SkuResponse?> sku;
+
   /// The details of Managed Identity of Storage Account. Only returned in Hybrid ComputeMode workspace.
-  late final pulumi.Output<ManagedIdentityConfigurationResponse?> storageAccountIdentity;
+  late final pulumi.Output<ManagedIdentityConfigurationResponse?>
+  storageAccountIdentity;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
+
   /// The blob URI where the UI definition file is located.
   late final pulumi.Output<String?> uiDefinitionUri;
+
   /// Indicates the Object ID, PUID and Application ID of entity that last updated the workspace.
   late final pulumi.Output<CreatedByResponse?> updatedBy;
+
   /// The unique identifier of the databricks workspace in databricks control plane.
   late final pulumi.Output<String> workspaceId;
+
   /// The workspace URL which is of the format 'adb-{workspaceId}.{random}.azuredatabricks.net'
   late final pulumi.Output<String> workspaceUrl;
 
@@ -2328,39 +2364,125 @@ class Workspace extends pulumi.CustomResource {
     WorkspaceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:databricks:Workspace',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accessConnector = registerOutput<WorkspacePropertiesAccessConnectorResponse?>('accessConnector', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspacePropertiesAccessConnectorResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authorizations = registerOutput<List<WorkspaceProviderAuthorizationResponse>?>('authorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkspaceProviderAuthorizationResponse>(guardedValue, (value) => WorkspaceProviderAuthorizationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure-native:databricks:Workspace',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accessConnector =
+        registerOutput<WorkspacePropertiesAccessConnectorResponse?>(
+          'accessConnector',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WorkspacePropertiesAccessConnectorResponse.fromMap,
+          ),
+        );
+    authorizations =
+        registerOutput<List<WorkspaceProviderAuthorizationResponse>?>(
+          'authorizations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkspaceProviderAuthorizationResponse.fromMap,
+            ),
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     computeMode = registerOutput<String>('computeMode');
-    createdBy = registerOutput<CreatedByResponse?>('createdBy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CreatedByResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    createdBy = registerOutput<CreatedByResponse?>(
+      'createdBy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CreatedByResponse.fromMap),
+    );
     createdDateTime = registerOutput<String>('createdDateTime');
-    defaultCatalog = registerOutput<DefaultCatalogPropertiesResponse?>('defaultCatalog', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DefaultCatalogPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultCatalog = registerOutput<DefaultCatalogPropertiesResponse?>(
+      'defaultCatalog',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DefaultCatalogPropertiesResponse.fromMap,
+      ),
+    );
     defaultStorageFirewall = registerOutput<String?>('defaultStorageFirewall');
     diskEncryptionSetId = registerOutput<String>('diskEncryptionSetId');
-    encryption = registerOutput<WorkspacePropertiesEncryptionResponse?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspacePropertiesEncryptionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    enhancedSecurityCompliance = registerOutput<EnhancedSecurityComplianceDefinitionResponse?>('enhancedSecurityCompliance', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnhancedSecurityComplianceDefinitionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<WorkspacePropertiesEncryptionResponse?>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkspacePropertiesEncryptionResponse.fromMap,
+      ),
+    );
+    enhancedSecurityCompliance =
+        registerOutput<EnhancedSecurityComplianceDefinitionResponse?>(
+          'enhancedSecurityCompliance',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EnhancedSecurityComplianceDefinitionResponse.fromMap,
+          ),
+        );
     isUcEnabled = registerOutput<bool>('isUcEnabled');
     location = registerOutput<String>('location');
-    managedDiskIdentity = registerOutput<ManagedIdentityConfigurationResponse?>('managedDiskIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedIdentityConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedDiskIdentity = registerOutput<ManagedIdentityConfigurationResponse?>(
+      'managedDiskIdentity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedIdentityConfigurationResponse.fromMap,
+      ),
+    );
     managedResourceGroupId = registerOutput<String?>('managedResourceGroupId');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<WorkspaceCustomParametersResponse?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceCustomParametersResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<WorkspaceCustomParametersResponse?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkspaceCustomParametersResponse.fromMap,
+      ),
+    );
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
     requiredNsgRules = registerOutput<String?>('requiredNsgRules');
-    sku = registerOutput<SkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccountIdentity = registerOutput<ManagedIdentityConfigurationResponse?>('storageAccountIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedIdentityConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<SkuResponse?>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SkuResponse.fromMap),
+    );
+    storageAccountIdentity =
+        registerOutput<ManagedIdentityConfigurationResponse?>(
+          'storageAccountIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedIdentityConfigurationResponse.fromMap,
+          ),
+        );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uiDefinitionUri = registerOutput<String?>('uiDefinitionUri');
-    updatedBy = registerOutput<CreatedByResponse?>('updatedBy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CreatedByResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    updatedBy = registerOutput<CreatedByResponse?>(
+      'updatedBy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CreatedByResponse.fromMap),
+    );
     workspaceId = registerOutput<String>('workspaceId');
     workspaceUrl = registerOutput<String>('workspaceUrl');
   }
@@ -2374,34 +2496,120 @@ class Workspace extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accessConnector = registerOutput<WorkspacePropertiesAccessConnectorResponse?>('accessConnector', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspacePropertiesAccessConnectorResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    authorizations = registerOutput<List<WorkspaceProviderAuthorizationResponse>?>('authorizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WorkspaceProviderAuthorizationResponse>(guardedValue, (value) => WorkspaceProviderAuthorizationResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    accessConnector =
+        registerOutput<WorkspacePropertiesAccessConnectorResponse?>(
+          'accessConnector',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            WorkspacePropertiesAccessConnectorResponse.fromMap,
+          ),
+        );
+    authorizations =
+        registerOutput<List<WorkspaceProviderAuthorizationResponse>?>(
+          'authorizations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              WorkspaceProviderAuthorizationResponse.fromMap,
+            ),
+          ),
+        );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     computeMode = registerOutput<String>('computeMode');
-    createdBy = registerOutput<CreatedByResponse?>('createdBy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CreatedByResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    createdBy = registerOutput<CreatedByResponse?>(
+      'createdBy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CreatedByResponse.fromMap),
+    );
     createdDateTime = registerOutput<String>('createdDateTime');
-    defaultCatalog = registerOutput<DefaultCatalogPropertiesResponse?>('defaultCatalog', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DefaultCatalogPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    defaultCatalog = registerOutput<DefaultCatalogPropertiesResponse?>(
+      'defaultCatalog',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DefaultCatalogPropertiesResponse.fromMap,
+      ),
+    );
     defaultStorageFirewall = registerOutput<String?>('defaultStorageFirewall');
     diskEncryptionSetId = registerOutput<String>('diskEncryptionSetId');
-    encryption = registerOutput<WorkspacePropertiesEncryptionResponse?>('encryption', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspacePropertiesEncryptionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    enhancedSecurityCompliance = registerOutput<EnhancedSecurityComplianceDefinitionResponse?>('enhancedSecurityCompliance', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EnhancedSecurityComplianceDefinitionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encryption = registerOutput<WorkspacePropertiesEncryptionResponse?>(
+      'encryption',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkspacePropertiesEncryptionResponse.fromMap,
+      ),
+    );
+    enhancedSecurityCompliance =
+        registerOutput<EnhancedSecurityComplianceDefinitionResponse?>(
+          'enhancedSecurityCompliance',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            EnhancedSecurityComplianceDefinitionResponse.fromMap,
+          ),
+        );
     isUcEnabled = registerOutput<bool>('isUcEnabled');
     location = registerOutput<String>('location');
-    managedDiskIdentity = registerOutput<ManagedIdentityConfigurationResponse?>('managedDiskIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedIdentityConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedDiskIdentity = registerOutput<ManagedIdentityConfigurationResponse?>(
+      'managedDiskIdentity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedIdentityConfigurationResponse.fromMap,
+      ),
+    );
     managedResourceGroupId = registerOutput<String?>('managedResourceGroupId');
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<WorkspaceCustomParametersResponse?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkspaceCustomParametersResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateEndpointConnections = registerOutput<List<PrivateEndpointConnectionResponse>>('privateEndpointConnections', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PrivateEndpointConnectionResponse>(guardedValue, (value) => PrivateEndpointConnectionResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    parameters = registerOutput<WorkspaceCustomParametersResponse?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkspaceCustomParametersResponse.fromMap,
+      ),
+    );
+    privateEndpointConnections =
+        registerOutput<List<PrivateEndpointConnectionResponse>>(
+          'privateEndpointConnections',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              PrivateEndpointConnectionResponse.fromMap,
+            ),
+          ),
+        );
     provisioningState = registerOutput<String>('provisioningState');
     publicNetworkAccess = registerOutput<String?>('publicNetworkAccess');
     requiredNsgRules = registerOutput<String?>('requiredNsgRules');
-    sku = registerOutput<SkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccountIdentity = registerOutput<ManagedIdentityConfigurationResponse?>('storageAccountIdentity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedIdentityConfigurationResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<SkuResponse?>(
+      'sku',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SkuResponse.fromMap),
+    );
+    storageAccountIdentity =
+        registerOutput<ManagedIdentityConfigurationResponse?>(
+          'storageAccountIdentity',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedIdentityConfigurationResponse.fromMap,
+          ),
+        );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
     uiDefinitionUri = registerOutput<String?>('uiDefinitionUri');
-    updatedBy = registerOutput<CreatedByResponse?>('updatedBy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CreatedByResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    updatedBy = registerOutput<CreatedByResponse?>(
+      'updatedBy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CreatedByResponse.fromMap),
+    );
     workspaceId = registerOutput<String>('workspaceId');
     workspaceUrl = registerOutput<String>('workspaceUrl');
   }

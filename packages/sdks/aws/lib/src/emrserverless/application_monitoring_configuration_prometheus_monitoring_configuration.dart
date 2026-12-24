@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationMonitoringConfigurationPrometheusMonitoringConfiguration {
+class const ApplicationMonitoringConfigurationPrometheusMonitoringConfiguration({
   /// The Prometheus remote write URL for sending metrics. Only supported in EMR 7.1.0 and later versions.
-  final pulumi.Input<String?>? remoteWriteUrl;
-
-  /// Creates a new [ApplicationMonitoringConfigurationPrometheusMonitoringConfiguration].
-  /// [remoteWriteUrl] The Prometheus remote write URL for sending metrics. Only supported in EMR 7.1.0 and later versions.
-  const ApplicationMonitoringConfigurationPrometheusMonitoringConfiguration({
-    this.remoteWriteUrl,
-  });
-
+  final pulumi.Input<String?>? remoteWriteUrl,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'remoteWriteUrl': ?remoteWriteUrl,
-    };
+    return <String, dynamic>{'remoteWriteUrl': ?remoteWriteUrl};
   }
 
-  factory ApplicationMonitoringConfigurationPrometheusMonitoringConfiguration.fromMap(Map<String, dynamic> map) {
-    return ApplicationMonitoringConfigurationPrometheusMonitoringConfiguration(
-      remoteWriteUrl: (() { final guardedValue = map['remoteWriteUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      remoteWriteUrl: pulumi.decodeOptionalInput(
+        map['remoteWriteUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

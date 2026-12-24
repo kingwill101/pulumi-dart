@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationGatewayBackendHttpSettingConnectionDraining {
+class const GetApplicationGatewayBackendHttpSettingConnectionDraining({
   /// The number of seconds connection draining is active.
-  final pulumi.Input<int> drainTimeoutSec;
+  required final pulumi.Input<int> drainTimeoutSec,
+
   /// Is the Web Application Firewall enabled?
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetApplicationGatewayBackendHttpSettingConnectionDraining].
-  /// [drainTimeoutSec] The number of seconds connection draining is active.
-  /// [enabled] Is the Web Application Firewall enabled?
-  const GetApplicationGatewayBackendHttpSettingConnectionDraining({
-    required this.drainTimeoutSec,
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'drainTimeoutSec': drainTimeoutSec,
@@ -23,10 +16,13 @@ class GetApplicationGatewayBackendHttpSettingConnectionDraining {
     };
   }
 
-  factory GetApplicationGatewayBackendHttpSettingConnectionDraining.fromMap(Map<String, dynamic> map) {
-    return GetApplicationGatewayBackendHttpSettingConnectionDraining(
-      drainTimeoutSec: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['drainTimeoutSec'])),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      drainTimeoutSec: pulumi.decodeInput(
+        map['drainTimeoutSec'],
+        pulumi.decodeInt,
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

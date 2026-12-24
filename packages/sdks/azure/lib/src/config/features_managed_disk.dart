@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeaturesManagedDisk {
-  final pulumi.Input<bool?>? expandWithoutDowntime;
-
-  /// Creates a new [FeaturesManagedDisk].
-  /// [expandWithoutDowntime] Optional.
-  const FeaturesManagedDisk({
-    this.expandWithoutDowntime,
-  });
-
+class const FeaturesManagedDisk({
+  final pulumi.Input<bool?>? expandWithoutDowntime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'expandWithoutDowntime': ?expandWithoutDowntime,
-    };
+    return <String, dynamic>{'expandWithoutDowntime': ?expandWithoutDowntime};
   }
 
-  factory FeaturesManagedDisk.fromMap(Map<String, dynamic> map) {
-    return FeaturesManagedDisk(
-      expandWithoutDowntime: (() { final guardedValue = map['expandWithoutDowntime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expandWithoutDowntime: pulumi.decodeOptionalInput(
+        map['expandWithoutDowntime'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

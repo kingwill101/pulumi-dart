@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GoldengateDeploymentPropertiesPlacement {
+class const GoldengateDeploymentPropertiesPlacement({
   /// The availability domain.
-  final pulumi.Input<String?>? availabilityDomain;
+  final pulumi.Input<String?>? availabilityDomain,
+
   /// The fault domain.
-  final pulumi.Input<String?>? faultDomain;
-
-  /// Creates a new [GoldengateDeploymentPropertiesPlacement].
-  /// [availabilityDomain] The availability domain.
-  /// [faultDomain] The fault domain.
-  const GoldengateDeploymentPropertiesPlacement({
-    this.availabilityDomain,
-    this.faultDomain,
-  });
-
+  final pulumi.Input<String?>? faultDomain,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'availabilityDomain': ?availabilityDomain,
@@ -23,10 +16,16 @@ class GoldengateDeploymentPropertiesPlacement {
     };
   }
 
-  factory GoldengateDeploymentPropertiesPlacement.fromMap(Map<String, dynamic> map) {
-    return GoldengateDeploymentPropertiesPlacement(
-      availabilityDomain: (() { final guardedValue = map['availabilityDomain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      faultDomain: (() { final guardedValue = map['faultDomain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      availabilityDomain: pulumi.decodeOptionalInput(
+        map['availabilityDomain'],
+        pulumi.decodeString,
+      ),
+      faultDomain: pulumi.decodeOptionalInput(
+        map['faultDomain'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

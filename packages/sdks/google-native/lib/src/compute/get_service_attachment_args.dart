@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServiceAttachment.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_service_attachment_args_doc}
-class GetServiceAttachmentArgs {
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-  final pulumi.Input<String> serviceAttachment;
-
-  /// Creates a new [GetServiceAttachmentArgs].
-  /// [project] Optional.
-  /// [region] Required.
-  /// [serviceAttachment] Required.
-  const GetServiceAttachmentArgs({
-    this.project,
-    required this.region,
-    required this.serviceAttachment,
-  });
-
+class const GetServiceAttachmentArgs({
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+  required final pulumi.Input<String> serviceAttachment,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'project': ?project,
@@ -29,11 +19,14 @@ class GetServiceAttachmentArgs {
     };
   }
 
-  factory GetServiceAttachmentArgs.fromMap(Map<String, dynamic> map) {
-    return GetServiceAttachmentArgs(
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      serviceAttachment: pulumi.Input.fromValue(map['serviceAttachment'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      serviceAttachment: pulumi.decodeInput(
+        map['serviceAttachment'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

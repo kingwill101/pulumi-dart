@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDevToolPortal.
 /// {@endtemplate}
 /// {@macro pulumi_appplatform_get_dev_tool_portal_args_doc}
-class GetDevToolPortalArgs {
+class const GetDevToolPortalArgs({
   /// The name of Dev Tool Portal.
-  final pulumi.Input<String> devToolPortalName;
+  required final pulumi.Input<String> devToolPortalName,
+
   /// The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Service resource.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetDevToolPortalArgs].
-  /// [devToolPortalName] The name of Dev Tool Portal.
-  /// [resourceGroupName] The name of the resource group that contains the resource. You can obtain this value from the Azure Resource Manager API or the portal.
-  /// [serviceName] The name of the Service resource.
-  const GetDevToolPortalArgs({
-    required this.devToolPortalName,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'devToolPortalName': devToolPortalName,
@@ -32,11 +24,17 @@ class GetDevToolPortalArgs {
     };
   }
 
-  factory GetDevToolPortalArgs.fromMap(Map<String, dynamic> map) {
-    return GetDevToolPortalArgs(
-      devToolPortalName: pulumi.Input.fromValue(map['devToolPortalName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      devToolPortalName: pulumi.decodeInput(
+        map['devToolPortalName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

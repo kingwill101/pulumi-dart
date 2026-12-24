@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'server_azure_adonly_authentication_args.dart';
 
 /// Azure Active Directory only authentication.
@@ -161,10 +162,13 @@ import 'server_azure_adonly_authentication_args.dart';
 class ServerAzureADOnlyAuthentication extends pulumi.CustomResource {
   /// Azure Active Directory only Authentication enabled.
   late final pulumi.Output<bool> azureADOnlyAuthentication;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -177,12 +181,14 @@ class ServerAzureADOnlyAuthentication extends pulumi.CustomResource {
     ServerAzureADOnlyAuthenticationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:sql:ServerAzureADOnlyAuthentication',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    azureADOnlyAuthentication = registerOutput<bool>('azureADOnlyAuthentication');
+         'azure-native:sql:ServerAzureADOnlyAuthentication',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    azureADOnlyAuthentication = registerOutput<bool>(
+      'azureADOnlyAuthentication',
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     this.name = registerOutput<String>('name');
     type = registerOutput<String>('type');
@@ -197,9 +203,11 @@ class ServerAzureADOnlyAuthentication extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    azureADOnlyAuthentication = registerOutput<bool>('azureADOnlyAuthentication');
+    azureADOnlyAuthentication = registerOutput<bool>(
+      'azureADOnlyAuthentication',
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     type = registerOutput<String>('type');
   }
 }

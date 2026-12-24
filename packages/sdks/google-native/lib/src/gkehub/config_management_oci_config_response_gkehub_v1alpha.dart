@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// OCI repo configuration for a single cluster
-class ConfigManagementOciConfigResponseGkehubV1alpha {
+class const ConfigManagementOciConfigResponseGkehubV1alpha({
   /// The Google Cloud Service Account Email used for auth when secret_type is gcpServiceAccount.
-  final pulumi.Input<String> gcpServiceAccountEmail;
+  required final pulumi.Input<String> gcpServiceAccountEmail,
+
   /// The absolute path of the directory that contains the local resources. Default: the root directory of the image.
-  final pulumi.Input<String> policyDir;
+  required final pulumi.Input<String> policyDir,
+
   /// Type of secret configured for access to the Git repo.
-  final pulumi.Input<String> secretType;
+  required final pulumi.Input<String> secretType,
+
   /// The OCI image repository URL for the package to sync from. e.g. `LOCATION-docker.pkg.dev/PROJECT_ID/REPOSITORY_NAME/PACKAGE_NAME`.
-  final pulumi.Input<String> syncRepo;
+  required final pulumi.Input<String> syncRepo,
+
   /// Period in seconds between consecutive syncs. Default: 15.
-  final pulumi.Input<String> syncWaitSecs;
-
-  /// Creates a new [ConfigManagementOciConfigResponseGkehubV1alpha].
-  /// [gcpServiceAccountEmail] The Google Cloud Service Account Email used for auth when secret_type is gcpServiceAccount.
-  /// [policyDir] The absolute path of the directory that contains the local resources. Default: the root directory of the image.
-  /// [secretType] Type of secret configured for access to the Git repo.
-  /// [syncRepo] The OCI image repository URL for the package to sync from. e.g. `LOCATION-docker.pkg.dev/PROJECT_ID/REPOSITORY_NAME/PACKAGE_NAME`.
-  /// [syncWaitSecs] Period in seconds between consecutive syncs. Default: 15.
-  const ConfigManagementOciConfigResponseGkehubV1alpha({
-    required this.gcpServiceAccountEmail,
-    required this.policyDir,
-    required this.secretType,
-    required this.syncRepo,
-    required this.syncWaitSecs,
-  });
-
+  required final pulumi.Input<String> syncWaitSecs,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gcpServiceAccountEmail': gcpServiceAccountEmail,
@@ -39,13 +29,19 @@ class ConfigManagementOciConfigResponseGkehubV1alpha {
     };
   }
 
-  factory ConfigManagementOciConfigResponseGkehubV1alpha.fromMap(Map<String, dynamic> map) {
-    return ConfigManagementOciConfigResponseGkehubV1alpha(
-      gcpServiceAccountEmail: pulumi.Input.fromValue(map['gcpServiceAccountEmail'] as String),
-      policyDir: pulumi.Input.fromValue(map['policyDir'] as String),
-      secretType: pulumi.Input.fromValue(map['secretType'] as String),
-      syncRepo: pulumi.Input.fromValue(map['syncRepo'] as String),
-      syncWaitSecs: pulumi.Input.fromValue(map['syncWaitSecs'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gcpServiceAccountEmail: pulumi.decodeInput(
+        map['gcpServiceAccountEmail'],
+        pulumi.decodeString,
+      ),
+      policyDir: pulumi.decodeInput(map['policyDir'], pulumi.decodeString),
+      secretType: pulumi.decodeInput(map['secretType'], pulumi.decodeString),
+      syncRepo: pulumi.decodeInput(map['syncRepo'], pulumi.decodeString),
+      syncWaitSecs: pulumi.decodeInput(
+        map['syncWaitSecs'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

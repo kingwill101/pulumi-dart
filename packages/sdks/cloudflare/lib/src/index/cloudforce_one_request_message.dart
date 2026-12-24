@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cloudforce_one_request_message_args.dart';
 import 'cloudforce_one_request_message_state.dart';
 
@@ -135,16 +136,22 @@ import 'cloudforce_one_request_message_state.dart';
 class CloudforceOneRequestMessage extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Author of message.
   late final pulumi.Output<String> author;
+
   /// Content of message.
   late final pulumi.Output<String?> content;
+
   /// Defines the message creation time.
   late final pulumi.Output<String> created;
+
   /// Whether the message is a follow-on request.
   late final pulumi.Output<bool> isFollowOnRequest;
+
   /// UUID.
   late final pulumi.Output<String> requestId;
+
   /// Defines the message last updated time.
   late final pulumi.Output<String> updated;
 
@@ -157,11 +164,11 @@ class CloudforceOneRequestMessage extends pulumi.CustomResource {
     CloudforceOneRequestMessageArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/cloudforceOneRequestMessage:CloudforceOneRequestMessage',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/cloudforceOneRequestMessage:CloudforceOneRequestMessage',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     author = registerOutput<String>('author');
     content = registerOutput<String?>('content');
@@ -190,11 +197,11 @@ class CloudforceOneRequestMessage extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/cloudforceOneRequestMessage:CloudforceOneRequestMessage',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/cloudforceOneRequestMessage:CloudforceOneRequestMessage',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     author = registerOutput<String>('author');
     content = registerOutput<String?>('content');

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'packet_mirroring_args.dart';
 import 'packet_mirroring_collector_ilb.dart';
 import 'packet_mirroring_filter.dart';
@@ -751,6 +752,7 @@ class PacketMirroring extends pulumi.CustomResource {
   /// set to true.
   /// Structure is documented below.
   late final pulumi.Output<PacketMirroringCollectorIlb> collectorIlb;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -758,32 +760,41 @@ class PacketMirroring extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A human-readable description of the rule.
   late final pulumi.Output<String?> description;
+
   /// Indicates whether or not this packet mirroring takes effect. If set to FALSE, this packet mirroring
   /// policy will not be enforced on the network. The default is TRUE.
   /// Possible values are: `TRUE`, `FALSE`.
   late final pulumi.Output<String> enable;
+
   /// A filter for mirrored traffic.  If unset, all traffic is mirrored.
   /// Structure is documented below.
   late final pulumi.Output<PacketMirroringFilter?> filter;
+
   /// A means of specifying which resources to mirror.
   /// Structure is documented below.
   late final pulumi.Output<PacketMirroringMirroredResources> mirroredResources;
+
   /// The name of the packet mirroring rule
   late final pulumi.Output<String> name;
+
   /// Specifies the mirrored VPC network. Only packets in this network
   /// will be mirrored. All mirrored VMs should have a NIC in the given
   /// network. All mirrored subnetworks should belong to the given network.
   /// Structure is documented below.
   late final pulumi.Output<PacketMirroringNetwork> network;
+
   /// Since only one rule can be active at a time, priority is
   /// used to break ties in the case of two rules that apply to
   /// the same instances.
   late final pulumi.Output<int> priority;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The Region in which the created address should reside.
   /// If it is not provided, the provider region is used.
   late final pulumi.Output<String> region;
@@ -797,19 +808,37 @@ class PacketMirroring extends pulumi.CustomResource {
     PacketMirroringArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/packetMirroring:PacketMirroring',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    collectorIlb = registerOutput<PacketMirroringCollectorIlb>('collectorIlb', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PacketMirroringCollectorIlb.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:compute/packetMirroring:PacketMirroring',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    collectorIlb = registerOutput<PacketMirroringCollectorIlb>(
+      'collectorIlb',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PacketMirroringCollectorIlb.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     enable = registerOutput<String>('enable');
-    filter = registerOutput<PacketMirroringFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PacketMirroringFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    mirroredResources = registerOutput<PacketMirroringMirroredResources>('mirroredResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PacketMirroringMirroredResources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<PacketMirroringFilter?>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PacketMirroringFilter.fromMap),
+    );
+    mirroredResources = registerOutput<PacketMirroringMirroredResources>(
+      'mirroredResources',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PacketMirroringMirroredResources.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    network = registerOutput<PacketMirroringNetwork>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PacketMirroringNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    network = registerOutput<PacketMirroringNetwork>(
+      'network',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PacketMirroringNetwork.fromMap),
+    );
     priority = registerOutput<int>('priority');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
@@ -834,19 +863,37 @@ class PacketMirroring extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/packetMirroring:PacketMirroring',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    collectorIlb = registerOutput<PacketMirroringCollectorIlb>('collectorIlb', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PacketMirroringCollectorIlb.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:compute/packetMirroring:PacketMirroring',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    collectorIlb = registerOutput<PacketMirroringCollectorIlb>(
+      'collectorIlb',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PacketMirroringCollectorIlb.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     enable = registerOutput<String>('enable');
-    filter = registerOutput<PacketMirroringFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PacketMirroringFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    mirroredResources = registerOutput<PacketMirroringMirroredResources>('mirroredResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PacketMirroringMirroredResources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<PacketMirroringFilter?>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PacketMirroringFilter.fromMap),
+    );
+    mirroredResources = registerOutput<PacketMirroringMirroredResources>(
+      'mirroredResources',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PacketMirroringMirroredResources.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    network = registerOutput<PacketMirroringNetwork>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PacketMirroringNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    network = registerOutput<PacketMirroringNetwork>(
+      'network',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PacketMirroringNetwork.fromMap),
+    );
     priority = registerOutput<int>('priority');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
@@ -861,14 +908,32 @@ class PacketMirroring extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    collectorIlb = registerOutput<PacketMirroringCollectorIlb>('collectorIlb', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PacketMirroringCollectorIlb.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    collectorIlb = registerOutput<PacketMirroringCollectorIlb>(
+      'collectorIlb',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PacketMirroringCollectorIlb.fromMap),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     enable = registerOutput<String>('enable');
-    filter = registerOutput<PacketMirroringFilter?>('filter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PacketMirroringFilter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    mirroredResources = registerOutput<PacketMirroringMirroredResources>('mirroredResources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PacketMirroringMirroredResources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    network = registerOutput<PacketMirroringNetwork>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PacketMirroringNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    filter = registerOutput<PacketMirroringFilter?>(
+      'filter',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PacketMirroringFilter.fromMap),
+    );
+    mirroredResources = registerOutput<PacketMirroringMirroredResources>(
+      'mirroredResources',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PacketMirroringMirroredResources.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    network = registerOutput<PacketMirroringNetwork>(
+      'network',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, PacketMirroringNetwork.fromMap),
+    );
     priority = registerOutput<int>('priority');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');

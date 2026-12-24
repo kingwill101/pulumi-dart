@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_agent_pool_args.dart';
 import 'get_agent_pool_result.dart';
 import 'get_transfer_job_args.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetAgentPoolResult> getAgentPoolOutput(
   GetAgentPoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:storagetransfer/v1:getAgentPool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAgentPoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:storagetransfer/v1:getAgentPool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAgentPoolResult.fromMap);
 }
 
 /// Gets a transfer job.
@@ -51,9 +54,11 @@ pulumi.Output<GetTransferJobResult> getTransferJobOutput(
   GetTransferJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:storagetransfer/v1:getTransferJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTransferJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:storagetransfer/v1:getTransferJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTransferJobResult.fromMap);
 }

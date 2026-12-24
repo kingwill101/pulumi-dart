@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Manual TLS server certificate management through a defined secret
-class ManualCertMethod {
+class const ManualCertMethod({
   /// secret containing TLS cert.
-  final pulumi.Input<String> secretName;
+  required final pulumi.Input<String> secretName,
+
   /// namespace of secret; omit to use default namespace.
-  final pulumi.Input<String?>? secretNamespace;
-
-  /// Creates a new [ManualCertMethod].
-  /// [secretName] secret containing TLS cert.
-  /// [secretNamespace] namespace of secret; omit to use default namespace.
-  const ManualCertMethod({
-    required this.secretName,
-    this.secretNamespace,
-  });
-
+  final pulumi.Input<String?>? secretNamespace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'secretName': secretName,
@@ -24,10 +17,13 @@ class ManualCertMethod {
     };
   }
 
-  factory ManualCertMethod.fromMap(Map<String, dynamic> map) {
-    return ManualCertMethod(
-      secretName: pulumi.Input.fromValue(map['secretName'] as String),
-      secretNamespace: (() { final guardedValue = map['secretNamespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretName: pulumi.decodeInput(map['secretName'], pulumi.decodeString),
+      secretNamespace: pulumi.decodeOptionalInput(
+        map['secretNamespace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

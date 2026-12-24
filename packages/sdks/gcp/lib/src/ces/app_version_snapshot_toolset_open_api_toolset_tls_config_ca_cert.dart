@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppVersionSnapshotToolsetOpenApiToolsetTlsConfigCaCert {
+class const AppVersionSnapshotToolsetOpenApiToolsetTlsConfigCaCert({
   /// (Output)
   /// The allowed custom CA certificates (in DER format) for
   /// HTTPS verification. This overrides the default SSL trust store. If this
@@ -14,29 +14,22 @@ class AppVersionSnapshotToolsetOpenApiToolsetTlsConfigCaCert {
   /// -signkey example.com.key \
   /// -out example.com.crt \
   /// -extfile &lt;(printf "\nsubjectAltName='DNS:www.example.com'")
-  final pulumi.Input<String?>? cert;
+  final pulumi.Input<String?>? cert,
+
   /// The display name of the app version.
-  final pulumi.Input<String?>? displayName;
-
-  /// Creates a new [AppVersionSnapshotToolsetOpenApiToolsetTlsConfigCaCert].
-  /// [cert] (Output)
-  /// [displayName] The display name of the app version.
-  const AppVersionSnapshotToolsetOpenApiToolsetTlsConfigCaCert({
-    this.cert,
-    this.displayName,
-  });
-
+  final pulumi.Input<String?>? displayName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cert': ?cert,
-      'displayName': ?displayName,
-    };
+    return <String, dynamic>{'cert': ?cert, 'displayName': ?displayName};
   }
 
-  factory AppVersionSnapshotToolsetOpenApiToolsetTlsConfigCaCert.fromMap(Map<String, dynamic> map) {
-    return AppVersionSnapshotToolsetOpenApiToolsetTlsConfigCaCert(
-      cert: (() { final guardedValue = map['cert']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cert: pulumi.decodeOptionalInput(map['cert'], pulumi.decodeString),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

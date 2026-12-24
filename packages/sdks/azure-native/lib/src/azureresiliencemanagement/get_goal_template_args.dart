@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGoalTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_azureresiliencemanagement_get_goal_template_args_doc}
-class GetGoalTemplateArgs {
+class const GetGoalTemplateArgs({
   /// The name of the goalTemplate
-  final pulumi.Input<String> goalTemplateName;
+  required final pulumi.Input<String> goalTemplateName,
+
   /// The name of the service group.
-  final pulumi.Input<String> serviceGroupName;
-
-  /// Creates a new [GetGoalTemplateArgs].
-  /// [goalTemplateName] The name of the goalTemplate
-  /// [serviceGroupName] The name of the service group.
-  const GetGoalTemplateArgs({
-    required this.goalTemplateName,
-    required this.serviceGroupName,
-  });
-
+  required final pulumi.Input<String> serviceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'goalTemplateName': goalTemplateName,
@@ -27,10 +20,16 @@ class GetGoalTemplateArgs {
     };
   }
 
-  factory GetGoalTemplateArgs.fromMap(Map<String, dynamic> map) {
-    return GetGoalTemplateArgs(
-      goalTemplateName: pulumi.Input.fromValue(map['goalTemplateName'] as String),
-      serviceGroupName: pulumi.Input.fromValue(map['serviceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      goalTemplateName: pulumi.decodeInput(
+        map['goalTemplateName'],
+        pulumi.decodeString,
+      ),
+      serviceGroupName: pulumi.decodeInput(
+        map['serviceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

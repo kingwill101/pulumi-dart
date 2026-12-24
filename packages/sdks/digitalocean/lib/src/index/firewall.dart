@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'firewall_args.dart';
 import 'firewall_inbound_rule.dart';
 import 'firewall_outbound_rule.dart';
@@ -561,26 +562,33 @@ class Firewall extends pulumi.CustomResource {
   /// A time value given in ISO8601 combined date and time format
   /// that represents when the Firewall was created.
   late final pulumi.Output<String> createdAt;
+
   /// The list of the IDs of the Droplets assigned
   /// to the Firewall (max. 10). If you want to assign more droplets to the
   /// Firewall, add Tags to them and use the `tags` argument below.
   late final pulumi.Output<List<int>?> dropletIds;
+
   /// The inbound access rule block for the Firewall.
   /// The `inboundRule` block is documented below.
   late final pulumi.Output<List<FirewallInboundRule>?> inboundRules;
+
   /// The Firewall name
   late final pulumi.Output<String> name;
+
   /// The outbound access rule block for the Firewall.
   /// The `outboundRule` block is documented below.
   late final pulumi.Output<List<FirewallOutboundRule>?> outboundRules;
+
   /// An list of object containing the fields, "dropletId",
   /// "removing", and "status".  It is provided to detail exactly which Droplets
   /// are having their security policies updated.  When empty, all changes
   /// have been successfully applied.
   late final pulumi.Output<List<FirewallPendingChange>> pendingChanges;
+
   /// A status string indicating the current state of the Firewall.
   /// This can be "waiting", "succeeded", or "failed".
   late final pulumi.Output<String> status;
+
   /// The names of the Tags assigned to the Firewall (max. 5).
   late final pulumi.Output<List<String>?> tags;
 
@@ -593,19 +601,50 @@ class Firewall extends pulumi.CustomResource {
     FirewallArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/firewall:Firewall',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/firewall:Firewall',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
-    dropletIds = registerOutput<List<int>?>('dropletIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
-    inboundRules = registerOutput<List<FirewallInboundRule>?>('inboundRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallInboundRule>(guardedValue, (value) => FirewallInboundRule.fromMap((value as Map).cast<String, dynamic>())); });
+    dropletIds = registerOutput<List<int>?>(
+      'dropletIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
+    inboundRules = registerOutput<List<FirewallInboundRule>?>(
+      'inboundRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallInboundRule.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    outboundRules = registerOutput<List<FirewallOutboundRule>?>('outboundRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallOutboundRule>(guardedValue, (value) => FirewallOutboundRule.fromMap((value as Map).cast<String, dynamic>())); });
-    pendingChanges = registerOutput<List<FirewallPendingChange>>('pendingChanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPendingChange>(guardedValue, (value) => FirewallPendingChange.fromMap((value as Map).cast<String, dynamic>())); });
+    outboundRules = registerOutput<List<FirewallOutboundRule>?>(
+      'outboundRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallOutboundRule.fromMap),
+      ),
+    );
+    pendingChanges = registerOutput<List<FirewallPendingChange>>(
+      'pendingChanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FirewallPendingChange.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Firewall] resource's state with the given [name] and [id].
@@ -627,19 +666,50 @@ class Firewall extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/firewall:Firewall',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/firewall:Firewall',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
-    dropletIds = registerOutput<List<int>?>('dropletIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
-    inboundRules = registerOutput<List<FirewallInboundRule>?>('inboundRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallInboundRule>(guardedValue, (value) => FirewallInboundRule.fromMap((value as Map).cast<String, dynamic>())); });
+    dropletIds = registerOutput<List<int>?>(
+      'dropletIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
+    inboundRules = registerOutput<List<FirewallInboundRule>?>(
+      'inboundRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallInboundRule.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    outboundRules = registerOutput<List<FirewallOutboundRule>?>('outboundRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallOutboundRule>(guardedValue, (value) => FirewallOutboundRule.fromMap((value as Map).cast<String, dynamic>())); });
-    pendingChanges = registerOutput<List<FirewallPendingChange>>('pendingChanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPendingChange>(guardedValue, (value) => FirewallPendingChange.fromMap((value as Map).cast<String, dynamic>())); });
+    outboundRules = registerOutput<List<FirewallOutboundRule>?>(
+      'outboundRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallOutboundRule.fromMap),
+      ),
+    );
+    pendingChanges = registerOutput<List<FirewallPendingChange>>(
+      'pendingChanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FirewallPendingChange.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Firewall] resource.
@@ -652,12 +722,43 @@ class Firewall extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     createdAt = registerOutput<String>('createdAt');
-    dropletIds = registerOutput<List<int>?>('dropletIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<int>(); });
-    inboundRules = registerOutput<List<FirewallInboundRule>?>('inboundRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallInboundRule>(guardedValue, (value) => FirewallInboundRule.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    outboundRules = registerOutput<List<FirewallOutboundRule>?>('outboundRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallOutboundRule>(guardedValue, (value) => FirewallOutboundRule.fromMap((value as Map).cast<String, dynamic>())); });
-    pendingChanges = registerOutput<List<FirewallPendingChange>>('pendingChanges', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FirewallPendingChange>(guardedValue, (value) => FirewallPendingChange.fromMap((value as Map).cast<String, dynamic>())); });
+    dropletIds = registerOutput<List<int>?>(
+      'dropletIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeInt),
+      ),
+    );
+    inboundRules = registerOutput<List<FirewallInboundRule>?>(
+      'inboundRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallInboundRule.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    outboundRules = registerOutput<List<FirewallOutboundRule>?>(
+      'outboundRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, FirewallOutboundRule.fromMap),
+      ),
+    );
+    pendingChanges = registerOutput<List<FirewallPendingChange>>(
+      'pendingChanges',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FirewallPendingChange.fromMap),
+      ),
+    );
     status = registerOutput<String>('status');
-    tags = registerOutput<List<String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tags = registerOutput<List<String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

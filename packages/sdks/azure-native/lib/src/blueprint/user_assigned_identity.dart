@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// User-assigned managed identity.
-class UserAssignedIdentity {
+class const UserAssignedIdentity({
   /// Client App Id associated with this identity.
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// Azure Active Directory principal ID associated with this Identity.
-  final pulumi.Input<String?>? principalId;
-
-  /// Creates a new [UserAssignedIdentity].
-  /// [clientId] Client App Id associated with this identity.
-  /// [principalId] Azure Active Directory principal ID associated with this Identity.
-  const UserAssignedIdentity({
-    this.clientId,
-    this.principalId,
-  });
-
+  final pulumi.Input<String?>? principalId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': ?clientId,
@@ -24,10 +17,16 @@ class UserAssignedIdentity {
     };
   }
 
-  factory UserAssignedIdentity.fromMap(Map<String, dynamic> map) {
-    return UserAssignedIdentity(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

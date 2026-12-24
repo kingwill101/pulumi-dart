@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'per_instance_config_args.dart';
 import 'per_instance_config_preserved_state.dart';
 import 'per_instance_config_state.dart';
@@ -626,6 +627,7 @@ class PerInstanceConfig extends pulumi.CustomResource {
   /// * REFRESH
   /// * NONE
   late final pulumi.Output<List<String>?> allowedActions;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -633,8 +635,10 @@ class PerInstanceConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The instance group manager this instance config is part of.
   late final pulumi.Output<String> instanceGroupManager;
+
   /// The minimal action to perform on the instance during an update.
   /// Default is `NONE`. Possible values are:
   /// * REPLACE
@@ -642,6 +646,7 @@ class PerInstanceConfig extends pulumi.CustomResource {
   /// * REFRESH
   /// * NONE
   late final pulumi.Output<String?> minimalAction;
+
   /// The most disruptive action to perform on the instance during an update.
   /// Default is `REPLACE`. Possible values are:
   /// * REPLACE
@@ -649,21 +654,27 @@ class PerInstanceConfig extends pulumi.CustomResource {
   /// * REFRESH
   /// * NONE
   late final pulumi.Output<String?> mostDisruptiveAllowedAction;
+
   /// The name for this per-instance config and its corresponding instance.
   late final pulumi.Output<String> name;
+
   /// The preserved state for this instance.
   /// Structure is documented below.
   late final pulumi.Output<PerInstanceConfigPreservedState?> preservedState;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// When true, deleting this config will immediately remove the underlying instance.
   /// When false, deleting this config will use the behavior as determined by remove_instance_on_destroy.
   late final pulumi.Output<bool?> removeInstanceOnDestroy;
+
   /// When true, deleting this config will immediately remove any specified state from the underlying instance.
   /// When false, deleting this config will *not* immediately remove any state from the underlying instance.
   /// State will be removed on the next instance recreation or update.
   late final pulumi.Output<bool?> removeInstanceStateOnDestroy;
+
   /// Zone where the containing instance group manager is located
   late final pulumi.Output<String> zone;
 
@@ -676,21 +687,37 @@ class PerInstanceConfig extends pulumi.CustomResource {
     PerInstanceConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/perInstanceConfig:PerInstanceConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    allowedActions = registerOutput<List<String>?>('allowedActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:compute/perInstanceConfig:PerInstanceConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    allowedActions = registerOutput<List<String>?>(
+      'allowedActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     instanceGroupManager = registerOutput<String>('instanceGroupManager');
     minimalAction = registerOutput<String?>('minimalAction');
-    mostDisruptiveAllowedAction = registerOutput<String?>('mostDisruptiveAllowedAction');
+    mostDisruptiveAllowedAction = registerOutput<String?>(
+      'mostDisruptiveAllowedAction',
+    );
     this.name = registerOutput<String>('name');
-    preservedState = registerOutput<PerInstanceConfigPreservedState?>('preservedState', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PerInstanceConfigPreservedState.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    preservedState = registerOutput<PerInstanceConfigPreservedState?>(
+      'preservedState',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PerInstanceConfigPreservedState.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     removeInstanceOnDestroy = registerOutput<bool?>('removeInstanceOnDestroy');
-    removeInstanceStateOnDestroy = registerOutput<bool?>('removeInstanceStateOnDestroy');
+    removeInstanceStateOnDestroy = registerOutput<bool?>(
+      'removeInstanceStateOnDestroy',
+    );
     zone = registerOutput<String>('zone');
   }
 
@@ -713,21 +740,37 @@ class PerInstanceConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:compute/perInstanceConfig:PerInstanceConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    allowedActions = registerOutput<List<String>?>('allowedActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'gcp:compute/perInstanceConfig:PerInstanceConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    allowedActions = registerOutput<List<String>?>(
+      'allowedActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     instanceGroupManager = registerOutput<String>('instanceGroupManager');
     minimalAction = registerOutput<String?>('minimalAction');
-    mostDisruptiveAllowedAction = registerOutput<String?>('mostDisruptiveAllowedAction');
+    mostDisruptiveAllowedAction = registerOutput<String?>(
+      'mostDisruptiveAllowedAction',
+    );
     this.name = registerOutput<String>('name');
-    preservedState = registerOutput<PerInstanceConfigPreservedState?>('preservedState', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PerInstanceConfigPreservedState.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    preservedState = registerOutput<PerInstanceConfigPreservedState?>(
+      'preservedState',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PerInstanceConfigPreservedState.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     removeInstanceOnDestroy = registerOutput<bool?>('removeInstanceOnDestroy');
-    removeInstanceStateOnDestroy = registerOutput<bool?>('removeInstanceStateOnDestroy');
+    removeInstanceStateOnDestroy = registerOutput<bool?>(
+      'removeInstanceStateOnDestroy',
+    );
     zone = registerOutput<String>('zone');
   }
 
@@ -740,16 +783,32 @@ class PerInstanceConfig extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    allowedActions = registerOutput<List<String>?>('allowedActions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    allowedActions = registerOutput<List<String>?>(
+      'allowedActions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     instanceGroupManager = registerOutput<String>('instanceGroupManager');
     minimalAction = registerOutput<String?>('minimalAction');
-    mostDisruptiveAllowedAction = registerOutput<String?>('mostDisruptiveAllowedAction');
-    this.name = registerOutput<String>('name');
-    preservedState = registerOutput<PerInstanceConfigPreservedState?>('preservedState', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PerInstanceConfigPreservedState.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mostDisruptiveAllowedAction = registerOutput<String?>(
+      'mostDisruptiveAllowedAction',
+    );
+    name = registerOutput<String>('name');
+    preservedState = registerOutput<PerInstanceConfigPreservedState?>(
+      'preservedState',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PerInstanceConfigPreservedState.fromMap,
+      ),
+    );
     project = registerOutput<String>('project');
     removeInstanceOnDestroy = registerOutput<bool?>('removeInstanceOnDestroy');
-    removeInstanceStateOnDestroy = registerOutput<bool?>('removeInstanceStateOnDestroy');
+    removeInstanceStateOnDestroy = registerOutput<bool?>(
+      'removeInstanceStateOnDestroy',
+    );
     zone = registerOutput<String>('zone');
   }
 }

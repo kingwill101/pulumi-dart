@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ApplicationSnapshot resources.
-class ApplicationSnapshotState {
+class const ApplicationSnapshotState({
   /// Name of an existing Kinesis Analytics v2 Application. Note that the application must be running for a snapshot to be created.
-  final pulumi.Input<String?>? applicationName;
+  final pulumi.Input<String?>? applicationName,
+
   /// Current application version ID when the snapshot was created.
-  final pulumi.Input<int?>? applicationVersionId;
+  final pulumi.Input<int?>? applicationVersionId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Timestamp of the application snapshot.
-  final pulumi.Input<String?>? snapshotCreationTimestamp;
+  final pulumi.Input<String?>? snapshotCreationTimestamp,
+
   /// Name of the application snapshot.
-  final pulumi.Input<String?>? snapshotName;
-
-  /// Creates a new [ApplicationSnapshotState].
-  /// [applicationName] Name of an existing Kinesis Analytics v2 Application. Note that the application must be running for a snapshot to be created.
-  /// [applicationVersionId] Current application version ID when the snapshot was created.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [snapshotCreationTimestamp] Timestamp of the application snapshot.
-  /// [snapshotName] Name of the application snapshot.
-  const ApplicationSnapshotState({
-    this.applicationName,
-    this.applicationVersionId,
-    this.region,
-    this.snapshotCreationTimestamp,
-    this.snapshotName,
-  });
-
+  final pulumi.Input<String?>? snapshotName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationName': ?applicationName,
@@ -39,13 +29,25 @@ class ApplicationSnapshotState {
     };
   }
 
-  factory ApplicationSnapshotState.fromMap(Map<String, dynamic> map) {
-    return ApplicationSnapshotState(
-      applicationName: (() { final guardedValue = map['applicationName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      applicationVersionId: (() { final guardedValue = map['applicationVersionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      snapshotCreationTimestamp: (() { final guardedValue = map['snapshotCreationTimestamp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      snapshotName: (() { final guardedValue = map['snapshotName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationName: pulumi.decodeOptionalInput(
+        map['applicationName'],
+        pulumi.decodeString,
+      ),
+      applicationVersionId: pulumi.decodeOptionalInput(
+        map['applicationVersionId'],
+        pulumi.decodeInt,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      snapshotCreationTimestamp: pulumi.decodeOptionalInput(
+        map['snapshotCreationTimestamp'],
+        pulumi.decodeString,
+      ),
+      snapshotName: pulumi.decodeOptionalInput(
+        map['snapshotName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

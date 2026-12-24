@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FrontdoorSecretSecretCustomerCertificate {
+class const FrontdoorSecretSecretCustomerCertificate({
   /// The ID of the Key Vault certificate resource to use. Changing this forces a new Front Door Secret to be created.
   ///
   /// &gt; **Note:** If you would like to use the **latest version** of the Key Vault Certificate use the Key Vault Certificates `versionlessId` attribute as the `keyVaultCertificateId` fields value(e.g. `keyVaultCertificateId = azurerm_key_vault_certificate.example.versionless_id`).
-  final pulumi.Input<String> keyVaultCertificateId;
+  required final pulumi.Input<String> keyVaultCertificateId,
+
   /// One or more `subject alternative names` contained within the key vault certificate.
-  final pulumi.Input<List<String>?>? subjectAlternativeNames;
-
-  /// Creates a new [FrontdoorSecretSecretCustomerCertificate].
-  /// [keyVaultCertificateId] The ID of the Key Vault certificate resource to use. Changing this forces a new Front Door Secret to be created.
-  /// [subjectAlternativeNames] One or more `subject alternative names` contained within the key vault certificate.
-  const FrontdoorSecretSecretCustomerCertificate({
-    required this.keyVaultCertificateId,
-    this.subjectAlternativeNames,
-  });
-
+  final pulumi.Input<List<String>?>? subjectAlternativeNames,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyVaultCertificateId': keyVaultCertificateId,
@@ -25,10 +18,16 @@ class FrontdoorSecretSecretCustomerCertificate {
     };
   }
 
-  factory FrontdoorSecretSecretCustomerCertificate.fromMap(Map<String, dynamic> map) {
-    return FrontdoorSecretSecretCustomerCertificate(
-      keyVaultCertificateId: pulumi.Input.fromValue(map['keyVaultCertificateId'] as String),
-      subjectAlternativeNames: (() { final guardedValue = map['subjectAlternativeNames']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyVaultCertificateId: pulumi.decodeInput(
+        map['keyVaultCertificateId'],
+        pulumi.decodeString,
+      ),
+      subjectAlternativeNames: pulumi.decodeOptionalInput(
+        map['subjectAlternativeNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

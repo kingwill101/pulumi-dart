@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ConnectionSslConfigClientPrivateKeyPass {
+class const ConnectionSslConfigClientPrivateKeyPass({
   /// Secret version of Secret Value for Config variable.
-  final pulumi.Input<String> secretVersion;
-
-  /// Creates a new [ConnectionSslConfigClientPrivateKeyPass].
-  /// [secretVersion] Secret version of Secret Value for Config variable.
-  const ConnectionSslConfigClientPrivateKeyPass({
-    required this.secretVersion,
-  });
-
+  required final pulumi.Input<String> secretVersion,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretVersion': secretVersion,
-    };
+    return <String, dynamic>{'secretVersion': secretVersion};
   }
 
-  factory ConnectionSslConfigClientPrivateKeyPass.fromMap(Map<String, dynamic> map) {
-    return ConnectionSslConfigClientPrivateKeyPass(
-      secretVersion: pulumi.Input.fromValue(map['secretVersion'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretVersion: pulumi.decodeInput(
+        map['secretVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

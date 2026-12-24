@@ -2,31 +2,24 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFunctionFileSystemConfig {
+class const GetFunctionFileSystemConfig({
   /// ARN of the Amazon EFS Access Point that provides access to the file system.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// Path where the function can access the file system, starting with `/mnt/`.
-  final pulumi.Input<String> localMountPath;
-
-  /// Creates a new [GetFunctionFileSystemConfig].
-  /// [arn] ARN of the Amazon EFS Access Point that provides access to the file system.
-  /// [localMountPath] Path where the function can access the file system, starting with `/mnt/`.
-  const GetFunctionFileSystemConfig({
-    required this.arn,
-    required this.localMountPath,
-  });
-
+  required final pulumi.Input<String> localMountPath,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'arn': arn,
-      'localMountPath': localMountPath,
-    };
+    return <String, dynamic>{'arn': arn, 'localMountPath': localMountPath};
   }
 
-  factory GetFunctionFileSystemConfig.fromMap(Map<String, dynamic> map) {
-    return GetFunctionFileSystemConfig(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      localMountPath: pulumi.Input.fromValue(map['localMountPath'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      localMountPath: pulumi.decodeInput(
+        map['localMountPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

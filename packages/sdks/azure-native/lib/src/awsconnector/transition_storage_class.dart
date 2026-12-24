@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The storage class to which you want the object to transition.
-enum TransitionStorageClass implements pulumi.PulumiEnum<String> {
+enum TransitionStorageClass(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dEEPARCHIVE("DEEP_ARCHIVE"),
   gLACIER("GLACIER"),
   gLACIERIR("GLACIER_IR"),
@@ -9,16 +10,13 @@ enum TransitionStorageClass implements pulumi.PulumiEnum<String> {
   oNEZONEIA("ONEZONE_IA"),
   sTANDARDIA("STANDARD_IA");
 
-  const TransitionStorageClass(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TransitionStorageClass fromValue(String value) {
-    for (final item in TransitionStorageClass.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TransitionStorageClass value: $value');
-  }
+  static TransitionStorageClass fromValue(String value) => switch (value) {
+    "DEEP_ARCHIVE" => .dEEPARCHIVE,
+    "GLACIER" => .gLACIER,
+    "GLACIER_IR" => .gLACIERIR,
+    "INTELLIGENT_TIERING" => .iNTELLIGENTTIERING,
+    "ONEZONE_IA" => .oNEZONEIA,
+    "STANDARD_IA" => .sTANDARDIA,
+    _ => throw ArgumentError('Unknown TransitionStorageClass value: $value'),
+  };
 }

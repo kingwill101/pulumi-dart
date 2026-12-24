@@ -6,23 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReplicationSubnetGroup.
 /// {@endtemplate}
 /// {@macro pulumi_dms_get_replication_subnet_group_get_replication_subnet_group_args_doc}
-class GetReplicationSubnetGroupArgs {
+class const GetReplicationSubnetGroupArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Name for the replication subnet group. This value is stored as a lowercase string. It must contain no more than 255 alphanumeric characters, periods, spaces, underscores, or hyphens and cannot be `default`.
-  final pulumi.Input<String> replicationSubnetGroupId;
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GetReplicationSubnetGroupArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [replicationSubnetGroupId] Name for the replication subnet group. This value is stored as a lowercase string. It must contain no more than 255 alphanumeric characters, periods, spaces, underscores, or hyphens and cannot be `default`.
-  /// [tags] Optional.
-  const GetReplicationSubnetGroupArgs({
-    this.region,
-    required this.replicationSubnetGroupId,
-    this.tags,
-  });
-
+  required final pulumi.Input<String> replicationSubnetGroupId,
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'region': ?region,
@@ -31,11 +22,17 @@ class GetReplicationSubnetGroupArgs {
     };
   }
 
-  factory GetReplicationSubnetGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetReplicationSubnetGroupArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replicationSubnetGroupId: pulumi.Input.fromValue(map['replicationSubnetGroupId'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      replicationSubnetGroupId: pulumi.decodeInput(
+        map['replicationSubnetGroupId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

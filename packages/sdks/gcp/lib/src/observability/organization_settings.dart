@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_settings_args.dart';
 import 'organization_settings_state.dart';
 
@@ -488,14 +489,19 @@ import 'organization_settings_state.dart';
 class OrganizationSettings extends pulumi.CustomResource {
   /// The default storage location for new resources, e.g. buckets. Only valid for global location.
   late final pulumi.Output<String?> defaultStorageLocation;
+
   /// The default Cloud KMS key to use for new resources. Only valid for regional locations.
   late final pulumi.Output<String?> kmsKeyName;
+
   /// The location of the settings.
   late final pulumi.Output<String> location;
+
   /// The resource name of the settings.
   late final pulumi.Output<String> name;
+
   /// The organization ID.
   late final pulumi.Output<String> organization;
+
   /// The service account used by Cloud Observability for this organization.
   late final pulumi.Output<String> serviceAccountId;
 
@@ -508,11 +514,11 @@ class OrganizationSettings extends pulumi.CustomResource {
     OrganizationSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:observability/organizationSettings:OrganizationSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:observability/organizationSettings:OrganizationSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     defaultStorageLocation = registerOutput<String?>('defaultStorageLocation');
     kmsKeyName = registerOutput<String?>('kmsKeyName');
     location = registerOutput<String>('location');
@@ -540,11 +546,11 @@ class OrganizationSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:observability/organizationSettings:OrganizationSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:observability/organizationSettings:OrganizationSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     defaultStorageLocation = registerOutput<String?>('defaultStorageLocation');
     kmsKeyName = registerOutput<String?>('kmsKeyName');
     location = registerOutput<String>('location');
@@ -565,7 +571,7 @@ class OrganizationSettings extends pulumi.CustomResource {
     defaultStorageLocation = registerOutput<String?>('defaultStorageLocation');
     kmsKeyName = registerOutput<String?>('kmsKeyName');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     organization = registerOutput<String>('organization');
     serviceAccountId = registerOutput<String>('serviceAccountId');
   }

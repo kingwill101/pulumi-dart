@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPrivateEndpointConnectionController.
 /// {@endtemplate}
 /// {@macro pulumi_offazure_get_private_endpoint_connection_controller_args_doc}
-class GetPrivateEndpointConnectionControllerArgs {
+class const GetPrivateEndpointConnectionControllerArgs({
   /// Private link resource name.
-  final pulumi.Input<String> peConnectionName;
+  required final pulumi.Input<String> peConnectionName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Site name
-  final pulumi.Input<String> siteName;
-
-  /// Creates a new [GetPrivateEndpointConnectionControllerArgs].
-  /// [peConnectionName] Private link resource name.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [siteName] Site name
-  const GetPrivateEndpointConnectionControllerArgs({
-    required this.peConnectionName,
-    required this.resourceGroupName,
-    required this.siteName,
-  });
-
+  required final pulumi.Input<String> siteName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'peConnectionName': peConnectionName,
@@ -32,11 +24,17 @@ class GetPrivateEndpointConnectionControllerArgs {
     };
   }
 
-  factory GetPrivateEndpointConnectionControllerArgs.fromMap(Map<String, dynamic> map) {
-    return GetPrivateEndpointConnectionControllerArgs(
-      peConnectionName: pulumi.Input.fromValue(map['peConnectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      siteName: pulumi.Input.fromValue(map['siteName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      peConnectionName: pulumi.decodeInput(
+        map['peConnectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      siteName: pulumi.decodeInput(map['siteName'], pulumi.decodeString),
     );
   }
 }

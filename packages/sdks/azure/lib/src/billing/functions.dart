@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_enrollment_account_scope_args.dart';
 import 'get_enrollment_account_scope_result.dart';
 import 'get_mca_account_scope_args.dart';
@@ -149,11 +150,13 @@ pulumi.Output<GetEnrollmentAccountScopeResult> getEnrollmentAccountScopeOutput(
   GetEnrollmentAccountScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:billing/getEnrollmentAccountScope:getEnrollmentAccountScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEnrollmentAccountScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:billing/getEnrollmentAccountScope:getEnrollmentAccountScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEnrollmentAccountScopeResult.fromMap);
 }
 
 /// Use this data source to access an ID for your MCA Account billing scope.
@@ -306,11 +309,13 @@ pulumi.Output<GetMcaAccountScopeResult> getMcaAccountScopeOutput(
   GetMcaAccountScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:billing/getMcaAccountScope:getMcaAccountScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMcaAccountScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:billing/getMcaAccountScope:getMcaAccountScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMcaAccountScopeResult.fromMap);
 }
 
 /// Use this data source to access an ID for your MPA Account billing scope.
@@ -456,9 +461,11 @@ pulumi.Output<GetMpaAccountScopeResult> getMpaAccountScopeOutput(
   GetMpaAccountScopeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:billing/getMpaAccountScope:getMpaAccountScope',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMpaAccountScopeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:billing/getMpaAccountScope:getMpaAccountScope',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMpaAccountScopeResult.fromMap);
 }

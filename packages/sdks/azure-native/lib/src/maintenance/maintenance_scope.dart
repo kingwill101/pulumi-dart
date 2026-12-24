@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets maintenanceScope of the configuration
-enum MaintenanceScope implements pulumi.PulumiEnum<String> {
+enum MaintenanceScope(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   host("Host"),
   resource("Resource"),
   oSImage("OSImage"),
@@ -10,16 +11,14 @@ enum MaintenanceScope implements pulumi.PulumiEnum<String> {
   sQLDB("SQLDB"),
   sQLManagedInstance("SQLManagedInstance");
 
-  const MaintenanceScope(this.wireValue);
-  @override
-  final String wireValue;
-
-  static MaintenanceScope fromValue(String value) {
-    for (final item in MaintenanceScope.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown MaintenanceScope value: $value');
-  }
+  static MaintenanceScope fromValue(String value) => switch (value) {
+    "Host" => .host,
+    "Resource" => .resource,
+    "OSImage" => .oSImage,
+    "Extension" => .extension,
+    "InGuestPatch" => .inGuestPatch,
+    "SQLDB" => .sQLDB,
+    "SQLManagedInstance" => .sQLManagedInstance,
+    _ => throw ArgumentError('Unknown MaintenanceScope value: $value'),
+  };
 }

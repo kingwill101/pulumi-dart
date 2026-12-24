@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IdentitySourceConfigurationOpenIdConnectConfigurationTokenSelectionAccessTokenOnly {
+class const IdentitySourceConfigurationOpenIdConnectConfigurationTokenSelectionAccessTokenOnly({
   /// Access token aud claim values that you want to accept in your policy store.
-  final pulumi.Input<List<String>?>? audiences;
+  final pulumi.Input<List<String>?>? audiences,
+
   /// Claim that determines the principal in OIDC access tokens.
-  final pulumi.Input<String?>? principalIdClaim;
-
-  /// Creates a new [IdentitySourceConfigurationOpenIdConnectConfigurationTokenSelectionAccessTokenOnly].
-  /// [audiences] Access token aud claim values that you want to accept in your policy store.
-  /// [principalIdClaim] Claim that determines the principal in OIDC access tokens.
-  const IdentitySourceConfigurationOpenIdConnectConfigurationTokenSelectionAccessTokenOnly({
-    this.audiences,
-    this.principalIdClaim,
-  });
-
+  final pulumi.Input<String?>? principalIdClaim,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'audiences': ?audiences,
@@ -23,10 +16,16 @@ class IdentitySourceConfigurationOpenIdConnectConfigurationTokenSelectionAccessT
     };
   }
 
-  factory IdentitySourceConfigurationOpenIdConnectConfigurationTokenSelectionAccessTokenOnly.fromMap(Map<String, dynamic> map) {
-    return IdentitySourceConfigurationOpenIdConnectConfigurationTokenSelectionAccessTokenOnly(
-      audiences: (() { final guardedValue = map['audiences']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      principalIdClaim: (() { final guardedValue = map['principalIdClaim']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      audiences: pulumi.decodeOptionalInput(
+        map['audiences'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      principalIdClaim: pulumi.decodeOptionalInput(
+        map['principalIdClaim'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

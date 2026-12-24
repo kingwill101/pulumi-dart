@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'parser_extension_args.dart';
 import 'parser_extension_dynamic_parsing.dart';
 import 'parser_extension_field_extractors.dart';
@@ -641,8 +642,10 @@ import 'parser_extension_state.dart';
 class ParserExtension extends pulumi.CustomResource {
   /// Parser config could be a cbn snippet.
   late final pulumi.Output<String?> cbnSnippet;
+
   /// The time the parser extension was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -650,33 +653,45 @@ class ParserExtension extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A representation of a parser extension as dynamic parsing config.
   /// Structure is documented below.
   late final pulumi.Output<ParserExtensionDynamicParsing?> dynamicParsing;
+
   /// The latest extension
   /// validation report for this extension.
   late final pulumi.Output<String> extensionValidationReport;
+
   /// A representation of a parser extension as a set of field extractors.
   /// Structure is documented below.
   late final pulumi.Output<ParserExtensionFieldExtractors?> fieldExtractors;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> instance;
+
   /// The time the config was last serving live traffic.
   late final pulumi.Output<String> lastLiveTime;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> location;
+
   /// Raw log used to assist the user in creation of augmentation.
   late final pulumi.Output<String?> log;
+
   /// Resource ID segment making up resource `name`. It identifies the resource within its parent collection as described in https://google.aip.dev/122.
   late final pulumi.Output<String> logType;
+
   /// Format:
   /// projects/{project}/locations/{location}/instances/{instance}/logTypes/{logtype}/parserExtensions/{parserExtension}
   late final pulumi.Output<String> name;
+
   /// Output only. The server-generated ID of the parser extension.
   late final pulumi.Output<String> parserextension;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The state of the parser extension
   /// Possible values:
   /// NEW
@@ -688,10 +703,13 @@ class ParserExtension extends pulumi.CustomResource {
   /// ARCHIVED
   /// VALIDATION_SKIPPED
   late final pulumi.Output<String> state;
+
   /// The time the config state was last changed.
   late final pulumi.Output<String> stateLastChangedTime;
+
   /// The validation report generated during extension validation.
   late final pulumi.Output<String> validationReport;
+
   /// Flag to bypass parser extension validation.
   /// If enabled, the parser extension won't be rejected during the validation
   /// phase and validation will be skipped.
@@ -706,17 +724,31 @@ class ParserExtension extends pulumi.CustomResource {
     ParserExtensionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/parserExtension:ParserExtension',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:chronicle/parserExtension:ParserExtension',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     cbnSnippet = registerOutput<String?>('cbnSnippet');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    dynamicParsing = registerOutput<ParserExtensionDynamicParsing?>('dynamicParsing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ParserExtensionDynamicParsing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    extensionValidationReport = registerOutput<String>('extensionValidationReport');
-    fieldExtractors = registerOutput<ParserExtensionFieldExtractors?>('fieldExtractors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ParserExtensionFieldExtractors.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dynamicParsing = registerOutput<ParserExtensionDynamicParsing?>(
+      'dynamicParsing',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ParserExtensionDynamicParsing.fromMap,
+      ),
+    );
+    extensionValidationReport = registerOutput<String>(
+      'extensionValidationReport',
+    );
+    fieldExtractors = registerOutput<ParserExtensionFieldExtractors?>(
+      'fieldExtractors',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ParserExtensionFieldExtractors.fromMap,
+      ),
+    );
     instance = registerOutput<String>('instance');
     lastLiveTime = registerOutput<String>('lastLiveTime');
     location = registerOutput<String>('location');
@@ -750,17 +782,31 @@ class ParserExtension extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:chronicle/parserExtension:ParserExtension',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:chronicle/parserExtension:ParserExtension',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cbnSnippet = registerOutput<String?>('cbnSnippet');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    dynamicParsing = registerOutput<ParserExtensionDynamicParsing?>('dynamicParsing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ParserExtensionDynamicParsing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    extensionValidationReport = registerOutput<String>('extensionValidationReport');
-    fieldExtractors = registerOutput<ParserExtensionFieldExtractors?>('fieldExtractors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ParserExtensionFieldExtractors.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dynamicParsing = registerOutput<ParserExtensionDynamicParsing?>(
+      'dynamicParsing',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ParserExtensionDynamicParsing.fromMap,
+      ),
+    );
+    extensionValidationReport = registerOutput<String>(
+      'extensionValidationReport',
+    );
+    fieldExtractors = registerOutput<ParserExtensionFieldExtractors?>(
+      'fieldExtractors',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ParserExtensionFieldExtractors.fromMap,
+      ),
+    );
     instance = registerOutput<String>('instance');
     lastLiveTime = registerOutput<String>('lastLiveTime');
     location = registerOutput<String>('location');
@@ -787,15 +833,29 @@ class ParserExtension extends pulumi.CustomResource {
     cbnSnippet = registerOutput<String?>('cbnSnippet');
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    dynamicParsing = registerOutput<ParserExtensionDynamicParsing?>('dynamicParsing', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ParserExtensionDynamicParsing.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    extensionValidationReport = registerOutput<String>('extensionValidationReport');
-    fieldExtractors = registerOutput<ParserExtensionFieldExtractors?>('fieldExtractors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ParserExtensionFieldExtractors.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dynamicParsing = registerOutput<ParserExtensionDynamicParsing?>(
+      'dynamicParsing',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ParserExtensionDynamicParsing.fromMap,
+      ),
+    );
+    extensionValidationReport = registerOutput<String>(
+      'extensionValidationReport',
+    );
+    fieldExtractors = registerOutput<ParserExtensionFieldExtractors?>(
+      'fieldExtractors',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ParserExtensionFieldExtractors.fromMap,
+      ),
+    );
     instance = registerOutput<String>('instance');
     lastLiveTime = registerOutput<String>('lastLiveTime');
     location = registerOutput<String>('location');
     log = registerOutput<String?>('log');
     logType = registerOutput<String>('logType');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parserextension = registerOutput<String>('parserextension');
     project = registerOutput<String>('project');
     state = registerOutput<String>('state');

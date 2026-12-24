@@ -1,28 +1,31 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cx_agent_git_integration_settings_github_settings.dart';
 
-class CxAgentGitIntegrationSettings {
+class const CxAgentGitIntegrationSettings({
   /// Settings of integration with GitHub.
   /// Structure is documented below.
-  final pulumi.Input<CxAgentGitIntegrationSettingsGithubSettings?>? githubSettings;
-
-  /// Creates a new [CxAgentGitIntegrationSettings].
-  /// [githubSettings] Settings of integration with GitHub.
-  const CxAgentGitIntegrationSettings({
-    this.githubSettings,
-  });
-
+  final pulumi.Input<CxAgentGitIntegrationSettingsGithubSettings?>?
+  githubSettings,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'githubSettings': ?pulumi.Input.mapOptionalInputValue<CxAgentGitIntegrationSettingsGithubSettings, Map<String, dynamic>>(githubSettings, (value) => value.toMap()),
+      'githubSettings':
+          ?pulumi.Input.mapOptionalInputValue<
+            CxAgentGitIntegrationSettingsGithubSettings,
+            Map<String, dynamic>
+          >(githubSettings, (value) => value.toMap()),
     };
   }
 
-  factory CxAgentGitIntegrationSettings.fromMap(Map<String, dynamic> map) {
-    return CxAgentGitIntegrationSettings(
-      githubSettings: (() { final guardedValue = map['githubSettings']; if (guardedValue == null) return null; return pulumi.Input.fromValue(CxAgentGitIntegrationSettingsGithubSettings.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      githubSettings: pulumi.decodeOptionalObjectInput(
+        map['githubSettings'],
+        CxAgentGitIntegrationSettingsGithubSettings.fromMap,
+      ),
     );
   }
 }

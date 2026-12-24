@@ -1,28 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'aksidentity_type.dart';
 
 /// Identity of the Extension resource in an AKS cluster
-class ExtensionAksAssignedIdentity {
+class const ExtensionAksAssignedIdentity({
   /// The identity type.
-  final pulumi.Input<AKSIdentityType?>? type;
-
-  /// Creates a new [ExtensionAksAssignedIdentity].
-  /// [type] The identity type.
-  const ExtensionAksAssignedIdentity({
-    this.type,
-  });
-
+  final pulumi.Input<AKSIdentityType?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'type': ?pulumi.Input.mapOptionalInputValue<AKSIdentityType, String>(type, (value) => value.wireValue),
+      'type': ?pulumi.Input.mapOptionalInputValue<AKSIdentityType, String>(
+        type,
+        (value) => value.wireValue,
+      ),
     };
   }
 
-  factory ExtensionAksAssignedIdentity.fromMap(Map<String, dynamic> map) {
-    return ExtensionAksAssignedIdentity(
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(AKSIdentityType.fromValue(guardedValue as String)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      type: pulumi.decodeEnumOptionalInput(
+        map['type'],
+        AKSIdentityType.fromValue,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGateway.
 /// {@endtemplate}
 /// {@macro pulumi_hybridcompute_get_gateway_args_doc}
-class GetGatewayArgs {
+class const GetGatewayArgs({
   /// The name of the Gateway.
-  final pulumi.Input<String> gatewayName;
+  required final pulumi.Input<String> gatewayName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetGatewayArgs].
-  /// [gatewayName] The name of the Gateway.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetGatewayArgs({
-    required this.gatewayName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gatewayName': gatewayName,
@@ -27,10 +20,13 @@ class GetGatewayArgs {
     };
   }
 
-  factory GetGatewayArgs.fromMap(Map<String, dynamic> map) {
-    return GetGatewayArgs(
-      gatewayName: pulumi.Input.fromValue(map['gatewayName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gatewayName: pulumi.decodeInput(map['gatewayName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

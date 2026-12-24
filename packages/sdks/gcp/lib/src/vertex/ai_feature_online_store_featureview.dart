@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ai_feature_online_store_featureview_args.dart';
 import 'ai_feature_online_store_featureview_big_query_source.dart';
 import 'ai_feature_online_store_featureview_feature_registry_source.dart';
@@ -3309,9 +3310,12 @@ import 'ai_feature_online_store_featureview_vector_search_config.dart';
 class AiFeatureOnlineStoreFeatureview extends pulumi.CustomResource {
   /// Configures how data is supposed to be extracted from a BigQuery source to be loaded onto the FeatureOnlineStore.
   /// Structure is documented below.
-  late final pulumi.Output<AiFeatureOnlineStoreFeatureviewBigQuerySource?> bigQuerySource;
+  late final pulumi.Output<AiFeatureOnlineStoreFeatureviewBigQuerySource?>
+  bigQuerySource;
+
   /// The timestamp of when the featureOnlinestore was created in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -3319,37 +3323,53 @@ class AiFeatureOnlineStoreFeatureview extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// The name of the FeatureOnlineStore to use for the featureview.
   late final pulumi.Output<String> featureOnlineStore;
+
   /// Configures the features from a Feature Registry source that need to be loaded onto the FeatureOnlineStore.
   /// Structure is documented below.
-  late final pulumi.Output<AiFeatureOnlineStoreFeatureviewFeatureRegistrySource?> featureRegistrySource;
+  late final pulumi.Output<
+    AiFeatureOnlineStoreFeatureviewFeatureRegistrySource?
+  >
+  featureRegistrySource;
+
   /// A set of key/value label pairs to assign to this FeatureView.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Name of the FeatureView. This value may be up to 60 characters, and valid characters are [a-z0-9_]. The first character cannot be a number.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The region for the resource. It should be the same as the featureonlinestore region.
   late final pulumi.Output<String> region;
+
   /// Configures when data is to be synced/updated for this FeatureView. At the end of the sync the latest featureValues for each entityId of this FeatureView are made ready for online serving.
   /// Structure is documented below.
-  late final pulumi.Output<AiFeatureOnlineStoreFeatureviewSyncConfig?> syncConfig;
+  late final pulumi.Output<AiFeatureOnlineStoreFeatureviewSyncConfig?>
+  syncConfig;
+
   /// The timestamp of when the featureOnlinestore was last updated in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits.
   late final pulumi.Output<String> updateTime;
+
   /// (Optional, Beta)
   /// Configuration for vector search. It contains the required configurations to create an index from source data, so that approximate nearest neighbor (a.k.a ANN) algorithms search can be performed during online serving.
   /// Structure is documented below.
-  late final pulumi.Output<AiFeatureOnlineStoreFeatureviewVectorSearchConfig?> vectorSearchConfig;
+  late final pulumi.Output<AiFeatureOnlineStoreFeatureviewVectorSearchConfig?>
+  vectorSearchConfig;
 
   /// Creates a new [AiFeatureOnlineStoreFeatureview].
   /// [name] The Pulumi resource name.
@@ -3360,26 +3380,73 @@ class AiFeatureOnlineStoreFeatureview extends pulumi.CustomResource {
     AiFeatureOnlineStoreFeatureviewArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiFeatureOnlineStoreFeatureview:AiFeatureOnlineStoreFeatureview',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    bigQuerySource = registerOutput<AiFeatureOnlineStoreFeatureviewBigQuerySource?>('bigQuerySource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiFeatureOnlineStoreFeatureviewBigQuerySource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:vertex/aiFeatureOnlineStoreFeatureview:AiFeatureOnlineStoreFeatureview',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    bigQuerySource =
+        registerOutput<AiFeatureOnlineStoreFeatureviewBigQuerySource?>(
+          'bigQuerySource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiFeatureOnlineStoreFeatureviewBigQuerySource.fromMap,
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     featureOnlineStore = registerOutput<String>('featureOnlineStore');
-    featureRegistrySource = registerOutput<AiFeatureOnlineStoreFeatureviewFeatureRegistrySource?>('featureRegistrySource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiFeatureOnlineStoreFeatureviewFeatureRegistrySource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    featureRegistrySource =
+        registerOutput<AiFeatureOnlineStoreFeatureviewFeatureRegistrySource?>(
+          'featureRegistrySource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiFeatureOnlineStoreFeatureviewFeatureRegistrySource.fromMap,
+          ),
+        );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
-    syncConfig = registerOutput<AiFeatureOnlineStoreFeatureviewSyncConfig?>('syncConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiFeatureOnlineStoreFeatureviewSyncConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    syncConfig = registerOutput<AiFeatureOnlineStoreFeatureviewSyncConfig?>(
+      'syncConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiFeatureOnlineStoreFeatureviewSyncConfig.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
-    vectorSearchConfig = registerOutput<AiFeatureOnlineStoreFeatureviewVectorSearchConfig?>('vectorSearchConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiFeatureOnlineStoreFeatureviewVectorSearchConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vectorSearchConfig =
+        registerOutput<AiFeatureOnlineStoreFeatureviewVectorSearchConfig?>(
+          'vectorSearchConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiFeatureOnlineStoreFeatureviewVectorSearchConfig.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [AiFeatureOnlineStoreFeatureview] resource's state with the given [name] and [id].
@@ -3401,25 +3468,72 @@ class AiFeatureOnlineStoreFeatureview extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:vertex/aiFeatureOnlineStoreFeatureview:AiFeatureOnlineStoreFeatureview',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    bigQuerySource = registerOutput<AiFeatureOnlineStoreFeatureviewBigQuerySource?>('bigQuerySource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiFeatureOnlineStoreFeatureviewBigQuerySource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:vertex/aiFeatureOnlineStoreFeatureview:AiFeatureOnlineStoreFeatureview',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    bigQuerySource =
+        registerOutput<AiFeatureOnlineStoreFeatureviewBigQuerySource?>(
+          'bigQuerySource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiFeatureOnlineStoreFeatureviewBigQuerySource.fromMap,
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     featureOnlineStore = registerOutput<String>('featureOnlineStore');
-    featureRegistrySource = registerOutput<AiFeatureOnlineStoreFeatureviewFeatureRegistrySource?>('featureRegistrySource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiFeatureOnlineStoreFeatureviewFeatureRegistrySource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    featureRegistrySource =
+        registerOutput<AiFeatureOnlineStoreFeatureviewFeatureRegistrySource?>(
+          'featureRegistrySource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiFeatureOnlineStoreFeatureviewFeatureRegistrySource.fromMap,
+          ),
+        );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
-    syncConfig = registerOutput<AiFeatureOnlineStoreFeatureviewSyncConfig?>('syncConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiFeatureOnlineStoreFeatureviewSyncConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    syncConfig = registerOutput<AiFeatureOnlineStoreFeatureviewSyncConfig?>(
+      'syncConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiFeatureOnlineStoreFeatureviewSyncConfig.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
-    vectorSearchConfig = registerOutput<AiFeatureOnlineStoreFeatureviewVectorSearchConfig?>('vectorSearchConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiFeatureOnlineStoreFeatureviewVectorSearchConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vectorSearchConfig =
+        registerOutput<AiFeatureOnlineStoreFeatureviewVectorSearchConfig?>(
+          'vectorSearchConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiFeatureOnlineStoreFeatureviewVectorSearchConfig.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [AiFeatureOnlineStoreFeatureview] resource.
@@ -3429,22 +3543,69 @@ class AiFeatureOnlineStoreFeatureview extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    bigQuerySource = registerOutput<AiFeatureOnlineStoreFeatureviewBigQuerySource?>('bigQuerySource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiFeatureOnlineStoreFeatureviewBigQuerySource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    bigQuerySource =
+        registerOutput<AiFeatureOnlineStoreFeatureviewBigQuerySource?>(
+          'bigQuerySource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiFeatureOnlineStoreFeatureviewBigQuerySource.fromMap,
+          ),
+        );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     featureOnlineStore = registerOutput<String>('featureOnlineStore');
-    featureRegistrySource = registerOutput<AiFeatureOnlineStoreFeatureviewFeatureRegistrySource?>('featureRegistrySource', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiFeatureOnlineStoreFeatureviewFeatureRegistrySource.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
+    featureRegistrySource =
+        registerOutput<AiFeatureOnlineStoreFeatureviewFeatureRegistrySource?>(
+          'featureRegistrySource',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiFeatureOnlineStoreFeatureviewFeatureRegistrySource.fromMap,
+          ),
+        );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
-    syncConfig = registerOutput<AiFeatureOnlineStoreFeatureviewSyncConfig?>('syncConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiFeatureOnlineStoreFeatureviewSyncConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    syncConfig = registerOutput<AiFeatureOnlineStoreFeatureviewSyncConfig?>(
+      'syncConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        AiFeatureOnlineStoreFeatureviewSyncConfig.fromMap,
+      ),
+    );
     updateTime = registerOutput<String>('updateTime');
-    vectorSearchConfig = registerOutput<AiFeatureOnlineStoreFeatureviewVectorSearchConfig?>('vectorSearchConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AiFeatureOnlineStoreFeatureviewVectorSearchConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vectorSearchConfig =
+        registerOutput<AiFeatureOnlineStoreFeatureviewVectorSearchConfig?>(
+          'vectorSearchConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            AiFeatureOnlineStoreFeatureviewVectorSearchConfig.fromMap,
+          ),
+        );
   }
 }

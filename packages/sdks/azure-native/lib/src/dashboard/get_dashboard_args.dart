@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDashboard.
 /// {@endtemplate}
 /// {@macro pulumi_dashboard_get_dashboard_args_doc}
-class GetDashboardArgs {
+class const GetDashboardArgs({
   /// The name of the Azure Managed Dashboard.
-  final pulumi.Input<String> dashboardName;
+  required final pulumi.Input<String> dashboardName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDashboardArgs].
-  /// [dashboardName] The name of the Azure Managed Dashboard.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDashboardArgs({
-    required this.dashboardName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dashboardName': dashboardName,
@@ -27,10 +20,16 @@ class GetDashboardArgs {
     };
   }
 
-  factory GetDashboardArgs.fromMap(Map<String, dynamic> map) {
-    return GetDashboardArgs(
-      dashboardName: pulumi.Input.fromValue(map['dashboardName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dashboardName: pulumi.decodeInput(
+        map['dashboardName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

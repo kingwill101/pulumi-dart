@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class JobScheduleAction {
+class const JobScheduleAction({
   /// Expected value is 'CreateJob'.
-  final pulumi.Input<String> actionType;
+  required final pulumi.Input<String> actionType,
+
   /// [Required] Defines Schedule action definition details.
-  final pulumi.Input<dynamic> jobDefinition;
-
-  /// Creates a new [JobScheduleAction].
-  /// [actionType] Expected value is 'CreateJob'.
-  /// [jobDefinition] [Required] Defines Schedule action definition details.
-  const JobScheduleAction({
-    required this.actionType,
-    required this.jobDefinition,
-  });
-
+  required final pulumi.Input<dynamic> jobDefinition,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionType': actionType,
@@ -23,10 +16,10 @@ class JobScheduleAction {
     };
   }
 
-  factory JobScheduleAction.fromMap(Map<String, dynamic> map) {
-    return JobScheduleAction(
-      actionType: pulumi.Input.fromValue(map['actionType'] as String),
-      jobDefinition: pulumi.Input.fromValue(map['jobDefinition']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionType: pulumi.decodeInput(map['actionType'], pulumi.decodeString),
+      jobDefinition: pulumi.decodeInput(map['jobDefinition'], (value) => value),
     );
   }
 }

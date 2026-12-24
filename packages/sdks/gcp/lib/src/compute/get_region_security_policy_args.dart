@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionSecurityPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_region_security_policy_get_region_security_policy_args_doc}
-class GetRegionSecurityPolicyArgs {
+class const GetRegionSecurityPolicyArgs({
   /// The name of the Region Security Policy.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the project in which the resource belongs. If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The region in which the Region Security Policy resides. If not specified, the provider region is used.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetRegionSecurityPolicyArgs].
-  /// [name] The name of the Region Security Policy.
-  /// [project] The ID of the project in which the resource belongs. If it is not provided, the provider project is used.
-  /// [region] The region in which the Region Security Policy resides. If not specified, the provider region is used.
-  const GetRegionSecurityPolicyArgs({
-    required this.name,
-    this.project,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,11 @@ class GetRegionSecurityPolicyArgs {
     };
   }
 
-  factory GetRegionSecurityPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionSecurityPolicyArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

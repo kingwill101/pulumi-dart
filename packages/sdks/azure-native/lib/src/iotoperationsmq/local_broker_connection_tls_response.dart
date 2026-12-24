@@ -6,16 +6,15 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class LocalBrokerConnectionTlsResponse {
   /// Tls Enabled on Local Broker Connection.
   final pulumi.Input<bool?>? tlsEnabled;
+
   /// Trusted CA certificate config map name for Local Broker.
   final pulumi.Input<String?>? trustedCaCertificateConfigMap;
 
   /// Creates a new [LocalBrokerConnectionTlsResponse].
   /// [tlsEnabled] Tls Enabled on Local Broker Connection.
   /// [trustedCaCertificateConfigMap] Trusted CA certificate config map name for Local Broker.
-  LocalBrokerConnectionTlsResponse({
-    pulumi.Input<bool?>? tlsEnabled,
-    this.trustedCaCertificateConfigMap,
-  }) : tlsEnabled = tlsEnabled ?? pulumi.Input.fromValue(false);
+  new({pulumi.Input<bool?>? tlsEnabled, this.trustedCaCertificateConfigMap})
+    : tlsEnabled = tlsEnabled ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -24,10 +23,16 @@ class LocalBrokerConnectionTlsResponse {
     };
   }
 
-  factory LocalBrokerConnectionTlsResponse.fromMap(Map<String, dynamic> map) {
-    return LocalBrokerConnectionTlsResponse(
-      tlsEnabled: (() { final guardedValue = map['tlsEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      trustedCaCertificateConfigMap: (() { final guardedValue = map['trustedCaCertificateConfigMap']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tlsEnabled: pulumi.decodeOptionalInput(
+        map['tlsEnabled'],
+        pulumi.decodeBool,
+      ),
+      trustedCaCertificateConfigMap: pulumi.decodeOptionalInput(
+        map['trustedCaCertificateConfigMap'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

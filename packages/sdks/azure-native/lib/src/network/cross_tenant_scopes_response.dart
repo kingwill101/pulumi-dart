@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Cross tenant scopes.
-class CrossTenantScopesResponse {
+class const CrossTenantScopesResponse({
   /// List of management groups.
-  final pulumi.Input<List<String>> managementGroups;
+  required final pulumi.Input<List<String>> managementGroups,
+
   /// List of subscriptions.
-  final pulumi.Input<List<String>> subscriptions;
+  required final pulumi.Input<List<String>> subscriptions,
+
   /// Tenant ID.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [CrossTenantScopesResponse].
-  /// [managementGroups] List of management groups.
-  /// [subscriptions] List of subscriptions.
-  /// [tenantId] Tenant ID.
-  const CrossTenantScopesResponse({
-    required this.managementGroups,
-    required this.subscriptions,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managementGroups': managementGroups,
@@ -29,11 +21,17 @@ class CrossTenantScopesResponse {
     };
   }
 
-  factory CrossTenantScopesResponse.fromMap(Map<String, dynamic> map) {
-    return CrossTenantScopesResponse(
-      managementGroups: pulumi.Input.fromValue((map['managementGroups'] as List).cast<String>()),
-      subscriptions: pulumi.Input.fromValue((map['subscriptions'] as List).cast<String>()),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managementGroups: pulumi.decodeInput(
+        map['managementGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subscriptions: pulumi.decodeInput(
+        map['subscriptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

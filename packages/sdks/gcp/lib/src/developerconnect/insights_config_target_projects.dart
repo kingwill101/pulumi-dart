@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InsightsConfigTargetProjects {
+class const InsightsConfigTargetProjects({
   /// The project IDs. Format {project}.
-  final pulumi.Input<List<String>?>? projectIds;
-
-  /// Creates a new [InsightsConfigTargetProjects].
-  /// [projectIds] The project IDs. Format {project}.
-  const InsightsConfigTargetProjects({
-    this.projectIds,
-  });
-
+  final pulumi.Input<List<String>?>? projectIds,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'projectIds': ?projectIds,
-    };
+    return <String, dynamic>{'projectIds': ?projectIds};
   }
 
-  factory InsightsConfigTargetProjects.fromMap(Map<String, dynamic> map) {
-    return InsightsConfigTargetProjects(
-      projectIds: (() { final guardedValue = map['projectIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      projectIds: pulumi.decodeOptionalInput(
+        map['projectIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

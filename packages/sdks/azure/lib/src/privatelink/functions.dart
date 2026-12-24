@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_endpoint_connection_args.dart';
 import 'get_endpoint_connection_result.dart';
 import 'get_service_args.dart';
@@ -157,11 +158,13 @@ pulumi.Output<GetEndpointConnectionResult> getEndpointConnectionOutput(
   GetEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatelink/getEndpointConnection:getEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatelink/getEndpointConnection:getEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEndpointConnectionResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Private Link Service.
@@ -315,11 +318,13 @@ pulumi.Output<GetServiceResult> getServiceOutput(
   GetServiceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatelink/getService:getService',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatelink/getService:getService',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceResult.fromMap);
 }
 
 /// Use this data source to access endpoint connection information about an existing Private Link Service.
@@ -469,13 +474,16 @@ Future<GetServiceEndpointConnectionsResult> getServiceEndpointConnections(
   return GetServiceEndpointConnectionsResult.fromMap(result);
 }
 
-pulumi.Output<GetServiceEndpointConnectionsResult> getServiceEndpointConnectionsOutput(
+pulumi.Output<GetServiceEndpointConnectionsResult>
+getServiceEndpointConnectionsOutput(
   GetServiceEndpointConnectionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:privatelink/getServiceEndpointConnections:getServiceEndpointConnections',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceEndpointConnectionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:privatelink/getServiceEndpointConnections:getServiceEndpointConnections',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceEndpointConnectionsResult.fromMap);
 }

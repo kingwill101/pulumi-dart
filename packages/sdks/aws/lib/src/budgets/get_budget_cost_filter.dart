@@ -2,33 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetBudgetCostFilter {
+class const GetBudgetCostFilter({
   /// Name of the budget. Unique within an account.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Values of the cost filter.
-  final pulumi.Input<List<String>> values;
-
-  /// Creates a new [GetBudgetCostFilter].
-  /// [name] Name of the budget. Unique within an account.
-  /// [values] Values of the cost filter.
-  const GetBudgetCostFilter({
-    required this.name,
-    required this.values,
-  });
-
+  required final pulumi.Input<List<String>> values,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'values': values,
-    };
+    return <String, dynamic>{'name': name, 'values': values};
   }
 
-  factory GetBudgetCostFilter.fromMap(Map<String, dynamic> map) {
-    return GetBudgetCostFilter(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      values: pulumi.Input.fromValue((map['values'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      values: pulumi.decodeInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

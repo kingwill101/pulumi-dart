@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getTrafficControllerInterface.
 /// {@endtemplate}
 /// {@macro pulumi_servicenetworking_get_traffic_controller_interface_args_doc}
-class GetTrafficControllerInterfaceArgs {
+class const GetTrafficControllerInterfaceArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// traffic controller name for path
-  final pulumi.Input<String> trafficControllerName;
-
-  /// Creates a new [GetTrafficControllerInterfaceArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [trafficControllerName] traffic controller name for path
-  const GetTrafficControllerInterfaceArgs({
-    required this.resourceGroupName,
-    required this.trafficControllerName,
-  });
-
+  required final pulumi.Input<String> trafficControllerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetTrafficControllerInterfaceArgs {
     };
   }
 
-  factory GetTrafficControllerInterfaceArgs.fromMap(Map<String, dynamic> map) {
-    return GetTrafficControllerInterfaceArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      trafficControllerName: pulumi.Input.fromValue(map['trafficControllerName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      trafficControllerName: pulumi.decodeInput(
+        map['trafficControllerName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

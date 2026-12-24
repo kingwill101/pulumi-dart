@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_default_kms_key_args.dart';
 import 'get_default_kms_key_result.dart';
 import 'get_ebs_volumes_args.dart';
@@ -172,11 +173,13 @@ pulumi.Output<GetDefaultKmsKeyResult> getDefaultKmsKeyOutput(
   GetDefaultKmsKeyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ebs/getDefaultKmsKey:getDefaultKmsKey',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDefaultKmsKeyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ebs/getDefaultKmsKey:getDefaultKmsKey',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDefaultKmsKeyResult.fromMap);
 }
 
 /// `aws.ebs.getEbsVolumes` provides identifying information for EBS volumes matching given criteria.
@@ -313,11 +316,13 @@ pulumi.Output<GetEbsVolumesResult> getEbsVolumesOutput(
   GetEbsVolumesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ebs/getEbsVolumes:getEbsVolumes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEbsVolumesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ebs/getEbsVolumes:getEbsVolumes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEbsVolumesResult.fromMap);
 }
 
 /// Provides a way to check whether default EBS encryption is enabled for your AWS account in the current AWS region.
@@ -432,11 +437,13 @@ pulumi.Output<GetEncryptionByDefaultResult> getEncryptionByDefaultOutput(
   GetEncryptionByDefaultArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ebs/getEncryptionByDefault:getEncryptionByDefault',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEncryptionByDefaultResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ebs/getEncryptionByDefault:getEncryptionByDefault',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEncryptionByDefaultResult.fromMap);
 }
 
 /// Use this data source to get information about an EBS Snapshot for use when provisioning EBS Volumes
@@ -652,11 +659,13 @@ pulumi.Output<GetSnapshotResult> getSnapshotOutput(
   GetSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ebs/getSnapshot:getSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ebs/getSnapshot:getSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotResult.fromMap);
 }
 
 /// Use this data source to get a list of EBS Snapshot IDs matching the specified
@@ -866,11 +875,13 @@ pulumi.Output<GetSnapshotIdsResult> getSnapshotIdsOutput(
   GetSnapshotIdsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ebs/getSnapshotIds:getSnapshotIds',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotIdsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ebs/getSnapshotIds:getSnapshotIds',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotIdsResult.fromMap);
 }
 
 /// Use this data source to get information about an EBS volume for use in other
@@ -1074,9 +1085,11 @@ pulumi.Output<GetVolumeResult> getVolumeOutput(
   GetVolumeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:ebs/getVolume:getVolume',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:ebs/getVolume:getVolume',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeResult.fromMap);
 }

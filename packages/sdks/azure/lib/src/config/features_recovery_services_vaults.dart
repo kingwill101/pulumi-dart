@@ -2,24 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeaturesRecoveryServicesVaults {
-  final pulumi.Input<bool?>? recoverSoftDeletedBackupProtectedVm;
-
-  /// Creates a new [FeaturesRecoveryServicesVaults].
-  /// [recoverSoftDeletedBackupProtectedVm] Optional.
-  const FeaturesRecoveryServicesVaults({
-    this.recoverSoftDeletedBackupProtectedVm,
-  });
-
+class const FeaturesRecoveryServicesVaults({
+  final pulumi.Input<bool?>? recoverSoftDeletedBackupProtectedVm,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'recoverSoftDeletedBackupProtectedVm': ?recoverSoftDeletedBackupProtectedVm,
+      'recoverSoftDeletedBackupProtectedVm':
+          ?recoverSoftDeletedBackupProtectedVm,
     };
   }
 
-  factory FeaturesRecoveryServicesVaults.fromMap(Map<String, dynamic> map) {
-    return FeaturesRecoveryServicesVaults(
-      recoverSoftDeletedBackupProtectedVm: (() { final guardedValue = map['recoverSoftDeletedBackupProtectedVm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      recoverSoftDeletedBackupProtectedVm: pulumi.decodeOptionalInput(
+        map['recoverSoftDeletedBackupProtectedVm'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

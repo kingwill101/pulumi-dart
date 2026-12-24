@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'signal_rshared_private_link_resource_args.dart';
 import 'system_data_response.dart';
 
@@ -176,20 +177,28 @@ import 'system_data_response.dart';
 class SignalRSharedPrivateLinkResource extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The group id from the provider of resource the shared private link resource is for
   late final pulumi.Output<String> groupId;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The resource id of the resource the shared private link resource is for
   late final pulumi.Output<String> privateLinkResourceId;
+
   /// Provisioning state of the resource.
   late final pulumi.Output<String> provisioningState;
+
   /// The request message for requesting approval of the shared private link resource
   late final pulumi.Output<String?> requestMessage;
+
   /// Status of the shared private link resource
   late final pulumi.Output<String> status;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -202,11 +211,11 @@ class SignalRSharedPrivateLinkResource extends pulumi.CustomResource {
     SignalRSharedPrivateLinkResourceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:signalrservice:SignalRSharedPrivateLinkResource',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:signalrservice:SignalRSharedPrivateLinkResource',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     groupId = registerOutput<String>('groupId');
     this.name = registerOutput<String>('name');
@@ -214,7 +223,11 @@ class SignalRSharedPrivateLinkResource extends pulumi.CustomResource {
     provisioningState = registerOutput<String>('provisioningState');
     requestMessage = registerOutput<String?>('requestMessage');
     status = registerOutput<String>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -229,12 +242,16 @@ class SignalRSharedPrivateLinkResource extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     groupId = registerOutput<String>('groupId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     privateLinkResourceId = registerOutput<String>('privateLinkResourceId');
     provisioningState = registerOutput<String>('provisioningState');
     requestMessage = registerOutput<String?>('requestMessage');
     status = registerOutput<String>('status');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

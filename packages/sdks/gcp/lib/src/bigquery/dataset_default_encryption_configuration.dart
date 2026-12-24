@@ -2,27 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DatasetDefaultEncryptionConfiguration {
+class const DatasetDefaultEncryptionConfiguration({
   /// Describes the Cloud KMS encryption key that will be used to protect destination
   /// BigQuery table. The BigQuery Service Account associated with your project requires
   /// access to this encryption key.
-  final pulumi.Input<String> kmsKeyName;
-
-  /// Creates a new [DatasetDefaultEncryptionConfiguration].
-  /// [kmsKeyName] Describes the Cloud KMS encryption key that will be used to protect destination
-  const DatasetDefaultEncryptionConfiguration({
-    required this.kmsKeyName,
-  });
-
+  required final pulumi.Input<String> kmsKeyName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'kmsKeyName': kmsKeyName,
-    };
+    return <String, dynamic>{'kmsKeyName': kmsKeyName};
   }
 
-  factory DatasetDefaultEncryptionConfiguration.fromMap(Map<String, dynamic> map) {
-    return DatasetDefaultEncryptionConfiguration(
-      kmsKeyName: pulumi.Input.fromValue(map['kmsKeyName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kmsKeyName: pulumi.decodeInput(map['kmsKeyName'], pulumi.decodeString),
     );
   }
 }

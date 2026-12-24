@@ -15,13 +15,15 @@ class _StateModuleNamespace {
   _StateModuleNamespace();
   final GetAzureRMReferenceArgs = module_state.GetAzureRMReferenceArgs.new;
   final GetAzureRMReferenceResult = module_state.GetAzureRMReferenceResult.new;
-  final GetAzureRMReferenceResultArgs = module_state.GetAzureRMReferenceResult.new;
+  final GetAzureRMReferenceResultArgs =
+      module_state.GetAzureRMReferenceResult.new;
   final GetLocalReferenceArgs = module_state.GetLocalReferenceArgs.new;
   final GetLocalReferenceResult = module_state.GetLocalReferenceResult.new;
   final GetLocalReferenceResultArgs = module_state.GetLocalReferenceResult.new;
   final GetRemoteReferenceArgs = module_state.GetRemoteReferenceArgs.new;
   final GetRemoteReferenceResult = module_state.GetRemoteReferenceResult.new;
-  final GetRemoteReferenceResultArgs = module_state.GetRemoteReferenceResult.new;
+  final GetRemoteReferenceResultArgs =
+      module_state.GetRemoteReferenceResult.new;
   final GetS3ReferenceArgs = module_state.GetS3ReferenceArgs.new;
   final GetS3ReferenceResult = module_state.GetS3ReferenceResult.new;
   final GetS3ReferenceResultArgs = module_state.GetS3ReferenceResult.new;

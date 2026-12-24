@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getReplicationPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_recoveryservices_get_replication_policy_args_doc}
-class GetReplicationPolicyArgs {
+class const GetReplicationPolicyArgs({
   /// Replication policy name.
-  final pulumi.Input<String> policyName;
+  required final pulumi.Input<String> policyName,
+
   /// The name of the resource group where the recovery services vault is present.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the recovery services vault.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetReplicationPolicyArgs].
-  /// [policyName] Replication policy name.
-  /// [resourceGroupName] The name of the resource group where the recovery services vault is present.
-  /// [resourceName] The name of the recovery services vault.
-  const GetReplicationPolicyArgs({
-    required this.policyName,
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyName': policyName,
@@ -32,11 +24,17 @@ class GetReplicationPolicyArgs {
     };
   }
 
-  factory GetReplicationPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetReplicationPolicyArgs(
-      policyName: pulumi.Input.fromValue(map['policyName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyName: pulumi.decodeInput(map['policyName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

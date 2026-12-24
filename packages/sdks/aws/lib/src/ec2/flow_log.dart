@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'flow_log_args.dart';
 import 'flow_log_destination_options.dart';
 import 'flow_log_state.dart';
@@ -2343,40 +2344,59 @@ import 'flow_log_tag_field_specification.dart';
 class FlowLog extends pulumi.CustomResource {
   /// ARN of the Flow Log.
   late final pulumi.Output<String> arn;
+
   /// ARN of the IAM role in the destination account used for cross-account delivery of flow logs.
   late final pulumi.Output<String?> deliverCrossAccountRole;
+
   /// Destination options for a flow log. More details below.
   late final pulumi.Output<FlowLogDestinationOptions?> destinationOptions;
+
   /// Elastic Network Interface ID to attach to.
   late final pulumi.Output<String?> eniId;
+
   /// ARN of the IAM role used to post flow logs. Corresponds to `DeliverLogsPermissionArn` in the [AWS API](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateFlowLogs.html).
   late final pulumi.Output<String?> iamRoleArn;
+
   /// ARN of the logging destination.
   late final pulumi.Output<String> logDestination;
+
   /// Logging destination type. Valid values: `cloud-watch-logs`, `s3`, `kinesis-data-firehose`. Default: `cloud-watch-logs`.
   late final pulumi.Output<String?> logDestinationType;
+
   /// Fields to include in the flow log record. Accepted format example: `"$${interface-id} $${srcaddr} $${dstaddr} $${srcport} $${dstport}"`.
   late final pulumi.Output<String> logFormat;
+
   /// Maximum interval of time during which a flow of packets is captured and aggregated into a flow log record. Valid Values: `60` seconds (1 minute) or `600` seconds (10 minutes). Default: `600`. When `transitGatewayId` or `transitGatewayAttachmentId` is specified, `maxAggregationInterval` *must* be 60 seconds (1 minute).
   late final pulumi.Output<int?> maxAggregationInterval;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Regional NAT Gateway ID to attach to.
   late final pulumi.Output<String?> regionalNatGatewayId;
+
   /// Subnet ID to attach to.
   late final pulumi.Output<String?> subnetId;
+
   /// Tag configuration for the Flow Logs Amazon EC2 Tags feature fields (e.g., `$${instance-tag}`) used in `logFormat`. More details below.
-  late final pulumi.Output<List<FlowLogTagFieldSpecification>?> tagFieldSpecifications;
+  late final pulumi.Output<List<FlowLogTagFieldSpecification>?>
+  tagFieldSpecifications;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Type of traffic to capture. Valid values: `ACCEPT`,`REJECT`, `ALL`. Required if `eniId`, `regionalNatGatewayId`, `subnetId`, or `vpcId` is specified.
   late final pulumi.Output<String?> trafficType;
+
   /// Transit Gateway Attachment ID to attach to.
   late final pulumi.Output<String?> transitGatewayAttachmentId;
+
   /// Transit Gateway ID to attach to.
   late final pulumi.Output<String?> transitGatewayId;
+
   /// VPC ID to attach to.
   ///
   /// &gt; **NOTE:** One of `eniId`, `regionalNatGatewayId`, `subnetId`, `transitGatewayId`, `transitGatewayAttachmentId`, or `vpcId` must be specified.
@@ -2391,14 +2411,20 @@ class FlowLog extends pulumi.CustomResource {
     FlowLogArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/flowLog:FlowLog',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ec2/flowLog:FlowLog',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    deliverCrossAccountRole = registerOutput<String?>('deliverCrossAccountRole');
-    destinationOptions = registerOutput<FlowLogDestinationOptions?>('destinationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowLogDestinationOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deliverCrossAccountRole = registerOutput<String?>(
+      'deliverCrossAccountRole',
+    );
+    destinationOptions = registerOutput<FlowLogDestinationOptions?>(
+      'destinationOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlowLogDestinationOptions.fromMap),
+    );
     eniId = registerOutput<String?>('eniId');
     iamRoleArn = registerOutput<String?>('iamRoleArn');
     logDestination = registerOutput<String>('logDestination');
@@ -2408,11 +2434,35 @@ class FlowLog extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     regionalNatGatewayId = registerOutput<String?>('regionalNatGatewayId');
     subnetId = registerOutput<String?>('subnetId');
-    tagFieldSpecifications = registerOutput<List<FlowLogTagFieldSpecification>?>('tagFieldSpecifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowLogTagFieldSpecification>(guardedValue, (value) => FlowLogTagFieldSpecification.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tagFieldSpecifications =
+        registerOutput<List<FlowLogTagFieldSpecification>?>(
+          'tagFieldSpecifications',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FlowLogTagFieldSpecification.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trafficType = registerOutput<String?>('trafficType');
-    transitGatewayAttachmentId = registerOutput<String?>('transitGatewayAttachmentId');
+    transitGatewayAttachmentId = registerOutput<String?>(
+      'transitGatewayAttachmentId',
+    );
     transitGatewayId = registerOutput<String?>('transitGatewayId');
     vpcId = registerOutput<String?>('vpcId');
   }
@@ -2436,14 +2486,20 @@ class FlowLog extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/flowLog:FlowLog',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ec2/flowLog:FlowLog',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    deliverCrossAccountRole = registerOutput<String?>('deliverCrossAccountRole');
-    destinationOptions = registerOutput<FlowLogDestinationOptions?>('destinationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowLogDestinationOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deliverCrossAccountRole = registerOutput<String?>(
+      'deliverCrossAccountRole',
+    );
+    destinationOptions = registerOutput<FlowLogDestinationOptions?>(
+      'destinationOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlowLogDestinationOptions.fromMap),
+    );
     eniId = registerOutput<String?>('eniId');
     iamRoleArn = registerOutput<String?>('iamRoleArn');
     logDestination = registerOutput<String>('logDestination');
@@ -2453,11 +2509,35 @@ class FlowLog extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     regionalNatGatewayId = registerOutput<String?>('regionalNatGatewayId');
     subnetId = registerOutput<String?>('subnetId');
-    tagFieldSpecifications = registerOutput<List<FlowLogTagFieldSpecification>?>('tagFieldSpecifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowLogTagFieldSpecification>(guardedValue, (value) => FlowLogTagFieldSpecification.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tagFieldSpecifications =
+        registerOutput<List<FlowLogTagFieldSpecification>?>(
+          'tagFieldSpecifications',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FlowLogTagFieldSpecification.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trafficType = registerOutput<String?>('trafficType');
-    transitGatewayAttachmentId = registerOutput<String?>('transitGatewayAttachmentId');
+    transitGatewayAttachmentId = registerOutput<String?>(
+      'transitGatewayAttachmentId',
+    );
     transitGatewayId = registerOutput<String?>('transitGatewayId');
     vpcId = registerOutput<String?>('vpcId');
   }
@@ -2472,8 +2552,14 @@ class FlowLog extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    deliverCrossAccountRole = registerOutput<String?>('deliverCrossAccountRole');
-    destinationOptions = registerOutput<FlowLogDestinationOptions?>('destinationOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlowLogDestinationOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    deliverCrossAccountRole = registerOutput<String?>(
+      'deliverCrossAccountRole',
+    );
+    destinationOptions = registerOutput<FlowLogDestinationOptions?>(
+      'destinationOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlowLogDestinationOptions.fromMap),
+    );
     eniId = registerOutput<String?>('eniId');
     iamRoleArn = registerOutput<String?>('iamRoleArn');
     logDestination = registerOutput<String>('logDestination');
@@ -2483,11 +2569,35 @@ class FlowLog extends pulumi.CustomResource {
     region = registerOutput<String>('region');
     regionalNatGatewayId = registerOutput<String?>('regionalNatGatewayId');
     subnetId = registerOutput<String?>('subnetId');
-    tagFieldSpecifications = registerOutput<List<FlowLogTagFieldSpecification>?>('tagFieldSpecifications', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlowLogTagFieldSpecification>(guardedValue, (value) => FlowLogTagFieldSpecification.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tagFieldSpecifications =
+        registerOutput<List<FlowLogTagFieldSpecification>?>(
+          'tagFieldSpecifications',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FlowLogTagFieldSpecification.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     trafficType = registerOutput<String?>('trafficType');
-    transitGatewayAttachmentId = registerOutput<String?>('transitGatewayAttachmentId');
+    transitGatewayAttachmentId = registerOutput<String?>(
+      'transitGatewayAttachmentId',
+    );
     transitGatewayId = registerOutput<String?>('transitGatewayId');
     vpcId = registerOutput<String?>('vpcId');
   }

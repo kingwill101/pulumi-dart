@@ -113,11 +113,11 @@ class SharingWithOrganization extends pulumi.CustomResource {
     Map<String, dynamic>? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ram/sharingWithOrganization:SharingWithOrganization',
-          name,
-          pulumi.Input.mapToInputs(args ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        );
+         'aws:ram/sharingWithOrganization:SharingWithOrganization',
+         name,
+         pulumi.Input.mapToInputs(args ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       );
 
   /// Creates a typed reference to an existing [SharingWithOrganization] resource.
   SharingWithOrganization.reference(String urn)

@@ -2,29 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelector {
-  final pulumi.Input<String> path;
-  final pulumi.Input<String> selector;
-
-  /// Creates a new [GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelector].
-  /// [path] Required.
-  /// [selector] Required.
-  const GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelector({
-    required this.path,
-    required this.selector,
-  });
-
+class const GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelector({
+  required final pulumi.Input<String> path,
+  required final pulumi.Input<String> selector,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'path': path,
-      'selector': selector,
-    };
+    return <String, dynamic>{'path': path, 'selector': selector};
   }
 
-  factory GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelector.fromMap(Map<String, dynamic> map) {
-    return GetAiSearchInstancesResultSourceParamsWebCrawlerParseOptionsContentSelector(
-      path: pulumi.Input.fromValue(map['path'] as String),
-      selector: pulumi.Input.fromValue(map['selector'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      selector: pulumi.decodeInput(map['selector'], pulumi.decodeString),
     );
   }
 }

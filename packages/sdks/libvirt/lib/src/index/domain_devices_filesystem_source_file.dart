@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesFilesystemSourceFile {
+class const DomainDevicesFilesystemSourceFile({
   /// Specifies the file path for the filesystem source.
-  final pulumi.Input<String> file;
-
-  /// Creates a new [DomainDevicesFilesystemSourceFile].
-  /// [file] Specifies the file path for the filesystem source.
-  const DomainDevicesFilesystemSourceFile({
-    required this.file,
-  });
-
+  required final pulumi.Input<String> file,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'file': file,
-    };
+    return <String, dynamic>{'file': file};
   }
 
-  factory DomainDevicesFilesystemSourceFile.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesFilesystemSourceFile(
-      file: pulumi.Input.fromValue(map['file'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(file: pulumi.decodeInput(map['file'], pulumi.decodeString));
   }
 }

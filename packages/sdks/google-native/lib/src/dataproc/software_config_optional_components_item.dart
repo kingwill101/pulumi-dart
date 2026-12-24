@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum SoftwareConfigOptionalComponentsItem implements pulumi.PulumiEnum<String> {
+enum SoftwareConfigOptionalComponentsItem(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   componentUnspecified("COMPONENT_UNSPECIFIED"),
   anaconda("ANACONDA"),
   docker("DOCKER"),
@@ -17,16 +18,25 @@ enum SoftwareConfigOptionalComponentsItem implements pulumi.PulumiEnum<String> {
   zeppelin("ZEPPELIN"),
   zookeeper("ZOOKEEPER");
 
-  const SoftwareConfigOptionalComponentsItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SoftwareConfigOptionalComponentsItem fromValue(String value) {
-    for (final item in SoftwareConfigOptionalComponentsItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SoftwareConfigOptionalComponentsItem value: $value');
-  }
+  static SoftwareConfigOptionalComponentsItem fromValue(String value) =>
+      switch (value) {
+        "COMPONENT_UNSPECIFIED" => .componentUnspecified,
+        "ANACONDA" => .anaconda,
+        "DOCKER" => .docker,
+        "DRUID" => .druid,
+        "FLINK" => .flink,
+        "HBASE" => .hbase,
+        "HIVE_WEBHCAT" => .hiveWebhcat,
+        "HUDI" => .hudi,
+        "JUPYTER" => .jupyter,
+        "PRESTO" => .presto,
+        "TRINO" => .trino,
+        "RANGER" => .ranger,
+        "SOLR" => .solr,
+        "ZEPPELIN" => .zeppelin,
+        "ZOOKEEPER" => .zookeeper,
+        _ => throw ArgumentError(
+          'Unknown SoftwareConfigOptionalComponentsItem value: $value',
+        ),
+      };
 }

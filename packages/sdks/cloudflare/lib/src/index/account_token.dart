@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_token_args.dart';
 import 'account_token_condition.dart';
 import 'account_token_policy.dart';
@@ -335,43 +336,57 @@ class AccountToken extends pulumi.CustomResource {
   /// Account identifier tag.
   late final pulumi.Output<String> accountId;
   late final pulumi.Output<AccountTokenCondition?> condition;
+
   /// The email address of the user who created the token at the time of
   /// creation. Only present for Account Owned API Tokens when a creator email
   /// was available.
   late final pulumi.Output<String> creatorEmailAtCreation;
+
   /// The expiration time on or after which the JWT MUST NOT be accepted for processing.
   late final pulumi.Output<String?> expiresOn;
+
   /// The time on which the token was created.
   late final pulumi.Output<String> issuedOn;
+
   /// Last time the token was used.
   late final pulumi.Output<String> lastUsedOn;
+
   /// Last time the token was modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// Token name.
   late final pulumi.Output<String> name;
+
   /// The time before which the token MUST NOT be accepted for processing.
   late final pulumi.Output<String?> notBefore;
+
   /// List of access policies assigned to the token.
   late final pulumi.Output<List<AccountTokenPolicy>> policies;
+
   /// The identifier of the service that provisioned the token. For an
   /// OAuth-provisioned token, this is the OAuth client identifier. Present
   /// when `provisionerType` is present and null when the identifier is
   /// unavailable.
   late final pulumi.Output<String> provisionerId;
+
   /// The type of service that provisioned the token. Only present for
   /// provisioned Account Owned API Tokens.
   late final pulumi.Output<String> provisionerType;
+
   /// Status of the token.
   /// Available values: "active", "disabled", "expired".
   late final pulumi.Output<String> status;
+
   /// The prefix of the token value, before the first underscore. Use it with
   /// `tokenSuffix` to identify a token. Only present for tokens created or
   /// rolled after this field was added.
   late final pulumi.Output<String> tokenPrefix;
+
   /// The last 4 characters of the token value. Use it with `tokenPrefix` to
   /// identify a token. It is not unique. Only present for tokens created or
   /// rolled after this field was added.
   late final pulumi.Output<String> tokenSuffix;
+
   /// The token value.
   late final pulumi.Output<String> value;
 
@@ -384,14 +399,18 @@ class AccountToken extends pulumi.CustomResource {
     AccountTokenArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accountToken:AccountToken',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-          additionalSecretOutputs: const ['value'],
-        ) {
+         'cloudflare:index/accountToken:AccountToken',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+         additionalSecretOutputs: const ['value'],
+       ) {
     accountId = registerOutput<String>('accountId');
-    condition = registerOutput<AccountTokenCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountTokenCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<AccountTokenCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountTokenCondition.fromMap),
+    );
     creatorEmailAtCreation = registerOutput<String>('creatorEmailAtCreation');
     expiresOn = registerOutput<String?>('expiresOn');
     issuedOn = registerOutput<String>('issuedOn');
@@ -399,7 +418,13 @@ class AccountToken extends pulumi.CustomResource {
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
     notBefore = registerOutput<String?>('notBefore');
-    policies = registerOutput<List<AccountTokenPolicy>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountTokenPolicy>(guardedValue, (value) => AccountTokenPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    policies = registerOutput<List<AccountTokenPolicy>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountTokenPolicy.fromMap),
+      ),
+    );
     provisionerId = registerOutput<String>('provisionerId');
     provisionerType = registerOutput<String>('provisionerType');
     status = registerOutput<String>('status');
@@ -427,13 +452,17 @@ class AccountToken extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accountToken:AccountToken',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/accountToken:AccountToken',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    condition = registerOutput<AccountTokenCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountTokenCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<AccountTokenCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountTokenCondition.fromMap),
+    );
     creatorEmailAtCreation = registerOutput<String>('creatorEmailAtCreation');
     expiresOn = registerOutput<String?>('expiresOn');
     issuedOn = registerOutput<String>('issuedOn');
@@ -441,7 +470,13 @@ class AccountToken extends pulumi.CustomResource {
     modifiedOn = registerOutput<String>('modifiedOn');
     this.name = registerOutput<String>('name');
     notBefore = registerOutput<String?>('notBefore');
-    policies = registerOutput<List<AccountTokenPolicy>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountTokenPolicy>(guardedValue, (value) => AccountTokenPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    policies = registerOutput<List<AccountTokenPolicy>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountTokenPolicy.fromMap),
+      ),
+    );
     provisionerId = registerOutput<String>('provisionerId');
     provisionerType = registerOutput<String>('provisionerType');
     status = registerOutput<String>('status');
@@ -457,19 +492,29 @@ class AccountToken extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['value'],
+        additionalSecretOutputs: const ['value'],
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    condition = registerOutput<AccountTokenCondition?>('condition', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountTokenCondition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    condition = registerOutput<AccountTokenCondition?>(
+      'condition',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountTokenCondition.fromMap),
+    );
     creatorEmailAtCreation = registerOutput<String>('creatorEmailAtCreation');
     expiresOn = registerOutput<String?>('expiresOn');
     issuedOn = registerOutput<String>('issuedOn');
     lastUsedOn = registerOutput<String>('lastUsedOn');
     modifiedOn = registerOutput<String>('modifiedOn');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     notBefore = registerOutput<String?>('notBefore');
-    policies = registerOutput<List<AccountTokenPolicy>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccountTokenPolicy>(guardedValue, (value) => AccountTokenPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    policies = registerOutput<List<AccountTokenPolicy>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccountTokenPolicy.fromMap),
+      ),
+    );
     provisionerId = registerOutput<String>('provisionerId');
     provisionerType = registerOutput<String>('provisionerType');
     status = registerOutput<String>('status');

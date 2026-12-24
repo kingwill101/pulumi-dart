@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegistryModelVersion.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_get_registry_model_version_args_doc}
-class GetRegistryModelVersionArgs {
+class const GetRegistryModelVersionArgs({
   /// Container name. This is case-sensitive.
-  final pulumi.Input<String> modelName;
+  required final pulumi.Input<String> modelName,
+
   /// Name of Azure Machine Learning registry. This is case-insensitive
-  final pulumi.Input<String> registryName;
+  required final pulumi.Input<String> registryName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Version identifier. This is case-sensitive.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [GetRegistryModelVersionArgs].
-  /// [modelName] Container name. This is case-sensitive.
-  /// [registryName] Name of Azure Machine Learning registry. This is case-insensitive
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [version] Version identifier. This is case-sensitive.
-  const GetRegistryModelVersionArgs({
-    required this.modelName,
-    required this.registryName,
-    required this.resourceGroupName,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'modelName': modelName,
@@ -37,12 +28,18 @@ class GetRegistryModelVersionArgs {
     };
   }
 
-  factory GetRegistryModelVersionArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegistryModelVersionArgs(
-      modelName: pulumi.Input.fromValue(map['modelName'] as String),
-      registryName: pulumi.Input.fromValue(map['registryName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      modelName: pulumi.decodeInput(map['modelName'], pulumi.decodeString),
+      registryName: pulumi.decodeInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

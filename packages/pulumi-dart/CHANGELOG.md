@@ -1,3 +1,10 @@
+## 3.2.0
+
+- Require Dart SDK `>=3.13.0`.
+- Add strongly typed wire decode helpers (`decodeString`, `decodeInt`,
+  `decodeObject`, `decodeList`, `decodeMap`, enum/input variants) used by
+  regenerated provider SDKs. Generated SDKs now require `pulumi ^3.2.0`.
+
 ## 3.1.1
 
 - Fix `pulumi-dart install-language-host` to download its installer from the

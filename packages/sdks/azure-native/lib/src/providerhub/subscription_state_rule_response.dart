@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SubscriptionStateRuleResponse {
+class const SubscriptionStateRuleResponse({
   /// The allowed actions.
-  final pulumi.Input<List<String>?>? allowedActions;
+  final pulumi.Input<List<String>?>? allowedActions,
+
   /// The subscription state.
-  final pulumi.Input<String?>? state;
-
-  /// Creates a new [SubscriptionStateRuleResponse].
-  /// [allowedActions] The allowed actions.
-  /// [state] The subscription state.
-  const SubscriptionStateRuleResponse({
-    this.allowedActions,
-    this.state,
-  });
-
+  final pulumi.Input<String?>? state,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedActions': ?allowedActions,
@@ -23,10 +16,13 @@ class SubscriptionStateRuleResponse {
     };
   }
 
-  factory SubscriptionStateRuleResponse.fromMap(Map<String, dynamic> map) {
-    return SubscriptionStateRuleResponse(
-      allowedActions: (() { final guardedValue = map['allowedActions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedActions: pulumi.decodeOptionalInput(
+        map['allowedActions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], pulumi.decodeString),
     );
   }
 }

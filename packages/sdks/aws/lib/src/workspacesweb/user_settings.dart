@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_settings_args.dart';
 import 'user_settings_cookie_synchronization_configuration.dart';
 import 'user_settings_state.dart';
@@ -716,38 +717,56 @@ import 'user_settings_toolbar_configuration.dart';
 class UserSettings extends pulumi.CustomResource {
   /// Additional encryption context for the user settings.
   late final pulumi.Output<Map<String, String>?> additionalEncryptionContext;
+
   /// List of web portal ARNs associated with the user settings.
   late final pulumi.Output<List<String>> associatedPortalArns;
+
   /// Configuration that specifies which cookies should be synchronized from the end user's local browser to the remote browser. Detailed below.
-  late final pulumi.Output<UserSettingsCookieSynchronizationConfiguration?> cookieSynchronizationConfiguration;
+  late final pulumi.Output<UserSettingsCookieSynchronizationConfiguration?>
+  cookieSynchronizationConfiguration;
+
   /// Whether the user can copy text from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
   late final pulumi.Output<String> copyAllowed;
+
   /// ARN of the customer managed KMS key.
   late final pulumi.Output<String?> customerManagedKey;
+
   /// Whether the user can use deep links that open automatically when connecting to a session. Valid values are `Enabled` or `Disabled`.
   late final pulumi.Output<String> deepLinkAllowed;
+
   /// Amount of time that a streaming session remains active after users disconnect. Value must be between 1 and 600 minutes.
   late final pulumi.Output<int?> disconnectTimeoutInMinutes;
+
   /// Whether the user can download files from the streaming session to the local device. Valid values are `Enabled` or `Disabled`.
   late final pulumi.Output<String> downloadAllowed;
+
   /// Amount of time that users can be idle before they are disconnected from their streaming session. Value must be between 0 and 60 minutes.
   late final pulumi.Output<int?> idleDisconnectTimeoutInMinutes;
+
   /// Whether the user can paste text from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
   late final pulumi.Output<String> pasteAllowed;
+
   /// Whether the user can print to the local device. Valid values are `Enabled` or `Disabled`.
   late final pulumi.Output<String> printAllowed;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration of the toolbar. Detailed below.
-  late final pulumi.Output<UserSettingsToolbarConfiguration?> toolbarConfiguration;
+  late final pulumi.Output<UserSettingsToolbarConfiguration?>
+  toolbarConfiguration;
+
   /// Whether the user can upload files from the local device to the streaming session. Valid values are `Enabled` or `Disabled`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> uploadAllowed;
+
   /// ARN of the user settings resource.
   late final pulumi.Output<String> userSettingsArn;
 
@@ -760,26 +779,67 @@ class UserSettings extends pulumi.CustomResource {
     UserSettingsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workspacesweb/userSettings:UserSettings',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    associatedPortalArns = registerOutput<List<String>>('associatedPortalArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    cookieSynchronizationConfiguration = registerOutput<UserSettingsCookieSynchronizationConfiguration?>('cookieSynchronizationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserSettingsCookieSynchronizationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:workspacesweb/userSettings:UserSettings',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    additionalEncryptionContext = registerOutput<Map<String, String>?>(
+      'additionalEncryptionContext',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    associatedPortalArns = registerOutput<List<String>>(
+      'associatedPortalArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    cookieSynchronizationConfiguration =
+        registerOutput<UserSettingsCookieSynchronizationConfiguration?>(
+          'cookieSynchronizationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            UserSettingsCookieSynchronizationConfiguration.fromMap,
+          ),
+        );
     copyAllowed = registerOutput<String>('copyAllowed');
     customerManagedKey = registerOutput<String?>('customerManagedKey');
     deepLinkAllowed = registerOutput<String>('deepLinkAllowed');
-    disconnectTimeoutInMinutes = registerOutput<int?>('disconnectTimeoutInMinutes');
+    disconnectTimeoutInMinutes = registerOutput<int?>(
+      'disconnectTimeoutInMinutes',
+    );
     downloadAllowed = registerOutput<String>('downloadAllowed');
-    idleDisconnectTimeoutInMinutes = registerOutput<int?>('idleDisconnectTimeoutInMinutes');
+    idleDisconnectTimeoutInMinutes = registerOutput<int?>(
+      'idleDisconnectTimeoutInMinutes',
+    );
     pasteAllowed = registerOutput<String>('pasteAllowed');
     printAllowed = registerOutput<String>('printAllowed');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    toolbarConfiguration = registerOutput<UserSettingsToolbarConfiguration?>('toolbarConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserSettingsToolbarConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    toolbarConfiguration = registerOutput<UserSettingsToolbarConfiguration?>(
+      'toolbarConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        UserSettingsToolbarConfiguration.fromMap,
+      ),
+    );
     uploadAllowed = registerOutput<String>('uploadAllowed');
     userSettingsArn = registerOutput<String>('userSettingsArn');
   }
@@ -803,26 +863,67 @@ class UserSettings extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:workspacesweb/userSettings:UserSettings',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    associatedPortalArns = registerOutput<List<String>>('associatedPortalArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    cookieSynchronizationConfiguration = registerOutput<UserSettingsCookieSynchronizationConfiguration?>('cookieSynchronizationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserSettingsCookieSynchronizationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:workspacesweb/userSettings:UserSettings',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    additionalEncryptionContext = registerOutput<Map<String, String>?>(
+      'additionalEncryptionContext',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    associatedPortalArns = registerOutput<List<String>>(
+      'associatedPortalArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    cookieSynchronizationConfiguration =
+        registerOutput<UserSettingsCookieSynchronizationConfiguration?>(
+          'cookieSynchronizationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            UserSettingsCookieSynchronizationConfiguration.fromMap,
+          ),
+        );
     copyAllowed = registerOutput<String>('copyAllowed');
     customerManagedKey = registerOutput<String?>('customerManagedKey');
     deepLinkAllowed = registerOutput<String>('deepLinkAllowed');
-    disconnectTimeoutInMinutes = registerOutput<int?>('disconnectTimeoutInMinutes');
+    disconnectTimeoutInMinutes = registerOutput<int?>(
+      'disconnectTimeoutInMinutes',
+    );
     downloadAllowed = registerOutput<String>('downloadAllowed');
-    idleDisconnectTimeoutInMinutes = registerOutput<int?>('idleDisconnectTimeoutInMinutes');
+    idleDisconnectTimeoutInMinutes = registerOutput<int?>(
+      'idleDisconnectTimeoutInMinutes',
+    );
     pasteAllowed = registerOutput<String>('pasteAllowed');
     printAllowed = registerOutput<String>('printAllowed');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    toolbarConfiguration = registerOutput<UserSettingsToolbarConfiguration?>('toolbarConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserSettingsToolbarConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    toolbarConfiguration = registerOutput<UserSettingsToolbarConfiguration?>(
+      'toolbarConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        UserSettingsToolbarConfiguration.fromMap,
+      ),
+    );
     uploadAllowed = registerOutput<String>('uploadAllowed');
     userSettingsArn = registerOutput<String>('userSettingsArn');
   }
@@ -836,21 +937,62 @@ class UserSettings extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    additionalEncryptionContext = registerOutput<Map<String, String>?>('additionalEncryptionContext', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    associatedPortalArns = registerOutput<List<String>>('associatedPortalArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    cookieSynchronizationConfiguration = registerOutput<UserSettingsCookieSynchronizationConfiguration?>('cookieSynchronizationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserSettingsCookieSynchronizationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    additionalEncryptionContext = registerOutput<Map<String, String>?>(
+      'additionalEncryptionContext',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    associatedPortalArns = registerOutput<List<String>>(
+      'associatedPortalArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    cookieSynchronizationConfiguration =
+        registerOutput<UserSettingsCookieSynchronizationConfiguration?>(
+          'cookieSynchronizationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            UserSettingsCookieSynchronizationConfiguration.fromMap,
+          ),
+        );
     copyAllowed = registerOutput<String>('copyAllowed');
     customerManagedKey = registerOutput<String?>('customerManagedKey');
     deepLinkAllowed = registerOutput<String>('deepLinkAllowed');
-    disconnectTimeoutInMinutes = registerOutput<int?>('disconnectTimeoutInMinutes');
+    disconnectTimeoutInMinutes = registerOutput<int?>(
+      'disconnectTimeoutInMinutes',
+    );
     downloadAllowed = registerOutput<String>('downloadAllowed');
-    idleDisconnectTimeoutInMinutes = registerOutput<int?>('idleDisconnectTimeoutInMinutes');
+    idleDisconnectTimeoutInMinutes = registerOutput<int?>(
+      'idleDisconnectTimeoutInMinutes',
+    );
     pasteAllowed = registerOutput<String>('pasteAllowed');
     printAllowed = registerOutput<String>('printAllowed');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    toolbarConfiguration = registerOutput<UserSettingsToolbarConfiguration?>('toolbarConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserSettingsToolbarConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    toolbarConfiguration = registerOutput<UserSettingsToolbarConfiguration?>(
+      'toolbarConfiguration',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        UserSettingsToolbarConfiguration.fromMap,
+      ),
+    );
     uploadAllowed = registerOutput<String>('uploadAllowed');
     userSettingsArn = registerOutput<String>('userSettingsArn');
   }

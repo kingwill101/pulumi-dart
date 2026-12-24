@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDataLakeConnector.
 /// {@endtemplate}
 /// {@macro pulumi_iotoperationsmq_get_data_lake_connector_args_doc}
-class GetDataLakeConnectorArgs {
+class const GetDataLakeConnectorArgs({
   /// Name of MQ dataLakeConnector resource
-  final pulumi.Input<String> dataLakeConnectorName;
+  required final pulumi.Input<String> dataLakeConnectorName,
+
   /// Name of MQ resource
-  final pulumi.Input<String> mqName;
+  required final pulumi.Input<String> mqName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetDataLakeConnectorArgs].
-  /// [dataLakeConnectorName] Name of MQ dataLakeConnector resource
-  /// [mqName] Name of MQ resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetDataLakeConnectorArgs({
-    required this.dataLakeConnectorName,
-    required this.mqName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataLakeConnectorName': dataLakeConnectorName,
@@ -32,11 +24,17 @@ class GetDataLakeConnectorArgs {
     };
   }
 
-  factory GetDataLakeConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return GetDataLakeConnectorArgs(
-      dataLakeConnectorName: pulumi.Input.fromValue(map['dataLakeConnectorName'] as String),
-      mqName: pulumi.Input.fromValue(map['mqName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataLakeConnectorName: pulumi.decodeInput(
+        map['dataLakeConnectorName'],
+        pulumi.decodeString,
+      ),
+      mqName: pulumi.decodeInput(map['mqName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

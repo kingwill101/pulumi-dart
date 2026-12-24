@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// InMageRcm un-protected disk details.
-class InMageRcmUnProtectedDiskDetailsResponse {
+class const InMageRcmUnProtectedDiskDetailsResponse({
   /// The disk capacity in bytes.
-  final pulumi.Input<double> capacityInBytes;
+  required final pulumi.Input<double> capacityInBytes,
+
   /// The disk Id.
-  final pulumi.Input<String> diskId;
+  required final pulumi.Input<String> diskId,
+
   /// The disk name.
-  final pulumi.Input<String> diskName;
-
-  /// Creates a new [InMageRcmUnProtectedDiskDetailsResponse].
-  /// [capacityInBytes] The disk capacity in bytes.
-  /// [diskId] The disk Id.
-  /// [diskName] The disk name.
-  const InMageRcmUnProtectedDiskDetailsResponse({
-    required this.capacityInBytes,
-    required this.diskId,
-    required this.diskName,
-  });
-
+  required final pulumi.Input<String> diskName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'capacityInBytes': capacityInBytes,
@@ -29,11 +21,14 @@ class InMageRcmUnProtectedDiskDetailsResponse {
     };
   }
 
-  factory InMageRcmUnProtectedDiskDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return InMageRcmUnProtectedDiskDetailsResponse(
-      capacityInBytes: pulumi.Input.fromValue((map['capacityInBytes'] as num).toDouble()),
-      diskId: pulumi.Input.fromValue(map['diskId'] as String),
-      diskName: pulumi.Input.fromValue(map['diskName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      capacityInBytes: pulumi.decodeInput(
+        map['capacityInBytes'],
+        pulumi.decodeNumber,
+      ),
+      diskId: pulumi.decodeInput(map['diskId'], pulumi.decodeString),
+      diskName: pulumi.decodeInput(map['diskName'], pulumi.decodeString),
     );
   }
 }

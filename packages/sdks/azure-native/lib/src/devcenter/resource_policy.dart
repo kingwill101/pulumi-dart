@@ -3,31 +3,24 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A resource policy.
-class ResourcePolicy {
+class const ResourcePolicy({
   /// Optional. When specified, this expression is used to filter the resources.
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// Resources that are included and shared as a part of a project policy.
-  final pulumi.Input<String?>? resources;
-
-  /// Creates a new [ResourcePolicy].
-  /// [filter] Optional. When specified, this expression is used to filter the resources.
-  /// [resources] Resources that are included and shared as a part of a project policy.
-  const ResourcePolicy({
-    this.filter,
-    this.resources,
-  });
-
+  final pulumi.Input<String?>? resources,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'filter': ?filter,
-      'resources': ?resources,
-    };
+    return <String, dynamic>{'filter': ?filter, 'resources': ?resources};
   }
 
-  factory ResourcePolicy.fromMap(Map<String, dynamic> map) {
-    return ResourcePolicy(
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resources: (() { final guardedValue = map['resources']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      resources: pulumi.decodeOptionalInput(
+        map['resources'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

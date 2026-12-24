@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTaskDefinitionVolumeFsxWindowsFileServerVolumeConfigurationAuthorizationConfig {
+class const GetTaskDefinitionVolumeFsxWindowsFileServerVolumeConfigurationAuthorizationConfig({
   /// Authorization credential option used.
-  final pulumi.Input<String> credentialsParameter;
+  required final pulumi.Input<String> credentialsParameter,
+
   /// Fully qualified domain name hosted by an AWS Directory Service Managed Microsoft AD (Active Directory) or self-hosted AD on Amazon EC2.
-  final pulumi.Input<String> domain;
-
-  /// Creates a new [GetTaskDefinitionVolumeFsxWindowsFileServerVolumeConfigurationAuthorizationConfig].
-  /// [credentialsParameter] Authorization credential option used.
-  /// [domain] Fully qualified domain name hosted by an AWS Directory Service Managed Microsoft AD (Active Directory) or self-hosted AD on Amazon EC2.
-  const GetTaskDefinitionVolumeFsxWindowsFileServerVolumeConfigurationAuthorizationConfig({
-    required this.credentialsParameter,
-    required this.domain,
-  });
-
+  required final pulumi.Input<String> domain,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'credentialsParameter': credentialsParameter,
@@ -23,10 +16,13 @@ class GetTaskDefinitionVolumeFsxWindowsFileServerVolumeConfigurationAuthorizatio
     };
   }
 
-  factory GetTaskDefinitionVolumeFsxWindowsFileServerVolumeConfigurationAuthorizationConfig.fromMap(Map<String, dynamic> map) {
-    return GetTaskDefinitionVolumeFsxWindowsFileServerVolumeConfigurationAuthorizationConfig(
-      credentialsParameter: pulumi.Input.fromValue(map['credentialsParameter'] as String),
-      domain: pulumi.Input.fromValue(map['domain'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credentialsParameter: pulumi.decodeInput(
+        map['credentialsParameter'],
+        pulumi.decodeString,
+      ),
+      domain: pulumi.decodeInput(map['domain'], pulumi.decodeString),
     );
   }
 }

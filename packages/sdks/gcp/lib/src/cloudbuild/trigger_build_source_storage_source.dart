@@ -2,26 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TriggerBuildSourceStorageSource {
+class const TriggerBuildSourceStorageSource({
   /// Google Cloud Storage bucket containing the source.
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// Google Cloud Storage generation for the object.
   /// If the generation is omitted, the latest generation will be used
-  final pulumi.Input<String?>? generation;
+  final pulumi.Input<String?>? generation,
+
   /// Google Cloud Storage object containing the source.
   /// This object must be a gzipped archive file (.tar.gz) containing source to build.
-  final pulumi.Input<String> object_;
-
-  /// Creates a new [TriggerBuildSourceStorageSource].
-  /// [bucket] Google Cloud Storage bucket containing the source.
-  /// [generation] Google Cloud Storage generation for the object.
-  /// [object_] Google Cloud Storage object containing the source.
-  const TriggerBuildSourceStorageSource({
-    required this.bucket,
-    this.generation,
-    required this.object_,
-  });
-
+  required final pulumi.Input<String> object_,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucket': bucket,
@@ -30,11 +22,14 @@ class TriggerBuildSourceStorageSource {
     };
   }
 
-  factory TriggerBuildSourceStorageSource.fromMap(Map<String, dynamic> map) {
-    return TriggerBuildSourceStorageSource(
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      generation: (() { final guardedValue = map['generation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      object_: pulumi.Input.fromValue(map['object'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      generation: pulumi.decodeOptionalInput(
+        map['generation'],
+        pulumi.decodeString,
+      ),
+      object_: pulumi.decodeInput(map['object'], pulumi.decodeString),
     );
   }
 }

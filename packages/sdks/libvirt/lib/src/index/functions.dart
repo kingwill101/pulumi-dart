@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_domain_interface_addresses_args.dart';
 import 'get_domain_interface_addresses_result.dart';
 import 'get_node_device_info_args.dart';
@@ -27,16 +28,19 @@ Future<GetDomainInterfaceAddressesResult> getDomainInterfaceAddresses(
   return GetDomainInterfaceAddressesResult.fromMap(result);
 }
 
-pulumi.Output<GetDomainInterfaceAddressesResult> getDomainInterfaceAddressesOutput(
+pulumi.Output<GetDomainInterfaceAddressesResult>
+getDomainInterfaceAddressesOutput(
   GetDomainInterfaceAddressesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'libvirt:index/getDomainInterfaceAddresses:getDomainInterfaceAddresses',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-    registerPackageRequest: package_registration.registerPackageRequest,
-  ).apply(GetDomainInterfaceAddressesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'libvirt:index/getDomainInterfaceAddresses:getDomainInterfaceAddresses',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+        registerPackageRequest: package_registration.registerPackageRequest,
+      )
+      .apply(GetDomainInterfaceAddressesResult.fromMap);
 }
 
 /// Fetches detailed information about a specific libvirt host node device.
@@ -62,12 +66,14 @@ pulumi.Output<GetNodeDeviceInfoResult> getNodeDeviceInfoOutput(
   GetNodeDeviceInfoArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'libvirt:index/getNodeDeviceInfo:getNodeDeviceInfo',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-    registerPackageRequest: package_registration.registerPackageRequest,
-  ).apply(GetNodeDeviceInfoResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'libvirt:index/getNodeDeviceInfo:getNodeDeviceInfo',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+        registerPackageRequest: package_registration.registerPackageRequest,
+      )
+      .apply(GetNodeDeviceInfoResult.fromMap);
 }
 
 /// Enumerates devices available on the libvirt host node.
@@ -321,12 +327,14 @@ pulumi.Output<GetNodeDevicesResult> getNodeDevicesOutput(
   GetNodeDevicesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'libvirt:index/getNodeDevices:getNodeDevices',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-    registerPackageRequest: package_registration.registerPackageRequest,
-  ).apply(GetNodeDevicesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'libvirt:index/getNodeDevices:getNodeDevices',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+        registerPackageRequest: package_registration.registerPackageRequest,
+      )
+      .apply(GetNodeDevicesResult.fromMap);
 }
 
 /// Fetches information about the libvirt host node.
@@ -448,10 +456,7 @@ pulumi.Output<GetNodeDevicesResult> getNodeDevicesOutput(
 /// }
 /// ```
 /// [options] Invoke options controlling this call.
-Future<GetNodeInfoResult> getNodeInfo(
-  {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetNodeInfoResult> getNodeInfo({pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'libvirt:index/getNodeInfo:getNodeInfo',
@@ -462,14 +467,15 @@ Future<GetNodeInfoResult> getNodeInfo(
   return GetNodeInfoResult.fromMap(result);
 }
 
-pulumi.Output<GetNodeInfoResult> getNodeInfoOutput(
-  {
+pulumi.Output<GetNodeInfoResult> getNodeInfoOutput({
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'libvirt:index/getNodeInfo:getNodeInfo',
-    const <String, pulumi.Input<dynamic>>{},
-    options: options,
-    registerPackageRequest: package_registration.registerPackageRequest,
-  ).apply(GetNodeInfoResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'libvirt:index/getNodeInfo:getNodeInfo',
+        const <String, pulumi.Input<dynamic>>{},
+        options: options,
+        registerPackageRequest: package_registration.registerPackageRequest,
+      )
+      .apply(GetNodeInfoResult.fromMap);
 }

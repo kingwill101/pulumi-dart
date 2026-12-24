@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'volume_args.dart';
 import 'volume_cluster.dart';
 import 'volume_label.dart';
@@ -243,14 +244,19 @@ import 'volume_state.dart';
 class Volume extends pulumi.CustomResource {
   /// Cluster-specific options for volume creation. Only works if the Docker daemon is running in swarm mode and is the swarm manager.
   late final pulumi.Output<VolumeCluster?> cluster;
+
   /// Driver type for the volume. Defaults to `local`.
   late final pulumi.Output<String> driver;
+
   /// Options specific to the driver.
   late final pulumi.Output<Map<String, String>?> driverOpts;
+
   /// User-defined key/value metadata
   late final pulumi.Output<List<VolumeLabel>?> labels;
+
   /// The mountpoint of the volume.
   late final pulumi.Output<String> mountpoint;
+
   /// The name of the Docker volume (will be generated if not provided).
   late final pulumi.Output<String> name;
 
@@ -258,20 +264,32 @@ class Volume extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Volume]. {@macro pulumi_index_volume_volume_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Volume(
-    String name, {
-    VolumeArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'docker:index/volume:Volume',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '5.3.0').merge(options),
-        ) {
-    cluster = registerOutput<VolumeCluster?>('cluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+  Volume(String name, {VolumeArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'docker:index/volume:Volume',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '5.3.0').merge(options),
+      ) {
+    cluster = registerOutput<VolumeCluster?>(
+      'cluster',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, VolumeCluster.fromMap),
+    );
     driver = registerOutput<String>('driver');
-    driverOpts = registerOutput<Map<String, String>?>('driverOpts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    labels = registerOutput<List<VolumeLabel>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeLabel>(guardedValue, (value) => VolumeLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    driverOpts = registerOutput<Map<String, String>?>(
+      'driverOpts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    labels = registerOutput<List<VolumeLabel>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VolumeLabel.fromMap),
+      ),
+    );
     mountpoint = registerOutput<String>('mountpoint');
     this.name = registerOutput<String>('name');
   }
@@ -295,15 +313,30 @@ class Volume extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'docker:index/volume:Volume',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    cluster = registerOutput<VolumeCluster?>('cluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'docker:index/volume:Volume',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    cluster = registerOutput<VolumeCluster?>(
+      'cluster',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, VolumeCluster.fromMap),
+    );
     driver = registerOutput<String>('driver');
-    driverOpts = registerOutput<Map<String, String>?>('driverOpts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    labels = registerOutput<List<VolumeLabel>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeLabel>(guardedValue, (value) => VolumeLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    driverOpts = registerOutput<Map<String, String>?>(
+      'driverOpts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    labels = registerOutput<List<VolumeLabel>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VolumeLabel.fromMap),
+      ),
+    );
     mountpoint = registerOutput<String>('mountpoint');
     this.name = registerOutput<String>('name');
   }
@@ -317,11 +350,26 @@ class Volume extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    cluster = registerOutput<VolumeCluster?>('cluster', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return VolumeCluster.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cluster = registerOutput<VolumeCluster?>(
+      'cluster',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, VolumeCluster.fromMap),
+    );
     driver = registerOutput<String>('driver');
-    driverOpts = registerOutput<Map<String, String>?>('driverOpts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    labels = registerOutput<List<VolumeLabel>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VolumeLabel>(guardedValue, (value) => VolumeLabel.fromMap((value as Map).cast<String, dynamic>())); });
+    driverOpts = registerOutput<Map<String, String>?>(
+      'driverOpts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    labels = registerOutput<List<VolumeLabel>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, VolumeLabel.fromMap),
+      ),
+    );
     mountpoint = registerOutput<String>('mountpoint');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
   }
 }

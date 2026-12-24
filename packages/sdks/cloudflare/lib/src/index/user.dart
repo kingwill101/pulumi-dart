@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_args.dart';
 import 'user_organization.dart';
 import 'user_state.dart';
@@ -149,29 +150,41 @@ import 'user_state.dart';
 class User extends pulumi.CustomResource {
   /// Lists the betas that the user is participating in.
   late final pulumi.Output<List<String>> betas;
+
   /// The country in which the user lives.
   late final pulumi.Output<String?> country;
+
   /// Current email address of the user.
   late final pulumi.Output<String> email;
+
   /// User's first name
   late final pulumi.Output<String?> firstName;
+
   /// Indicates whether user has any business zones
   late final pulumi.Output<bool> hasBusinessZones;
+
   /// Indicates whether user has any enterprise zones
   late final pulumi.Output<bool> hasEnterpriseZones;
+
   /// Indicates whether user has any pro zones
   late final pulumi.Output<bool> hasProZones;
+
   /// User's last name
   late final pulumi.Output<String?> lastName;
   late final pulumi.Output<List<UserOrganization>> organizations;
+
   /// Indicates whether user has been suspended
   late final pulumi.Output<bool> suspended;
+
   /// User's telephone number
   late final pulumi.Output<String?> telephone;
+
   /// Indicates whether two-factor authentication is enabled for the user account. Does not apply to API authentication.
   late final pulumi.Output<bool> twoFactorAuthenticationEnabled;
+
   /// Indicates whether two-factor authentication is required by one of the accounts that the user is a member of.
   late final pulumi.Output<bool> twoFactorAuthenticationLocked;
+
   /// The zipcode or postal code where the user lives.
   late final pulumi.Output<String?> zipcode;
 
@@ -179,17 +192,20 @@ class User extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [User]. {@macro pulumi_index_user_user_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  User(
-    String name, {
-    UserArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'cloudflare:index/user:User',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    betas = registerOutput<List<String>>('betas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+  User(String name, {UserArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'cloudflare:index/user:User',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+      ) {
+    betas = registerOutput<List<String>>(
+      'betas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     country = registerOutput<String?>('country');
     email = registerOutput<String>('email');
     firstName = registerOutput<String?>('firstName');
@@ -197,11 +213,21 @@ class User extends pulumi.CustomResource {
     hasEnterpriseZones = registerOutput<bool>('hasEnterpriseZones');
     hasProZones = registerOutput<bool>('hasProZones');
     lastName = registerOutput<String?>('lastName');
-    organizations = registerOutput<List<UserOrganization>>('organizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserOrganization>(guardedValue, (value) => UserOrganization.fromMap((value as Map).cast<String, dynamic>())); });
+    organizations = registerOutput<List<UserOrganization>>(
+      'organizations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UserOrganization.fromMap),
+      ),
+    );
     suspended = registerOutput<bool>('suspended');
     telephone = registerOutput<String?>('telephone');
-    twoFactorAuthenticationEnabled = registerOutput<bool>('twoFactorAuthenticationEnabled');
-    twoFactorAuthenticationLocked = registerOutput<bool>('twoFactorAuthenticationLocked');
+    twoFactorAuthenticationEnabled = registerOutput<bool>(
+      'twoFactorAuthenticationEnabled',
+    );
+    twoFactorAuthenticationLocked = registerOutput<bool>(
+      'twoFactorAuthenticationLocked',
+    );
     zipcode = registerOutput<String?>('zipcode');
   }
 
@@ -224,12 +250,18 @@ class User extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/user:User',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    betas = registerOutput<List<String>>('betas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'cloudflare:index/user:User',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    betas = registerOutput<List<String>>(
+      'betas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     country = registerOutput<String?>('country');
     email = registerOutput<String>('email');
     firstName = registerOutput<String?>('firstName');
@@ -237,11 +269,21 @@ class User extends pulumi.CustomResource {
     hasEnterpriseZones = registerOutput<bool>('hasEnterpriseZones');
     hasProZones = registerOutput<bool>('hasProZones');
     lastName = registerOutput<String?>('lastName');
-    organizations = registerOutput<List<UserOrganization>>('organizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserOrganization>(guardedValue, (value) => UserOrganization.fromMap((value as Map).cast<String, dynamic>())); });
+    organizations = registerOutput<List<UserOrganization>>(
+      'organizations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UserOrganization.fromMap),
+      ),
+    );
     suspended = registerOutput<bool>('suspended');
     telephone = registerOutput<String?>('telephone');
-    twoFactorAuthenticationEnabled = registerOutput<bool>('twoFactorAuthenticationEnabled');
-    twoFactorAuthenticationLocked = registerOutput<bool>('twoFactorAuthenticationLocked');
+    twoFactorAuthenticationEnabled = registerOutput<bool>(
+      'twoFactorAuthenticationEnabled',
+    );
+    twoFactorAuthenticationLocked = registerOutput<bool>(
+      'twoFactorAuthenticationLocked',
+    );
     zipcode = registerOutput<String?>('zipcode');
   }
 
@@ -254,7 +296,13 @@ class User extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    betas = registerOutput<List<String>>('betas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    betas = registerOutput<List<String>>(
+      'betas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     country = registerOutput<String?>('country');
     email = registerOutput<String>('email');
     firstName = registerOutput<String?>('firstName');
@@ -262,11 +310,21 @@ class User extends pulumi.CustomResource {
     hasEnterpriseZones = registerOutput<bool>('hasEnterpriseZones');
     hasProZones = registerOutput<bool>('hasProZones');
     lastName = registerOutput<String?>('lastName');
-    organizations = registerOutput<List<UserOrganization>>('organizations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserOrganization>(guardedValue, (value) => UserOrganization.fromMap((value as Map).cast<String, dynamic>())); });
+    organizations = registerOutput<List<UserOrganization>>(
+      'organizations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, UserOrganization.fromMap),
+      ),
+    );
     suspended = registerOutput<bool>('suspended');
     telephone = registerOutput<String?>('telephone');
-    twoFactorAuthenticationEnabled = registerOutput<bool>('twoFactorAuthenticationEnabled');
-    twoFactorAuthenticationLocked = registerOutput<bool>('twoFactorAuthenticationLocked');
+    twoFactorAuthenticationEnabled = registerOutput<bool>(
+      'twoFactorAuthenticationEnabled',
+    );
+    twoFactorAuthenticationLocked = registerOutput<bool>(
+      'twoFactorAuthenticationLocked',
+    );
     zipcode = registerOutput<String?>('zipcode');
   }
 }

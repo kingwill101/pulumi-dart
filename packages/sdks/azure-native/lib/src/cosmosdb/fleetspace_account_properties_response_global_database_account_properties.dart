@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for fleetspace Account in the fleetspace.
-class FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties {
+class const FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties({
   /// The location of  global database account in the Fleetspace Account.
-  final pulumi.Input<String?>? armLocation;
+  final pulumi.Input<String?>? armLocation,
+
   /// The resource identifier of global database account in the Fleetspace Account.
-  final pulumi.Input<String?>? resourceId;
-
-  /// Creates a new [FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties].
-  /// [armLocation] The location of  global database account in the Fleetspace Account.
-  /// [resourceId] The resource identifier of global database account in the Fleetspace Account.
-  const FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties({
-    this.armLocation,
-    this.resourceId,
-  });
-
+  final pulumi.Input<String?>? resourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'armLocation': ?armLocation,
@@ -24,10 +17,16 @@ class FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties {
     };
   }
 
-  factory FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties.fromMap(Map<String, dynamic> map) {
-    return FleetspaceAccountPropertiesResponseGlobalDatabaseAccountProperties(
-      armLocation: (() { final guardedValue = map['armLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      armLocation: pulumi.decodeOptionalInput(
+        map['armLocation'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

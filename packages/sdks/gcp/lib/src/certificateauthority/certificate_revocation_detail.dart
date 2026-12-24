@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CertificateRevocationDetail {
+class const CertificateRevocationDetail({
   /// (Output)
   /// Indicates why a Certificate was revoked.
-  final pulumi.Input<String?>? revocationState;
+  final pulumi.Input<String?>? revocationState,
+
   /// (Output)
   /// The time at which this Certificate was revoked.
-  final pulumi.Input<String?>? revocationTime;
-
-  /// Creates a new [CertificateRevocationDetail].
-  /// [revocationState] (Output)
-  /// [revocationTime] (Output)
-  const CertificateRevocationDetail({
-    this.revocationState,
-    this.revocationTime,
-  });
-
+  final pulumi.Input<String?>? revocationTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'revocationState': ?revocationState,
@@ -25,10 +18,16 @@ class CertificateRevocationDetail {
     };
   }
 
-  factory CertificateRevocationDetail.fromMap(Map<String, dynamic> map) {
-    return CertificateRevocationDetail(
-      revocationState: (() { final guardedValue = map['revocationState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      revocationTime: (() { final guardedValue = map['revocationTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      revocationState: pulumi.decodeOptionalInput(
+        map['revocationState'],
+        pulumi.decodeString,
+      ),
+      revocationTime: pulumi.decodeOptionalInput(
+        map['revocationTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

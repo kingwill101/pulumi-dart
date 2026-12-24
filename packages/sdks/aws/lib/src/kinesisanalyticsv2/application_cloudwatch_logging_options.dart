@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ApplicationCloudwatchLoggingOptions {
+class const ApplicationCloudwatchLoggingOptions({
   /// Identifier of the CloudWatch logging option.
-  final pulumi.Input<String?>? cloudwatchLoggingOptionId;
+  final pulumi.Input<String?>? cloudwatchLoggingOptionId,
+
   /// ARN of the CloudWatch log stream to receive application messages.
-  final pulumi.Input<String> logStreamArn;
-
-  /// Creates a new [ApplicationCloudwatchLoggingOptions].
-  /// [cloudwatchLoggingOptionId] Identifier of the CloudWatch logging option.
-  /// [logStreamArn] ARN of the CloudWatch log stream to receive application messages.
-  const ApplicationCloudwatchLoggingOptions({
-    this.cloudwatchLoggingOptionId,
-    required this.logStreamArn,
-  });
-
+  required final pulumi.Input<String> logStreamArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cloudwatchLoggingOptionId': ?cloudwatchLoggingOptionId,
@@ -23,10 +16,16 @@ class ApplicationCloudwatchLoggingOptions {
     };
   }
 
-  factory ApplicationCloudwatchLoggingOptions.fromMap(Map<String, dynamic> map) {
-    return ApplicationCloudwatchLoggingOptions(
-      cloudwatchLoggingOptionId: (() { final guardedValue = map['cloudwatchLoggingOptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      logStreamArn: pulumi.Input.fromValue(map['logStreamArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cloudwatchLoggingOptionId: pulumi.decodeOptionalInput(
+        map['cloudwatchLoggingOptionId'],
+        pulumi.decodeString,
+      ),
+      logStreamArn: pulumi.decodeInput(
+        map['logStreamArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

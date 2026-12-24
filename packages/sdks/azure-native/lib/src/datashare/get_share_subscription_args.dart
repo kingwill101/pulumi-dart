@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getShareSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_datashare_get_share_subscription_args_doc}
-class GetShareSubscriptionArgs {
+class const GetShareSubscriptionArgs({
   /// The name of the share account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The resource group name.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the shareSubscription.
-  final pulumi.Input<String> shareSubscriptionName;
-
-  /// Creates a new [GetShareSubscriptionArgs].
-  /// [accountName] The name of the share account.
-  /// [resourceGroupName] The resource group name.
-  /// [shareSubscriptionName] The name of the shareSubscription.
-  const GetShareSubscriptionArgs({
-    required this.accountName,
-    required this.resourceGroupName,
-    required this.shareSubscriptionName,
-  });
-
+  required final pulumi.Input<String> shareSubscriptionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,17 @@ class GetShareSubscriptionArgs {
     };
   }
 
-  factory GetShareSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetShareSubscriptionArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      shareSubscriptionName: pulumi.Input.fromValue(map['shareSubscriptionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      shareSubscriptionName: pulumi.decodeInput(
+        map['shareSubscriptionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

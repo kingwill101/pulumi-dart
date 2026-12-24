@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The properties of assigned policy initiatives.
-class PolicyInitiativeAssignmentPropertiesResponse {
+class const PolicyInitiativeAssignmentPropertiesResponse({
   /// The parameters of the assigned policy initiative.
-  final pulumi.Input<dynamic> assignmentParameters;
+  required final pulumi.Input<dynamic> assignmentParameters,
+
   /// The fully qualified id of the policy initiative.
-  final pulumi.Input<String> policyInitiativeId;
-
-  /// Creates a new [PolicyInitiativeAssignmentPropertiesResponse].
-  /// [assignmentParameters] The parameters of the assigned policy initiative.
-  /// [policyInitiativeId] The fully qualified id of the policy initiative.
-  const PolicyInitiativeAssignmentPropertiesResponse({
-    required this.assignmentParameters,
-    required this.policyInitiativeId,
-  });
-
+  required final pulumi.Input<String> policyInitiativeId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'assignmentParameters': assignmentParameters,
@@ -24,10 +17,16 @@ class PolicyInitiativeAssignmentPropertiesResponse {
     };
   }
 
-  factory PolicyInitiativeAssignmentPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return PolicyInitiativeAssignmentPropertiesResponse(
-      assignmentParameters: pulumi.Input.fromValue(map['assignmentParameters']),
-      policyInitiativeId: pulumi.Input.fromValue(map['policyInitiativeId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      assignmentParameters: pulumi.decodeInput(
+        map['assignmentParameters'],
+        (value) => value,
+      ),
+      policyInitiativeId: pulumi.decodeInput(
+        map['policyInitiativeId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

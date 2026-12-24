@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A reference to a policy pack within a policy group.
-class PolicyGroupPolicyPackReference {
+class const PolicyGroupPolicyPackReference({
   /// Optional configuration for the policy pack. The special key `all` sets the default enforcement level for every policy in the pack; per-policy entries override it.
-  final pulumi.Input<Map<String, dynamic>?>? config;
+  final pulumi.Input<Map<String, dynamic>?>? config,
+
   /// The display name of the policy pack.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The name of the policy pack.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The server-derived numeric version of the policy pack. This is output-only; use `versionTag` to pin a specific version.
-  final pulumi.Input<double?>? version;
+  final pulumi.Input<double?>? version,
+
   /// The version tag of the policy pack.
-  final pulumi.Input<String?>? versionTag;
-
-  /// Creates a new [PolicyGroupPolicyPackReference].
-  /// [config] Optional configuration for the policy pack. The special key `all` sets the default enforcement level for every policy in the pack; per-policy entries override it.
-  /// [displayName] The display name of the policy pack.
-  /// [name] The name of the policy pack.
-  /// [version] The server-derived numeric version of the policy pack. This is output-only; use `versionTag` to pin a specific version.
-  /// [versionTag] The version tag of the policy pack.
-  const PolicyGroupPolicyPackReference({
-    this.config,
-    this.displayName,
-    required this.name,
-    this.version,
-    this.versionTag,
-  });
-
+  final pulumi.Input<String?>? versionTag,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'config': ?config,
@@ -39,13 +29,22 @@ class PolicyGroupPolicyPackReference {
     };
   }
 
-  factory PolicyGroupPolicyPackReference.fromMap(Map<String, dynamic> map) {
-    return PolicyGroupPolicyPackReference(
-      config: (() { final guardedValue = map['config']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, dynamic>()); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      versionTag: (() { final guardedValue = map['versionTag']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      config: pulumi.decodeOptionalInput(
+        map['config'],
+        (value) => pulumi.decodeMap(value, (value) => value),
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeNumber),
+      versionTag: pulumi.decodeOptionalInput(
+        map['versionTag'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

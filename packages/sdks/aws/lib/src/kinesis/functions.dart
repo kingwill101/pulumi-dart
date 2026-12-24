@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_firehose_delivery_stream_args.dart';
 import 'get_firehose_delivery_stream_result.dart';
 import 'get_stream_args.dart';
@@ -130,11 +131,13 @@ pulumi.Output<GetFirehoseDeliveryStreamResult> getFirehoseDeliveryStreamOutput(
   GetFirehoseDeliveryStreamArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:kinesis/getFirehoseDeliveryStream:getFirehoseDeliveryStream',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFirehoseDeliveryStreamResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:kinesis/getFirehoseDeliveryStream:getFirehoseDeliveryStream',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFirehoseDeliveryStreamResult.fromMap);
 }
 
 /// Use this data source to get information about a Kinesis Stream for use in other
@@ -262,11 +265,13 @@ pulumi.Output<GetStreamResult> getStreamOutput(
   GetStreamArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:kinesis/getStream:getStream',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStreamResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:kinesis/getStream:getStream',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStreamResult.fromMap);
 }
 
 /// Provides details about a Kinesis Stream Consumer.
@@ -400,9 +405,11 @@ pulumi.Output<GetStreamConsumerResult> getStreamConsumerOutput(
   GetStreamConsumerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:kinesis/getStreamConsumer:getStreamConsumer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStreamConsumerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:kinesis/getStreamConsumer:getStreamConsumer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStreamConsumerResult.fromMap);
 }

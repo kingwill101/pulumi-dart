@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DashboardChartDashboardChartVisualizationTableConfigColumnTooltipSetting {
+class const DashboardChartDashboardChartVisualizationTableConfigColumnTooltipSetting({
   /// (Optional)
-  final pulumi.Input<String?>? cellTooltipText;
+  final pulumi.Input<String?>? cellTooltipText,
+
   /// (Required)
-  final pulumi.Input<String> field;
+  required final pulumi.Input<String> field,
+
   /// (Optional)
-  final pulumi.Input<String?>? headerTooltipText;
-
-  /// Creates a new [DashboardChartDashboardChartVisualizationTableConfigColumnTooltipSetting].
-  /// [cellTooltipText] (Optional)
-  /// [field] (Required)
-  /// [headerTooltipText] (Optional)
-  const DashboardChartDashboardChartVisualizationTableConfigColumnTooltipSetting({
-    this.cellTooltipText,
-    required this.field,
-    this.headerTooltipText,
-  });
-
+  final pulumi.Input<String?>? headerTooltipText,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'cellTooltipText': ?cellTooltipText,
@@ -28,11 +20,17 @@ class DashboardChartDashboardChartVisualizationTableConfigColumnTooltipSetting {
     };
   }
 
-  factory DashboardChartDashboardChartVisualizationTableConfigColumnTooltipSetting.fromMap(Map<String, dynamic> map) {
-    return DashboardChartDashboardChartVisualizationTableConfigColumnTooltipSetting(
-      cellTooltipText: (() { final guardedValue = map['cellTooltipText']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      field: pulumi.Input.fromValue(map['field'] as String),
-      headerTooltipText: (() { final guardedValue = map['headerTooltipText']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cellTooltipText: pulumi.decodeOptionalInput(
+        map['cellTooltipText'],
+        pulumi.decodeString,
+      ),
+      field: pulumi.decodeInput(map['field'], pulumi.decodeString),
+      headerTooltipText: pulumi.decodeOptionalInput(
+        map['headerTooltipText'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

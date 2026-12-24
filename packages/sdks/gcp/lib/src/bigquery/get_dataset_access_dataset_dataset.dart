@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetDatasetAccessDatasetDataset {
+class const GetDatasetAccessDatasetDataset({
   /// The dataset ID.
-  final pulumi.Input<String> datasetId;
+  required final pulumi.Input<String> datasetId,
+
   /// The ID of the project containing this table.
-  final pulumi.Input<String> projectId;
-
-  /// Creates a new [GetDatasetAccessDatasetDataset].
-  /// [datasetId] The dataset ID.
-  /// [projectId] The ID of the project containing this table.
-  const GetDatasetAccessDatasetDataset({
-    required this.datasetId,
-    required this.projectId,
-  });
-
+  required final pulumi.Input<String> projectId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'datasetId': datasetId,
-      'projectId': projectId,
-    };
+    return <String, dynamic>{'datasetId': datasetId, 'projectId': projectId};
   }
 
-  factory GetDatasetAccessDatasetDataset.fromMap(Map<String, dynamic> map) {
-    return GetDatasetAccessDatasetDataset(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      projectId: pulumi.Input.fromValue(map['projectId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      projectId: pulumi.decodeInput(map['projectId'], pulumi.decodeString),
     );
   }
 }

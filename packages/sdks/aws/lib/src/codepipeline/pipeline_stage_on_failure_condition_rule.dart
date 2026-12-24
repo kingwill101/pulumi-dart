@@ -1,46 +1,35 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pipeline_stage_on_failure_condition_rule_rule_type_id.dart';
 
-class PipelineStageOnFailureConditionRule {
+class const PipelineStageOnFailureConditionRule({
   /// The shell commands to run with your commands rule in CodePipeline. All commands are supported except multi-line formats.
-  final pulumi.Input<List<String>?>? commands;
+  final pulumi.Input<List<String>?>? commands,
+
   /// The action configuration fields for the rule. Configurations options for rule types and providers can be found in the [Rule structure reference](https://docs.aws.amazon.com/codepipeline/latest/userguide/rule-reference.html).
-  final pulumi.Input<Map<String, String>?>? configuration;
+  final pulumi.Input<Map<String, String>?>? configuration,
+
   /// The list of the input artifacts fields for the rule, such as specifying an input file for the rule.
-  final pulumi.Input<List<String>?>? inputArtifacts;
+  final pulumi.Input<List<String>?>? inputArtifacts,
+
   /// The name of the rule that is created for the condition, such as `VariableCheck`.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The Region for the condition associated with the rule.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The pipeline role ARN associated with the rule.
-  final pulumi.Input<String?>? roleArn;
+  final pulumi.Input<String?>? roleArn,
+
   /// The ID for the rule type, which is made up of the combined values for `category`, `owner`, `provider`, and `version`. Defined as an `ruleTypeId` block below.
-  final pulumi.Input<PipelineStageOnFailureConditionRuleRuleTypeId> ruleTypeId;
+  required final pulumi.Input<PipelineStageOnFailureConditionRuleRuleTypeId>
+  ruleTypeId,
+
   /// The action timeout for the rule.
-  final pulumi.Input<int?>? timeoutInMinutes;
-
-  /// Creates a new [PipelineStageOnFailureConditionRule].
-  /// [commands] The shell commands to run with your commands rule in CodePipeline. All commands are supported except multi-line formats.
-  /// [configuration] The action configuration fields for the rule. Configurations options for rule types and providers can be found in the [Rule structure reference](https://docs.aws.amazon.com/codepipeline/latest/userguide/rule-reference.html).
-  /// [inputArtifacts] The list of the input artifacts fields for the rule, such as specifying an input file for the rule.
-  /// [name] The name of the rule that is created for the condition, such as `VariableCheck`.
-  /// [region] The Region for the condition associated with the rule.
-  /// [roleArn] The pipeline role ARN associated with the rule.
-  /// [ruleTypeId] The ID for the rule type, which is made up of the combined values for `category`, `owner`, `provider`, and `version`. Defined as an `ruleTypeId` block below.
-  /// [timeoutInMinutes] The action timeout for the rule.
-  const PipelineStageOnFailureConditionRule({
-    this.commands,
-    this.configuration,
-    this.inputArtifacts,
-    required this.name,
-    this.region,
-    this.roleArn,
-    required this.ruleTypeId,
-    this.timeoutInMinutes,
-  });
-
+  final pulumi.Input<int?>? timeoutInMinutes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'commands': ?commands,
@@ -49,21 +38,40 @@ class PipelineStageOnFailureConditionRule {
       'name': name,
       'region': ?region,
       'roleArn': ?roleArn,
-      'ruleTypeId': pulumi.Input.mapInputValue<PipelineStageOnFailureConditionRuleRuleTypeId, Map<String, dynamic>>(ruleTypeId, (value) => value.toMap()),
+      'ruleTypeId':
+          pulumi.Input.mapInputValue<
+            PipelineStageOnFailureConditionRuleRuleTypeId,
+            Map<String, dynamic>
+          >(ruleTypeId, (value) => value.toMap()),
       'timeoutInMinutes': ?timeoutInMinutes,
     };
   }
 
-  factory PipelineStageOnFailureConditionRule.fromMap(Map<String, dynamic> map) {
-    return PipelineStageOnFailureConditionRule(
-      commands: (() { final guardedValue = map['commands']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      configuration: (() { final guardedValue = map['configuration']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      inputArtifacts: (() { final guardedValue = map['inputArtifacts']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      roleArn: (() { final guardedValue = map['roleArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      ruleTypeId: pulumi.Input.fromValue(PipelineStageOnFailureConditionRuleRuleTypeId.fromMap((map['ruleTypeId']! as Map).cast<String, dynamic>())),
-      timeoutInMinutes: (() { final guardedValue = map['timeoutInMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      commands: pulumi.decodeOptionalInput(
+        map['commands'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      configuration: pulumi.decodeOptionalInput(
+        map['configuration'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      inputArtifacts: pulumi.decodeOptionalInput(
+        map['inputArtifacts'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      roleArn: pulumi.decodeOptionalInput(map['roleArn'], pulumi.decodeString),
+      ruleTypeId: pulumi.decodeObjectInput(
+        map['ruleTypeId'],
+        PipelineStageOnFailureConditionRuleRuleTypeId.fromMap,
+      ),
+      timeoutInMinutes: pulumi.decodeOptionalInput(
+        map['timeoutInMinutes'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

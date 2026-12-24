@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The environment or the network to which cluster belongs
-class SCClusterNetworkEnvironmentEntityResponse {
+class const SCClusterNetworkEnvironmentEntityResponse({
   /// Environment of the referred resource
-  final pulumi.Input<String?>? environment;
+  final pulumi.Input<String?>? environment,
+
   /// ID of the referred resource
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// API URL for accessing or modifying the referred object
-  final pulumi.Input<String?>? related;
+  final pulumi.Input<String?>? related,
+
   /// CRN reference to the referred resource
-  final pulumi.Input<String?>? resourceName;
-
-  /// Creates a new [SCClusterNetworkEnvironmentEntityResponse].
-  /// [environment] Environment of the referred resource
-  /// [id] ID of the referred resource
-  /// [related] API URL for accessing or modifying the referred object
-  /// [resourceName] CRN reference to the referred resource
-  const SCClusterNetworkEnvironmentEntityResponse({
-    this.environment,
-    this.id,
-    this.related,
-    this.resourceName,
-  });
-
+  final pulumi.Input<String?>? resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environment': ?environment,
@@ -34,12 +25,18 @@ class SCClusterNetworkEnvironmentEntityResponse {
     };
   }
 
-  factory SCClusterNetworkEnvironmentEntityResponse.fromMap(Map<String, dynamic> map) {
-    return SCClusterNetworkEnvironmentEntityResponse(
-      environment: (() { final guardedValue = map['environment']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      related: (() { final guardedValue = map['related']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceName: (() { final guardedValue = map['resourceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environment: pulumi.decodeOptionalInput(
+        map['environment'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      related: pulumi.decodeOptionalInput(map['related'], pulumi.decodeString),
+      resourceName: pulumi.decodeOptionalInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

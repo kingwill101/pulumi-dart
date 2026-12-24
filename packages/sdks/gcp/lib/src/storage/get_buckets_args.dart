@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBuckets.
 /// {@endtemplate}
 /// {@macro pulumi_storage_get_buckets_get_buckets_args_doc}
-class GetBucketsArgs {
+class const GetBucketsArgs({
   /// Filter results to buckets whose names begin with this prefix.
-  final pulumi.Input<String?>? prefix;
+  final pulumi.Input<String?>? prefix,
+
   /// The ID of the project. If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetBucketsArgs].
-  /// [prefix] Filter results to buckets whose names begin with this prefix.
-  /// [project] The ID of the project. If it is not provided, the provider project is used.
-  const GetBucketsArgs({
-    this.prefix,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'prefix': ?prefix,
-      'project': ?project,
-    };
+    return <String, dynamic>{'prefix': ?prefix, 'project': ?project};
   }
 
-  factory GetBucketsArgs.fromMap(Map<String, dynamic> map) {
-    return GetBucketsArgs(
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFunctionTenancyConfig {
+class const GetFunctionTenancyConfig({
   /// Tenant Isolation Mode. Valid values: `PER_TENANT`.
-  final pulumi.Input<String> tenantIsolationMode;
-
-  /// Creates a new [GetFunctionTenancyConfig].
-  /// [tenantIsolationMode] Tenant Isolation Mode. Valid values: `PER_TENANT`.
-  const GetFunctionTenancyConfig({
-    required this.tenantIsolationMode,
-  });
-
+  required final pulumi.Input<String> tenantIsolationMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'tenantIsolationMode': tenantIsolationMode,
-    };
+    return <String, dynamic>{'tenantIsolationMode': tenantIsolationMode};
   }
 
-  factory GetFunctionTenancyConfig.fromMap(Map<String, dynamic> map) {
-    return GetFunctionTenancyConfig(
-      tenantIsolationMode: pulumi.Input.fromValue(map['tenantIsolationMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      tenantIsolationMode: pulumi.decodeInput(
+        map['tenantIsolationMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

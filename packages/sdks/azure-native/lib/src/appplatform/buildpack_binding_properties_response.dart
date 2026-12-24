@@ -1,40 +1,47 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'buildpack_binding_launch_properties_response.dart';
 
 /// Properties of a buildpack binding
-class BuildpackBindingPropertiesResponse {
+class const BuildpackBindingPropertiesResponse({
   /// Buildpack Binding Type
-  final pulumi.Input<String?>? bindingType;
+  final pulumi.Input<String?>? bindingType,
+
   /// The object describes the buildpack binding launch properties
-  final pulumi.Input<BuildpackBindingLaunchPropertiesResponse?>? launchProperties;
+  final pulumi.Input<BuildpackBindingLaunchPropertiesResponse?>?
+  launchProperties,
+
   /// State of the Buildpack Binding.
-  final pulumi.Input<String> provisioningState;
-
-  /// Creates a new [BuildpackBindingPropertiesResponse].
-  /// [bindingType] Buildpack Binding Type
-  /// [launchProperties] The object describes the buildpack binding launch properties
-  /// [provisioningState] State of the Buildpack Binding.
-  const BuildpackBindingPropertiesResponse({
-    this.bindingType,
-    this.launchProperties,
-    required this.provisioningState,
-  });
-
+  required final pulumi.Input<String> provisioningState,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bindingType': ?bindingType,
-      'launchProperties': ?pulumi.Input.mapOptionalInputValue<BuildpackBindingLaunchPropertiesResponse, Map<String, dynamic>>(launchProperties, (value) => value.toMap()),
+      'launchProperties':
+          ?pulumi.Input.mapOptionalInputValue<
+            BuildpackBindingLaunchPropertiesResponse,
+            Map<String, dynamic>
+          >(launchProperties, (value) => value.toMap()),
       'provisioningState': provisioningState,
     };
   }
 
-  factory BuildpackBindingPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return BuildpackBindingPropertiesResponse(
-      bindingType: (() { final guardedValue = map['bindingType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      launchProperties: (() { final guardedValue = map['launchProperties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(BuildpackBindingLaunchPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bindingType: pulumi.decodeOptionalInput(
+        map['bindingType'],
+        pulumi.decodeString,
+      ),
+      launchProperties: pulumi.decodeOptionalObjectInput(
+        map['launchProperties'],
+        BuildpackBindingLaunchPropertiesResponse.fromMap,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

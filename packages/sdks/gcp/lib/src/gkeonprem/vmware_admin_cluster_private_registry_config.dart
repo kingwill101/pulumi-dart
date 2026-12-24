@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class VmwareAdminClusterPrivateRegistryConfig {
+class const VmwareAdminClusterPrivateRegistryConfig({
   /// The registry address.
-  final pulumi.Input<String?>? address;
+  final pulumi.Input<String?>? address,
+
   /// The CA certificate public key for private registry.
-  final pulumi.Input<String?>? caCert;
-
-  /// Creates a new [VmwareAdminClusterPrivateRegistryConfig].
-  /// [address] The registry address.
-  /// [caCert] The CA certificate public key for private registry.
-  const VmwareAdminClusterPrivateRegistryConfig({
-    this.address,
-    this.caCert,
-  });
-
+  final pulumi.Input<String?>? caCert,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'address': ?address,
-      'caCert': ?caCert,
-    };
+    return <String, dynamic>{'address': ?address, 'caCert': ?caCert};
   }
 
-  factory VmwareAdminClusterPrivateRegistryConfig.fromMap(Map<String, dynamic> map) {
-    return VmwareAdminClusterPrivateRegistryConfig(
-      address: (() { final guardedValue = map['address']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      caCert: (() { final guardedValue = map['caCert']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeOptionalInput(map['address'], pulumi.decodeString),
+      caCert: pulumi.decodeOptionalInput(map['caCert'], pulumi.decodeString),
     );
   }
 }

@@ -3,41 +3,29 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A2A provider specific settings.
-class A2ACrossClusterMigrationReplicationDetailsResponse {
+class const A2ACrossClusterMigrationReplicationDetailsResponse({
   /// The fabric specific object Id of the virtual machine.
-  final pulumi.Input<String?>? fabricObjectId;
+  final pulumi.Input<String?>? fabricObjectId,
+
   /// Gets the Instance type.
   /// Expected value is 'A2ACrossClusterMigration'.
-  final pulumi.Input<String> instanceType;
+  required final pulumi.Input<String> instanceType,
+
   /// An id associated with the PE that survives actions like switch protection which change the backing PE/CPE objects internally.The lifecycle id gets carried forward to have a link/continuity in being able to have an Id that denotes the "same" protected item even though other internal Ids/ARM Id might be changing.
-  final pulumi.Input<String?>? lifecycleId;
+  final pulumi.Input<String?>? lifecycleId,
+
   /// The type of operating system.
-  final pulumi.Input<String?>? osType;
+  final pulumi.Input<String?>? osType,
+
   /// Primary fabric location.
-  final pulumi.Input<String?>? primaryFabricLocation;
+  final pulumi.Input<String?>? primaryFabricLocation,
+
   /// The protection state for the vm.
-  final pulumi.Input<String?>? vmProtectionState;
+  final pulumi.Input<String?>? vmProtectionState,
+
   /// The protection state description for the vm.
-  final pulumi.Input<String?>? vmProtectionStateDescription;
-
-  /// Creates a new [A2ACrossClusterMigrationReplicationDetailsResponse].
-  /// [fabricObjectId] The fabric specific object Id of the virtual machine.
-  /// [instanceType] Gets the Instance type.
-  /// [lifecycleId] An id associated with the PE that survives actions like switch protection which change the backing PE/CPE objects internally.The lifecycle id gets carried forward to have a link/continuity in being able to have an Id that denotes the "same" protected item even though other internal Ids/ARM Id might be changing.
-  /// [osType] The type of operating system.
-  /// [primaryFabricLocation] Primary fabric location.
-  /// [vmProtectionState] The protection state for the vm.
-  /// [vmProtectionStateDescription] The protection state description for the vm.
-  const A2ACrossClusterMigrationReplicationDetailsResponse({
-    this.fabricObjectId,
-    required this.instanceType,
-    this.lifecycleId,
-    this.osType,
-    this.primaryFabricLocation,
-    this.vmProtectionState,
-    this.vmProtectionStateDescription,
-  });
-
+  final pulumi.Input<String?>? vmProtectionStateDescription,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'fabricObjectId': ?fabricObjectId,
@@ -50,15 +38,33 @@ class A2ACrossClusterMigrationReplicationDetailsResponse {
     };
   }
 
-  factory A2ACrossClusterMigrationReplicationDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return A2ACrossClusterMigrationReplicationDetailsResponse(
-      fabricObjectId: (() { final guardedValue = map['fabricObjectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      instanceType: pulumi.Input.fromValue(map['instanceType'] as String),
-      lifecycleId: (() { final guardedValue = map['lifecycleId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      osType: (() { final guardedValue = map['osType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryFabricLocation: (() { final guardedValue = map['primaryFabricLocation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vmProtectionState: (() { final guardedValue = map['vmProtectionState']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vmProtectionStateDescription: (() { final guardedValue = map['vmProtectionStateDescription']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fabricObjectId: pulumi.decodeOptionalInput(
+        map['fabricObjectId'],
+        pulumi.decodeString,
+      ),
+      instanceType: pulumi.decodeInput(
+        map['instanceType'],
+        pulumi.decodeString,
+      ),
+      lifecycleId: pulumi.decodeOptionalInput(
+        map['lifecycleId'],
+        pulumi.decodeString,
+      ),
+      osType: pulumi.decodeOptionalInput(map['osType'], pulumi.decodeString),
+      primaryFabricLocation: pulumi.decodeOptionalInput(
+        map['primaryFabricLocation'],
+        pulumi.decodeString,
+      ),
+      vmProtectionState: pulumi.decodeOptionalInput(
+        map['vmProtectionState'],
+        pulumi.decodeString,
+      ),
+      vmProtectionStateDescription: pulumi.decodeOptionalInput(
+        map['vmProtectionStateDescription'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

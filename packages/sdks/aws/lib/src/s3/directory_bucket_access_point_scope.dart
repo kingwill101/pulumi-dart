@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'directory_bucket_access_point_scope_args.dart';
 import 'directory_bucket_access_point_scope_scope.dart';
 import 'directory_bucket_access_point_scope_state.dart';
@@ -327,10 +328,13 @@ import 'directory_bucket_access_point_scope_state.dart';
 class DirectoryBucketAccessPointScope extends pulumi.CustomResource {
   /// AWS account ID that owns the specified access point.
   late final pulumi.Output<String> accountId;
+
   /// Name of the access point that you want to apply the scope to.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// . Scope is used to restrict access to specific prefixes, API operations, or a combination of both. To remove the `scope`, set it to `{permissions=[] prefixes=[]}`. The default scope is `{permissions=[] prefixes=[]}`.
   late final pulumi.Output<DirectoryBucketAccessPointScopeScope> scope;
 
@@ -343,15 +347,21 @@ class DirectoryBucketAccessPointScope extends pulumi.CustomResource {
     DirectoryBucketAccessPointScopeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3control/directoryBucketAccessPointScope:DirectoryBucketAccessPointScope',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3control/directoryBucketAccessPointScope:DirectoryBucketAccessPointScope',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scope = registerOutput<DirectoryBucketAccessPointScopeScope>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectoryBucketAccessPointScopeScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scope = registerOutput<DirectoryBucketAccessPointScopeScope>(
+      'scope',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DirectoryBucketAccessPointScopeScope.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [DirectoryBucketAccessPointScope] resource's state with the given [name] and [id].
@@ -373,15 +383,21 @@ class DirectoryBucketAccessPointScope extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3control/directoryBucketAccessPointScope:DirectoryBucketAccessPointScope',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3control/directoryBucketAccessPointScope:DirectoryBucketAccessPointScope',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scope = registerOutput<DirectoryBucketAccessPointScopeScope>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectoryBucketAccessPointScopeScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scope = registerOutput<DirectoryBucketAccessPointScopeScope>(
+      'scope',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DirectoryBucketAccessPointScopeScope.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [DirectoryBucketAccessPointScope] resource.
@@ -394,8 +410,14 @@ class DirectoryBucketAccessPointScope extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    scope = registerOutput<DirectoryBucketAccessPointScopeScope>('scope', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return DirectoryBucketAccessPointScopeScope.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    scope = registerOutput<DirectoryBucketAccessPointScopeScope>(
+      'scope',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        DirectoryBucketAccessPointScopeScope.fromMap,
+      ),
+    );
   }
 }

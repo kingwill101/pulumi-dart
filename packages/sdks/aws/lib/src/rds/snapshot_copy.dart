@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'snapshot_copy_args.dart';
 import 'snapshot_copy_state.dart';
 
@@ -263,52 +264,76 @@ import 'snapshot_copy_state.dart';
 class SnapshotCopy extends pulumi.CustomResource {
   /// Allocated storage size in gigabytes (GB).
   late final pulumi.Output<int> allocatedStorage;
+
   /// Name of the Availability Zone the DB instance was located in at the time of the DB snapshot.
   late final pulumi.Output<String> availabilityZone;
+
   /// Whether to copy existing tags. Defaults to `false`.
   late final pulumi.Output<bool?> copyTags;
+
   /// ARN for the DB snapshot.
   late final pulumi.Output<String> dbSnapshotArn;
+
   /// Destination Region to place snapshot copy.
   late final pulumi.Output<String?> destinationRegion;
+
   /// Whether the DB snapshot is encrypted.
   late final pulumi.Output<bool> encrypted;
+
   /// Name of the database engine.
   late final pulumi.Output<String> engine;
+
   /// Version of the database engine.
   late final pulumi.Output<String> engineVersion;
+
   /// Provisioned IOPS (I/O operations per second) value of the DB instance at the time of the snapshot.
   late final pulumi.Output<int> iops;
+
   /// KMS key ID.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// License model information for the restored DB instance.
   late final pulumi.Output<String> licenseModel;
+
   /// Name of an option group to associate with the copy of the snapshot.
   late final pulumi.Output<String> optionGroupName;
+
   /// Port that the database engine is listening on.
   late final pulumi.Output<int> port;
+
   /// URL that contains a Signature Version 4 signed request.
   late final pulumi.Output<String?> presignedUrl;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of AWS Account IDs to share the snapshot with. Use `all` to make the snapshot public.
   late final pulumi.Output<List<String>?> sharedAccounts;
+
   /// Type of the DB snapshot.
   late final pulumi.Output<String> snapshotType;
+
   /// Snapshot identifier of the source snapshot.
   late final pulumi.Output<String> sourceDbSnapshotIdentifier;
+
   /// Region that the DB snapshot was created in or copied from.
   late final pulumi.Output<String> sourceRegion;
+
   /// Storage type associated with DB snapshot.
   late final pulumi.Output<String> storageType;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// External custom Availability Zone.
   late final pulumi.Output<String?> targetCustomAvailabilityZone;
+
   /// Identifier for the snapshot.
   late final pulumi.Output<String> targetDbSnapshotIdentifier;
+
   /// Provides the VPC ID associated with the DB snapshot.
   late final pulumi.Output<String> vpcId;
 
@@ -321,11 +346,11 @@ class SnapshotCopy extends pulumi.CustomResource {
     SnapshotCopyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/snapshotCopy:SnapshotCopy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:rds/snapshotCopy:SnapshotCopy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
     availabilityZone = registerOutput<String>('availabilityZone');
     copyTags = registerOutput<bool?>('copyTags');
@@ -341,15 +366,39 @@ class SnapshotCopy extends pulumi.CustomResource {
     port = registerOutput<int>('port');
     presignedUrl = registerOutput<String?>('presignedUrl');
     region = registerOutput<String>('region');
-    sharedAccounts = registerOutput<List<String>?>('sharedAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sharedAccounts = registerOutput<List<String>?>(
+      'sharedAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotType = registerOutput<String>('snapshotType');
-    sourceDbSnapshotIdentifier = registerOutput<String>('sourceDbSnapshotIdentifier');
+    sourceDbSnapshotIdentifier = registerOutput<String>(
+      'sourceDbSnapshotIdentifier',
+    );
     sourceRegion = registerOutput<String>('sourceRegion');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetCustomAvailabilityZone = registerOutput<String?>('targetCustomAvailabilityZone');
-    targetDbSnapshotIdentifier = registerOutput<String>('targetDbSnapshotIdentifier');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetCustomAvailabilityZone = registerOutput<String?>(
+      'targetCustomAvailabilityZone',
+    );
+    targetDbSnapshotIdentifier = registerOutput<String>(
+      'targetDbSnapshotIdentifier',
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -372,11 +421,11 @@ class SnapshotCopy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/snapshotCopy:SnapshotCopy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:rds/snapshotCopy:SnapshotCopy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
     availabilityZone = registerOutput<String>('availabilityZone');
     copyTags = registerOutput<bool?>('copyTags');
@@ -392,15 +441,39 @@ class SnapshotCopy extends pulumi.CustomResource {
     port = registerOutput<int>('port');
     presignedUrl = registerOutput<String?>('presignedUrl');
     region = registerOutput<String>('region');
-    sharedAccounts = registerOutput<List<String>?>('sharedAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sharedAccounts = registerOutput<List<String>?>(
+      'sharedAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotType = registerOutput<String>('snapshotType');
-    sourceDbSnapshotIdentifier = registerOutput<String>('sourceDbSnapshotIdentifier');
+    sourceDbSnapshotIdentifier = registerOutput<String>(
+      'sourceDbSnapshotIdentifier',
+    );
     sourceRegion = registerOutput<String>('sourceRegion');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetCustomAvailabilityZone = registerOutput<String?>('targetCustomAvailabilityZone');
-    targetDbSnapshotIdentifier = registerOutput<String>('targetDbSnapshotIdentifier');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetCustomAvailabilityZone = registerOutput<String?>(
+      'targetCustomAvailabilityZone',
+    );
+    targetDbSnapshotIdentifier = registerOutput<String>(
+      'targetDbSnapshotIdentifier',
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -428,15 +501,39 @@ class SnapshotCopy extends pulumi.CustomResource {
     port = registerOutput<int>('port');
     presignedUrl = registerOutput<String?>('presignedUrl');
     region = registerOutput<String>('region');
-    sharedAccounts = registerOutput<List<String>?>('sharedAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sharedAccounts = registerOutput<List<String>?>(
+      'sharedAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotType = registerOutput<String>('snapshotType');
-    sourceDbSnapshotIdentifier = registerOutput<String>('sourceDbSnapshotIdentifier');
+    sourceDbSnapshotIdentifier = registerOutput<String>(
+      'sourceDbSnapshotIdentifier',
+    );
     sourceRegion = registerOutput<String>('sourceRegion');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetCustomAvailabilityZone = registerOutput<String?>('targetCustomAvailabilityZone');
-    targetDbSnapshotIdentifier = registerOutput<String>('targetDbSnapshotIdentifier');
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetCustomAvailabilityZone = registerOutput<String?>(
+      'targetCustomAvailabilityZone',
+    );
+    targetDbSnapshotIdentifier = registerOutput<String>(
+      'targetDbSnapshotIdentifier',
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 }

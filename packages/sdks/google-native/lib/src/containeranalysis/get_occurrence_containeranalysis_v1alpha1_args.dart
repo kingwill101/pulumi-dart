@@ -6,29 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOccurrence.
 /// {@endtemplate}
 /// {@macro pulumi_containeranalysis_v1alpha1_get_occurrence_containeranalysis_v1alpha1_args_doc}
-class GetOccurrenceContaineranalysisV1alpha1Args {
-  final pulumi.Input<String> occurrenceId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetOccurrenceContaineranalysisV1alpha1Args].
-  /// [occurrenceId] Required.
-  /// [project] Optional.
-  const GetOccurrenceContaineranalysisV1alpha1Args({
-    required this.occurrenceId,
-    this.project,
-  });
-
+class const GetOccurrenceContaineranalysisV1alpha1Args({
+  required final pulumi.Input<String> occurrenceId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'occurrenceId': occurrenceId,
-      'project': ?project,
-    };
+    return <String, dynamic>{'occurrenceId': occurrenceId, 'project': ?project};
   }
 
-  factory GetOccurrenceContaineranalysisV1alpha1Args.fromMap(Map<String, dynamic> map) {
-    return GetOccurrenceContaineranalysisV1alpha1Args(
-      occurrenceId: pulumi.Input.fromValue(map['occurrenceId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      occurrenceId: pulumi.decodeInput(
+        map['occurrenceId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

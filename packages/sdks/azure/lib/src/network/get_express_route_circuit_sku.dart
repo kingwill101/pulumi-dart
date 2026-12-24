@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetExpressRouteCircuitSku {
+class const GetExpressRouteCircuitSku({
   /// The billing mode for bandwidth. Possible values are `MeteredData` or `UnlimitedData`.
-  final pulumi.Input<String> family;
+  required final pulumi.Input<String> family,
+
   /// The service tier. Possible values are `Basic`, `Local`, `Standard` or `Premium`.
-  final pulumi.Input<String> tier;
-
-  /// Creates a new [GetExpressRouteCircuitSku].
-  /// [family] The billing mode for bandwidth. Possible values are `MeteredData` or `UnlimitedData`.
-  /// [tier] The service tier. Possible values are `Basic`, `Local`, `Standard` or `Premium`.
-  const GetExpressRouteCircuitSku({
-    required this.family,
-    required this.tier,
-  });
-
+  required final pulumi.Input<String> tier,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'family': family,
-      'tier': tier,
-    };
+    return <String, dynamic>{'family': family, 'tier': tier};
   }
 
-  factory GetExpressRouteCircuitSku.fromMap(Map<String, dynamic> map) {
-    return GetExpressRouteCircuitSku(
-      family: pulumi.Input.fromValue(map['family'] as String),
-      tier: pulumi.Input.fromValue(map['tier'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      family: pulumi.decodeInput(map['family'], pulumi.decodeString),
+      tier: pulumi.decodeInput(map['tier'], pulumi.decodeString),
     );
   }
 }

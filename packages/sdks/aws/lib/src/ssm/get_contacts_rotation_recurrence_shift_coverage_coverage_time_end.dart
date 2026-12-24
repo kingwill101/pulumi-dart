@@ -2,18 +2,10 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetContactsRotationRecurrenceShiftCoverageCoverageTimeEnd {
-  final pulumi.Input<int> hourOfDay;
-  final pulumi.Input<int> minuteOfHour;
-
-  /// Creates a new [GetContactsRotationRecurrenceShiftCoverageCoverageTimeEnd].
-  /// [hourOfDay] Required.
-  /// [minuteOfHour] Required.
-  const GetContactsRotationRecurrenceShiftCoverageCoverageTimeEnd({
-    required this.hourOfDay,
-    required this.minuteOfHour,
-  });
-
+class const GetContactsRotationRecurrenceShiftCoverageCoverageTimeEnd({
+  required final pulumi.Input<int> hourOfDay,
+  required final pulumi.Input<int> minuteOfHour,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'hourOfDay': hourOfDay,
@@ -21,10 +13,10 @@ class GetContactsRotationRecurrenceShiftCoverageCoverageTimeEnd {
     };
   }
 
-  factory GetContactsRotationRecurrenceShiftCoverageCoverageTimeEnd.fromMap(Map<String, dynamic> map) {
-    return GetContactsRotationRecurrenceShiftCoverageCoverageTimeEnd(
-      hourOfDay: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['hourOfDay'])),
-      minuteOfHour: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minuteOfHour'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      hourOfDay: pulumi.decodeInput(map['hourOfDay'], pulumi.decodeInt),
+      minuteOfHour: pulumi.decodeInput(map['minuteOfHour'], pulumi.decodeInt),
     );
   }
 }

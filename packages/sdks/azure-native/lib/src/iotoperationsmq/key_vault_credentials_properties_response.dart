@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// KeyVault credentials properties. NOTE - Future this will be ENUM.
-class KeyVaultCredentialsPropertiesResponse {
+class const KeyVaultCredentialsPropertiesResponse({
   /// KeyVault service principal local secret name.
-  final pulumi.Input<String> servicePrincipalLocalSecretName;
-
-  /// Creates a new [KeyVaultCredentialsPropertiesResponse].
-  /// [servicePrincipalLocalSecretName] KeyVault service principal local secret name.
-  const KeyVaultCredentialsPropertiesResponse({
-    required this.servicePrincipalLocalSecretName,
-  });
-
+  required final pulumi.Input<String> servicePrincipalLocalSecretName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'servicePrincipalLocalSecretName': servicePrincipalLocalSecretName,
     };
   }
 
-  factory KeyVaultCredentialsPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return KeyVaultCredentialsPropertiesResponse(
-      servicePrincipalLocalSecretName: pulumi.Input.fromValue(map['servicePrincipalLocalSecretName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      servicePrincipalLocalSecretName: pulumi.decodeInput(
+        map['servicePrincipalLocalSecretName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Enable zone redundancy for all databases in this tier.
-enum ZoneRedundancy implements pulumi.PulumiEnum<String> {
+enum ZoneRedundancy(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   enabled("Enabled"),
   disabled("Disabled");
 
-  const ZoneRedundancy(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ZoneRedundancy fromValue(String value) {
-    for (final item in ZoneRedundancy.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ZoneRedundancy value: $value');
-  }
+  static ZoneRedundancy fromValue(String value) => switch (value) {
+    "Enabled" => .enabled,
+    "Disabled" => .disabled,
+    _ => throw ArgumentError('Unknown ZoneRedundancy value: $value'),
+  };
 }

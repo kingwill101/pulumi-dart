@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGuestPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_osconfig_v1beta_get_guest_policy_args_doc}
-class GetGuestPolicyArgs {
-  final pulumi.Input<String> guestPolicyId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetGuestPolicyArgs].
-  /// [guestPolicyId] Required.
-  /// [project] Optional.
-  const GetGuestPolicyArgs({
-    required this.guestPolicyId,
-    this.project,
-  });
-
+class const GetGuestPolicyArgs({
+  required final pulumi.Input<String> guestPolicyId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'guestPolicyId': guestPolicyId,
@@ -25,10 +17,13 @@ class GetGuestPolicyArgs {
     };
   }
 
-  factory GetGuestPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetGuestPolicyArgs(
-      guestPolicyId: pulumi.Input.fromValue(map['guestPolicyId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      guestPolicyId: pulumi.decodeInput(
+        map['guestPolicyId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

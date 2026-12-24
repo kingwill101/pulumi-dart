@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// ServiceReference holds a reference to Service.legacy.k8s.io
-class ServiceReference {
+class const ServiceReference({
   /// name is the name of the service. Required
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// namespace is the namespace of the service. Required
-  final pulumi.Input<String> namespace;
+  required final pulumi.Input<String> namespace,
+
   /// path is an optional URL path at which the webhook will be contacted.
-  final pulumi.Input<String?>? path;
+  final pulumi.Input<String?>? path,
+
   /// port is an optional service port at which the webhook will be contacted. `port` should be a valid port number (1-65535, inclusive). Defaults to 443 for backward compatibility.
-  final pulumi.Input<int?>? port;
-
-  /// Creates a new [ServiceReference].
-  /// [name] name is the name of the service. Required
-  /// [namespace] namespace is the namespace of the service. Required
-  /// [path] path is an optional URL path at which the webhook will be contacted.
-  /// [port] port is an optional service port at which the webhook will be contacted. `port` should be a valid port number (1-65535, inclusive). Defaults to 443 for backward compatibility.
-  const ServiceReference({
-    required this.name,
-    required this.namespace,
-    this.path,
-    this.port,
-  });
-
+  final pulumi.Input<int?>? port,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -34,12 +25,12 @@ class ServiceReference {
     };
   }
 
-  factory ServiceReference.fromMap(Map<String, dynamic> map) {
-    return ServiceReference(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      namespace: pulumi.Input.fromValue(map['namespace'] as String),
-      path: (() { final guardedValue = map['path']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      namespace: pulumi.decodeInput(map['namespace'], pulumi.decodeString),
+      path: pulumi.decodeOptionalInput(map['path'], pulumi.decodeString),
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
     );
   }
 }

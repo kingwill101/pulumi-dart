@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBucketView.
 /// {@endtemplate}
 /// {@macro pulumi_logging_v2_get_bucket_view_args_doc}
-class GetBucketViewArgs {
-  final pulumi.Input<String> bucketId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> viewId;
-
-  /// Creates a new [GetBucketViewArgs].
-  /// [bucketId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [viewId] Required.
-  const GetBucketViewArgs({
-    required this.bucketId,
-    required this.location,
-    this.project,
-    required this.viewId,
-  });
-
+class const GetBucketViewArgs({
+  required final pulumi.Input<String> bucketId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> viewId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketId': bucketId,
@@ -33,12 +21,12 @@ class GetBucketViewArgs {
     };
   }
 
-  factory GetBucketViewArgs.fromMap(Map<String, dynamic> map) {
-    return GetBucketViewArgs(
-      bucketId: pulumi.Input.fromValue(map['bucketId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      viewId: pulumi.Input.fromValue(map['viewId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketId: pulumi.decodeInput(map['bucketId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      viewId: pulumi.decodeInput(map['viewId'], pulumi.decodeString),
     );
   }
 }

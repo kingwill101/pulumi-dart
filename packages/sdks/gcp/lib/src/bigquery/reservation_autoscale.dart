@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ReservationAutoscale {
+class const ReservationAutoscale({
   /// (Output)
   /// The slot capacity added to this reservation when autoscale happens. Will be between [0, maxSlots].
-  final pulumi.Input<int?>? currentSlots;
+  final pulumi.Input<int?>? currentSlots,
+
   /// Number of slots to be scaled when needed.
-  final pulumi.Input<int?>? maxSlots;
-
-  /// Creates a new [ReservationAutoscale].
-  /// [currentSlots] (Output)
-  /// [maxSlots] Number of slots to be scaled when needed.
-  const ReservationAutoscale({
-    this.currentSlots,
-    this.maxSlots,
-  });
-
+  final pulumi.Input<int?>? maxSlots,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'currentSlots': ?currentSlots,
@@ -24,10 +17,13 @@ class ReservationAutoscale {
     };
   }
 
-  factory ReservationAutoscale.fromMap(Map<String, dynamic> map) {
-    return ReservationAutoscale(
-      currentSlots: (() { final guardedValue = map['currentSlots']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      maxSlots: (() { final guardedValue = map['maxSlots']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      currentSlots: pulumi.decodeOptionalInput(
+        map['currentSlots'],
+        pulumi.decodeInt,
+      ),
+      maxSlots: pulumi.decodeOptionalInput(map['maxSlots'], pulumi.decodeInt),
     );
   }
 }

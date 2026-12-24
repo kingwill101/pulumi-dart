@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes authentication configuration when Web-Security-Scanner service account is added in Identity-Aware-Proxy (IAP) access policies.
-class IapTestServiceAccountInfoWebsecurityscannerV1beta {
+class const IapTestServiceAccountInfoWebsecurityscannerV1beta({
   /// Describes OAuth2 Client ID of resources protected by Identity-Aware-Proxy(IAP).
-  final pulumi.Input<String> targetAudienceClientId;
-
-  /// Creates a new [IapTestServiceAccountInfoWebsecurityscannerV1beta].
-  /// [targetAudienceClientId] Describes OAuth2 Client ID of resources protected by Identity-Aware-Proxy(IAP).
-  const IapTestServiceAccountInfoWebsecurityscannerV1beta({
-    required this.targetAudienceClientId,
-  });
-
+  required final pulumi.Input<String> targetAudienceClientId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'targetAudienceClientId': targetAudienceClientId,
-    };
+    return <String, dynamic>{'targetAudienceClientId': targetAudienceClientId};
   }
 
-  factory IapTestServiceAccountInfoWebsecurityscannerV1beta.fromMap(Map<String, dynamic> map) {
-    return IapTestServiceAccountInfoWebsecurityscannerV1beta(
-      targetAudienceClientId: pulumi.Input.fromValue(map['targetAudienceClientId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      targetAudienceClientId: pulumi.decodeInput(
+        map['targetAudienceClientId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

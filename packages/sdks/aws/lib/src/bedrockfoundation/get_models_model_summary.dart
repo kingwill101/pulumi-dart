@@ -2,48 +2,34 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetModelsModelSummary {
+class const GetModelsModelSummary({
   /// Customizations that the model supports.
-  final pulumi.Input<List<String>> customizationsSupporteds;
+  required final pulumi.Input<List<String>> customizationsSupporteds,
+
   /// Inference types that the model supports.
-  final pulumi.Input<List<String>> inferenceTypesSupporteds;
+  required final pulumi.Input<List<String>> inferenceTypesSupporteds,
+
   /// Input modalities that the model supports.
-  final pulumi.Input<List<String>> inputModalities;
+  required final pulumi.Input<List<String>> inputModalities,
+
   /// Model ARN.
-  final pulumi.Input<String> modelArn;
+  required final pulumi.Input<String> modelArn,
+
   /// Model identifier.
-  final pulumi.Input<String> modelId;
+  required final pulumi.Input<String> modelId,
+
   /// Model name.
-  final pulumi.Input<String> modelName;
+  required final pulumi.Input<String> modelName,
+
   /// Output modalities that the model supports.
-  final pulumi.Input<List<String>> outputModalities;
+  required final pulumi.Input<List<String>> outputModalities,
+
   /// Model provider name.
-  final pulumi.Input<String> providerName;
+  required final pulumi.Input<String> providerName,
+
   /// Whether the model supports streaming.
-  final pulumi.Input<bool> responseStreamingSupported;
-
-  /// Creates a new [GetModelsModelSummary].
-  /// [customizationsSupporteds] Customizations that the model supports.
-  /// [inferenceTypesSupporteds] Inference types that the model supports.
-  /// [inputModalities] Input modalities that the model supports.
-  /// [modelArn] Model ARN.
-  /// [modelId] Model identifier.
-  /// [modelName] Model name.
-  /// [outputModalities] Output modalities that the model supports.
-  /// [providerName] Model provider name.
-  /// [responseStreamingSupported] Whether the model supports streaming.
-  const GetModelsModelSummary({
-    required this.customizationsSupporteds,
-    required this.inferenceTypesSupporteds,
-    required this.inputModalities,
-    required this.modelArn,
-    required this.modelId,
-    required this.modelName,
-    required this.outputModalities,
-    required this.providerName,
-    required this.responseStreamingSupported,
-  });
-
+  required final pulumi.Input<bool> responseStreamingSupported,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customizationsSupporteds': customizationsSupporteds,
@@ -58,17 +44,35 @@ class GetModelsModelSummary {
     };
   }
 
-  factory GetModelsModelSummary.fromMap(Map<String, dynamic> map) {
-    return GetModelsModelSummary(
-      customizationsSupporteds: pulumi.Input.fromValue((map['customizationsSupporteds'] as List).cast<String>()),
-      inferenceTypesSupporteds: pulumi.Input.fromValue((map['inferenceTypesSupporteds'] as List).cast<String>()),
-      inputModalities: pulumi.Input.fromValue((map['inputModalities'] as List).cast<String>()),
-      modelArn: pulumi.Input.fromValue(map['modelArn'] as String),
-      modelId: pulumi.Input.fromValue(map['modelId'] as String),
-      modelName: pulumi.Input.fromValue(map['modelName'] as String),
-      outputModalities: pulumi.Input.fromValue((map['outputModalities'] as List).cast<String>()),
-      providerName: pulumi.Input.fromValue(map['providerName'] as String),
-      responseStreamingSupported: pulumi.Input.fromValue(map['responseStreamingSupported'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customizationsSupporteds: pulumi.decodeInput(
+        map['customizationsSupporteds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      inferenceTypesSupporteds: pulumi.decodeInput(
+        map['inferenceTypesSupporteds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      inputModalities: pulumi.decodeInput(
+        map['inputModalities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      modelArn: pulumi.decodeInput(map['modelArn'], pulumi.decodeString),
+      modelId: pulumi.decodeInput(map['modelId'], pulumi.decodeString),
+      modelName: pulumi.decodeInput(map['modelName'], pulumi.decodeString),
+      outputModalities: pulumi.decodeInput(
+        map['outputModalities'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      providerName: pulumi.decodeInput(
+        map['providerName'],
+        pulumi.decodeString,
+      ),
+      responseStreamingSupported: pulumi.decodeInput(
+        map['responseStreamingSupported'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

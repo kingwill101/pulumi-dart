@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_key_args.dart';
 import 'api_key_state.dart';
 
@@ -518,12 +519,16 @@ import 'api_key_state.dart';
 class ApiKey extends pulumi.CustomResource {
   /// The API Key secret (Sensitive).
   late final pulumi.Output<String> apiKey;
+
   /// The ID of the Application Insights component on which the API key operates. Changing this forces a new resource to be created.
   late final pulumi.Output<String> applicationInsightsId;
+
   /// Specifies the name of the Application Insights API key. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the list of read permissions granted to the API key. Valid values are `agentconfig`, `aggregate`, `api`, `draft`, `extendqueries`, `search`. Please note these values are case sensitive. Changing this forces a new resource to be created.
   late final pulumi.Output<List<String>?> readPermissions;
+
   /// Specifies the list of write permissions granted to the API key. Valid values are `annotations`. Please note these values are case sensitive. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** At least one read or write permission must be defined.
@@ -533,22 +538,31 @@ class ApiKey extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [ApiKey]. {@macro pulumi_appinsights_api_key_api_key_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  ApiKey(
-    String name, {
-    ApiKeyArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'azure:appinsights/apiKey:ApiKey',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['apiKey'],
-        ) {
+  ApiKey(String name, {ApiKeyArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'azure:appinsights/apiKey:ApiKey',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+        additionalSecretOutputs: const ['apiKey'],
+      ) {
     apiKey = registerOutput<String>('apiKey', isSecret: true);
     applicationInsightsId = registerOutput<String>('applicationInsightsId');
     this.name = registerOutput<String>('name');
-    readPermissions = registerOutput<List<String>?>('readPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    writePermissions = registerOutput<List<String>?>('writePermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    readPermissions = registerOutput<List<String>?>(
+      'readPermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    writePermissions = registerOutput<List<String>?>(
+      'writePermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ApiKey] resource's state with the given [name] and [id].
@@ -570,16 +584,28 @@ class ApiKey extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appinsights/apiKey:ApiKey',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appinsights/apiKey:ApiKey',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiKey = registerOutput<String>('apiKey', isSecret: true);
     applicationInsightsId = registerOutput<String>('applicationInsightsId');
     this.name = registerOutput<String>('name');
-    readPermissions = registerOutput<List<String>?>('readPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    writePermissions = registerOutput<List<String>?>('writePermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    readPermissions = registerOutput<List<String>?>(
+      'readPermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    writePermissions = registerOutput<List<String>?>(
+      'writePermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ApiKey] resource.
@@ -589,13 +615,25 @@ class ApiKey extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['apiKey'],
+        additionalSecretOutputs: const ['apiKey'],
         isResourceReference: true,
       ) {
     apiKey = registerOutput<String>('apiKey', isSecret: true);
     applicationInsightsId = registerOutput<String>('applicationInsightsId');
-    this.name = registerOutput<String>('name');
-    readPermissions = registerOutput<List<String>?>('readPermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    writePermissions = registerOutput<List<String>?>('writePermissions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    readPermissions = registerOutput<List<String>?>(
+      'readPermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    writePermissions = registerOutput<List<String>?>(
+      'writePermissions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

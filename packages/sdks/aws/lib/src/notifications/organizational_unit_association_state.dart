@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering OrganizationalUnitAssociation resources.
-class OrganizationalUnitAssociationState {
+class const OrganizationalUnitAssociationState({
   /// ARN of the notification configuration to associate the organizational unit with.
-  final pulumi.Input<String?>? notificationConfigurationArn;
+  final pulumi.Input<String?>? notificationConfigurationArn,
+
   /// ID of the organizational unit or ID of the root to associate with the notification configuration. Can be a root ID (e.g., `r-1234`), or an organization ID (e.g., `o-1234567890`).
-  final pulumi.Input<String?>? organizationalUnitId;
-
-  /// Creates a new [OrganizationalUnitAssociationState].
-  /// [notificationConfigurationArn] ARN of the notification configuration to associate the organizational unit with.
-  /// [organizationalUnitId] ID of the organizational unit or ID of the root to associate with the notification configuration. Can be a root ID (e.g., `r-1234`), or an organization ID (e.g., `o-1234567890`).
-  const OrganizationalUnitAssociationState({
-    this.notificationConfigurationArn,
-    this.organizationalUnitId,
-  });
-
+  final pulumi.Input<String?>? organizationalUnitId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'notificationConfigurationArn': ?notificationConfigurationArn,
@@ -24,10 +17,16 @@ class OrganizationalUnitAssociationState {
     };
   }
 
-  factory OrganizationalUnitAssociationState.fromMap(Map<String, dynamic> map) {
-    return OrganizationalUnitAssociationState(
-      notificationConfigurationArn: (() { final guardedValue = map['notificationConfigurationArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      organizationalUnitId: (() { final guardedValue = map['organizationalUnitId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      notificationConfigurationArn: pulumi.decodeOptionalInput(
+        map['notificationConfigurationArn'],
+        pulumi.decodeString,
+      ),
+      organizationalUnitId: pulumi.decodeOptionalInput(
+        map['organizationalUnitId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

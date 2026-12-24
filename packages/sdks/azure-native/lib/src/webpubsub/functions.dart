@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_web_pub_sub_args.dart';
 import 'get_web_pub_sub_custom_certificate_args.dart';
 import 'get_web_pub_sub_custom_certificate_result.dart';
@@ -40,11 +41,13 @@ pulumi.Output<GetWebPubSubResult> getWebPubSubOutput(
   GetWebPubSubArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:webpubsub:getWebPubSub',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebPubSubResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:webpubsub:getWebPubSub',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebPubSubResult.fromMap);
 }
 
 /// Get a custom certificate.
@@ -67,15 +70,18 @@ Future<GetWebPubSubCustomCertificateResult> getWebPubSubCustomCertificate(
   return GetWebPubSubCustomCertificateResult.fromMap(result);
 }
 
-pulumi.Output<GetWebPubSubCustomCertificateResult> getWebPubSubCustomCertificateOutput(
+pulumi.Output<GetWebPubSubCustomCertificateResult>
+getWebPubSubCustomCertificateOutput(
   GetWebPubSubCustomCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:webpubsub:getWebPubSubCustomCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebPubSubCustomCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:webpubsub:getWebPubSubCustomCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebPubSubCustomCertificateResult.fromMap);
 }
 
 /// Get a custom domain.
@@ -102,11 +108,13 @@ pulumi.Output<GetWebPubSubCustomDomainResult> getWebPubSubCustomDomainOutput(
   GetWebPubSubCustomDomainArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:webpubsub:getWebPubSubCustomDomain',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebPubSubCustomDomainResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:webpubsub:getWebPubSubCustomDomain',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebPubSubCustomDomainResult.fromMap);
 }
 
 /// Get a hub setting.
@@ -133,11 +141,13 @@ pulumi.Output<GetWebPubSubHubResult> getWebPubSubHubOutput(
   GetWebPubSubHubArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:webpubsub:getWebPubSubHub',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebPubSubHubResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:webpubsub:getWebPubSubHub',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebPubSubHubResult.fromMap);
 }
 
 /// Get the specified private endpoint connection
@@ -147,7 +157,8 @@ pulumi.Output<GetWebPubSubHubResult> getWebPubSubHubOutput(
 /// Other available API versions: 2023-02-01, 2023-03-01-preview, 2023-06-01-preview, 2023-08-01-preview, 2024-01-01-preview, 2024-04-01-preview, 2024-08-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-08-01-preview, 2025-12-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native webpubsub [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_webpubsub_get_web_pub_sub_private_endpoint_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetWebPubSubPrivateEndpointConnectionResult> getWebPubSubPrivateEndpointConnection(
+Future<GetWebPubSubPrivateEndpointConnectionResult>
+getWebPubSubPrivateEndpointConnection(
   GetWebPubSubPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -160,15 +171,18 @@ Future<GetWebPubSubPrivateEndpointConnectionResult> getWebPubSubPrivateEndpointC
   return GetWebPubSubPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetWebPubSubPrivateEndpointConnectionResult> getWebPubSubPrivateEndpointConnectionOutput(
+pulumi.Output<GetWebPubSubPrivateEndpointConnectionResult>
+getWebPubSubPrivateEndpointConnectionOutput(
   GetWebPubSubPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:webpubsub:getWebPubSubPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebPubSubPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:webpubsub:getWebPubSubPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebPubSubPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Get the replica and its properties.
@@ -195,11 +209,13 @@ pulumi.Output<GetWebPubSubReplicaResult> getWebPubSubReplicaOutput(
   GetWebPubSubReplicaArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:webpubsub:getWebPubSubReplica',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebPubSubReplicaResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:webpubsub:getWebPubSubReplica',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebPubSubReplicaResult.fromMap);
 }
 
 /// Get the specified shared private link resource
@@ -209,7 +225,8 @@ pulumi.Output<GetWebPubSubReplicaResult> getWebPubSubReplicaOutput(
 /// Other available API versions: 2023-02-01, 2023-03-01-preview, 2023-06-01-preview, 2023-08-01-preview, 2024-01-01-preview, 2024-04-01-preview, 2024-08-01-preview, 2024-10-01-preview, 2025-01-01-preview, 2025-08-01-preview, 2025-12-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native webpubsub [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_webpubsub_get_web_pub_sub_shared_private_link_resource_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetWebPubSubSharedPrivateLinkResourceResult> getWebPubSubSharedPrivateLinkResource(
+Future<GetWebPubSubSharedPrivateLinkResourceResult>
+getWebPubSubSharedPrivateLinkResource(
   GetWebPubSubSharedPrivateLinkResourceArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -222,15 +239,18 @@ Future<GetWebPubSubSharedPrivateLinkResourceResult> getWebPubSubSharedPrivateLin
   return GetWebPubSubSharedPrivateLinkResourceResult.fromMap(result);
 }
 
-pulumi.Output<GetWebPubSubSharedPrivateLinkResourceResult> getWebPubSubSharedPrivateLinkResourceOutput(
+pulumi.Output<GetWebPubSubSharedPrivateLinkResourceResult>
+getWebPubSubSharedPrivateLinkResourceOutput(
   GetWebPubSubSharedPrivateLinkResourceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:webpubsub:getWebPubSubSharedPrivateLinkResource',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebPubSubSharedPrivateLinkResourceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:webpubsub:getWebPubSubSharedPrivateLinkResource',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebPubSubSharedPrivateLinkResourceResult.fromMap);
 }
 
 /// Get the access keys of the resource.
@@ -257,9 +277,11 @@ pulumi.Output<ListWebPubSubKeysResult> listWebPubSubKeysOutput(
   ListWebPubSubKeysArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:webpubsub:listWebPubSubKeys',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListWebPubSubKeysResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:webpubsub:listWebPubSubKeys',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListWebPubSubKeysResult.fromMap);
 }

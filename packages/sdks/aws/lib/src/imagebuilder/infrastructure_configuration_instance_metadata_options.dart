@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InfrastructureConfigurationInstanceMetadataOptions {
+class const InfrastructureConfigurationInstanceMetadataOptions({
   /// The number of hops that an instance can traverse to reach its destonation.
-  final pulumi.Input<int?>? httpPutResponseHopLimit;
+  final pulumi.Input<int?>? httpPutResponseHopLimit,
+
   /// Whether a signed token is required for instance metadata retrieval requests. Valid values: `required`, `optional`.
-  final pulumi.Input<String?>? httpTokens;
-
-  /// Creates a new [InfrastructureConfigurationInstanceMetadataOptions].
-  /// [httpPutResponseHopLimit] The number of hops that an instance can traverse to reach its destonation.
-  /// [httpTokens] Whether a signed token is required for instance metadata retrieval requests. Valid values: `required`, `optional`.
-  const InfrastructureConfigurationInstanceMetadataOptions({
-    this.httpPutResponseHopLimit,
-    this.httpTokens,
-  });
-
+  final pulumi.Input<String?>? httpTokens,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'httpPutResponseHopLimit': ?httpPutResponseHopLimit,
@@ -23,10 +16,16 @@ class InfrastructureConfigurationInstanceMetadataOptions {
     };
   }
 
-  factory InfrastructureConfigurationInstanceMetadataOptions.fromMap(Map<String, dynamic> map) {
-    return InfrastructureConfigurationInstanceMetadataOptions(
-      httpPutResponseHopLimit: (() { final guardedValue = map['httpPutResponseHopLimit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      httpTokens: (() { final guardedValue = map['httpTokens']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      httpPutResponseHopLimit: pulumi.decodeOptionalInput(
+        map['httpPutResponseHopLimit'],
+        pulumi.decodeInt,
+      ),
+      httpTokens: pulumi.decodeOptionalInput(
+        map['httpTokens'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

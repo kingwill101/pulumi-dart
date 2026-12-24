@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicyDefinitionTemplateLinkedResource {
+class const PolicyDefinitionTemplateLinkedResource({
   /// Entity ID of the resource.
-  final pulumi.Input<String> entityId;
+  required final pulumi.Input<String> entityId,
+
   /// Entity type of the resource.
-  final pulumi.Input<String> entityType;
-
-  /// Creates a new [PolicyDefinitionTemplateLinkedResource].
-  /// [entityId] Entity ID of the resource.
-  /// [entityType] Entity type of the resource.
-  const PolicyDefinitionTemplateLinkedResource({
-    required this.entityId,
-    required this.entityType,
-  });
-
+  required final pulumi.Input<String> entityType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'entityId': entityId,
-      'entityType': entityType,
-    };
+    return <String, dynamic>{'entityId': entityId, 'entityType': entityType};
   }
 
-  factory PolicyDefinitionTemplateLinkedResource.fromMap(Map<String, dynamic> map) {
-    return PolicyDefinitionTemplateLinkedResource(
-      entityId: pulumi.Input.fromValue(map['entityId'] as String),
-      entityType: pulumi.Input.fromValue(map['entityType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      entityId: pulumi.decodeInput(map['entityId'], pulumi.decodeString),
+      entityType: pulumi.decodeInput(map['entityType'], pulumi.decodeString),
     );
   }
 }

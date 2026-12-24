@@ -1,80 +1,105 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_destination_cloudwatch_destination.dart';
 import 'event_destination_kinesis_destination.dart';
 import 'event_destination_sns_destination.dart';
 
 /// Input properties used for looking up and filtering EventDestination resources.
-class EventDestinationState {
+class const EventDestinationState({
   /// SES event destination ARN.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// CloudWatch destination for the events
-  final pulumi.Input<List<EventDestinationCloudwatchDestination>?>? cloudwatchDestinations;
+  final pulumi.Input<List<EventDestinationCloudwatchDestination>?>?
+  cloudwatchDestinations,
+
   /// Name of the configuration set
-  final pulumi.Input<String?>? configurationSetName;
+  final pulumi.Input<String?>? configurationSetName,
+
   /// If true, the event destination will be enabled
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Send the events to a kinesis firehose destination
-  final pulumi.Input<EventDestinationKinesisDestination?>? kinesisDestination;
+  final pulumi.Input<EventDestinationKinesisDestination?>? kinesisDestination,
+
   /// List of matching types. May be any of `"send"`, `"reject"`, `"bounce"`, `"complaint"`, `"delivery"`, `"open"`, `"click"`, or `"renderingFailure"`.
-  final pulumi.Input<List<String>?>? matchingTypes;
+  final pulumi.Input<List<String>?>? matchingTypes,
+
   /// Name of the event destination
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Send the events to an SNS Topic destination
   ///
   /// &gt; **NOTE:** You can specify `"cloudwatchDestination"` or `"kinesisDestination"` but not both
-  final pulumi.Input<EventDestinationSnsDestination?>? snsDestination;
-
-  /// Creates a new [EventDestinationState].
-  /// [arn] SES event destination ARN.
-  /// [cloudwatchDestinations] CloudWatch destination for the events
-  /// [configurationSetName] Name of the configuration set
-  /// [enabled] If true, the event destination will be enabled
-  /// [kinesisDestination] Send the events to a kinesis firehose destination
-  /// [matchingTypes] List of matching types. May be any of `"send"`, `"reject"`, `"bounce"`, `"complaint"`, `"delivery"`, `"open"`, `"click"`, or `"renderingFailure"`.
-  /// [name] Name of the event destination
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [snsDestination] Send the events to an SNS Topic destination
-  const EventDestinationState({
-    this.arn,
-    this.cloudwatchDestinations,
-    this.configurationSetName,
-    this.enabled,
-    this.kinesisDestination,
-    this.matchingTypes,
-    this.name,
-    this.region,
-    this.snsDestination,
-  });
-
+  final pulumi.Input<EventDestinationSnsDestination?>? snsDestination,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
-      'cloudwatchDestinations': ?pulumi.Input.mapOptionalInputValue<List<EventDestinationCloudwatchDestination>, List<Map<String, dynamic>>>(cloudwatchDestinations, (value) => pulumi.Input.encodeList<EventDestinationCloudwatchDestination, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'cloudwatchDestinations':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<EventDestinationCloudwatchDestination>,
+            List<Map<String, dynamic>>
+          >(
+            cloudwatchDestinations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  EventDestinationCloudwatchDestination,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'configurationSetName': ?configurationSetName,
       'enabled': ?enabled,
-      'kinesisDestination': ?pulumi.Input.mapOptionalInputValue<EventDestinationKinesisDestination, Map<String, dynamic>>(kinesisDestination, (value) => value.toMap()),
+      'kinesisDestination':
+          ?pulumi.Input.mapOptionalInputValue<
+            EventDestinationKinesisDestination,
+            Map<String, dynamic>
+          >(kinesisDestination, (value) => value.toMap()),
       'matchingTypes': ?matchingTypes,
       'name': ?name,
       'region': ?region,
-      'snsDestination': ?pulumi.Input.mapOptionalInputValue<EventDestinationSnsDestination, Map<String, dynamic>>(snsDestination, (value) => value.toMap()),
+      'snsDestination':
+          ?pulumi.Input.mapOptionalInputValue<
+            EventDestinationSnsDestination,
+            Map<String, dynamic>
+          >(snsDestination, (value) => value.toMap()),
     };
   }
 
-  factory EventDestinationState.fromMap(Map<String, dynamic> map) {
-    return EventDestinationState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      cloudwatchDestinations: (() { final guardedValue = map['cloudwatchDestinations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<EventDestinationCloudwatchDestination>(guardedValue, (value) => EventDestinationCloudwatchDestination.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      configurationSetName: (() { final guardedValue = map['configurationSetName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      kinesisDestination: (() { final guardedValue = map['kinesisDestination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(EventDestinationKinesisDestination.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      matchingTypes: (() { final guardedValue = map['matchingTypes']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      snsDestination: (() { final guardedValue = map['snsDestination']; if (guardedValue == null) return null; return pulumi.Input.fromValue(EventDestinationSnsDestination.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      cloudwatchDestinations: pulumi.decodeOptionalInput(
+        map['cloudwatchDestinations'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          EventDestinationCloudwatchDestination.fromMap,
+        ),
+      ),
+      configurationSetName: pulumi.decodeOptionalInput(
+        map['configurationSetName'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      kinesisDestination: pulumi.decodeOptionalObjectInput(
+        map['kinesisDestination'],
+        EventDestinationKinesisDestination.fromMap,
+      ),
+      matchingTypes: pulumi.decodeOptionalInput(
+        map['matchingTypes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      snsDestination: pulumi.decodeOptionalObjectInput(
+        map['snsDestination'],
+        EventDestinationSnsDestination.fromMap,
+      ),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetSupportedDatabaseFlagsSupportedDatabaseFlagStringRestrictions {
+class const GetSupportedDatabaseFlagsSupportedDatabaseFlagStringRestrictions({
   /// The list of allowed values, if bounded. This field will be empty if there is a unbounded number of allowed values.
-  final pulumi.Input<List<String>> allowedValues;
-
-  /// Creates a new [GetSupportedDatabaseFlagsSupportedDatabaseFlagStringRestrictions].
-  /// [allowedValues] The list of allowed values, if bounded. This field will be empty if there is a unbounded number of allowed values.
-  const GetSupportedDatabaseFlagsSupportedDatabaseFlagStringRestrictions({
-    required this.allowedValues,
-  });
-
+  required final pulumi.Input<List<String>> allowedValues,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'allowedValues': allowedValues,
-    };
+    return <String, dynamic>{'allowedValues': allowedValues};
   }
 
-  factory GetSupportedDatabaseFlagsSupportedDatabaseFlagStringRestrictions.fromMap(Map<String, dynamic> map) {
-    return GetSupportedDatabaseFlagsSupportedDatabaseFlagStringRestrictions(
-      allowedValues: pulumi.Input.fromValue((map['allowedValues'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedValues: pulumi.decodeInput(
+        map['allowedValues'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

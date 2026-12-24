@@ -1,10 +1,11 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'counter_resource_k8s_io_v1beta1.dart';
 
 /// DeviceCounterConsumption defines a set of counters that a device will consume from a CounterSet.
-class DeviceCounterConsumptionResourceK8sIoV1beta1 {
+class const DeviceCounterConsumptionResourceK8sIoV1beta1({
   /// CompatibilityGroups is a list of opaque group names for this counter set consumption.
   ///
   /// Devices that consume counters from the same counter set may only be allocated at the same time ("co-allocated") if they all share at least one common group: the intersection of the CompatibilityGroups of all co-allocated devices on that counter set must be non-empty. Devices that consume from different counter sets are never compared via this field.
@@ -14,37 +15,48 @@ class DeviceCounterConsumptionResourceK8sIoV1beta1 {
   /// Group names are opaque and meaningful only within the publishing driver's pool.
   ///
   /// The maximum number of groups is 2, and the names must be unique.
-  final pulumi.Input<List<String>?>? compatibilityGroups;
+  final pulumi.Input<List<String>?>? compatibilityGroups,
+
   /// CounterSet is the name of the set from which the counters defined will be consumed.
-  final pulumi.Input<String> counterSet;
+  required final pulumi.Input<String> counterSet,
+
   /// Counters defines the counters that will be consumed by the device.
   ///
   /// The maximum number of counters is 32.
-  final pulumi.Input<Map<String, CounterResourceK8sIoV1beta1>> counters;
-
-  /// Creates a new [DeviceCounterConsumptionResourceK8sIoV1beta1].
-  /// [compatibilityGroups] CompatibilityGroups is a list of opaque group names for this counter set consumption.
-  /// [counterSet] CounterSet is the name of the set from which the counters defined will be consumed.
-  /// [counters] Counters defines the counters that will be consumed by the device.
-  const DeviceCounterConsumptionResourceK8sIoV1beta1({
-    this.compatibilityGroups,
-    required this.counterSet,
-    required this.counters,
-  });
-
+  required final pulumi.Input<Map<String, CounterResourceK8sIoV1beta1>>
+  counters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'compatibilityGroups': ?compatibilityGroups,
       'counterSet': counterSet,
-      'counters': pulumi.Input.mapInputValue<Map<String, CounterResourceK8sIoV1beta1>, Map<String, Map<String, dynamic>>>(counters, (value) => pulumi.Input.encodeMapValues<CounterResourceK8sIoV1beta1, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'counters':
+          pulumi.Input.mapInputValue<
+            Map<String, CounterResourceK8sIoV1beta1>,
+            Map<String, Map<String, dynamic>>
+          >(
+            counters,
+            (value) =>
+                pulumi.Input.encodeMapValues<
+                  CounterResourceK8sIoV1beta1,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory DeviceCounterConsumptionResourceK8sIoV1beta1.fromMap(Map<String, dynamic> map) {
-    return DeviceCounterConsumptionResourceK8sIoV1beta1(
-      compatibilityGroups: (() { final guardedValue = map['compatibilityGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      counterSet: pulumi.Input.fromValue(map['counterSet'] as String),
-      counters: pulumi.Input.fromValue(pulumi.Input.decodeMapValues<CounterResourceK8sIoV1beta1>(map['counters']!, (value) => CounterResourceK8sIoV1beta1.fromMap((value as Map).cast<String, dynamic>()))),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      compatibilityGroups: pulumi.decodeOptionalInput(
+        map['compatibilityGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      counterSet: pulumi.decodeInput(map['counterSet'], pulumi.decodeString),
+      counters: pulumi.decodeInput(
+        map['counters'],
+        (value) =>
+            pulumi.decodeObjectMap(value, CounterResourceK8sIoV1beta1.fromMap),
+      ),
     );
   }
 }

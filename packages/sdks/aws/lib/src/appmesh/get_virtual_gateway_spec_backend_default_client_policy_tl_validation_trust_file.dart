@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetVirtualGatewaySpecBackendDefaultClientPolicyTlValidationTrustFile {
-  final pulumi.Input<String> certificateChain;
-
-  /// Creates a new [GetVirtualGatewaySpecBackendDefaultClientPolicyTlValidationTrustFile].
-  /// [certificateChain] Required.
-  const GetVirtualGatewaySpecBackendDefaultClientPolicyTlValidationTrustFile({
-    required this.certificateChain,
-  });
-
+class const GetVirtualGatewaySpecBackendDefaultClientPolicyTlValidationTrustFile({
+  required final pulumi.Input<String> certificateChain,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'certificateChain': certificateChain,
-    };
+    return <String, dynamic>{'certificateChain': certificateChain};
   }
 
-  factory GetVirtualGatewaySpecBackendDefaultClientPolicyTlValidationTrustFile.fromMap(Map<String, dynamic> map) {
-    return GetVirtualGatewaySpecBackendDefaultClientPolicyTlValidationTrustFile(
-      certificateChain: pulumi.Input.fromValue(map['certificateChain'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificateChain: pulumi.decodeInput(
+        map['certificateChain'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

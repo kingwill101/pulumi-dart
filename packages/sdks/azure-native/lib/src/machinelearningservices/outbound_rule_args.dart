@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for OutboundRule.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_outbound_rule_args_doc}
-class OutboundRuleArgs {
+class const OutboundRuleArgs({
   /// Name of the managedNetwork associated with the workspace. Only 'default' is supported.
-  final pulumi.Input<String> managedNetworkName;
+  required final pulumi.Input<String> managedNetworkName,
+
   /// Outbound Rule for the managed network of a machine learning workspace.
-  final pulumi.Input<dynamic> properties;
+  required final pulumi.Input<dynamic> properties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the workspace managed network outbound rule
-  final pulumi.Input<String?>? ruleName;
+  final pulumi.Input<String?>? ruleName,
+
   /// Azure Machine Learning Workspace Name
-  final pulumi.Input<String> workspaceName;
-
-  /// Creates a new [OutboundRuleArgs].
-  /// [managedNetworkName] Name of the managedNetwork associated with the workspace. Only 'default' is supported.
-  /// [properties] Outbound Rule for the managed network of a machine learning workspace.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [ruleName] Name of the workspace managed network outbound rule
-  /// [workspaceName] Azure Machine Learning Workspace Name
-  const OutboundRuleArgs({
-    required this.managedNetworkName,
-    required this.properties,
-    required this.resourceGroupName,
-    this.ruleName,
-    required this.workspaceName,
-  });
-
+  required final pulumi.Input<String> workspaceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'managedNetworkName': managedNetworkName,
@@ -42,13 +32,25 @@ class OutboundRuleArgs {
     };
   }
 
-  factory OutboundRuleArgs.fromMap(Map<String, dynamic> map) {
-    return OutboundRuleArgs(
-      managedNetworkName: pulumi.Input.fromValue(map['managedNetworkName'] as String),
-      properties: pulumi.Input.fromValue(map['properties']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      ruleName: (() { final guardedValue = map['ruleName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspaceName: pulumi.Input.fromValue(map['workspaceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      managedNetworkName: pulumi.decodeInput(
+        map['managedNetworkName'],
+        pulumi.decodeString,
+      ),
+      properties: pulumi.decodeInput(map['properties'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      ruleName: pulumi.decodeOptionalInput(
+        map['ruleName'],
+        pulumi.decodeString,
+      ),
+      workspaceName: pulumi.decodeInput(
+        map['workspaceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'subscription_policy_assignment_args.dart';
 import 'subscription_policy_assignment_identity.dart';
 import 'subscription_policy_assignment_non_compliance_message.dart';
@@ -295,32 +296,50 @@ import 'subscription_policy_assignment_state.dart';
 class SubscriptionPolicyAssignment extends pulumi.CustomResource {
   /// A description which should be used for this Policy Assignment.
   late final pulumi.Output<String?> description;
+
   /// The Display Name for this Policy Assignment.
   late final pulumi.Output<String?> displayName;
+
   /// Specifies if this Policy should be enforced or not? Defaults to `true`.
   late final pulumi.Output<bool?> enforce;
+
   /// An `identity` block as defined below.
   ///
   /// &gt; **Note:** The `location` field must also be specified when `identity` is specified.
   late final pulumi.Output<SubscriptionPolicyAssignmentIdentity?> identity;
+
   /// The Azure Region where the Policy Assignment should exist. Changing this forces a new Policy Assignment to be created.
   late final pulumi.Output<String> location;
+
   /// A JSON mapping of any Metadata for this Policy.
   late final pulumi.Output<String> metadata;
+
   /// The name which should be used for this Policy Assignment. Changing this forces a new Policy Assignment to be created. Cannot exceed 64 characters in length.
   late final pulumi.Output<String> name;
+
   /// One or more `nonComplianceMessage` blocks as defined below.
-  late final pulumi.Output<List<SubscriptionPolicyAssignmentNonComplianceMessage>?> nonComplianceMessages;
+  late final pulumi.Output<
+    List<SubscriptionPolicyAssignmentNonComplianceMessage>?
+  >
+  nonComplianceMessages;
+
   /// Specifies a list of Resource Scopes (for example a Subscription, or a Resource Group) within this Management Group which are excluded from this Policy.
   late final pulumi.Output<List<String>?> notScopes;
+
   /// One or more `overrides` blocks as defined below. More detail about `overrides` and `resourceSelectors` see [policy assignment structure](https://learn.microsoft.com/en-us/azure/governance/policy/concepts/assignment-structure)
-  late final pulumi.Output<List<SubscriptionPolicyAssignmentOverride>?> overrides;
+  late final pulumi.Output<List<SubscriptionPolicyAssignmentOverride>?>
+  overrides;
+
   /// A JSON mapping of any Parameters for this Policy.
   late final pulumi.Output<String?> parameters;
+
   /// The ID of the Policy Definition or Policy Definition Set. Changing this forces a new Policy Assignment to be created.
   late final pulumi.Output<String> policyDefinitionId;
+
   /// One or more `resourceSelectors` blocks as defined below to filter polices by resource properties.
-  late final pulumi.Output<List<SubscriptionPolicyAssignmentResourceSelector>?> resourceSelectors;
+  late final pulumi.Output<List<SubscriptionPolicyAssignmentResourceSelector>?>
+  resourceSelectors;
+
   /// The ID of the Subscription where this Policy Assignment should be created. Changing this forces a new Policy Assignment to be created.
   late final pulumi.Output<String> subscriptionId;
 
@@ -333,24 +352,65 @@ class SubscriptionPolicyAssignment extends pulumi.CustomResource {
     SubscriptionPolicyAssignmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:core/subscriptionPolicyAssignment:SubscriptionPolicyAssignment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:core/subscriptionPolicyAssignment:SubscriptionPolicyAssignment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     enforce = registerOutput<bool?>('enforce');
-    identity = registerOutput<SubscriptionPolicyAssignmentIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionPolicyAssignmentIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<SubscriptionPolicyAssignmentIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriptionPolicyAssignmentIdentity.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     metadata = registerOutput<String>('metadata');
     this.name = registerOutput<String>('name');
-    nonComplianceMessages = registerOutput<List<SubscriptionPolicyAssignmentNonComplianceMessage>?>('nonComplianceMessages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionPolicyAssignmentNonComplianceMessage>(guardedValue, (value) => SubscriptionPolicyAssignmentNonComplianceMessage.fromMap((value as Map).cast<String, dynamic>())); });
-    notScopes = registerOutput<List<String>?>('notScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    overrides = registerOutput<List<SubscriptionPolicyAssignmentOverride>?>('overrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionPolicyAssignmentOverride>(guardedValue, (value) => SubscriptionPolicyAssignmentOverride.fromMap((value as Map).cast<String, dynamic>())); });
+    nonComplianceMessages =
+        registerOutput<List<SubscriptionPolicyAssignmentNonComplianceMessage>?>(
+          'nonComplianceMessages',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SubscriptionPolicyAssignmentNonComplianceMessage.fromMap,
+            ),
+          ),
+        );
+    notScopes = registerOutput<List<String>?>(
+      'notScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    overrides = registerOutput<List<SubscriptionPolicyAssignmentOverride>?>(
+      'overrides',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SubscriptionPolicyAssignmentOverride.fromMap,
+        ),
+      ),
+    );
     parameters = registerOutput<String?>('parameters');
     policyDefinitionId = registerOutput<String>('policyDefinitionId');
-    resourceSelectors = registerOutput<List<SubscriptionPolicyAssignmentResourceSelector>?>('resourceSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionPolicyAssignmentResourceSelector>(guardedValue, (value) => SubscriptionPolicyAssignmentResourceSelector.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceSelectors =
+        registerOutput<List<SubscriptionPolicyAssignmentResourceSelector>?>(
+          'resourceSelectors',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SubscriptionPolicyAssignmentResourceSelector.fromMap,
+            ),
+          ),
+        );
     subscriptionId = registerOutput<String>('subscriptionId');
   }
 
@@ -373,24 +433,65 @@ class SubscriptionPolicyAssignment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:core/subscriptionPolicyAssignment:SubscriptionPolicyAssignment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:core/subscriptionPolicyAssignment:SubscriptionPolicyAssignment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     enforce = registerOutput<bool?>('enforce');
-    identity = registerOutput<SubscriptionPolicyAssignmentIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionPolicyAssignmentIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<SubscriptionPolicyAssignmentIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriptionPolicyAssignmentIdentity.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     metadata = registerOutput<String>('metadata');
     this.name = registerOutput<String>('name');
-    nonComplianceMessages = registerOutput<List<SubscriptionPolicyAssignmentNonComplianceMessage>?>('nonComplianceMessages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionPolicyAssignmentNonComplianceMessage>(guardedValue, (value) => SubscriptionPolicyAssignmentNonComplianceMessage.fromMap((value as Map).cast<String, dynamic>())); });
-    notScopes = registerOutput<List<String>?>('notScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    overrides = registerOutput<List<SubscriptionPolicyAssignmentOverride>?>('overrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionPolicyAssignmentOverride>(guardedValue, (value) => SubscriptionPolicyAssignmentOverride.fromMap((value as Map).cast<String, dynamic>())); });
+    nonComplianceMessages =
+        registerOutput<List<SubscriptionPolicyAssignmentNonComplianceMessage>?>(
+          'nonComplianceMessages',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SubscriptionPolicyAssignmentNonComplianceMessage.fromMap,
+            ),
+          ),
+        );
+    notScopes = registerOutput<List<String>?>(
+      'notScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    overrides = registerOutput<List<SubscriptionPolicyAssignmentOverride>?>(
+      'overrides',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SubscriptionPolicyAssignmentOverride.fromMap,
+        ),
+      ),
+    );
     parameters = registerOutput<String?>('parameters');
     policyDefinitionId = registerOutput<String>('policyDefinitionId');
-    resourceSelectors = registerOutput<List<SubscriptionPolicyAssignmentResourceSelector>?>('resourceSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionPolicyAssignmentResourceSelector>(guardedValue, (value) => SubscriptionPolicyAssignmentResourceSelector.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceSelectors =
+        registerOutput<List<SubscriptionPolicyAssignmentResourceSelector>?>(
+          'resourceSelectors',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SubscriptionPolicyAssignmentResourceSelector.fromMap,
+            ),
+          ),
+        );
     subscriptionId = registerOutput<String>('subscriptionId');
   }
 
@@ -406,16 +507,57 @@ class SubscriptionPolicyAssignment extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     enforce = registerOutput<bool?>('enforce');
-    identity = registerOutput<SubscriptionPolicyAssignmentIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SubscriptionPolicyAssignmentIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<SubscriptionPolicyAssignmentIdentity?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SubscriptionPolicyAssignmentIdentity.fromMap,
+      ),
+    );
     location = registerOutput<String>('location');
     metadata = registerOutput<String>('metadata');
-    this.name = registerOutput<String>('name');
-    nonComplianceMessages = registerOutput<List<SubscriptionPolicyAssignmentNonComplianceMessage>?>('nonComplianceMessages', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionPolicyAssignmentNonComplianceMessage>(guardedValue, (value) => SubscriptionPolicyAssignmentNonComplianceMessage.fromMap((value as Map).cast<String, dynamic>())); });
-    notScopes = registerOutput<List<String>?>('notScopes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    overrides = registerOutput<List<SubscriptionPolicyAssignmentOverride>?>('overrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionPolicyAssignmentOverride>(guardedValue, (value) => SubscriptionPolicyAssignmentOverride.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    nonComplianceMessages =
+        registerOutput<List<SubscriptionPolicyAssignmentNonComplianceMessage>?>(
+          'nonComplianceMessages',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SubscriptionPolicyAssignmentNonComplianceMessage.fromMap,
+            ),
+          ),
+        );
+    notScopes = registerOutput<List<String>?>(
+      'notScopes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    overrides = registerOutput<List<SubscriptionPolicyAssignmentOverride>?>(
+      'overrides',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          SubscriptionPolicyAssignmentOverride.fromMap,
+        ),
+      ),
+    );
     parameters = registerOutput<String?>('parameters');
     policyDefinitionId = registerOutput<String>('policyDefinitionId');
-    resourceSelectors = registerOutput<List<SubscriptionPolicyAssignmentResourceSelector>?>('resourceSelectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SubscriptionPolicyAssignmentResourceSelector>(guardedValue, (value) => SubscriptionPolicyAssignmentResourceSelector.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceSelectors =
+        registerOutput<List<SubscriptionPolicyAssignmentResourceSelector>?>(
+          'resourceSelectors',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              SubscriptionPolicyAssignmentResourceSelector.fromMap,
+            ),
+          ),
+        );
     subscriptionId = registerOutput<String>('subscriptionId');
   }
 }

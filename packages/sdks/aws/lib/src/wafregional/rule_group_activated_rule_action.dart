@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupActivatedRuleAction {
+class const RuleGroupActivatedRuleAction({
   /// Action, for example, `BLOCK`, `ALLOW`, or `COUNT`.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [RuleGroupActivatedRuleAction].
-  /// [type] Action, for example, `BLOCK`, `ALLOW`, or `COUNT`.
-  const RuleGroupActivatedRuleAction({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory RuleGroupActivatedRuleAction.fromMap(Map<String, dynamic> map) {
-    return RuleGroupActivatedRuleAction(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

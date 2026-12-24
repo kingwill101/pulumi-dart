@@ -2,72 +2,58 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAuthorityConfigX509ConfigNameConstraint {
+class const GetAuthorityConfigX509ConfigNameConstraint({
   /// Indicates whether or not the name constraints are marked critical.
-  final pulumi.Input<bool> critical;
+  required final pulumi.Input<bool> critical,
+
   /// Contains excluded DNS names. Any DNS name that can be
   /// constructed by simply adding zero or more labels to
   /// the left-hand side of the name satisfies the name constraint.
   /// For example, 'example.com', 'www.example.com', 'www.sub.example.com'
   /// would satisfy 'example.com' while 'example1.com' does not.
-  final pulumi.Input<List<String>> excludedDnsNames;
+  required final pulumi.Input<List<String>> excludedDnsNames,
+
   /// Contains the excluded email addresses. The value can be a particular
   /// email address, a hostname to indicate all email addresses on that host or
   /// a domain with a leading period (e.g. '.example.com') to indicate
   /// all email addresses in that domain.
-  final pulumi.Input<List<String>> excludedEmailAddresses;
+  required final pulumi.Input<List<String>> excludedEmailAddresses,
+
   /// Contains the excluded IP ranges. For IPv4 addresses, the ranges
   /// are expressed using CIDR notation as specified in RFC 4632.
   /// For IPv6 addresses, the ranges are expressed in similar encoding as IPv4
   /// addresses.
-  final pulumi.Input<List<String>> excludedIpRanges;
+  required final pulumi.Input<List<String>> excludedIpRanges,
+
   /// Contains the excluded URIs that apply to the host part of the name.
   /// The value can be a hostname or a domain with a
   /// leading period (like '.example.com')
-  final pulumi.Input<List<String>> excludedUris;
+  required final pulumi.Input<List<String>> excludedUris,
+
   /// Contains permitted DNS names. Any DNS name that can be
   /// constructed by simply adding zero or more labels to
   /// the left-hand side of the name satisfies the name constraint.
   /// For example, 'example.com', 'www.example.com', 'www.sub.example.com'
   /// would satisfy 'example.com' while 'example1.com' does not.
-  final pulumi.Input<List<String>> permittedDnsNames;
+  required final pulumi.Input<List<String>> permittedDnsNames,
+
   /// Contains the permitted email addresses. The value can be a particular
   /// email address, a hostname to indicate all email addresses on that host or
   /// a domain with a leading period (e.g. '.example.com') to indicate
   /// all email addresses in that domain.
-  final pulumi.Input<List<String>> permittedEmailAddresses;
+  required final pulumi.Input<List<String>> permittedEmailAddresses,
+
   /// Contains the permitted IP ranges. For IPv4 addresses, the ranges
   /// are expressed using CIDR notation as specified in RFC 4632.
   /// For IPv6 addresses, the ranges are expressed in similar encoding as IPv4
   /// addresses.
-  final pulumi.Input<List<String>> permittedIpRanges;
+  required final pulumi.Input<List<String>> permittedIpRanges,
+
   /// Contains the permitted URIs that apply to the host part of the name.
   /// The value can be a hostname or a domain with a
   /// leading period (like '.example.com')
-  final pulumi.Input<List<String>> permittedUris;
-
-  /// Creates a new [GetAuthorityConfigX509ConfigNameConstraint].
-  /// [critical] Indicates whether or not the name constraints are marked critical.
-  /// [excludedDnsNames] Contains excluded DNS names. Any DNS name that can be
-  /// [excludedEmailAddresses] Contains the excluded email addresses. The value can be a particular
-  /// [excludedIpRanges] Contains the excluded IP ranges. For IPv4 addresses, the ranges
-  /// [excludedUris] Contains the excluded URIs that apply to the host part of the name.
-  /// [permittedDnsNames] Contains permitted DNS names. Any DNS name that can be
-  /// [permittedEmailAddresses] Contains the permitted email addresses. The value can be a particular
-  /// [permittedIpRanges] Contains the permitted IP ranges. For IPv4 addresses, the ranges
-  /// [permittedUris] Contains the permitted URIs that apply to the host part of the name.
-  const GetAuthorityConfigX509ConfigNameConstraint({
-    required this.critical,
-    required this.excludedDnsNames,
-    required this.excludedEmailAddresses,
-    required this.excludedIpRanges,
-    required this.excludedUris,
-    required this.permittedDnsNames,
-    required this.permittedEmailAddresses,
-    required this.permittedIpRanges,
-    required this.permittedUris,
-  });
-
+  required final pulumi.Input<List<String>> permittedUris,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'critical': critical,
@@ -82,17 +68,41 @@ class GetAuthorityConfigX509ConfigNameConstraint {
     };
   }
 
-  factory GetAuthorityConfigX509ConfigNameConstraint.fromMap(Map<String, dynamic> map) {
-    return GetAuthorityConfigX509ConfigNameConstraint(
-      critical: pulumi.Input.fromValue(map['critical'] as bool),
-      excludedDnsNames: pulumi.Input.fromValue((map['excludedDnsNames'] as List).cast<String>()),
-      excludedEmailAddresses: pulumi.Input.fromValue((map['excludedEmailAddresses'] as List).cast<String>()),
-      excludedIpRanges: pulumi.Input.fromValue((map['excludedIpRanges'] as List).cast<String>()),
-      excludedUris: pulumi.Input.fromValue((map['excludedUris'] as List).cast<String>()),
-      permittedDnsNames: pulumi.Input.fromValue((map['permittedDnsNames'] as List).cast<String>()),
-      permittedEmailAddresses: pulumi.Input.fromValue((map['permittedEmailAddresses'] as List).cast<String>()),
-      permittedIpRanges: pulumi.Input.fromValue((map['permittedIpRanges'] as List).cast<String>()),
-      permittedUris: pulumi.Input.fromValue((map['permittedUris'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      critical: pulumi.decodeInput(map['critical'], pulumi.decodeBool),
+      excludedDnsNames: pulumi.decodeInput(
+        map['excludedDnsNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      excludedEmailAddresses: pulumi.decodeInput(
+        map['excludedEmailAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      excludedIpRanges: pulumi.decodeInput(
+        map['excludedIpRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      excludedUris: pulumi.decodeInput(
+        map['excludedUris'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      permittedDnsNames: pulumi.decodeInput(
+        map['permittedDnsNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      permittedEmailAddresses: pulumi.decodeInput(
+        map['permittedEmailAddresses'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      permittedIpRanges: pulumi.decodeInput(
+        map['permittedIpRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      permittedUris: pulumi.decodeInput(
+        map['permittedUris'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

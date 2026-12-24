@@ -1,21 +1,15 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getAppResourceUploadUrl.
-class GetAppResourceUploadUrlResult {
+class const GetAppResourceUploadUrlResult({
   /// Source relative path
-  final String? relativePath;
+  final String? relativePath,
+
   /// Upload URL
-  final String? uploadUrl;
-
-  /// Creates a new [GetAppResourceUploadUrlResult].
-  /// [relativePath] Source relative path
-  /// [uploadUrl] Upload URL
-  const GetAppResourceUploadUrlResult({
-    this.relativePath,
-    this.uploadUrl,
-  });
-
+  final String? uploadUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'relativePath': ?relativePath,
@@ -23,10 +17,13 @@ class GetAppResourceUploadUrlResult {
     };
   }
 
-  factory GetAppResourceUploadUrlResult.fromMap(Map<String, dynamic> map) {
-    return GetAppResourceUploadUrlResult(
-      relativePath: (() { final guardedValue = map['relativePath']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      uploadUrl: (() { final guardedValue = map['uploadUrl']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      relativePath: pulumi.decodeOptional(
+        map['relativePath'],
+        pulumi.decodeString,
+      ),
+      uploadUrl: pulumi.decodeOptional(map['uploadUrl'], pulumi.decodeString),
     );
   }
 }

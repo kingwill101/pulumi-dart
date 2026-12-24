@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SharedLimit.
 /// {@endtemplate}
 /// {@macro pulumi_computelimit_shared_limit_args_doc}
-class SharedLimitArgs {
+class const SharedLimitArgs({
   /// The name of the Azure region.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The name of the SharedLimit
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [SharedLimitArgs].
-  /// [location] The name of the Azure region.
-  /// [name] The name of the SharedLimit
-  const SharedLimitArgs({
-    required this.location,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'location': location,
-      'name': ?name,
-    };
+    return <String, dynamic>{'location': location, 'name': ?name};
   }
 
-  factory SharedLimitArgs.fromMap(Map<String, dynamic> map) {
-    return SharedLimitArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

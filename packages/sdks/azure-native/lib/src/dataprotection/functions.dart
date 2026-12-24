@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_backup_instance_args.dart';
 import 'get_backup_instance_result.dart';
 import 'get_backup_policy_args.dart';
@@ -34,11 +35,13 @@ pulumi.Output<GetBackupInstanceResult> getBackupInstanceOutput(
   GetBackupInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dataprotection:getBackupInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dataprotection:getBackupInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupInstanceResult.fromMap);
 }
 
 /// Gets a backup policy belonging to a backup vault
@@ -65,11 +68,13 @@ pulumi.Output<GetBackupPolicyResult> getBackupPolicyOutput(
   GetBackupPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dataprotection:getBackupPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dataprotection:getBackupPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupPolicyResult.fromMap);
 }
 
 /// Returns a resource belonging to a resource group.
@@ -96,11 +101,13 @@ pulumi.Output<GetBackupVaultResult> getBackupVaultOutput(
   GetBackupVaultArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dataprotection:getBackupVault',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetBackupVaultResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dataprotection:getBackupVault',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetBackupVaultResult.fromMap);
 }
 
 /// ResourceGuardProxyBaseResource object, used for response and request bodies for ResourceGuardProxy APIs
@@ -127,11 +134,13 @@ pulumi.Output<GetDppResourceGuardProxyResult> getDppResourceGuardProxyOutput(
   GetDppResourceGuardProxyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dataprotection:getDppResourceGuardProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDppResourceGuardProxyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dataprotection:getDppResourceGuardProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDppResourceGuardProxyResult.fromMap);
 }
 
 /// Uses Azure REST API version 2025-01-01.
@@ -156,9 +165,11 @@ pulumi.Output<GetResourceGuardResult> getResourceGuardOutput(
   GetResourceGuardArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:dataprotection:getResourceGuard',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceGuardResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:dataprotection:getResourceGuard',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceGuardResult.fromMap);
 }

@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getUser.
 /// {@endtemplate}
 /// {@macro pulumi_alloydb_v1_get_user_args_doc}
-class GetUserArgs {
-  final pulumi.Input<String> clusterId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> userId;
-
-  /// Creates a new [GetUserArgs].
-  /// [clusterId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  /// [userId] Required.
-  const GetUserArgs({
-    required this.clusterId,
-    required this.location,
-    this.project,
-    required this.userId,
-  });
-
+class const GetUserArgs({
+  required final pulumi.Input<String> clusterId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> userId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterId': clusterId,
@@ -33,12 +21,12 @@ class GetUserArgs {
     };
   }
 
-  factory GetUserArgs.fromMap(Map<String, dynamic> map) {
-    return GetUserArgs(
-      clusterId: pulumi.Input.fromValue(map['clusterId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      userId: pulumi.Input.fromValue(map['userId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterId: pulumi.decodeInput(map['clusterId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      userId: pulumi.decodeInput(map['userId'], pulumi.decodeString),
     );
   }
 }

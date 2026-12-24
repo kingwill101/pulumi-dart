@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering MainRouteTableAssociation resources.
-class MainRouteTableAssociationState {
+class const MainRouteTableAssociationState({
   /// Original route table ID, used internally; see __Notes__ below
-  final pulumi.Input<String?>? originalRouteTableId;
+  final pulumi.Input<String?>? originalRouteTableId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the Route Table to set as the new main route table for the target VPC
-  final pulumi.Input<String?>? routeTableId;
+  final pulumi.Input<String?>? routeTableId,
+
   /// ID of the VPC whose main route table should be set
-  final pulumi.Input<String?>? vpcId;
-
-  /// Creates a new [MainRouteTableAssociationState].
-  /// [originalRouteTableId] Original route table ID, used internally; see __Notes__ below
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [routeTableId] ID of the Route Table to set as the new main route table for the target VPC
-  /// [vpcId] ID of the VPC whose main route table should be set
-  const MainRouteTableAssociationState({
-    this.originalRouteTableId,
-    this.region,
-    this.routeTableId,
-    this.vpcId,
-  });
-
+  final pulumi.Input<String?>? vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'originalRouteTableId': ?originalRouteTableId,
@@ -34,12 +25,18 @@ class MainRouteTableAssociationState {
     };
   }
 
-  factory MainRouteTableAssociationState.fromMap(Map<String, dynamic> map) {
-    return MainRouteTableAssociationState(
-      originalRouteTableId: (() { final guardedValue = map['originalRouteTableId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      routeTableId: (() { final guardedValue = map['routeTableId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      vpcId: (() { final guardedValue = map['vpcId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      originalRouteTableId: pulumi.decodeOptionalInput(
+        map['originalRouteTableId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      routeTableId: pulumi.decodeOptionalInput(
+        map['routeTableId'],
+        pulumi.decodeString,
+      ),
+      vpcId: pulumi.decodeOptionalInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

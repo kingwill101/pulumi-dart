@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AccessPolicyResponse {
+class const AccessPolicyResponse({
   /// Expiry time of the access policy
-  final pulumi.Input<String?>? expiryTime;
+  final pulumi.Input<String?>? expiryTime,
+
   /// List of abbreviated permissions.
-  final pulumi.Input<String?>? permission;
+  final pulumi.Input<String?>? permission,
+
   /// Start time of the access policy
-  final pulumi.Input<String?>? startTime;
-
-  /// Creates a new [AccessPolicyResponse].
-  /// [expiryTime] Expiry time of the access policy
-  /// [permission] List of abbreviated permissions.
-  /// [startTime] Start time of the access policy
-  const AccessPolicyResponse({
-    this.expiryTime,
-    this.permission,
-    this.startTime,
-  });
-
+  final pulumi.Input<String?>? startTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expiryTime': ?expiryTime,
@@ -28,11 +20,20 @@ class AccessPolicyResponse {
     };
   }
 
-  factory AccessPolicyResponse.fromMap(Map<String, dynamic> map) {
-    return AccessPolicyResponse(
-      expiryTime: (() { final guardedValue = map['expiryTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      permission: (() { final guardedValue = map['permission']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      startTime: (() { final guardedValue = map['startTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expiryTime: pulumi.decodeOptionalInput(
+        map['expiryTime'],
+        pulumi.decodeString,
+      ),
+      permission: pulumi.decodeOptionalInput(
+        map['permission'],
+        pulumi.decodeString,
+      ),
+      startTime: pulumi.decodeOptionalInput(
+        map['startTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

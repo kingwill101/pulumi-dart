@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Job resources.
-class JobState {
+class const JobState({
   /// The description of the Elastic Job.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The ID of the Elastic Job Agent. Changing this forces a new Elastic Job to be created.
-  final pulumi.Input<String?>? jobAgentId;
+  final pulumi.Input<String?>? jobAgentId,
+
   /// The name which should be used for this Elastic Job. Changing this forces a new Elastic Job to be created.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [JobState].
-  /// [description] The description of the Elastic Job.
-  /// [jobAgentId] The ID of the Elastic Job Agent. Changing this forces a new Elastic Job to be created.
-  /// [name] The name which should be used for this Elastic Job. Changing this forces a new Elastic Job to be created.
-  const JobState({
-    this.description,
-    this.jobAgentId,
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -29,11 +21,17 @@ class JobState {
     };
   }
 
-  factory JobState.fromMap(Map<String, dynamic> map) {
-    return JobState(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      jobAgentId: (() { final guardedValue = map['jobAgentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      jobAgentId: pulumi.decodeOptionalInput(
+        map['jobAgentId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

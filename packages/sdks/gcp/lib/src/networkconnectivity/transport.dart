@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'transport_args.dart';
 import 'transport_state.dart';
 
@@ -266,12 +267,16 @@ class Transport extends pulumi.CustomResource {
   /// (Optional, Beta)
   /// Administrative state of the underlying connectivity. If set to true (default), connectivity should be available between your environments. If set to false, the connectivity over these links is disabled. Disabling your Transport does not affect billing, and retains the underlying network bandwidth associated with the connectivity.
   late final pulumi.Output<bool?> adminEnabled;
+
   /// List of IP Prefixes that will be advertised to the remote provider. Both IPv4 and IPv6 addresses are supported.
   late final pulumi.Output<List<String>?> advertisedRoutes;
+
   /// Controls whether resources proposed by the Transport are automatically accepted on behalf of the user.
   late final pulumi.Output<bool?> autoAccept;
+
   /// Bandwidth of the Transport. This must be one of the supported bandwidths for the remote profile.
   late final pulumi.Output<String> bandwidth;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -279,46 +284,64 @@ class Transport extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of this resource.
   late final pulumi.Output<String?> description;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// [Output only] Google-generated activation key. This is only output if the selected profile supports an OUTPUT key flow. Inputting this to the provider is only valid while the resource is in a PENDING_KEY state. Once the provider has accepted the key, the resource will move to the CONFIGURING state.
   late final pulumi.Output<String> generatedActivationKey;
+
   /// The NCC Hub that the Transport should attach to. The hub must be in the same project as the Transport.
   late final pulumi.Output<String?> hub;
+
   /// Optional labels in key:value format. For more information about labels, see [Requirements for labels](https://cloud.google.com/resource-manager/docs/creating-managing-labels#requirements).
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// [Output only] The maximum transmission unit (MTU) of a packet that can be sent over this transport.
   late final pulumi.Output<int?> mtuLimit;
+
   /// Name of the resource, see google.aip.dev/122 for resource naming.
   late final pulumi.Output<String> name;
+
   /// Resource URL of the Network that will be peered with this Transport. This field must be provided during resource creation and cannot be changed.
   late final pulumi.Output<String?> network;
+
   /// VPC Network URI that was created for the VPC Peering connection to the provided `network`. If VPC Peering is disconnected, this can be used to re-establish.
   late final pulumi.Output<String> peeringNetwork;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Key used for establishing a connection with the remote transport. This key can only be provided if the profile supports an INPUT key flow and the resource is in the PENDING_KEY state.
   late final pulumi.Output<String?> providedActivationKey;
+
   /// Controls whether a Routing VPC Spoke should be created and attached to the NCC Hub.
   late final pulumi.Output<bool?> pscRoutingEnabled;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The region of this resource. This is required to construct the resource name, but is not sent to the API since the region is already contained in the parent field.
   late final pulumi.Output<String> region;
+
   /// The user supplied account id for the CSP associated with the remote profile.
   late final pulumi.Output<String?> remoteAccountId;
+
   /// Resource URL of the remoteTransportProfile that this Transport is
   /// connecting to.
   late final pulumi.Output<String> remoteProfile;
+
   /// IP version stack for the established connectivity.
   /// Possible values are: `IPV4_IPV6`, `IPV4_ONLY`.
   late final pulumi.Output<String> stackType;
+
   /// [Output Only] State of the underlying connectivity.
   late final pulumi.Output<String> state;
 
@@ -331,22 +354,41 @@ class Transport extends pulumi.CustomResource {
     TransportArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkconnectivity/transport:Transport',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:networkconnectivity/transport:Transport',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     adminEnabled = registerOutput<bool?>('adminEnabled');
-    advertisedRoutes = registerOutput<List<String>?>('advertisedRoutes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    advertisedRoutes = registerOutput<List<String>?>(
+      'advertisedRoutes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     autoAccept = registerOutput<bool?>('autoAccept');
     bandwidth = registerOutput<String>('bandwidth');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     generatedActivationKey = registerOutput<String>('generatedActivationKey');
     hub = registerOutput<String?>('hub');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     mtuLimit = registerOutput<int?>('mtuLimit');
     this.name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
@@ -354,7 +396,14 @@ class Transport extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     providedActivationKey = registerOutput<String?>('providedActivationKey');
     pscRoutingEnabled = registerOutput<bool?>('pscRoutingEnabled');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
     remoteAccountId = registerOutput<String?>('remoteAccountId');
     remoteProfile = registerOutput<String>('remoteProfile');
@@ -381,21 +430,40 @@ class Transport extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkconnectivity/transport:Transport',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:networkconnectivity/transport:Transport',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     adminEnabled = registerOutput<bool?>('adminEnabled');
-    advertisedRoutes = registerOutput<List<String>?>('advertisedRoutes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    advertisedRoutes = registerOutput<List<String>?>(
+      'advertisedRoutes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     autoAccept = registerOutput<bool?>('autoAccept');
     bandwidth = registerOutput<String>('bandwidth');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     generatedActivationKey = registerOutput<String>('generatedActivationKey');
     hub = registerOutput<String?>('hub');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     mtuLimit = registerOutput<int?>('mtuLimit');
     this.name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
@@ -403,7 +471,14 @@ class Transport extends pulumi.CustomResource {
     project = registerOutput<String>('project');
     providedActivationKey = registerOutput<String?>('providedActivationKey');
     pscRoutingEnabled = registerOutput<bool?>('pscRoutingEnabled');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
     remoteAccountId = registerOutput<String?>('remoteAccountId');
     remoteProfile = registerOutput<String>('remoteProfile');
@@ -418,27 +493,53 @@ class Transport extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     adminEnabled = registerOutput<bool?>('adminEnabled');
-    advertisedRoutes = registerOutput<List<String>?>('advertisedRoutes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    advertisedRoutes = registerOutput<List<String>?>(
+      'advertisedRoutes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     autoAccept = registerOutput<bool?>('autoAccept');
     bandwidth = registerOutput<String>('bandwidth');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     generatedActivationKey = registerOutput<String>('generatedActivationKey');
     hub = registerOutput<String?>('hub');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     mtuLimit = registerOutput<int?>('mtuLimit');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     network = registerOutput<String?>('network');
     peeringNetwork = registerOutput<String>('peeringNetwork');
     project = registerOutput<String>('project');
     providedActivationKey = registerOutput<String?>('providedActivationKey');
     pscRoutingEnabled = registerOutput<bool?>('pscRoutingEnabled');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
     remoteAccountId = registerOutput<String?>('remoteAccountId');
     remoteProfile = registerOutput<String>('remoteProfile');

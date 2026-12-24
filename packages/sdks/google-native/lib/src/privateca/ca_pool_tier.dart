@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Required. Immutable. The Tier of this CaPool.
-enum CaPoolTier implements pulumi.PulumiEnum<String> {
+enum CaPoolTier(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   tierUnspecified("TIER_UNSPECIFIED"),
   enterprise("ENTERPRISE"),
   devops("DEVOPS");
 
-  const CaPoolTier(this.wireValue);
-  @override
-  final String wireValue;
-
-  static CaPoolTier fromValue(String value) {
-    for (final item in CaPoolTier.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown CaPoolTier value: $value');
-  }
+  static CaPoolTier fromValue(String value) => switch (value) {
+    "TIER_UNSPECIFIED" => .tierUnspecified,
+    "ENTERPRISE" => .enterprise,
+    "DEVOPS" => .devops,
+    _ => throw ArgumentError('Unknown CaPoolTier value: $value'),
+  };
 }

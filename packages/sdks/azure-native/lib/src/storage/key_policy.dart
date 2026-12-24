@@ -3,25 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// KeyPolicy assigned to the storage account.
-class KeyPolicy {
+class const KeyPolicy({
   /// The key expiration period in days.
-  final pulumi.Input<int> keyExpirationPeriodInDays;
-
-  /// Creates a new [KeyPolicy].
-  /// [keyExpirationPeriodInDays] The key expiration period in days.
-  const KeyPolicy({
-    required this.keyExpirationPeriodInDays,
-  });
-
+  required final pulumi.Input<int> keyExpirationPeriodInDays,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'keyExpirationPeriodInDays': keyExpirationPeriodInDays,
     };
   }
 
-  factory KeyPolicy.fromMap(Map<String, dynamic> map) {
-    return KeyPolicy(
-      keyExpirationPeriodInDays: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['keyExpirationPeriodInDays'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyExpirationPeriodInDays: pulumi.decodeInput(
+        map['keyExpirationPeriodInDays'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

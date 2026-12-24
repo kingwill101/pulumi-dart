@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getPartnerTopicEventSubscriptionFullUrl.
-class GetPartnerTopicEventSubscriptionFullUrlResult {
+class const GetPartnerTopicEventSubscriptionFullUrlResult({
   /// The URL that represents the endpoint of the destination of an event subscription.
-  final String? endpointUrl;
-
-  /// Creates a new [GetPartnerTopicEventSubscriptionFullUrlResult].
-  /// [endpointUrl] The URL that represents the endpoint of the destination of an event subscription.
-  const GetPartnerTopicEventSubscriptionFullUrlResult({
-    this.endpointUrl,
-  });
-
+  final String? endpointUrl,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'endpointUrl': ?endpointUrl,
-    };
+    return <String, dynamic>{'endpointUrl': ?endpointUrl};
   }
 
-  factory GetPartnerTopicEventSubscriptionFullUrlResult.fromMap(Map<String, dynamic> map) {
-    return GetPartnerTopicEventSubscriptionFullUrlResult(
-      endpointUrl: (() { final guardedValue = map['endpointUrl']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      endpointUrl: pulumi.decodeOptional(
+        map['endpointUrl'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

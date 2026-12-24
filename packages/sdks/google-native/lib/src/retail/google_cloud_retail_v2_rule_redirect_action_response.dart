@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Redirects a shopper to a specific page. * Rule Condition: Must specify Condition.query_terms. * Action Input: Request Query * Action Result: Redirects shopper to provided uri.
-class GoogleCloudRetailV2RuleRedirectActionResponse {
+class const GoogleCloudRetailV2RuleRedirectActionResponse({
   /// URL must have length equal or less than 2000 characters.
-  final pulumi.Input<String> redirectUri;
-
-  /// Creates a new [GoogleCloudRetailV2RuleRedirectActionResponse].
-  /// [redirectUri] URL must have length equal or less than 2000 characters.
-  const GoogleCloudRetailV2RuleRedirectActionResponse({
-    required this.redirectUri,
-  });
-
+  required final pulumi.Input<String> redirectUri,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'redirectUri': redirectUri,
-    };
+    return <String, dynamic>{'redirectUri': redirectUri};
   }
 
-  factory GoogleCloudRetailV2RuleRedirectActionResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudRetailV2RuleRedirectActionResponse(
-      redirectUri: pulumi.Input.fromValue(map['redirectUri'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      redirectUri: pulumi.decodeInput(map['redirectUri'], pulumi.decodeString),
     );
   }
 }

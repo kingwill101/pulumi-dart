@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Weekly retention format.
-class WeeklyRetentionFormatResponse {
+class const WeeklyRetentionFormatResponse({
   /// List of days of the week.
-  final pulumi.Input<List<String>?>? daysOfTheWeek;
+  final pulumi.Input<List<String>?>? daysOfTheWeek,
+
   /// List of weeks of month.
-  final pulumi.Input<List<String>?>? weeksOfTheMonth;
-
-  /// Creates a new [WeeklyRetentionFormatResponse].
-  /// [daysOfTheWeek] List of days of the week.
-  /// [weeksOfTheMonth] List of weeks of month.
-  const WeeklyRetentionFormatResponse({
-    this.daysOfTheWeek,
-    this.weeksOfTheMonth,
-  });
-
+  final pulumi.Input<List<String>?>? weeksOfTheMonth,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'daysOfTheWeek': ?daysOfTheWeek,
@@ -24,10 +17,16 @@ class WeeklyRetentionFormatResponse {
     };
   }
 
-  factory WeeklyRetentionFormatResponse.fromMap(Map<String, dynamic> map) {
-    return WeeklyRetentionFormatResponse(
-      daysOfTheWeek: (() { final guardedValue = map['daysOfTheWeek']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      weeksOfTheMonth: (() { final guardedValue = map['weeksOfTheMonth']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      daysOfTheWeek: pulumi.decodeOptionalInput(
+        map['daysOfTheWeek'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      weeksOfTheMonth: pulumi.decodeOptionalInput(
+        map['weeksOfTheMonth'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

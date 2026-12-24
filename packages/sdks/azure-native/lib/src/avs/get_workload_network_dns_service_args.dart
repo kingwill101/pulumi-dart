@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getWorkloadNetworkDnsService.
 /// {@endtemplate}
 /// {@macro pulumi_avs_get_workload_network_dns_service_args_doc}
-class GetWorkloadNetworkDnsServiceArgs {
+class const GetWorkloadNetworkDnsServiceArgs({
   /// ID of the DNS service.
-  final pulumi.Input<String> dnsServiceId;
+  required final pulumi.Input<String> dnsServiceId,
+
   /// Name of the private cloud
-  final pulumi.Input<String> privateCloudName;
+  required final pulumi.Input<String> privateCloudName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetWorkloadNetworkDnsServiceArgs].
-  /// [dnsServiceId] ID of the DNS service.
-  /// [privateCloudName] Name of the private cloud
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetWorkloadNetworkDnsServiceArgs({
-    required this.dnsServiceId,
-    required this.privateCloudName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dnsServiceId': dnsServiceId,
@@ -32,11 +24,20 @@ class GetWorkloadNetworkDnsServiceArgs {
     };
   }
 
-  factory GetWorkloadNetworkDnsServiceArgs.fromMap(Map<String, dynamic> map) {
-    return GetWorkloadNetworkDnsServiceArgs(
-      dnsServiceId: pulumi.Input.fromValue(map['dnsServiceId'] as String),
-      privateCloudName: pulumi.Input.fromValue(map['privateCloudName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dnsServiceId: pulumi.decodeInput(
+        map['dnsServiceId'],
+        pulumi.decodeString,
+      ),
+      privateCloudName: pulumi.decodeInput(
+        map['privateCloudName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

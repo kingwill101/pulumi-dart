@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServerlessCacheEndpoint {
+class const GetServerlessCacheEndpoint({
   /// The DNS hostname of the cache node.
-  final pulumi.Input<String> address;
+  required final pulumi.Input<String> address,
+
   /// The port number that the cache engine is listening on. Set as integer.
-  final pulumi.Input<int> port;
-
-  /// Creates a new [GetServerlessCacheEndpoint].
-  /// [address] The DNS hostname of the cache node.
-  /// [port] The port number that the cache engine is listening on. Set as integer.
-  const GetServerlessCacheEndpoint({
-    required this.address,
-    required this.port,
-  });
-
+  required final pulumi.Input<int> port,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'address': address,
-      'port': port,
-    };
+    return <String, dynamic>{'address': address, 'port': port};
   }
 
-  factory GetServerlessCacheEndpoint.fromMap(Map<String, dynamic> map) {
-    return GetServerlessCacheEndpoint(
-      address: pulumi.Input.fromValue(map['address'] as String),
-      port: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['port'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      address: pulumi.decodeInput(map['address'], pulumi.decodeString),
+      port: pulumi.decodeInput(map['port'], pulumi.decodeInt),
     );
   }
 }

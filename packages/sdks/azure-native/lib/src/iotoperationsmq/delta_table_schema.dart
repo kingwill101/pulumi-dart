@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Delta table schema properties
-class DeltaTableSchema {
+class const DeltaTableSchema({
   /// Delta table format supported.
-  final pulumi.Input<dynamic> format;
+  required final pulumi.Input<dynamic> format,
+
   /// Delta table schema mapping.
-  final pulumi.Input<String> mapping;
+  required final pulumi.Input<String> mapping,
+
   /// Delta table schema name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Delta table schema optional.
-  final pulumi.Input<bool> optional;
-
-  /// Creates a new [DeltaTableSchema].
-  /// [format] Delta table format supported.
-  /// [mapping] Delta table schema mapping.
-  /// [name] Delta table schema name.
-  /// [optional] Delta table schema optional.
-  const DeltaTableSchema({
-    required this.format,
-    required this.mapping,
-    required this.name,
-    required this.optional,
-  });
-
+  required final pulumi.Input<bool> optional,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'format': format,
@@ -34,12 +25,12 @@ class DeltaTableSchema {
     };
   }
 
-  factory DeltaTableSchema.fromMap(Map<String, dynamic> map) {
-    return DeltaTableSchema(
-      format: pulumi.Input.fromValue(map['format']),
-      mapping: pulumi.Input.fromValue(map['mapping'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      optional: pulumi.Input.fromValue(map['optional'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      format: pulumi.decodeInput(map['format'], (value) => value),
+      mapping: pulumi.decodeInput(map['mapping'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      optional: pulumi.decodeInput(map['optional'], pulumi.decodeBool),
     );
   }
 }

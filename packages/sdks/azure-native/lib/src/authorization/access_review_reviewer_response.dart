@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Descriptor for what needs to be reviewed
-class AccessReviewReviewerResponse {
+class const AccessReviewReviewerResponse({
   /// The id of the reviewer(user/servicePrincipal)
-  final pulumi.Input<String?>? principalId;
+  final pulumi.Input<String?>? principalId,
+
   /// The identity type : user/servicePrincipal
-  final pulumi.Input<String> principalType;
-
-  /// Creates a new [AccessReviewReviewerResponse].
-  /// [principalId] The id of the reviewer(user/servicePrincipal)
-  /// [principalType] The identity type : user/servicePrincipal
-  const AccessReviewReviewerResponse({
-    this.principalId,
-    required this.principalType,
-  });
-
+  required final pulumi.Input<String> principalType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': ?principalId,
@@ -24,10 +17,16 @@ class AccessReviewReviewerResponse {
     };
   }
 
-  factory AccessReviewReviewerResponse.fromMap(Map<String, dynamic> map) {
-    return AccessReviewReviewerResponse(
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principalType: pulumi.Input.fromValue(map['principalType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
+      principalType: pulumi.decodeInput(
+        map['principalType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

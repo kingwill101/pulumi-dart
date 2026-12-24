@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getFleetManager.
 /// {@endtemplate}
 /// {@macro pulumi_containerservice_get_fleet_manager_get_fleet_manager_args_doc}
-class GetFleetManagerArgs {
+class const GetFleetManagerArgs({
   /// The name of this Kubernetes Fleet Manager.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Kubernetes Fleet Manager exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetFleetManagerArgs].
-  /// [name] The name of this Kubernetes Fleet Manager.
-  /// [resourceGroupName] The name of the Resource Group where the Kubernetes Fleet Manager exists.
-  const GetFleetManagerArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetFleetManagerArgs {
     };
   }
 
-  factory GetFleetManagerArgs.fromMap(Map<String, dynamic> map) {
-    return GetFleetManagerArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

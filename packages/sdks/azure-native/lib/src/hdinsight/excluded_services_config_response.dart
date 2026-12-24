@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration that services will be excluded when creating cluster.
-class ExcludedServicesConfigResponse {
+class const ExcludedServicesConfigResponse({
   /// The config id of excluded services.
-  final pulumi.Input<String?>? excludedServicesConfigId;
+  final pulumi.Input<String?>? excludedServicesConfigId,
+
   /// The list of excluded services.
-  final pulumi.Input<String?>? excludedServicesList;
-
-  /// Creates a new [ExcludedServicesConfigResponse].
-  /// [excludedServicesConfigId] The config id of excluded services.
-  /// [excludedServicesList] The list of excluded services.
-  const ExcludedServicesConfigResponse({
-    this.excludedServicesConfigId,
-    this.excludedServicesList,
-  });
-
+  final pulumi.Input<String?>? excludedServicesList,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'excludedServicesConfigId': ?excludedServicesConfigId,
@@ -24,10 +17,16 @@ class ExcludedServicesConfigResponse {
     };
   }
 
-  factory ExcludedServicesConfigResponse.fromMap(Map<String, dynamic> map) {
-    return ExcludedServicesConfigResponse(
-      excludedServicesConfigId: (() { final guardedValue = map['excludedServicesConfigId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      excludedServicesList: (() { final guardedValue = map['excludedServicesList']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      excludedServicesConfigId: pulumi.decodeOptionalInput(
+        map['excludedServicesConfigId'],
+        pulumi.decodeString,
+      ),
+      excludedServicesList: pulumi.decodeOptionalInput(
+        map['excludedServicesList'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

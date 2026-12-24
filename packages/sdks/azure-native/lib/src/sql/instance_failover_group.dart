@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'instance_failover_group_args.dart';
 import 'instance_failover_group_read_only_endpoint_response.dart';
 import 'instance_failover_group_read_write_endpoint_response.dart';
@@ -277,22 +278,34 @@ import 'partner_region_info_response.dart';
 class InstanceFailoverGroup extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// List of managed instance pairs in the failover group.
-  late final pulumi.Output<List<ManagedInstancePairInfoResponse>> managedInstancePairs;
+  late final pulumi.Output<List<ManagedInstancePairInfoResponse>>
+  managedInstancePairs;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// Partner region information for the failover group.
   late final pulumi.Output<List<PartnerRegionInfoResponse>> partnerRegions;
+
   /// Read-only endpoint of the failover group instance.
-  late final pulumi.Output<InstanceFailoverGroupReadOnlyEndpointResponse?> readOnlyEndpoint;
+  late final pulumi.Output<InstanceFailoverGroupReadOnlyEndpointResponse?>
+  readOnlyEndpoint;
+
   /// Read-write endpoint of the failover group instance.
-  late final pulumi.Output<InstanceFailoverGroupReadWriteEndpointResponse> readWriteEndpoint;
+  late final pulumi.Output<InstanceFailoverGroupReadWriteEndpointResponse>
+  readWriteEndpoint;
+
   /// Local replication role of the failover group instance.
   late final pulumi.Output<String> replicationRole;
+
   /// Replication state of the failover group instance.
   late final pulumi.Output<String> replicationState;
+
   /// Type of the geo-secondary instance. Set 'Standby' if the instance is used as a DR option only.
   late final pulumi.Output<String?> secondaryType;
+
   /// Resource type.
   late final pulumi.Output<String> type;
 
@@ -305,17 +318,48 @@ class InstanceFailoverGroup extends pulumi.CustomResource {
     InstanceFailoverGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:sql:InstanceFailoverGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:sql:InstanceFailoverGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    managedInstancePairs = registerOutput<List<ManagedInstancePairInfoResponse>>('managedInstancePairs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedInstancePairInfoResponse>(guardedValue, (value) => ManagedInstancePairInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    managedInstancePairs =
+        registerOutput<List<ManagedInstancePairInfoResponse>>(
+          'managedInstancePairs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ManagedInstancePairInfoResponse.fromMap,
+            ),
+          ),
+        );
     this.name = registerOutput<String>('name');
-    partnerRegions = registerOutput<List<PartnerRegionInfoResponse>>('partnerRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PartnerRegionInfoResponse>(guardedValue, (value) => PartnerRegionInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    readOnlyEndpoint = registerOutput<InstanceFailoverGroupReadOnlyEndpointResponse?>('readOnlyEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceFailoverGroupReadOnlyEndpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    readWriteEndpoint = registerOutput<InstanceFailoverGroupReadWriteEndpointResponse>('readWriteEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceFailoverGroupReadWriteEndpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    partnerRegions = registerOutput<List<PartnerRegionInfoResponse>>(
+      'partnerRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PartnerRegionInfoResponse.fromMap),
+      ),
+    );
+    readOnlyEndpoint =
+        registerOutput<InstanceFailoverGroupReadOnlyEndpointResponse?>(
+          'readOnlyEndpoint',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceFailoverGroupReadOnlyEndpointResponse.fromMap,
+          ),
+        );
+    readWriteEndpoint =
+        registerOutput<InstanceFailoverGroupReadWriteEndpointResponse>(
+          'readWriteEndpoint',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceFailoverGroupReadWriteEndpointResponse.fromMap,
+          ),
+        );
     replicationRole = registerOutput<String>('replicationRole');
     replicationState = registerOutput<String>('replicationState');
     secondaryType = registerOutput<String?>('secondaryType');
@@ -332,11 +376,42 @@ class InstanceFailoverGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
-    managedInstancePairs = registerOutput<List<ManagedInstancePairInfoResponse>>('managedInstancePairs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ManagedInstancePairInfoResponse>(guardedValue, (value) => ManagedInstancePairInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    partnerRegions = registerOutput<List<PartnerRegionInfoResponse>>('partnerRegions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PartnerRegionInfoResponse>(guardedValue, (value) => PartnerRegionInfoResponse.fromMap((value as Map).cast<String, dynamic>())); });
-    readOnlyEndpoint = registerOutput<InstanceFailoverGroupReadOnlyEndpointResponse?>('readOnlyEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceFailoverGroupReadOnlyEndpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    readWriteEndpoint = registerOutput<InstanceFailoverGroupReadWriteEndpointResponse>('readWriteEndpoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InstanceFailoverGroupReadWriteEndpointResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    managedInstancePairs =
+        registerOutput<List<ManagedInstancePairInfoResponse>>(
+          'managedInstancePairs',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              ManagedInstancePairInfoResponse.fromMap,
+            ),
+          ),
+        );
+    name = registerOutput<String>('name');
+    partnerRegions = registerOutput<List<PartnerRegionInfoResponse>>(
+      'partnerRegions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PartnerRegionInfoResponse.fromMap),
+      ),
+    );
+    readOnlyEndpoint =
+        registerOutput<InstanceFailoverGroupReadOnlyEndpointResponse?>(
+          'readOnlyEndpoint',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceFailoverGroupReadOnlyEndpointResponse.fromMap,
+          ),
+        );
+    readWriteEndpoint =
+        registerOutput<InstanceFailoverGroupReadWriteEndpointResponse>(
+          'readWriteEndpoint',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            InstanceFailoverGroupReadWriteEndpointResponse.fromMap,
+          ),
+        );
     replicationRole = registerOutput<String>('replicationRole');
     replicationState = registerOutput<String>('replicationState');
     secondaryType = registerOutput<String?>('secondaryType');

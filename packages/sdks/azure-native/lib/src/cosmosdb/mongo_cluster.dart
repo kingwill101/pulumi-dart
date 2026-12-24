@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'mongo_cluster_args.dart';
 import 'node_group_spec_response.dart';
 import 'system_data_response.dart';
@@ -401,28 +402,40 @@ import 'system_data_response.dart';
 class MongoCluster extends pulumi.CustomResource {
   /// The administrator's login for the mongo cluster.
   late final pulumi.Output<String?> administratorLogin;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// A status of the mongo cluster.
   late final pulumi.Output<String> clusterStatus;
+
   /// The default mongo connection string for the cluster.
   late final pulumi.Output<String> connectionString;
+
   /// Earliest restore timestamp in UTC ISO8601 format.
   late final pulumi.Output<String> earliestRestoreTime;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The list of node group specs in the cluster.
   late final pulumi.Output<List<NodeGroupSpecResponse>?> nodeGroupSpecs;
+
   /// A provisioning state of the mongo cluster.
   late final pulumi.Output<String> provisioningState;
+
   /// The Mongo DB server version. Defaults to the latest available version if not specified.
   late final pulumi.Output<String?> serverVersion;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -435,11 +448,11 @@ class MongoCluster extends pulumi.CustomResource {
     MongoClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:cosmosdb:MongoCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:cosmosdb:MongoCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     administratorLogin = registerOutput<String?>('administratorLogin');
     azureApiVersion = registerOutput<String>('azureApiVersion');
     clusterStatus = registerOutput<String>('clusterStatus');
@@ -447,11 +460,28 @@ class MongoCluster extends pulumi.CustomResource {
     earliestRestoreTime = registerOutput<String>('earliestRestoreTime');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
-    nodeGroupSpecs = registerOutput<List<NodeGroupSpecResponse>?>('nodeGroupSpecs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NodeGroupSpecResponse>(guardedValue, (value) => NodeGroupSpecResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    nodeGroupSpecs = registerOutput<List<NodeGroupSpecResponse>?>(
+      'nodeGroupSpecs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NodeGroupSpecResponse.fromMap),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     serverVersion = registerOutput<String?>('serverVersion');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -470,12 +500,29 @@ class MongoCluster extends pulumi.CustomResource {
     connectionString = registerOutput<String>('connectionString');
     earliestRestoreTime = registerOutput<String>('earliestRestoreTime');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
-    nodeGroupSpecs = registerOutput<List<NodeGroupSpecResponse>?>('nodeGroupSpecs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<NodeGroupSpecResponse>(guardedValue, (value) => NodeGroupSpecResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    nodeGroupSpecs = registerOutput<List<NodeGroupSpecResponse>?>(
+      'nodeGroupSpecs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, NodeGroupSpecResponse.fromMap),
+      ),
+    );
     provisioningState = registerOutput<String>('provisioningState');
     serverVersion = registerOutput<String?>('serverVersion');
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

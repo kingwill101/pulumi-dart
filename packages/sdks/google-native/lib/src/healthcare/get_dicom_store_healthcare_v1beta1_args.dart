@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDicomStore.
 /// {@endtemplate}
 /// {@macro pulumi_healthcare_v1beta1_get_dicom_store_healthcare_v1beta1_args_doc}
-class GetDicomStoreHealthcareV1beta1Args {
-  final pulumi.Input<String> datasetId;
-  final pulumi.Input<String> dicomStoreId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDicomStoreHealthcareV1beta1Args].
-  /// [datasetId] Required.
-  /// [dicomStoreId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetDicomStoreHealthcareV1beta1Args({
-    required this.datasetId,
-    required this.dicomStoreId,
-    required this.location,
-    this.project,
-  });
-
+class const GetDicomStoreHealthcareV1beta1Args({
+  required final pulumi.Input<String> datasetId,
+  required final pulumi.Input<String> dicomStoreId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': datasetId,
@@ -33,12 +21,15 @@ class GetDicomStoreHealthcareV1beta1Args {
     };
   }
 
-  factory GetDicomStoreHealthcareV1beta1Args.fromMap(Map<String, dynamic> map) {
-    return GetDicomStoreHealthcareV1beta1Args(
-      datasetId: pulumi.Input.fromValue(map['datasetId'] as String),
-      dicomStoreId: pulumi.Input.fromValue(map['dicomStoreId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeInput(map['datasetId'], pulumi.decodeString),
+      dicomStoreId: pulumi.decodeInput(
+        map['dicomStoreId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

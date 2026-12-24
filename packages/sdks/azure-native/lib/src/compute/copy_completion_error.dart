@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Indicates the error details if the background copy of a resource created via the CopyStart operation fails.
-class CopyCompletionError {
+class const CopyCompletionError({
   /// Indicates the error code if the background copy of a resource created via the CopyStart operation fails.
-  final pulumi.Input<dynamic> errorCode;
+  required final pulumi.Input<dynamic> errorCode,
+
   /// Indicates the error message if the background copy of a resource created via the CopyStart operation fails.
-  final pulumi.Input<String> errorMessage;
-
-  /// Creates a new [CopyCompletionError].
-  /// [errorCode] Indicates the error code if the background copy of a resource created via the CopyStart operation fails.
-  /// [errorMessage] Indicates the error message if the background copy of a resource created via the CopyStart operation fails.
-  const CopyCompletionError({
-    required this.errorCode,
-    required this.errorMessage,
-  });
-
+  required final pulumi.Input<String> errorMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'errorCode': errorCode,
@@ -24,10 +17,13 @@ class CopyCompletionError {
     };
   }
 
-  factory CopyCompletionError.fromMap(Map<String, dynamic> map) {
-    return CopyCompletionError(
-      errorCode: pulumi.Input.fromValue(map['errorCode']),
-      errorMessage: pulumi.Input.fromValue(map['errorMessage'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errorCode: pulumi.decodeInput(map['errorCode'], (value) => value),
+      errorMessage: pulumi.decodeInput(
+        map['errorMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

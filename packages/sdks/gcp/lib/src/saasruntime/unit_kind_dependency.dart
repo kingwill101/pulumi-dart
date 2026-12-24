@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class UnitKindDependency {
+class const UnitKindDependency({
   /// An alias for the dependency. Used for input variable mapping.
-  final pulumi.Input<String> alias;
+  required final pulumi.Input<String> alias,
+
   /// The unit kind of the dependency.
-  final pulumi.Input<String> unitKind;
-
-  /// Creates a new [UnitKindDependency].
-  /// [alias] An alias for the dependency. Used for input variable mapping.
-  /// [unitKind] The unit kind of the dependency.
-  const UnitKindDependency({
-    required this.alias,
-    required this.unitKind,
-  });
-
+  required final pulumi.Input<String> unitKind,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'alias': alias,
-      'unitKind': unitKind,
-    };
+    return <String, dynamic>{'alias': alias, 'unitKind': unitKind};
   }
 
-  factory UnitKindDependency.fromMap(Map<String, dynamic> map) {
-    return UnitKindDependency(
-      alias: pulumi.Input.fromValue(map['alias'] as String),
-      unitKind: pulumi.Input.fromValue(map['unitKind'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alias: pulumi.decodeInput(map['alias'], pulumi.decodeString),
+      unitKind: pulumi.decodeInput(map['unitKind'], pulumi.decodeString),
     );
   }
 }

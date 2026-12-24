@@ -1,40 +1,56 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'files_not_tiering_error_response.dart';
 
 /// Server endpoint cloud tiering status object.
-class CloudTieringFilesNotTieringResponse {
+class const CloudTieringFilesNotTieringResponse({
   /// Array of tiering errors
-  final pulumi.Input<List<FilesNotTieringErrorResponse>> errors;
+  required final pulumi.Input<List<FilesNotTieringErrorResponse>> errors,
+
   /// Last updated timestamp
-  final pulumi.Input<String> lastUpdatedTimestamp;
+  required final pulumi.Input<String> lastUpdatedTimestamp,
+
   /// Last cloud tiering result (HResult)
-  final pulumi.Input<double> totalFileCount;
-
-  /// Creates a new [CloudTieringFilesNotTieringResponse].
-  /// [errors] Array of tiering errors
-  /// [lastUpdatedTimestamp] Last updated timestamp
-  /// [totalFileCount] Last cloud tiering result (HResult)
-  const CloudTieringFilesNotTieringResponse({
-    required this.errors,
-    required this.lastUpdatedTimestamp,
-    required this.totalFileCount,
-  });
-
+  required final pulumi.Input<double> totalFileCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'errors': pulumi.Input.mapInputValue<List<FilesNotTieringErrorResponse>, List<Map<String, dynamic>>>(errors, (value) => pulumi.Input.encodeList<FilesNotTieringErrorResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'errors':
+          pulumi.Input.mapInputValue<
+            List<FilesNotTieringErrorResponse>,
+            List<Map<String, dynamic>>
+          >(
+            errors,
+            (value) =>
+                pulumi.Input.encodeList<
+                  FilesNotTieringErrorResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'lastUpdatedTimestamp': lastUpdatedTimestamp,
       'totalFileCount': totalFileCount,
     };
   }
 
-  factory CloudTieringFilesNotTieringResponse.fromMap(Map<String, dynamic> map) {
-    return CloudTieringFilesNotTieringResponse(
-      errors: pulumi.Input.fromValue(pulumi.Input.decodeList<FilesNotTieringErrorResponse>(map['errors']!, (value) => FilesNotTieringErrorResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      lastUpdatedTimestamp: pulumi.Input.fromValue(map['lastUpdatedTimestamp'] as String),
-      totalFileCount: pulumi.Input.fromValue((map['totalFileCount'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errors: pulumi.decodeInput(
+        map['errors'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          FilesNotTieringErrorResponse.fromMap,
+        ),
+      ),
+      lastUpdatedTimestamp: pulumi.decodeInput(
+        map['lastUpdatedTimestamp'],
+        pulumi.decodeString,
+      ),
+      totalFileCount: pulumi.decodeInput(
+        map['totalFileCount'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

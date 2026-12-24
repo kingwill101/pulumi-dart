@@ -1,19 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum RegistrationDomainNoticesItem implements pulumi.PulumiEnum<String> {
+enum RegistrationDomainNoticesItem(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   domainNoticeUnspecified("DOMAIN_NOTICE_UNSPECIFIED"),
   hstsPreloaded("HSTS_PRELOADED");
 
-  const RegistrationDomainNoticesItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RegistrationDomainNoticesItem fromValue(String value) {
-    for (final item in RegistrationDomainNoticesItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RegistrationDomainNoticesItem value: $value');
-  }
+  static RegistrationDomainNoticesItem fromValue(String value) =>
+      switch (value) {
+        "DOMAIN_NOTICE_UNSPECIFIED" => .domainNoticeUnspecified,
+        "HSTS_PRELOADED" => .hstsPreloaded,
+        _ => throw ArgumentError(
+          'Unknown RegistrationDomainNoticesItem value: $value',
+        ),
+      };
 }

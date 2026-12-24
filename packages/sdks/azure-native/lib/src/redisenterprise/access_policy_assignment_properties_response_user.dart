@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The user associated with the access policy.
-class AccessPolicyAssignmentPropertiesResponseUser {
+class const AccessPolicyAssignmentPropertiesResponseUser({
   /// The object ID of the user.
-  final pulumi.Input<String?>? objectId;
-
-  /// Creates a new [AccessPolicyAssignmentPropertiesResponseUser].
-  /// [objectId] The object ID of the user.
-  const AccessPolicyAssignmentPropertiesResponseUser({
-    this.objectId,
-  });
-
+  final pulumi.Input<String?>? objectId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'objectId': ?objectId,
-    };
+    return <String, dynamic>{'objectId': ?objectId};
   }
 
-  factory AccessPolicyAssignmentPropertiesResponseUser.fromMap(Map<String, dynamic> map) {
-    return AccessPolicyAssignmentPropertiesResponseUser(
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      objectId: pulumi.decodeOptionalInput(
+        map['objectId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,20 +1,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the provisioning model of the instance.
-enum SchedulingProvisioningModelComputeV1 implements pulumi.PulumiEnum<String> {
+enum SchedulingProvisioningModelComputeV1(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   spot("SPOT"),
   standard("STANDARD");
 
-  const SchedulingProvisioningModelComputeV1(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SchedulingProvisioningModelComputeV1 fromValue(String value) {
-    for (final item in SchedulingProvisioningModelComputeV1.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SchedulingProvisioningModelComputeV1 value: $value');
-  }
+  static SchedulingProvisioningModelComputeV1 fromValue(String value) =>
+      switch (value) {
+        "SPOT" => .spot,
+        "STANDARD" => .standard,
+        _ => throw ArgumentError(
+          'Unknown SchedulingProvisioningModelComputeV1 value: $value',
+        ),
+      };
 }

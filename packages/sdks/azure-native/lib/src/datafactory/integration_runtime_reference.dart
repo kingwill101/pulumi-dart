@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Integration runtime reference type.
-class IntegrationRuntimeReference {
+class const IntegrationRuntimeReference({
   /// Arguments for integration runtime.
-  final pulumi.Input<dynamic>? parameters;
+  final pulumi.Input<dynamic>? parameters,
+
   /// Reference integration runtime name.
-  final pulumi.Input<String> referenceName;
+  required final pulumi.Input<String> referenceName,
+
   /// Type of integration runtime.
-  final pulumi.Input<dynamic> type;
-
-  /// Creates a new [IntegrationRuntimeReference].
-  /// [parameters] Arguments for integration runtime.
-  /// [referenceName] Reference integration runtime name.
-  /// [type] Type of integration runtime.
-  const IntegrationRuntimeReference({
-    this.parameters,
-    required this.referenceName,
-    required this.type,
-  });
-
+  required final pulumi.Input<dynamic> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'parameters': ?parameters,
@@ -29,11 +21,17 @@ class IntegrationRuntimeReference {
     };
   }
 
-  factory IntegrationRuntimeReference.fromMap(Map<String, dynamic> map) {
-    return IntegrationRuntimeReference(
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      referenceName: pulumi.Input.fromValue(map['referenceName'] as String),
-      type: pulumi.Input.fromValue(map['type']),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => value,
+      ),
+      referenceName: pulumi.decodeInput(
+        map['referenceName'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], (value) => value),
     );
   }
 }

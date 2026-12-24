@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NetworkForwardAddressPci {
+class const NetworkForwardAddressPci({
   /// Specifies the bus number for the PCI forwarding address.
-  final pulumi.Input<double?>? bus;
+  final pulumi.Input<double?>? bus,
+
   /// Sets the domain ID for the PCI forwarding address.
-  final pulumi.Input<double?>? domain;
+  final pulumi.Input<double?>? domain,
+
   /// Defines the function number for the PCI forwarding address.
-  final pulumi.Input<double?>? function;
+  final pulumi.Input<double?>? function,
+
   /// Specifies the slot number for the PCI forwarding address.
-  final pulumi.Input<double?>? slot;
-
-  /// Creates a new [NetworkForwardAddressPci].
-  /// [bus] Specifies the bus number for the PCI forwarding address.
-  /// [domain] Sets the domain ID for the PCI forwarding address.
-  /// [function] Defines the function number for the PCI forwarding address.
-  /// [slot] Specifies the slot number for the PCI forwarding address.
-  const NetworkForwardAddressPci({
-    this.bus,
-    this.domain,
-    this.function,
-    this.slot,
-  });
-
+  final pulumi.Input<double?>? slot,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bus': ?bus,
@@ -33,12 +24,15 @@ class NetworkForwardAddressPci {
     };
   }
 
-  factory NetworkForwardAddressPci.fromMap(Map<String, dynamic> map) {
-    return NetworkForwardAddressPci(
-      bus: (() { final guardedValue = map['bus']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      function: (() { final guardedValue = map['function']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      slot: (() { final guardedValue = map['slot']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bus: pulumi.decodeOptionalInput(map['bus'], pulumi.decodeNumber),
+      domain: pulumi.decodeOptionalInput(map['domain'], pulumi.decodeNumber),
+      function: pulumi.decodeOptionalInput(
+        map['function'],
+        pulumi.decodeNumber,
+      ),
+      slot: pulumi.decodeOptionalInput(map['slot'], pulumi.decodeNumber),
     );
   }
 }

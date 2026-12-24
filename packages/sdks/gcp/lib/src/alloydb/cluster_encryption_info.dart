@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterEncryptionInfo {
+class const ClusterEncryptionInfo({
   /// (Output)
   /// Output only. Type of encryption.
-  final pulumi.Input<String?>? encryptionType;
+  final pulumi.Input<String?>? encryptionType,
+
   /// (Output)
   /// Output only. Cloud KMS key versions that are being used to protect the database or the backup.
-  final pulumi.Input<List<String>?>? kmsKeyVersions;
-
-  /// Creates a new [ClusterEncryptionInfo].
-  /// [encryptionType] (Output)
-  /// [kmsKeyVersions] (Output)
-  const ClusterEncryptionInfo({
-    this.encryptionType,
-    this.kmsKeyVersions,
-  });
-
+  final pulumi.Input<List<String>?>? kmsKeyVersions,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'encryptionType': ?encryptionType,
@@ -25,10 +18,16 @@ class ClusterEncryptionInfo {
     };
   }
 
-  factory ClusterEncryptionInfo.fromMap(Map<String, dynamic> map) {
-    return ClusterEncryptionInfo(
-      encryptionType: (() { final guardedValue = map['encryptionType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kmsKeyVersions: (() { final guardedValue = map['kmsKeyVersions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      encryptionType: pulumi.decodeOptionalInput(
+        map['encryptionType'],
+        pulumi.decodeString,
+      ),
+      kmsKeyVersions: pulumi.decodeOptionalInput(
+        map['kmsKeyVersions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

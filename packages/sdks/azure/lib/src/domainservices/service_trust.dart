@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'service_trust_args.dart';
 import 'service_trust_state.dart';
 
@@ -211,12 +212,16 @@ import 'service_trust_state.dart';
 class ServiceTrust extends pulumi.CustomResource {
   /// The ID of the Active Directory Domain Service. Changing this forces a new Active Directory Domain Service Trust to be created.
   late final pulumi.Output<String> domainServiceId;
+
   /// The name which should be used for this Active Directory Domain Service Trust. Changing this forces a new Active Directory Domain Service Trust to be created.
   late final pulumi.Output<String> name;
+
   /// The password of the inbound trust set in the on-premise Active Directory Domain Service.
   late final pulumi.Output<String> password;
+
   /// Specifies a list of DNS IPs that are used to resolve the on-premise Active Directory Domain Service.
   late final pulumi.Output<List<String>> trustedDomainDnsIps;
+
   /// The FQDN of the on-premise Active Directory Domain Service.
   late final pulumi.Output<String> trustedDomainFqdn;
 
@@ -229,16 +234,22 @@ class ServiceTrust extends pulumi.CustomResource {
     ServiceTrustArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:domainservices/serviceTrust:ServiceTrust',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
+         'azure:domainservices/serviceTrust:ServiceTrust',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
     domainServiceId = registerOutput<String>('domainServiceId');
     this.name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
-    trustedDomainDnsIps = registerOutput<List<String>>('trustedDomainDnsIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    trustedDomainDnsIps = registerOutput<List<String>>(
+      'trustedDomainDnsIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     trustedDomainFqdn = registerOutput<String>('trustedDomainFqdn');
   }
 
@@ -261,15 +272,21 @@ class ServiceTrust extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:domainservices/serviceTrust:ServiceTrust',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:domainservices/serviceTrust:ServiceTrust',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     domainServiceId = registerOutput<String>('domainServiceId');
     this.name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
-    trustedDomainDnsIps = registerOutput<List<String>>('trustedDomainDnsIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    trustedDomainDnsIps = registerOutput<List<String>>(
+      'trustedDomainDnsIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     trustedDomainFqdn = registerOutput<String>('trustedDomainFqdn');
   }
 
@@ -280,13 +297,19 @@ class ServiceTrust extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
     domainServiceId = registerOutput<String>('domainServiceId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     password = registerOutput<String>('password', isSecret: true);
-    trustedDomainDnsIps = registerOutput<List<String>>('trustedDomainDnsIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    trustedDomainDnsIps = registerOutput<List<String>>(
+      'trustedDomainDnsIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     trustedDomainFqdn = registerOutput<String>('trustedDomainFqdn');
   }
 }

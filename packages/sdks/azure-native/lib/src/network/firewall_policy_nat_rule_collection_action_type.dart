@@ -1,19 +1,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of action.
-enum FirewallPolicyNatRuleCollectionActionType implements pulumi.PulumiEnum<String> {
+enum FirewallPolicyNatRuleCollectionActionType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueDNAT("DNAT");
 
-  const FirewallPolicyNatRuleCollectionActionType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static FirewallPolicyNatRuleCollectionActionType fromValue(String value) {
-    for (final item in FirewallPolicyNatRuleCollectionActionType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown FirewallPolicyNatRuleCollectionActionType value: $value');
-  }
+  static FirewallPolicyNatRuleCollectionActionType fromValue(String value) =>
+      switch (value) {
+        "DNAT" => .valueDNAT,
+        _ => throw ArgumentError(
+          'Unknown FirewallPolicyNatRuleCollectionActionType value: $value',
+        ),
+      };
 }

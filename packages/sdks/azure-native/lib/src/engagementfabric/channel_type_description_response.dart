@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// EngagementFabric channel description
-class ChannelTypeDescriptionResponse {
+class const ChannelTypeDescriptionResponse({
   /// Text description for the channel
-  final pulumi.Input<String?>? channelDescription;
+  final pulumi.Input<String?>? channelDescription,
+
   /// All the available functions for the channel
-  final pulumi.Input<List<String>?>? channelFunctions;
+  final pulumi.Input<List<String>?>? channelFunctions,
+
   /// Channel type
-  final pulumi.Input<String?>? channelType;
-
-  /// Creates a new [ChannelTypeDescriptionResponse].
-  /// [channelDescription] Text description for the channel
-  /// [channelFunctions] All the available functions for the channel
-  /// [channelType] Channel type
-  const ChannelTypeDescriptionResponse({
-    this.channelDescription,
-    this.channelFunctions,
-    this.channelType,
-  });
-
+  final pulumi.Input<String?>? channelType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'channelDescription': ?channelDescription,
@@ -29,11 +21,20 @@ class ChannelTypeDescriptionResponse {
     };
   }
 
-  factory ChannelTypeDescriptionResponse.fromMap(Map<String, dynamic> map) {
-    return ChannelTypeDescriptionResponse(
-      channelDescription: (() { final guardedValue = map['channelDescription']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      channelFunctions: (() { final guardedValue = map['channelFunctions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      channelType: (() { final guardedValue = map['channelType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelDescription: pulumi.decodeOptionalInput(
+        map['channelDescription'],
+        pulumi.decodeString,
+      ),
+      channelFunctions: pulumi.decodeOptionalInput(
+        map['channelFunctions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      channelType: pulumi.decodeOptionalInput(
+        map['channelType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

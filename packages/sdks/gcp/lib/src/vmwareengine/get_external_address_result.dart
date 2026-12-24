@@ -1,47 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getExternalAddress.
-class GetExternalAddressResult {
-  final String? createTime;
-  final String? deletionPolicy;
-  final String? description;
-  final String? externalIp;
+class const GetExternalAddressResult({
+  final String? createTime,
+  final String? deletionPolicy,
+  final String? description,
+  final String? externalIp,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? internalIp;
-  final String? name;
-  final String? parent;
-  final String? state;
-  final String? uid;
-  final String? updateTime;
-
-  /// Creates a new [GetExternalAddressResult].
-  /// [createTime] Optional.
-  /// [deletionPolicy] Optional.
-  /// [description] Optional.
-  /// [externalIp] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [internalIp] Optional.
-  /// [name] Optional.
-  /// [parent] Optional.
-  /// [state] Optional.
-  /// [uid] Optional.
-  /// [updateTime] Optional.
-  const GetExternalAddressResult({
-    this.createTime,
-    this.deletionPolicy,
-    this.description,
-    this.externalIp,
-    this.id,
-    this.internalIp,
-    this.name,
-    this.parent,
-    this.state,
-    this.uid,
-    this.updateTime,
-  });
-
+  final String? id,
+  final String? internalIp,
+  final String? name,
+  final String? parent,
+  final String? state,
+  final String? uid,
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createTime': ?createTime,
@@ -58,19 +34,25 @@ class GetExternalAddressResult {
     };
   }
 
-  factory GetExternalAddressResult.fromMap(Map<String, dynamic> map) {
-    return GetExternalAddressResult(
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      externalIp: (() { final guardedValue = map['externalIp']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      internalIp: (() { final guardedValue = map['internalIp']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      parent: (() { final guardedValue = map['parent']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      uid: (() { final guardedValue = map['uid']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      deletionPolicy: pulumi.decodeOptional(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      externalIp: pulumi.decodeOptional(map['externalIp'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      internalIp: pulumi.decodeOptional(map['internalIp'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      parent: pulumi.decodeOptional(map['parent'], pulumi.decodeString),
+      state: pulumi.decodeOptional(map['state'], pulumi.decodeString),
+      uid: pulumi.decodeOptional(map['uid'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

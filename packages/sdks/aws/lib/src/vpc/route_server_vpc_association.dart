@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'route_server_vpc_association_args.dart';
 import 'route_server_vpc_association_state.dart';
 import 'route_server_vpc_association_timeouts.dart';
@@ -130,9 +131,11 @@ import 'route_server_vpc_association_timeouts.dart';
 class RouteServerVpcAssociation extends pulumi.CustomResource {
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Unique identifier for the route server to be associated.
   late final pulumi.Output<String> routeServerId;
   late final pulumi.Output<RouteServerVpcAssociationTimeouts?> timeouts;
+
   /// ID of the VPC to associate with the route server.
   ///
   /// The following arguments are optional:
@@ -147,14 +150,20 @@ class RouteServerVpcAssociation extends pulumi.CustomResource {
     RouteServerVpcAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpc/routeServerVpcAssociation:RouteServerVpcAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:vpc/routeServerVpcAssociation:RouteServerVpcAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     region = registerOutput<String>('region');
     routeServerId = registerOutput<String>('routeServerId');
-    timeouts = registerOutput<RouteServerVpcAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteServerVpcAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<RouteServerVpcAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RouteServerVpcAssociationTimeouts.fromMap,
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -177,14 +186,20 @@ class RouteServerVpcAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:vpc/routeServerVpcAssociation:RouteServerVpcAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:vpc/routeServerVpcAssociation:RouteServerVpcAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     region = registerOutput<String>('region');
     routeServerId = registerOutput<String>('routeServerId');
-    timeouts = registerOutput<RouteServerVpcAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteServerVpcAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<RouteServerVpcAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RouteServerVpcAssociationTimeouts.fromMap,
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -199,7 +214,13 @@ class RouteServerVpcAssociation extends pulumi.CustomResource {
       ) {
     region = registerOutput<String>('region');
     routeServerId = registerOutput<String>('routeServerId');
-    timeouts = registerOutput<RouteServerVpcAssociationTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteServerVpcAssociationTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<RouteServerVpcAssociationTimeouts?>(
+      'timeouts',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RouteServerVpcAssociationTimeouts.fromMap,
+      ),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 }

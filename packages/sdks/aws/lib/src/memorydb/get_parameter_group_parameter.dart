@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetParameterGroupParameter {
+class const GetParameterGroupParameter({
   /// Name of the parameter group.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Value of the parameter.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetParameterGroupParameter].
-  /// [name] Name of the parameter group.
-  /// [value] Value of the parameter.
-  const GetParameterGroupParameter({
-    required this.name,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'value': value,
-    };
+    return <String, dynamic>{'name': name, 'value': value};
   }
 
-  factory GetParameterGroupParameter.fromMap(Map<String, dynamic> map) {
-    return GetParameterGroupParameter(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

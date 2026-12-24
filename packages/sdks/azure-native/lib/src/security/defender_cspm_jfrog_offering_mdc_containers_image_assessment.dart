@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The Microsoft Defender Container image assessment configuration
-class DefenderCspmJFrogOfferingMdcContainersImageAssessment {
+class const DefenderCspmJFrogOfferingMdcContainersImageAssessment({
   /// Is Microsoft Defender container image assessment enabled
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [DefenderCspmJFrogOfferingMdcContainersImageAssessment].
-  /// [enabled] Is Microsoft Defender container image assessment enabled
-  const DefenderCspmJFrogOfferingMdcContainersImageAssessment({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory DefenderCspmJFrogOfferingMdcContainersImageAssessment.fromMap(Map<String, dynamic> map) {
-    return DefenderCspmJFrogOfferingMdcContainersImageAssessment(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

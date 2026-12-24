@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_security_gateway_application_iam_policy_args.dart';
 import 'get_security_gateway_application_iam_policy_result.dart';
 import 'get_security_gateway_args.dart';
@@ -128,11 +129,13 @@ pulumi.Output<GetSecurityGatewayResult> getSecurityGatewayOutput(
   GetSecurityGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:beyondcorp/getSecurityGateway:getSecurityGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:beyondcorp/getSecurityGateway:getSecurityGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityGatewayResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for securitygatewayapplication
@@ -255,7 +258,8 @@ pulumi.Output<GetSecurityGatewayResult> getSecurityGatewayOutput(
 /// ```
 /// [args] Arguments passed to this invoke. {@macro pulumi_beyondcorp_get_security_gateway_application_iam_policy_get_security_gateway_application_iam_policy_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSecurityGatewayApplicationIamPolicyResult> getSecurityGatewayApplicationIamPolicy(
+Future<GetSecurityGatewayApplicationIamPolicyResult>
+getSecurityGatewayApplicationIamPolicy(
   GetSecurityGatewayApplicationIamPolicyArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -268,15 +272,18 @@ Future<GetSecurityGatewayApplicationIamPolicyResult> getSecurityGatewayApplicati
   return GetSecurityGatewayApplicationIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetSecurityGatewayApplicationIamPolicyResult> getSecurityGatewayApplicationIamPolicyOutput(
+pulumi.Output<GetSecurityGatewayApplicationIamPolicyResult>
+getSecurityGatewayApplicationIamPolicyOutput(
   GetSecurityGatewayApplicationIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:beyondcorp/getSecurityGatewayApplicationIamPolicy:getSecurityGatewayApplicationIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityGatewayApplicationIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:beyondcorp/getSecurityGatewayApplicationIamPolicy:getSecurityGatewayApplicationIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityGatewayApplicationIamPolicyResult.fromMap);
 }
 
 /// Retrieves the current IAM policy data for securitygateway
@@ -412,13 +419,16 @@ Future<GetSecurityGatewayIamPolicyResult> getSecurityGatewayIamPolicy(
   return GetSecurityGatewayIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetSecurityGatewayIamPolicyResult> getSecurityGatewayIamPolicyOutput(
+pulumi.Output<GetSecurityGatewayIamPolicyResult>
+getSecurityGatewayIamPolicyOutput(
   GetSecurityGatewayIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'gcp:beyondcorp/getSecurityGatewayIamPolicy:getSecurityGatewayIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityGatewayIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'gcp:beyondcorp/getSecurityGatewayIamPolicy:getSecurityGatewayIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityGatewayIamPolicyResult.fromMap);
 }

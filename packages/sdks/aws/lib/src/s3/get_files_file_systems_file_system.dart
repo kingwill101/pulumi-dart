@@ -2,52 +2,37 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFilesFileSystemsFileSystem {
+class const GetFilesFileSystemsFileSystem({
   /// ARN of the file system.
-  final pulumi.Input<String> arn;
+  required final pulumi.Input<String> arn,
+
   /// S3 bucket ARN.
-  final pulumi.Input<String> bucket;
+  required final pulumi.Input<String> bucket,
+
   /// Creation time.
-  final pulumi.Input<String> creationTime;
+  required final pulumi.Input<String> creationTime,
+
   /// Identifier of the file system.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// KMS key ID for encryption.
-  final pulumi.Input<String> kmsKeyId;
+  required final pulumi.Input<String> kmsKeyId,
+
   /// File system name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// AWS account ID of the owner.
-  final pulumi.Input<String> ownerId;
+  required final pulumi.Input<String> ownerId,
+
   /// IAM role ARN for S3 access.
-  final pulumi.Input<String> roleArn;
+  required final pulumi.Input<String> roleArn,
+
   /// File system status.
-  final pulumi.Input<String> status;
+  required final pulumi.Input<String> status,
+
   /// Status message.
-  final pulumi.Input<String> statusMessage;
-
-  /// Creates a new [GetFilesFileSystemsFileSystem].
-  /// [arn] ARN of the file system.
-  /// [bucket] S3 bucket ARN.
-  /// [creationTime] Creation time.
-  /// [id] Identifier of the file system.
-  /// [kmsKeyId] KMS key ID for encryption.
-  /// [name] File system name.
-  /// [ownerId] AWS account ID of the owner.
-  /// [roleArn] IAM role ARN for S3 access.
-  /// [status] File system status.
-  /// [statusMessage] Status message.
-  const GetFilesFileSystemsFileSystem({
-    required this.arn,
-    required this.bucket,
-    required this.creationTime,
-    required this.id,
-    required this.kmsKeyId,
-    required this.name,
-    required this.ownerId,
-    required this.roleArn,
-    required this.status,
-    required this.statusMessage,
-  });
-
+  required final pulumi.Input<String> statusMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': arn,
@@ -63,18 +48,24 @@ class GetFilesFileSystemsFileSystem {
     };
   }
 
-  factory GetFilesFileSystemsFileSystem.fromMap(Map<String, dynamic> map) {
-    return GetFilesFileSystemsFileSystem(
-      arn: pulumi.Input.fromValue(map['arn'] as String),
-      bucket: pulumi.Input.fromValue(map['bucket'] as String),
-      creationTime: pulumi.Input.fromValue(map['creationTime'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      kmsKeyId: pulumi.Input.fromValue(map['kmsKeyId'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      ownerId: pulumi.Input.fromValue(map['ownerId'] as String),
-      roleArn: pulumi.Input.fromValue(map['roleArn'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
-      statusMessage: pulumi.Input.fromValue(map['statusMessage'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeInput(map['arn'], pulumi.decodeString),
+      bucket: pulumi.decodeInput(map['bucket'], pulumi.decodeString),
+      creationTime: pulumi.decodeInput(
+        map['creationTime'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      kmsKeyId: pulumi.decodeInput(map['kmsKeyId'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      ownerId: pulumi.decodeInput(map['ownerId'], pulumi.decodeString),
+      roleArn: pulumi.decodeInput(map['roleArn'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
+      statusMessage: pulumi.decodeInput(
+        map['statusMessage'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

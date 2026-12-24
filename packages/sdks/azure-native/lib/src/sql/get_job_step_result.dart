@@ -1,56 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_step_action_response.dart';
 import 'job_step_execution_options_response.dart';
 import 'job_step_output_response.dart';
 
 /// Result data returned by getJobStep.
-class GetJobStepResult {
+class const GetJobStepResult({
   /// The action payload of the job step.
-  final JobStepActionResponse? action;
+  final JobStepActionResponse? action,
+
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The resource ID of the job credential that will be used to connect to the targets.
-  final String? credential;
+  final String? credential,
+
   /// Execution options for the job step.
-  final JobStepExecutionOptionsResponse? executionOptions;
+  final JobStepExecutionOptionsResponse? executionOptions,
+
   /// Resource ID.
-  final String? id;
+  final String? id,
+
   /// Resource name.
-  final String? name;
+  final String? name,
+
   /// Output destination properties of the job step.
-  final JobStepOutputResponse? output;
+  final JobStepOutputResponse? output,
+
   /// The job step's index within the job. If not specified when creating the job step, it will be created as the last step. If not specified when updating the job step, the step id is not modified.
-  final int? stepId;
+  final int? stepId,
+
   /// The resource ID of the target group that the job step will be executed on.
-  final String? targetGroup;
+  final String? targetGroup,
+
   /// Resource type.
-  final String? type;
-
-  /// Creates a new [GetJobStepResult].
-  /// [action] The action payload of the job step.
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [credential] The resource ID of the job credential that will be used to connect to the targets.
-  /// [executionOptions] Execution options for the job step.
-  /// [id] Resource ID.
-  /// [name] Resource name.
-  /// [output] Output destination properties of the job step.
-  /// [stepId] The job step's index within the job. If not specified when creating the job step, it will be created as the last step. If not specified when updating the job step, the step id is not modified.
-  /// [targetGroup] The resource ID of the target group that the job step will be executed on.
-  /// [type] Resource type.
-  const GetJobStepResult({
-    this.action,
-    this.azureApiVersion,
-    this.credential,
-    this.executionOptions,
-    this.id,
-    this.name,
-    this.output,
-    this.stepId,
-    this.targetGroup,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': ?action?.toMap(),
@@ -66,18 +53,33 @@ class GetJobStepResult {
     };
   }
 
-  factory GetJobStepResult.fromMap(Map<String, dynamic> map) {
-    return GetJobStepResult(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return JobStepActionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      credential: (() { final guardedValue = map['credential']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      executionOptions: (() { final guardedValue = map['executionOptions']; if (guardedValue == null) return null; return JobStepExecutionOptionsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      output: (() { final guardedValue = map['output']; if (guardedValue == null) return null; return JobStepOutputResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      stepId: (() { final guardedValue = map['stepId']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      targetGroup: (() { final guardedValue = map['targetGroup']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeNullableObject(
+        map['action'],
+        JobStepActionResponse.fromMap,
+      ),
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      credential: pulumi.decodeOptional(map['credential'], pulumi.decodeString),
+      executionOptions: pulumi.decodeNullableObject(
+        map['executionOptions'],
+        JobStepExecutionOptionsResponse.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      output: pulumi.decodeNullableObject(
+        map['output'],
+        JobStepOutputResponse.fromMap,
+      ),
+      stepId: pulumi.decodeOptional(map['stepId'], pulumi.decodeInt),
+      targetGroup: pulumi.decodeOptional(
+        map['targetGroup'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

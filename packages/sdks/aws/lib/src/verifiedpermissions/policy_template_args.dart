@@ -6,30 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for PolicyTemplate.
 /// {@endtemplate}
 /// {@macro pulumi_verifiedpermissions_policy_template_policy_template_args_doc}
-class PolicyTemplateArgs {
+class const PolicyTemplateArgs({
   /// Provides a description for the policy template.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// ID of the Policy Store.
-  final pulumi.Input<String> policyStoreId;
+  required final pulumi.Input<String> policyStoreId,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Content of the statement, written in Cedar policy language.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> statement;
-
-  /// Creates a new [PolicyTemplateArgs].
-  /// [description] Provides a description for the policy template.
-  /// [policyStoreId] ID of the Policy Store.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [statement] Content of the statement, written in Cedar policy language.
-  const PolicyTemplateArgs({
-    this.description,
-    required this.policyStoreId,
-    this.region,
-    required this.statement,
-  });
-
+  required final pulumi.Input<String> statement,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -39,12 +30,18 @@ class PolicyTemplateArgs {
     };
   }
 
-  factory PolicyTemplateArgs.fromMap(Map<String, dynamic> map) {
-    return PolicyTemplateArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyStoreId: pulumi.Input.fromValue(map['policyStoreId'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      statement: pulumi.Input.fromValue(map['statement'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      policyStoreId: pulumi.decodeInput(
+        map['policyStoreId'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      statement: pulumi.decodeInput(map['statement'], pulumi.decodeString),
     );
   }
 }

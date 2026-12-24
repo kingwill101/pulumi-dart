@@ -1,49 +1,36 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getSfdcChannel.
-class GetSfdcChannelResult {
+class const GetSfdcChannelResult({
   /// The Channel topic defined by salesforce once an channel is opened
-  final String? channelTopic;
+  final String? channelTopic,
+
   /// Time when the channel is created
-  final String? createTime;
+  final String? createTime,
+
   /// Time when the channel was deleted. Empty if not deleted.
-  final String? deleteTime;
+  final String? deleteTime,
+
   /// The description for this channel
-  final String? description;
+  final String? description,
+
   /// Client level unique name/alias to easily reference a channel.
-  final String? displayName;
+  final String? displayName,
+
   /// Indicated if a channel has any active integrations referencing it. Set to false when the channel is created, and set to true if there is any integration published with the channel configured in it.
-  final bool? isActive;
+  final bool? isActive,
+
   /// Last sfdc messsage replay id for channel
-  final String? lastReplayId;
+  final String? lastReplayId,
+
   /// Resource name of the SFDC channel projects/{project}/locations/{location}/sfdcInstances/{sfdc_instance}/sfdcChannels/{sfdc_channel}.
-  final String? name;
+  final String? name,
+
   /// Time when the channel was last updated
-  final String? updateTime;
-
-  /// Creates a new [GetSfdcChannelResult].
-  /// [channelTopic] The Channel topic defined by salesforce once an channel is opened
-  /// [createTime] Time when the channel is created
-  /// [deleteTime] Time when the channel was deleted. Empty if not deleted.
-  /// [description] The description for this channel
-  /// [displayName] Client level unique name/alias to easily reference a channel.
-  /// [isActive] Indicated if a channel has any active integrations referencing it. Set to false when the channel is created, and set to true if there is any integration published with the channel configured in it.
-  /// [lastReplayId] Last sfdc messsage replay id for channel
-  /// [name] Resource name of the SFDC channel projects/{project}/locations/{location}/sfdcInstances/{sfdc_instance}/sfdcChannels/{sfdc_channel}.
-  /// [updateTime] Time when the channel was last updated
-  const GetSfdcChannelResult({
-    this.channelTopic,
-    this.createTime,
-    this.deleteTime,
-    this.description,
-    this.displayName,
-    this.isActive,
-    this.lastReplayId,
-    this.name,
-    this.updateTime,
-  });
-
+  final String? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'channelTopic': ?channelTopic,
@@ -58,17 +45,29 @@ class GetSfdcChannelResult {
     };
   }
 
-  factory GetSfdcChannelResult.fromMap(Map<String, dynamic> map) {
-    return GetSfdcChannelResult(
-      channelTopic: (() { final guardedValue = map['channelTopic']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      deleteTime: (() { final guardedValue = map['deleteTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      isActive: (() { final guardedValue = map['isActive']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      lastReplayId: (() { final guardedValue = map['lastReplayId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      channelTopic: pulumi.decodeOptional(
+        map['channelTopic'],
+        pulumi.decodeString,
+      ),
+      createTime: pulumi.decodeOptional(map['createTime'], pulumi.decodeString),
+      deleteTime: pulumi.decodeOptional(map['deleteTime'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      isActive: pulumi.decodeOptional(map['isActive'], pulumi.decodeBool),
+      lastReplayId: pulumi.decodeOptional(
+        map['lastReplayId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      updateTime: pulumi.decodeOptional(map['updateTime'], pulumi.decodeString),
     );
   }
 }

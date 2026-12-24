@@ -1,22 +1,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Minimum version of Ssl protocol to be supported on application gateway.
-enum ApplicationGatewaySslProtocol implements pulumi.PulumiEnum<String> {
+enum ApplicationGatewaySslProtocol(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueTLSv10("TLSv1_0"),
   valueTLSv11("TLSv1_1"),
   valueTLSv12("TLSv1_2"),
   valueTLSv13("TLSv1_3");
 
-  const ApplicationGatewaySslProtocol(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ApplicationGatewaySslProtocol fromValue(String value) {
-    for (final item in ApplicationGatewaySslProtocol.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ApplicationGatewaySslProtocol value: $value');
-  }
+  static ApplicationGatewaySslProtocol fromValue(String value) =>
+      switch (value) {
+        "TLSv1_0" => .valueTLSv10,
+        "TLSv1_1" => .valueTLSv11,
+        "TLSv1_2" => .valueTLSv12,
+        "TLSv1_3" => .valueTLSv13,
+        _ => throw ArgumentError(
+          'Unknown ApplicationGatewaySslProtocol value: $value',
+        ),
+      };
 }

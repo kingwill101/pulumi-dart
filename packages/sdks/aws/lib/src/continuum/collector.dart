@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'collector_args.dart';
 import 'collector_kubernetes_cluster_role.dart';
 import 'collector_state.dart';
@@ -247,21 +248,30 @@ import 'collector_timeouts.dart';
 class Collector extends pulumi.CustomResource {
   /// ARN of the collector.
   late final pulumi.Output<String> collectorArn;
+
   /// ID of the collector.
   late final pulumi.Output<String> collectorId;
+
   /// ARN of the AWS Config recorder that the collector provisioned.
   late final pulumi.Output<String> configRecorderArn;
+
   /// Time the collector was created.
   late final pulumi.Output<String> createdAt;
+
   /// IAM role configuration that Continuum uses to read Kubernetes cluster context. See `kubernetesClusterRole` below.
-  late final pulumi.Output<CollectorKubernetesClusterRole?> kubernetesClusterRole;
+  late final pulumi.Output<CollectorKubernetesClusterRole?>
+  kubernetesClusterRole;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Collector status: `ACTIVE` or `PENDING_DELETION`.
   late final pulumi.Output<String> status;
   late final pulumi.Output<CollectorTimeouts?> timeouts;
+
   /// Collector type. Valid values are `AWS_COLLECTOR`.
   late final pulumi.Output<String> type;
+
   /// Time the collector was last updated.
   late final pulumi.Output<String> updatedAt;
 
@@ -274,19 +284,29 @@ class Collector extends pulumi.CustomResource {
     CollectorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:continuum/collector:Collector',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:continuum/collector:Collector',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     collectorArn = registerOutput<String>('collectorArn');
     collectorId = registerOutput<String>('collectorId');
     configRecorderArn = registerOutput<String>('configRecorderArn');
     createdAt = registerOutput<String>('createdAt');
-    kubernetesClusterRole = registerOutput<CollectorKubernetesClusterRole?>('kubernetesClusterRole', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CollectorKubernetesClusterRole.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kubernetesClusterRole = registerOutput<CollectorKubernetesClusterRole?>(
+      'kubernetesClusterRole',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CollectorKubernetesClusterRole.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<CollectorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CollectorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<CollectorTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CollectorTimeouts.fromMap),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -310,19 +330,29 @@ class Collector extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:continuum/collector:Collector',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:continuum/collector:Collector',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     collectorArn = registerOutput<String>('collectorArn');
     collectorId = registerOutput<String>('collectorId');
     configRecorderArn = registerOutput<String>('configRecorderArn');
     createdAt = registerOutput<String>('createdAt');
-    kubernetesClusterRole = registerOutput<CollectorKubernetesClusterRole?>('kubernetesClusterRole', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CollectorKubernetesClusterRole.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kubernetesClusterRole = registerOutput<CollectorKubernetesClusterRole?>(
+      'kubernetesClusterRole',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CollectorKubernetesClusterRole.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<CollectorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CollectorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<CollectorTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CollectorTimeouts.fromMap),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
   }
@@ -340,10 +370,20 @@ class Collector extends pulumi.CustomResource {
     collectorId = registerOutput<String>('collectorId');
     configRecorderArn = registerOutput<String>('configRecorderArn');
     createdAt = registerOutput<String>('createdAt');
-    kubernetesClusterRole = registerOutput<CollectorKubernetesClusterRole?>('kubernetesClusterRole', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CollectorKubernetesClusterRole.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kubernetesClusterRole = registerOutput<CollectorKubernetesClusterRole?>(
+      'kubernetesClusterRole',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        CollectorKubernetesClusterRole.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
     status = registerOutput<String>('status');
-    timeouts = registerOutput<CollectorTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CollectorTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    timeouts = registerOutput<CollectorTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, CollectorTimeouts.fromMap),
+    );
     type = registerOutput<String>('type');
     updatedAt = registerOutput<String>('updatedAt');
   }

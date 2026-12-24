@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Recurrence Interval
-enum RecurrenceInterval implements pulumi.PulumiEnum<String> {
+enum RecurrenceInterval(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueHour("Hour"),
   valueDay("Day");
 
-  const RecurrenceInterval(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RecurrenceInterval fromValue(String value) {
-    for (final item in RecurrenceInterval.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RecurrenceInterval value: $value');
-  }
+  static RecurrenceInterval fromValue(String value) => switch (value) {
+    "Hour" => .valueHour,
+    "Day" => .valueDay,
+    _ => throw ArgumentError('Unknown RecurrenceInterval value: $value'),
+  };
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AlarmMuteRuleMuteTargets {
+class const AlarmMuteRuleMuteTargets({
   /// List of alarm names to mute.
-  final pulumi.Input<List<String>> alarmNames;
-
-  /// Creates a new [AlarmMuteRuleMuteTargets].
-  /// [alarmNames] List of alarm names to mute.
-  const AlarmMuteRuleMuteTargets({
-    required this.alarmNames,
-  });
-
+  required final pulumi.Input<List<String>> alarmNames,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'alarmNames': alarmNames,
-    };
+    return <String, dynamic>{'alarmNames': alarmNames};
   }
 
-  factory AlarmMuteRuleMuteTargets.fromMap(Map<String, dynamic> map) {
-    return AlarmMuteRuleMuteTargets(
-      alarmNames: pulumi.Input.fromValue((map['alarmNames'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alarmNames: pulumi.decodeInput(
+        map['alarmNames'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

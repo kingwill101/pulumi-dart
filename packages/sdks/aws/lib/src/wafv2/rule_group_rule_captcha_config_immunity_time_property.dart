@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RuleGroupRuleCaptchaConfigImmunityTimeProperty {
+class const RuleGroupRuleCaptchaConfigImmunityTimeProperty({
   /// Amount of time, in seconds, that a CAPTCHA or challenge timestamp is considered valid by AWS WAF. The default setting is 300.
-  final pulumi.Input<int?>? immunityTime;
-
-  /// Creates a new [RuleGroupRuleCaptchaConfigImmunityTimeProperty].
-  /// [immunityTime] Amount of time, in seconds, that a CAPTCHA or challenge timestamp is considered valid by AWS WAF. The default setting is 300.
-  const RuleGroupRuleCaptchaConfigImmunityTimeProperty({
-    this.immunityTime,
-  });
-
+  final pulumi.Input<int?>? immunityTime,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'immunityTime': ?immunityTime,
-    };
+    return <String, dynamic>{'immunityTime': ?immunityTime};
   }
 
-  factory RuleGroupRuleCaptchaConfigImmunityTimeProperty.fromMap(Map<String, dynamic> map) {
-    return RuleGroupRuleCaptchaConfigImmunityTimeProperty(
-      immunityTime: (() { final guardedValue = map['immunityTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      immunityTime: pulumi.decodeOptionalInput(
+        map['immunityTime'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zone_lockdown_args.dart';
 import 'zone_lockdown_configuration.dart';
 import 'zone_lockdown_state.dart';
@@ -191,18 +192,25 @@ import 'zone_lockdown_state.dart';
 class ZoneLockdown extends pulumi.CustomResource {
   /// A list of IP addresses or CIDR ranges that will be allowed to access the URLs specified in the Zone Lockdown rule. You can include any number of `ip` or `ipRange` configurations.
   late final pulumi.Output<List<ZoneLockdownConfiguration>> configurations;
+
   /// The timestamp of when the rule was created.
   late final pulumi.Output<String> createdOn;
+
   /// An informative summary of the rule. This value is sanitized and any tags will be removed.
   late final pulumi.Output<String?> description;
+
   /// The timestamp of when the rule was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// When true, indicates that the rule is currently paused.
   late final pulumi.Output<bool> paused;
+
   /// The priority of the rule to control the processing order. A lower number indicates higher priority. If not provided, any rules with a configured priority will be processed before rules without a priority.
   late final pulumi.Output<double?> priority;
+
   /// The URLs to include in the current WAF override. You can use wildcards. Each entered URL will be escaped before use, which means you can only use simple wildcard patterns.
   late final pulumi.Output<List<String>> urls;
+
   /// Defines an identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -215,18 +223,31 @@ class ZoneLockdown extends pulumi.CustomResource {
     ZoneLockdownArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zoneLockdown:ZoneLockdown',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    configurations = registerOutput<List<ZoneLockdownConfiguration>>('configurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneLockdownConfiguration>(guardedValue, (value) => ZoneLockdownConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/zoneLockdown:ZoneLockdown',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    configurations = registerOutput<List<ZoneLockdownConfiguration>>(
+      'configurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZoneLockdownConfiguration.fromMap),
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
     modifiedOn = registerOutput<String>('modifiedOn');
     paused = registerOutput<bool>('paused');
     priority = registerOutput<double?>('priority');
-    urls = registerOutput<List<String>>('urls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    urls = registerOutput<List<String>>(
+      'urls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -249,18 +270,31 @@ class ZoneLockdown extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zoneLockdown:ZoneLockdown',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    configurations = registerOutput<List<ZoneLockdownConfiguration>>('configurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneLockdownConfiguration>(guardedValue, (value) => ZoneLockdownConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/zoneLockdown:ZoneLockdown',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    configurations = registerOutput<List<ZoneLockdownConfiguration>>(
+      'configurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZoneLockdownConfiguration.fromMap),
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
     modifiedOn = registerOutput<String>('modifiedOn');
     paused = registerOutput<bool>('paused');
     priority = registerOutput<double?>('priority');
-    urls = registerOutput<List<String>>('urls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    urls = registerOutput<List<String>>(
+      'urls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 
@@ -273,13 +307,26 @@ class ZoneLockdown extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    configurations = registerOutput<List<ZoneLockdownConfiguration>>('configurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ZoneLockdownConfiguration>(guardedValue, (value) => ZoneLockdownConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    configurations = registerOutput<List<ZoneLockdownConfiguration>>(
+      'configurations',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ZoneLockdownConfiguration.fromMap),
+      ),
+    );
     createdOn = registerOutput<String>('createdOn');
     description = registerOutput<String?>('description');
     modifiedOn = registerOutput<String>('modifiedOn');
     paused = registerOutput<bool>('paused');
     priority = registerOutput<double?>('priority');
-    urls = registerOutput<List<String>>('urls', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    urls = registerOutput<List<String>>(
+      'urls',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     zoneId = registerOutput<String>('zoneId');
   }
 }

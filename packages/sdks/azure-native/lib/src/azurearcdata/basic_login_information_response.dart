@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Username and password for basic login authentication.
-class BasicLoginInformationResponse {
+class const BasicLoginInformationResponse({
   /// Login username.
-  final pulumi.Input<String?>? username;
-
-  /// Creates a new [BasicLoginInformationResponse].
-  /// [username] Login username.
-  const BasicLoginInformationResponse({
-    this.username,
-  });
-
+  final pulumi.Input<String?>? username,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'username': ?username,
-    };
+    return <String, dynamic>{'username': ?username};
   }
 
-  factory BasicLoginInformationResponse.fromMap(Map<String, dynamic> map) {
-    return BasicLoginInformationResponse(
-      username: (() { final guardedValue = map['username']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      username: pulumi.decodeOptionalInput(
+        map['username'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'function_java_script_udfargs.dart';
 import 'function_java_script_udfinput.dart';
 import 'function_java_script_udfoutput.dart';
@@ -289,14 +290,19 @@ import 'function_java_script_udfstate.dart';
 class FunctionJavaScriptUDF extends pulumi.CustomResource {
   /// One or more `input` blocks as defined below.
   late final pulumi.Output<List<FunctionJavaScriptUDFInput>> inputs;
+
   /// The name of the JavaScript UDF Function. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// An `output` blocks as defined below.
   late final pulumi.Output<FunctionJavaScriptUDFOutput> output;
+
   /// The name of the Resource Group where the Stream Analytics Job exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The JavaScript of this UDF Function.
   late final pulumi.Output<String> script;
+
   /// The name of the Stream Analytics Job where this Function should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> streamAnalyticsJobName;
 
@@ -309,14 +315,25 @@ class FunctionJavaScriptUDF extends pulumi.CustomResource {
     FunctionJavaScriptUDFArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/functionJavaScriptUDF:FunctionJavaScriptUDF',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    inputs = registerOutput<List<FunctionJavaScriptUDFInput>>('inputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FunctionJavaScriptUDFInput>(guardedValue, (value) => FunctionJavaScriptUDFInput.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:streamanalytics/functionJavaScriptUDF:FunctionJavaScriptUDF',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    inputs = registerOutput<List<FunctionJavaScriptUDFInput>>(
+      'inputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FunctionJavaScriptUDFInput.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    output = registerOutput<FunctionJavaScriptUDFOutput>('output', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionJavaScriptUDFOutput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    output = registerOutput<FunctionJavaScriptUDFOutput>(
+      'output',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionJavaScriptUDFOutput.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     script = registerOutput<String>('script');
     streamAnalyticsJobName = registerOutput<String>('streamAnalyticsJobName');
@@ -341,14 +358,25 @@ class FunctionJavaScriptUDF extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:streamanalytics/functionJavaScriptUDF:FunctionJavaScriptUDF',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    inputs = registerOutput<List<FunctionJavaScriptUDFInput>>('inputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FunctionJavaScriptUDFInput>(guardedValue, (value) => FunctionJavaScriptUDFInput.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure:streamanalytics/functionJavaScriptUDF:FunctionJavaScriptUDF',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    inputs = registerOutput<List<FunctionJavaScriptUDFInput>>(
+      'inputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FunctionJavaScriptUDFInput.fromMap),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    output = registerOutput<FunctionJavaScriptUDFOutput>('output', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionJavaScriptUDFOutput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    output = registerOutput<FunctionJavaScriptUDFOutput>(
+      'output',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionJavaScriptUDFOutput.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     script = registerOutput<String>('script');
     streamAnalyticsJobName = registerOutput<String>('streamAnalyticsJobName');
@@ -363,9 +391,20 @@ class FunctionJavaScriptUDF extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    inputs = registerOutput<List<FunctionJavaScriptUDFInput>>('inputs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FunctionJavaScriptUDFInput>(guardedValue, (value) => FunctionJavaScriptUDFInput.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
-    output = registerOutput<FunctionJavaScriptUDFOutput>('output', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FunctionJavaScriptUDFOutput.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    inputs = registerOutput<List<FunctionJavaScriptUDFInput>>(
+      'inputs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FunctionJavaScriptUDFInput.fromMap),
+      ),
+    );
+    name = registerOutput<String>('name');
+    output = registerOutput<FunctionJavaScriptUDFOutput>(
+      'output',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FunctionJavaScriptUDFOutput.fromMap),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
     script = registerOutput<String>('script');
     streamAnalyticsJobName = registerOutput<String>('streamAnalyticsJobName');

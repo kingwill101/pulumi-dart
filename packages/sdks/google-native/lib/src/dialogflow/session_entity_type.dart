@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'google_cloud_dialogflow_v2_entity_type_entity_response.dart';
 import 'session_entity_type_args.dart';
 
@@ -6,11 +7,16 @@ import 'session_entity_type_args.dart';
 /// Auto-naming is currently not supported for this resource.
 class SessionEntityType extends pulumi.CustomResource {
   /// The collection of entities associated with this session entity type.
-  late final pulumi.Output<List<GoogleCloudDialogflowV2EntityTypeEntityResponse>> entities;
+  late final pulumi.Output<
+    List<GoogleCloudDialogflowV2EntityTypeEntityResponse>
+  >
+  entities;
+
   /// Indicates whether the additional data should override or supplement the custom entity type definition.
   late final pulumi.Output<String> entityOverrideMode;
   late final pulumi.Output<String> environmentId;
   late final pulumi.Output<String> location;
+
   /// The unique identifier of this session entity type. Format: `projects//agent/sessions//entityTypes/`, or `projects//agent/environments//users//sessions//entityTypes/`. If `Environment ID` is not specified, we assume default 'draft' environment. If `User ID` is not specified, we assume default '-' user. `` must be the display name of an existing entity type in the same agent that will be overridden or supplemented.
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> project;
@@ -26,12 +32,31 @@ class SessionEntityType extends pulumi.CustomResource {
     SessionEntityTypeArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:dialogflow/v2:SessionEntityType',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['environmentId', 'location', 'project', 'sessionId', 'userId']).merge(options),
-        ) {
-    entities = registerOutput<List<GoogleCloudDialogflowV2EntityTypeEntityResponse>>('entities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudDialogflowV2EntityTypeEntityResponse>(guardedValue, (value) => GoogleCloudDialogflowV2EntityTypeEntityResponse.fromMap((value as Map).cast<String, dynamic>())); });
+         'google-native:dialogflow/v2:SessionEntityType',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: [
+             'environmentId',
+             'location',
+             'project',
+             'sessionId',
+             'userId',
+           ],
+         ).merge(options),
+       ) {
+    entities =
+        registerOutput<List<GoogleCloudDialogflowV2EntityTypeEntityResponse>>(
+          'entities',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GoogleCloudDialogflowV2EntityTypeEntityResponse.fromMap,
+            ),
+          ),
+        );
     entityOverrideMode = registerOutput<String>('entityOverrideMode');
     environmentId = registerOutput<String>('environmentId');
     location = registerOutput<String>('location');
@@ -50,11 +75,21 @@ class SessionEntityType extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    entities = registerOutput<List<GoogleCloudDialogflowV2EntityTypeEntityResponse>>('entities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GoogleCloudDialogflowV2EntityTypeEntityResponse>(guardedValue, (value) => GoogleCloudDialogflowV2EntityTypeEntityResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    entities =
+        registerOutput<List<GoogleCloudDialogflowV2EntityTypeEntityResponse>>(
+          'entities',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              GoogleCloudDialogflowV2EntityTypeEntityResponse.fromMap,
+            ),
+          ),
+        );
     entityOverrideMode = registerOutput<String>('entityOverrideMode');
     environmentId = registerOutput<String>('environmentId');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     sessionId = registerOutput<String>('sessionId');
     userId = registerOutput<String>('userId');

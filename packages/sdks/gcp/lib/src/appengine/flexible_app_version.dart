@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'flexible_app_version_api_config.dart';
 import 'flexible_app_version_args.dart';
 import 'flexible_app_version_automatic_scaling.dart';
@@ -921,16 +922,22 @@ class FlexibleAppVersion extends pulumi.CustomResource {
   /// Serving configuration for Google Cloud Endpoints.
   /// Structure is documented below.
   late final pulumi.Output<FlexibleAppVersionApiConfig?> apiConfig;
+
   /// Automatic scaling is based on request rate, response latencies, and other application metrics.
   /// Structure is documented below.
-  late final pulumi.Output<FlexibleAppVersionAutomaticScaling?> automaticScaling;
+  late final pulumi.Output<FlexibleAppVersionAutomaticScaling?>
+  automaticScaling;
+
   /// Metadata settings that are supplied to this version to enable beta runtime features.
   late final pulumi.Output<Map<String, String>?> betaSettings;
+
   /// Duration that static files should be cached by web proxies and browsers.
   /// Only applicable if the corresponding StaticFilesHandler does not specify its own expiration time.
   late final pulumi.Output<String?> defaultExpiration;
+
   /// If set to `true`, the service will be deleted if it is the last version.
   late final pulumi.Output<bool?> deleteServiceOnDestroy;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -938,81 +945,110 @@ class FlexibleAppVersion extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Code and application artifacts that make up this version.
   /// Structure is documented below.
   late final pulumi.Output<FlexibleAppVersionDeployment?> deployment;
+
   /// Code and application artifacts that make up this version.
   /// Structure is documented below.
-  late final pulumi.Output<FlexibleAppVersionEndpointsApiService?> endpointsApiService;
+  late final pulumi.Output<FlexibleAppVersionEndpointsApiService?>
+  endpointsApiService;
+
   /// The entrypoint for the application.
   /// Structure is documented below.
   late final pulumi.Output<FlexibleAppVersionEntrypoint?> entrypoint;
+
   /// Environment variables available to the application.  As these are not returned in the API request, the provider will not detect any changes made outside of the config.
   late final pulumi.Output<Map<String, String>?> envVariables;
+
   /// Runtime settings for App Engine flexible environment.
   /// Structure is documented below.
-  late final pulumi.Output<FlexibleAppVersionFlexibleRuntimeSettings?> flexibleRuntimeSettings;
+  late final pulumi.Output<FlexibleAppVersionFlexibleRuntimeSettings?>
+  flexibleRuntimeSettings;
+
   /// An ordered list of URL-matching patterns that should be applied to incoming requests.
   /// The first matching URL handles the request and other request handlers are not attempted.
   /// Structure is documented below.
   late final pulumi.Output<List<FlexibleAppVersionHandler>> handlers;
+
   /// A list of the types of messages that this application is able to receive.
   /// Each value may be one of: `INBOUND_SERVICE_MAIL`, `INBOUND_SERVICE_MAIL_BOUNCE`, `INBOUND_SERVICE_XMPP_ERROR`, `INBOUND_SERVICE_XMPP_MESSAGE`, `INBOUND_SERVICE_XMPP_SUBSCRIBE`, `INBOUND_SERVICE_XMPP_PRESENCE`, `INBOUND_SERVICE_CHANNEL_PRESENCE`, `INBOUND_SERVICE_WARMUP`.
   late final pulumi.Output<List<String>?> inboundServices;
+
   /// Instance class that is used to run this version. Valid values are
   /// AutomaticScaling: F1, F2, F4, F4_1G
   /// ManualScaling: B1, B2, B4, B8, B4_1G
   /// Defaults to F1 for AutomaticScaling and B1 for ManualScaling.
   late final pulumi.Output<String?> instanceClass;
+
   /// Health checking configuration for VM instances. Unhealthy instances are killed and replaced with new instances.
   /// Structure is documented below.
   late final pulumi.Output<FlexibleAppVersionLivenessCheck> livenessCheck;
+
   /// A service with manual scaling runs continuously, allowing you to perform complex initialization and rely on the state of its memory over time.
   /// Structure is documented below.
   late final pulumi.Output<FlexibleAppVersionManualScaling?> manualScaling;
+
   /// Full path to the Version resource in the API. Example, "v1".
   late final pulumi.Output<String> name;
+
   /// Extra network settings
   /// Structure is documented below.
   late final pulumi.Output<FlexibleAppVersionNetwork?> network;
+
   /// Files that match this pattern will not be built into this version. Only applicable for Go runtimes.
   late final pulumi.Output<String?> nobuildFilesRegex;
+
   /// If set to `true`, the application version will not be deleted.
   late final pulumi.Output<bool?> noopOnDestroy;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Configures readiness health checking for instances. Unhealthy instances are not put into the backend traffic rotation.
   /// Structure is documented below.
   late final pulumi.Output<FlexibleAppVersionReadinessCheck> readinessCheck;
+
   /// Machine resources for a version.
   /// Structure is documented below.
   late final pulumi.Output<FlexibleAppVersionResources?> resources;
+
   /// Desired runtime. Example python27.
   late final pulumi.Output<String> runtime;
+
   /// The version of the API in the given runtime environment.
   /// Please see the app.yaml reference for valid values at `https://cloud.google.com/appengine/docs/standard/&lt;language&gt;/config/appref`\
   /// Substitute `&lt;language&gt;` with `python`, `java`, `php`, `ruby`, `go` or `nodejs`.
   late final pulumi.Output<String> runtimeApiVersion;
+
   /// The channel of the runtime to use. Only available for some runtimes.
   late final pulumi.Output<String?> runtimeChannel;
+
   /// The path or name of the app's main executable.
   late final pulumi.Output<String?> runtimeMainExecutablePath;
+
   /// AppEngine service resource. Can contain numbers, letters, and hyphens.
   late final pulumi.Output<String> service;
+
   /// The identity that the deployed version will run as. Admin API will use the App Engine Appspot service account as
   /// default if this field is neither provided in app.yaml file nor through CLI flag.
   late final pulumi.Output<String> serviceAccount;
+
   /// Current serving status of this version. Only the versions with a SERVING status create instances and can be billed.
   /// Default value is `SERVING`.
   /// Possible values are: `SERVING`, `STOPPED`.
   late final pulumi.Output<String?> servingStatus;
+
   /// Relative name of the version within the service. For example, `v1`. Version names can contain only lowercase letters, numbers, or hyphens.
   /// Reserved names,"default", "latest", and any name with the prefix "ah-".
   late final pulumi.Output<String?> versionId;
+
   /// Enables VPC connectivity for standard apps.
   /// Structure is documented below.
-  late final pulumi.Output<FlexibleAppVersionVpcAccessConnector?> vpcAccessConnector;
+  late final pulumi.Output<FlexibleAppVersionVpcAccessConnector?>
+  vpcAccessConnector;
 
   /// Creates a new [FlexibleAppVersion].
   /// [name] The Pulumi resource name.
@@ -1023,43 +1059,138 @@ class FlexibleAppVersion extends pulumi.CustomResource {
     FlexibleAppVersionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:appengine/flexibleAppVersion:FlexibleAppVersion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    apiConfig = registerOutput<FlexibleAppVersionApiConfig?>('apiConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionApiConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automaticScaling = registerOutput<FlexibleAppVersionAutomaticScaling?>('automaticScaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionAutomaticScaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    betaSettings = registerOutput<Map<String, String>?>('betaSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:appengine/flexibleAppVersion:FlexibleAppVersion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    apiConfig = registerOutput<FlexibleAppVersionApiConfig?>(
+      'apiConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlexibleAppVersionApiConfig.fromMap),
+    );
+    automaticScaling = registerOutput<FlexibleAppVersionAutomaticScaling?>(
+      'automaticScaling',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionAutomaticScaling.fromMap,
+      ),
+    );
+    betaSettings = registerOutput<Map<String, String>?>(
+      'betaSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     defaultExpiration = registerOutput<String?>('defaultExpiration');
     deleteServiceOnDestroy = registerOutput<bool?>('deleteServiceOnDestroy');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deployment = registerOutput<FlexibleAppVersionDeployment?>('deployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    endpointsApiService = registerOutput<FlexibleAppVersionEndpointsApiService?>('endpointsApiService', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionEndpointsApiService.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    entrypoint = registerOutput<FlexibleAppVersionEntrypoint?>('entrypoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionEntrypoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    envVariables = registerOutput<Map<String, String>?>('envVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    flexibleRuntimeSettings = registerOutput<FlexibleAppVersionFlexibleRuntimeSettings?>('flexibleRuntimeSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionFlexibleRuntimeSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    handlers = registerOutput<List<FlexibleAppVersionHandler>>('handlers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlexibleAppVersionHandler>(guardedValue, (value) => FlexibleAppVersionHandler.fromMap((value as Map).cast<String, dynamic>())); });
-    inboundServices = registerOutput<List<String>?>('inboundServices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    deployment = registerOutput<FlexibleAppVersionDeployment?>(
+      'deployment',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionDeployment.fromMap,
+      ),
+    );
+    endpointsApiService =
+        registerOutput<FlexibleAppVersionEndpointsApiService?>(
+          'endpointsApiService',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FlexibleAppVersionEndpointsApiService.fromMap,
+          ),
+        );
+    entrypoint = registerOutput<FlexibleAppVersionEntrypoint?>(
+      'entrypoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionEntrypoint.fromMap,
+      ),
+    );
+    envVariables = registerOutput<Map<String, String>?>(
+      'envVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    flexibleRuntimeSettings =
+        registerOutput<FlexibleAppVersionFlexibleRuntimeSettings?>(
+          'flexibleRuntimeSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FlexibleAppVersionFlexibleRuntimeSettings.fromMap,
+          ),
+        );
+    handlers = registerOutput<List<FlexibleAppVersionHandler>>(
+      'handlers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FlexibleAppVersionHandler.fromMap),
+      ),
+    );
+    inboundServices = registerOutput<List<String>?>(
+      'inboundServices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     instanceClass = registerOutput<String?>('instanceClass');
-    livenessCheck = registerOutput<FlexibleAppVersionLivenessCheck>('livenessCheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionLivenessCheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    manualScaling = registerOutput<FlexibleAppVersionManualScaling?>('manualScaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionManualScaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    livenessCheck = registerOutput<FlexibleAppVersionLivenessCheck>(
+      'livenessCheck',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionLivenessCheck.fromMap,
+      ),
+    );
+    manualScaling = registerOutput<FlexibleAppVersionManualScaling?>(
+      'manualScaling',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionManualScaling.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    network = registerOutput<FlexibleAppVersionNetwork?>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    network = registerOutput<FlexibleAppVersionNetwork?>(
+      'network',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlexibleAppVersionNetwork.fromMap),
+    );
     nobuildFilesRegex = registerOutput<String?>('nobuildFilesRegex');
     noopOnDestroy = registerOutput<bool?>('noopOnDestroy');
     project = registerOutput<String>('project');
-    readinessCheck = registerOutput<FlexibleAppVersionReadinessCheck>('readinessCheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionReadinessCheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resources = registerOutput<FlexibleAppVersionResources?>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionResources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    readinessCheck = registerOutput<FlexibleAppVersionReadinessCheck>(
+      'readinessCheck',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionReadinessCheck.fromMap,
+      ),
+    );
+    resources = registerOutput<FlexibleAppVersionResources?>(
+      'resources',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlexibleAppVersionResources.fromMap),
+    );
     runtime = registerOutput<String>('runtime');
     runtimeApiVersion = registerOutput<String>('runtimeApiVersion');
     runtimeChannel = registerOutput<String?>('runtimeChannel');
-    runtimeMainExecutablePath = registerOutput<String?>('runtimeMainExecutablePath');
+    runtimeMainExecutablePath = registerOutput<String?>(
+      'runtimeMainExecutablePath',
+    );
     service = registerOutput<String>('service');
     serviceAccount = registerOutput<String>('serviceAccount');
     servingStatus = registerOutput<String?>('servingStatus');
     versionId = registerOutput<String?>('versionId');
-    vpcAccessConnector = registerOutput<FlexibleAppVersionVpcAccessConnector?>('vpcAccessConnector', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionVpcAccessConnector.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcAccessConnector = registerOutput<FlexibleAppVersionVpcAccessConnector?>(
+      'vpcAccessConnector',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionVpcAccessConnector.fromMap,
+      ),
+    );
   }
 
   /// Gets an existing [FlexibleAppVersion] resource's state with the given [name] and [id].
@@ -1081,43 +1212,138 @@ class FlexibleAppVersion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:appengine/flexibleAppVersion:FlexibleAppVersion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    apiConfig = registerOutput<FlexibleAppVersionApiConfig?>('apiConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionApiConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automaticScaling = registerOutput<FlexibleAppVersionAutomaticScaling?>('automaticScaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionAutomaticScaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    betaSettings = registerOutput<Map<String, String>?>('betaSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+         'gcp:appengine/flexibleAppVersion:FlexibleAppVersion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    apiConfig = registerOutput<FlexibleAppVersionApiConfig?>(
+      'apiConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlexibleAppVersionApiConfig.fromMap),
+    );
+    automaticScaling = registerOutput<FlexibleAppVersionAutomaticScaling?>(
+      'automaticScaling',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionAutomaticScaling.fromMap,
+      ),
+    );
+    betaSettings = registerOutput<Map<String, String>?>(
+      'betaSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     defaultExpiration = registerOutput<String?>('defaultExpiration');
     deleteServiceOnDestroy = registerOutput<bool?>('deleteServiceOnDestroy');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deployment = registerOutput<FlexibleAppVersionDeployment?>('deployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    endpointsApiService = registerOutput<FlexibleAppVersionEndpointsApiService?>('endpointsApiService', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionEndpointsApiService.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    entrypoint = registerOutput<FlexibleAppVersionEntrypoint?>('entrypoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionEntrypoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    envVariables = registerOutput<Map<String, String>?>('envVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    flexibleRuntimeSettings = registerOutput<FlexibleAppVersionFlexibleRuntimeSettings?>('flexibleRuntimeSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionFlexibleRuntimeSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    handlers = registerOutput<List<FlexibleAppVersionHandler>>('handlers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlexibleAppVersionHandler>(guardedValue, (value) => FlexibleAppVersionHandler.fromMap((value as Map).cast<String, dynamic>())); });
-    inboundServices = registerOutput<List<String>?>('inboundServices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    deployment = registerOutput<FlexibleAppVersionDeployment?>(
+      'deployment',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionDeployment.fromMap,
+      ),
+    );
+    endpointsApiService =
+        registerOutput<FlexibleAppVersionEndpointsApiService?>(
+          'endpointsApiService',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FlexibleAppVersionEndpointsApiService.fromMap,
+          ),
+        );
+    entrypoint = registerOutput<FlexibleAppVersionEntrypoint?>(
+      'entrypoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionEntrypoint.fromMap,
+      ),
+    );
+    envVariables = registerOutput<Map<String, String>?>(
+      'envVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    flexibleRuntimeSettings =
+        registerOutput<FlexibleAppVersionFlexibleRuntimeSettings?>(
+          'flexibleRuntimeSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FlexibleAppVersionFlexibleRuntimeSettings.fromMap,
+          ),
+        );
+    handlers = registerOutput<List<FlexibleAppVersionHandler>>(
+      'handlers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FlexibleAppVersionHandler.fromMap),
+      ),
+    );
+    inboundServices = registerOutput<List<String>?>(
+      'inboundServices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     instanceClass = registerOutput<String?>('instanceClass');
-    livenessCheck = registerOutput<FlexibleAppVersionLivenessCheck>('livenessCheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionLivenessCheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    manualScaling = registerOutput<FlexibleAppVersionManualScaling?>('manualScaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionManualScaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    livenessCheck = registerOutput<FlexibleAppVersionLivenessCheck>(
+      'livenessCheck',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionLivenessCheck.fromMap,
+      ),
+    );
+    manualScaling = registerOutput<FlexibleAppVersionManualScaling?>(
+      'manualScaling',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionManualScaling.fromMap,
+      ),
+    );
     this.name = registerOutput<String>('name');
-    network = registerOutput<FlexibleAppVersionNetwork?>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    network = registerOutput<FlexibleAppVersionNetwork?>(
+      'network',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlexibleAppVersionNetwork.fromMap),
+    );
     nobuildFilesRegex = registerOutput<String?>('nobuildFilesRegex');
     noopOnDestroy = registerOutput<bool?>('noopOnDestroy');
     project = registerOutput<String>('project');
-    readinessCheck = registerOutput<FlexibleAppVersionReadinessCheck>('readinessCheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionReadinessCheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resources = registerOutput<FlexibleAppVersionResources?>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionResources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    readinessCheck = registerOutput<FlexibleAppVersionReadinessCheck>(
+      'readinessCheck',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionReadinessCheck.fromMap,
+      ),
+    );
+    resources = registerOutput<FlexibleAppVersionResources?>(
+      'resources',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlexibleAppVersionResources.fromMap),
+    );
     runtime = registerOutput<String>('runtime');
     runtimeApiVersion = registerOutput<String>('runtimeApiVersion');
     runtimeChannel = registerOutput<String?>('runtimeChannel');
-    runtimeMainExecutablePath = registerOutput<String?>('runtimeMainExecutablePath');
+    runtimeMainExecutablePath = registerOutput<String?>(
+      'runtimeMainExecutablePath',
+    );
     service = registerOutput<String>('service');
     serviceAccount = registerOutput<String>('serviceAccount');
     servingStatus = registerOutput<String?>('servingStatus');
     versionId = registerOutput<String?>('versionId');
-    vpcAccessConnector = registerOutput<FlexibleAppVersionVpcAccessConnector?>('vpcAccessConnector', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionVpcAccessConnector.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcAccessConnector = registerOutput<FlexibleAppVersionVpcAccessConnector?>(
+      'vpcAccessConnector',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionVpcAccessConnector.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [FlexibleAppVersion] resource.
@@ -1129,37 +1355,132 @@ class FlexibleAppVersion extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    apiConfig = registerOutput<FlexibleAppVersionApiConfig?>('apiConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionApiConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    automaticScaling = registerOutput<FlexibleAppVersionAutomaticScaling?>('automaticScaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionAutomaticScaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    betaSettings = registerOutput<Map<String, String>?>('betaSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    apiConfig = registerOutput<FlexibleAppVersionApiConfig?>(
+      'apiConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlexibleAppVersionApiConfig.fromMap),
+    );
+    automaticScaling = registerOutput<FlexibleAppVersionAutomaticScaling?>(
+      'automaticScaling',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionAutomaticScaling.fromMap,
+      ),
+    );
+    betaSettings = registerOutput<Map<String, String>?>(
+      'betaSettings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     defaultExpiration = registerOutput<String?>('defaultExpiration');
     deleteServiceOnDestroy = registerOutput<bool?>('deleteServiceOnDestroy');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    deployment = registerOutput<FlexibleAppVersionDeployment?>('deployment', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionDeployment.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    endpointsApiService = registerOutput<FlexibleAppVersionEndpointsApiService?>('endpointsApiService', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionEndpointsApiService.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    entrypoint = registerOutput<FlexibleAppVersionEntrypoint?>('entrypoint', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionEntrypoint.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    envVariables = registerOutput<Map<String, String>?>('envVariables', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    flexibleRuntimeSettings = registerOutput<FlexibleAppVersionFlexibleRuntimeSettings?>('flexibleRuntimeSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionFlexibleRuntimeSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    handlers = registerOutput<List<FlexibleAppVersionHandler>>('handlers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FlexibleAppVersionHandler>(guardedValue, (value) => FlexibleAppVersionHandler.fromMap((value as Map).cast<String, dynamic>())); });
-    inboundServices = registerOutput<List<String>?>('inboundServices', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    deployment = registerOutput<FlexibleAppVersionDeployment?>(
+      'deployment',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionDeployment.fromMap,
+      ),
+    );
+    endpointsApiService =
+        registerOutput<FlexibleAppVersionEndpointsApiService?>(
+          'endpointsApiService',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FlexibleAppVersionEndpointsApiService.fromMap,
+          ),
+        );
+    entrypoint = registerOutput<FlexibleAppVersionEntrypoint?>(
+      'entrypoint',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionEntrypoint.fromMap,
+      ),
+    );
+    envVariables = registerOutput<Map<String, String>?>(
+      'envVariables',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    flexibleRuntimeSettings =
+        registerOutput<FlexibleAppVersionFlexibleRuntimeSettings?>(
+          'flexibleRuntimeSettings',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            FlexibleAppVersionFlexibleRuntimeSettings.fromMap,
+          ),
+        );
+    handlers = registerOutput<List<FlexibleAppVersionHandler>>(
+      'handlers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FlexibleAppVersionHandler.fromMap),
+      ),
+    );
+    inboundServices = registerOutput<List<String>?>(
+      'inboundServices',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     instanceClass = registerOutput<String?>('instanceClass');
-    livenessCheck = registerOutput<FlexibleAppVersionLivenessCheck>('livenessCheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionLivenessCheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    manualScaling = registerOutput<FlexibleAppVersionManualScaling?>('manualScaling', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionManualScaling.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    network = registerOutput<FlexibleAppVersionNetwork?>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    livenessCheck = registerOutput<FlexibleAppVersionLivenessCheck>(
+      'livenessCheck',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionLivenessCheck.fromMap,
+      ),
+    );
+    manualScaling = registerOutput<FlexibleAppVersionManualScaling?>(
+      'manualScaling',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionManualScaling.fromMap,
+      ),
+    );
+    name = registerOutput<String>('name');
+    network = registerOutput<FlexibleAppVersionNetwork?>(
+      'network',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlexibleAppVersionNetwork.fromMap),
+    );
     nobuildFilesRegex = registerOutput<String?>('nobuildFilesRegex');
     noopOnDestroy = registerOutput<bool?>('noopOnDestroy');
     project = registerOutput<String>('project');
-    readinessCheck = registerOutput<FlexibleAppVersionReadinessCheck>('readinessCheck', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionReadinessCheck.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    resources = registerOutput<FlexibleAppVersionResources?>('resources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionResources.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    readinessCheck = registerOutput<FlexibleAppVersionReadinessCheck>(
+      'readinessCheck',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionReadinessCheck.fromMap,
+      ),
+    );
+    resources = registerOutput<FlexibleAppVersionResources?>(
+      'resources',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, FlexibleAppVersionResources.fromMap),
+    );
     runtime = registerOutput<String>('runtime');
     runtimeApiVersion = registerOutput<String>('runtimeApiVersion');
     runtimeChannel = registerOutput<String?>('runtimeChannel');
-    runtimeMainExecutablePath = registerOutput<String?>('runtimeMainExecutablePath');
+    runtimeMainExecutablePath = registerOutput<String?>(
+      'runtimeMainExecutablePath',
+    );
     service = registerOutput<String>('service');
     serviceAccount = registerOutput<String>('serviceAccount');
     servingStatus = registerOutput<String?>('servingStatus');
     versionId = registerOutput<String?>('versionId');
-    vpcAccessConnector = registerOutput<FlexibleAppVersionVpcAccessConnector?>('vpcAccessConnector', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return FlexibleAppVersionVpcAccessConnector.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    vpcAccessConnector = registerOutput<FlexibleAppVersionVpcAccessConnector?>(
+      'vpcAccessConnector',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        FlexibleAppVersionVpcAccessConnector.fromMap,
+      ),
+    );
   }
 }

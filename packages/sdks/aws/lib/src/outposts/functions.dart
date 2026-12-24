@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_asset_args.dart';
 import 'get_asset_result.dart';
 import 'get_assets_args.dart';
@@ -36,11 +37,13 @@ pulumi.Output<GetAssetResult> getAssetOutput(
   GetAssetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:outposts/getAsset:getAsset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:outposts/getAsset:getAsset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssetResult.fromMap);
 }
 
 /// Information about hardware assets in an Outpost.
@@ -399,11 +402,13 @@ pulumi.Output<GetAssetsResult> getAssetsOutput(
   GetAssetsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:outposts/getAssets:getAssets',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetAssetsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:outposts/getAssets:getAssets',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetAssetsResult.fromMap);
 }
 
 /// Provides details about an Outposts Outpost.
@@ -528,11 +533,13 @@ pulumi.Output<GetOutpostResult> getOutpostOutput(
   GetOutpostArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:outposts/getOutpost:getOutpost',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOutpostResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:outposts/getOutpost:getOutpost',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOutpostResult.fromMap);
 }
 
 /// Information about single Outpost Instance Type.
@@ -714,11 +721,13 @@ pulumi.Output<GetOutpostInstanceTypeResult> getOutpostInstanceTypeOutput(
   GetOutpostInstanceTypeArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:outposts/getOutpostInstanceType:getOutpostInstanceType',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOutpostInstanceTypeResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:outposts/getOutpostInstanceType:getOutpostInstanceType',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOutpostInstanceTypeResult.fromMap);
 }
 
 /// Information about Outposts Instance Types.
@@ -843,11 +852,13 @@ pulumi.Output<GetOutpostInstanceTypesResult> getOutpostInstanceTypesOutput(
   GetOutpostInstanceTypesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:outposts/getOutpostInstanceTypes:getOutpostInstanceTypes',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOutpostInstanceTypesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:outposts/getOutpostInstanceTypes:getOutpostInstanceTypes',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOutpostInstanceTypesResult.fromMap);
 }
 
 /// Provides details about multiple Outposts.
@@ -972,11 +983,13 @@ pulumi.Output<GetOutpostsResult> getOutpostsOutput(
   GetOutpostsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:outposts/getOutposts:getOutposts',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOutpostsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:outposts/getOutposts:getOutposts',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOutpostsResult.fromMap);
 }
 
 /// Provides details about an Outposts Site.
@@ -1101,11 +1114,13 @@ pulumi.Output<GetSiteResult> getSiteOutput(
   GetSiteArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:outposts/getSite:getSite',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSiteResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:outposts/getSite:getSite',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSiteResult.fromMap);
 }
 
 /// Provides details about multiple Outposts Sites.
@@ -1220,9 +1235,11 @@ pulumi.Output<GetSitesResult> getSitesOutput(
   GetSitesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:outposts/getSites:getSites',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSitesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:outposts/getSites:getSites',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSitesResult.fromMap);
 }

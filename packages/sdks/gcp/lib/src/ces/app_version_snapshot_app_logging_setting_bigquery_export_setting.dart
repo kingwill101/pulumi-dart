@@ -2,27 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppVersionSnapshotAppLoggingSettingBigqueryExportSetting {
+class const AppVersionSnapshotAppLoggingSettingBigqueryExportSetting({
   /// (Output)
   /// The BigQuery dataset to export the data to.
-  final pulumi.Input<String?>? dataset;
+  final pulumi.Input<String?>? dataset,
+
   /// (Output)
   /// Whether the guardrail is enabled.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [AppVersionSnapshotAppLoggingSettingBigqueryExportSetting].
-  /// [dataset] (Output)
-  /// [enabled] (Output)
-  /// [project] The ID of the project in which the resource belongs.
-  const AppVersionSnapshotAppLoggingSettingBigqueryExportSetting({
-    this.dataset,
-    this.enabled,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dataset': ?dataset,
@@ -31,11 +23,11 @@ class AppVersionSnapshotAppLoggingSettingBigqueryExportSetting {
     };
   }
 
-  factory AppVersionSnapshotAppLoggingSettingBigqueryExportSetting.fromMap(Map<String, dynamic> map) {
-    return AppVersionSnapshotAppLoggingSettingBigqueryExportSetting(
-      dataset: (() { final guardedValue = map['dataset']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataset: pulumi.decodeOptionalInput(map['dataset'], pulumi.decodeString),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

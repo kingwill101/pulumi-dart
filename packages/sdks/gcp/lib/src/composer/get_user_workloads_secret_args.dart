@@ -6,29 +6,20 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getUserWorkloadsSecret.
 /// {@endtemplate}
 /// {@macro pulumi_composer_get_user_workloads_secret_get_user_workloads_secret_args_doc}
-class GetUserWorkloadsSecretArgs {
+class const GetUserWorkloadsSecretArgs({
   /// Environment where the Secret is stored.
-  final pulumi.Input<String> environment;
+  required final pulumi.Input<String> environment,
+
   /// Name of the Secret.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The location or Compute Engine region of the environment.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [GetUserWorkloadsSecretArgs].
-  /// [environment] Environment where the Secret is stored.
-  /// [name] Name of the Secret.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [region] The location or Compute Engine region of the environment.
-  const GetUserWorkloadsSecretArgs({
-    required this.environment,
-    required this.name,
-    this.project,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environment': environment,
@@ -38,12 +29,12 @@ class GetUserWorkloadsSecretArgs {
     };
   }
 
-  factory GetUserWorkloadsSecretArgs.fromMap(Map<String, dynamic> map) {
-    return GetUserWorkloadsSecretArgs(
-      environment: pulumi.Input.fromValue(map['environment'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environment: pulumi.decodeInput(map['environment'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

@@ -2,35 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppDataStoreSettingsEngine {
+class const AppDataStoreSettingsEngine({
   /// Identifier. The unique identifier of the app.
   /// Format: `projects/{project}/locations/{location}/apps/{app}`
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The type of the engine.
   /// Possible values:
   /// ENGINE_TYPE_SEARCH
   /// ENGINE_TYPE_CHAT
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [AppDataStoreSettingsEngine].
-  /// [name] Identifier. The unique identifier of the app.
-  /// [type] The type of the engine.
-  const AppDataStoreSettingsEngine({
-    this.name,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'type': ?type,
-    };
+    return <String, dynamic>{'name': ?name, 'type': ?type};
   }
 
-  factory AppDataStoreSettingsEngine.fromMap(Map<String, dynamic> map) {
-    return AppDataStoreSettingsEngine(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetCloudVmClusterDataCollectionOption {
+class const GetCloudVmClusterDataCollectionOption({
   /// Indicates whether diagnostic collection is enabled for the VM Cluster/Cloud VM Cluster/VMBM DBCS. Enabling diagnostic collection allows you to receive Events service notifications for guest VM issues. Diagnostic collection also allows Oracle to provide enhanced service and proactive support for your Exadata system. You can enable diagnostic collection during VM Cluster/Cloud VM Cluster provisioning. You can also disable or enable it at any time using the `UpdateVmCluster` or `updateCloudVmCluster` API.
-  final pulumi.Input<bool> diagnosticsEventsEnabled;
+  required final pulumi.Input<bool> diagnosticsEventsEnabled,
+
   /// Indicates whether health monitoring is enabled for the VM Cluster / Cloud VM Cluster / VMBM DBCS. Enabling health monitoring allows Oracle to collect diagnostic data and share it with its operations and support personnel. You may also receive notifications for some events. Collecting health diagnostics enables Oracle to provide proactive support and enhanced service for your system. Optionally enable health monitoring while provisioning a system. You can also disable or enable health monitoring anytime using the `UpdateVmCluster`, `UpdateCloudVmCluster` or `updateDbsystem` API.
-  final pulumi.Input<bool> healthMonitoringEnabled;
+  required final pulumi.Input<bool> healthMonitoringEnabled,
+
   /// Indicates whether incident logs and trace collection are enabled for the VM Cluster / Cloud VM Cluster / VMBM DBCS. Enabling incident logs collection allows Oracle to receive Events service notifications for guest VM issues, collect incident logs and traces, and use them to diagnose issues and resolve them. Optionally enable incident logs collection while provisioning a system. You can also disable or enable incident logs collection anytime using the `UpdateVmCluster`, `updateCloudVmCluster` or `updateDbsystem` API.
-  final pulumi.Input<bool> incidentLogsEnabled;
-
-  /// Creates a new [GetCloudVmClusterDataCollectionOption].
-  /// [diagnosticsEventsEnabled] Indicates whether diagnostic collection is enabled for the VM Cluster/Cloud VM Cluster/VMBM DBCS. Enabling diagnostic collection allows you to receive Events service notifications for guest VM issues. Diagnostic collection also allows Oracle to provide enhanced service and proactive support for your Exadata system. You can enable diagnostic collection during VM Cluster/Cloud VM Cluster provisioning. You can also disable or enable it at any time using the `UpdateVmCluster` or `updateCloudVmCluster` API.
-  /// [healthMonitoringEnabled] Indicates whether health monitoring is enabled for the VM Cluster / Cloud VM Cluster / VMBM DBCS. Enabling health monitoring allows Oracle to collect diagnostic data and share it with its operations and support personnel. You may also receive notifications for some events. Collecting health diagnostics enables Oracle to provide proactive support and enhanced service for your system. Optionally enable health monitoring while provisioning a system. You can also disable or enable health monitoring anytime using the `UpdateVmCluster`, `UpdateCloudVmCluster` or `updateDbsystem` API.
-  /// [incidentLogsEnabled] Indicates whether incident logs and trace collection are enabled for the VM Cluster / Cloud VM Cluster / VMBM DBCS. Enabling incident logs collection allows Oracle to receive Events service notifications for guest VM issues, collect incident logs and traces, and use them to diagnose issues and resolve them. Optionally enable incident logs collection while provisioning a system. You can also disable or enable incident logs collection anytime using the `UpdateVmCluster`, `updateCloudVmCluster` or `updateDbsystem` API.
-  const GetCloudVmClusterDataCollectionOption({
-    required this.diagnosticsEventsEnabled,
-    required this.healthMonitoringEnabled,
-    required this.incidentLogsEnabled,
-  });
-
+  required final pulumi.Input<bool> incidentLogsEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diagnosticsEventsEnabled': diagnosticsEventsEnabled,
@@ -28,11 +20,20 @@ class GetCloudVmClusterDataCollectionOption {
     };
   }
 
-  factory GetCloudVmClusterDataCollectionOption.fromMap(Map<String, dynamic> map) {
-    return GetCloudVmClusterDataCollectionOption(
-      diagnosticsEventsEnabled: pulumi.Input.fromValue(map['diagnosticsEventsEnabled'] as bool),
-      healthMonitoringEnabled: pulumi.Input.fromValue(map['healthMonitoringEnabled'] as bool),
-      incidentLogsEnabled: pulumi.Input.fromValue(map['incidentLogsEnabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diagnosticsEventsEnabled: pulumi.decodeInput(
+        map['diagnosticsEventsEnabled'],
+        pulumi.decodeBool,
+      ),
+      healthMonitoringEnabled: pulumi.decodeInput(
+        map['healthMonitoringEnabled'],
+        pulumi.decodeBool,
+      ),
+      incidentLogsEnabled: pulumi.decodeInput(
+        map['incidentLogsEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

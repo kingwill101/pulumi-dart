@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDomain.
 /// {@endtemplate}
 /// {@macro pulumi_managedidentities_v1_get_domain_args_doc}
-class GetDomainArgs {
-  final pulumi.Input<String> domainId;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetDomainArgs].
-  /// [domainId] Required.
-  /// [project] Optional.
-  const GetDomainArgs({
-    required this.domainId,
-    this.project,
-  });
-
+class const GetDomainArgs({
+  required final pulumi.Input<String> domainId,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domainId': domainId,
-      'project': ?project,
-    };
+    return <String, dynamic>{'domainId': domainId, 'project': ?project};
   }
 
-  factory GetDomainArgs.fromMap(Map<String, dynamic> map) {
-    return GetDomainArgs(
-      domainId: pulumi.Input.fromValue(map['domainId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainId: pulumi.decodeInput(map['domainId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Parameter type.
-enum ParameterType implements pulumi.PulumiEnum<String> {
+enum ParameterType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   object_("Object"),
   string_("String"),
   int_("Int"),
@@ -10,16 +11,14 @@ enum ParameterType implements pulumi.PulumiEnum<String> {
   array("Array"),
   secureString("SecureString");
 
-  const ParameterType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ParameterType fromValue(String value) {
-    for (final item in ParameterType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ParameterType value: $value');
-  }
+  static ParameterType fromValue(String value) => switch (value) {
+    "Object" => .object_,
+    "String" => .string_,
+    "Int" => .int_,
+    "Float" => .float,
+    "Bool" => .bool_,
+    "Array" => .array,
+    "SecureString" => .secureString,
+    _ => throw ArgumentError('Unknown ParameterType value: $value'),
+  };
 }

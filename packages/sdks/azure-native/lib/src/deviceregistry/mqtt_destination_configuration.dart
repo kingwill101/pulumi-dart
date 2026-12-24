@@ -6,10 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class MqttDestinationConfiguration {
   /// The MQTT QoS setting. Defaults to QoS 1.
   final pulumi.Input<dynamic>? qos;
+
   /// When set to 'Keep', messages published to an MQTT broker will have the retain flag set. Default: 'Never'.
   final pulumi.Input<dynamic>? retain;
+
   /// The MQTT topic.
   final pulumi.Input<String> topic;
+
   /// The MQTT TTL setting.
   final pulumi.Input<double?>? ttl;
 
@@ -18,12 +21,13 @@ class MqttDestinationConfiguration {
   /// [retain] When set to 'Keep', messages published to an MQTT broker will have the retain flag set. Default: 'Never'.
   /// [topic] The MQTT topic.
   /// [ttl] The MQTT TTL setting.
-  MqttDestinationConfiguration({
+  new({
     pulumi.Input<dynamic>? qos,
     pulumi.Input<dynamic>? retain,
     required this.topic,
     this.ttl,
-  }) : qos = qos ?? pulumi.Input.fromValue('Qos1'), retain = retain ?? pulumi.Input.fromValue('Never');
+  }) : qos = qos ?? pulumi.Input.fromValue('Qos1'),
+       retain = retain ?? pulumi.Input.fromValue('Never');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -34,12 +38,12 @@ class MqttDestinationConfiguration {
     };
   }
 
-  factory MqttDestinationConfiguration.fromMap(Map<String, dynamic> map) {
-    return MqttDestinationConfiguration(
-      qos: (() { final guardedValue = map['qos']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      retain: (() { final guardedValue = map['retain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      topic: pulumi.Input.fromValue(map['topic'] as String),
-      ttl: (() { final guardedValue = map['ttl']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      qos: pulumi.decodeOptionalInput(map['qos'], (value) => value),
+      retain: pulumi.decodeOptionalInput(map['retain'], (value) => value),
+      topic: pulumi.decodeInput(map['topic'], pulumi.decodeString),
+      ttl: pulumi.decodeOptionalInput(map['ttl'], pulumi.decodeNumber),
     );
   }
 }

@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of TargetGroupAttribute
-class TargetGroupAttributeResponse {
+class const TargetGroupAttributeResponse({
   /// The value of the attribute.
-  final pulumi.Input<String?>? key;
+  final pulumi.Input<String?>? key,
+
   /// The name of the attribute.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [TargetGroupAttributeResponse].
-  /// [key] The value of the attribute.
-  /// [value] The name of the attribute.
-  const TargetGroupAttributeResponse({
-    this.key,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-      'value': ?value,
-    };
+    return <String, dynamic>{'key': ?key, 'value': ?value};
   }
 
-  factory TargetGroupAttributeResponse.fromMap(Map<String, dynamic> map) {
-    return TargetGroupAttributeResponse(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

@@ -2,31 +2,27 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GoogleCloudMlV1StudyConfigParameterSpecIntegerValueSpec {
+class const GoogleCloudMlV1StudyConfigParameterSpecIntegerValueSpec({
   /// Must be specified if type is `INTEGER`. Maximum value of the parameter.
-  final pulumi.Input<String?>? maxValue;
+  final pulumi.Input<String?>? maxValue,
+
   /// Must be specified if type is `INTEGER`. Minimum value of the parameter.
-  final pulumi.Input<String?>? minValue;
-
-  /// Creates a new [GoogleCloudMlV1StudyConfigParameterSpecIntegerValueSpec].
-  /// [maxValue] Must be specified if type is `INTEGER`. Maximum value of the parameter.
-  /// [minValue] Must be specified if type is `INTEGER`. Minimum value of the parameter.
-  const GoogleCloudMlV1StudyConfigParameterSpecIntegerValueSpec({
-    this.maxValue,
-    this.minValue,
-  });
-
+  final pulumi.Input<String?>? minValue,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maxValue': ?maxValue,
-      'minValue': ?minValue,
-    };
+    return <String, dynamic>{'maxValue': ?maxValue, 'minValue': ?minValue};
   }
 
-  factory GoogleCloudMlV1StudyConfigParameterSpecIntegerValueSpec.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudMlV1StudyConfigParameterSpecIntegerValueSpec(
-      maxValue: (() { final guardedValue = map['maxValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      minValue: (() { final guardedValue = map['minValue']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxValue: pulumi.decodeOptionalInput(
+        map['maxValue'],
+        pulumi.decodeString,
+      ),
+      minValue: pulumi.decodeOptionalInput(
+        map['minValue'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

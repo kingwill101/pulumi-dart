@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'replication_configuration_args.dart';
 import 'replication_configuration_destination.dart';
 import 'replication_configuration_state.dart';
@@ -488,16 +489,22 @@ class ReplicationConfiguration extends pulumi.CustomResource {
   /// * `destination[0].file_system_id` - The fs ID of the replica.
   /// * `destination[0].status` - The status of the replication.
   late final pulumi.Output<String> creationTime;
+
   /// A destination configuration block (documented below).
   late final pulumi.Output<ReplicationConfigurationDestination> destination;
+
   /// ARN of the original source Amazon EFS file system in the replication configuration.
   late final pulumi.Output<String> originalSourceFileSystemArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the current source file system in the replication configuration.
   late final pulumi.Output<String> sourceFileSystemArn;
+
   /// The ID of the file system that is to be replicated.
   late final pulumi.Output<String> sourceFileSystemId;
+
   /// The AWS Region in which the source Amazon EFS file system is located.
   late final pulumi.Output<String> sourceFileSystemRegion;
 
@@ -510,14 +517,22 @@ class ReplicationConfiguration extends pulumi.CustomResource {
     ReplicationConfigurationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:efs/replicationConfiguration:ReplicationConfiguration',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:efs/replicationConfiguration:ReplicationConfiguration',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     creationTime = registerOutput<String>('creationTime');
-    destination = registerOutput<ReplicationConfigurationDestination>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationConfigurationDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    originalSourceFileSystemArn = registerOutput<String>('originalSourceFileSystemArn');
+    destination = registerOutput<ReplicationConfigurationDestination>(
+      'destination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ReplicationConfigurationDestination.fromMap,
+      ),
+    );
+    originalSourceFileSystemArn = registerOutput<String>(
+      'originalSourceFileSystemArn',
+    );
     region = registerOutput<String>('region');
     sourceFileSystemArn = registerOutput<String>('sourceFileSystemArn');
     sourceFileSystemId = registerOutput<String>('sourceFileSystemId');
@@ -543,14 +558,22 @@ class ReplicationConfiguration extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:efs/replicationConfiguration:ReplicationConfiguration',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:efs/replicationConfiguration:ReplicationConfiguration',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     creationTime = registerOutput<String>('creationTime');
-    destination = registerOutput<ReplicationConfigurationDestination>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationConfigurationDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    originalSourceFileSystemArn = registerOutput<String>('originalSourceFileSystemArn');
+    destination = registerOutput<ReplicationConfigurationDestination>(
+      'destination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ReplicationConfigurationDestination.fromMap,
+      ),
+    );
+    originalSourceFileSystemArn = registerOutput<String>(
+      'originalSourceFileSystemArn',
+    );
     region = registerOutput<String>('region');
     sourceFileSystemArn = registerOutput<String>('sourceFileSystemArn');
     sourceFileSystemId = registerOutput<String>('sourceFileSystemId');
@@ -567,8 +590,16 @@ class ReplicationConfiguration extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     creationTime = registerOutput<String>('creationTime');
-    destination = registerOutput<ReplicationConfigurationDestination>('destination', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicationConfigurationDestination.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    originalSourceFileSystemArn = registerOutput<String>('originalSourceFileSystemArn');
+    destination = registerOutput<ReplicationConfigurationDestination>(
+      'destination',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ReplicationConfigurationDestination.fromMap,
+      ),
+    );
+    originalSourceFileSystemArn = registerOutput<String>(
+      'originalSourceFileSystemArn',
+    );
     region = registerOutput<String>('region');
     sourceFileSystemArn = registerOutput<String>('sourceFileSystemArn');
     sourceFileSystemId = registerOutput<String>('sourceFileSystemId');

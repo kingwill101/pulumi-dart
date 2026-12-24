@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCommunityTraining.
 /// {@endtemplate}
 /// {@macro pulumi_community_get_community_training_args_doc}
-class GetCommunityTrainingArgs {
+class const GetCommunityTrainingArgs({
   /// The name of the Community Training Resource
-  final pulumi.Input<String> communityTrainingName;
+  required final pulumi.Input<String> communityTrainingName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCommunityTrainingArgs].
-  /// [communityTrainingName] The name of the Community Training Resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCommunityTrainingArgs({
-    required this.communityTrainingName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'communityTrainingName': communityTrainingName,
@@ -27,10 +20,16 @@ class GetCommunityTrainingArgs {
     };
   }
 
-  factory GetCommunityTrainingArgs.fromMap(Map<String, dynamic> map) {
-    return GetCommunityTrainingArgs(
-      communityTrainingName: pulumi.Input.fromValue(map['communityTrainingName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      communityTrainingName: pulumi.decodeInput(
+        map['communityTrainingName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

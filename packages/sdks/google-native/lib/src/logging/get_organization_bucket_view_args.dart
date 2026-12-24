@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationBucketView.
 /// {@endtemplate}
 /// {@macro pulumi_logging_v2_get_organization_bucket_view_args_doc}
-class GetOrganizationBucketViewArgs {
-  final pulumi.Input<String> bucketId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String> organizationId;
-  final pulumi.Input<String> viewId;
-
-  /// Creates a new [GetOrganizationBucketViewArgs].
-  /// [bucketId] Required.
-  /// [location] Required.
-  /// [organizationId] Required.
-  /// [viewId] Required.
-  const GetOrganizationBucketViewArgs({
-    required this.bucketId,
-    required this.location,
-    required this.organizationId,
-    required this.viewId,
-  });
-
+class const GetOrganizationBucketViewArgs({
+  required final pulumi.Input<String> bucketId,
+  required final pulumi.Input<String> location,
+  required final pulumi.Input<String> organizationId,
+  required final pulumi.Input<String> viewId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bucketId': bucketId,
@@ -33,12 +21,15 @@ class GetOrganizationBucketViewArgs {
     };
   }
 
-  factory GetOrganizationBucketViewArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationBucketViewArgs(
-      bucketId: pulumi.Input.fromValue(map['bucketId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
-      viewId: pulumi.Input.fromValue(map['viewId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bucketId: pulumi.decodeInput(map['bucketId'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
+      viewId: pulumi.decodeInput(map['viewId'], pulumi.decodeString),
     );
   }
 }

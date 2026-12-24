@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'route_filter_args.dart';
 import 'route_filter_rule.dart';
 import 'route_filter_state.dart';
@@ -191,12 +192,16 @@ import 'route_filter_state.dart';
 class RouteFilter extends pulumi.CustomResource {
   /// The Azure Region where the Route Filter should exist. Changing this forces a new Route Filter to be created.
   late final pulumi.Output<String> location;
+
   /// The Name which should be used for this Route Filter.
   late final pulumi.Output<String> name;
+
   /// The name of the Resource Group where the Route Filter should exist. Changing this forces a new Route Filter to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `rule` block as defined below.
   late final pulumi.Output<RouteFilterRule> rule;
+
   /// A mapping of tags which should be assigned to the Route Filter.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -209,16 +214,26 @@ class RouteFilter extends pulumi.CustomResource {
     RouteFilterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/routeFilter:RouteFilter',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:network/routeFilter:RouteFilter',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rule = registerOutput<RouteFilterRule>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteFilterRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rule = registerOutput<RouteFilterRule>(
+      'rule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouteFilterRule.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [RouteFilter] resource's state with the given [name] and [id].
@@ -240,16 +255,26 @@ class RouteFilter extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/routeFilter:RouteFilter',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:network/routeFilter:RouteFilter',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rule = registerOutput<RouteFilterRule>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteFilterRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rule = registerOutput<RouteFilterRule>(
+      'rule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouteFilterRule.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RouteFilter] resource.
@@ -262,9 +287,19 @@ class RouteFilter extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    rule = registerOutput<RouteFilterRule>('rule', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RouteFilterRule.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    rule = registerOutput<RouteFilterRule>(
+      'rule',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RouteFilterRule.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

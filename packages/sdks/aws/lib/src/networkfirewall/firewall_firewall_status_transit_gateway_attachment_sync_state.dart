@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FirewallFirewallStatusTransitGatewayAttachmentSyncState {
+class const FirewallFirewallStatusTransitGatewayAttachmentSyncState({
   /// Unique identifier of the transit gateway attachment.
-  final pulumi.Input<String?>? attachmentId;
-
-  /// Creates a new [FirewallFirewallStatusTransitGatewayAttachmentSyncState].
-  /// [attachmentId] Unique identifier of the transit gateway attachment.
-  const FirewallFirewallStatusTransitGatewayAttachmentSyncState({
-    this.attachmentId,
-  });
-
+  final pulumi.Input<String?>? attachmentId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'attachmentId': ?attachmentId,
-    };
+    return <String, dynamic>{'attachmentId': ?attachmentId};
   }
 
-  factory FirewallFirewallStatusTransitGatewayAttachmentSyncState.fromMap(Map<String, dynamic> map) {
-    return FirewallFirewallStatusTransitGatewayAttachmentSyncState(
-      attachmentId: (() { final guardedValue = map['attachmentId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attachmentId: pulumi.decodeOptionalInput(
+        map['attachmentId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

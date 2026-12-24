@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ScopeScopeConfigurationResourceScopeIncludeExpressionOrAlbConfig {
+class const ScopeScopeConfigurationResourceScopeIncludeExpressionOrAlbConfig({
   /// IP address type. Valid values: `dualstack`, `dualstack-without-public-ipv4`, `ipv4`.
-  final pulumi.Input<String?>? ipAddressType;
+  final pulumi.Input<String?>? ipAddressType,
+
   /// Scheme. Valid values: `internal`, `internet-facing`.
-  final pulumi.Input<String?>? scheme;
-
-  /// Creates a new [ScopeScopeConfigurationResourceScopeIncludeExpressionOrAlbConfig].
-  /// [ipAddressType] IP address type. Valid values: `dualstack`, `dualstack-without-public-ipv4`, `ipv4`.
-  /// [scheme] Scheme. Valid values: `internal`, `internet-facing`.
-  const ScopeScopeConfigurationResourceScopeIncludeExpressionOrAlbConfig({
-    this.ipAddressType,
-    this.scheme,
-  });
-
+  final pulumi.Input<String?>? scheme,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipAddressType': ?ipAddressType,
@@ -23,10 +16,13 @@ class ScopeScopeConfigurationResourceScopeIncludeExpressionOrAlbConfig {
     };
   }
 
-  factory ScopeScopeConfigurationResourceScopeIncludeExpressionOrAlbConfig.fromMap(Map<String, dynamic> map) {
-    return ScopeScopeConfigurationResourceScopeIncludeExpressionOrAlbConfig(
-      ipAddressType: (() { final guardedValue = map['ipAddressType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      scheme: (() { final guardedValue = map['scheme']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipAddressType: pulumi.decodeOptionalInput(
+        map['ipAddressType'],
+        pulumi.decodeString,
+      ),
+      scheme: pulumi.decodeOptionalInput(map['scheme'], pulumi.decodeString),
     );
   }
 }

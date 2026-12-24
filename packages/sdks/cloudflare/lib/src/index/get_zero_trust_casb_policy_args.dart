@@ -6,29 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getZeroTrustCasbPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_zero_trust_casb_policy_get_zero_trust_casb_policy_args_doc}
-class GetZeroTrustCasbPolicyArgs {
-  final pulumi.Input<String> accountId;
-  final pulumi.Input<String> policyId;
-
-  /// Creates a new [GetZeroTrustCasbPolicyArgs].
-  /// [accountId] Required.
-  /// [policyId] Required.
-  const GetZeroTrustCasbPolicyArgs({
-    required this.accountId,
-    required this.policyId,
-  });
-
+class const GetZeroTrustCasbPolicyArgs({
+  required final pulumi.Input<String> accountId,
+  required final pulumi.Input<String> policyId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accountId': accountId,
-      'policyId': policyId,
-    };
+    return <String, dynamic>{'accountId': accountId, 'policyId': policyId};
   }
 
-  factory GetZeroTrustCasbPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustCasbPolicyArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      policyId: pulumi.Input.fromValue(map['policyId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      policyId: pulumi.decodeInput(map['policyId'], pulumi.decodeString),
     );
   }
 }

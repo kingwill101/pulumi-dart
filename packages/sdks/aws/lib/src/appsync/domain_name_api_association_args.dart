@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for DomainNameApiAssociation.
 /// {@endtemplate}
 /// {@macro pulumi_appsync_domain_name_api_association_domain_name_api_association_args_doc}
-class DomainNameApiAssociationArgs {
+class const DomainNameApiAssociationArgs({
   /// API ID.
-  final pulumi.Input<String> apiId;
+  required final pulumi.Input<String> apiId,
+
   /// AppSync domain name.
-  final pulumi.Input<String> domainName;
+  required final pulumi.Input<String> domainName,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [DomainNameApiAssociationArgs].
-  /// [apiId] API ID.
-  /// [domainName] AppSync domain name.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const DomainNameApiAssociationArgs({
-    required this.apiId,
-    required this.domainName,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiId': apiId,
@@ -32,11 +24,11 @@ class DomainNameApiAssociationArgs {
     };
   }
 
-  factory DomainNameApiAssociationArgs.fromMap(Map<String, dynamic> map) {
-    return DomainNameApiAssociationArgs(
-      apiId: pulumi.Input.fromValue(map['apiId'] as String),
-      domainName: pulumi.Input.fromValue(map['domainName'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeInput(map['apiId'], pulumi.decodeString),
+      domainName: pulumi.decodeInput(map['domainName'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

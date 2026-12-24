@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'key_key_attribute.dart';
 import 'key_timeouts.dart';
 
@@ -8,68 +9,84 @@ import 'key_timeouts.dart';
 /// The set of arguments for Key.
 /// {@endtemplate}
 /// {@macro pulumi_paymentcryptography_key_key_args_doc}
-class KeyArgs {
+class const KeyArgs({
   /// Number of days between 3 and 180 to wait after the resource is deleted before the key is deleted.
-  final pulumi.Input<int?>? deletionWindowInDays;
+  final pulumi.Input<int?>? deletionWindowInDays,
+
   /// Whether to enable the key.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Whether the key is exportable from the service.
-  final pulumi.Input<bool> exportable;
+  required final pulumi.Input<bool> exportable,
+
   /// Role of the key, the algorithm it supports, and the cryptographic operations allowed with the key.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<List<KeyKeyAttribute>?>? keyAttributes;
+  final pulumi.Input<List<KeyKeyAttribute>?>? keyAttributes,
+
   /// Algorithm that AWS Payment Cryptography uses to calculate the key check value (KCV).
-  final pulumi.Input<String?>? keyCheckValueAlgorithm;
+  final pulumi.Input<String?>? keyCheckValueAlgorithm,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Map of tags assigned to the key. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-  final pulumi.Input<KeyTimeouts?>? timeouts;
-
-  /// Creates a new [KeyArgs].
-  /// [deletionWindowInDays] Number of days between 3 and 180 to wait after the resource is deleted before the key is deleted.
-  /// [enabled] Whether to enable the key.
-  /// [exportable] Whether the key is exportable from the service.
-  /// [keyAttributes] Role of the key, the algorithm it supports, and the cryptographic operations allowed with the key.
-  /// [keyCheckValueAlgorithm] Algorithm that AWS Payment Cryptography uses to calculate the key check value (KCV).
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Map of tags assigned to the key. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [timeouts] Optional.
-  const KeyArgs({
-    this.deletionWindowInDays,
-    this.enabled,
-    required this.exportable,
-    this.keyAttributes,
-    this.keyCheckValueAlgorithm,
-    this.region,
-    this.tags,
-    this.timeouts,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+  final pulumi.Input<KeyTimeouts?>? timeouts,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deletionWindowInDays': ?deletionWindowInDays,
       'enabled': ?enabled,
       'exportable': exportable,
-      'keyAttributes': ?pulumi.Input.mapOptionalInputValue<List<KeyKeyAttribute>, List<Map<String, dynamic>>>(keyAttributes, (value) => pulumi.Input.encodeList<KeyKeyAttribute, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'keyAttributes':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<KeyKeyAttribute>,
+            List<Map<String, dynamic>>
+          >(
+            keyAttributes,
+            (value) =>
+                pulumi.Input.encodeList<KeyKeyAttribute, Map<String, dynamic>>(
+                  value,
+                  (value) => value.toMap(),
+                ),
+          ),
       'keyCheckValueAlgorithm': ?keyCheckValueAlgorithm,
       'region': ?region,
       'tags': ?tags,
-      'timeouts': ?pulumi.Input.mapOptionalInputValue<KeyTimeouts, Map<String, dynamic>>(timeouts, (value) => value.toMap()),
+      'timeouts':
+          ?pulumi.Input.mapOptionalInputValue<
+            KeyTimeouts,
+            Map<String, dynamic>
+          >(timeouts, (value) => value.toMap()),
     };
   }
 
-  factory KeyArgs.fromMap(Map<String, dynamic> map) {
-    return KeyArgs(
-      deletionWindowInDays: (() { final guardedValue = map['deletionWindowInDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      exportable: pulumi.Input.fromValue(map['exportable'] as bool),
-      keyAttributes: (() { final guardedValue = map['keyAttributes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<KeyKeyAttribute>(guardedValue, (value) => KeyKeyAttribute.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      keyCheckValueAlgorithm: (() { final guardedValue = map['keyCheckValueAlgorithm']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      timeouts: (() { final guardedValue = map['timeouts']; if (guardedValue == null) return null; return pulumi.Input.fromValue(KeyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deletionWindowInDays: pulumi.decodeOptionalInput(
+        map['deletionWindowInDays'],
+        pulumi.decodeInt,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      exportable: pulumi.decodeInput(map['exportable'], pulumi.decodeBool),
+      keyAttributes: pulumi.decodeOptionalInput(
+        map['keyAttributes'],
+        (value) => pulumi.decodeObjectList(value, KeyKeyAttribute.fromMap),
+      ),
+      keyCheckValueAlgorithm: pulumi.decodeOptionalInput(
+        map['keyCheckValueAlgorithm'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeouts: pulumi.decodeOptionalObjectInput(
+        map['timeouts'],
+        KeyTimeouts.fromMap,
+      ),
     );
   }
 }

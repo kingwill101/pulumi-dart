@@ -2,27 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class RegionAutoscalerAutoscalingPolicyLoadBalancingUtilization {
+class const RegionAutoscalerAutoscalingPolicyLoadBalancingUtilization({
   /// Fraction of backend capacity utilization (set in HTTP(s) load
   /// balancing configuration) that autoscaler should maintain. Must
   /// be a positive float value. If not defined, the default is 0.8.
-  final pulumi.Input<double> target;
-
-  /// Creates a new [RegionAutoscalerAutoscalingPolicyLoadBalancingUtilization].
-  /// [target] Fraction of backend capacity utilization (set in HTTP(s) load
-  const RegionAutoscalerAutoscalingPolicyLoadBalancingUtilization({
-    required this.target,
-  });
-
+  required final pulumi.Input<double> target,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'target': target,
-    };
+    return <String, dynamic>{'target': target};
   }
 
-  factory RegionAutoscalerAutoscalingPolicyLoadBalancingUtilization.fromMap(Map<String, dynamic> map) {
-    return RegionAutoscalerAutoscalingPolicyLoadBalancingUtilization(
-      target: pulumi.Input.fromValue((map['target'] as num).toDouble()),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(target: pulumi.decodeInput(map['target'], pulumi.decodeNumber));
   }
 }

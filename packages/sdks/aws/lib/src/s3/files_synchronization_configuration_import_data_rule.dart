@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FilesSynchronizationConfigurationImportDataRule {
+class const FilesSynchronizationConfigurationImportDataRule({
   /// S3 key prefix to apply this rule to. Use `""` for all objects.
-  final pulumi.Input<String> prefix;
+  required final pulumi.Input<String> prefix,
+
   /// Maximum object size in bytes to import.
-  final pulumi.Input<int> sizeLessThan;
+  required final pulumi.Input<int> sizeLessThan,
+
   /// Import trigger. Valid values: `ON_FILE_ACCESS`.
-  final pulumi.Input<String> trigger;
-
-  /// Creates a new [FilesSynchronizationConfigurationImportDataRule].
-  /// [prefix] S3 key prefix to apply this rule to. Use `""` for all objects.
-  /// [sizeLessThan] Maximum object size in bytes to import.
-  /// [trigger] Import trigger. Valid values: `ON_FILE_ACCESS`.
-  const FilesSynchronizationConfigurationImportDataRule({
-    required this.prefix,
-    required this.sizeLessThan,
-    required this.trigger,
-  });
-
+  required final pulumi.Input<String> trigger,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'prefix': prefix,
@@ -28,11 +20,11 @@ class FilesSynchronizationConfigurationImportDataRule {
     };
   }
 
-  factory FilesSynchronizationConfigurationImportDataRule.fromMap(Map<String, dynamic> map) {
-    return FilesSynchronizationConfigurationImportDataRule(
-      prefix: pulumi.Input.fromValue(map['prefix'] as String),
-      sizeLessThan: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['sizeLessThan'])),
-      trigger: pulumi.Input.fromValue(map['trigger'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      prefix: pulumi.decodeInput(map['prefix'], pulumi.decodeString),
+      sizeLessThan: pulumi.decodeInput(map['sizeLessThan'], pulumi.decodeInt),
+      trigger: pulumi.decodeInput(map['trigger'], pulumi.decodeString),
     );
   }
 }

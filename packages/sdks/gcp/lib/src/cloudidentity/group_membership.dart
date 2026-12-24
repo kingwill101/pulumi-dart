@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'group_membership_args.dart';
 import 'group_membership_member_key.dart';
 import 'group_membership_preferred_member_key.dart';
@@ -614,8 +615,10 @@ import 'group_membership_state.dart';
 class GroupMembership extends pulumi.CustomResource {
   /// If set to true, skip group member creation if a membership with the same name already exists. Defaults to false.
   late final pulumi.Output<bool?> createIgnoreAlreadyExists;
+
   /// The time when the Membership was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -623,23 +626,31 @@ class GroupMembership extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The name of the Group to create this membership in.
   late final pulumi.Output<String> group;
+
   /// (Optional, Beta)
   /// EntityKey of the member.
   /// Structure is documented below.
   late final pulumi.Output<GroupMembershipMemberKey> memberKey;
+
   /// The resource name of the Membership, of the form groups/{group_id}/memberships/{membership_id}.
   late final pulumi.Output<String> name;
+
   /// EntityKey of the member.
   /// Structure is documented below.
-  late final pulumi.Output<GroupMembershipPreferredMemberKey> preferredMemberKey;
+  late final pulumi.Output<GroupMembershipPreferredMemberKey>
+  preferredMemberKey;
+
   /// The MembershipRoles that apply to the Membership.
   /// Must not contain duplicate MembershipRoles with the same name.
   /// Structure is documented below.
   late final pulumi.Output<List<GroupMembershipRole>> roles;
+
   /// The type of the membership.
   late final pulumi.Output<String> type;
+
   /// The time when the Membership was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -652,19 +663,37 @@ class GroupMembership extends pulumi.CustomResource {
     GroupMembershipArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudidentity/groupMembership:GroupMembership',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    createIgnoreAlreadyExists = registerOutput<bool?>('createIgnoreAlreadyExists');
+         'gcp:cloudidentity/groupMembership:GroupMembership',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    createIgnoreAlreadyExists = registerOutput<bool?>(
+      'createIgnoreAlreadyExists',
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     group = registerOutput<String>('group');
-    memberKey = registerOutput<GroupMembershipMemberKey>('memberKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupMembershipMemberKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    memberKey = registerOutput<GroupMembershipMemberKey>(
+      'memberKey',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GroupMembershipMemberKey.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    preferredMemberKey = registerOutput<GroupMembershipPreferredMemberKey>('preferredMemberKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupMembershipPreferredMemberKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    roles = registerOutput<List<GroupMembershipRole>>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GroupMembershipRole>(guardedValue, (value) => GroupMembershipRole.fromMap((value as Map).cast<String, dynamic>())); });
+    preferredMemberKey = registerOutput<GroupMembershipPreferredMemberKey>(
+      'preferredMemberKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GroupMembershipPreferredMemberKey.fromMap,
+      ),
+    );
+    roles = registerOutput<List<GroupMembershipRole>>(
+      'roles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GroupMembershipRole.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -688,19 +717,37 @@ class GroupMembership extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudidentity/groupMembership:GroupMembership',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    createIgnoreAlreadyExists = registerOutput<bool?>('createIgnoreAlreadyExists');
+         'gcp:cloudidentity/groupMembership:GroupMembership',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    createIgnoreAlreadyExists = registerOutput<bool?>(
+      'createIgnoreAlreadyExists',
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     group = registerOutput<String>('group');
-    memberKey = registerOutput<GroupMembershipMemberKey>('memberKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupMembershipMemberKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    memberKey = registerOutput<GroupMembershipMemberKey>(
+      'memberKey',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GroupMembershipMemberKey.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    preferredMemberKey = registerOutput<GroupMembershipPreferredMemberKey>('preferredMemberKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupMembershipPreferredMemberKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    roles = registerOutput<List<GroupMembershipRole>>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GroupMembershipRole>(guardedValue, (value) => GroupMembershipRole.fromMap((value as Map).cast<String, dynamic>())); });
+    preferredMemberKey = registerOutput<GroupMembershipPreferredMemberKey>(
+      'preferredMemberKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GroupMembershipPreferredMemberKey.fromMap,
+      ),
+    );
+    roles = registerOutput<List<GroupMembershipRole>>(
+      'roles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GroupMembershipRole.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
     updateTime = registerOutput<String>('updateTime');
   }
@@ -714,14 +761,32 @@ class GroupMembership extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    createIgnoreAlreadyExists = registerOutput<bool?>('createIgnoreAlreadyExists');
+    createIgnoreAlreadyExists = registerOutput<bool?>(
+      'createIgnoreAlreadyExists',
+    );
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     group = registerOutput<String>('group');
-    memberKey = registerOutput<GroupMembershipMemberKey>('memberKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupMembershipMemberKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    preferredMemberKey = registerOutput<GroupMembershipPreferredMemberKey>('preferredMemberKey', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return GroupMembershipPreferredMemberKey.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    roles = registerOutput<List<GroupMembershipRole>>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<GroupMembershipRole>(guardedValue, (value) => GroupMembershipRole.fromMap((value as Map).cast<String, dynamic>())); });
+    memberKey = registerOutput<GroupMembershipMemberKey>(
+      'memberKey',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, GroupMembershipMemberKey.fromMap),
+    );
+    name = registerOutput<String>('name');
+    preferredMemberKey = registerOutput<GroupMembershipPreferredMemberKey>(
+      'preferredMemberKey',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        GroupMembershipPreferredMemberKey.fromMap,
+      ),
+    );
+    roles = registerOutput<List<GroupMembershipRole>>(
+      'roles',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, GroupMembershipRole.fromMap),
+      ),
+    );
     type = registerOutput<String>('type');
     updateTime = registerOutput<String>('updateTime');
   }

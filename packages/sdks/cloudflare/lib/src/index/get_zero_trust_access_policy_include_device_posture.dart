@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustAccessPolicyIncludeDevicePosture {
+class const GetZeroTrustAccessPolicyIncludeDevicePosture({
   /// The ID of the account that owns the device posture integration.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// The ID of a device posture integration.
-  final pulumi.Input<String> integrationUid;
-
-  /// Creates a new [GetZeroTrustAccessPolicyIncludeDevicePosture].
-  /// [accountId] The ID of the account that owns the device posture integration.
-  /// [integrationUid] The ID of a device posture integration.
-  const GetZeroTrustAccessPolicyIncludeDevicePosture({
-    required this.accountId,
-    required this.integrationUid,
-  });
-
+  required final pulumi.Input<String> integrationUid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -23,10 +16,13 @@ class GetZeroTrustAccessPolicyIncludeDevicePosture {
     };
   }
 
-  factory GetZeroTrustAccessPolicyIncludeDevicePosture.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustAccessPolicyIncludeDevicePosture(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      integrationUid: pulumi.Input.fromValue(map['integrationUid'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      integrationUid: pulumi.decodeInput(
+        map['integrationUid'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

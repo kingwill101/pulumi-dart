@@ -1,6 +1,7 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workload_identity_pool_provider_aws.dart';
 import 'workload_identity_pool_provider_oidc.dart';
 import 'workload_identity_pool_provider_saml.dart';
@@ -10,7 +11,7 @@ import 'workload_identity_pool_provider_x509.dart';
 /// The set of arguments for WorkloadIdentityPoolProvider.
 /// {@endtemplate}
 /// {@macro pulumi_iam_workload_identity_pool_provider_workload_identity_pool_provider_args_doc}
-class WorkloadIdentityPoolProviderArgs {
+class const WorkloadIdentityPoolProviderArgs({
   /// A list of the resource names of `WorkloadIdentityPoolProvider`s in the same pool
   /// that are authorized to issue actor tokens for this provider. An actor token
   /// represents the identity of the acting party to whom authority is delegated. At
@@ -20,13 +21,15 @@ class WorkloadIdentityPoolProviderArgs {
   /// `projects/{project}/locations/global/workloadIdentityPools/{workload_identity_pool_id}/providers/{workload_identity_pool_provider_id}`,
   /// where `{project}` matches the `project` configured on this resource (for example,
   /// by referencing `google_iam_workload_identity_pool_provider.&lt;actor&gt;.id`).
-  final pulumi.Input<List<String>?>? actorProviders;
+  final pulumi.Input<List<String>?>? actorProviders,
+
   /// [A Common Expression Language](https://github.com/google/cel-spec) expression, in
   /// plain text, to restrict what otherwise valid authentication credentials issued by the
   /// provider should not be accepted.
   /// The expression must output a boolean representing whether to allow the federation.
   /// The following keywords may be referenced in the expressions:
-  final pulumi.Input<String?>? attributeCondition;
+  final pulumi.Input<String?>? attributeCondition,
+
   /// Maps attributes from authentication credentials issued by an external identity provider
   /// to Google Cloud attributes, such as `subject` and `segment`.
   /// Each key must be a string specifying the Google Cloud IAM attribute to map to.
@@ -78,113 +81,144 @@ class WorkloadIdentityPoolProviderArgs {
   /// ```
   /// {"google.subject": "assertion.sub"}
   /// ```
-  final pulumi.Input<Map<String, String>?>? attributeMapping;
+  final pulumi.Input<Map<String, String>?>? attributeMapping,
+
   /// An Amazon Web Services identity provider. Not compatible with the property oidc or saml.
   /// Structure is documented below.
-  final pulumi.Input<WorkloadIdentityPoolProviderAws?>? aws;
+  final pulumi.Input<WorkloadIdentityPoolProviderAws?>? aws,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// A description for the provider. Cannot exceed 256 characters.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Whether the provider is disabled. You cannot use a disabled provider to exchange tokens.
   /// However, existing tokens still grant access.
-  final pulumi.Input<bool?>? disabled;
+  final pulumi.Input<bool?>? disabled,
+
   /// A display name for the provider. Cannot exceed 32 characters.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// An OpenId Connect 1.0 identity provider. Not compatible with the property aws or saml.
   /// Structure is documented below.
-  final pulumi.Input<WorkloadIdentityPoolProviderOidc?>? oidc;
+  final pulumi.Input<WorkloadIdentityPoolProviderOidc?>? oidc,
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// An SAML 2.0 identity provider. Not compatible with the property oidc or aws.
   /// Structure is documented below.
-  final pulumi.Input<WorkloadIdentityPoolProviderSaml?>? saml;
+  final pulumi.Input<WorkloadIdentityPoolProviderSaml?>? saml,
+
   /// The ID used for the pool, which is the final component of the pool resource name. This
   /// value should be 4-32 characters, and may contain the characters [a-z0-9-]. The prefix
   /// `gcp-` is reserved for use by Google, and may not be specified.
-  final pulumi.Input<String> workloadIdentityPoolId;
+  required final pulumi.Input<String> workloadIdentityPoolId,
+
   /// The ID for the provider, which becomes the final component of the resource name. This
   /// value must be 4-32 characters, and may contain the characters [a-z0-9-]. The prefix
   /// `gcp-` is reserved for use by Google, and may not be specified.
-  final pulumi.Input<String> workloadIdentityPoolProviderId;
+  required final pulumi.Input<String> workloadIdentityPoolProviderId,
+
   /// An X.509-type identity provider represents a CA. It is trusted to assert a
   /// client identity if the client has a certificate that chains up to this CA.
   /// Structure is documented below.
-  final pulumi.Input<WorkloadIdentityPoolProviderX509?>? x509;
-
-  /// Creates a new [WorkloadIdentityPoolProviderArgs].
-  /// [actorProviders] A list of the resource names of `WorkloadIdentityPoolProvider`s in the same pool
-  /// [attributeCondition] [A Common Expression Language](https://github.com/google/cel-spec) expression, in
-  /// [attributeMapping] Maps attributes from authentication credentials issued by an external identity provider
-  /// [aws] An Amazon Web Services identity provider. Not compatible with the property oidc or saml.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [description] A description for the provider. Cannot exceed 256 characters.
-  /// [disabled] Whether the provider is disabled. You cannot use a disabled provider to exchange tokens.
-  /// [displayName] A display name for the provider. Cannot exceed 32 characters.
-  /// [oidc] An OpenId Connect 1.0 identity provider. Not compatible with the property aws or saml.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [saml] An SAML 2.0 identity provider. Not compatible with the property oidc or aws.
-  /// [workloadIdentityPoolId] The ID used for the pool, which is the final component of the pool resource name. This
-  /// [workloadIdentityPoolProviderId] The ID for the provider, which becomes the final component of the resource name. This
-  /// [x509] An X.509-type identity provider represents a CA. It is trusted to assert a
-  const WorkloadIdentityPoolProviderArgs({
-    this.actorProviders,
-    this.attributeCondition,
-    this.attributeMapping,
-    this.aws,
-    this.deletionPolicy,
-    this.description,
-    this.disabled,
-    this.displayName,
-    this.oidc,
-    this.project,
-    this.saml,
-    required this.workloadIdentityPoolId,
-    required this.workloadIdentityPoolProviderId,
-    this.x509,
-  });
-
+  final pulumi.Input<WorkloadIdentityPoolProviderX509?>? x509,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actorProviders': ?actorProviders,
       'attributeCondition': ?attributeCondition,
       'attributeMapping': ?attributeMapping,
-      'aws': ?pulumi.Input.mapOptionalInputValue<WorkloadIdentityPoolProviderAws, Map<String, dynamic>>(aws, (value) => value.toMap()),
+      'aws':
+          ?pulumi.Input.mapOptionalInputValue<
+            WorkloadIdentityPoolProviderAws,
+            Map<String, dynamic>
+          >(aws, (value) => value.toMap()),
       'deletionPolicy': ?deletionPolicy,
       'description': ?description,
       'disabled': ?disabled,
       'displayName': ?displayName,
-      'oidc': ?pulumi.Input.mapOptionalInputValue<WorkloadIdentityPoolProviderOidc, Map<String, dynamic>>(oidc, (value) => value.toMap()),
+      'oidc':
+          ?pulumi.Input.mapOptionalInputValue<
+            WorkloadIdentityPoolProviderOidc,
+            Map<String, dynamic>
+          >(oidc, (value) => value.toMap()),
       'project': ?project,
-      'saml': ?pulumi.Input.mapOptionalInputValue<WorkloadIdentityPoolProviderSaml, Map<String, dynamic>>(saml, (value) => value.toMap()),
+      'saml':
+          ?pulumi.Input.mapOptionalInputValue<
+            WorkloadIdentityPoolProviderSaml,
+            Map<String, dynamic>
+          >(saml, (value) => value.toMap()),
       'workloadIdentityPoolId': workloadIdentityPoolId,
       'workloadIdentityPoolProviderId': workloadIdentityPoolProviderId,
-      'x509': ?pulumi.Input.mapOptionalInputValue<WorkloadIdentityPoolProviderX509, Map<String, dynamic>>(x509, (value) => value.toMap()),
+      'x509':
+          ?pulumi.Input.mapOptionalInputValue<
+            WorkloadIdentityPoolProviderX509,
+            Map<String, dynamic>
+          >(x509, (value) => value.toMap()),
     };
   }
 
-  factory WorkloadIdentityPoolProviderArgs.fromMap(Map<String, dynamic> map) {
-    return WorkloadIdentityPoolProviderArgs(
-      actorProviders: (() { final guardedValue = map['actorProviders']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      attributeCondition: (() { final guardedValue = map['attributeCondition']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      attributeMapping: (() { final guardedValue = map['attributeMapping']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      aws: (() { final guardedValue = map['aws']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WorkloadIdentityPoolProviderAws.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      disabled: (() { final guardedValue = map['disabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      oidc: (() { final guardedValue = map['oidc']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WorkloadIdentityPoolProviderOidc.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      saml: (() { final guardedValue = map['saml']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WorkloadIdentityPoolProviderSaml.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      workloadIdentityPoolId: pulumi.Input.fromValue(map['workloadIdentityPoolId'] as String),
-      workloadIdentityPoolProviderId: pulumi.Input.fromValue(map['workloadIdentityPoolProviderId'] as String),
-      x509: (() { final guardedValue = map['x509']; if (guardedValue == null) return null; return pulumi.Input.fromValue(WorkloadIdentityPoolProviderX509.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actorProviders: pulumi.decodeOptionalInput(
+        map['actorProviders'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      attributeCondition: pulumi.decodeOptionalInput(
+        map['attributeCondition'],
+        pulumi.decodeString,
+      ),
+      attributeMapping: pulumi.decodeOptionalInput(
+        map['attributeMapping'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      aws: pulumi.decodeOptionalObjectInput(
+        map['aws'],
+        WorkloadIdentityPoolProviderAws.fromMap,
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      disabled: pulumi.decodeOptionalInput(map['disabled'], pulumi.decodeBool),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      oidc: pulumi.decodeOptionalObjectInput(
+        map['oidc'],
+        WorkloadIdentityPoolProviderOidc.fromMap,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      saml: pulumi.decodeOptionalObjectInput(
+        map['saml'],
+        WorkloadIdentityPoolProviderSaml.fromMap,
+      ),
+      workloadIdentityPoolId: pulumi.decodeInput(
+        map['workloadIdentityPoolId'],
+        pulumi.decodeString,
+      ),
+      workloadIdentityPoolProviderId: pulumi.decodeInput(
+        map['workloadIdentityPoolProviderId'],
+        pulumi.decodeString,
+      ),
+      x509: pulumi.decodeOptionalObjectInput(
+        map['x509'],
+        WorkloadIdentityPoolProviderX509.fromMap,
+      ),
     );
   }
 }

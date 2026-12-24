@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PlanWorkflowStepDocumentDbConfigUngraceful {
-  final pulumi.Input<String> ungraceful;
-
-  /// Creates a new [PlanWorkflowStepDocumentDbConfigUngraceful].
-  /// [ungraceful] Required.
-  const PlanWorkflowStepDocumentDbConfigUngraceful({
-    required this.ungraceful,
-  });
-
+class const PlanWorkflowStepDocumentDbConfigUngraceful({
+  required final pulumi.Input<String> ungraceful,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'ungraceful': ungraceful,
-    };
+    return <String, dynamic>{'ungraceful': ungraceful};
   }
 
-  factory PlanWorkflowStepDocumentDbConfigUngraceful.fromMap(Map<String, dynamic> map) {
-    return PlanWorkflowStepDocumentDbConfigUngraceful(
-      ungraceful: pulumi.Input.fromValue(map['ungraceful'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ungraceful: pulumi.decodeInput(map['ungraceful'], pulumi.decodeString),
     );
   }
 }

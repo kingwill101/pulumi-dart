@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'log_analytics_workspace_onboarding_args.dart';
 import 'log_analytics_workspace_onboarding_state.dart';
 
@@ -234,6 +235,7 @@ class LogAnalyticsWorkspaceOnboarding extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** Once a workspace is onboarded to Microsoft Sentinel with `customerManagedKeyEnabled` set to true, it will not be able to be onboarded again with `customerManagedKeyEnabled` set to false.
   late final pulumi.Output<bool?> customerManagedKeyEnabled;
+
   /// Specifies the Workspace Id. Changing this forces the Log Analytics Workspace off the board and onboard again. Changing this forces a new resource to be created.
   late final pulumi.Output<String> workspaceId;
 
@@ -246,12 +248,14 @@ class LogAnalyticsWorkspaceOnboarding extends pulumi.CustomResource {
     LogAnalyticsWorkspaceOnboardingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:sentinel/logAnalyticsWorkspaceOnboarding:LogAnalyticsWorkspaceOnboarding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    customerManagedKeyEnabled = registerOutput<bool?>('customerManagedKeyEnabled');
+         'azure:sentinel/logAnalyticsWorkspaceOnboarding:LogAnalyticsWorkspaceOnboarding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    customerManagedKeyEnabled = registerOutput<bool?>(
+      'customerManagedKeyEnabled',
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 
@@ -274,12 +278,14 @@ class LogAnalyticsWorkspaceOnboarding extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:sentinel/logAnalyticsWorkspaceOnboarding:LogAnalyticsWorkspaceOnboarding',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    customerManagedKeyEnabled = registerOutput<bool?>('customerManagedKeyEnabled');
+         'azure:sentinel/logAnalyticsWorkspaceOnboarding:LogAnalyticsWorkspaceOnboarding',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    customerManagedKeyEnabled = registerOutput<bool?>(
+      'customerManagedKeyEnabled',
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 
@@ -292,7 +298,9 @@ class LogAnalyticsWorkspaceOnboarding extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    customerManagedKeyEnabled = registerOutput<bool?>('customerManagedKeyEnabled');
+    customerManagedKeyEnabled = registerOutput<bool?>(
+      'customerManagedKeyEnabled',
+    );
     workspaceId = registerOutput<String>('workspaceId');
   }
 }

@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Mask a string by replacing its characters with a fixed character.
-class CharacterMaskConfigResponse {
+class const CharacterMaskConfigResponse({
   /// Character to mask the sensitive values. If not supplied, defaults to "*".
-  final pulumi.Input<String> maskingCharacter;
-
-  /// Creates a new [CharacterMaskConfigResponse].
-  /// [maskingCharacter] Character to mask the sensitive values. If not supplied, defaults to "*".
-  const CharacterMaskConfigResponse({
-    required this.maskingCharacter,
-  });
-
+  required final pulumi.Input<String> maskingCharacter,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'maskingCharacter': maskingCharacter,
-    };
+    return <String, dynamic>{'maskingCharacter': maskingCharacter};
   }
 
-  factory CharacterMaskConfigResponse.fromMap(Map<String, dynamic> map) {
-    return CharacterMaskConfigResponse(
-      maskingCharacter: pulumi.Input.fromValue(map['maskingCharacter'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maskingCharacter: pulumi.decodeInput(
+        map['maskingCharacter'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

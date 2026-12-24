@@ -2,21 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class IndexSearchIndexOptions {
+class const IndexSearchIndexOptions({
   /// Optional. The language code used to parse all text fields included in the search index,
   /// for example, "en", "es", "jp".
-  final pulumi.Input<String?>? textLanguage;
+  final pulumi.Input<String?>? textLanguage,
+
   /// Optional. The path to the field that records the text language override of each document.
-  final pulumi.Input<String?>? textLanguageOverrideFieldPath;
-
-  /// Creates a new [IndexSearchIndexOptions].
-  /// [textLanguage] Optional. The language code used to parse all text fields included in the search index,
-  /// [textLanguageOverrideFieldPath] Optional. The path to the field that records the text language override of each document.
-  const IndexSearchIndexOptions({
-    this.textLanguage,
-    this.textLanguageOverrideFieldPath,
-  });
-
+  final pulumi.Input<String?>? textLanguageOverrideFieldPath,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'textLanguage': ?textLanguage,
@@ -24,10 +17,16 @@ class IndexSearchIndexOptions {
     };
   }
 
-  factory IndexSearchIndexOptions.fromMap(Map<String, dynamic> map) {
-    return IndexSearchIndexOptions(
-      textLanguage: (() { final guardedValue = map['textLanguage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      textLanguageOverrideFieldPath: (() { final guardedValue = map['textLanguageOverrideFieldPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      textLanguage: pulumi.decodeOptionalInput(
+        map['textLanguage'],
+        pulumi.decodeString,
+      ),
+      textLanguageOverrideFieldPath: pulumi.decodeOptionalInput(
+        map['textLanguageOverrideFieldPath'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

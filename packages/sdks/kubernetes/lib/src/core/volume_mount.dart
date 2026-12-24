@@ -3,17 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// VolumeMount describes a mounting of a Volume within a container.
-class VolumeMount {
+class const VolumeMount({
   /// bindMountOptions is the list of additional bind mount options to apply when mounting this volume into the container. Allowed values are noexec, nodev, and nosuid. These are Linux mount options and have no effect on Windows nodes. This field is not supported with image volumes. This is an alpha field and requires enabling the VolumeBindMountOptions feature gate.
-  final pulumi.Input<List<String>?>? bindMountOptions;
+  final pulumi.Input<List<String>?>? bindMountOptions,
+
   /// Path within the container at which the volume should be mounted.
-  final pulumi.Input<String> mountPath;
+  required final pulumi.Input<String> mountPath,
+
   /// mountPropagation determines how mounts are propagated from the host to container and the other way around. When not set, MountPropagationNone is used. This field is beta in 1.10. When RecursiveReadOnly is set to IfPossible or to Enabled, MountPropagation must be None or unspecified (which defaults to None).
-  final pulumi.Input<String?>? mountPropagation;
+  final pulumi.Input<String?>? mountPropagation,
+
   /// This must match the Name of a Volume.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
-  final pulumi.Input<bool?>? readOnly;
+  final pulumi.Input<bool?>? readOnly,
+
   /// RecursiveReadOnly specifies whether read-only mounts should be handled recursively.
   ///
   /// If ReadOnly is false, this field has no meaning and must be unspecified.
@@ -23,32 +28,14 @@ class VolumeMount {
   /// If this field is set to IfPossible or Enabled, MountPropagation must be set to None (or be unspecified, which defaults to None).
   ///
   /// If this field is not specified, it is treated as an equivalent of Disabled.
-  final pulumi.Input<String?>? recursiveReadOnly;
+  final pulumi.Input<String?>? recursiveReadOnly,
+
   /// Path within the volume from which the container's volume should be mounted. Defaults to "" (volume's root).
-  final pulumi.Input<String?>? subPath;
+  final pulumi.Input<String?>? subPath,
+
   /// Expanded path within the volume from which the container's volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container's environment. Defaults to "" (volume's root). SubPathExpr and SubPath are mutually exclusive.
-  final pulumi.Input<String?>? subPathExpr;
-
-  /// Creates a new [VolumeMount].
-  /// [bindMountOptions] bindMountOptions is the list of additional bind mount options to apply when mounting this volume into the container. Allowed values are noexec, nodev, and nosuid. These are Linux mount options and have no effect on Windows nodes. This field is not supported with image volumes. This is an alpha field and requires enabling the VolumeBindMountOptions feature gate.
-  /// [mountPath] Path within the container at which the volume should be mounted.
-  /// [mountPropagation] mountPropagation determines how mounts are propagated from the host to container and the other way around. When not set, MountPropagationNone is used. This field is beta in 1.10. When RecursiveReadOnly is set to IfPossible or to Enabled, MountPropagation must be None or unspecified (which defaults to None).
-  /// [name] This must match the Name of a Volume.
-  /// [readOnly] Mounted read-only if true, read-write otherwise (false or unspecified). Defaults to false.
-  /// [recursiveReadOnly] RecursiveReadOnly specifies whether read-only mounts should be handled recursively.
-  /// [subPath] Path within the volume from which the container's volume should be mounted. Defaults to "" (volume's root).
-  /// [subPathExpr] Expanded path within the volume from which the container's volume should be mounted. Behaves similarly to SubPath but environment variable references $(VAR_NAME) are expanded using the container's environment. Defaults to "" (volume's root). SubPathExpr and SubPath are mutually exclusive.
-  const VolumeMount({
-    this.bindMountOptions,
-    required this.mountPath,
-    this.mountPropagation,
-    required this.name,
-    this.readOnly,
-    this.recursiveReadOnly,
-    this.subPath,
-    this.subPathExpr,
-  });
-
+  final pulumi.Input<String?>? subPathExpr,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bindMountOptions': ?bindMountOptions,
@@ -62,16 +49,28 @@ class VolumeMount {
     };
   }
 
-  factory VolumeMount.fromMap(Map<String, dynamic> map) {
-    return VolumeMount(
-      bindMountOptions: (() { final guardedValue = map['bindMountOptions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      mountPath: pulumi.Input.fromValue(map['mountPath'] as String),
-      mountPropagation: (() { final guardedValue = map['mountPropagation']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      readOnly: (() { final guardedValue = map['readOnly']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      recursiveReadOnly: (() { final guardedValue = map['recursiveReadOnly']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subPath: (() { final guardedValue = map['subPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subPathExpr: (() { final guardedValue = map['subPathExpr']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bindMountOptions: pulumi.decodeOptionalInput(
+        map['bindMountOptions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      mountPath: pulumi.decodeInput(map['mountPath'], pulumi.decodeString),
+      mountPropagation: pulumi.decodeOptionalInput(
+        map['mountPropagation'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      readOnly: pulumi.decodeOptionalInput(map['readOnly'], pulumi.decodeBool),
+      recursiveReadOnly: pulumi.decodeOptionalInput(
+        map['recursiveReadOnly'],
+        pulumi.decodeString,
+      ),
+      subPath: pulumi.decodeOptionalInput(map['subPath'], pulumi.decodeString),
+      subPathExpr: pulumi.decodeOptionalInput(
+        map['subPathExpr'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

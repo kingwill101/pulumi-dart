@@ -1,21 +1,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Optional. Configuration for VM IPs.
-enum RuntimeEnvironmentIpConfiguration implements pulumi.PulumiEnum<String> {
+enum RuntimeEnvironmentIpConfiguration(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   workerIpUnspecified("WORKER_IP_UNSPECIFIED"),
   workerIpPublic("WORKER_IP_PUBLIC"),
   workerIpPrivate("WORKER_IP_PRIVATE");
 
-  const RuntimeEnvironmentIpConfiguration(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RuntimeEnvironmentIpConfiguration fromValue(String value) {
-    for (final item in RuntimeEnvironmentIpConfiguration.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RuntimeEnvironmentIpConfiguration value: $value');
-  }
+  static RuntimeEnvironmentIpConfiguration fromValue(String value) =>
+      switch (value) {
+        "WORKER_IP_UNSPECIFIED" => .workerIpUnspecified,
+        "WORKER_IP_PUBLIC" => .workerIpPublic,
+        "WORKER_IP_PRIVATE" => .workerIpPrivate,
+        _ => throw ArgumentError(
+          'Unknown RuntimeEnvironmentIpConfiguration value: $value',
+        ),
+      };
 }

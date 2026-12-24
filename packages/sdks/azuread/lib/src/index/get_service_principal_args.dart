@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getServicePrincipal.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_service_principal_get_service_principal_args_doc}
-class GetServicePrincipalArgs {
+class const GetServicePrincipalArgs({
   /// The client ID of the application associated with this service principal.
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// The display name of the application associated with this service principal.
-  final pulumi.Input<String?>? displayName;
+  final pulumi.Input<String?>? displayName,
+
   /// The object ID of the service principal.
   ///
   /// &gt; One of `clientId`, `displayName` or `objectId` must be specified.
-  final pulumi.Input<String?>? objectId;
-
-  /// Creates a new [GetServicePrincipalArgs].
-  /// [clientId] The client ID of the application associated with this service principal.
-  /// [displayName] The display name of the application associated with this service principal.
-  /// [objectId] The object ID of the service principal.
-  const GetServicePrincipalArgs({
-    this.clientId,
-    this.displayName,
-    this.objectId,
-  });
-
+  final pulumi.Input<String?>? objectId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': ?clientId,
@@ -34,11 +26,20 @@ class GetServicePrincipalArgs {
     };
   }
 
-  factory GetServicePrincipalArgs.fromMap(Map<String, dynamic> map) {
-    return GetServicePrincipalArgs(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      objectId: (() { final guardedValue = map['objectId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      objectId: pulumi.decodeOptionalInput(
+        map['objectId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

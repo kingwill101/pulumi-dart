@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'ftp_user_args.dart';
 import 'ftp_user_state.dart';
 import 'ftp_user_storage_directory_mapping.dart';
@@ -472,6 +473,7 @@ import 'ftp_user_user_credential.dart';
 class FtpUser extends pulumi.CustomResource {
   /// The email address of the service account associated with the user.
   late final pulumi.Output<String> customerServiceAccount;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -479,33 +481,45 @@ class FtpUser extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Resource labels that can contain user-provided metadata.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The location (region) of the Storage FTP User.
   late final pulumi.Output<String> location;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The ID of the server.
   late final pulumi.Output<String> serverId;
+
   /// The provisioning status of the user.
   late final pulumi.Output<String> state;
+
   /// Directory mappings for the Storage FTP user.
   /// Structure is documented below.
-  late final pulumi.Output<List<FtpUserStorageDirectoryMapping>?> storageDirectoryMappings;
+  late final pulumi.Output<List<FtpUserStorageDirectoryMapping>?>
+  storageDirectoryMappings;
+
   /// The credentials associated with the user.
   /// Structure is documented below.
   late final pulumi.Output<List<FtpUserUserCredential>?> userCredentials;
+
   /// The unique ID for the user.
   late final pulumi.Output<String> userId;
+
   /// The SFTP login username for the user.
   late final pulumi.Output<String> username;
 
@@ -518,23 +532,60 @@ class FtpUser extends pulumi.CustomResource {
     FtpUserArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/ftpUser:FtpUser',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:storage/ftpUser:FtpUser',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     customerServiceAccount = registerOutput<String>('customerServiceAccount');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serverId = registerOutput<String>('serverId');
     state = registerOutput<String>('state');
-    storageDirectoryMappings = registerOutput<List<FtpUserStorageDirectoryMapping>?>('storageDirectoryMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FtpUserStorageDirectoryMapping>(guardedValue, (value) => FtpUserStorageDirectoryMapping.fromMap((value as Map).cast<String, dynamic>())); });
-    userCredentials = registerOutput<List<FtpUserUserCredential>?>('userCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FtpUserUserCredential>(guardedValue, (value) => FtpUserUserCredential.fromMap((value as Map).cast<String, dynamic>())); });
+    storageDirectoryMappings =
+        registerOutput<List<FtpUserStorageDirectoryMapping>?>(
+          'storageDirectoryMappings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FtpUserStorageDirectoryMapping.fromMap,
+            ),
+          ),
+        );
+    userCredentials = registerOutput<List<FtpUserUserCredential>?>(
+      'userCredentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FtpUserUserCredential.fromMap),
+      ),
+    );
     userId = registerOutput<String>('userId');
     username = registerOutput<String>('username');
   }
@@ -558,22 +609,59 @@ class FtpUser extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:storage/ftpUser:FtpUser',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:storage/ftpUser:FtpUser',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     customerServiceAccount = registerOutput<String>('customerServiceAccount');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serverId = registerOutput<String>('serverId');
     this.state = registerOutput<String>('state');
-    storageDirectoryMappings = registerOutput<List<FtpUserStorageDirectoryMapping>?>('storageDirectoryMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FtpUserStorageDirectoryMapping>(guardedValue, (value) => FtpUserStorageDirectoryMapping.fromMap((value as Map).cast<String, dynamic>())); });
-    userCredentials = registerOutput<List<FtpUserUserCredential>?>('userCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FtpUserUserCredential>(guardedValue, (value) => FtpUserUserCredential.fromMap((value as Map).cast<String, dynamic>())); });
+    storageDirectoryMappings =
+        registerOutput<List<FtpUserStorageDirectoryMapping>?>(
+          'storageDirectoryMappings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FtpUserStorageDirectoryMapping.fromMap,
+            ),
+          ),
+        );
+    userCredentials = registerOutput<List<FtpUserUserCredential>?>(
+      'userCredentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FtpUserUserCredential.fromMap),
+      ),
+    );
     userId = registerOutput<String>('userId');
     username = registerOutput<String>('username');
   }
@@ -585,20 +673,57 @@ class FtpUser extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     customerServiceAccount = registerOutput<String>('customerServiceAccount');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     location = registerOutput<String>('location');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     serverId = registerOutput<String>('serverId');
     state = registerOutput<String>('state');
-    storageDirectoryMappings = registerOutput<List<FtpUserStorageDirectoryMapping>?>('storageDirectoryMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FtpUserStorageDirectoryMapping>(guardedValue, (value) => FtpUserStorageDirectoryMapping.fromMap((value as Map).cast<String, dynamic>())); });
-    userCredentials = registerOutput<List<FtpUserUserCredential>?>('userCredentials', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<FtpUserUserCredential>(guardedValue, (value) => FtpUserUserCredential.fromMap((value as Map).cast<String, dynamic>())); });
+    storageDirectoryMappings =
+        registerOutput<List<FtpUserStorageDirectoryMapping>?>(
+          'storageDirectoryMappings',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              FtpUserStorageDirectoryMapping.fromMap,
+            ),
+          ),
+        );
+    userCredentials = registerOutput<List<FtpUserUserCredential>?>(
+      'userCredentials',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, FtpUserUserCredential.fromMap),
+      ),
+    );
     userId = registerOutput<String>('userId');
     username = registerOutput<String>('username');
   }

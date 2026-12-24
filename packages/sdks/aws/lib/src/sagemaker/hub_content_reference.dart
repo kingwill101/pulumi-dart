@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hub_content_reference_args.dart';
 import 'hub_content_reference_state.dart';
 import 'hub_content_reference_timeouts.dart';
@@ -317,27 +318,38 @@ import 'hub_content_reference_timeouts.dart';
 class HubContentReference extends pulumi.CustomResource {
   /// ARN of the private SageMaker Hub that contains the content reference.
   late final pulumi.Output<String> hubArn;
+
   /// ARN of the hub content reference (without version suffix). The minVersion is stripped off from the end of this ARN to make it usable to list tags.
   late final pulumi.Output<String> hubContentArn;
+
   /// Name of the hub content reference.
   late final pulumi.Output<String> hubContentName;
+
   /// Status of the hub content reference. Valid values include `Available`, `Importing`, `Deleting`, `ImportFailed`, `DeleteFailed`.
   late final pulumi.Output<String> hubContentStatus;
+
   /// Version of the hub content reference.
   late final pulumi.Output<String> hubContentVersion;
+
   /// Name of the private SageMaker Hub to add the content reference to.
   late final pulumi.Output<String> hubName;
+
   /// Minimum version of the hub content to reference. Use `"1.0.0"` to support all versions. Changing this value to an empty string forces replacement of the resource.
   late final pulumi.Output<String?> minVersion;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of the public SageMaker JumpStart hub content to reference. The ARN must not include a version suffix.
   late final pulumi.Output<String> sagemakerPublicHubContentArn;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<HubContentReferenceTimeouts?> timeouts;
+
   /// ARN of the hub content reference, including the version suffix. Use this for `hub_access_config.hub_content_arn` in `aws.sagemaker.Model`.
   late final pulumi.Output<String> versionedHubContentArn;
 
@@ -350,11 +362,11 @@ class HubContentReference extends pulumi.CustomResource {
     HubContentReferenceArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/hubContentReference:HubContentReference',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:sagemaker/hubContentReference:HubContentReference',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     hubArn = registerOutput<String>('hubArn');
     hubContentArn = registerOutput<String>('hubContentArn');
     hubContentName = registerOutput<String>('hubContentName');
@@ -363,10 +375,28 @@ class HubContentReference extends pulumi.CustomResource {
     hubName = registerOutput<String>('hubName');
     minVersion = registerOutput<String?>('minVersion');
     region = registerOutput<String>('region');
-    sagemakerPublicHubContentArn = registerOutput<String>('sagemakerPublicHubContentArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<HubContentReferenceTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubContentReferenceTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sagemakerPublicHubContentArn = registerOutput<String>(
+      'sagemakerPublicHubContentArn',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<HubContentReferenceTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubContentReferenceTimeouts.fromMap),
+    );
     versionedHubContentArn = registerOutput<String>('versionedHubContentArn');
   }
 
@@ -389,11 +419,11 @@ class HubContentReference extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:sagemaker/hubContentReference:HubContentReference',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:sagemaker/hubContentReference:HubContentReference',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     hubArn = registerOutput<String>('hubArn');
     hubContentArn = registerOutput<String>('hubContentArn');
     hubContentName = registerOutput<String>('hubContentName');
@@ -402,10 +432,28 @@ class HubContentReference extends pulumi.CustomResource {
     hubName = registerOutput<String>('hubName');
     minVersion = registerOutput<String?>('minVersion');
     region = registerOutput<String>('region');
-    sagemakerPublicHubContentArn = registerOutput<String>('sagemakerPublicHubContentArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<HubContentReferenceTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubContentReferenceTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sagemakerPublicHubContentArn = registerOutput<String>(
+      'sagemakerPublicHubContentArn',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<HubContentReferenceTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubContentReferenceTimeouts.fromMap),
+    );
     versionedHubContentArn = registerOutput<String>('versionedHubContentArn');
   }
 
@@ -426,10 +474,28 @@ class HubContentReference extends pulumi.CustomResource {
     hubName = registerOutput<String>('hubName');
     minVersion = registerOutput<String?>('minVersion');
     region = registerOutput<String>('region');
-    sagemakerPublicHubContentArn = registerOutput<String>('sagemakerPublicHubContentArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    timeouts = registerOutput<HubContentReferenceTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HubContentReferenceTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    sagemakerPublicHubContentArn = registerOutput<String>(
+      'sagemakerPublicHubContentArn',
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    timeouts = registerOutput<HubContentReferenceTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HubContentReferenceTimeouts.fromMap),
+    );
     versionedHubContentArn = registerOutput<String>('versionedHubContentArn');
   }
 }

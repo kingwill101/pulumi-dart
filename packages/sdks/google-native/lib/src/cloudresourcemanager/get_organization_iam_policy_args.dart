@@ -6,24 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrganizationIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_cloudresourcemanager_v1_get_organization_iam_policy_args_doc}
-class GetOrganizationIamPolicyArgs {
-  final pulumi.Input<String> organizationId;
-
-  /// Creates a new [GetOrganizationIamPolicyArgs].
-  /// [organizationId] Required.
-  const GetOrganizationIamPolicyArgs({
-    required this.organizationId,
-  });
-
+class const GetOrganizationIamPolicyArgs({
+  required final pulumi.Input<String> organizationId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'organizationId': organizationId,
-    };
+    return <String, dynamic>{'organizationId': organizationId};
   }
 
-  factory GetOrganizationIamPolicyArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrganizationIamPolicyArgs(
-      organizationId: pulumi.Input.fromValue(map['organizationId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      organizationId: pulumi.decodeInput(
+        map['organizationId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

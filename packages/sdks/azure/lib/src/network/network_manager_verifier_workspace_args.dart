@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NetworkManagerVerifierWorkspace.
 /// {@endtemplate}
 /// {@macro pulumi_network_network_manager_verifier_workspace_network_manager_verifier_workspace_args_doc}
-class NetworkManagerVerifierWorkspaceArgs {
+class const NetworkManagerVerifierWorkspaceArgs({
   /// The Description of the Network Manager Verifier Workspace.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The Azure Region where the Network Manager Verifier Workspace should exist. Changing this forces a new Network Manager Verifier Workspace to be created.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name which should be used for this Network Manager Verifier Workspace. Changing this forces a new Network Manager Verifier Workspace to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The ID of the Network Manager. Changing this forces a new Network Manager Verifier Workspace to be created.
-  final pulumi.Input<String> networkManagerId;
+  required final pulumi.Input<String> networkManagerId,
+
   /// A mapping of tags which should be assigned to the Network Manager Verifier Workspace.
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [NetworkManagerVerifierWorkspaceArgs].
-  /// [description] The Description of the Network Manager Verifier Workspace.
-  /// [location] The Azure Region where the Network Manager Verifier Workspace should exist. Changing this forces a new Network Manager Verifier Workspace to be created.
-  /// [name] The name which should be used for this Network Manager Verifier Workspace. Changing this forces a new Network Manager Verifier Workspace to be created.
-  /// [networkManagerId] The ID of the Network Manager. Changing this forces a new Network Manager Verifier Workspace to be created.
-  /// [tags] A mapping of tags which should be assigned to the Network Manager Verifier Workspace.
-  const NetworkManagerVerifierWorkspaceArgs({
-    this.description,
-    this.location,
-    this.name,
-    required this.networkManagerId,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -42,13 +32,25 @@ class NetworkManagerVerifierWorkspaceArgs {
     };
   }
 
-  factory NetworkManagerVerifierWorkspaceArgs.fromMap(Map<String, dynamic> map) {
-    return NetworkManagerVerifierWorkspaceArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkManagerId: pulumi.Input.fromValue(map['networkManagerId'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      networkManagerId: pulumi.decodeInput(
+        map['networkManagerId'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

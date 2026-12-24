@@ -1,72 +1,67 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'address_prefix_item.dart';
 
 /// {@template pulumi_network_security_user_rule_args_doc}
 /// The set of arguments for SecurityUserRule.
 /// {@endtemplate}
 /// {@macro pulumi_network_security_user_rule_args_doc}
-class SecurityUserRuleArgs {
+class const SecurityUserRuleArgs({
   /// The name of the network manager Security Configuration.
-  final pulumi.Input<String> configurationName;
+  required final pulumi.Input<String> configurationName,
+
   /// A description for this rule.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// The destination port ranges.
-  final pulumi.Input<List<String>?>? destinationPortRanges;
+  final pulumi.Input<List<String>?>? destinationPortRanges,
+
   /// The destination address prefixes. CIDR or destination IP ranges.
-  final pulumi.Input<List<AddressPrefixItem>?>? destinations;
+  final pulumi.Input<List<AddressPrefixItem>?>? destinations,
+
   /// Indicates if the traffic matched against the rule in inbound or outbound.
-  final pulumi.Input<dynamic> direction;
+  required final pulumi.Input<dynamic> direction,
+
   /// The name of the network manager.
-  final pulumi.Input<String> networkManagerName;
+  required final pulumi.Input<String> networkManagerName,
+
   /// Network protocol this rule applies to.
-  final pulumi.Input<dynamic> protocol;
+  required final pulumi.Input<dynamic> protocol,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the network manager security Configuration rule collection.
-  final pulumi.Input<String> ruleCollectionName;
+  required final pulumi.Input<String> ruleCollectionName,
+
   /// The name of the rule.
-  final pulumi.Input<String?>? ruleName;
+  final pulumi.Input<String?>? ruleName,
+
   /// The source port ranges.
-  final pulumi.Input<List<String>?>? sourcePortRanges;
+  final pulumi.Input<List<String>?>? sourcePortRanges,
+
   /// The CIDR or source IP ranges.
-  final pulumi.Input<List<AddressPrefixItem>?>? sources;
-
-  /// Creates a new [SecurityUserRuleArgs].
-  /// [configurationName] The name of the network manager Security Configuration.
-  /// [description] A description for this rule.
-  /// [destinationPortRanges] The destination port ranges.
-  /// [destinations] The destination address prefixes. CIDR or destination IP ranges.
-  /// [direction] Indicates if the traffic matched against the rule in inbound or outbound.
-  /// [networkManagerName] The name of the network manager.
-  /// [protocol] Network protocol this rule applies to.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [ruleCollectionName] The name of the network manager security Configuration rule collection.
-  /// [ruleName] The name of the rule.
-  /// [sourcePortRanges] The source port ranges.
-  /// [sources] The CIDR or source IP ranges.
-  const SecurityUserRuleArgs({
-    required this.configurationName,
-    this.description,
-    this.destinationPortRanges,
-    this.destinations,
-    required this.direction,
-    required this.networkManagerName,
-    required this.protocol,
-    required this.resourceGroupName,
-    required this.ruleCollectionName,
-    this.ruleName,
-    this.sourcePortRanges,
-    this.sources,
-  });
-
+  final pulumi.Input<List<AddressPrefixItem>?>? sources,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationName': configurationName,
       'description': ?description,
       'destinationPortRanges': ?destinationPortRanges,
-      'destinations': ?pulumi.Input.mapOptionalInputValue<List<AddressPrefixItem>, List<Map<String, dynamic>>>(destinations, (value) => pulumi.Input.encodeList<AddressPrefixItem, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'destinations':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<AddressPrefixItem>,
+            List<Map<String, dynamic>>
+          >(
+            destinations,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AddressPrefixItem,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'direction': direction,
       'networkManagerName': networkManagerName,
       'protocol': protocol,
@@ -74,24 +69,65 @@ class SecurityUserRuleArgs {
       'ruleCollectionName': ruleCollectionName,
       'ruleName': ?ruleName,
       'sourcePortRanges': ?sourcePortRanges,
-      'sources': ?pulumi.Input.mapOptionalInputValue<List<AddressPrefixItem>, List<Map<String, dynamic>>>(sources, (value) => pulumi.Input.encodeList<AddressPrefixItem, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'sources':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<AddressPrefixItem>,
+            List<Map<String, dynamic>>
+          >(
+            sources,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AddressPrefixItem,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory SecurityUserRuleArgs.fromMap(Map<String, dynamic> map) {
-    return SecurityUserRuleArgs(
-      configurationName: pulumi.Input.fromValue(map['configurationName'] as String),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destinationPortRanges: (() { final guardedValue = map['destinationPortRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      destinations: (() { final guardedValue = map['destinations']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<AddressPrefixItem>(guardedValue, (value) => AddressPrefixItem.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      direction: pulumi.Input.fromValue(map['direction']),
-      networkManagerName: pulumi.Input.fromValue(map['networkManagerName'] as String),
-      protocol: pulumi.Input.fromValue(map['protocol']),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      ruleCollectionName: pulumi.Input.fromValue(map['ruleCollectionName'] as String),
-      ruleName: (() { final guardedValue = map['ruleName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourcePortRanges: (() { final guardedValue = map['sourcePortRanges']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      sources: (() { final guardedValue = map['sources']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<AddressPrefixItem>(guardedValue, (value) => AddressPrefixItem.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationName: pulumi.decodeInput(
+        map['configurationName'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      destinationPortRanges: pulumi.decodeOptionalInput(
+        map['destinationPortRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      destinations: pulumi.decodeOptionalInput(
+        map['destinations'],
+        (value) => pulumi.decodeObjectList(value, AddressPrefixItem.fromMap),
+      ),
+      direction: pulumi.decodeInput(map['direction'], (value) => value),
+      networkManagerName: pulumi.decodeInput(
+        map['networkManagerName'],
+        pulumi.decodeString,
+      ),
+      protocol: pulumi.decodeInput(map['protocol'], (value) => value),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      ruleCollectionName: pulumi.decodeInput(
+        map['ruleCollectionName'],
+        pulumi.decodeString,
+      ),
+      ruleName: pulumi.decodeOptionalInput(
+        map['ruleName'],
+        pulumi.decodeString,
+      ),
+      sourcePortRanges: pulumi.decodeOptionalInput(
+        map['sourcePortRanges'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      sources: pulumi.decodeOptionalInput(
+        map['sources'],
+        (value) => pulumi.decodeObjectList(value, AddressPrefixItem.fromMap),
+      ),
     );
   }
 }

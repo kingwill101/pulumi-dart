@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'spoke_args.dart';
 import 'spoke_gateway.dart';
 import 'spoke_linked_interconnect_attachments.dart';
@@ -4217,6 +4218,7 @@ import 'spoke_state.dart';
 class Spoke extends pulumi.CustomResource {
   /// Output only. The time the spoke was created.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -4224,53 +4226,75 @@ class Spoke extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// An optional description of the spoke.
   late final pulumi.Output<String?> description;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// This is a gateway that can apply specialized processing to traffic going through it.
   /// Structure is documented below.
   late final pulumi.Output<SpokeGateway?> gateway;
+
   /// The name of the group that this spoke is associated with.
   late final pulumi.Output<String> group;
+
   /// Immutable. The URI of the hub that this spoke is attached to.
   late final pulumi.Output<String> hub;
+
   /// Optional labels in key:value format. For more information about labels, see [Requirements for labels](https://docs.cloud.google.com/resource-manager/docs/creating-managing-labels#requirements).
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// A collection of VLAN attachment resources. These resources should be redundant attachments that all advertise the same prefixes to Google Cloud. Alternatively, in active/passive configurations, all attachments should be capable of advertising the same prefixes.
   /// Structure is documented below.
-  late final pulumi.Output<SpokeLinkedInterconnectAttachments?> linkedInterconnectAttachments;
+  late final pulumi.Output<SpokeLinkedInterconnectAttachments?>
+  linkedInterconnectAttachments;
+
   /// Producer VPC network that is associated with the spoke.
   /// Structure is documented below.
-  late final pulumi.Output<SpokeLinkedProducerVpcNetwork?> linkedProducerVpcNetwork;
+  late final pulumi.Output<SpokeLinkedProducerVpcNetwork?>
+  linkedProducerVpcNetwork;
+
   /// The URIs of linked Router appliance resources
   /// Structure is documented below.
-  late final pulumi.Output<SpokeLinkedRouterApplianceInstances?> linkedRouterApplianceInstances;
+  late final pulumi.Output<SpokeLinkedRouterApplianceInstances?>
+  linkedRouterApplianceInstances;
+
   /// VPC network that is associated with the spoke.
   /// Structure is documented below.
   late final pulumi.Output<SpokeLinkedVpcNetwork?> linkedVpcNetwork;
+
   /// The URIs of linked VPN tunnel resources
   /// Structure is documented below.
   late final pulumi.Output<SpokeLinkedVpnTunnels?> linkedVpnTunnels;
+
   /// The location for the resource
   late final pulumi.Output<String> location;
+
   /// Immutable. The name of the spoke. Spoke names must be unique.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// The reasons for the current state in the lifecycle
   /// Structure is documented below.
   late final pulumi.Output<List<SpokeReason>> reasons;
+
   /// Output only. The current lifecycle state of this spoke.
   late final pulumi.Output<String> state;
+
   /// Output only. The Google-generated UUID for the spoke. This value is unique across all spoke resources. If a spoke is deleted and another with the same name is created, the new spoke is assigned a different unique_id.
   late final pulumi.Output<String> uniqueId;
+
   /// Output only. The time the spoke was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -4278,35 +4302,89 @@ class Spoke extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Spoke]. {@macro pulumi_networkconnectivity_spoke_spoke_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Spoke(
-    String name, {
-    SpokeArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:networkconnectivity/spoke:Spoke',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+  Spoke(String name, {SpokeArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:networkconnectivity/spoke:Spoke',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+      ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gateway = registerOutput<SpokeGateway?>('gateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeGateway.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gateway = registerOutput<SpokeGateway?>(
+      'gateway',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SpokeGateway.fromMap),
+    );
     group = registerOutput<String>('group');
     hub = registerOutput<String>('hub');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    linkedInterconnectAttachments = registerOutput<SpokeLinkedInterconnectAttachments?>('linkedInterconnectAttachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeLinkedInterconnectAttachments.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    linkedProducerVpcNetwork = registerOutput<SpokeLinkedProducerVpcNetwork?>('linkedProducerVpcNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeLinkedProducerVpcNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    linkedRouterApplianceInstances = registerOutput<SpokeLinkedRouterApplianceInstances?>('linkedRouterApplianceInstances', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeLinkedRouterApplianceInstances.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    linkedVpcNetwork = registerOutput<SpokeLinkedVpcNetwork?>('linkedVpcNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeLinkedVpcNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    linkedVpnTunnels = registerOutput<SpokeLinkedVpnTunnels?>('linkedVpnTunnels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeLinkedVpnTunnels.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    linkedInterconnectAttachments =
+        registerOutput<SpokeLinkedInterconnectAttachments?>(
+          'linkedInterconnectAttachments',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SpokeLinkedInterconnectAttachments.fromMap,
+          ),
+        );
+    linkedProducerVpcNetwork = registerOutput<SpokeLinkedProducerVpcNetwork?>(
+      'linkedProducerVpcNetwork',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SpokeLinkedProducerVpcNetwork.fromMap,
+      ),
+    );
+    linkedRouterApplianceInstances =
+        registerOutput<SpokeLinkedRouterApplianceInstances?>(
+          'linkedRouterApplianceInstances',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SpokeLinkedRouterApplianceInstances.fromMap,
+          ),
+        );
+    linkedVpcNetwork = registerOutput<SpokeLinkedVpcNetwork?>(
+      'linkedVpcNetwork',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpokeLinkedVpcNetwork.fromMap),
+    );
+    linkedVpnTunnels = registerOutput<SpokeLinkedVpnTunnels?>(
+      'linkedVpnTunnels',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpokeLinkedVpnTunnels.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    reasons = registerOutput<List<SpokeReason>>('reasons', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpokeReason>(guardedValue, (value) => SpokeReason.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    reasons = registerOutput<List<SpokeReason>>(
+      'reasons',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SpokeReason.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
     uniqueId = registerOutput<String>('uniqueId');
     updateTime = registerOutput<String>('updateTime');
@@ -4331,29 +4409,86 @@ class Spoke extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:networkconnectivity/spoke:Spoke',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:networkconnectivity/spoke:Spoke',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gateway = registerOutput<SpokeGateway?>('gateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeGateway.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gateway = registerOutput<SpokeGateway?>(
+      'gateway',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SpokeGateway.fromMap),
+    );
     group = registerOutput<String>('group');
     hub = registerOutput<String>('hub');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    linkedInterconnectAttachments = registerOutput<SpokeLinkedInterconnectAttachments?>('linkedInterconnectAttachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeLinkedInterconnectAttachments.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    linkedProducerVpcNetwork = registerOutput<SpokeLinkedProducerVpcNetwork?>('linkedProducerVpcNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeLinkedProducerVpcNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    linkedRouterApplianceInstances = registerOutput<SpokeLinkedRouterApplianceInstances?>('linkedRouterApplianceInstances', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeLinkedRouterApplianceInstances.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    linkedVpcNetwork = registerOutput<SpokeLinkedVpcNetwork?>('linkedVpcNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeLinkedVpcNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    linkedVpnTunnels = registerOutput<SpokeLinkedVpnTunnels?>('linkedVpnTunnels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeLinkedVpnTunnels.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    linkedInterconnectAttachments =
+        registerOutput<SpokeLinkedInterconnectAttachments?>(
+          'linkedInterconnectAttachments',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SpokeLinkedInterconnectAttachments.fromMap,
+          ),
+        );
+    linkedProducerVpcNetwork = registerOutput<SpokeLinkedProducerVpcNetwork?>(
+      'linkedProducerVpcNetwork',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SpokeLinkedProducerVpcNetwork.fromMap,
+      ),
+    );
+    linkedRouterApplianceInstances =
+        registerOutput<SpokeLinkedRouterApplianceInstances?>(
+          'linkedRouterApplianceInstances',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SpokeLinkedRouterApplianceInstances.fromMap,
+          ),
+        );
+    linkedVpcNetwork = registerOutput<SpokeLinkedVpcNetwork?>(
+      'linkedVpcNetwork',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpokeLinkedVpcNetwork.fromMap),
+    );
+    linkedVpnTunnels = registerOutput<SpokeLinkedVpnTunnels?>(
+      'linkedVpnTunnels',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpokeLinkedVpnTunnels.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    reasons = registerOutput<List<SpokeReason>>('reasons', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpokeReason>(guardedValue, (value) => SpokeReason.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    reasons = registerOutput<List<SpokeReason>>(
+      'reasons',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SpokeReason.fromMap),
+      ),
+    );
     this.state = registerOutput<String>('state');
     uniqueId = registerOutput<String>('uniqueId');
     updateTime = registerOutput<String>('updateTime');
@@ -4366,27 +4501,84 @@ class Spoke extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gateway = registerOutput<SpokeGateway?>('gateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeGateway.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gateway = registerOutput<SpokeGateway?>(
+      'gateway',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, SpokeGateway.fromMap),
+    );
     group = registerOutput<String>('group');
     hub = registerOutput<String>('hub');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    linkedInterconnectAttachments = registerOutput<SpokeLinkedInterconnectAttachments?>('linkedInterconnectAttachments', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeLinkedInterconnectAttachments.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    linkedProducerVpcNetwork = registerOutput<SpokeLinkedProducerVpcNetwork?>('linkedProducerVpcNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeLinkedProducerVpcNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    linkedRouterApplianceInstances = registerOutput<SpokeLinkedRouterApplianceInstances?>('linkedRouterApplianceInstances', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeLinkedRouterApplianceInstances.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    linkedVpcNetwork = registerOutput<SpokeLinkedVpcNetwork?>('linkedVpcNetwork', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeLinkedVpcNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    linkedVpnTunnels = registerOutput<SpokeLinkedVpnTunnels?>('linkedVpnTunnels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SpokeLinkedVpnTunnels.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    linkedInterconnectAttachments =
+        registerOutput<SpokeLinkedInterconnectAttachments?>(
+          'linkedInterconnectAttachments',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SpokeLinkedInterconnectAttachments.fromMap,
+          ),
+        );
+    linkedProducerVpcNetwork = registerOutput<SpokeLinkedProducerVpcNetwork?>(
+      'linkedProducerVpcNetwork',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        SpokeLinkedProducerVpcNetwork.fromMap,
+      ),
+    );
+    linkedRouterApplianceInstances =
+        registerOutput<SpokeLinkedRouterApplianceInstances?>(
+          'linkedRouterApplianceInstances',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            SpokeLinkedRouterApplianceInstances.fromMap,
+          ),
+        );
+    linkedVpcNetwork = registerOutput<SpokeLinkedVpcNetwork?>(
+      'linkedVpcNetwork',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpokeLinkedVpcNetwork.fromMap),
+    );
+    linkedVpnTunnels = registerOutput<SpokeLinkedVpnTunnels?>(
+      'linkedVpnTunnels',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SpokeLinkedVpnTunnels.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    reasons = registerOutput<List<SpokeReason>>('reasons', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SpokeReason>(guardedValue, (value) => SpokeReason.fromMap((value as Map).cast<String, dynamic>())); });
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    reasons = registerOutput<List<SpokeReason>>(
+      'reasons',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SpokeReason.fromMap),
+      ),
+    );
     state = registerOutput<String>('state');
     uniqueId = registerOutput<String>('uniqueId');
     updateTime = registerOutput<String>('updateTime');

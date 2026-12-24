@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SAML.
 /// {@endtemplate}
 /// {@macro pulumi_api_auth_samlargs_doc}
-class SAMLArgs {
+class const SAMLArgs({
   /// The new IDP SSO descriptor XML for the SAML configuration.
-  final pulumi.Input<String?>? newIdpSsoDescriptor;
+  final pulumi.Input<String?>? newIdpSsoDescriptor,
+
   /// The organization name
-  final pulumi.Input<String> orgName;
-
-  /// Creates a new [SAMLArgs].
-  /// [newIdpSsoDescriptor] The new IDP SSO descriptor XML for the SAML configuration.
-  /// [orgName] The organization name
-  const SAMLArgs({
-    this.newIdpSsoDescriptor,
-    required this.orgName,
-  });
-
+  required final pulumi.Input<String> orgName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'newIdpSsoDescriptor': ?newIdpSsoDescriptor,
@@ -27,10 +20,13 @@ class SAMLArgs {
     };
   }
 
-  factory SAMLArgs.fromMap(Map<String, dynamic> map) {
-    return SAMLArgs(
-      newIdpSsoDescriptor: (() { final guardedValue = map['newIdpSsoDescriptor']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      orgName: pulumi.Input.fromValue(map['orgName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      newIdpSsoDescriptor: pulumi.decodeOptionalInput(
+        map['newIdpSsoDescriptor'],
+        pulumi.decodeString,
+      ),
+      orgName: pulumi.decodeInput(map['orgName'], pulumi.decodeString),
     );
   }
 }

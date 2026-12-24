@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getP2sVpnGatewayP2sVpnConnectionHealthDetailed.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_p2s_vpn_gateway_p2s_vpn_connection_health_detailed_args_doc}
-class GetP2sVpnGatewayP2sVpnConnectionHealthDetailedArgs {
+class const GetP2sVpnGatewayP2sVpnConnectionHealthDetailedArgs({
   /// The name of the P2SVpnGateway.
-  final pulumi.Input<String> gatewayName;
+  required final pulumi.Input<String> gatewayName,
+
   /// The sas-url to download the P2S Vpn connection health detail.
-  final pulumi.Input<String?>? outputBlobSasUrl;
+  final pulumi.Input<String?>? outputBlobSasUrl,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The list of p2s vpn user names whose p2s vpn connection detailed health to retrieve for.
-  final pulumi.Input<List<String>?>? vpnUserNamesFilter;
-
-  /// Creates a new [GetP2sVpnGatewayP2sVpnConnectionHealthDetailedArgs].
-  /// [gatewayName] The name of the P2SVpnGateway.
-  /// [outputBlobSasUrl] The sas-url to download the P2S Vpn connection health detail.
-  /// [resourceGroupName] The name of the resource group.
-  /// [vpnUserNamesFilter] The list of p2s vpn user names whose p2s vpn connection detailed health to retrieve for.
-  const GetP2sVpnGatewayP2sVpnConnectionHealthDetailedArgs({
-    required this.gatewayName,
-    this.outputBlobSasUrl,
-    required this.resourceGroupName,
-    this.vpnUserNamesFilter,
-  });
-
+  final pulumi.Input<List<String>?>? vpnUserNamesFilter,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'gatewayName': gatewayName,
@@ -37,12 +28,21 @@ class GetP2sVpnGatewayP2sVpnConnectionHealthDetailedArgs {
     };
   }
 
-  factory GetP2sVpnGatewayP2sVpnConnectionHealthDetailedArgs.fromMap(Map<String, dynamic> map) {
-    return GetP2sVpnGatewayP2sVpnConnectionHealthDetailedArgs(
-      gatewayName: pulumi.Input.fromValue(map['gatewayName'] as String),
-      outputBlobSasUrl: (() { final guardedValue = map['outputBlobSasUrl']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vpnUserNamesFilter: (() { final guardedValue = map['vpnUserNamesFilter']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      gatewayName: pulumi.decodeInput(map['gatewayName'], pulumi.decodeString),
+      outputBlobSasUrl: pulumi.decodeOptionalInput(
+        map['outputBlobSasUrl'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vpnUserNamesFilter: pulumi.decodeOptionalInput(
+        map['vpnUserNamesFilter'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

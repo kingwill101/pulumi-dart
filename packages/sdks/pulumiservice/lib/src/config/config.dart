@@ -31,7 +31,6 @@ class PulumiserviceConfig {
   }
 
   bool get apiUrlIsSecret => _isSecret('apiUrl');
-
 }
 
 const config = PulumiserviceConfig();

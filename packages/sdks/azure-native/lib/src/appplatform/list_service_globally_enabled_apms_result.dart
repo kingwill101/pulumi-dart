@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by listServiceGloballyEnabledApms.
-class ListServiceGloballyEnabledApmsResult {
+class const ListServiceGloballyEnabledApmsResult({
   /// Collection of the globally enabled APMs
-  final List<String>? value;
-
-  /// Creates a new [ListServiceGloballyEnabledApmsResult].
-  /// [value] Collection of the globally enabled APMs
-  const ListServiceGloballyEnabledApmsResult({
-    this.value,
-  });
-
+  final List<String>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'value': ?value,
-    };
+    return <String, dynamic>{'value': ?value};
   }
 
-  factory ListServiceGloballyEnabledApmsResult.fromMap(Map<String, dynamic> map) {
-    return ListServiceGloballyEnabledApmsResult(
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      value: pulumi.decodeOptional(
+        map['value'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for RouteResponse.
 /// {@endtemplate}
 /// {@macro pulumi_apigatewayv2_route_response_route_response_args_doc}
-class RouteResponseArgs {
+class const RouteResponseArgs({
   /// API identifier.
-  final pulumi.Input<String> apiId;
+  required final pulumi.Input<String> apiId,
+
   /// [Model selection expression](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-selection-expressions.html#apigateway-websocket-api-model-selection-expressions) for the route response.
-  final pulumi.Input<String?>? modelSelectionExpression;
+  final pulumi.Input<String?>? modelSelectionExpression,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Response models for the route response.
-  final pulumi.Input<Map<String, String>?>? responseModels;
+  final pulumi.Input<Map<String, String>?>? responseModels,
+
   /// Identifier of the `aws.apigatewayv2.Route`.
-  final pulumi.Input<String> routeId;
+  required final pulumi.Input<String> routeId,
+
   /// Route response key.
-  final pulumi.Input<String> routeResponseKey;
-
-  /// Creates a new [RouteResponseArgs].
-  /// [apiId] API identifier.
-  /// [modelSelectionExpression] [Model selection expression](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api-selection-expressions.html#apigateway-websocket-api-model-selection-expressions) for the route response.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [responseModels] Response models for the route response.
-  /// [routeId] Identifier of the `aws.apigatewayv2.Route`.
-  /// [routeResponseKey] Route response key.
-  const RouteResponseArgs({
-    required this.apiId,
-    this.modelSelectionExpression,
-    this.region,
-    this.responseModels,
-    required this.routeId,
-    required this.routeResponseKey,
-  });
-
+  required final pulumi.Input<String> routeResponseKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiId': apiId,
@@ -47,14 +36,23 @@ class RouteResponseArgs {
     };
   }
 
-  factory RouteResponseArgs.fromMap(Map<String, dynamic> map) {
-    return RouteResponseArgs(
-      apiId: pulumi.Input.fromValue(map['apiId'] as String),
-      modelSelectionExpression: (() { final guardedValue = map['modelSelectionExpression']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      responseModels: (() { final guardedValue = map['responseModels']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      routeId: pulumi.Input.fromValue(map['routeId'] as String),
-      routeResponseKey: pulumi.Input.fromValue(map['routeResponseKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeInput(map['apiId'], pulumi.decodeString),
+      modelSelectionExpression: pulumi.decodeOptionalInput(
+        map['modelSelectionExpression'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      responseModels: pulumi.decodeOptionalInput(
+        map['responseModels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      routeId: pulumi.decodeInput(map['routeId'], pulumi.decodeString),
+      routeResponseKey: pulumi.decodeInput(
+        map['routeResponseKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

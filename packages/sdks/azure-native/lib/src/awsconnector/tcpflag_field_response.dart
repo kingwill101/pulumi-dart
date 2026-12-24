@@ -3,31 +3,27 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of TCPFlagField
-class TCPFlagFieldResponse {
+class const TCPFlagFieldResponse({
   /// Property flags
-  final pulumi.Input<List<String>?>? flags;
+  final pulumi.Input<List<String>?>? flags,
+
   /// Property masks
-  final pulumi.Input<List<String>?>? masks;
-
-  /// Creates a new [TCPFlagFieldResponse].
-  /// [flags] Property flags
-  /// [masks] Property masks
-  const TCPFlagFieldResponse({
-    this.flags,
-    this.masks,
-  });
-
+  final pulumi.Input<List<String>?>? masks,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'flags': ?flags,
-      'masks': ?masks,
-    };
+    return <String, dynamic>{'flags': ?flags, 'masks': ?masks};
   }
 
-  factory TCPFlagFieldResponse.fromMap(Map<String, dynamic> map) {
-    return TCPFlagFieldResponse(
-      flags: (() { final guardedValue = map['flags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      masks: (() { final guardedValue = map['masks']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      flags: pulumi.decodeOptionalInput(
+        map['flags'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      masks: pulumi.decodeOptionalInput(
+        map['masks'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

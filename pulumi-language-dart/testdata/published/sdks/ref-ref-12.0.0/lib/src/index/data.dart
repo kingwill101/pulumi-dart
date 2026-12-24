@@ -3,39 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 import 'inner_data.dart';
 
-class Data {
-  final pulumi.Input<List<bool>> boolArray;
-  final pulumi.Input<bool> boolean;
-  final pulumi.Input<double> float;
-  final pulumi.Input<InnerData> innerData;
-  final pulumi.Input<List<InnerData>?>? innerDataList;
-  final pulumi.Input<int> integer;
-  final pulumi.Input<InnerData?>? optionalInner;
-  final pulumi.Input<String> string_;
-  final pulumi.Input<Map<String, String>> stringMap;
-
-  /// Creates a new [Data].
-  /// [boolArray] Required.
-  /// [boolean] Required.
-  /// [float] Required.
-  /// [innerData] Required.
-  /// [innerDataList] Optional.
-  /// [integer] Required.
-  /// [optionalInner] Optional.
-  /// [string_] Required.
-  /// [stringMap] Required.
-  const Data({
-    required this.boolArray,
-    required this.boolean,
-    required this.float,
-    required this.innerData,
-    this.innerDataList,
-    required this.integer,
-    this.optionalInner,
-    required this.string_,
-    required this.stringMap,
-  });
-
+class const Data({
+  required final pulumi.Input<List<bool>> boolArray,
+  required final pulumi.Input<bool> boolean,
+  required final pulumi.Input<double> float,
+  required final pulumi.Input<InnerData> innerData,
+  final pulumi.Input<List<InnerData>?>? innerDataList,
+  required final pulumi.Input<int> integer,
+  final pulumi.Input<InnerData?>? optionalInner,
+  required final pulumi.Input<String> string_,
+  required final pulumi.Input<Map<String, String>> stringMap,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'boolArray': boolArray,
@@ -50,17 +28,17 @@ class Data {
     };
   }
 
-  factory Data.fromMap(Map<String, dynamic> map) {
-    return Data(
-      boolArray: pulumi.Input.fromValue((map['boolArray'] as List).cast<bool>()),
-      boolean: pulumi.Input.fromValue(map['boolean'] as bool),
-      float: pulumi.Input.fromValue((map['float'] as num).toDouble()),
-      innerData: pulumi.Input.fromValue(InnerData.fromMap((map['innerData']! as Map).cast<String, dynamic>())),
-      innerDataList: (() { final guardedValue = map['innerDataList']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<InnerData>(guardedValue, (value) => InnerData.fromMap((value as Map).cast<String, dynamic>()))); })(),
-      integer: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['integer'])),
-      optionalInner: (() { final guardedValue = map['optionalInner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(InnerData.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      string_: pulumi.Input.fromValue(map['string'] as String),
-      stringMap: pulumi.Input.fromValue((map['stringMap'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      boolArray: pulumi.decodeInput(map['boolArray'], (value) => pulumi.decodeList(value, pulumi.decodeBool)),
+      boolean: pulumi.decodeInput(map['boolean'], pulumi.decodeBool),
+      float: pulumi.decodeInput(map['float'], pulumi.decodeNumber),
+      innerData: pulumi.decodeObjectInput(map['innerData'], InnerData.fromMap),
+      innerDataList: pulumi.decodeOptionalInput(map['innerDataList'], (value) => pulumi.decodeObjectList(value, InnerData.fromMap)),
+      integer: pulumi.decodeInput(map['integer'], pulumi.decodeInt),
+      optionalInner: pulumi.decodeOptionalObjectInput(map['optionalInner'], InnerData.fromMap),
+      string_: pulumi.decodeInput(map['string'], pulumi.decodeString),
+      stringMap: pulumi.decodeInput(map['stringMap'], (value) => pulumi.decodeMap(value, pulumi.decodeString)),
     );
   }
 }

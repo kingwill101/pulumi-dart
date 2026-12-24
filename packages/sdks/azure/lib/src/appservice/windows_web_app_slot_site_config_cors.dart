@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WindowsWebAppSlotSiteConfigCors {
+class const WindowsWebAppSlotSiteConfigCors({
   /// Specifies a list of origins that should be allowed to make cross-origin calls.
-  final pulumi.Input<List<String>?>? allowedOrigins;
+  final pulumi.Input<List<String>?>? allowedOrigins,
+
   /// Whether CORS requests with credentials are allowed. Defaults to `false`
-  final pulumi.Input<bool?>? supportCredentials;
-
-  /// Creates a new [WindowsWebAppSlotSiteConfigCors].
-  /// [allowedOrigins] Specifies a list of origins that should be allowed to make cross-origin calls.
-  /// [supportCredentials] Whether CORS requests with credentials are allowed. Defaults to `false`
-  const WindowsWebAppSlotSiteConfigCors({
-    this.allowedOrigins,
-    this.supportCredentials,
-  });
-
+  final pulumi.Input<bool?>? supportCredentials,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowedOrigins': ?allowedOrigins,
@@ -23,10 +16,16 @@ class WindowsWebAppSlotSiteConfigCors {
     };
   }
 
-  factory WindowsWebAppSlotSiteConfigCors.fromMap(Map<String, dynamic> map) {
-    return WindowsWebAppSlotSiteConfigCors(
-      allowedOrigins: (() { final guardedValue = map['allowedOrigins']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      supportCredentials: (() { final guardedValue = map['supportCredentials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowedOrigins: pulumi.decodeOptionalInput(
+        map['allowedOrigins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      supportCredentials: pulumi.decodeOptionalInput(
+        map['supportCredentials'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

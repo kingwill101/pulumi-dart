@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'assessment_policy_args.dart';
 import 'assessment_policy_state.dart';
 
@@ -141,20 +142,28 @@ import 'assessment_policy_state.dart';
 class AssessmentPolicy extends pulumi.CustomResource {
   /// A list of the categories of resource that is at risk when the Security Center Assessment is unhealthy. Possible values are `Unknown`, `Compute`, `Data`, `IdentityAndAccess`, `IoT` and `Networking`.
   late final pulumi.Output<List<String>> categories;
+
   /// The description of the Security Center Assessment.
   late final pulumi.Output<String> description;
+
   /// The user-friendly display name of the Security Center Assessment.
   late final pulumi.Output<String> displayName;
+
   /// The implementation effort which is used to remediate the Security Center Assessment. Possible values are `Low`, `Moderate` and `High`.
   late final pulumi.Output<String?> implementationEffort;
+
   /// The GUID as the name of the Security Center Assessment Policy.
   late final pulumi.Output<String> name;
+
   /// The description which is used to mitigate the security issue.
   late final pulumi.Output<String?> remediationDescription;
+
   /// The severity level of the Security Center Assessment. Possible values are `Low`, `Medium` and `High`. Defaults to `Medium`.
   late final pulumi.Output<String?> severity;
+
   /// A list of the threat impacts for the Security Center Assessment. Possible values are `AccountBreach`, `DataExfiltration`, `DataSpillage`, `DenialOfService`, `ElevationOfPrivilege`, `MaliciousInsider`, `MissingCoverage` and `ThreatResistance`.
   late final pulumi.Output<List<String>?> threats;
+
   /// The user impact of the Security Center Assessment. Possible values are `Low`, `Moderate` and `High`.
   late final pulumi.Output<String?> userImpact;
 
@@ -167,19 +176,31 @@ class AssessmentPolicy extends pulumi.CustomResource {
     AssessmentPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:securitycenter/assessmentPolicy:AssessmentPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    categories = registerOutput<List<String>>('categories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:securitycenter/assessmentPolicy:AssessmentPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    categories = registerOutput<List<String>>(
+      'categories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
     implementationEffort = registerOutput<String?>('implementationEffort');
     this.name = registerOutput<String>('name');
     remediationDescription = registerOutput<String?>('remediationDescription');
     severity = registerOutput<String?>('severity');
-    threats = registerOutput<List<String>?>('threats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    threats = registerOutput<List<String>?>(
+      'threats',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     userImpact = registerOutput<String?>('userImpact');
   }
 
@@ -202,19 +223,31 @@ class AssessmentPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:securitycenter/assessmentPolicy:AssessmentPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    categories = registerOutput<List<String>>('categories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:securitycenter/assessmentPolicy:AssessmentPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    categories = registerOutput<List<String>>(
+      'categories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
     implementationEffort = registerOutput<String?>('implementationEffort');
     this.name = registerOutput<String>('name');
     remediationDescription = registerOutput<String?>('remediationDescription');
     severity = registerOutput<String?>('severity');
-    threats = registerOutput<List<String>?>('threats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    threats = registerOutput<List<String>?>(
+      'threats',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     userImpact = registerOutput<String?>('userImpact');
   }
 
@@ -227,14 +260,26 @@ class AssessmentPolicy extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    categories = registerOutput<List<String>>('categories', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    categories = registerOutput<List<String>>(
+      'categories',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     description = registerOutput<String>('description');
     displayName = registerOutput<String>('displayName');
     implementationEffort = registerOutput<String?>('implementationEffort');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     remediationDescription = registerOutput<String?>('remediationDescription');
     severity = registerOutput<String?>('severity');
-    threats = registerOutput<List<String>?>('threats', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    threats = registerOutput<List<String>?>(
+      'threats',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     userImpact = registerOutput<String?>('userImpact');
   }
 }

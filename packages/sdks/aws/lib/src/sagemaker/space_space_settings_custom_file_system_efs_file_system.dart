@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SpaceSpaceSettingsCustomFileSystemEfsFileSystem {
+class const SpaceSpaceSettingsCustomFileSystemEfsFileSystem({
   /// The ID of your Amazon EFS file system.
-  final pulumi.Input<String> fileSystemId;
-
-  /// Creates a new [SpaceSpaceSettingsCustomFileSystemEfsFileSystem].
-  /// [fileSystemId] The ID of your Amazon EFS file system.
-  const SpaceSpaceSettingsCustomFileSystemEfsFileSystem({
-    required this.fileSystemId,
-  });
-
+  required final pulumi.Input<String> fileSystemId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'fileSystemId': fileSystemId,
-    };
+    return <String, dynamic>{'fileSystemId': fileSystemId};
   }
 
-  factory SpaceSpaceSettingsCustomFileSystemEfsFileSystem.fromMap(Map<String, dynamic> map) {
-    return SpaceSpaceSettingsCustomFileSystemEfsFileSystem(
-      fileSystemId: pulumi.Input.fromValue(map['fileSystemId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      fileSystemId: pulumi.decodeInput(
+        map['fileSystemId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

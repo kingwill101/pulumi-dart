@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_mutual_tls_certificate_args.dart';
 import 'access_mutual_tls_certificate_state.dart';
 
@@ -181,15 +182,20 @@ import 'access_mutual_tls_certificate_state.dart';
 class AccessMutualTlsCertificate extends pulumi.CustomResource {
   /// The Account ID to use for this endpoint. Mutually exclusive with the Zone ID.
   late final pulumi.Output<String?> accountId;
+
   /// The hostnames of the applications that will use this certificate.
   late final pulumi.Output<List<String>> associatedHostnames;
+
   /// The certificate content.
   late final pulumi.Output<String> certificate;
   late final pulumi.Output<String> expiresOn;
+
   /// The MD5 fingerprint of the certificate.
   late final pulumi.Output<String> fingerprint;
+
   /// The name of the certificate.
   late final pulumi.Output<String> name;
+
   /// The Zone ID to use for this endpoint. Mutually exclusive with the Account ID.
   late final pulumi.Output<String?> zoneId;
 
@@ -202,13 +208,19 @@ class AccessMutualTlsCertificate extends pulumi.CustomResource {
     AccessMutualTlsCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessMutualTlsCertificate:AccessMutualTlsCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/accessMutualTlsCertificate:AccessMutualTlsCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String?>('accountId');
-    associatedHostnames = registerOutput<List<String>>('associatedHostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    associatedHostnames = registerOutput<List<String>>(
+      'associatedHostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     certificate = registerOutput<String>('certificate');
     expiresOn = registerOutput<String>('expiresOn');
     fingerprint = registerOutput<String>('fingerprint');
@@ -235,13 +247,19 @@ class AccessMutualTlsCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessMutualTlsCertificate:AccessMutualTlsCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/accessMutualTlsCertificate:AccessMutualTlsCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String?>('accountId');
-    associatedHostnames = registerOutput<List<String>>('associatedHostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    associatedHostnames = registerOutput<List<String>>(
+      'associatedHostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     certificate = registerOutput<String>('certificate');
     expiresOn = registerOutput<String>('expiresOn');
     fingerprint = registerOutput<String>('fingerprint');
@@ -259,11 +277,17 @@ class AccessMutualTlsCertificate extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String?>('accountId');
-    associatedHostnames = registerOutput<List<String>>('associatedHostnames', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    associatedHostnames = registerOutput<List<String>>(
+      'associatedHostnames',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     certificate = registerOutput<String>('certificate');
     expiresOn = registerOutput<String>('expiresOn');
     fingerprint = registerOutput<String>('fingerprint');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     zoneId = registerOutput<String?>('zoneId');
   }
 }

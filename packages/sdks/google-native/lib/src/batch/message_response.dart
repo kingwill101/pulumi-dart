@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Message details. Describe the conditions under which messages will be sent. If no attribute is defined, no message will be sent by default. One message should specify either the job or the task level attributes, but not both. For example, job level: JOB_STATE_CHANGED and/or a specified new_job_state; task level: TASK_STATE_CHANGED and/or a specified new_task_state.
-class MessageResponse {
+class const MessageResponse({
   /// The new job state.
-  final pulumi.Input<String> newJobState;
+  required final pulumi.Input<String> newJobState,
+
   /// The new task state.
-  final pulumi.Input<String> newTaskState;
+  required final pulumi.Input<String> newTaskState,
+
   /// The message type.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [MessageResponse].
-  /// [newJobState] The new job state.
-  /// [newTaskState] The new task state.
-  /// [type] The message type.
-  const MessageResponse({
-    required this.newJobState,
-    required this.newTaskState,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'newJobState': newJobState,
@@ -29,11 +21,14 @@ class MessageResponse {
     };
   }
 
-  factory MessageResponse.fromMap(Map<String, dynamic> map) {
-    return MessageResponse(
-      newJobState: pulumi.Input.fromValue(map['newJobState'] as String),
-      newTaskState: pulumi.Input.fromValue(map['newTaskState'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      newJobState: pulumi.decodeInput(map['newJobState'], pulumi.decodeString),
+      newTaskState: pulumi.decodeInput(
+        map['newTaskState'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

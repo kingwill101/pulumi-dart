@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Subject contains a reference to the object or user identities a role binding applies to.  This can either hold a direct API object reference, or a value for non-objects such as user and group names.
-class Subject {
+class const Subject({
   /// apiGroup holds the API group of the referenced subject. Defaults to "" for ServiceAccount subjects. Defaults to "rbac.authorization.k8s.io" for User and Group subjects.
-  final pulumi.Input<String?>? apiGroup;
+  final pulumi.Input<String?>? apiGroup,
+
   /// kind of object being referenced. Values defined by this API group are "User", "Group", and "ServiceAccount". If the Authorizer does not recognized the kind value, the Authorizer should report an error.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// name of the object being referenced.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// namespace of the referenced object.  If the object kind is non-namespace, such as "User" or "Group", and this value is not empty the Authorizer should report an error.
-  final pulumi.Input<String?>? namespace;
-
-  /// Creates a new [Subject].
-  /// [apiGroup] apiGroup holds the API group of the referenced subject. Defaults to "" for ServiceAccount subjects. Defaults to "rbac.authorization.k8s.io" for User and Group subjects.
-  /// [kind] kind of object being referenced. Values defined by this API group are "User", "Group", and "ServiceAccount". If the Authorizer does not recognized the kind value, the Authorizer should report an error.
-  /// [name] name of the object being referenced.
-  /// [namespace] namespace of the referenced object.  If the object kind is non-namespace, such as "User" or "Group", and this value is not empty the Authorizer should report an error.
-  const Subject({
-    this.apiGroup,
-    required this.kind,
-    required this.name,
-    this.namespace,
-  });
-
+  final pulumi.Input<String?>? namespace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiGroup': ?apiGroup,
@@ -34,12 +25,18 @@ class Subject {
     };
   }
 
-  factory Subject.fromMap(Map<String, dynamic> map) {
-    return Subject(
-      apiGroup: (() { final guardedValue = map['apiGroup']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      namespace: (() { final guardedValue = map['namespace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiGroup: pulumi.decodeOptionalInput(
+        map['apiGroup'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      namespace: pulumi.decodeOptionalInput(
+        map['namespace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

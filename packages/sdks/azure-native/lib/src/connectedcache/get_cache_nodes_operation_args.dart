@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getCacheNodesOperation.
 /// {@endtemplate}
 /// {@macro pulumi_connectedcache_get_cache_nodes_operation_args_doc}
-class GetCacheNodesOperationArgs {
+class const GetCacheNodesOperationArgs({
   /// Name of the Customer resource
-  final pulumi.Input<String> customerResourceName;
+  required final pulumi.Input<String> customerResourceName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetCacheNodesOperationArgs].
-  /// [customerResourceName] Name of the Customer resource
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetCacheNodesOperationArgs({
-    required this.customerResourceName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'customerResourceName': customerResourceName,
@@ -27,10 +20,16 @@ class GetCacheNodesOperationArgs {
     };
   }
 
-  factory GetCacheNodesOperationArgs.fromMap(Map<String, dynamic> map) {
-    return GetCacheNodesOperationArgs(
-      customerResourceName: pulumi.Input.fromValue(map['customerResourceName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customerResourceName: pulumi.decodeInput(
+        map['customerResourceName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

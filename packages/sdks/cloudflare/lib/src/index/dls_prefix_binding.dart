@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dls_prefix_binding_args.dart';
 import 'dls_prefix_binding_state.dart';
 
@@ -144,10 +145,13 @@ import 'dls_prefix_binding_state.dart';
 class DlsPrefixBinding extends pulumi.CustomResource {
   /// Identifier of a Cloudflare account.
   late final pulumi.Output<String> accountId;
+
   /// IP prefix in CIDR notation to bind.
   late final pulumi.Output<String> cidr;
+
   /// The ID of the parent IP prefix that contains the CIDR.
   late final pulumi.Output<String> prefixId;
+
   /// Region key from managed regions (e.g., "us", "eu").
   late final pulumi.Output<String> regionKey;
 
@@ -160,11 +164,11 @@ class DlsPrefixBinding extends pulumi.CustomResource {
     DlsPrefixBindingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dlsPrefixBinding:DlsPrefixBinding',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/dlsPrefixBinding:DlsPrefixBinding',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     cidr = registerOutput<String>('cidr');
     prefixId = registerOutput<String>('prefixId');
@@ -190,11 +194,11 @@ class DlsPrefixBinding extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/dlsPrefixBinding:DlsPrefixBinding',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/dlsPrefixBinding:DlsPrefixBinding',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     cidr = registerOutput<String>('cidr');
     prefixId = registerOutput<String>('prefixId');

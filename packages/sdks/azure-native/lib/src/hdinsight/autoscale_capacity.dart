@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The load-based autoscale request parameters
-class AutoscaleCapacity {
+class const AutoscaleCapacity({
   /// The maximum instance count of the cluster
-  final pulumi.Input<int?>? maxInstanceCount;
+  final pulumi.Input<int?>? maxInstanceCount,
+
   /// The minimum instance count of the cluster
-  final pulumi.Input<int?>? minInstanceCount;
-
-  /// Creates a new [AutoscaleCapacity].
-  /// [maxInstanceCount] The maximum instance count of the cluster
-  /// [minInstanceCount] The minimum instance count of the cluster
-  const AutoscaleCapacity({
-    this.maxInstanceCount,
-    this.minInstanceCount,
-  });
-
+  final pulumi.Input<int?>? minInstanceCount,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'maxInstanceCount': ?maxInstanceCount,
@@ -24,10 +17,16 @@ class AutoscaleCapacity {
     };
   }
 
-  factory AutoscaleCapacity.fromMap(Map<String, dynamic> map) {
-    return AutoscaleCapacity(
-      maxInstanceCount: (() { final guardedValue = map['maxInstanceCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      minInstanceCount: (() { final guardedValue = map['minInstanceCount']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      maxInstanceCount: pulumi.decodeOptionalInput(
+        map['maxInstanceCount'],
+        pulumi.decodeInt,
+      ),
+      minInstanceCount: pulumi.decodeOptionalInput(
+        map['minInstanceCount'],
+        pulumi.decodeInt,
+      ),
     );
   }
 }

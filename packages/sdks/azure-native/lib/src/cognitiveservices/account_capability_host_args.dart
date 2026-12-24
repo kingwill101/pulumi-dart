@@ -1,49 +1,54 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'capability_host.dart';
 
 /// {@template pulumi_cognitiveservices_account_capability_host_args_doc}
 /// The set of arguments for AccountCapabilityHost.
 /// {@endtemplate}
 /// {@macro pulumi_cognitiveservices_account_capability_host_args_doc}
-class AccountCapabilityHostArgs {
+class const AccountCapabilityHostArgs({
   /// The name of Cognitive Services account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the capability host associated with the Cognitive Services Resource
-  final pulumi.Input<String?>? capabilityHostName;
+  final pulumi.Input<String?>? capabilityHostName,
+
   /// [Required] Additional attributes of the entity.
-  final pulumi.Input<CapabilityHost> capabilityHostProperties;
+  required final pulumi.Input<CapabilityHost> capabilityHostProperties,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [AccountCapabilityHostArgs].
-  /// [accountName] The name of Cognitive Services account.
-  /// [capabilityHostName] The name of the capability host associated with the Cognitive Services Resource
-  /// [capabilityHostProperties] [Required] Additional attributes of the entity.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const AccountCapabilityHostArgs({
-    required this.accountName,
-    this.capabilityHostName,
-    required this.capabilityHostProperties,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
       'capabilityHostName': ?capabilityHostName,
-      'capabilityHostProperties': pulumi.Input.mapInputValue<CapabilityHost, Map<String, dynamic>>(capabilityHostProperties, (value) => value.toMap()),
+      'capabilityHostProperties':
+          pulumi.Input.mapInputValue<CapabilityHost, Map<String, dynamic>>(
+            capabilityHostProperties,
+            (value) => value.toMap(),
+          ),
       'resourceGroupName': resourceGroupName,
     };
   }
 
-  factory AccountCapabilityHostArgs.fromMap(Map<String, dynamic> map) {
-    return AccountCapabilityHostArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      capabilityHostName: (() { final guardedValue = map['capabilityHostName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      capabilityHostProperties: pulumi.Input.fromValue(CapabilityHost.fromMap((map['capabilityHostProperties']! as Map).cast<String, dynamic>())),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      capabilityHostName: pulumi.decodeOptionalInput(
+        map['capabilityHostName'],
+        pulumi.decodeString,
+      ),
+      capabilityHostProperties: pulumi.decodeObjectInput(
+        map['capabilityHostProperties'],
+        CapabilityHost.fromMap,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

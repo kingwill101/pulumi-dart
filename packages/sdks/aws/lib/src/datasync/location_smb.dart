@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'location_smb_args.dart';
 import 'location_smb_mount_options.dart';
 import 'location_smb_state.dart';
@@ -164,25 +165,35 @@ import 'location_smb_state.dart';
 class LocationSmb extends pulumi.CustomResource {
   /// A list of DataSync Agent ARNs with which this location will be associated.
   late final pulumi.Output<List<String>> agentArns;
+
   /// ARN of the DataSync Location.
   late final pulumi.Output<String> arn;
+
   /// The name of the Windows domain the SMB server belongs to.
   late final pulumi.Output<String> domain;
+
   /// Configuration block containing mount options used by DataSync to access the SMB Server. Can be `AUTOMATIC`, `SMB2`, or `SMB3`.
   late final pulumi.Output<LocationSmbMountOptions?> mountOptions;
+
   /// The password of the user who can mount the share and has file permissions in the SMB.
   late final pulumi.Output<String> password;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Specifies the IP address or DNS name of the SMB server. The DataSync Agent(s) use this to mount the SMB share.
   late final pulumi.Output<String> serverHostname;
+
   /// Subdirectory to perform actions as source or destination. Should be exported by the NFS server.
   late final pulumi.Output<String> subdirectory;
+
   /// Key-value pairs of resource tags to assign to the DataSync Location. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
   late final pulumi.Output<String> uri;
+
   /// The user who can mount the share and has file and folder permissions in the SMB share.
   late final pulumi.Output<String> user;
 
@@ -195,22 +206,44 @@ class LocationSmb extends pulumi.CustomResource {
     LocationSmbArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datasync/locationSmb:LocationSmb',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['password'],
-        ) {
-    agentArns = registerOutput<List<String>>('agentArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:datasync/locationSmb:LocationSmb',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['password'],
+       ) {
+    agentArns = registerOutput<List<String>>(
+      'agentArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     domain = registerOutput<String>('domain');
-    mountOptions = registerOutput<LocationSmbMountOptions?>('mountOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocationSmbMountOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mountOptions = registerOutput<LocationSmbMountOptions?>(
+      'mountOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LocationSmbMountOptions.fromMap),
+    );
     password = registerOutput<String>('password', isSecret: true);
     region = registerOutput<String>('region');
     serverHostname = registerOutput<String>('serverHostname');
     subdirectory = registerOutput<String>('subdirectory');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uri = registerOutput<String>('uri');
     user = registerOutput<String>('user');
   }
@@ -234,21 +267,43 @@ class LocationSmb extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:datasync/locationSmb:LocationSmb',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    agentArns = registerOutput<List<String>>('agentArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'aws:datasync/locationSmb:LocationSmb',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    agentArns = registerOutput<List<String>>(
+      'agentArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     domain = registerOutput<String>('domain');
-    mountOptions = registerOutput<LocationSmbMountOptions?>('mountOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocationSmbMountOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mountOptions = registerOutput<LocationSmbMountOptions?>(
+      'mountOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LocationSmbMountOptions.fromMap),
+    );
     password = registerOutput<String>('password', isSecret: true);
     region = registerOutput<String>('region');
     serverHostname = registerOutput<String>('serverHostname');
     subdirectory = registerOutput<String>('subdirectory');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uri = registerOutput<String>('uri');
     user = registerOutput<String>('user');
   }
@@ -260,19 +315,41 @@ class LocationSmb extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['password'],
+        additionalSecretOutputs: const ['password'],
         isResourceReference: true,
       ) {
-    agentArns = registerOutput<List<String>>('agentArns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    agentArns = registerOutput<List<String>>(
+      'agentArns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     arn = registerOutput<String>('arn');
     domain = registerOutput<String>('domain');
-    mountOptions = registerOutput<LocationSmbMountOptions?>('mountOptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return LocationSmbMountOptions.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mountOptions = registerOutput<LocationSmbMountOptions?>(
+      'mountOptions',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, LocationSmbMountOptions.fromMap),
+    );
     password = registerOutput<String>('password', isSecret: true);
     region = registerOutput<String>('region');
     serverHostname = registerOutput<String>('serverHostname');
     subdirectory = registerOutput<String>('subdirectory');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     uri = registerOutput<String>('uri');
     user = registerOutput<String>('user');
   }

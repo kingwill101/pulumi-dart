@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum TargetHealthStateEnum implements pulumi.PulumiEnum<String> {
+enum TargetHealthStateEnum(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   draining("draining"),
   healthy("healthy"),
   initial("initial"),
@@ -10,16 +11,14 @@ enum TargetHealthStateEnum implements pulumi.PulumiEnum<String> {
   unhealthyDraining("unhealthy.draining"),
   unused("unused");
 
-  const TargetHealthStateEnum(this.wireValue);
-  @override
-  final String wireValue;
-
-  static TargetHealthStateEnum fromValue(String value) {
-    for (final item in TargetHealthStateEnum.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown TargetHealthStateEnum value: $value');
-  }
+  static TargetHealthStateEnum fromValue(String value) => switch (value) {
+    "draining" => .draining,
+    "healthy" => .healthy,
+    "initial" => .initial,
+    "unavailable" => .unavailable,
+    "unhealthy" => .unhealthy,
+    "unhealthy.draining" => .unhealthyDraining,
+    "unused" => .unused,
+    _ => throw ArgumentError('Unknown TargetHealthStateEnum value: $value'),
+  };
 }

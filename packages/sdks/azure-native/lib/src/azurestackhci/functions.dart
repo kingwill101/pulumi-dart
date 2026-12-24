@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_arc_setting_args.dart';
 import 'get_arc_setting_result.dart';
 import 'get_cluster_args.dart';
@@ -92,11 +93,13 @@ pulumi.Output<GetArcSettingResult> getArcSettingOutput(
   GetArcSettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getArcSetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetArcSettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getArcSetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetArcSettingResult.fromMap);
 }
 
 /// Get HCI cluster.
@@ -123,11 +126,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Get a ClusterJob
@@ -154,11 +159,13 @@ pulumi.Output<GetClusterJobResult> getClusterJobOutput(
   GetClusterJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getClusterJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getClusterJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterJobResult.fromMap);
 }
 
 /// Get a DeploymentSetting
@@ -185,11 +192,13 @@ pulumi.Output<GetDeploymentSettingResult> getDeploymentSettingOutput(
   GetDeploymentSettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getDeploymentSetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDeploymentSettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getDeploymentSetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDeploymentSettingResult.fromMap);
 }
 
 /// Get a DevicePool
@@ -216,11 +225,13 @@ pulumi.Output<GetDevicePoolResult> getDevicePoolOutput(
   GetDevicePoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getDevicePool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDevicePoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getDevicePool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDevicePoolResult.fromMap);
 }
 
 /// Get an edge machine.
@@ -247,11 +258,13 @@ pulumi.Output<GetEdgeMachineResult> getEdgeMachineOutput(
   GetEdgeMachineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getEdgeMachine',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEdgeMachineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getEdgeMachine',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEdgeMachineResult.fromMap);
 }
 
 /// Get a EdgeMachineJob
@@ -278,11 +291,13 @@ pulumi.Output<GetEdgeMachineJobResult> getEdgeMachineJobOutput(
   GetEdgeMachineJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getEdgeMachineJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEdgeMachineJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getEdgeMachineJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEdgeMachineJobResult.fromMap);
 }
 
 /// Get particular Arc Extension of HCI Cluster.
@@ -309,11 +324,13 @@ pulumi.Output<GetExtensionResult> getExtensionOutput(
   GetExtensionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getExtension',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetExtensionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getExtension',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetExtensionResult.fromMap);
 }
 
 /// Gets a gallery image
@@ -340,11 +357,13 @@ pulumi.Output<GetGalleryImageResult> getGalleryImageOutput(
   GetGalleryImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getGalleryImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGalleryImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getGalleryImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGalleryImageResult.fromMap);
 }
 
 /// Implements GuestAgent GET method.
@@ -371,11 +390,13 @@ pulumi.Output<GetGuestAgentResult> getGuestAgentOutput(
   GetGuestAgentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getGuestAgent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGuestAgentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getGuestAgent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGuestAgentResult.fromMap);
 }
 
 /// Get a EdgeDevice
@@ -400,11 +421,13 @@ pulumi.Output<GetHciEdgeDeviceResult> getHciEdgeDeviceOutput(
   GetHciEdgeDeviceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getHciEdgeDevice',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHciEdgeDeviceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getHciEdgeDevice',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHciEdgeDeviceResult.fromMap);
 }
 
 /// Get a EdgeDeviceJob
@@ -429,11 +452,13 @@ pulumi.Output<GetHciEdgeDeviceJobResult> getHciEdgeDeviceJobOutput(
   GetHciEdgeDeviceJobArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getHciEdgeDeviceJob',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHciEdgeDeviceJobResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getHciEdgeDeviceJob',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHciEdgeDeviceJobResult.fromMap);
 }
 
 /// Implements HybridIdentityMetadata GET method.
@@ -454,15 +479,18 @@ Future<GetHybridIdentityMetadatumResult> getHybridIdentityMetadatum(
   return GetHybridIdentityMetadatumResult.fromMap(result);
 }
 
-pulumi.Output<GetHybridIdentityMetadatumResult> getHybridIdentityMetadatumOutput(
+pulumi.Output<GetHybridIdentityMetadatumResult>
+getHybridIdentityMetadatumOutput(
   GetHybridIdentityMetadatumArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getHybridIdentityMetadatum',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetHybridIdentityMetadatumResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getHybridIdentityMetadatum',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetHybridIdentityMetadatumResult.fromMap);
 }
 
 /// The operation to get an inbound rule.
@@ -487,11 +515,13 @@ pulumi.Output<GetInboundRuleResult> getInboundRuleOutput(
   GetInboundRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getInboundRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetInboundRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getInboundRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetInboundRuleResult.fromMap);
 }
 
 /// The operation to get a loadBalancer.
@@ -518,11 +548,13 @@ pulumi.Output<GetLoadBalancerResult> getLoadBalancerOutput(
   GetLoadBalancerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getLoadBalancer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLoadBalancerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getLoadBalancer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLoadBalancerResult.fromMap);
 }
 
 /// The operation to get a logical network.
@@ -549,11 +581,13 @@ pulumi.Output<GetLogicalNetworkResult> getLogicalNetworkOutput(
   GetLogicalNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getLogicalNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetLogicalNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getLogicalNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetLogicalNetworkResult.fromMap);
 }
 
 /// The operation to get the extension.
@@ -578,11 +612,13 @@ pulumi.Output<GetMachineExtensionResult> getMachineExtensionOutput(
   GetMachineExtensionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getMachineExtension',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMachineExtensionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getMachineExtension',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMachineExtensionResult.fromMap);
 }
 
 /// Gets a marketplace gallery image
@@ -605,15 +641,18 @@ Future<GetMarketplaceGalleryImageResult> getMarketplaceGalleryImage(
   return GetMarketplaceGalleryImageResult.fromMap(result);
 }
 
-pulumi.Output<GetMarketplaceGalleryImageResult> getMarketplaceGalleryImageOutput(
+pulumi.Output<GetMarketplaceGalleryImageResult>
+getMarketplaceGalleryImageOutput(
   GetMarketplaceGalleryImageArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getMarketplaceGalleryImage',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetMarketplaceGalleryImageResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getMarketplaceGalleryImage',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetMarketplaceGalleryImageResult.fromMap);
 }
 
 /// The operation to get a natGateway.
@@ -640,11 +679,13 @@ pulumi.Output<GetNatGatewayResult> getNatGatewayOutput(
   GetNatGatewayArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getNatGateway',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNatGatewayResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getNatGateway',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNatGatewayResult.fromMap);
 }
 
 /// Gets a network interface
@@ -671,11 +712,13 @@ pulumi.Output<GetNetworkInterfaceResult> getNetworkInterfaceOutput(
   GetNetworkInterfaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getNetworkInterface',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkInterfaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getNetworkInterface',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkInterfaceResult.fromMap);
 }
 
 /// Gets the specified network security group.
@@ -702,11 +745,13 @@ pulumi.Output<GetNetworkSecurityGroupResult> getNetworkSecurityGroupOutput(
   GetNetworkSecurityGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getNetworkSecurityGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNetworkSecurityGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getNetworkSecurityGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNetworkSecurityGroupResult.fromMap);
 }
 
 /// The operation to get a virtual network.
@@ -733,11 +778,13 @@ pulumi.Output<GetPublicIPAddressResult> getPublicIPAddressOutput(
   GetPublicIPAddressArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getPublicIPAddress',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublicIPAddressResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getPublicIPAddress',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublicIPAddressResult.fromMap);
 }
 
 /// Gets the specified security rule.
@@ -764,11 +811,13 @@ pulumi.Output<GetSecurityRuleResult> getSecurityRuleOutput(
   GetSecurityRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getSecurityRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecurityRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getSecurityRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecurityRuleResult.fromMap);
 }
 
 /// Get a SecuritySetting
@@ -795,11 +844,13 @@ pulumi.Output<GetSecuritySettingResult> getSecuritySettingOutput(
   GetSecuritySettingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getSecuritySetting',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSecuritySettingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getSecuritySetting',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSecuritySettingResult.fromMap);
 }
 
 /// Gets a snapshot
@@ -826,11 +877,13 @@ pulumi.Output<GetSnapshotResult> getSnapshotOutput(
   GetSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSnapshotResult.fromMap);
 }
 
 /// Gets a storage container
@@ -857,11 +910,13 @@ pulumi.Output<GetStorageContainerResult> getStorageContainerOutput(
   GetStorageContainerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getStorageContainer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetStorageContainerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getStorageContainer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetStorageContainerResult.fromMap);
 }
 
 /// Get specified Update
@@ -888,11 +943,13 @@ pulumi.Output<GetUpdateResult> getUpdateOutput(
   GetUpdateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getUpdate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUpdateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getUpdate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUpdateResult.fromMap);
 }
 
 /// Get the Update run for a specified update
@@ -919,11 +976,13 @@ pulumi.Output<GetUpdateRunResult> getUpdateRunOutput(
   GetUpdateRunArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getUpdateRun',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUpdateRunResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getUpdateRun',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUpdateRunResult.fromMap);
 }
 
 /// Get all Update summaries under the HCI cluster
@@ -950,11 +1009,13 @@ pulumi.Output<GetUpdateSummaryResult> getUpdateSummaryOutput(
   GetUpdateSummaryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getUpdateSummary',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUpdateSummaryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getUpdateSummary',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUpdateSummaryResult.fromMap);
 }
 
 /// Gets a virtual hard disk
@@ -981,11 +1042,13 @@ pulumi.Output<GetVirtualHardDiskResult> getVirtualHardDiskOutput(
   GetVirtualHardDiskArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getVirtualHardDisk',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualHardDiskResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getVirtualHardDisk',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualHardDiskResult.fromMap);
 }
 
 /// Gets a virtual machine
@@ -1010,11 +1073,13 @@ pulumi.Output<GetVirtualMachineResult> getVirtualMachineOutput(
   GetVirtualMachineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getVirtualMachine',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getVirtualMachine',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineResult.fromMap);
 }
 
 /// Gets a virtual machine instance
@@ -1041,11 +1106,13 @@ pulumi.Output<GetVirtualMachineInstanceResult> getVirtualMachineInstanceOutput(
   GetVirtualMachineInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getVirtualMachineInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualMachineInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getVirtualMachineInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualMachineInstanceResult.fromMap);
 }
 
 /// The virtual network resource definition.
@@ -1072,11 +1139,13 @@ pulumi.Output<GetVirtualNetworkResult> getVirtualNetworkOutput(
   GetVirtualNetworkArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getVirtualNetwork',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getVirtualNetwork',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkResult.fromMap);
 }
 
 /// The operation to get a virtual network subnet.
@@ -1103,9 +1172,11 @@ pulumi.Output<GetVirtualNetworkSubnetResult> getVirtualNetworkSubnetOutput(
   GetVirtualNetworkSubnetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:azurestackhci:getVirtualNetworkSubnet',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVirtualNetworkSubnetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:azurestackhci:getVirtualNetworkSubnet',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVirtualNetworkSubnetResult.fromMap);
 }

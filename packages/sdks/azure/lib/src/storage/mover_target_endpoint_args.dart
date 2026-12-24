@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for MoverTargetEndpoint.
 /// {@endtemplate}
 /// {@macro pulumi_storage_mover_target_endpoint_mover_target_endpoint_args_doc}
-class MoverTargetEndpointArgs {
+class const MoverTargetEndpointArgs({
   /// Specifies a description for the Storage Mover Target Endpoint.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Specifies the name which should be used for this Storage Mover Target Endpoint. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Specifies the ID of the storage account for this Storage Mover Target Endpoint. Changing this forces a new resource to be created.
-  final pulumi.Input<String> storageAccountId;
+  required final pulumi.Input<String> storageAccountId,
+
   /// Specifies the name of the storage blob container for this Storage Mover Target Endpoint. Changing this forces a new resource to be created.
-  final pulumi.Input<String> storageContainerName;
+  required final pulumi.Input<String> storageContainerName,
+
   /// Specifies the ID of the storage mover for this Storage Mover Target Endpoint. Changing this forces a new resource to be created.
-  final pulumi.Input<String> storageMoverId;
-
-  /// Creates a new [MoverTargetEndpointArgs].
-  /// [description] Specifies a description for the Storage Mover Target Endpoint.
-  /// [name] Specifies the name which should be used for this Storage Mover Target Endpoint. Changing this forces a new resource to be created.
-  /// [storageAccountId] Specifies the ID of the storage account for this Storage Mover Target Endpoint. Changing this forces a new resource to be created.
-  /// [storageContainerName] Specifies the name of the storage blob container for this Storage Mover Target Endpoint. Changing this forces a new resource to be created.
-  /// [storageMoverId] Specifies the ID of the storage mover for this Storage Mover Target Endpoint. Changing this forces a new resource to be created.
-  const MoverTargetEndpointArgs({
-    this.description,
-    this.name,
-    required this.storageAccountId,
-    required this.storageContainerName,
-    required this.storageMoverId,
-  });
-
+  required final pulumi.Input<String> storageMoverId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -42,13 +32,25 @@ class MoverTargetEndpointArgs {
     };
   }
 
-  factory MoverTargetEndpointArgs.fromMap(Map<String, dynamic> map) {
-    return MoverTargetEndpointArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      storageAccountId: pulumi.Input.fromValue(map['storageAccountId'] as String),
-      storageContainerName: pulumi.Input.fromValue(map['storageContainerName'] as String),
-      storageMoverId: pulumi.Input.fromValue(map['storageMoverId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      storageAccountId: pulumi.decodeInput(
+        map['storageAccountId'],
+        pulumi.decodeString,
+      ),
+      storageContainerName: pulumi.decodeInput(
+        map['storageContainerName'],
+        pulumi.decodeString,
+      ),
+      storageMoverId: pulumi.decodeInput(
+        map['storageMoverId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

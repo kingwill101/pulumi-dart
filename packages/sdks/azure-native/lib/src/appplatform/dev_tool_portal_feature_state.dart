@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// State of the plugin
-enum DevToolPortalFeatureState implements pulumi.PulumiEnum<String> {
+enum DevToolPortalFeatureState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueEnabled("Enabled"),
   valueDisabled("Disabled");
 
-  const DevToolPortalFeatureState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DevToolPortalFeatureState fromValue(String value) {
-    for (final item in DevToolPortalFeatureState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DevToolPortalFeatureState value: $value');
-  }
+  static DevToolPortalFeatureState fromValue(String value) => switch (value) {
+    "Enabled" => .valueEnabled,
+    "Disabled" => .valueDisabled,
+    _ => throw ArgumentError('Unknown DevToolPortalFeatureState value: $value'),
+  };
 }

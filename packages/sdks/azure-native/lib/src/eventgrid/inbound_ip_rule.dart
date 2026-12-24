@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InboundIpRule {
+class const InboundIpRule({
   /// Action to perform based on the match or no match of the IpMask.
-  final pulumi.Input<dynamic>? action;
+  final pulumi.Input<dynamic>? action,
+
   /// IP Address in CIDR notation e.g., 10.0.0.0/8.
-  final pulumi.Input<String?>? ipMask;
-
-  /// Creates a new [InboundIpRule].
-  /// [action] Action to perform based on the match or no match of the IpMask.
-  /// [ipMask] IP Address in CIDR notation e.g., 10.0.0.0/8.
-  const InboundIpRule({
-    this.action,
-    this.ipMask,
-  });
-
+  final pulumi.Input<String?>? ipMask,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'action': ?action,
-      'ipMask': ?ipMask,
-    };
+    return <String, dynamic>{'action': ?action, 'ipMask': ?ipMask};
   }
 
-  factory InboundIpRule.fromMap(Map<String, dynamic> map) {
-    return InboundIpRule(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      ipMask: (() { final guardedValue = map['ipMask']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeOptionalInput(map['action'], (value) => value),
+      ipMask: pulumi.decodeOptionalInput(map['ipMask'], pulumi.decodeString),
     );
   }
 }

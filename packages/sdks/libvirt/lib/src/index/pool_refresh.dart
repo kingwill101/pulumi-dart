@@ -1,27 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'pool_refresh_volume.dart';
 
-class PoolRefresh {
+class const PoolRefresh({
   /// Configures the refresh settings for individual volumes within the storage pool.
-  final pulumi.Input<PoolRefreshVolume?>? volume;
-
-  /// Creates a new [PoolRefresh].
-  /// [volume] Configures the refresh settings for individual volumes within the storage pool.
-  const PoolRefresh({
-    this.volume,
-  });
-
+  final pulumi.Input<PoolRefreshVolume?>? volume,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'volume': ?pulumi.Input.mapOptionalInputValue<PoolRefreshVolume, Map<String, dynamic>>(volume, (value) => value.toMap()),
+      'volume':
+          ?pulumi.Input.mapOptionalInputValue<
+            PoolRefreshVolume,
+            Map<String, dynamic>
+          >(volume, (value) => value.toMap()),
     };
   }
 
-  factory PoolRefresh.fromMap(Map<String, dynamic> map) {
-    return PoolRefresh(
-      volume: (() { final guardedValue = map['volume']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PoolRefreshVolume.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      volume: pulumi.decodeOptionalObjectInput(
+        map['volume'],
+        PoolRefreshVolume.fromMap,
+      ),
     );
   }
 }

@@ -1,27 +1,17 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getUserPoolSigningCertificate.
-class GetUserPoolSigningCertificateResult {
+class const GetUserPoolSigningCertificateResult({
   /// Certificate string
-  final String? certificate;
+  final String? certificate,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? region;
-  final String? userPoolId;
-
-  /// Creates a new [GetUserPoolSigningCertificateResult].
-  /// [certificate] Certificate string
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [region] Optional.
-  /// [userPoolId] Optional.
-  const GetUserPoolSigningCertificateResult({
-    this.certificate,
-    this.id,
-    this.region,
-    this.userPoolId,
-  });
-
+  final String? id,
+  final String? region,
+  final String? userPoolId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'certificate': ?certificate,
@@ -31,12 +21,15 @@ class GetUserPoolSigningCertificateResult {
     };
   }
 
-  factory GetUserPoolSigningCertificateResult.fromMap(Map<String, dynamic> map) {
-    return GetUserPoolSigningCertificateResult(
-      certificate: (() { final guardedValue = map['certificate']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      userPoolId: (() { final guardedValue = map['userPoolId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      certificate: pulumi.decodeOptional(
+        map['certificate'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      userPoolId: pulumi.decodeOptional(map['userPoolId'], pulumi.decodeString),
     );
   }
 }

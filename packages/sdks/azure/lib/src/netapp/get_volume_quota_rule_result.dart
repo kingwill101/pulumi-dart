@@ -1,39 +1,26 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getVolumeQuotaRule.
-class GetVolumeQuotaRuleResult {
+class const GetVolumeQuotaRuleResult({
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// The Azure Region where the Volume Quota Rule exists.
-  final String? location;
-  final String? name;
+  final String? location,
+  final String? name,
+
   /// The quota size in kibibytes.
-  final int? quotaSizeInKib;
+  final int? quotaSizeInKib,
+
   /// The quota Target.
-  final String? quotaTarget;
+  final String? quotaTarget,
+
   /// The quota type.
-  final String? quotaType;
-  final String? volumeId;
-
-  /// Creates a new [GetVolumeQuotaRuleResult].
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [location] The Azure Region where the Volume Quota Rule exists.
-  /// [name] Optional.
-  /// [quotaSizeInKib] The quota size in kibibytes.
-  /// [quotaTarget] The quota Target.
-  /// [quotaType] The quota type.
-  /// [volumeId] Optional.
-  const GetVolumeQuotaRuleResult({
-    this.id,
-    this.location,
-    this.name,
-    this.quotaSizeInKib,
-    this.quotaTarget,
-    this.quotaType,
-    this.volumeId,
-  });
-
+  final String? quotaType,
+  final String? volumeId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -46,15 +33,21 @@ class GetVolumeQuotaRuleResult {
     };
   }
 
-  factory GetVolumeQuotaRuleResult.fromMap(Map<String, dynamic> map) {
-    return GetVolumeQuotaRuleResult(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      quotaSizeInKib: (() { final guardedValue = map['quotaSizeInKib']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      quotaTarget: (() { final guardedValue = map['quotaTarget']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      quotaType: (() { final guardedValue = map['quotaType']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      volumeId: (() { final guardedValue = map['volumeId']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      quotaSizeInKib: pulumi.decodeOptional(
+        map['quotaSizeInKib'],
+        pulumi.decodeInt,
+      ),
+      quotaTarget: pulumi.decodeOptional(
+        map['quotaTarget'],
+        pulumi.decodeString,
+      ),
+      quotaType: pulumi.decodeOptional(map['quotaType'], pulumi.decodeString),
+      volumeId: pulumi.decodeOptional(map['volumeId'], pulumi.decodeString),
     );
   }
 }

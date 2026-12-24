@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_definition_args.dart';
 import 'get_definition_result.dart';
 import 'get_published_version_args.dart';
@@ -191,11 +192,13 @@ pulumi.Output<GetDefinitionResult> getDefinitionOutput(
   GetDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:blueprint/getDefinition:getDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:blueprint/getDefinition:getDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetDefinitionResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Blueprint Published Version
@@ -364,9 +367,11 @@ pulumi.Output<GetPublishedVersionResult> getPublishedVersionOutput(
   GetPublishedVersionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:blueprint/getPublishedVersion:getPublishedVersion',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPublishedVersionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:blueprint/getPublishedVersion:getPublishedVersion',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPublishedVersionResult.fromMap);
 }

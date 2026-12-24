@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ManagementGroupSubscription.
 /// {@endtemplate}
 /// {@macro pulumi_management_management_group_subscription_args_doc}
-class ManagementGroupSubscriptionArgs {
+class const ManagementGroupSubscriptionArgs({
   /// Management Group ID.
-  final pulumi.Input<String> groupId;
-
-  /// Creates a new [ManagementGroupSubscriptionArgs].
-  /// [groupId] Management Group ID.
-  const ManagementGroupSubscriptionArgs({
-    required this.groupId,
-  });
-
+  required final pulumi.Input<String> groupId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groupId': groupId,
-    };
+    return <String, dynamic>{'groupId': groupId};
   }
 
-  factory ManagementGroupSubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return ManagementGroupSubscriptionArgs(
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
     );
   }
 }

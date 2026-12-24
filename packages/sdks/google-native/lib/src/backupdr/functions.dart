@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_management_server_args.dart';
 import 'get_management_server_iam_policy_args.dart';
 import 'get_management_server_iam_policy_result.dart';
@@ -24,11 +25,13 @@ pulumi.Output<GetManagementServerResult> getManagementServerOutput(
   GetManagementServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:backupdr/v1:getManagementServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagementServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:backupdr/v1:getManagementServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagementServerResult.fromMap);
 }
 
 /// Gets the access control policy for a resource. Returns an empty policy if the resource exists and does not have a policy set.
@@ -47,13 +50,16 @@ Future<GetManagementServerIamPolicyResult> getManagementServerIamPolicy(
   return GetManagementServerIamPolicyResult.fromMap(result);
 }
 
-pulumi.Output<GetManagementServerIamPolicyResult> getManagementServerIamPolicyOutput(
+pulumi.Output<GetManagementServerIamPolicyResult>
+getManagementServerIamPolicyOutput(
   GetManagementServerIamPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'google-native:backupdr/v1:getManagementServerIamPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetManagementServerIamPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'google-native:backupdr/v1:getManagementServerIamPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetManagementServerIamPolicyResult.fromMap);
 }

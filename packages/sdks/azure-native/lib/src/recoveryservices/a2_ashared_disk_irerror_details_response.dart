@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Extended location of the resource.
-class A2ASharedDiskIRErrorDetailsResponse {
+class const A2ASharedDiskIRErrorDetailsResponse({
   /// The error code.
-  final pulumi.Input<String> errorCode;
+  required final pulumi.Input<String> errorCode,
+
   /// The error code enum.
-  final pulumi.Input<String> errorCodeEnum;
+  required final pulumi.Input<String> errorCodeEnum,
+
   /// The error message.
-  final pulumi.Input<String> errorMessage;
+  required final pulumi.Input<String> errorMessage,
+
   /// The possible causes.
-  final pulumi.Input<String> possibleCauses;
+  required final pulumi.Input<String> possibleCauses,
+
   /// The recommended action.
-  final pulumi.Input<String> recommendedAction;
-
-  /// Creates a new [A2ASharedDiskIRErrorDetailsResponse].
-  /// [errorCode] The error code.
-  /// [errorCodeEnum] The error code enum.
-  /// [errorMessage] The error message.
-  /// [possibleCauses] The possible causes.
-  /// [recommendedAction] The recommended action.
-  const A2ASharedDiskIRErrorDetailsResponse({
-    required this.errorCode,
-    required this.errorCodeEnum,
-    required this.errorMessage,
-    required this.possibleCauses,
-    required this.recommendedAction,
-  });
-
+  required final pulumi.Input<String> recommendedAction,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'errorCode': errorCode,
@@ -39,13 +29,25 @@ class A2ASharedDiskIRErrorDetailsResponse {
     };
   }
 
-  factory A2ASharedDiskIRErrorDetailsResponse.fromMap(Map<String, dynamic> map) {
-    return A2ASharedDiskIRErrorDetailsResponse(
-      errorCode: pulumi.Input.fromValue(map['errorCode'] as String),
-      errorCodeEnum: pulumi.Input.fromValue(map['errorCodeEnum'] as String),
-      errorMessage: pulumi.Input.fromValue(map['errorMessage'] as String),
-      possibleCauses: pulumi.Input.fromValue(map['possibleCauses'] as String),
-      recommendedAction: pulumi.Input.fromValue(map['recommendedAction'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errorCode: pulumi.decodeInput(map['errorCode'], pulumi.decodeString),
+      errorCodeEnum: pulumi.decodeInput(
+        map['errorCodeEnum'],
+        pulumi.decodeString,
+      ),
+      errorMessage: pulumi.decodeInput(
+        map['errorMessage'],
+        pulumi.decodeString,
+      ),
+      possibleCauses: pulumi.decodeInput(
+        map['possibleCauses'],
+        pulumi.decodeString,
+      ),
+      recommendedAction: pulumi.decodeInput(
+        map['recommendedAction'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

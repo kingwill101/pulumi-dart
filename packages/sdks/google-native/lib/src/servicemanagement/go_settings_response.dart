@@ -1,28 +1,30 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'common_language_settings_response.dart';
 
 /// Settings for Go client libraries.
-class GoSettingsResponse {
+class const GoSettingsResponse({
   /// Some settings.
-  final pulumi.Input<CommonLanguageSettingsResponse> common;
-
-  /// Creates a new [GoSettingsResponse].
-  /// [common] Some settings.
-  const GoSettingsResponse({
-    required this.common,
-  });
-
+  required final pulumi.Input<CommonLanguageSettingsResponse> common,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'common': pulumi.Input.mapInputValue<CommonLanguageSettingsResponse, Map<String, dynamic>>(common, (value) => value.toMap()),
+      'common':
+          pulumi.Input.mapInputValue<
+            CommonLanguageSettingsResponse,
+            Map<String, dynamic>
+          >(common, (value) => value.toMap()),
     };
   }
 
-  factory GoSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return GoSettingsResponse(
-      common: pulumi.Input.fromValue(CommonLanguageSettingsResponse.fromMap((map['common']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      common: pulumi.decodeObjectInput(
+        map['common'],
+        CommonLanguageSettingsResponse.fromMap,
+      ),
     );
   }
 }

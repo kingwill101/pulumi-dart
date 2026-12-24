@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Replica.
 /// {@endtemplate}
 /// {@macro pulumi_appconfiguration_replica_args_doc}
-class ReplicaArgs {
+class const ReplicaArgs({
   /// The name of the configuration store.
-  final pulumi.Input<String> configStoreName;
+  required final pulumi.Input<String> configStoreName,
+
   /// The location of the replica.
-  final pulumi.Input<String?>? location;
+  final pulumi.Input<String?>? location,
+
   /// The name of the replica.
-  final pulumi.Input<String?>? replicaName;
+  final pulumi.Input<String?>? replicaName,
+
   /// The name of the resource group to which the container registry belongs.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [ReplicaArgs].
-  /// [configStoreName] The name of the configuration store.
-  /// [location] The location of the replica.
-  /// [replicaName] The name of the replica.
-  /// [resourceGroupName] The name of the resource group to which the container registry belongs.
-  const ReplicaArgs({
-    required this.configStoreName,
-    this.location,
-    this.replicaName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configStoreName': configStoreName,
@@ -37,12 +28,24 @@ class ReplicaArgs {
     };
   }
 
-  factory ReplicaArgs.fromMap(Map<String, dynamic> map) {
-    return ReplicaArgs(
-      configStoreName: pulumi.Input.fromValue(map['configStoreName'] as String),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      replicaName: (() { final guardedValue = map['replicaName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configStoreName: pulumi.decodeInput(
+        map['configStoreName'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeOptionalInput(
+        map['location'],
+        pulumi.decodeString,
+      ),
+      replicaName: pulumi.decodeOptionalInput(
+        map['replicaName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicyBooleanPolicy {
+class const PolicyBooleanPolicy({
   /// If true, then the Policy is enforced. If false, then any configuration is acceptable.
-  final pulumi.Input<bool> enforced;
-
-  /// Creates a new [PolicyBooleanPolicy].
-  /// [enforced] If true, then the Policy is enforced. If false, then any configuration is acceptable.
-  const PolicyBooleanPolicy({
-    required this.enforced,
-  });
-
+  required final pulumi.Input<bool> enforced,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enforced': enforced,
-    };
+    return <String, dynamic>{'enforced': enforced};
   }
 
-  factory PolicyBooleanPolicy.fromMap(Map<String, dynamic> map) {
-    return PolicyBooleanPolicy(
-      enforced: pulumi.Input.fromValue(map['enforced'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enforced: pulumi.decodeInput(map['enforced'], pulumi.decodeBool),
     );
   }
 }

@@ -1,21 +1,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum EnterpriseCrmLoggingGwsSanitizeOptionsLogTypeItem implements pulumi.PulumiEnum<String> {
+enum EnterpriseCrmLoggingGwsSanitizeOptionsLogTypeItem(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   logTypeUnspecified("LOG_TYPE_UNSPECIFIED"),
   gws("GWS"),
   gts("GTS"),
   all("ALL");
 
-  const EnterpriseCrmLoggingGwsSanitizeOptionsLogTypeItem(this.wireValue);
-  @override
-  final String wireValue;
-
-  static EnterpriseCrmLoggingGwsSanitizeOptionsLogTypeItem fromValue(String value) {
-    for (final item in EnterpriseCrmLoggingGwsSanitizeOptionsLogTypeItem.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown EnterpriseCrmLoggingGwsSanitizeOptionsLogTypeItem value: $value');
-  }
+  static EnterpriseCrmLoggingGwsSanitizeOptionsLogTypeItem fromValue(
+    String value,
+  ) => switch (value) {
+    "LOG_TYPE_UNSPECIFIED" => .logTypeUnspecified,
+    "GWS" => .gws,
+    "GTS" => .gts,
+    "ALL" => .all,
+    _ => throw ArgumentError(
+      'Unknown EnterpriseCrmLoggingGwsSanitizeOptionsLogTypeItem value: $value',
+    ),
+  };
 }

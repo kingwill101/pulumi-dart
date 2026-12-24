@@ -3,36 +3,25 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering DomainPermissions resources.
-class DomainPermissionsState {
+class const DomainPermissionsState({
   /// The name of the domain on which to set the resource policy.
-  final pulumi.Input<String?>? domain;
+  final pulumi.Input<String?>? domain,
+
   /// The account number of the AWS account that owns the domain.
-  final pulumi.Input<String?>? domainOwner;
+  final pulumi.Input<String?>? domainOwner,
+
   /// A JSON policy string to be set as the access control resource policy on the provided domain.
-  final pulumi.Input<String?>? policyDocument;
+  final pulumi.Input<String?>? policyDocument,
+
   /// The current revision of the resource policy to be set. This revision is used for optimistic locking, which prevents others from overwriting your changes to the domain's resource policy.
-  final pulumi.Input<String?>? policyRevision;
+  final pulumi.Input<String?>? policyRevision,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The ARN of the resource associated with the resource policy.
-  final pulumi.Input<String?>? resourceArn;
-
-  /// Creates a new [DomainPermissionsState].
-  /// [domain] The name of the domain on which to set the resource policy.
-  /// [domainOwner] The account number of the AWS account that owns the domain.
-  /// [policyDocument] A JSON policy string to be set as the access control resource policy on the provided domain.
-  /// [policyRevision] The current revision of the resource policy to be set. This revision is used for optimistic locking, which prevents others from overwriting your changes to the domain's resource policy.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceArn] The ARN of the resource associated with the resource policy.
-  const DomainPermissionsState({
-    this.domain,
-    this.domainOwner,
-    this.policyDocument,
-    this.policyRevision,
-    this.region,
-    this.resourceArn,
-  });
-
+  final pulumi.Input<String?>? resourceArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'domain': ?domain,
@@ -44,14 +33,26 @@ class DomainPermissionsState {
     };
   }
 
-  factory DomainPermissionsState.fromMap(Map<String, dynamic> map) {
-    return DomainPermissionsState(
-      domain: (() { final guardedValue = map['domain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      domainOwner: (() { final guardedValue = map['domainOwner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyDocument: (() { final guardedValue = map['policyDocument']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      policyRevision: (() { final guardedValue = map['policyRevision']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceArn: (() { final guardedValue = map['resourceArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domain: pulumi.decodeOptionalInput(map['domain'], pulumi.decodeString),
+      domainOwner: pulumi.decodeOptionalInput(
+        map['domainOwner'],
+        pulumi.decodeString,
+      ),
+      policyDocument: pulumi.decodeOptionalInput(
+        map['policyDocument'],
+        pulumi.decodeString,
+      ),
+      policyRevision: pulumi.decodeOptionalInput(
+        map['policyRevision'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceArn: pulumi.decodeOptionalInput(
+        map['resourceArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

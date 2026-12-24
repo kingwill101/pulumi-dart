@@ -2,26 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEmailRoutingCatchAllMatcher {
+class const GetEmailRoutingCatchAllMatcher({
   /// Type of matcher. Default is 'all'.
   /// Available values: "all".
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetEmailRoutingCatchAllMatcher].
-  /// [type] Type of matcher. Default is 'all'.
-  const GetEmailRoutingCatchAllMatcher({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory GetEmailRoutingCatchAllMatcher.fromMap(Map<String, dynamic> map) {
-    return GetEmailRoutingCatchAllMatcher(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

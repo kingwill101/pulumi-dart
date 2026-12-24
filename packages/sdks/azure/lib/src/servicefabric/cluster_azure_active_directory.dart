@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterAzureActiveDirectory {
+class const ClusterAzureActiveDirectory({
   /// The Azure Active Directory Client ID which should be used for the Client Application.
-  final pulumi.Input<String> clientApplicationId;
+  required final pulumi.Input<String> clientApplicationId,
+
   /// The Azure Active Directory Cluster Application ID.
-  final pulumi.Input<String> clusterApplicationId;
+  required final pulumi.Input<String> clusterApplicationId,
+
   /// The Azure Active Directory Tenant ID.
-  final pulumi.Input<String> tenantId;
-
-  /// Creates a new [ClusterAzureActiveDirectory].
-  /// [clientApplicationId] The Azure Active Directory Client ID which should be used for the Client Application.
-  /// [clusterApplicationId] The Azure Active Directory Cluster Application ID.
-  /// [tenantId] The Azure Active Directory Tenant ID.
-  const ClusterAzureActiveDirectory({
-    required this.clientApplicationId,
-    required this.clusterApplicationId,
-    required this.tenantId,
-  });
-
+  required final pulumi.Input<String> tenantId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientApplicationId': clientApplicationId,
@@ -28,11 +20,17 @@ class ClusterAzureActiveDirectory {
     };
   }
 
-  factory ClusterAzureActiveDirectory.fromMap(Map<String, dynamic> map) {
-    return ClusterAzureActiveDirectory(
-      clientApplicationId: pulumi.Input.fromValue(map['clientApplicationId'] as String),
-      clusterApplicationId: pulumi.Input.fromValue(map['clusterApplicationId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientApplicationId: pulumi.decodeInput(
+        map['clientApplicationId'],
+        pulumi.decodeString,
+      ),
+      clusterApplicationId: pulumi.decodeInput(
+        map['clusterApplicationId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
     );
   }
 }

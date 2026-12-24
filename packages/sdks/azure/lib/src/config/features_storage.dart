@@ -2,24 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeaturesStorage {
-  final pulumi.Input<bool?>? dataPlaneAvailable;
-
-  /// Creates a new [FeaturesStorage].
-  /// [dataPlaneAvailable] Optional.
-  const FeaturesStorage({
-    this.dataPlaneAvailable,
-  });
-
+class const FeaturesStorage({final pulumi.Input<bool?>? dataPlaneAvailable}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dataPlaneAvailable': ?dataPlaneAvailable,
-    };
+    return <String, dynamic>{'dataPlaneAvailable': ?dataPlaneAvailable};
   }
 
-  factory FeaturesStorage.fromMap(Map<String, dynamic> map) {
-    return FeaturesStorage(
-      dataPlaneAvailable: (() { final guardedValue = map['dataPlaneAvailable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataPlaneAvailable: pulumi.decodeOptionalInput(
+        map['dataPlaneAvailable'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

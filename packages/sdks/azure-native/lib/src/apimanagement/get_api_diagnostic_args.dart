@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getApiDiagnostic.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_api_diagnostic_args_doc}
-class GetApiDiagnosticArgs {
+class const GetApiDiagnosticArgs({
   /// API identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> apiId;
+  required final pulumi.Input<String> apiId,
+
   /// Diagnostic identifier. Must be unique in the current API Management service instance.
-  final pulumi.Input<String> diagnosticId;
+  required final pulumi.Input<String> diagnosticId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetApiDiagnosticArgs].
-  /// [apiId] API identifier. Must be unique in the current API Management service instance.
-  /// [diagnosticId] Diagnostic identifier. Must be unique in the current API Management service instance.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  const GetApiDiagnosticArgs({
-    required this.apiId,
-    required this.diagnosticId,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'apiId': apiId,
@@ -37,12 +28,18 @@ class GetApiDiagnosticArgs {
     };
   }
 
-  factory GetApiDiagnosticArgs.fromMap(Map<String, dynamic> map) {
-    return GetApiDiagnosticArgs(
-      apiId: pulumi.Input.fromValue(map['apiId'] as String),
-      diagnosticId: pulumi.Input.fromValue(map['diagnosticId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      apiId: pulumi.decodeInput(map['apiId'], pulumi.decodeString),
+      diagnosticId: pulumi.decodeInput(
+        map['diagnosticId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

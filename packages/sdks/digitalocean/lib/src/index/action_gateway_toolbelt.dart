@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'action_gateway_toolbelt_args.dart';
 import 'action_gateway_toolbelt_state.dart';
 
@@ -181,26 +182,37 @@ import 'action_gateway_toolbelt_state.dart';
 class ActionGatewayToolbelt extends pulumi.CustomResource {
   /// When the toolbelt was created.
   late final pulumi.Output<String> createdAt;
+
   /// A description of the toolbelt, at most 255 bytes. Changing this forces a new toolbelt.
   late final pulumi.Output<String?> description;
+
   /// A human-readable label for the toolbelt, at most 128 bytes. Changing this forces a new toolbelt.
   late final pulumi.Output<String?> displayName;
+
   /// The name of the toolbelt, unique among your team's active toolbelts. It must start with a lowercase letter and contain at most 64 characters from `[a-z0-9_-]`. `search` is reserved. Changing this forces a new toolbelt.
   late final pulumi.Output<String> name;
+
   /// The members of the current version, each pinned as `&lt;tool_slug&gt;@&lt;version&gt;`.
   late final pulumi.Output<List<String>> pinnedTools;
+
   /// The version-pinned reference to the toolbelt, such as `search-toolbelt@2`. Sessions reference it as `toolbelt:&lt;reference&gt;`.
   late final pulumi.Output<String> reference;
+
   /// The reference to the latest version of the toolbelt.
   late final pulumi.Output<String> referenceLatest;
+
   /// The status of the toolbelt.
   late final pulumi.Output<String> status;
+
   /// The number of tools in the toolbelt.
   late final pulumi.Output<int> toolCount;
+
   /// The catalog tool slugs in the toolbelt, such as `exaWebSearch`. Each may be pinned as `&lt;tool_slug&gt;@&lt;version&gt;`, and a pin must equal the tool's current released version. An unpinned tool is pinned to its current released version when it is added. Changing the tools creates a new version of the toolbelt.
   late final pulumi.Output<List<String>?> tools;
+
   /// When the toolbelt was last modified.
   late final pulumi.Output<String> updatedAt;
+
   /// The current version of the toolbelt.
   late final pulumi.Output<String> version;
 
@@ -213,21 +225,33 @@ class ActionGatewayToolbelt extends pulumi.CustomResource {
     ActionGatewayToolbeltArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/actionGatewayToolbelt:ActionGatewayToolbelt',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/actionGatewayToolbelt:ActionGatewayToolbelt',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     this.name = registerOutput<String>('name');
-    pinnedTools = registerOutput<List<String>>('pinnedTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pinnedTools = registerOutput<List<String>>(
+      'pinnedTools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     reference = registerOutput<String>('reference');
     referenceLatest = registerOutput<String>('referenceLatest');
     status = registerOutput<String>('status');
     toolCount = registerOutput<int>('toolCount');
-    tools = registerOutput<List<String>?>('tools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tools = registerOutput<List<String>?>(
+      'tools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     version = registerOutput<String>('version');
   }
@@ -251,21 +275,33 @@ class ActionGatewayToolbelt extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/actionGatewayToolbelt:ActionGatewayToolbelt',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/actionGatewayToolbelt:ActionGatewayToolbelt',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
     this.name = registerOutput<String>('name');
-    pinnedTools = registerOutput<List<String>>('pinnedTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    pinnedTools = registerOutput<List<String>>(
+      'pinnedTools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     reference = registerOutput<String>('reference');
     referenceLatest = registerOutput<String>('referenceLatest');
     status = registerOutput<String>('status');
     toolCount = registerOutput<int>('toolCount');
-    tools = registerOutput<List<String>?>('tools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tools = registerOutput<List<String>?>(
+      'tools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     version = registerOutput<String>('version');
   }
@@ -282,13 +318,25 @@ class ActionGatewayToolbelt extends pulumi.CustomResource {
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
     displayName = registerOutput<String?>('displayName');
-    this.name = registerOutput<String>('name');
-    pinnedTools = registerOutput<List<String>>('pinnedTools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    name = registerOutput<String>('name');
+    pinnedTools = registerOutput<List<String>>(
+      'pinnedTools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     reference = registerOutput<String>('reference');
     referenceLatest = registerOutput<String>('referenceLatest');
     status = registerOutput<String>('status');
     toolCount = registerOutput<int>('toolCount');
-    tools = registerOutput<List<String>?>('tools', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    tools = registerOutput<List<String>?>(
+      'tools',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     updatedAt = registerOutput<String>('updatedAt');
     version = registerOutput<String>('version');
   }

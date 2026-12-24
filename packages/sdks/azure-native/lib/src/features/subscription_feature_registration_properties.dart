@@ -5,10 +5,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class SubscriptionFeatureRegistrationProperties {
   /// The feature description.
   final pulumi.Input<String?>? description;
+
   /// Key-value pairs for meta data.
   final pulumi.Input<Map<String, String>?>? metadata;
+
   /// Indicates whether feature should be displayed in Portal.
   final pulumi.Input<bool?>? shouldFeatureDisplayInPortal;
+
   /// The state.
   final pulumi.Input<dynamic>? state;
 
@@ -17,12 +20,13 @@ class SubscriptionFeatureRegistrationProperties {
   /// [metadata] Key-value pairs for meta data.
   /// [shouldFeatureDisplayInPortal] Indicates whether feature should be displayed in Portal.
   /// [state] The state.
-  SubscriptionFeatureRegistrationProperties({
+  new({
     this.description,
     this.metadata,
     pulumi.Input<bool?>? shouldFeatureDisplayInPortal,
     this.state,
-  }) : shouldFeatureDisplayInPortal = shouldFeatureDisplayInPortal ?? pulumi.Input.fromValue(false);
+  }) : shouldFeatureDisplayInPortal =
+           shouldFeatureDisplayInPortal ?? pulumi.Input.fromValue(false);
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -33,12 +37,21 @@ class SubscriptionFeatureRegistrationProperties {
     };
   }
 
-  factory SubscriptionFeatureRegistrationProperties.fromMap(Map<String, dynamic> map) {
-    return SubscriptionFeatureRegistrationProperties(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      metadata: (() { final guardedValue = map['metadata']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      shouldFeatureDisplayInPortal: (() { final guardedValue = map['shouldFeatureDisplayInPortal']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      metadata: pulumi.decodeOptionalInput(
+        map['metadata'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      shouldFeatureDisplayInPortal: pulumi.decodeOptionalInput(
+        map['shouldFeatureDisplayInPortal'],
+        pulumi.decodeBool,
+      ),
+      state: pulumi.decodeOptionalInput(map['state'], (value) => value),
     );
   }
 }

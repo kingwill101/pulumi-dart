@@ -1,6 +1,7 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum ScheduleState implements pulumi.PulumiEnum<String> {
+enum ScheduleState(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   stateUnspecified("STATE_UNSPECIFIED"),
   enabled("ENABLED"),
   paused("PAUSED"),
@@ -9,16 +10,14 @@ enum ScheduleState implements pulumi.PulumiEnum<String> {
   initializing("INITIALIZING"),
   deleting("DELETING");
 
-  const ScheduleState(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ScheduleState fromValue(String value) {
-    for (final item in ScheduleState.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ScheduleState value: $value');
-  }
+  static ScheduleState fromValue(String value) => switch (value) {
+    "STATE_UNSPECIFIED" => .stateUnspecified,
+    "ENABLED" => .enabled,
+    "PAUSED" => .paused,
+    "DISABLED" => .disabled,
+    "UPDATE_FAILED" => .updateFailed,
+    "INITIALIZING" => .initializing,
+    "DELETING" => .deleting,
+    _ => throw ArgumentError('Unknown ScheduleState value: $value'),
+  };
 }

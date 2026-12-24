@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering AccessKeysConfiguration resources.
-class AccessKeysConfigurationState {
+class const AccessKeysConfigurationState({
   /// Identifier.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// The number of days until the next key rotation.
-  final pulumi.Input<double?>? daysUntilNextRotation;
+  final pulumi.Input<double?>? daysUntilNextRotation,
+
   /// The number of days between key rotations.
-  final pulumi.Input<double?>? keyRotationIntervalDays;
+  final pulumi.Input<double?>? keyRotationIntervalDays,
+
   /// The timestamp of the previous key rotation.
-  final pulumi.Input<String?>? lastKeyRotationAt;
-
-  /// Creates a new [AccessKeysConfigurationState].
-  /// [accountId] Identifier.
-  /// [daysUntilNextRotation] The number of days until the next key rotation.
-  /// [keyRotationIntervalDays] The number of days between key rotations.
-  /// [lastKeyRotationAt] The timestamp of the previous key rotation.
-  const AccessKeysConfigurationState({
-    this.accountId,
-    this.daysUntilNextRotation,
-    this.keyRotationIntervalDays,
-    this.lastKeyRotationAt,
-  });
-
+  final pulumi.Input<String?>? lastKeyRotationAt,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
@@ -34,12 +25,24 @@ class AccessKeysConfigurationState {
     };
   }
 
-  factory AccessKeysConfigurationState.fromMap(Map<String, dynamic> map) {
-    return AccessKeysConfigurationState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      daysUntilNextRotation: (() { final guardedValue = map['daysUntilNextRotation']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      keyRotationIntervalDays: (() { final guardedValue = map['keyRotationIntervalDays']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as num).toDouble()); })(),
-      lastKeyRotationAt: (() { final guardedValue = map['lastKeyRotationAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      daysUntilNextRotation: pulumi.decodeOptionalInput(
+        map['daysUntilNextRotation'],
+        pulumi.decodeNumber,
+      ),
+      keyRotationIntervalDays: pulumi.decodeOptionalInput(
+        map['keyRotationIntervalDays'],
+        pulumi.decodeNumber,
+      ),
+      lastKeyRotationAt: pulumi.decodeOptionalInput(
+        map['lastKeyRotationAt'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

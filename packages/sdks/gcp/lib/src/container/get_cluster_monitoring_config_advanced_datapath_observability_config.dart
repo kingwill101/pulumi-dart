@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterMonitoringConfigAdvancedDatapathObservabilityConfig {
+class const GetClusterMonitoringConfigAdvancedDatapathObservabilityConfig({
   /// Whether or not the advanced datapath metrics are enabled.
-  final pulumi.Input<bool> enableMetrics;
+  required final pulumi.Input<bool> enableMetrics,
+
   /// Whether or not Relay is enabled.
-  final pulumi.Input<bool> enableRelay;
-
-  /// Creates a new [GetClusterMonitoringConfigAdvancedDatapathObservabilityConfig].
-  /// [enableMetrics] Whether or not the advanced datapath metrics are enabled.
-  /// [enableRelay] Whether or not Relay is enabled.
-  const GetClusterMonitoringConfigAdvancedDatapathObservabilityConfig({
-    required this.enableMetrics,
-    required this.enableRelay,
-  });
-
+  required final pulumi.Input<bool> enableRelay,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableMetrics': enableMetrics,
@@ -23,10 +16,13 @@ class GetClusterMonitoringConfigAdvancedDatapathObservabilityConfig {
     };
   }
 
-  factory GetClusterMonitoringConfigAdvancedDatapathObservabilityConfig.fromMap(Map<String, dynamic> map) {
-    return GetClusterMonitoringConfigAdvancedDatapathObservabilityConfig(
-      enableMetrics: pulumi.Input.fromValue(map['enableMetrics'] as bool),
-      enableRelay: pulumi.Input.fromValue(map['enableRelay'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableMetrics: pulumi.decodeInput(
+        map['enableMetrics'],
+        pulumi.decodeBool,
+      ),
+      enableRelay: pulumi.decodeInput(map['enableRelay'], pulumi.decodeBool),
     );
   }
 }

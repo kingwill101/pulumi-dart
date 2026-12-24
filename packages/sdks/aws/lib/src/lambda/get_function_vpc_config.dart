@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetFunctionVpcConfig {
+class const GetFunctionVpcConfig({
   /// Whether IPv6 is allowed for dual-stack VPC.
-  final pulumi.Input<bool> ipv6AllowedForDualStack;
+  required final pulumi.Input<bool> ipv6AllowedForDualStack,
+
   /// List of security group IDs associated with the Lambda function.
-  final pulumi.Input<List<String>> securityGroupIds;
+  required final pulumi.Input<List<String>> securityGroupIds,
+
   /// List of subnet IDs associated with the Lambda function.
-  final pulumi.Input<List<String>> subnetIds;
+  required final pulumi.Input<List<String>> subnetIds,
+
   /// ID of the VPC.
-  final pulumi.Input<String> vpcId;
-
-  /// Creates a new [GetFunctionVpcConfig].
-  /// [ipv6AllowedForDualStack] Whether IPv6 is allowed for dual-stack VPC.
-  /// [securityGroupIds] List of security group IDs associated with the Lambda function.
-  /// [subnetIds] List of subnet IDs associated with the Lambda function.
-  /// [vpcId] ID of the VPC.
-  const GetFunctionVpcConfig({
-    required this.ipv6AllowedForDualStack,
-    required this.securityGroupIds,
-    required this.subnetIds,
-    required this.vpcId,
-  });
-
+  required final pulumi.Input<String> vpcId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'ipv6AllowedForDualStack': ipv6AllowedForDualStack,
@@ -33,12 +24,21 @@ class GetFunctionVpcConfig {
     };
   }
 
-  factory GetFunctionVpcConfig.fromMap(Map<String, dynamic> map) {
-    return GetFunctionVpcConfig(
-      ipv6AllowedForDualStack: pulumi.Input.fromValue(map['ipv6AllowedForDualStack'] as bool),
-      securityGroupIds: pulumi.Input.fromValue((map['securityGroupIds'] as List).cast<String>()),
-      subnetIds: pulumi.Input.fromValue((map['subnetIds'] as List).cast<String>()),
-      vpcId: pulumi.Input.fromValue(map['vpcId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      ipv6AllowedForDualStack: pulumi.decodeInput(
+        map['ipv6AllowedForDualStack'],
+        pulumi.decodeBool,
+      ),
+      securityGroupIds: pulumi.decodeInput(
+        map['securityGroupIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnetIds: pulumi.decodeInput(
+        map['subnetIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      vpcId: pulumi.decodeInput(map['vpcId'], pulumi.decodeString),
     );
   }
 }

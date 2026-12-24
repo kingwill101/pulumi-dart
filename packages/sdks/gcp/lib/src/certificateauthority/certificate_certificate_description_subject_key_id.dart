@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CertificateCertificateDescriptionSubjectKeyId {
+class const CertificateCertificateDescriptionSubjectKeyId({
   /// The value of the KeyId in lowercase hexadecimal.
-  final pulumi.Input<String?>? keyId;
-
-  /// Creates a new [CertificateCertificateDescriptionSubjectKeyId].
-  /// [keyId] The value of the KeyId in lowercase hexadecimal.
-  const CertificateCertificateDescriptionSubjectKeyId({
-    this.keyId,
-  });
-
+  final pulumi.Input<String?>? keyId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'keyId': ?keyId,
-    };
+    return <String, dynamic>{'keyId': ?keyId};
   }
 
-  factory CertificateCertificateDescriptionSubjectKeyId.fromMap(Map<String, dynamic> map) {
-    return CertificateCertificateDescriptionSubjectKeyId(
-      keyId: (() { final guardedValue = map['keyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      keyId: pulumi.decodeOptionalInput(map['keyId'], pulumi.decodeString),
     );
   }
 }

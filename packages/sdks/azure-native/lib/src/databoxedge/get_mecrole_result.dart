@@ -1,56 +1,43 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'asymmetric_encrypted_secret_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getMECRole.
-class GetMECRoleResult {
+class const GetMECRoleResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Activation key of the MEC.
-  final AsymmetricEncryptedSecretResponse? connectionString;
+  final AsymmetricEncryptedSecretResponse? connectionString,
+
   /// Controller Endpoint.
-  final String? controllerEndpoint;
+  final String? controllerEndpoint,
+
   /// The path ID that uniquely identifies the object.
-  final String? id;
+  final String? id,
+
   /// Role type.
   /// Expected value is 'MEC'.
-  final String? kind;
+  final String? kind,
+
   /// The object name.
-  final String? name;
+  final String? name,
+
   /// Unique Id of the Resource.
-  final String? resourceUniqueId;
+  final String? resourceUniqueId,
+
   /// Role status.
-  final String? roleStatus;
+  final String? roleStatus,
+
   /// Metadata pertaining to creation and last modification of Role
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// The hierarchical type of the object.
-  final String? type;
-
-  /// Creates a new [GetMECRoleResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [connectionString] Activation key of the MEC.
-  /// [controllerEndpoint] Controller Endpoint.
-  /// [id] The path ID that uniquely identifies the object.
-  /// [kind] Role type.
-  /// [name] The object name.
-  /// [resourceUniqueId] Unique Id of the Resource.
-  /// [roleStatus] Role status.
-  /// [systemData] Metadata pertaining to creation and last modification of Role
-  /// [type] The hierarchical type of the object.
-  const GetMECRoleResult({
-    this.azureApiVersion,
-    this.connectionString,
-    this.controllerEndpoint,
-    this.id,
-    this.kind,
-    this.name,
-    this.resourceUniqueId,
-    this.roleStatus,
-    this.systemData,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -66,18 +53,33 @@ class GetMECRoleResult {
     };
   }
 
-  factory GetMECRoleResult.fromMap(Map<String, dynamic> map) {
-    return GetMECRoleResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      connectionString: (() { final guardedValue = map['connectionString']; if (guardedValue == null) return null; return AsymmetricEncryptedSecretResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      controllerEndpoint: (() { final guardedValue = map['controllerEndpoint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      resourceUniqueId: (() { final guardedValue = map['resourceUniqueId']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      roleStatus: (() { final guardedValue = map['roleStatus']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      connectionString: pulumi.decodeNullableObject(
+        map['connectionString'],
+        AsymmetricEncryptedSecretResponse.fromMap,
+      ),
+      controllerEndpoint: pulumi.decodeOptional(
+        map['controllerEndpoint'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      kind: pulumi.decodeOptional(map['kind'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      resourceUniqueId: pulumi.decodeOptional(
+        map['resourceUniqueId'],
+        pulumi.decodeString,
+      ),
+      roleStatus: pulumi.decodeOptional(map['roleStatus'], pulumi.decodeString),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

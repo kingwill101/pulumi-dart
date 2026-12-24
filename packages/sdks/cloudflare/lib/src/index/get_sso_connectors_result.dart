@@ -1,39 +1,25 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_sso_connectors_result_verification.dart';
 
-class GetSsoConnectorsResult {
+class const GetSsoConnectorsResult({
   /// Timestamp for the creation of the SSO connector
-  final pulumi.Input<String> createdOn;
-  final pulumi.Input<String> emailDomain;
-  final pulumi.Input<bool> enabled;
+  required final pulumi.Input<String> createdOn,
+  required final pulumi.Input<String> emailDomain,
+  required final pulumi.Input<bool> enabled,
+
   /// SSO Connector identifier tag.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Timestamp for the last update of the SSO connector
-  final pulumi.Input<String> updatedOn;
+  required final pulumi.Input<String> updatedOn,
+
   /// Controls the display of FedRAMP language to the user during SSO login
-  final pulumi.Input<bool> useFedrampLanguage;
-  final pulumi.Input<GetSsoConnectorsResultVerification> verification;
-
-  /// Creates a new [GetSsoConnectorsResult].
-  /// [createdOn] Timestamp for the creation of the SSO connector
-  /// [emailDomain] Required.
-  /// [enabled] Required.
-  /// [id] SSO Connector identifier tag.
-  /// [updatedOn] Timestamp for the last update of the SSO connector
-  /// [useFedrampLanguage] Controls the display of FedRAMP language to the user during SSO login
-  /// [verification] Required.
-  const GetSsoConnectorsResult({
-    required this.createdOn,
-    required this.emailDomain,
-    required this.enabled,
-    required this.id,
-    required this.updatedOn,
-    required this.useFedrampLanguage,
-    required this.verification,
-  });
-
+  required final pulumi.Input<bool> useFedrampLanguage,
+  required final pulumi.Input<GetSsoConnectorsResultVerification> verification,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdOn': createdOn,
@@ -42,19 +28,29 @@ class GetSsoConnectorsResult {
       'id': id,
       'updatedOn': updatedOn,
       'useFedrampLanguage': useFedrampLanguage,
-      'verification': pulumi.Input.mapInputValue<GetSsoConnectorsResultVerification, Map<String, dynamic>>(verification, (value) => value.toMap()),
+      'verification':
+          pulumi.Input.mapInputValue<
+            GetSsoConnectorsResultVerification,
+            Map<String, dynamic>
+          >(verification, (value) => value.toMap()),
     };
   }
 
-  factory GetSsoConnectorsResult.fromMap(Map<String, dynamic> map) {
-    return GetSsoConnectorsResult(
-      createdOn: pulumi.Input.fromValue(map['createdOn'] as String),
-      emailDomain: pulumi.Input.fromValue(map['emailDomain'] as String),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      updatedOn: pulumi.Input.fromValue(map['updatedOn'] as String),
-      useFedrampLanguage: pulumi.Input.fromValue(map['useFedrampLanguage'] as bool),
-      verification: pulumi.Input.fromValue(GetSsoConnectorsResultVerification.fromMap((map['verification']! as Map).cast<String, dynamic>())),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdOn: pulumi.decodeInput(map['createdOn'], pulumi.decodeString),
+      emailDomain: pulumi.decodeInput(map['emailDomain'], pulumi.decodeString),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      updatedOn: pulumi.decodeInput(map['updatedOn'], pulumi.decodeString),
+      useFedrampLanguage: pulumi.decodeInput(
+        map['useFedrampLanguage'],
+        pulumi.decodeBool,
+      ),
+      verification: pulumi.decodeObjectInput(
+        map['verification'],
+        GetSsoConnectorsResultVerification.fromMap,
+      ),
     );
   }
 }

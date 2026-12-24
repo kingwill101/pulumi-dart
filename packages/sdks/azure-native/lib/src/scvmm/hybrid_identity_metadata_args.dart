@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for HybridIdentityMetadata.
 /// {@endtemplate}
 /// {@macro pulumi_scvmm_hybrid_identity_metadata_args_doc}
-class HybridIdentityMetadataArgs {
+class const HybridIdentityMetadataArgs({
   /// Name of the hybridIdentityMetadata.
-  final pulumi.Input<String?>? metadataName;
+  final pulumi.Input<String?>? metadataName,
+
   /// Gets or sets the Public Key.
-  final pulumi.Input<String?>? publicKey;
+  final pulumi.Input<String?>? publicKey,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Gets or sets the Vm Id.
-  final pulumi.Input<String?>? resourceUid;
+  final pulumi.Input<String?>? resourceUid,
+
   /// Name of the vm.
-  final pulumi.Input<String> virtualMachineName;
-
-  /// Creates a new [HybridIdentityMetadataArgs].
-  /// [metadataName] Name of the hybridIdentityMetadata.
-  /// [publicKey] Gets or sets the Public Key.
-  /// [resourceGroupName] The name of the resource group.
-  /// [resourceUid] Gets or sets the Vm Id.
-  /// [virtualMachineName] Name of the vm.
-  const HybridIdentityMetadataArgs({
-    this.metadataName,
-    this.publicKey,
-    required this.resourceGroupName,
-    this.resourceUid,
-    required this.virtualMachineName,
-  });
-
+  required final pulumi.Input<String> virtualMachineName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'metadataName': ?metadataName,
@@ -42,13 +32,28 @@ class HybridIdentityMetadataArgs {
     };
   }
 
-  factory HybridIdentityMetadataArgs.fromMap(Map<String, dynamic> map) {
-    return HybridIdentityMetadataArgs(
-      metadataName: (() { final guardedValue = map['metadataName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      publicKey: (() { final guardedValue = map['publicKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceUid: (() { final guardedValue = map['resourceUid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      virtualMachineName: pulumi.Input.fromValue(map['virtualMachineName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      metadataName: pulumi.decodeOptionalInput(
+        map['metadataName'],
+        pulumi.decodeString,
+      ),
+      publicKey: pulumi.decodeOptionalInput(
+        map['publicKey'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceUid: pulumi.decodeOptionalInput(
+        map['resourceUid'],
+        pulumi.decodeString,
+      ),
+      virtualMachineName: pulumi.decodeInput(
+        map['virtualMachineName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

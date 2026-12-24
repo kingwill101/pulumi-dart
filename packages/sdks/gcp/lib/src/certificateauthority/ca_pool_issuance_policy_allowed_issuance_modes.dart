@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CaPoolIssuancePolicyAllowedIssuanceModes {
+class const CaPoolIssuancePolicyAllowedIssuanceModes({
   /// When true, allows callers to create Certificates by specifying a CertificateConfig.
-  final pulumi.Input<bool> allowConfigBasedIssuance;
+  required final pulumi.Input<bool> allowConfigBasedIssuance,
+
   /// When true, allows callers to create Certificates by specifying a CSR.
-  final pulumi.Input<bool> allowCsrBasedIssuance;
-
-  /// Creates a new [CaPoolIssuancePolicyAllowedIssuanceModes].
-  /// [allowConfigBasedIssuance] When true, allows callers to create Certificates by specifying a CertificateConfig.
-  /// [allowCsrBasedIssuance] When true, allows callers to create Certificates by specifying a CSR.
-  const CaPoolIssuancePolicyAllowedIssuanceModes({
-    required this.allowConfigBasedIssuance,
-    required this.allowCsrBasedIssuance,
-  });
-
+  required final pulumi.Input<bool> allowCsrBasedIssuance,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'allowConfigBasedIssuance': allowConfigBasedIssuance,
@@ -23,10 +16,16 @@ class CaPoolIssuancePolicyAllowedIssuanceModes {
     };
   }
 
-  factory CaPoolIssuancePolicyAllowedIssuanceModes.fromMap(Map<String, dynamic> map) {
-    return CaPoolIssuancePolicyAllowedIssuanceModes(
-      allowConfigBasedIssuance: pulumi.Input.fromValue(map['allowConfigBasedIssuance'] as bool),
-      allowCsrBasedIssuance: pulumi.Input.fromValue(map['allowCsrBasedIssuance'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      allowConfigBasedIssuance: pulumi.decodeInput(
+        map['allowConfigBasedIssuance'],
+        pulumi.decodeBool,
+      ),
+      allowCsrBasedIssuance: pulumi.decodeInput(
+        map['allowCsrBasedIssuance'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

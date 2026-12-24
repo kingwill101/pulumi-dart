@@ -1,48 +1,25 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getRandomPassword.
-class GetRandomPasswordResult {
-  final String? excludeCharacters;
-  final bool? excludeLowercase;
-  final bool? excludeNumbers;
-  final bool? excludePunctuation;
-  final bool? excludeUppercase;
+class const GetRandomPasswordResult({
+  final String? excludeCharacters,
+  final bool? excludeLowercase,
+  final bool? excludeNumbers,
+  final bool? excludePunctuation,
+  final bool? excludeUppercase,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final bool? includeSpace;
-  final int? passwordLength;
+  final String? id,
+  final bool? includeSpace,
+  final int? passwordLength,
+
   /// Random password.
-  final String? randomPassword;
-  final String? region;
-  final bool? requireEachIncludedType;
-
-  /// Creates a new [GetRandomPasswordResult].
-  /// [excludeCharacters] Optional.
-  /// [excludeLowercase] Optional.
-  /// [excludeNumbers] Optional.
-  /// [excludePunctuation] Optional.
-  /// [excludeUppercase] Optional.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [includeSpace] Optional.
-  /// [passwordLength] Optional.
-  /// [randomPassword] Random password.
-  /// [region] Optional.
-  /// [requireEachIncludedType] Optional.
-  const GetRandomPasswordResult({
-    this.excludeCharacters,
-    this.excludeLowercase,
-    this.excludeNumbers,
-    this.excludePunctuation,
-    this.excludeUppercase,
-    this.id,
-    this.includeSpace,
-    this.passwordLength,
-    this.randomPassword,
-    this.region,
-    this.requireEachIncludedType,
-  });
-
+  final String? randomPassword,
+  final String? region,
+  final bool? requireEachIncludedType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'excludeCharacters': ?excludeCharacters,
@@ -59,19 +36,46 @@ class GetRandomPasswordResult {
     };
   }
 
-  factory GetRandomPasswordResult.fromMap(Map<String, dynamic> map) {
-    return GetRandomPasswordResult(
-      excludeCharacters: (() { final guardedValue = map['excludeCharacters']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      excludeLowercase: (() { final guardedValue = map['excludeLowercase']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      excludeNumbers: (() { final guardedValue = map['excludeNumbers']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      excludePunctuation: (() { final guardedValue = map['excludePunctuation']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      excludeUppercase: (() { final guardedValue = map['excludeUppercase']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      includeSpace: (() { final guardedValue = map['includeSpace']; if (guardedValue == null) return null; return guardedValue as bool; })(),
-      passwordLength: (() { final guardedValue = map['passwordLength']; if (guardedValue == null) return null; return ((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue); })(),
-      randomPassword: (() { final guardedValue = map['randomPassword']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      requireEachIncludedType: (() { final guardedValue = map['requireEachIncludedType']; if (guardedValue == null) return null; return guardedValue as bool; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      excludeCharacters: pulumi.decodeOptional(
+        map['excludeCharacters'],
+        pulumi.decodeString,
+      ),
+      excludeLowercase: pulumi.decodeOptional(
+        map['excludeLowercase'],
+        pulumi.decodeBool,
+      ),
+      excludeNumbers: pulumi.decodeOptional(
+        map['excludeNumbers'],
+        pulumi.decodeBool,
+      ),
+      excludePunctuation: pulumi.decodeOptional(
+        map['excludePunctuation'],
+        pulumi.decodeBool,
+      ),
+      excludeUppercase: pulumi.decodeOptional(
+        map['excludeUppercase'],
+        pulumi.decodeBool,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      includeSpace: pulumi.decodeOptional(
+        map['includeSpace'],
+        pulumi.decodeBool,
+      ),
+      passwordLength: pulumi.decodeOptional(
+        map['passwordLength'],
+        pulumi.decodeInt,
+      ),
+      randomPassword: pulumi.decodeOptional(
+        map['randomPassword'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      requireEachIncludedType: pulumi.decodeOptional(
+        map['requireEachIncludedType'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

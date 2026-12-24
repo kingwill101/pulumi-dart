@@ -2,22 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HBaseClusterNetwork {
+class const HBaseClusterNetwork({
   /// The direction of the resource provider connection. Possible values include `Inbound` or `Outbound`. Defaults to `Inbound`. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** To enable the private link the `connectionDirection` must be set to `Outbound`.
-  final pulumi.Input<String?>? connectionDirection;
+  final pulumi.Input<String?>? connectionDirection,
+
   /// Is the private link enabled? Possible values include `true` or `false`. Defaults to `false`. Changing this forces a new resource to be created.
-  final pulumi.Input<bool?>? privateLinkEnabled;
-
-  /// Creates a new [HBaseClusterNetwork].
-  /// [connectionDirection] The direction of the resource provider connection. Possible values include `Inbound` or `Outbound`. Defaults to `Inbound`. Changing this forces a new resource to be created.
-  /// [privateLinkEnabled] Is the private link enabled? Possible values include `true` or `false`. Defaults to `false`. Changing this forces a new resource to be created.
-  const HBaseClusterNetwork({
-    this.connectionDirection,
-    this.privateLinkEnabled,
-  });
-
+  final pulumi.Input<bool?>? privateLinkEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'connectionDirection': ?connectionDirection,
@@ -25,10 +18,16 @@ class HBaseClusterNetwork {
     };
   }
 
-  factory HBaseClusterNetwork.fromMap(Map<String, dynamic> map) {
-    return HBaseClusterNetwork(
-      connectionDirection: (() { final guardedValue = map['connectionDirection']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      privateLinkEnabled: (() { final guardedValue = map['privateLinkEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      connectionDirection: pulumi.decodeOptionalInput(
+        map['connectionDirection'],
+        pulumi.decodeString,
+      ),
+      privateLinkEnabled: pulumi.decodeOptionalInput(
+        map['privateLinkEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

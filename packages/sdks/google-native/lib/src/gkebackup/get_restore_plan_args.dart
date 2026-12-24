@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRestorePlan.
 /// {@endtemplate}
 /// {@macro pulumi_gkebackup_v1_get_restore_plan_args_doc}
-class GetRestorePlanArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> restorePlanId;
-
-  /// Creates a new [GetRestorePlanArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [restorePlanId] Required.
-  const GetRestorePlanArgs({
-    required this.location,
-    this.project,
-    required this.restorePlanId,
-  });
-
+class const GetRestorePlanArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> restorePlanId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetRestorePlanArgs {
     };
   }
 
-  factory GetRestorePlanArgs.fromMap(Map<String, dynamic> map) {
-    return GetRestorePlanArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restorePlanId: pulumi.Input.fromValue(map['restorePlanId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      restorePlanId: pulumi.decodeInput(
+        map['restorePlanId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

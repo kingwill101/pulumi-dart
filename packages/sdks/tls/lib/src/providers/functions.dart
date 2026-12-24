@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'terraform_config_args.dart';
 import 'terraform_config_result.dart';
 
@@ -22,9 +23,11 @@ pulumi.Output<TerraformConfigResult> terraformConfigOutput(
   TerraformConfigArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'pulumi:providers:tls/terraformConfig',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(TerraformConfigResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'pulumi:providers:tls/terraformConfig',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(TerraformConfigResult.fromMap);
 }

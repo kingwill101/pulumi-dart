@@ -2,34 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetListItemRedirect {
-  final pulumi.Input<bool> includeSubdomains;
-  final pulumi.Input<bool> preservePathSuffix;
-  final pulumi.Input<bool> preserveQueryString;
-  final pulumi.Input<String> sourceUrl;
+class const GetListItemRedirect({
+  required final pulumi.Input<bool> includeSubdomains,
+  required final pulumi.Input<bool> preservePathSuffix,
+  required final pulumi.Input<bool> preserveQueryString,
+  required final pulumi.Input<String> sourceUrl,
+
   /// Available values: 301, 302, 307, 308.
-  final pulumi.Input<int> statusCode;
-  final pulumi.Input<bool> subpathMatching;
-  final pulumi.Input<String> targetUrl;
-
-  /// Creates a new [GetListItemRedirect].
-  /// [includeSubdomains] Required.
-  /// [preservePathSuffix] Required.
-  /// [preserveQueryString] Required.
-  /// [sourceUrl] Required.
-  /// [statusCode] Available values: 301, 302, 307, 308.
-  /// [subpathMatching] Required.
-  /// [targetUrl] Required.
-  const GetListItemRedirect({
-    required this.includeSubdomains,
-    required this.preservePathSuffix,
-    required this.preserveQueryString,
-    required this.sourceUrl,
-    required this.statusCode,
-    required this.subpathMatching,
-    required this.targetUrl,
-  });
-
+  required final pulumi.Input<int> statusCode,
+  required final pulumi.Input<bool> subpathMatching,
+  required final pulumi.Input<String> targetUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'includeSubdomains': includeSubdomains,
@@ -42,15 +25,27 @@ class GetListItemRedirect {
     };
   }
 
-  factory GetListItemRedirect.fromMap(Map<String, dynamic> map) {
-    return GetListItemRedirect(
-      includeSubdomains: pulumi.Input.fromValue(map['includeSubdomains'] as bool),
-      preservePathSuffix: pulumi.Input.fromValue(map['preservePathSuffix'] as bool),
-      preserveQueryString: pulumi.Input.fromValue(map['preserveQueryString'] as bool),
-      sourceUrl: pulumi.Input.fromValue(map['sourceUrl'] as String),
-      statusCode: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['statusCode'])),
-      subpathMatching: pulumi.Input.fromValue(map['subpathMatching'] as bool),
-      targetUrl: pulumi.Input.fromValue(map['targetUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      includeSubdomains: pulumi.decodeInput(
+        map['includeSubdomains'],
+        pulumi.decodeBool,
+      ),
+      preservePathSuffix: pulumi.decodeInput(
+        map['preservePathSuffix'],
+        pulumi.decodeBool,
+      ),
+      preserveQueryString: pulumi.decodeInput(
+        map['preserveQueryString'],
+        pulumi.decodeBool,
+      ),
+      sourceUrl: pulumi.decodeInput(map['sourceUrl'], pulumi.decodeString),
+      statusCode: pulumi.decodeInput(map['statusCode'], pulumi.decodeInt),
+      subpathMatching: pulumi.decodeInput(
+        map['subpathMatching'],
+        pulumi.decodeBool,
+      ),
+      targetUrl: pulumi.decodeInput(map['targetUrl'], pulumi.decodeString),
     );
   }
 }

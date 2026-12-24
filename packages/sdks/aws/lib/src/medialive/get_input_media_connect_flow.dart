@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetInputMediaConnectFlow {
+class const GetInputMediaConnectFlow({
   /// ARN of the MediaConnect Flow.
-  final pulumi.Input<String> flowArn;
-
-  /// Creates a new [GetInputMediaConnectFlow].
-  /// [flowArn] ARN of the MediaConnect Flow.
-  const GetInputMediaConnectFlow({
-    required this.flowArn,
-  });
-
+  required final pulumi.Input<String> flowArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'flowArn': flowArn,
-    };
+    return <String, dynamic>{'flowArn': flowArn};
   }
 
-  factory GetInputMediaConnectFlow.fromMap(Map<String, dynamic> map) {
-    return GetInputMediaConnectFlow(
-      flowArn: pulumi.Input.fromValue(map['flowArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      flowArn: pulumi.decodeInput(map['flowArn'], pulumi.decodeString),
     );
   }
 }

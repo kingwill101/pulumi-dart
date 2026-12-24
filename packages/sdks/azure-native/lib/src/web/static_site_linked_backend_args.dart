@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for StaticSiteLinkedBackend.
 /// {@endtemplate}
 /// {@macro pulumi_web_static_site_linked_backend_args_doc}
-class StaticSiteLinkedBackendArgs {
+class const StaticSiteLinkedBackendArgs({
   /// The resource id of the backend linked to the static site
-  final pulumi.Input<String?>? backendResourceId;
+  final pulumi.Input<String?>? backendResourceId,
+
   /// Kind of resource.
-  final pulumi.Input<String?>? kind;
+  final pulumi.Input<String?>? kind,
+
   /// Name of the linked backend that should be retrieved
-  final pulumi.Input<String?>? linkedBackendName;
+  final pulumi.Input<String?>? linkedBackendName,
+
   /// Name of the static site
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The region of the backend linked to the static site
-  final pulumi.Input<String> region;
+  required final pulumi.Input<String> region,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [StaticSiteLinkedBackendArgs].
-  /// [backendResourceId] The resource id of the backend linked to the static site
-  /// [kind] Kind of resource.
-  /// [linkedBackendName] Name of the linked backend that should be retrieved
-  /// [name] Name of the static site
-  /// [region] The region of the backend linked to the static site
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const StaticSiteLinkedBackendArgs({
-    this.backendResourceId,
-    this.kind,
-    this.linkedBackendName,
-    required this.name,
-    required this.region,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'backendResourceId': ?backendResourceId,
@@ -47,14 +36,23 @@ class StaticSiteLinkedBackendArgs {
     };
   }
 
-  factory StaticSiteLinkedBackendArgs.fromMap(Map<String, dynamic> map) {
-    return StaticSiteLinkedBackendArgs(
-      backendResourceId: (() { final guardedValue = map['backendResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      linkedBackendName: (() { final guardedValue = map['linkedBackendName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      region: pulumi.Input.fromValue(map['region'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      backendResourceId: pulumi.decodeOptionalInput(
+        map['backendResourceId'],
+        pulumi.decodeString,
+      ),
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      linkedBackendName: pulumi.decodeOptionalInput(
+        map['linkedBackendName'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

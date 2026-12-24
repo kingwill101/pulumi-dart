@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for ResolverConfig.
 /// {@endtemplate}
 /// {@macro pulumi_route53_resolver_config_resolver_config_args_doc}
-class ResolverConfigArgs {
+class const ResolverConfigArgs({
   /// Indicates whether or not the Resolver will create autodefined rules for reverse DNS lookups. Valid values: `ENABLE`, `DISABLE`.
-  final pulumi.Input<String> autodefinedReverseFlag;
+  required final pulumi.Input<String> autodefinedReverseFlag,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// The ID of the VPC that the configuration is for.
-  final pulumi.Input<String> resourceId;
-
-  /// Creates a new [ResolverConfigArgs].
-  /// [autodefinedReverseFlag] Indicates whether or not the Resolver will create autodefined rules for reverse DNS lookups. Valid values: `ENABLE`, `DISABLE`.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [resourceId] The ID of the VPC that the configuration is for.
-  const ResolverConfigArgs({
-    required this.autodefinedReverseFlag,
-    this.region,
-    required this.resourceId,
-  });
-
+  required final pulumi.Input<String> resourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'autodefinedReverseFlag': autodefinedReverseFlag,
@@ -32,11 +24,14 @@ class ResolverConfigArgs {
     };
   }
 
-  factory ResolverConfigArgs.fromMap(Map<String, dynamic> map) {
-    return ResolverConfigArgs(
-      autodefinedReverseFlag: pulumi.Input.fromValue(map['autodefinedReverseFlag'] as String),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: pulumi.Input.fromValue(map['resourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      autodefinedReverseFlag: pulumi.decodeInput(
+        map['autodefinedReverseFlag'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceId: pulumi.decodeInput(map['resourceId'], pulumi.decodeString),
     );
   }
 }

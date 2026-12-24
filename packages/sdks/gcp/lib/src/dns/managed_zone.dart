@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_zone_args.dart';
 import 'managed_zone_cloud_logging_config.dart';
 import 'managed_zone_dnssec_config.dart';
@@ -2535,9 +2536,11 @@ class ManagedZone extends pulumi.CustomResource {
   /// Cloud logging configuration
   /// Structure is documented below.
   late final pulumi.Output<ManagedZoneCloudLoggingConfig> cloudLoggingConfig;
+
   /// The time that this resource was created on the server.
   /// This is in RFC3339 text format.
   late final pulumi.Output<String> creationTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -2545,58 +2548,77 @@ class ManagedZone extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A textual description field. Defaults to 'Managed by Pulumi'.
   late final pulumi.Output<String> description;
+
   /// The DNS name of this managed zone, for instance "example.com.".
   late final pulumi.Output<String> dnsName;
+
   /// DNSSEC configuration
   /// Structure is documented below.
   late final pulumi.Output<ManagedZoneDnssecConfig> dnssecConfig;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Set this true to delete all records in the zone.
   late final pulumi.Output<bool?> forceDestroy;
+
   /// The presence for this field indicates that outbound forwarding is enabled
   /// for this zone. The value of this field contains the set of destinations
   /// to forward to.
   /// Structure is documented below.
   late final pulumi.Output<ManagedZoneForwardingConfig?> forwardingConfig;
+
   /// A set of key/value label pairs to assign to this ManagedZone.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// Unique identifier for the resource; defined by the server.
   late final pulumi.Output<String> managedZoneId;
+
   /// User assigned name for this resource.
   /// Must be unique within the project.
   late final pulumi.Output<String> name;
+
   /// Delegate your managedZone to these virtual name servers;
   /// defined by the server
   late final pulumi.Output<List<String>> nameServers;
+
   /// The presence of this field indicates that DNS Peering is enabled for this
   /// zone. The value of this field contains the network to peer with.
   /// Structure is documented below.
   late final pulumi.Output<ManagedZonePeeringConfig?> peeringConfig;
+
   /// For privately visible zones, the set of Virtual Private Cloud
   /// resources that the zone is visible from. At least one of `gkeClusters` or `networks` must be specified.
   /// Structure is documented below.
-  late final pulumi.Output<ManagedZonePrivateVisibilityConfig?> privateVisibilityConfig;
+  late final pulumi.Output<ManagedZonePrivateVisibilityConfig?>
+  privateVisibilityConfig;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// (Optional, Beta)
   /// Specifies if this is a managed reverse lookup zone. If true, Cloud DNS will resolve reverse
   /// lookup queries using automatically configured records for VPC resources. This only applies
   /// to networks listed under `privateVisibilityConfig`.
   late final pulumi.Output<bool?> reverseLookup;
+
   /// (Optional, Beta)
   /// The presence of this field indicates that this zone is backed by Service Directory. The value of this field contains information related to the namespace associated with the zone.
   /// Structure is documented below.
-  late final pulumi.Output<ManagedZoneServiceDirectoryConfig?> serviceDirectoryConfig;
+  late final pulumi.Output<ManagedZoneServiceDirectoryConfig?>
+  serviceDirectoryConfig;
+
   /// The zone's visibility: public zones are exposed to the Internet,
   /// while private zones are visible only to Virtual Private Cloud resources.
   /// Default value is `public`.
@@ -2612,31 +2634,88 @@ class ManagedZone extends pulumi.CustomResource {
     ManagedZoneArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dns/managedZone:ManagedZone',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
-    cloudLoggingConfig = registerOutput<ManagedZoneCloudLoggingConfig>('cloudLoggingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZoneCloudLoggingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:dns/managedZone:ManagedZone',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
+    cloudLoggingConfig = registerOutput<ManagedZoneCloudLoggingConfig>(
+      'cloudLoggingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedZoneCloudLoggingConfig.fromMap,
+      ),
+    );
     creationTime = registerOutput<String>('creationTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String>('description');
     dnsName = registerOutput<String>('dnsName');
-    dnssecConfig = registerOutput<ManagedZoneDnssecConfig>('dnssecConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZoneDnssecConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    dnssecConfig = registerOutput<ManagedZoneDnssecConfig>(
+      'dnssecConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedZoneDnssecConfig.fromMap),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    forwardingConfig = registerOutput<ManagedZoneForwardingConfig?>('forwardingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZoneForwardingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    forwardingConfig = registerOutput<ManagedZoneForwardingConfig?>(
+      'forwardingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedZoneForwardingConfig.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     managedZoneId = registerOutput<String>('managedZoneId');
     this.name = registerOutput<String>('name');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    peeringConfig = registerOutput<ManagedZonePeeringConfig?>('peeringConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZonePeeringConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateVisibilityConfig = registerOutput<ManagedZonePrivateVisibilityConfig?>('privateVisibilityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZonePrivateVisibilityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    peeringConfig = registerOutput<ManagedZonePeeringConfig?>(
+      'peeringConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedZonePeeringConfig.fromMap),
+    );
+    privateVisibilityConfig =
+        registerOutput<ManagedZonePrivateVisibilityConfig?>(
+          'privateVisibilityConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedZonePrivateVisibilityConfig.fromMap,
+          ),
+        );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reverseLookup = registerOutput<bool?>('reverseLookup');
-    serviceDirectoryConfig = registerOutput<ManagedZoneServiceDirectoryConfig?>('serviceDirectoryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZoneServiceDirectoryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceDirectoryConfig = registerOutput<ManagedZoneServiceDirectoryConfig?>(
+      'serviceDirectoryConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedZoneServiceDirectoryConfig.fromMap,
+      ),
+    );
     visibility = registerOutput<String?>('visibility');
   }
 
@@ -2659,30 +2738,87 @@ class ManagedZone extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dns/managedZone:ManagedZone',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    cloudLoggingConfig = registerOutput<ManagedZoneCloudLoggingConfig>('cloudLoggingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZoneCloudLoggingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:dns/managedZone:ManagedZone',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    cloudLoggingConfig = registerOutput<ManagedZoneCloudLoggingConfig>(
+      'cloudLoggingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedZoneCloudLoggingConfig.fromMap,
+      ),
+    );
     creationTime = registerOutput<String>('creationTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String>('description');
     dnsName = registerOutput<String>('dnsName');
-    dnssecConfig = registerOutput<ManagedZoneDnssecConfig>('dnssecConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZoneDnssecConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    dnssecConfig = registerOutput<ManagedZoneDnssecConfig>(
+      'dnssecConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedZoneDnssecConfig.fromMap),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    forwardingConfig = registerOutput<ManagedZoneForwardingConfig?>('forwardingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZoneForwardingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    forwardingConfig = registerOutput<ManagedZoneForwardingConfig?>(
+      'forwardingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedZoneForwardingConfig.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     managedZoneId = registerOutput<String>('managedZoneId');
     this.name = registerOutput<String>('name');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    peeringConfig = registerOutput<ManagedZonePeeringConfig?>('peeringConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZonePeeringConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateVisibilityConfig = registerOutput<ManagedZonePrivateVisibilityConfig?>('privateVisibilityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZonePrivateVisibilityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    peeringConfig = registerOutput<ManagedZonePeeringConfig?>(
+      'peeringConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedZonePeeringConfig.fromMap),
+    );
+    privateVisibilityConfig =
+        registerOutput<ManagedZonePrivateVisibilityConfig?>(
+          'privateVisibilityConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedZonePrivateVisibilityConfig.fromMap,
+          ),
+        );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reverseLookup = registerOutput<bool?>('reverseLookup');
-    serviceDirectoryConfig = registerOutput<ManagedZoneServiceDirectoryConfig?>('serviceDirectoryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZoneServiceDirectoryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceDirectoryConfig = registerOutput<ManagedZoneServiceDirectoryConfig?>(
+      'serviceDirectoryConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedZoneServiceDirectoryConfig.fromMap,
+      ),
+    );
     visibility = registerOutput<String?>('visibility');
   }
 
@@ -2693,28 +2829,85 @@ class ManagedZone extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
-    cloudLoggingConfig = registerOutput<ManagedZoneCloudLoggingConfig>('cloudLoggingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZoneCloudLoggingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    cloudLoggingConfig = registerOutput<ManagedZoneCloudLoggingConfig>(
+      'cloudLoggingConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedZoneCloudLoggingConfig.fromMap,
+      ),
+    );
     creationTime = registerOutput<String>('creationTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String>('description');
     dnsName = registerOutput<String>('dnsName');
-    dnssecConfig = registerOutput<ManagedZoneDnssecConfig>('dnssecConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZoneDnssecConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    dnssecConfig = registerOutput<ManagedZoneDnssecConfig>(
+      'dnssecConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedZoneDnssecConfig.fromMap),
+    );
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     forceDestroy = registerOutput<bool?>('forceDestroy');
-    forwardingConfig = registerOutput<ManagedZoneForwardingConfig?>('forwardingConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZoneForwardingConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    forwardingConfig = registerOutput<ManagedZoneForwardingConfig?>(
+      'forwardingConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedZoneForwardingConfig.fromMap),
+    );
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     managedZoneId = registerOutput<String>('managedZoneId');
-    this.name = registerOutput<String>('name');
-    nameServers = registerOutput<List<String>>('nameServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    peeringConfig = registerOutput<ManagedZonePeeringConfig?>('peeringConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZonePeeringConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateVisibilityConfig = registerOutput<ManagedZonePrivateVisibilityConfig?>('privateVisibilityConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZonePrivateVisibilityConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    name = registerOutput<String>('name');
+    nameServers = registerOutput<List<String>>(
+      'nameServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    peeringConfig = registerOutput<ManagedZonePeeringConfig?>(
+      'peeringConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ManagedZonePeeringConfig.fromMap),
+    );
+    privateVisibilityConfig =
+        registerOutput<ManagedZonePrivateVisibilityConfig?>(
+          'privateVisibilityConfig',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ManagedZonePrivateVisibilityConfig.fromMap,
+          ),
+        );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     reverseLookup = registerOutput<bool?>('reverseLookup');
-    serviceDirectoryConfig = registerOutput<ManagedZoneServiceDirectoryConfig?>('serviceDirectoryConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedZoneServiceDirectoryConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    serviceDirectoryConfig = registerOutput<ManagedZoneServiceDirectoryConfig?>(
+      'serviceDirectoryConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedZoneServiceDirectoryConfig.fromMap,
+      ),
+    );
     visibility = registerOutput<String?>('visibility');
   }
 }

@@ -1,30 +1,18 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getRegion.
-class GetRegionResult {
+class const GetRegionResult({
   /// Region's description in this format: "Location (Region name)".
-  final String? description;
-  final String? endpoint;
+  final String? description,
+  final String? endpoint,
+
   /// (**Deprecated**) Region's name (e.g. `us-east-1`).
-  final String? id;
-  final String? name;
-  final String? region;
-
-  /// Creates a new [GetRegionResult].
-  /// [description] Region's description in this format: "Location (Region name)".
-  /// [endpoint] Optional.
-  /// [id] (**Deprecated**) Region's name (e.g. `us-east-1`).
-  /// [name] Optional.
-  /// [region] Optional.
-  const GetRegionResult({
-    this.description,
-    this.endpoint,
-    this.id,
-    this.name,
-    this.region,
-  });
-
+  final String? id,
+  final String? name,
+  final String? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -35,13 +23,16 @@ class GetRegionResult {
     };
   }
 
-  factory GetRegionResult.fromMap(Map<String, dynamic> map) {
-    return GetRegionResult(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      endpoint: (() { final guardedValue = map['endpoint']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      endpoint: pulumi.decodeOptional(map['endpoint'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
     );
   }
 }

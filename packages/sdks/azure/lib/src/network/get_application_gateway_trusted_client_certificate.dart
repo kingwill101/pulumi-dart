@@ -2,37 +2,25 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationGatewayTrustedClientCertificate {
+class const GetApplicationGatewayTrustedClientCertificate({
   /// The content of the Trusted Client Certificate in use.
-  final pulumi.Input<String> data;
+  required final pulumi.Input<String> data,
+
   /// The ID of the Rewrite Rule Set
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// The name of this Application Gateway.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [GetApplicationGatewayTrustedClientCertificate].
-  /// [data] The content of the Trusted Client Certificate in use.
-  /// [id] The ID of the Rewrite Rule Set
-  /// [name] The name of this Application Gateway.
-  const GetApplicationGatewayTrustedClientCertificate({
-    required this.data,
-    required this.id,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'data': data,
-      'id': id,
-      'name': name,
-    };
+    return <String, dynamic>{'data': data, 'id': id, 'name': name};
   }
 
-  factory GetApplicationGatewayTrustedClientCertificate.fromMap(Map<String, dynamic> map) {
-    return GetApplicationGatewayTrustedClientCertificate(
-      data: pulumi.Input.fromValue(map['data'] as String),
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      data: pulumi.decodeInput(map['data'], pulumi.decodeString),
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PolicyGrantDetailCreateEnvironmentProfile {
+class const PolicyGrantDetailCreateEnvironmentProfile({
   /// Identifier of the domain unit.
-  final pulumi.Input<String?>? domainUnitId;
-
-  /// Creates a new [PolicyGrantDetailCreateEnvironmentProfile].
-  /// [domainUnitId] Identifier of the domain unit.
-  const PolicyGrantDetailCreateEnvironmentProfile({
-    this.domainUnitId,
-  });
-
+  final pulumi.Input<String?>? domainUnitId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'domainUnitId': ?domainUnitId,
-    };
+    return <String, dynamic>{'domainUnitId': ?domainUnitId};
   }
 
-  factory PolicyGrantDetailCreateEnvironmentProfile.fromMap(Map<String, dynamic> map) {
-    return PolicyGrantDetailCreateEnvironmentProfile(
-      domainUnitId: (() { final guardedValue = map['domainUnitId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      domainUnitId: pulumi.decodeOptionalInput(
+        map['domainUnitId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

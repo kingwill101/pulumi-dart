@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The data stored in Optimized Row Columnar (ORC) format.
-class OrcFormatResponse {
+class const OrcFormatResponse({
   /// Deserializer. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? deserializer;
+  final pulumi.Input<dynamic>? deserializer,
+
   /// Serializer. Type: string (or Expression with resultType string).
-  final pulumi.Input<dynamic>? serializer;
+  final pulumi.Input<dynamic>? serializer,
+
   /// Type of dataset storage format.
   /// Expected value is 'OrcFormat'.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [OrcFormatResponse].
-  /// [deserializer] Deserializer. Type: string (or Expression with resultType string).
-  /// [serializer] Serializer. Type: string (or Expression with resultType string).
-  /// [type] Type of dataset storage format.
-  const OrcFormatResponse({
-    this.deserializer,
-    this.serializer,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deserializer': ?deserializer,
@@ -30,11 +22,17 @@ class OrcFormatResponse {
     };
   }
 
-  factory OrcFormatResponse.fromMap(Map<String, dynamic> map) {
-    return OrcFormatResponse(
-      deserializer: (() { final guardedValue = map['deserializer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      serializer: (() { final guardedValue = map['serializer']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deserializer: pulumi.decodeOptionalInput(
+        map['deserializer'],
+        (value) => value,
+      ),
+      serializer: pulumi.decodeOptionalInput(
+        map['serializer'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

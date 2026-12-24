@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_flexible_server_args.dart';
 import 'get_flexible_server_result.dart';
 
@@ -153,9 +154,11 @@ pulumi.Output<GetFlexibleServerResult> getFlexibleServerOutput(
   GetFlexibleServerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:mysql/getFlexibleServer:getFlexibleServer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFlexibleServerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:mysql/getFlexibleServer:getFlexibleServer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFlexibleServerResult.fromMap);
 }

@@ -1,52 +1,59 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'multi_region_access_point_policy_details.dart';
 
 /// Input properties used for looking up and filtering MultiRegionAccessPointPolicy resources.
-class MultiRegionAccessPointPolicyState {
+class const MultiRegionAccessPointPolicyState({
   /// AWS account ID for the owner of the Multi-Region Access Point. Defaults to automatically determined account ID of the AWS provider.
-  final pulumi.Input<String?>? accountId;
+  final pulumi.Input<String?>? accountId,
+
   /// Configuration block containing details about the policy for the Multi-Region Access Point. See `details` Block below for more details
-  final pulumi.Input<MultiRegionAccessPointPolicyDetails?>? details;
+  final pulumi.Input<MultiRegionAccessPointPolicyDetails?>? details,
+
   /// Last established policy for the Multi-Region Access Point.
-  final pulumi.Input<String?>? established;
+  final pulumi.Input<String?>? established,
+
   /// Proposed policy for the Multi-Region Access Point.
-  final pulumi.Input<String?>? proposed;
+  final pulumi.Input<String?>? proposed,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [MultiRegionAccessPointPolicyState].
-  /// [accountId] AWS account ID for the owner of the Multi-Region Access Point. Defaults to automatically determined account ID of the AWS provider.
-  /// [details] Configuration block containing details about the policy for the Multi-Region Access Point. See `details` Block below for more details
-  /// [established] Last established policy for the Multi-Region Access Point.
-  /// [proposed] Proposed policy for the Multi-Region Access Point.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const MultiRegionAccessPointPolicyState({
-    this.accountId,
-    this.details,
-    this.established,
-    this.proposed,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': ?accountId,
-      'details': ?pulumi.Input.mapOptionalInputValue<MultiRegionAccessPointPolicyDetails, Map<String, dynamic>>(details, (value) => value.toMap()),
+      'details':
+          ?pulumi.Input.mapOptionalInputValue<
+            MultiRegionAccessPointPolicyDetails,
+            Map<String, dynamic>
+          >(details, (value) => value.toMap()),
       'established': ?established,
       'proposed': ?proposed,
       'region': ?region,
     };
   }
 
-  factory MultiRegionAccessPointPolicyState.fromMap(Map<String, dynamic> map) {
-    return MultiRegionAccessPointPolicyState(
-      accountId: (() { final guardedValue = map['accountId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      details: (() { final guardedValue = map['details']; if (guardedValue == null) return null; return pulumi.Input.fromValue(MultiRegionAccessPointPolicyDetails.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      established: (() { final guardedValue = map['established']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      proposed: (() { final guardedValue = map['proposed']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeOptionalInput(
+        map['accountId'],
+        pulumi.decodeString,
+      ),
+      details: pulumi.decodeOptionalObjectInput(
+        map['details'],
+        MultiRegionAccessPointPolicyDetails.fromMap,
+      ),
+      established: pulumi.decodeOptionalInput(
+        map['established'],
+        pulumi.decodeString,
+      ),
+      proposed: pulumi.decodeOptionalInput(
+        map['proposed'],
+        pulumi.decodeString,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

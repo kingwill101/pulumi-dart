@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import '../meta/object_meta_patch.dart';
 import 'workload_patch_scheduling_k8s_io_v1alpha2_args.dart';
 import 'workload_spec_patch_scheduling_k8s_io_v1alpha2.dart';
@@ -13,10 +14,13 @@ import 'workload_spec_patch_scheduling_k8s_io_v1alpha2.dart';
 class WorkloadPatchResource extends pulumi.CustomResource {
   /// APIVersion defines the versioned schema of this representation of an object. Servers should convert recognized schemas to the latest internal value, and may reject unrecognized values. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
   late final pulumi.Output<String?> apiVersion;
+
   /// Kind is a string value representing the REST resource this object represents. Servers may infer this from the endpoint the client submits requests to. Cannot be updated. In CamelCase. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
   late final pulumi.Output<String?> kind;
+
   /// Standard object's metadata. More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#metadata
   late final pulumi.Output<ObjectMetaPatch?> metadata;
+
   /// Spec defines the desired behavior of a Workload.
   late final pulumi.Output<WorkloadSpecPatchSchedulingK8sIoV1alpha2?> spec;
 
@@ -29,15 +33,25 @@ class WorkloadPatchResource extends pulumi.CustomResource {
     WorkloadPatchSchedulingK8sIoV1alpha2Args? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'kubernetes:scheduling.k8s.io/v1alpha2:WorkloadPatch',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'kubernetes:scheduling.k8s.io/v1alpha2:WorkloadPatch',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<WorkloadSpecPatchSchedulingK8sIoV1alpha2?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkloadSpecPatchSchedulingK8sIoV1alpha2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<WorkloadSpecPatchSchedulingK8sIoV1alpha2?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkloadSpecPatchSchedulingK8sIoV1alpha2.fromMap,
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [WorkloadPatchResource] resource.
@@ -51,7 +65,17 @@ class WorkloadPatchResource extends pulumi.CustomResource {
       ) {
     apiVersion = registerOutput<String?>('apiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<ObjectMetaPatch?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ObjectMetaPatch.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    spec = registerOutput<WorkloadSpecPatchSchedulingK8sIoV1alpha2?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return WorkloadSpecPatchSchedulingK8sIoV1alpha2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<ObjectMetaPatch?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ObjectMetaPatch.fromMap),
+    );
+    spec = registerOutput<WorkloadSpecPatchSchedulingK8sIoV1alpha2?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        WorkloadSpecPatchSchedulingK8sIoV1alpha2.fromMap,
+      ),
+    );
   }
 }

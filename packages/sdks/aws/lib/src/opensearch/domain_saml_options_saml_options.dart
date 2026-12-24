@@ -1,46 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_saml_options_saml_options_idp.dart';
 
-class DomainSamlOptionsSamlOptions {
+class const DomainSamlOptionsSamlOptions({
   /// Whether SAML authentication is enabled.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Information from your identity provider.
-  final pulumi.Input<DomainSamlOptionsSamlOptionsIdp?>? idp;
+  final pulumi.Input<DomainSamlOptionsSamlOptionsIdp?>? idp,
+
   /// Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
-  final pulumi.Input<String?>? masterBackendRole;
+  final pulumi.Input<String?>? masterBackendRole,
+
   /// Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
-  final pulumi.Input<String?>? masterUserName;
+  final pulumi.Input<String?>? masterUserName,
+
   /// Element of the SAML assertion to use for backend roles. Default is roles.
-  final pulumi.Input<String?>? rolesKey;
+  final pulumi.Input<String?>? rolesKey,
+
   /// Duration of a session in minutes after a user logs in. Default is 60. Maximum value is 1,440.
-  final pulumi.Input<int?>? sessionTimeoutMinutes;
+  final pulumi.Input<int?>? sessionTimeoutMinutes,
+
   /// Element of the SAML assertion to use for username. Default is NameID.
-  final pulumi.Input<String?>? subjectKey;
-
-  /// Creates a new [DomainSamlOptionsSamlOptions].
-  /// [enabled] Whether SAML authentication is enabled.
-  /// [idp] Information from your identity provider.
-  /// [masterBackendRole] Backend role from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
-  /// [masterUserName] Username from the SAML IdP that receives full permissions to the cluster, equivalent to a new master user.
-  /// [rolesKey] Element of the SAML assertion to use for backend roles. Default is roles.
-  /// [sessionTimeoutMinutes] Duration of a session in minutes after a user logs in. Default is 60. Maximum value is 1,440.
-  /// [subjectKey] Element of the SAML assertion to use for username. Default is NameID.
-  const DomainSamlOptionsSamlOptions({
-    this.enabled,
-    this.idp,
-    this.masterBackendRole,
-    this.masterUserName,
-    this.rolesKey,
-    this.sessionTimeoutMinutes,
-    this.subjectKey,
-  });
-
+  final pulumi.Input<String?>? subjectKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enabled': ?enabled,
-      'idp': ?pulumi.Input.mapOptionalInputValue<DomainSamlOptionsSamlOptionsIdp, Map<String, dynamic>>(idp, (value) => value.toMap()),
+      'idp':
+          ?pulumi.Input.mapOptionalInputValue<
+            DomainSamlOptionsSamlOptionsIdp,
+            Map<String, dynamic>
+          >(idp, (value) => value.toMap()),
       'masterBackendRole': ?masterBackendRole,
       'masterUserName': ?masterUserName,
       'rolesKey': ?rolesKey,
@@ -49,15 +42,33 @@ class DomainSamlOptionsSamlOptions {
     };
   }
 
-  factory DomainSamlOptionsSamlOptions.fromMap(Map<String, dynamic> map) {
-    return DomainSamlOptionsSamlOptions(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      idp: (() { final guardedValue = map['idp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(DomainSamlOptionsSamlOptionsIdp.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      masterBackendRole: (() { final guardedValue = map['masterBackendRole']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      masterUserName: (() { final guardedValue = map['masterUserName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      rolesKey: (() { final guardedValue = map['rolesKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sessionTimeoutMinutes: (() { final guardedValue = map['sessionTimeoutMinutes']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      subjectKey: (() { final guardedValue = map['subjectKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      idp: pulumi.decodeOptionalObjectInput(
+        map['idp'],
+        DomainSamlOptionsSamlOptionsIdp.fromMap,
+      ),
+      masterBackendRole: pulumi.decodeOptionalInput(
+        map['masterBackendRole'],
+        pulumi.decodeString,
+      ),
+      masterUserName: pulumi.decodeOptionalInput(
+        map['masterUserName'],
+        pulumi.decodeString,
+      ),
+      rolesKey: pulumi.decodeOptionalInput(
+        map['rolesKey'],
+        pulumi.decodeString,
+      ),
+      sessionTimeoutMinutes: pulumi.decodeOptionalInput(
+        map['sessionTimeoutMinutes'],
+        pulumi.decodeInt,
+      ),
+      subjectKey: pulumi.decodeOptionalInput(
+        map['subjectKey'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

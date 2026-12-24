@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInstantSnapshotIamPolicy.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_instant_snapshot_iam_policy_compute_beta_args_doc}
-class GetInstantSnapshotIamPolicyComputeBetaArgs {
-  final pulumi.Input<int?>? optionsRequestedPolicyVersion;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> resource;
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [GetInstantSnapshotIamPolicyComputeBetaArgs].
-  /// [optionsRequestedPolicyVersion] Optional.
-  /// [project] Optional.
-  /// [resource] Required.
-  /// [zone] Required.
-  const GetInstantSnapshotIamPolicyComputeBetaArgs({
-    this.optionsRequestedPolicyVersion,
-    this.project,
-    required this.resource,
-    required this.zone,
-  });
-
+class const GetInstantSnapshotIamPolicyComputeBetaArgs({
+  final pulumi.Input<int?>? optionsRequestedPolicyVersion,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> resource,
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'optionsRequestedPolicyVersion': ?optionsRequestedPolicyVersion,
@@ -33,12 +21,15 @@ class GetInstantSnapshotIamPolicyComputeBetaArgs {
     };
   }
 
-  factory GetInstantSnapshotIamPolicyComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetInstantSnapshotIamPolicyComputeBetaArgs(
-      optionsRequestedPolicyVersion: (() { final guardedValue = map['optionsRequestedPolicyVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resource: pulumi.Input.fromValue(map['resource'] as String),
-      zone: pulumi.Input.fromValue(map['zone'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      optionsRequestedPolicyVersion: pulumi.decodeOptionalInput(
+        map['optionsRequestedPolicyVersion'],
+        pulumi.decodeInt,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      resource: pulumi.decodeInput(map['resource'], pulumi.decodeString),
+      zone: pulumi.decodeInput(map['zone'], pulumi.decodeString),
     );
   }
 }

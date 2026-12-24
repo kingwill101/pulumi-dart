@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An HTTP header.
-class GoogleCloudApigeeV1SecurityActionHttpHeader {
+class const GoogleCloudApigeeV1SecurityActionHttpHeader({
   /// The header name to be sent to the target.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The header value to be sent to the target.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [GoogleCloudApigeeV1SecurityActionHttpHeader].
-  /// [name] The header name to be sent to the target.
-  /// [value] The header value to be sent to the target.
-  const GoogleCloudApigeeV1SecurityActionHttpHeader({
-    this.name,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'value': ?value,
-    };
+    return <String, dynamic>{'name': ?name, 'value': ?value};
   }
 
-  factory GoogleCloudApigeeV1SecurityActionHttpHeader.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudApigeeV1SecurityActionHttpHeader(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

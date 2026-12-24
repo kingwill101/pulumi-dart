@@ -1,10 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'gradientai_agent_knowledge_base_attachment_args.dart';
 import 'gradientai_agent_knowledge_base_attachment_state.dart';
 
 class GradientaiAgentKnowledgeBaseAttachment extends pulumi.CustomResource {
   /// A unique identifier for an agent.
   late final pulumi.Output<String> agentUuid;
+
   /// A unique identifier for a knowledge base.
   late final pulumi.Output<String> knowledgeBaseUuid;
 
@@ -17,11 +19,11 @@ class GradientaiAgentKnowledgeBaseAttachment extends pulumi.CustomResource {
     GradientaiAgentKnowledgeBaseAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/gradientaiAgentKnowledgeBaseAttachment:GradientaiAgentKnowledgeBaseAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/gradientaiAgentKnowledgeBaseAttachment:GradientaiAgentKnowledgeBaseAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     agentUuid = registerOutput<String>('agentUuid');
     knowledgeBaseUuid = registerOutput<String>('knowledgeBaseUuid');
   }
@@ -45,11 +47,11 @@ class GradientaiAgentKnowledgeBaseAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/gradientaiAgentKnowledgeBaseAttachment:GradientaiAgentKnowledgeBaseAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/gradientaiAgentKnowledgeBaseAttachment:GradientaiAgentKnowledgeBaseAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     agentUuid = registerOutput<String>('agentUuid');
     knowledgeBaseUuid = registerOutput<String>('knowledgeBaseUuid');
   }

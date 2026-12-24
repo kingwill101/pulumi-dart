@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ResponseHeadersPolicyCorsConfigAccessControlAllowHeaders {
-  final pulumi.Input<List<String>?>? items;
-
-  /// Creates a new [ResponseHeadersPolicyCorsConfigAccessControlAllowHeaders].
-  /// [items] Optional.
-  const ResponseHeadersPolicyCorsConfigAccessControlAllowHeaders({
-    this.items,
-  });
-
+class const ResponseHeadersPolicyCorsConfigAccessControlAllowHeaders({
+  final pulumi.Input<List<String>?>? items,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'items': ?items,
-    };
+    return <String, dynamic>{'items': ?items};
   }
 
-  factory ResponseHeadersPolicyCorsConfigAccessControlAllowHeaders.fromMap(Map<String, dynamic> map) {
-    return ResponseHeadersPolicyCorsConfigAccessControlAllowHeaders(
-      items: (() { final guardedValue = map['items']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      items: pulumi.decodeOptionalInput(
+        map['items'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

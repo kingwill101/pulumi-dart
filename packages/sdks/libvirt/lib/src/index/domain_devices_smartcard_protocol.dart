@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesSmartcardProtocol {
+class const DomainDevicesSmartcardProtocol({
   /// Specifies the type of protocol used for the EGD source backend.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [DomainDevicesSmartcardProtocol].
-  /// [type] Specifies the type of protocol used for the EGD source backend.
-  const DomainDevicesSmartcardProtocol({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory DomainDevicesSmartcardProtocol.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesSmartcardProtocol(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

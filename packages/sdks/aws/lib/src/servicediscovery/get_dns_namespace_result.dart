@@ -1,42 +1,27 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getDnsNamespace.
-class GetDnsNamespaceResult {
+class const GetDnsNamespaceResult({
   /// ARN of the namespace.
-  final String? arn;
+  final String? arn,
+
   /// Description of the namespace.
-  final String? description;
+  final String? description,
+
   /// ID for the hosted zone that Amazon Route 53 creates when you create a namespace.
-  final String? hostedZone;
+  final String? hostedZone,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? name;
-  final String? region;
+  final String? id,
+  final String? name,
+  final String? region,
+
   /// Map of tags for the resource.
-  final Map<String, String>? tags;
-  final String? type;
-
-  /// Creates a new [GetDnsNamespaceResult].
-  /// [arn] ARN of the namespace.
-  /// [description] Description of the namespace.
-  /// [hostedZone] ID for the hosted zone that Amazon Route 53 creates when you create a namespace.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [name] Optional.
-  /// [region] Optional.
-  /// [tags] Map of tags for the resource.
-  /// [type] Optional.
-  const GetDnsNamespaceResult({
-    this.arn,
-    this.description,
-    this.hostedZone,
-    this.id,
-    this.name,
-    this.region,
-    this.tags,
-    this.type,
-  });
-
+  final Map<String, String>? tags,
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -50,16 +35,22 @@ class GetDnsNamespaceResult {
     };
   }
 
-  factory GetDnsNamespaceResult.fromMap(Map<String, dynamic> map) {
-    return GetDnsNamespaceResult(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      hostedZone: (() { final guardedValue = map['hostedZone']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptional(map['arn'], pulumi.decodeString),
+      description: pulumi.decodeOptional(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      hostedZone: pulumi.decodeOptional(map['hostedZone'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

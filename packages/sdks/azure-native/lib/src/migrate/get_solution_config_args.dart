@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSolutionConfig.
 /// {@endtemplate}
 /// {@macro pulumi_migrate_get_solution_config_args_doc}
-class GetSolutionConfigArgs {
+class const GetSolutionConfigArgs({
   /// Name of the Azure Migrate project.
-  final pulumi.Input<String> migrateProjectName;
+  required final pulumi.Input<String> migrateProjectName,
+
   /// Name of the Azure Resource Group that migrate project is part of.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Unique name of a migration solution within a migrate project.
-  final pulumi.Input<String> solutionName;
-
-  /// Creates a new [GetSolutionConfigArgs].
-  /// [migrateProjectName] Name of the Azure Migrate project.
-  /// [resourceGroupName] Name of the Azure Resource Group that migrate project is part of.
-  /// [solutionName] Unique name of a migration solution within a migrate project.
-  const GetSolutionConfigArgs({
-    required this.migrateProjectName,
-    required this.resourceGroupName,
-    required this.solutionName,
-  });
-
+  required final pulumi.Input<String> solutionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'migrateProjectName': migrateProjectName,
@@ -32,11 +24,20 @@ class GetSolutionConfigArgs {
     };
   }
 
-  factory GetSolutionConfigArgs.fromMap(Map<String, dynamic> map) {
-    return GetSolutionConfigArgs(
-      migrateProjectName: pulumi.Input.fromValue(map['migrateProjectName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      solutionName: pulumi.Input.fromValue(map['solutionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      migrateProjectName: pulumi.decodeInput(
+        map['migrateProjectName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      solutionName: pulumi.decodeInput(
+        map['solutionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

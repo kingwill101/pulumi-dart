@@ -1,14 +1,17 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'action.dart';
 
 /// Virtual Network rule.
 class VirtualNetworkRule {
   /// The action of virtual network rule.
   final pulumi.Input<Action?>? action;
+
   /// Gets the state of virtual network rule.
   final pulumi.Input<dynamic>? state;
+
   /// Resource ID of a subnet, for example: /subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.Network/virtualNetworks/{vnetName}/subnets/{subnetName}.
   final pulumi.Input<String> virtualNetworkResourceId;
 
@@ -16,7 +19,7 @@ class VirtualNetworkRule {
   /// [action] The action of virtual network rule.
   /// [state] Gets the state of virtual network rule.
   /// [virtualNetworkResourceId] Resource ID of a subnet, for example: /subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.Network/virtualNetworks/{vnetName}/subnets/{subnetName}.
-  VirtualNetworkRule({
+  new({
     pulumi.Input<Action?>? action,
     this.state,
     required this.virtualNetworkResourceId,
@@ -24,17 +27,23 @@ class VirtualNetworkRule {
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'action': ?pulumi.Input.mapOptionalInputValue<Action, String>(action, (value) => value.wireValue),
+      'action': ?pulumi.Input.mapOptionalInputValue<Action, String>(
+        action,
+        (value) => value.wireValue,
+      ),
       'state': ?state,
       'virtualNetworkResourceId': virtualNetworkResourceId,
     };
   }
 
-  factory VirtualNetworkRule.fromMap(Map<String, dynamic> map) {
-    return VirtualNetworkRule(
-      action: (() { final guardedValue = map['action']; if (guardedValue == null) return null; return pulumi.Input.fromValue(Action.fromValue(guardedValue as String)); })(),
-      state: (() { final guardedValue = map['state']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      virtualNetworkResourceId: pulumi.Input.fromValue(map['virtualNetworkResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeEnumOptionalInput(map['action'], Action.fromValue),
+      state: pulumi.decodeOptionalInput(map['state'], (value) => value),
+      virtualNetworkResourceId: pulumi.decodeInput(
+        map['virtualNetworkResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

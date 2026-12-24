@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'voice_connector_group_args.dart';
 import 'voice_connector_group_connector.dart';
 import 'voice_connector_group_state.dart';
@@ -279,8 +280,10 @@ import 'voice_connector_group_state.dart';
 class VoiceConnectorGroup extends pulumi.CustomResource {
   /// The Amazon Chime Voice Connectors to route inbound calls to.
   late final pulumi.Output<List<VoiceConnectorGroupConnector>?> connectors;
+
   /// The name of the Amazon Chime Voice Connector group.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -293,12 +296,21 @@ class VoiceConnectorGroup extends pulumi.CustomResource {
     VoiceConnectorGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/voiceConnectorGroup:VoiceConnectorGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    connectors = registerOutput<List<VoiceConnectorGroupConnector>?>('connectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VoiceConnectorGroupConnector>(guardedValue, (value) => VoiceConnectorGroupConnector.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:chime/voiceConnectorGroup:VoiceConnectorGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    connectors = registerOutput<List<VoiceConnectorGroupConnector>?>(
+      'connectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VoiceConnectorGroupConnector.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
   }
@@ -322,12 +334,21 @@ class VoiceConnectorGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:chime/voiceConnectorGroup:VoiceConnectorGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    connectors = registerOutput<List<VoiceConnectorGroupConnector>?>('connectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VoiceConnectorGroupConnector>(guardedValue, (value) => VoiceConnectorGroupConnector.fromMap((value as Map).cast<String, dynamic>())); });
+         'aws:chime/voiceConnectorGroup:VoiceConnectorGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    connectors = registerOutput<List<VoiceConnectorGroupConnector>?>(
+      'connectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VoiceConnectorGroupConnector.fromMap,
+        ),
+      ),
+    );
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
   }
@@ -341,8 +362,17 @@ class VoiceConnectorGroup extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    connectors = registerOutput<List<VoiceConnectorGroupConnector>?>('connectors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<VoiceConnectorGroupConnector>(guardedValue, (value) => VoiceConnectorGroupConnector.fromMap((value as Map).cast<String, dynamic>())); });
-    this.name = registerOutput<String>('name');
+    connectors = registerOutput<List<VoiceConnectorGroupConnector>?>(
+      'connectors',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          VoiceConnectorGroupConnector.fromMap,
+        ),
+      ),
+    );
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
   }
 }

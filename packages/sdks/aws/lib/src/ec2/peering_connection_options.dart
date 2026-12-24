@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'peering_connection_options_accepter.dart';
 import 'peering_connection_options_args.dart';
 import 'peering_connection_options_requester.dart';
@@ -698,10 +699,13 @@ import 'peering_connection_options_state.dart';
 class PeeringConnectionOptions extends pulumi.CustomResource {
   /// Configuration block for [VPC Peering Connection](https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html) options to set for the VPC that accepts the peering connection (a maximum of one). See `accepter` Block below.
   late final pulumi.Output<PeeringConnectionOptionsAccepter> accepter;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Configuration block for [VPC Peering Connection](https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html) options to set for the VPC that requests the peering connection (a maximum of one). See `requester` Block below.
   late final pulumi.Output<PeeringConnectionOptionsRequester> requester;
+
   /// ID of the requester VPC peering connection.
   late final pulumi.Output<String> vpcPeeringConnectionId;
 
@@ -714,14 +718,26 @@ class PeeringConnectionOptions extends pulumi.CustomResource {
     PeeringConnectionOptionsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/peeringConnectionOptions:PeeringConnectionOptions',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    accepter = registerOutput<PeeringConnectionOptionsAccepter>('accepter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PeeringConnectionOptionsAccepter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:ec2/peeringConnectionOptions:PeeringConnectionOptions',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    accepter = registerOutput<PeeringConnectionOptionsAccepter>(
+      'accepter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PeeringConnectionOptionsAccepter.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    requester = registerOutput<PeeringConnectionOptionsRequester>('requester', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PeeringConnectionOptionsRequester.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requester = registerOutput<PeeringConnectionOptionsRequester>(
+      'requester',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PeeringConnectionOptionsRequester.fromMap,
+      ),
+    );
     vpcPeeringConnectionId = registerOutput<String>('vpcPeeringConnectionId');
   }
 
@@ -744,14 +760,26 @@ class PeeringConnectionOptions extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ec2/peeringConnectionOptions:PeeringConnectionOptions',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    accepter = registerOutput<PeeringConnectionOptionsAccepter>('accepter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PeeringConnectionOptionsAccepter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'aws:ec2/peeringConnectionOptions:PeeringConnectionOptions',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    accepter = registerOutput<PeeringConnectionOptionsAccepter>(
+      'accepter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PeeringConnectionOptionsAccepter.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    requester = registerOutput<PeeringConnectionOptionsRequester>('requester', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PeeringConnectionOptionsRequester.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requester = registerOutput<PeeringConnectionOptionsRequester>(
+      'requester',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PeeringConnectionOptionsRequester.fromMap,
+      ),
+    );
     vpcPeeringConnectionId = registerOutput<String>('vpcPeeringConnectionId');
   }
 
@@ -764,9 +792,21 @@ class PeeringConnectionOptions extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    accepter = registerOutput<PeeringConnectionOptionsAccepter>('accepter', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PeeringConnectionOptionsAccepter.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    accepter = registerOutput<PeeringConnectionOptionsAccepter>(
+      'accepter',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PeeringConnectionOptionsAccepter.fromMap,
+      ),
+    );
     region = registerOutput<String>('region');
-    requester = registerOutput<PeeringConnectionOptionsRequester>('requester', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return PeeringConnectionOptionsRequester.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    requester = registerOutput<PeeringConnectionOptionsRequester>(
+      'requester',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        PeeringConnectionOptionsRequester.fromMap,
+      ),
+    );
     vpcPeeringConnectionId = registerOutput<String>('vpcPeeringConnectionId');
   }
 }

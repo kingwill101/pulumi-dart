@@ -3,69 +3,49 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Workflow resources.
-class WorkflowState {
+class const WorkflowState({
   /// ARN of the workflow.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// Change description of the workflow.
-  final pulumi.Input<String?>? changeDescription;
+  final pulumi.Input<String?>? changeDescription,
+
   /// Inline YAML string with data of the workflow. Exactly one of `data` and `uri` can be specified.
-  final pulumi.Input<String?>? data;
+  final pulumi.Input<String?>? data,
+
   /// Date the workflow was created.
-  final pulumi.Input<String?>? dateCreated;
+  final pulumi.Input<String?>? dateCreated,
+
   /// Description of the workflow.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// ARN of the KMS Key used to encrypt the workflow.
-  final pulumi.Input<String?>? kmsKeyId;
+  final pulumi.Input<String?>? kmsKeyId,
+
   /// Name of the workflow.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Owner of the workflow.
-  final pulumi.Input<String?>? owner;
+  final pulumi.Input<String?>? owner,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Key-value map of resource tags for the workflow. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
-  final pulumi.Input<Map<String, String>?>? tagsAll;
+  final pulumi.Input<Map<String, String>?>? tags,
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+
   /// Type of the workflow. Valid values: `BUILD`, `TEST`.
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// S3 URI with data of the workflow. Exactly one of `data` and `uri` can be specified.
-  final pulumi.Input<String?>? uri;
+  final pulumi.Input<String?>? uri,
+
   /// Version of the workflow.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String?>? version;
-
-  /// Creates a new [WorkflowState].
-  /// [arn] ARN of the workflow.
-  /// [changeDescription] Change description of the workflow.
-  /// [data] Inline YAML string with data of the workflow. Exactly one of `data` and `uri` can be specified.
-  /// [dateCreated] Date the workflow was created.
-  /// [description] Description of the workflow.
-  /// [kmsKeyId] ARN of the KMS Key used to encrypt the workflow.
-  /// [name] Name of the workflow.
-  /// [owner] Owner of the workflow.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Key-value map of resource tags for the workflow. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] Optional.
-  /// [type] Type of the workflow. Valid values: `BUILD`, `TEST`.
-  /// [uri] S3 URI with data of the workflow. Exactly one of `data` and `uri` can be specified.
-  /// [version] Version of the workflow.
-  const WorkflowState({
-    this.arn,
-    this.changeDescription,
-    this.data,
-    this.dateCreated,
-    this.description,
-    this.kmsKeyId,
-    this.name,
-    this.owner,
-    this.region,
-    this.tags,
-    this.tagsAll,
-    this.type,
-    this.uri,
-    this.version,
-  });
-
+  final pulumi.Input<String?>? version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -85,22 +65,40 @@ class WorkflowState {
     };
   }
 
-  factory WorkflowState.fromMap(Map<String, dynamic> map) {
-    return WorkflowState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      changeDescription: (() { final guardedValue = map['changeDescription']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      data: (() { final guardedValue = map['data']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dateCreated: (() { final guardedValue = map['dateCreated']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kmsKeyId: (() { final guardedValue = map['kmsKeyId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      owner: (() { final guardedValue = map['owner']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uri: (() { final guardedValue = map['uri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      changeDescription: pulumi.decodeOptionalInput(
+        map['changeDescription'],
+        pulumi.decodeString,
+      ),
+      data: pulumi.decodeOptionalInput(map['data'], pulumi.decodeString),
+      dateCreated: pulumi.decodeOptionalInput(
+        map['dateCreated'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      kmsKeyId: pulumi.decodeOptionalInput(
+        map['kmsKeyId'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      owner: pulumi.decodeOptionalInput(map['owner'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      uri: pulumi.decodeOptionalInput(map['uri'], pulumi.decodeString),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeString),
     );
   }
 }

@@ -6,36 +6,25 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Device.
 /// {@endtemplate}
 /// {@macro pulumi_azuresphere_device_args_doc}
-class DeviceArgs {
+class const DeviceArgs({
   /// Name of catalog
-  final pulumi.Input<String> catalogName;
+  required final pulumi.Input<String> catalogName,
+
   /// Name of device group.
-  final pulumi.Input<String> deviceGroupName;
+  required final pulumi.Input<String> deviceGroupName,
+
   /// Device ID
-  final pulumi.Input<String?>? deviceId;
+  final pulumi.Input<String?>? deviceId,
+
   /// Device name
-  final pulumi.Input<String?>? deviceName;
+  final pulumi.Input<String?>? deviceName,
+
   /// Name of product.
-  final pulumi.Input<String> productName;
+  required final pulumi.Input<String> productName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [DeviceArgs].
-  /// [catalogName] Name of catalog
-  /// [deviceGroupName] Name of device group.
-  /// [deviceId] Device ID
-  /// [deviceName] Device name
-  /// [productName] Name of product.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const DeviceArgs({
-    required this.catalogName,
-    required this.deviceGroupName,
-    this.deviceId,
-    this.deviceName,
-    required this.productName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'catalogName': catalogName,
@@ -47,14 +36,26 @@ class DeviceArgs {
     };
   }
 
-  factory DeviceArgs.fromMap(Map<String, dynamic> map) {
-    return DeviceArgs(
-      catalogName: pulumi.Input.fromValue(map['catalogName'] as String),
-      deviceGroupName: pulumi.Input.fromValue(map['deviceGroupName'] as String),
-      deviceId: (() { final guardedValue = map['deviceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deviceName: (() { final guardedValue = map['deviceName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      productName: pulumi.Input.fromValue(map['productName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      catalogName: pulumi.decodeInput(map['catalogName'], pulumi.decodeString),
+      deviceGroupName: pulumi.decodeInput(
+        map['deviceGroupName'],
+        pulumi.decodeString,
+      ),
+      deviceId: pulumi.decodeOptionalInput(
+        map['deviceId'],
+        pulumi.decodeString,
+      ),
+      deviceName: pulumi.decodeOptionalInput(
+        map['deviceName'],
+        pulumi.decodeString,
+      ),
+      productName: pulumi.decodeInput(map['productName'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

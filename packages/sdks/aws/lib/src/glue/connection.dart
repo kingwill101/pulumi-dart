@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'connection_args.dart';
 import 'connection_authentication_configuration.dart';
 import 'connection_physical_connection_requirements.dart';
@@ -2734,30 +2735,44 @@ import 'connection_state.dart';
 class Connection extends pulumi.CustomResource {
   /// ARN of the Glue Connection.
   late final pulumi.Output<String> arn;
+
   /// Map of key-value pairs used as connection properties specific to the Athena compute environment.
   late final pulumi.Output<Map<String, String>?> athenaProperties;
+
   /// Configuration block for authentication options. See `authenticationConfiguration` below.
-  late final pulumi.Output<ConnectionAuthenticationConfiguration?> authenticationConfiguration;
+  late final pulumi.Output<ConnectionAuthenticationConfiguration?>
+  authenticationConfiguration;
+
   /// ID of the Data Catalog in which to create the connection. If none is supplied, the AWS account ID is used by default.
   late final pulumi.Output<String> catalogId;
+
   /// Map of key-value pairs used as parameters for this connection. For more information, see the [AWS Documentation](https://docs.aws.amazon.com/glue/latest/dg/connection-properties.html).
   late final pulumi.Output<Map<String, String>?> connectionProperties;
+
   /// Type of the connection. Valid values: `AZURECOSMOS`, `AZURESQL`, `BIGQUERY`, `CUSTOM`, `DYNAMODB`, `JDBC`, `KAFKA`, `MARKETPLACE`, `MONGODB`, `NETWORK`, `OPENSEARCH`, `SNOWFLAKE`. Defaults to `JDBC`. Some connection types require the `SparkProperties` property with a JSON document that contains the actual connection properties. For specific examples, refer to Example Usage.
   late final pulumi.Output<String?> connectionType;
+
   /// Description of the connection.
   late final pulumi.Output<String?> description;
+
   /// List of criteria that can be used in selecting this connection.
   late final pulumi.Output<List<String>?> matchCriterias;
+
   /// Name of the connection.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Map of physical connection requirements, such as VPC and SecurityGroup. See `physicalConnectionRequirements` below.
-  late final pulumi.Output<ConnectionPhysicalConnectionRequirements?> physicalConnectionRequirements;
+  late final pulumi.Output<ConnectionPhysicalConnectionRequirements?>
+  physicalConnectionRequirements;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -2770,25 +2785,74 @@ class Connection extends pulumi.CustomResource {
     ConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/connection:Connection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['athenaProperties', 'connectionProperties'],
-        ) {
+         'aws:glue/connection:Connection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const [
+           'athenaProperties',
+           'connectionProperties',
+         ],
+       ) {
     arn = registerOutput<String>('arn');
-    athenaProperties = registerOutput<Map<String, String>?>('athenaProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    authenticationConfiguration = registerOutput<ConnectionAuthenticationConfiguration?>('authenticationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionAuthenticationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    athenaProperties = registerOutput<Map<String, String>?>(
+      'athenaProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    authenticationConfiguration =
+        registerOutput<ConnectionAuthenticationConfiguration?>(
+          'authenticationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConnectionAuthenticationConfiguration.fromMap,
+          ),
+        );
     catalogId = registerOutput<String>('catalogId');
-    connectionProperties = registerOutput<Map<String, String>?>('connectionProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    connectionProperties = registerOutput<Map<String, String>?>(
+      'connectionProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     connectionType = registerOutput<String?>('connectionType');
     description = registerOutput<String?>('description');
-    matchCriterias = registerOutput<List<String>?>('matchCriterias', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    matchCriterias = registerOutput<List<String>?>(
+      'matchCriterias',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    physicalConnectionRequirements = registerOutput<ConnectionPhysicalConnectionRequirements?>('physicalConnectionRequirements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionPhysicalConnectionRequirements.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    physicalConnectionRequirements =
+        registerOutput<ConnectionPhysicalConnectionRequirements?>(
+          'physicalConnectionRequirements',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConnectionPhysicalConnectionRequirements.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Connection] resource's state with the given [name] and [id].
@@ -2810,24 +2874,70 @@ class Connection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:glue/connection:Connection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:glue/connection:Connection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    athenaProperties = registerOutput<Map<String, String>?>('athenaProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    authenticationConfiguration = registerOutput<ConnectionAuthenticationConfiguration?>('authenticationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionAuthenticationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    athenaProperties = registerOutput<Map<String, String>?>(
+      'athenaProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    authenticationConfiguration =
+        registerOutput<ConnectionAuthenticationConfiguration?>(
+          'authenticationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConnectionAuthenticationConfiguration.fromMap,
+          ),
+        );
     catalogId = registerOutput<String>('catalogId');
-    connectionProperties = registerOutput<Map<String, String>?>('connectionProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    connectionProperties = registerOutput<Map<String, String>?>(
+      'connectionProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     connectionType = registerOutput<String?>('connectionType');
     description = registerOutput<String?>('description');
-    matchCriterias = registerOutput<List<String>?>('matchCriterias', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    matchCriterias = registerOutput<List<String>?>(
+      'matchCriterias',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    physicalConnectionRequirements = registerOutput<ConnectionPhysicalConnectionRequirements?>('physicalConnectionRequirements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionPhysicalConnectionRequirements.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    physicalConnectionRequirements =
+        registerOutput<ConnectionPhysicalConnectionRequirements?>(
+          'physicalConnectionRequirements',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConnectionPhysicalConnectionRequirements.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Connection] resource.
@@ -2837,21 +2947,70 @@ class Connection extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['athenaProperties', 'connectionProperties'],
+        additionalSecretOutputs: const [
+          'athenaProperties',
+          'connectionProperties',
+        ],
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    athenaProperties = registerOutput<Map<String, String>?>('athenaProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    authenticationConfiguration = registerOutput<ConnectionAuthenticationConfiguration?>('authenticationConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionAuthenticationConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    athenaProperties = registerOutput<Map<String, String>?>(
+      'athenaProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    authenticationConfiguration =
+        registerOutput<ConnectionAuthenticationConfiguration?>(
+          'authenticationConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConnectionAuthenticationConfiguration.fromMap,
+          ),
+        );
     catalogId = registerOutput<String>('catalogId');
-    connectionProperties = registerOutput<Map<String, String>?>('connectionProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    connectionProperties = registerOutput<Map<String, String>?>(
+      'connectionProperties',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     connectionType = registerOutput<String?>('connectionType');
     description = registerOutput<String?>('description');
-    matchCriterias = registerOutput<List<String>?>('matchCriterias', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
-    physicalConnectionRequirements = registerOutput<ConnectionPhysicalConnectionRequirements?>('physicalConnectionRequirements', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ConnectionPhysicalConnectionRequirements.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    matchCriterias = registerOutput<List<String>?>(
+      'matchCriterias',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    physicalConnectionRequirements =
+        registerOutput<ConnectionPhysicalConnectionRequirements?>(
+          'physicalConnectionRequirements',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            ConnectionPhysicalConnectionRequirements.fromMap,
+          ),
+        );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

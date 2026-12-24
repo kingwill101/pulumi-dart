@@ -1,33 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'domain_os_nv_ram_source_reservations_source_dev_sec_label.dart';
 
-class DomainOsNvRamSourceReservationsSourceDev {
+class const DomainOsNvRamSourceReservationsSourceDev({
   /// Specifies the path to the device file for the EGD backend.
-  final pulumi.Input<String> path;
+  required final pulumi.Input<String> path,
+
   /// Configures the security label settings for the device source in the EGD backend.
-  final pulumi.Input<List<DomainOsNvRamSourceReservationsSourceDevSecLabel>?>? secLabels;
-
-  /// Creates a new [DomainOsNvRamSourceReservationsSourceDev].
-  /// [path] Specifies the path to the device file for the EGD backend.
-  /// [secLabels] Configures the security label settings for the device source in the EGD backend.
-  const DomainOsNvRamSourceReservationsSourceDev({
-    required this.path,
-    this.secLabels,
-  });
-
+  final pulumi.Input<List<DomainOsNvRamSourceReservationsSourceDevSecLabel>?>?
+  secLabels,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'path': path,
-      'secLabels': ?pulumi.Input.mapOptionalInputValue<List<DomainOsNvRamSourceReservationsSourceDevSecLabel>, List<Map<String, dynamic>>>(secLabels, (value) => pulumi.Input.encodeList<DomainOsNvRamSourceReservationsSourceDevSecLabel, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'secLabels':
+          ?pulumi.Input.mapOptionalInputValue<
+            List<DomainOsNvRamSourceReservationsSourceDevSecLabel>,
+            List<Map<String, dynamic>>
+          >(
+            secLabels,
+            (value) =>
+                pulumi.Input.encodeList<
+                  DomainOsNvRamSourceReservationsSourceDevSecLabel,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
     };
   }
 
-  factory DomainOsNvRamSourceReservationsSourceDev.fromMap(Map<String, dynamic> map) {
-    return DomainOsNvRamSourceReservationsSourceDev(
-      path: pulumi.Input.fromValue(map['path'] as String),
-      secLabels: (() { final guardedValue = map['secLabels']; if (guardedValue == null) return null; return pulumi.Input.fromValue(pulumi.Input.decodeList<DomainOsNvRamSourceReservationsSourceDevSecLabel>(guardedValue, (value) => DomainOsNvRamSourceReservationsSourceDevSecLabel.fromMap((value as Map).cast<String, dynamic>()))); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      path: pulumi.decodeInput(map['path'], pulumi.decodeString),
+      secLabels: pulumi.decodeOptionalInput(
+        map['secLabels'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          DomainOsNvRamSourceReservationsSourceDevSecLabel.fromMap,
+        ),
+      ),
     );
   }
 }

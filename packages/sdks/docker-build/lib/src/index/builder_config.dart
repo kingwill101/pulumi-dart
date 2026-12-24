@@ -2,30 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BuilderConfig {
+class const BuilderConfig({
   /// Name of an existing buildx builder to use.
   ///
   /// Only `docker-container`, `kubernetes`, or `remote` drivers are
   /// supported. The legacy `docker` driver is not supported.
   ///
   /// Equivalent to Docker's `--builder` flag.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [BuilderConfig].
-  /// [name] Name of an existing buildx builder to use.
-  const BuilderConfig({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory BuilderConfig.fromMap(Map<String, dynamic> map) {
-    return BuilderConfig(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

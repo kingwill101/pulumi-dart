@@ -1,7 +1,8 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Property value
-enum RRType implements pulumi.PulumiEnum<String> {
+enum RRType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   a("A"),
   aAAA("AAAA"),
   cAA("CAA"),
@@ -16,16 +17,20 @@ enum RRType implements pulumi.PulumiEnum<String> {
   sRV("SRV"),
   tXT("TXT");
 
-  const RRType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RRType fromValue(String value) {
-    for (final item in RRType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RRType value: $value');
-  }
+  static RRType fromValue(String value) => switch (value) {
+    "A" => .a,
+    "AAAA" => .aAAA,
+    "CAA" => .cAA,
+    "CNAME" => .cNAME,
+    "DS" => .dS,
+    "MX" => .mX,
+    "NAPTR" => .nAPTR,
+    "NS" => .nS,
+    "PTR" => .pTR,
+    "SOA" => .sOA,
+    "SPF" => .sPF,
+    "SRV" => .sRV,
+    "TXT" => .tXT,
+    _ => throw ArgumentError('Unknown RRType value: $value'),
+  };
 }

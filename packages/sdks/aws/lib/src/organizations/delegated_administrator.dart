@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'delegated_administrator_args.dart';
 import 'delegated_administrator_state.dart';
 
@@ -139,20 +140,28 @@ import 'delegated_administrator_state.dart';
 class DelegatedAdministrator extends pulumi.CustomResource {
   /// Account ID number of the member account in the organization to register as a delegated administrator.
   late final pulumi.Output<String> accountId;
+
   /// ARN of the delegated administrator's account.
   late final pulumi.Output<String> arn;
+
   /// Date when the account was made a delegated administrator.
   late final pulumi.Output<String> delegationEnabledDate;
+
   /// Email address that is associated with the delegated administrator's AWS account.
   late final pulumi.Output<String> email;
+
   /// Method by which the delegated administrator's account joined the organization.
   late final pulumi.Output<String> joinedMethod;
+
   /// Date when the delegated administrator's account became a part of the organization.
   late final pulumi.Output<String> joinedTimestamp;
+
   /// Friendly name of the delegated administrator's account.
   late final pulumi.Output<String> name;
+
   /// Service principal of the AWS service for which you want to make the member account a delegated administrator.
   late final pulumi.Output<String> servicePrincipal;
+
   /// Status of the delegated administrator's account in the organization.
   late final pulumi.Output<String> status;
 
@@ -165,11 +174,11 @@ class DelegatedAdministrator extends pulumi.CustomResource {
     DelegatedAdministratorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:organizations/delegatedAdministrator:DelegatedAdministrator',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:organizations/delegatedAdministrator:DelegatedAdministrator',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     arn = registerOutput<String>('arn');
     delegationEnabledDate = registerOutput<String>('delegationEnabledDate');
@@ -200,11 +209,11 @@ class DelegatedAdministrator extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:organizations/delegatedAdministrator:DelegatedAdministrator',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:organizations/delegatedAdministrator:DelegatedAdministrator',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     arn = registerOutput<String>('arn');
     delegationEnabledDate = registerOutput<String>('delegationEnabledDate');
@@ -231,7 +240,7 @@ class DelegatedAdministrator extends pulumi.CustomResource {
     email = registerOutput<String>('email');
     joinedMethod = registerOutput<String>('joinedMethod');
     joinedTimestamp = registerOutput<String>('joinedTimestamp');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     servicePrincipal = registerOutput<String>('servicePrincipal');
     status = registerOutput<String>('status');
   }

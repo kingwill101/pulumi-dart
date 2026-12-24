@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'inbound_saml_sso_profile_args.dart';
 import 'inbound_saml_sso_profile_idp_config.dart';
 import 'inbound_saml_sso_profile_sp_config.dart';
@@ -207,6 +208,7 @@ import 'inbound_saml_sso_profile_state.dart';
 class InboundSamlSsoProfile extends pulumi.CustomResource {
   /// The customer. For example: `customers/C0123abc`. If omitted, the customer of the caller is used.
   late final pulumi.Output<String> customer;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -214,17 +216,22 @@ class InboundSamlSsoProfile extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Human-readable name of the SAML SSO profile.
   late final pulumi.Output<String?> displayName;
+
   /// SAML identity provider configuration.
   /// Structure is documented below.
   late final pulumi.Output<InboundSamlSsoProfileIdpConfig> idpConfig;
+
   /// The server-assigned ID of the SAML SSO profile (the last segment of
   /// `name`).
   late final pulumi.Output<String> inboundSamlSsoProfileId;
+
   /// Resource name of the SAML SSO profile, assigned by the server.
   /// Format: `inboundSamlSsoProfiles/{inbound_saml_sso_profile_id}`.
   late final pulumi.Output<String> name;
+
   /// SAML service provider configuration for this SAML SSO profile. These are the service
   /// provider details provided by Google that should be configured on the corresponding
   /// identity provider.
@@ -240,18 +247,33 @@ class InboundSamlSsoProfile extends pulumi.CustomResource {
     InboundSamlSsoProfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudidentity/inboundSamlSsoProfile:InboundSamlSsoProfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:cloudidentity/inboundSamlSsoProfile:InboundSamlSsoProfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     customer = registerOutput<String>('customer');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    idpConfig = registerOutput<InboundSamlSsoProfileIdpConfig>('idpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InboundSamlSsoProfileIdpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    idpConfig = registerOutput<InboundSamlSsoProfileIdpConfig>(
+      'idpConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InboundSamlSsoProfileIdpConfig.fromMap,
+      ),
+    );
     inboundSamlSsoProfileId = registerOutput<String>('inboundSamlSsoProfileId');
     this.name = registerOutput<String>('name');
-    spConfigs = registerOutput<List<InboundSamlSsoProfileSpConfig>>('spConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InboundSamlSsoProfileSpConfig>(guardedValue, (value) => InboundSamlSsoProfileSpConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    spConfigs = registerOutput<List<InboundSamlSsoProfileSpConfig>>(
+      'spConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InboundSamlSsoProfileSpConfig.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Gets an existing [InboundSamlSsoProfile] resource's state with the given [name] and [id].
@@ -273,18 +295,33 @@ class InboundSamlSsoProfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:cloudidentity/inboundSamlSsoProfile:InboundSamlSsoProfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:cloudidentity/inboundSamlSsoProfile:InboundSamlSsoProfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     customer = registerOutput<String>('customer');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    idpConfig = registerOutput<InboundSamlSsoProfileIdpConfig>('idpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InboundSamlSsoProfileIdpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    idpConfig = registerOutput<InboundSamlSsoProfileIdpConfig>(
+      'idpConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InboundSamlSsoProfileIdpConfig.fromMap,
+      ),
+    );
     inboundSamlSsoProfileId = registerOutput<String>('inboundSamlSsoProfileId');
     this.name = registerOutput<String>('name');
-    spConfigs = registerOutput<List<InboundSamlSsoProfileSpConfig>>('spConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InboundSamlSsoProfileSpConfig>(guardedValue, (value) => InboundSamlSsoProfileSpConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    spConfigs = registerOutput<List<InboundSamlSsoProfileSpConfig>>(
+      'spConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InboundSamlSsoProfileSpConfig.fromMap,
+        ),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [InboundSamlSsoProfile] resource.
@@ -299,9 +336,24 @@ class InboundSamlSsoProfile extends pulumi.CustomResource {
     customer = registerOutput<String>('customer');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    idpConfig = registerOutput<InboundSamlSsoProfileIdpConfig>('idpConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return InboundSamlSsoProfileIdpConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    idpConfig = registerOutput<InboundSamlSsoProfileIdpConfig>(
+      'idpConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        InboundSamlSsoProfileIdpConfig.fromMap,
+      ),
+    );
     inboundSamlSsoProfileId = registerOutput<String>('inboundSamlSsoProfileId');
-    this.name = registerOutput<String>('name');
-    spConfigs = registerOutput<List<InboundSamlSsoProfileSpConfig>>('spConfigs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<InboundSamlSsoProfileSpConfig>(guardedValue, (value) => InboundSamlSsoProfileSpConfig.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    spConfigs = registerOutput<List<InboundSamlSsoProfileSpConfig>>(
+      'spConfigs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          InboundSamlSsoProfileSpConfig.fromMap,
+        ),
+      ),
+    );
   }
 }

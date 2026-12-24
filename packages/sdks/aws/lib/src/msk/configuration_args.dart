@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Configuration.
 /// {@endtemplate}
 /// {@macro pulumi_msk_configuration_configuration_args_doc}
-class ConfigurationArgs {
+class const ConfigurationArgs({
   /// Description of the configuration.
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// List of Apache Kafka versions which can use this configuration.
-  final pulumi.Input<List<String>?>? kafkaVersions;
+  final pulumi.Input<List<String>?>? kafkaVersions,
+
   /// Name of the configuration.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Contents of the server.properties file. Supported properties are documented in the [MSK Developer Guide](https://docs.aws.amazon.com/msk/latest/developerguide/msk-configuration-properties.html).
-  final pulumi.Input<String> serverProperties;
-
-  /// Creates a new [ConfigurationArgs].
-  /// [description] Description of the configuration.
-  /// [kafkaVersions] List of Apache Kafka versions which can use this configuration.
-  /// [name] Name of the configuration.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [serverProperties] Contents of the server.properties file. Supported properties are documented in the [MSK Developer Guide](https://docs.aws.amazon.com/msk/latest/developerguide/msk-configuration-properties.html).
-  const ConfigurationArgs({
-    this.description,
-    this.kafkaVersions,
-    this.name,
-    this.region,
-    required this.serverProperties,
-  });
-
+  required final pulumi.Input<String> serverProperties,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': ?description,
@@ -42,13 +32,22 @@ class ConfigurationArgs {
     };
   }
 
-  factory ConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return ConfigurationArgs(
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      kafkaVersions: (() { final guardedValue = map['kafkaVersions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serverProperties: pulumi.Input.fromValue(map['serverProperties'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      kafkaVersions: pulumi.decodeOptionalInput(
+        map['kafkaVersions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      serverProperties: pulumi.decodeInput(
+        map['serverProperties'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

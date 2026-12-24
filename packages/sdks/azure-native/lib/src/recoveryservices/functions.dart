@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_private_endpoint_connection_args.dart';
 import 'get_private_endpoint_connection_result.dart';
 import 'get_protected_item_args.dart';
@@ -58,15 +59,18 @@ Future<GetPrivateEndpointConnectionResult> getPrivateEndpointConnection(
   return GetPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetPrivateEndpointConnectionResult> getPrivateEndpointConnectionOutput(
+pulumi.Output<GetPrivateEndpointConnectionResult>
+getPrivateEndpointConnectionOutput(
   GetPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Provides the details of the backed up item. This is an asynchronous operation. To know the status of the operation,
@@ -94,11 +98,13 @@ pulumi.Output<GetProtectedItemResult> getProtectedItemOutput(
   GetProtectedItemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getProtectedItem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProtectedItemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getProtectedItem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProtectedItemResult.fromMap);
 }
 
 /// Gets details of the specific container registered to your Recovery Services Vault.
@@ -125,11 +131,13 @@ pulumi.Output<GetProtectionContainerResult> getProtectionContainerOutput(
   GetProtectionContainerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getProtectionContainer',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProtectionContainerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getProtectionContainer',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProtectionContainerResult.fromMap);
 }
 
 /// Provides the details of the protection intent up item. This is an asynchronous operation. To know the status of the operation,
@@ -157,11 +165,13 @@ pulumi.Output<GetProtectionIntentResult> getProtectionIntentOutput(
   GetProtectionIntentArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getProtectionIntent',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProtectionIntentResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getProtectionIntent',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProtectionIntentResult.fromMap);
 }
 
 /// Provides the details of the backup policies associated to Recovery Services Vault. This is an asynchronous
@@ -189,11 +199,13 @@ pulumi.Output<GetProtectionPolicyResult> getProtectionPolicyOutput(
   GetProtectionPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getProtectionPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetProtectionPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getProtectionPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetProtectionPolicyResult.fromMap);
 }
 
 /// Uses Azure REST API version 2023-01-15.
@@ -212,15 +224,18 @@ Future<GetRecoveryPointAccessTokenResult> getRecoveryPointAccessToken(
   return GetRecoveryPointAccessTokenResult.fromMap(result);
 }
 
-pulumi.Output<GetRecoveryPointAccessTokenResult> getRecoveryPointAccessTokenOutput(
+pulumi.Output<GetRecoveryPointAccessTokenResult>
+getRecoveryPointAccessTokenOutput(
   GetRecoveryPointAccessTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getRecoveryPointAccessToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRecoveryPointAccessTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getRecoveryPointAccessToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRecoveryPointAccessTokenResult.fromMap);
 }
 
 /// Gets the details of an Azure Site Recovery fabric.
@@ -247,11 +262,13 @@ pulumi.Output<GetReplicationFabricResult> getReplicationFabricOutput(
   GetReplicationFabricArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getReplicationFabric',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationFabricResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getReplicationFabric',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationFabricResult.fromMap);
 }
 
 /// Migration item.
@@ -274,15 +291,18 @@ Future<GetReplicationMigrationItemResult> getReplicationMigrationItem(
   return GetReplicationMigrationItemResult.fromMap(result);
 }
 
-pulumi.Output<GetReplicationMigrationItemResult> getReplicationMigrationItemOutput(
+pulumi.Output<GetReplicationMigrationItemResult>
+getReplicationMigrationItemOutput(
   GetReplicationMigrationItemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getReplicationMigrationItem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationMigrationItemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getReplicationMigrationItem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationMigrationItemResult.fromMap);
 }
 
 /// Gets the details of an ASR network mapping.
@@ -305,15 +325,18 @@ Future<GetReplicationNetworkMappingResult> getReplicationNetworkMapping(
   return GetReplicationNetworkMappingResult.fromMap(result);
 }
 
-pulumi.Output<GetReplicationNetworkMappingResult> getReplicationNetworkMappingOutput(
+pulumi.Output<GetReplicationNetworkMappingResult>
+getReplicationNetworkMappingOutput(
   GetReplicationNetworkMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getReplicationNetworkMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationNetworkMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getReplicationNetworkMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationNetworkMappingResult.fromMap);
 }
 
 /// Gets the details of a replication policy.
@@ -340,11 +363,13 @@ pulumi.Output<GetReplicationPolicyResult> getReplicationPolicyOutput(
   GetReplicationPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getReplicationPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getReplicationPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationPolicyResult.fromMap);
 }
 
 /// Gets the details of an ASR replication protected item.
@@ -367,15 +392,18 @@ Future<GetReplicationProtectedItemResult> getReplicationProtectedItem(
   return GetReplicationProtectedItemResult.fromMap(result);
 }
 
-pulumi.Output<GetReplicationProtectedItemResult> getReplicationProtectedItemOutput(
+pulumi.Output<GetReplicationProtectedItemResult>
+getReplicationProtectedItemOutput(
   GetReplicationProtectedItemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getReplicationProtectedItem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationProtectedItemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getReplicationProtectedItem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationProtectedItemResult.fromMap);
 }
 
 /// Gets the details of an ASR replication protection cluster.
@@ -398,15 +426,18 @@ Future<GetReplicationProtectionClusterResult> getReplicationProtectionCluster(
   return GetReplicationProtectionClusterResult.fromMap(result);
 }
 
-pulumi.Output<GetReplicationProtectionClusterResult> getReplicationProtectionClusterOutput(
+pulumi.Output<GetReplicationProtectionClusterResult>
+getReplicationProtectionClusterOutput(
   GetReplicationProtectionClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getReplicationProtectionCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationProtectionClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getReplicationProtectionCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationProtectionClusterResult.fromMap);
 }
 
 /// Gets the details of a protection container mapping.
@@ -416,7 +447,8 @@ pulumi.Output<GetReplicationProtectionClusterResult> getReplicationProtectionClu
 /// Other available API versions: 2023-02-01, 2023-04-01, 2023-06-01, 2023-08-01, 2024-01-01, 2024-02-01, 2024-04-01, 2025-01-01, 2025-02-01, 2025-08-01, 2026-01-01, 2026-02-01, 2026-03-31-preview, 2026-05-01, 2026-05-31-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native recoveryservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_recoveryservices_get_replication_protection_container_mapping_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetReplicationProtectionContainerMappingResult> getReplicationProtectionContainerMapping(
+Future<GetReplicationProtectionContainerMappingResult>
+getReplicationProtectionContainerMapping(
   GetReplicationProtectionContainerMappingArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -429,15 +461,18 @@ Future<GetReplicationProtectionContainerMappingResult> getReplicationProtectionC
   return GetReplicationProtectionContainerMappingResult.fromMap(result);
 }
 
-pulumi.Output<GetReplicationProtectionContainerMappingResult> getReplicationProtectionContainerMappingOutput(
+pulumi.Output<GetReplicationProtectionContainerMappingResult>
+getReplicationProtectionContainerMappingOutput(
   GetReplicationProtectionContainerMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getReplicationProtectionContainerMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationProtectionContainerMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getReplicationProtectionContainerMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationProtectionContainerMappingResult.fromMap);
 }
 
 /// Gets the details of the recovery plan.
@@ -460,15 +495,18 @@ Future<GetReplicationRecoveryPlanResult> getReplicationRecoveryPlan(
   return GetReplicationRecoveryPlanResult.fromMap(result);
 }
 
-pulumi.Output<GetReplicationRecoveryPlanResult> getReplicationRecoveryPlanOutput(
+pulumi.Output<GetReplicationRecoveryPlanResult>
+getReplicationRecoveryPlanOutput(
   GetReplicationRecoveryPlanArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getReplicationRecoveryPlan',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationRecoveryPlanResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getReplicationRecoveryPlan',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationRecoveryPlanResult.fromMap);
 }
 
 /// Gets the details of registered recovery services provider.
@@ -478,7 +516,8 @@ pulumi.Output<GetReplicationRecoveryPlanResult> getReplicationRecoveryPlanOutput
 /// Other available API versions: 2023-02-01, 2023-04-01, 2023-06-01, 2023-08-01, 2024-01-01, 2024-02-01, 2024-04-01, 2025-01-01, 2025-02-01, 2025-08-01, 2026-01-01, 2026-02-01, 2026-03-31-preview, 2026-05-01, 2026-05-31-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native recoveryservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_recoveryservices_get_replication_recovery_services_provider_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetReplicationRecoveryServicesProviderResult> getReplicationRecoveryServicesProvider(
+Future<GetReplicationRecoveryServicesProviderResult>
+getReplicationRecoveryServicesProvider(
   GetReplicationRecoveryServicesProviderArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -491,15 +530,18 @@ Future<GetReplicationRecoveryServicesProviderResult> getReplicationRecoveryServi
   return GetReplicationRecoveryServicesProviderResult.fromMap(result);
 }
 
-pulumi.Output<GetReplicationRecoveryServicesProviderResult> getReplicationRecoveryServicesProviderOutput(
+pulumi.Output<GetReplicationRecoveryServicesProviderResult>
+getReplicationRecoveryServicesProviderOutput(
   GetReplicationRecoveryServicesProviderArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getReplicationRecoveryServicesProvider',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationRecoveryServicesProviderResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getReplicationRecoveryServicesProvider',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationRecoveryServicesProviderResult.fromMap);
 }
 
 /// Gets the details of the specified storage classification mapping.
@@ -509,7 +551,8 @@ pulumi.Output<GetReplicationRecoveryServicesProviderResult> getReplicationRecove
 /// Other available API versions: 2023-02-01, 2023-04-01, 2023-06-01, 2023-08-01, 2024-01-01, 2024-02-01, 2024-04-01, 2025-01-01, 2025-02-01, 2025-08-01, 2026-01-01, 2026-02-01, 2026-03-31-preview, 2026-05-01, 2026-05-31-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native recoveryservices [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_recoveryservices_get_replication_storage_classification_mapping_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetReplicationStorageClassificationMappingResult> getReplicationStorageClassificationMapping(
+Future<GetReplicationStorageClassificationMappingResult>
+getReplicationStorageClassificationMapping(
   GetReplicationStorageClassificationMappingArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -522,15 +565,18 @@ Future<GetReplicationStorageClassificationMappingResult> getReplicationStorageCl
   return GetReplicationStorageClassificationMappingResult.fromMap(result);
 }
 
-pulumi.Output<GetReplicationStorageClassificationMappingResult> getReplicationStorageClassificationMappingOutput(
+pulumi.Output<GetReplicationStorageClassificationMappingResult>
+getReplicationStorageClassificationMappingOutput(
   GetReplicationStorageClassificationMappingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getReplicationStorageClassificationMapping',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationStorageClassificationMappingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getReplicationStorageClassificationMapping',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationStorageClassificationMappingResult.fromMap);
 }
 
 /// Gets the details of a registered vCenter server(Add vCenter server).
@@ -557,11 +603,13 @@ pulumi.Output<GetReplicationvCenterResult> getReplicationvCenterOutput(
   GetReplicationvCenterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getReplicationvCenter',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationvCenterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getReplicationvCenter',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationvCenterResult.fromMap);
 }
 
 /// Returns ResourceGuardProxy under vault and with the name referenced in request
@@ -588,11 +636,13 @@ pulumi.Output<GetResourceGuardProxyResult> getResourceGuardProxyOutput(
   GetResourceGuardProxyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getResourceGuardProxy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResourceGuardProxyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getResourceGuardProxy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResourceGuardProxyResult.fromMap);
 }
 
 /// Get the Vault details.
@@ -619,9 +669,11 @@ pulumi.Output<GetVaultResult> getVaultOutput(
   GetVaultArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:recoveryservices:getVault',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVaultResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:recoveryservices:getVault',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVaultResult.fromMap);
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZeroTrustDlpEntriesResultConfidence {
+class const GetZeroTrustDlpEntriesResultConfidence({
   /// Indicates whether this entry has AI remote service validation.
-  final pulumi.Input<bool> aiContextAvailable;
+  required final pulumi.Input<bool> aiContextAvailable,
+
   /// Indicates whether this entry has any form of validation that is not an AI remote service.
-  final pulumi.Input<bool> available;
-
-  /// Creates a new [GetZeroTrustDlpEntriesResultConfidence].
-  /// [aiContextAvailable] Indicates whether this entry has AI remote service validation.
-  /// [available] Indicates whether this entry has any form of validation that is not an AI remote service.
-  const GetZeroTrustDlpEntriesResultConfidence({
-    required this.aiContextAvailable,
-    required this.available,
-  });
-
+  required final pulumi.Input<bool> available,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aiContextAvailable': aiContextAvailable,
@@ -23,10 +16,13 @@ class GetZeroTrustDlpEntriesResultConfidence {
     };
   }
 
-  factory GetZeroTrustDlpEntriesResultConfidence.fromMap(Map<String, dynamic> map) {
-    return GetZeroTrustDlpEntriesResultConfidence(
-      aiContextAvailable: pulumi.Input.fromValue(map['aiContextAvailable'] as bool),
-      available: pulumi.Input.fromValue(map['available'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aiContextAvailable: pulumi.decodeInput(
+        map['aiContextAvailable'],
+        pulumi.decodeBool,
+      ),
+      available: pulumi.decodeInput(map['available'], pulumi.decodeBool),
     );
   }
 }

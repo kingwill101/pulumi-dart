@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'endpoint_cosmosdb_account_args.dart';
 import 'endpoint_cosmosdb_account_state.dart';
 
@@ -533,34 +534,46 @@ import 'endpoint_cosmosdb_account_state.dart';
 class EndpointCosmosdbAccount extends pulumi.CustomResource {
   /// The type used to authenticate against the Cosmos DB Account endpoint. Possible values are `keyBased` and `identityBased`. Defaults to `keyBased`.
   late final pulumi.Output<String?> authenticationType;
+
   /// The name of the Cosmos DB Container in the Cosmos DB Database. Changing this forces a new resource to be created.
   late final pulumi.Output<String> containerName;
+
   /// The name of the Cosmos DB Database in the Cosmos DB Account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> databaseName;
+
   /// The URI of the Cosmos DB Account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> endpointUri;
+
   /// The ID of the User Managed Identity used to authenticate against the Cosmos DB Account endpoint.
   ///
   /// &gt; **Note:** `identityId` can only be specified when `authenticationType` is `identityBased`. It must be one of the `identityIds` of the Iot Hub. If not specified when `authenticationType` is `identityBased`, System Assigned Managed Identity of the Iot Hub will be used.
   late final pulumi.Output<String?> identityId;
+
   /// The ID of the IoT Hub to create the endpoint. Changing this forces a new resource to be created.
   late final pulumi.Output<String> iothubId;
+
   /// The name of the endpoint. The name must be unique across endpoint types. The following names are reserved: `events`, `operationsMonitoringEvents`, `fileNotifications` and `$default`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the partition key associated with the Cosmos DB Container.
   late final pulumi.Output<String?> partitionKeyName;
+
   /// The template for generating a synthetic partition key value for use within the Cosmos DB Container.
   late final pulumi.Output<String?> partitionKeyTemplate;
+
   /// The primary key of the Cosmos DB Account.
   ///
   /// &gt; **Note:** `primaryKey` must and can only be specified when `authenticationType` is `keyBased`.
   late final pulumi.Output<String?> primaryKey;
+
   /// The name of the resource group under which the Cosmos DB Account has been created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// The secondary key of the Cosmos DB Account.
   ///
   /// &gt; **Note:** `secondaryKey` must and can only be specified when `authenticationType` is `keyBased`.
   late final pulumi.Output<String?> secondaryKey;
+
   /// The subscription ID for the endpoint.
   ///
   /// &gt; **Note:** When `subscriptionId` isn't specified it will be set to the subscription ID of the IoT Hub resource.
@@ -575,12 +588,12 @@ class EndpointCosmosdbAccount extends pulumi.CustomResource {
     EndpointCosmosdbAccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:iot/endpointCosmosdbAccount:EndpointCosmosdbAccount',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-          additionalSecretOutputs: const ['primaryKey', 'secondaryKey'],
-        ) {
+         'azure:iot/endpointCosmosdbAccount:EndpointCosmosdbAccount',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+         additionalSecretOutputs: const ['primaryKey', 'secondaryKey'],
+       ) {
     authenticationType = registerOutput<String?>('authenticationType');
     containerName = registerOutput<String>('containerName');
     databaseName = registerOutput<String>('databaseName');
@@ -615,11 +628,11 @@ class EndpointCosmosdbAccount extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:iot/endpointCosmosdbAccount:EndpointCosmosdbAccount',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:iot/endpointCosmosdbAccount:EndpointCosmosdbAccount',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     authenticationType = registerOutput<String?>('authenticationType');
     containerName = registerOutput<String>('containerName');
     databaseName = registerOutput<String>('databaseName');
@@ -642,7 +655,7 @@ class EndpointCosmosdbAccount extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['primaryKey', 'secondaryKey'],
+        additionalSecretOutputs: const ['primaryKey', 'secondaryKey'],
         isResourceReference: true,
       ) {
     authenticationType = registerOutput<String?>('authenticationType');
@@ -651,7 +664,7 @@ class EndpointCosmosdbAccount extends pulumi.CustomResource {
     endpointUri = registerOutput<String>('endpointUri');
     identityId = registerOutput<String?>('identityId');
     iothubId = registerOutput<String>('iothubId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     partitionKeyName = registerOutput<String?>('partitionKeyName');
     partitionKeyTemplate = registerOutput<String?>('partitionKeyTemplate');
     primaryKey = registerOutput<String?>('primaryKey', isSecret: true);

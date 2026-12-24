@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ipset_args.dart';
 import 'get_ipset_result.dart';
 import 'get_rate_based_mod_args.dart';
@@ -132,11 +133,13 @@ pulumi.Output<GetIpsetResult> getIpsetOutput(
   GetIpsetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:wafregional/getIpset:getIpset',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetIpsetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:wafregional/getIpset:getIpset',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetIpsetResult.fromMap);
 }
 
 /// `aws.wafregional.RateBasedRule` Retrieves a WAF Regional Rate Based Rule Resource ID.
@@ -261,11 +264,13 @@ pulumi.Output<GetRateBasedModResult> getRateBasedModOutput(
   GetRateBasedModArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:wafregional/getRateBasedMod:getRateBasedMod',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRateBasedModResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:wafregional/getRateBasedMod:getRateBasedMod',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRateBasedModResult.fromMap);
 }
 
 /// `aws.wafregional.Rule` Retrieves a WAF Regional Rule Resource ID.
@@ -390,11 +395,13 @@ pulumi.Output<GetRuleResult> getRuleOutput(
   GetRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:wafregional/getRule:getRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:wafregional/getRule:getRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRuleResult.fromMap);
 }
 
 /// `aws.wafregional.getSubscribedRuleGroup` retrieves information about a Managed WAF Rule Group from AWS Marketplace for use in WAF Regional (needs to be subscribed to first).
@@ -650,11 +657,13 @@ pulumi.Output<GetSubscribedRuleGroupResult> getSubscribedRuleGroupOutput(
   GetSubscribedRuleGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:wafregional/getSubscribedRuleGroup:getSubscribedRuleGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubscribedRuleGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:wafregional/getSubscribedRuleGroup:getSubscribedRuleGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubscribedRuleGroupResult.fromMap);
 }
 
 /// `aws.wafregional.WebAcl` Retrieves a WAF Regional Web ACL Resource ID.
@@ -779,9 +788,11 @@ pulumi.Output<GetWebAclResult> getWebAclOutput(
   GetWebAclArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:wafregional/getWebAcl:getWebAcl',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWebAclResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:wafregional/getWebAcl:getWebAcl',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWebAclResult.fromMap);
 }

@@ -3,64 +3,46 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Cloud endpoint change enumeration activity object
-class CloudEndpointChangeEnumerationActivityResponse {
+class const CloudEndpointChangeEnumerationActivityResponse({
   /// Progress percentage for processing deletes. This is done separately from the rest of the enumeration run
-  final pulumi.Input<int> deletesProgressPercent;
+  required final pulumi.Input<int> deletesProgressPercent,
+
   /// Last updated timestamp
-  final pulumi.Input<String> lastUpdatedTimestamp;
+  required final pulumi.Input<String> lastUpdatedTimestamp,
+
   /// Estimate of time remaining for the enumeration run
-  final pulumi.Input<int> minutesRemaining;
+  required final pulumi.Input<int> minutesRemaining,
+
   /// Change enumeration operation state
-  final pulumi.Input<String> operationState;
+  required final pulumi.Input<String> operationState,
+
   /// Count of directories processed
-  final pulumi.Input<double> processedDirectoriesCount;
+  required final pulumi.Input<double> processedDirectoriesCount,
+
   /// Count of files processed
-  final pulumi.Input<double> processedFilesCount;
+  required final pulumi.Input<double> processedFilesCount,
+
   /// Progress percentage for change enumeration run, excluding processing of deletes
-  final pulumi.Input<int> progressPercent;
+  required final pulumi.Input<int> progressPercent,
+
   /// Timestamp when change enumeration started
-  final pulumi.Input<String> startedTimestamp;
+  required final pulumi.Input<String> startedTimestamp,
+
   /// When non-zero, indicates an issue that is delaying change enumeration
-  final pulumi.Input<int> statusCode;
+  required final pulumi.Input<int> statusCode,
+
   /// Change enumeration total counts state
-  final pulumi.Input<String> totalCountsState;
+  required final pulumi.Input<String> totalCountsState,
+
   /// Total count of directories enumerated
-  final pulumi.Input<double> totalDirectoriesCount;
+  required final pulumi.Input<double> totalDirectoriesCount,
+
   /// Total count of files enumerated
-  final pulumi.Input<double> totalFilesCount;
+  required final pulumi.Input<double> totalFilesCount,
+
   /// Total enumerated size in bytes
-  final pulumi.Input<double> totalSizeBytes;
-
-  /// Creates a new [CloudEndpointChangeEnumerationActivityResponse].
-  /// [deletesProgressPercent] Progress percentage for processing deletes. This is done separately from the rest of the enumeration run
-  /// [lastUpdatedTimestamp] Last updated timestamp
-  /// [minutesRemaining] Estimate of time remaining for the enumeration run
-  /// [operationState] Change enumeration operation state
-  /// [processedDirectoriesCount] Count of directories processed
-  /// [processedFilesCount] Count of files processed
-  /// [progressPercent] Progress percentage for change enumeration run, excluding processing of deletes
-  /// [startedTimestamp] Timestamp when change enumeration started
-  /// [statusCode] When non-zero, indicates an issue that is delaying change enumeration
-  /// [totalCountsState] Change enumeration total counts state
-  /// [totalDirectoriesCount] Total count of directories enumerated
-  /// [totalFilesCount] Total count of files enumerated
-  /// [totalSizeBytes] Total enumerated size in bytes
-  const CloudEndpointChangeEnumerationActivityResponse({
-    required this.deletesProgressPercent,
-    required this.lastUpdatedTimestamp,
-    required this.minutesRemaining,
-    required this.operationState,
-    required this.processedDirectoriesCount,
-    required this.processedFilesCount,
-    required this.progressPercent,
-    required this.startedTimestamp,
-    required this.statusCode,
-    required this.totalCountsState,
-    required this.totalDirectoriesCount,
-    required this.totalFilesCount,
-    required this.totalSizeBytes,
-  });
-
+  required final pulumi.Input<double> totalSizeBytes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'deletesProgressPercent': deletesProgressPercent,
@@ -79,21 +61,57 @@ class CloudEndpointChangeEnumerationActivityResponse {
     };
   }
 
-  factory CloudEndpointChangeEnumerationActivityResponse.fromMap(Map<String, dynamic> map) {
-    return CloudEndpointChangeEnumerationActivityResponse(
-      deletesProgressPercent: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['deletesProgressPercent'])),
-      lastUpdatedTimestamp: pulumi.Input.fromValue(map['lastUpdatedTimestamp'] as String),
-      minutesRemaining: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['minutesRemaining'])),
-      operationState: pulumi.Input.fromValue(map['operationState'] as String),
-      processedDirectoriesCount: pulumi.Input.fromValue((map['processedDirectoriesCount'] as num).toDouble()),
-      processedFilesCount: pulumi.Input.fromValue((map['processedFilesCount'] as num).toDouble()),
-      progressPercent: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['progressPercent'])),
-      startedTimestamp: pulumi.Input.fromValue(map['startedTimestamp'] as String),
-      statusCode: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['statusCode'])),
-      totalCountsState: pulumi.Input.fromValue(map['totalCountsState'] as String),
-      totalDirectoriesCount: pulumi.Input.fromValue((map['totalDirectoriesCount'] as num).toDouble()),
-      totalFilesCount: pulumi.Input.fromValue((map['totalFilesCount'] as num).toDouble()),
-      totalSizeBytes: pulumi.Input.fromValue((map['totalSizeBytes'] as num).toDouble()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      deletesProgressPercent: pulumi.decodeInput(
+        map['deletesProgressPercent'],
+        pulumi.decodeInt,
+      ),
+      lastUpdatedTimestamp: pulumi.decodeInput(
+        map['lastUpdatedTimestamp'],
+        pulumi.decodeString,
+      ),
+      minutesRemaining: pulumi.decodeInput(
+        map['minutesRemaining'],
+        pulumi.decodeInt,
+      ),
+      operationState: pulumi.decodeInput(
+        map['operationState'],
+        pulumi.decodeString,
+      ),
+      processedDirectoriesCount: pulumi.decodeInput(
+        map['processedDirectoriesCount'],
+        pulumi.decodeNumber,
+      ),
+      processedFilesCount: pulumi.decodeInput(
+        map['processedFilesCount'],
+        pulumi.decodeNumber,
+      ),
+      progressPercent: pulumi.decodeInput(
+        map['progressPercent'],
+        pulumi.decodeInt,
+      ),
+      startedTimestamp: pulumi.decodeInput(
+        map['startedTimestamp'],
+        pulumi.decodeString,
+      ),
+      statusCode: pulumi.decodeInput(map['statusCode'], pulumi.decodeInt),
+      totalCountsState: pulumi.decodeInput(
+        map['totalCountsState'],
+        pulumi.decodeString,
+      ),
+      totalDirectoriesCount: pulumi.decodeInput(
+        map['totalDirectoriesCount'],
+        pulumi.decodeNumber,
+      ),
+      totalFilesCount: pulumi.decodeInput(
+        map['totalFilesCount'],
+        pulumi.decodeNumber,
+      ),
+      totalSizeBytes: pulumi.decodeInput(
+        map['totalSizeBytes'],
+        pulumi.decodeNumber,
+      ),
     );
   }
 }

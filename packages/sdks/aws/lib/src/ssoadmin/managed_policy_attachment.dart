@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_policy_attachment_args.dart';
 import 'managed_policy_attachment_state.dart';
 
@@ -534,12 +535,16 @@ import 'managed_policy_attachment_state.dart';
 class ManagedPolicyAttachment extends pulumi.CustomResource {
   /// ARN of the SSO Instance under which the operation will be executed.
   late final pulumi.Output<String> instanceArn;
+
   /// IAM managed policy ARN to be attached to the Permission Set.
   late final pulumi.Output<String> managedPolicyArn;
+
   /// The name of the IAM Managed Policy.
   late final pulumi.Output<String> managedPolicyName;
+
   /// ARN of the Permission Set.
   late final pulumi.Output<String> permissionSetArn;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
 
@@ -552,11 +557,11 @@ class ManagedPolicyAttachment extends pulumi.CustomResource {
     ManagedPolicyAttachmentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssoadmin/managedPolicyAttachment:ManagedPolicyAttachment',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:ssoadmin/managedPolicyAttachment:ManagedPolicyAttachment',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     instanceArn = registerOutput<String>('instanceArn');
     managedPolicyArn = registerOutput<String>('managedPolicyArn');
     managedPolicyName = registerOutput<String>('managedPolicyName');
@@ -583,11 +588,11 @@ class ManagedPolicyAttachment extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssoadmin/managedPolicyAttachment:ManagedPolicyAttachment',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ssoadmin/managedPolicyAttachment:ManagedPolicyAttachment',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     instanceArn = registerOutput<String>('instanceArn');
     managedPolicyArn = registerOutput<String>('managedPolicyArn');
     managedPolicyName = registerOutput<String>('managedPolicyName');

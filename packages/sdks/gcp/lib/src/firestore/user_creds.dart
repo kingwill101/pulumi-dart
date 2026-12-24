@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_creds_args.dart';
 import 'user_creds_resource_identity.dart';
 import 'user_creds_state.dart';
@@ -530,8 +531,10 @@ import 'user_creds_state.dart';
 class UserCreds extends pulumi.CustomResource {
   /// The timestamp at which these user creds were created.
   late final pulumi.Output<String> createTime;
+
   /// The Firestore database ID.
   late final pulumi.Output<String> database;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -539,23 +542,29 @@ class UserCreds extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The ID to use for the user creds, which will become the final component
   /// of the user cred's resource name.
   /// This value should be 4-63 characters. Valid characters are /[a-z][0-9]-/
   /// with first character a letter and the last a letter or a number. Must not
   /// be UUID-like /[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}/.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Describes the Resource Identity principal.
   /// Structure is documented below.
   late final pulumi.Output<List<UserCredsResourceIdentity>> resourceIdentities;
+
   /// The plaintext server-generated password for the user creds.
   /// **Note**: This property is sensitive and will not be displayed in the plan.
   late final pulumi.Output<String> securePassword;
+
   /// The state of the user creds.
   late final pulumi.Output<String> state;
+
   /// The timestamp at which these user creds were updated.
   late final pulumi.Output<String> updateTime;
 
@@ -568,18 +577,25 @@ class UserCreds extends pulumi.CustomResource {
     UserCredsArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firestore/userCreds:UserCreds',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['securePassword'],
-        ) {
+         'gcp:firestore/userCreds:UserCreds',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['securePassword'],
+       ) {
     createTime = registerOutput<String>('createTime');
     database = registerOutput<String>('database');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    resourceIdentities = registerOutput<List<UserCredsResourceIdentity>>('resourceIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserCredsResourceIdentity>(guardedValue, (value) => UserCredsResourceIdentity.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceIdentities = registerOutput<List<UserCredsResourceIdentity>>(
+      'resourceIdentities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, UserCredsResourceIdentity.fromMap),
+      ),
+    );
     securePassword = registerOutput<String>('securePassword', isSecret: true);
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
@@ -604,17 +620,24 @@ class UserCreds extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:firestore/userCreds:UserCreds',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:firestore/userCreds:UserCreds',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     database = registerOutput<String>('database');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    resourceIdentities = registerOutput<List<UserCredsResourceIdentity>>('resourceIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserCredsResourceIdentity>(guardedValue, (value) => UserCredsResourceIdentity.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceIdentities = registerOutput<List<UserCredsResourceIdentity>>(
+      'resourceIdentities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, UserCredsResourceIdentity.fromMap),
+      ),
+    );
     securePassword = registerOutput<String>('securePassword', isSecret: true);
     this.state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');
@@ -627,15 +650,22 @@ class UserCreds extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['securePassword'],
+        additionalSecretOutputs: const ['securePassword'],
         isResourceReference: true,
       ) {
     createTime = registerOutput<String>('createTime');
     database = registerOutput<String>('database');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
-    resourceIdentities = registerOutput<List<UserCredsResourceIdentity>>('resourceIdentities', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<UserCredsResourceIdentity>(guardedValue, (value) => UserCredsResourceIdentity.fromMap((value as Map).cast<String, dynamic>())); });
+    resourceIdentities = registerOutput<List<UserCredsResourceIdentity>>(
+      'resourceIdentities',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, UserCredsResourceIdentity.fromMap),
+      ),
+    );
     securePassword = registerOutput<String>('securePassword', isSecret: true);
     state = registerOutput<String>('state');
     updateTime = registerOutput<String>('updateTime');

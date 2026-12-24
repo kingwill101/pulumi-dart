@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hsm_client_certificate_args.dart';
 import 'hsm_client_certificate_state.dart';
 
@@ -117,14 +118,19 @@ import 'hsm_client_certificate_state.dart';
 class HsmClientCertificate extends pulumi.CustomResource {
   /// ARN of the HSM Client Certificate.
   late final pulumi.Output<String> arn;
+
   /// The identifier of the HSM client certificate.
   late final pulumi.Output<String> hsmClientCertificateIdentifier;
+
   /// The public key that the Amazon Redshift cluster will use to connect to the HSM. You must register the public key in the HSM.
   late final pulumi.Output<String> hsmClientCertificatePublicKey;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -137,17 +143,33 @@ class HsmClientCertificate extends pulumi.CustomResource {
     HsmClientCertificateArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/hsmClientCertificate:HsmClientCertificate',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:redshift/hsmClientCertificate:HsmClientCertificate',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    hsmClientCertificateIdentifier = registerOutput<String>('hsmClientCertificateIdentifier');
-    hsmClientCertificatePublicKey = registerOutput<String>('hsmClientCertificatePublicKey');
+    hsmClientCertificateIdentifier = registerOutput<String>(
+      'hsmClientCertificateIdentifier',
+    );
+    hsmClientCertificatePublicKey = registerOutput<String>(
+      'hsmClientCertificatePublicKey',
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [HsmClientCertificate] resource's state with the given [name] and [id].
@@ -169,17 +191,33 @@ class HsmClientCertificate extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:redshift/hsmClientCertificate:HsmClientCertificate',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:redshift/hsmClientCertificate:HsmClientCertificate',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    hsmClientCertificateIdentifier = registerOutput<String>('hsmClientCertificateIdentifier');
-    hsmClientCertificatePublicKey = registerOutput<String>('hsmClientCertificatePublicKey');
+    hsmClientCertificateIdentifier = registerOutput<String>(
+      'hsmClientCertificateIdentifier',
+    );
+    hsmClientCertificatePublicKey = registerOutput<String>(
+      'hsmClientCertificatePublicKey',
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [HsmClientCertificate] resource.
@@ -192,10 +230,26 @@ class HsmClientCertificate extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    hsmClientCertificateIdentifier = registerOutput<String>('hsmClientCertificateIdentifier');
-    hsmClientCertificatePublicKey = registerOutput<String>('hsmClientCertificatePublicKey');
+    hsmClientCertificateIdentifier = registerOutput<String>(
+      'hsmClientCertificateIdentifier',
+    );
+    hsmClientCertificatePublicKey = registerOutput<String>(
+      'hsmClientCertificatePublicKey',
+    );
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

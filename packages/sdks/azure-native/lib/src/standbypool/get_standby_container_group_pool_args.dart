@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStandbyContainerGroupPool.
 /// {@endtemplate}
 /// {@macro pulumi_standbypool_get_standby_container_group_pool_args_doc}
-class GetStandbyContainerGroupPoolArgs {
+class const GetStandbyContainerGroupPoolArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the standby container group pool
-  final pulumi.Input<String> standbyContainerGroupPoolName;
-
-  /// Creates a new [GetStandbyContainerGroupPoolArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [standbyContainerGroupPoolName] Name of the standby container group pool
-  const GetStandbyContainerGroupPoolArgs({
-    required this.resourceGroupName,
-    required this.standbyContainerGroupPoolName,
-  });
-
+  required final pulumi.Input<String> standbyContainerGroupPoolName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetStandbyContainerGroupPoolArgs {
     };
   }
 
-  factory GetStandbyContainerGroupPoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetStandbyContainerGroupPoolArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      standbyContainerGroupPoolName: pulumi.Input.fromValue(map['standbyContainerGroupPoolName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      standbyContainerGroupPoolName: pulumi.decodeInput(
+        map['standbyContainerGroupPoolName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

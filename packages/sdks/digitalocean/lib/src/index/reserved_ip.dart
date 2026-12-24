@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'reserved_ip_args.dart';
 import 'reserved_ip_state.dart';
 
@@ -199,10 +200,13 @@ import 'reserved_ip_state.dart';
 class ReservedIp extends pulumi.CustomResource {
   /// The ID of Droplet that the reserved IP will be assigned to.
   late final pulumi.Output<int?> dropletId;
+
   /// The IP Address of the resource
   late final pulumi.Output<String> ipAddress;
+
   /// The region that the reserved IP is reserved to.
   late final pulumi.Output<String> region;
+
   /// The uniform resource name of the reserved ip
   late final pulumi.Output<String> reservedIpUrn;
 
@@ -215,11 +219,11 @@ class ReservedIp extends pulumi.CustomResource {
     ReservedIpArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/reservedIp:ReservedIp',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
-        ) {
+         'digitalocean:index/reservedIp:ReservedIp',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '4.89.0').merge(options),
+       ) {
     dropletId = registerOutput<int?>('dropletId');
     ipAddress = registerOutput<String>('ipAddress');
     region = registerOutput<String>('region');
@@ -245,11 +249,11 @@ class ReservedIp extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'digitalocean:index/reservedIp:ReservedIp',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'digitalocean:index/reservedIp:ReservedIp',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     dropletId = registerOutput<int?>('dropletId');
     ipAddress = registerOutput<String>('ipAddress');
     region = registerOutput<String>('region');

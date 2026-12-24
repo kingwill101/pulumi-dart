@@ -2,25 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetTableLocalSecondaryIndex {
+class const GetTableLocalSecondaryIndex({
   /// Name of the DynamoDB table.
-  final pulumi.Input<String> name;
-  final pulumi.Input<List<String>> nonKeyAttributes;
-  final pulumi.Input<String> projectionType;
-  final pulumi.Input<String> rangeKey;
-
-  /// Creates a new [GetTableLocalSecondaryIndex].
-  /// [name] Name of the DynamoDB table.
-  /// [nonKeyAttributes] Required.
-  /// [projectionType] Required.
-  /// [rangeKey] Required.
-  const GetTableLocalSecondaryIndex({
-    required this.name,
-    required this.nonKeyAttributes,
-    required this.projectionType,
-    required this.rangeKey,
-  });
-
+  required final pulumi.Input<String> name,
+  required final pulumi.Input<List<String>> nonKeyAttributes,
+  required final pulumi.Input<String> projectionType,
+  required final pulumi.Input<String> rangeKey,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -30,12 +18,18 @@ class GetTableLocalSecondaryIndex {
     };
   }
 
-  factory GetTableLocalSecondaryIndex.fromMap(Map<String, dynamic> map) {
-    return GetTableLocalSecondaryIndex(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      nonKeyAttributes: pulumi.Input.fromValue((map['nonKeyAttributes'] as List).cast<String>()),
-      projectionType: pulumi.Input.fromValue(map['projectionType'] as String),
-      rangeKey: pulumi.Input.fromValue(map['rangeKey'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      nonKeyAttributes: pulumi.decodeInput(
+        map['nonKeyAttributes'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      projectionType: pulumi.decodeInput(
+        map['projectionType'],
+        pulumi.decodeString,
+      ),
+      rangeKey: pulumi.decodeInput(map['rangeKey'], pulumi.decodeString),
     );
   }
 }

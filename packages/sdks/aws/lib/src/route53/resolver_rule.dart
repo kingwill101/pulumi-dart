@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'resolver_rule_args.dart';
 import 'resolver_rule_state.dart';
 import 'resolver_rule_target_ip.dart';
@@ -488,26 +489,36 @@ import 'resolver_rule_target_ip.dart';
 class ResolverRule extends pulumi.CustomResource {
   /// ARN for the resolver rule.
   late final pulumi.Output<String> arn;
+
   /// DNS queries for this domain name are forwarded to the IP addresses that are specified using `targetIp`.
   late final pulumi.Output<String> domainName;
+
   /// Friendly name that lets you easily find a rule in the Resolver dashboard in the Route 53 console.
   late final pulumi.Output<String> name;
+
   /// When a rule is shared with another AWS account, the account ID of the account that the rule is shared with.
   late final pulumi.Output<String> ownerId;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ID of the outbound resolver endpoint that you want to use to route DNS queries to the IP addresses that you specify using `targetIp`.
   /// This argument should only be specified for `FORWARD` type rules.
   late final pulumi.Output<String?> resolverEndpointId;
+
   /// Rule type. Valid values are `FORWARD`, `SYSTEM` and `RECURSIVE`.
   late final pulumi.Output<String> ruleType;
+
   /// Whether the rules is shared and, if so, whether the current account is sharing the rule with another account, or another account is sharing the rule with the current account.
   /// Values are `NOT_SHARED`, `SHARED_BY_ME` or `SHARED_WITH_ME`
   late final pulumi.Output<String> shareStatus;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Configuration block(s) indicating the IPs that you want Resolver to forward DNS queries to (documented below).
   /// This argument should only be specified for `FORWARD` type rules.
   late final pulumi.Output<List<ResolverRuleTargetIp>?> targetIps;
@@ -521,11 +532,11 @@ class ResolverRule extends pulumi.CustomResource {
     ResolverRuleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53/resolverRule:ResolverRule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:route53/resolverRule:ResolverRule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     domainName = registerOutput<String>('domainName');
     this.name = registerOutput<String>('name');
@@ -534,9 +545,27 @@ class ResolverRule extends pulumi.CustomResource {
     resolverEndpointId = registerOutput<String?>('resolverEndpointId');
     ruleType = registerOutput<String>('ruleType');
     shareStatus = registerOutput<String>('shareStatus');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetIps = registerOutput<List<ResolverRuleTargetIp>?>('targetIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResolverRuleTargetIp>(guardedValue, (value) => ResolverRuleTargetIp.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetIps = registerOutput<List<ResolverRuleTargetIp>?>(
+      'targetIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ResolverRuleTargetIp.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [ResolverRule] resource's state with the given [name] and [id].
@@ -558,11 +587,11 @@ class ResolverRule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:route53/resolverRule:ResolverRule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:route53/resolverRule:ResolverRule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     domainName = registerOutput<String>('domainName');
     this.name = registerOutput<String>('name');
@@ -571,9 +600,27 @@ class ResolverRule extends pulumi.CustomResource {
     resolverEndpointId = registerOutput<String?>('resolverEndpointId');
     ruleType = registerOutput<String>('ruleType');
     shareStatus = registerOutput<String>('shareStatus');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetIps = registerOutput<List<ResolverRuleTargetIp>?>('targetIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResolverRuleTargetIp>(guardedValue, (value) => ResolverRuleTargetIp.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetIps = registerOutput<List<ResolverRuleTargetIp>?>(
+      'targetIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ResolverRuleTargetIp.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ResolverRule] resource.
@@ -587,14 +634,32 @@ class ResolverRule extends pulumi.CustomResource {
       ) {
     arn = registerOutput<String>('arn');
     domainName = registerOutput<String>('domainName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     ownerId = registerOutput<String>('ownerId');
     region = registerOutput<String>('region');
     resolverEndpointId = registerOutput<String?>('resolverEndpointId');
     ruleType = registerOutput<String>('ruleType');
     shareStatus = registerOutput<String>('shareStatus');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetIps = registerOutput<List<ResolverRuleTargetIp>?>('targetIps', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ResolverRuleTargetIp>(guardedValue, (value) => ResolverRuleTargetIp.fromMap((value as Map).cast<String, dynamic>())); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetIps = registerOutput<List<ResolverRuleTargetIp>?>(
+      'targetIps',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, ResolverRuleTargetIp.fromMap),
+      ),
+    );
   }
 }

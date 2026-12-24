@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Describes the gallery unique name.
-class GalleryIdentifierResponse {
+class const GalleryIdentifierResponse({
   /// The unique name of the Shared Image Gallery. This name is generated automatically by Azure.
-  final pulumi.Input<String> uniqueName;
-
-  /// Creates a new [GalleryIdentifierResponse].
-  /// [uniqueName] The unique name of the Shared Image Gallery. This name is generated automatically by Azure.
-  const GalleryIdentifierResponse({
-    required this.uniqueName,
-  });
-
+  required final pulumi.Input<String> uniqueName,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'uniqueName': uniqueName,
-    };
+    return <String, dynamic>{'uniqueName': uniqueName};
   }
 
-  factory GalleryIdentifierResponse.fromMap(Map<String, dynamic> map) {
-    return GalleryIdentifierResponse(
-      uniqueName: pulumi.Input.fromValue(map['uniqueName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      uniqueName: pulumi.decodeInput(map['uniqueName'], pulumi.decodeString),
     );
   }
 }

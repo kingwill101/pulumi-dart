@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRouteFilterRule.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_route_filter_rule_args_doc}
-class GetRouteFilterRuleArgs {
+class const GetRouteFilterRuleArgs({
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the route filter.
-  final pulumi.Input<String> routeFilterName;
+  required final pulumi.Input<String> routeFilterName,
+
   /// The name of the rule.
-  final pulumi.Input<String> ruleName;
-
-  /// Creates a new [GetRouteFilterRuleArgs].
-  /// [resourceGroupName] The name of the resource group.
-  /// [routeFilterName] The name of the route filter.
-  /// [ruleName] The name of the rule.
-  const GetRouteFilterRuleArgs({
-    required this.resourceGroupName,
-    required this.routeFilterName,
-    required this.ruleName,
-  });
-
+  required final pulumi.Input<String> ruleName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,17 @@ class GetRouteFilterRuleArgs {
     };
   }
 
-  factory GetRouteFilterRuleArgs.fromMap(Map<String, dynamic> map) {
-    return GetRouteFilterRuleArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      routeFilterName: pulumi.Input.fromValue(map['routeFilterName'] as String),
-      ruleName: pulumi.Input.fromValue(map['ruleName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      routeFilterName: pulumi.decodeInput(
+        map['routeFilterName'],
+        pulumi.decodeString,
+      ),
+      ruleName: pulumi.decodeInput(map['ruleName'], pulumi.decodeString),
     );
   }
 }

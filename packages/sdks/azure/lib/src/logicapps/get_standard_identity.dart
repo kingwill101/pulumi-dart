@@ -2,27 +2,18 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetStandardIdentity {
-  final pulumi.Input<List<String>> identityIds;
+class const GetStandardIdentity({
+  required final pulumi.Input<List<String>> identityIds,
+
   /// The Principal ID for the Service Principal associated with the Managed Service Identity of this Logic App Workflow.
-  final pulumi.Input<String> principalId;
+  required final pulumi.Input<String> principalId,
+
   /// The Tenant ID for the Service Principal associated with the Managed Service Identity of this Logic App Workflow.
-  final pulumi.Input<String> tenantId;
+  required final pulumi.Input<String> tenantId,
+
   /// The Type of Managed Identity assigned to this Logic App Workflow.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetStandardIdentity].
-  /// [identityIds] Required.
-  /// [principalId] The Principal ID for the Service Principal associated with the Managed Service Identity of this Logic App Workflow.
-  /// [tenantId] The Tenant ID for the Service Principal associated with the Managed Service Identity of this Logic App Workflow.
-  /// [type] The Type of Managed Identity assigned to this Logic App Workflow.
-  const GetStandardIdentity({
-    required this.identityIds,
-    required this.principalId,
-    required this.tenantId,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityIds': identityIds,
@@ -32,12 +23,15 @@ class GetStandardIdentity {
     };
   }
 
-  factory GetStandardIdentity.fromMap(Map<String, dynamic> map) {
-    return GetStandardIdentity(
-      identityIds: pulumi.Input.fromValue((map['identityIds'] as List).cast<String>()),
-      principalId: pulumi.Input.fromValue(map['principalId'] as String),
-      tenantId: pulumi.Input.fromValue(map['tenantId'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityIds: pulumi.decodeInput(
+        map['identityIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      principalId: pulumi.decodeInput(map['principalId'], pulumi.decodeString),
+      tenantId: pulumi.decodeInput(map['tenantId'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

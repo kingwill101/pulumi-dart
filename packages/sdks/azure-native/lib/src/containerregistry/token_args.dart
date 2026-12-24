@@ -1,45 +1,39 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'token_credentials_properties.dart';
 
 /// {@template pulumi_containerregistry_token_args_doc}
 /// The set of arguments for Token.
 /// {@endtemplate}
 /// {@macro pulumi_containerregistry_token_args_doc}
-class TokenArgs {
+class const TokenArgs({
   /// The credentials that can be used for authenticating the token.
-  final pulumi.Input<TokenCredentialsProperties?>? credentials;
+  final pulumi.Input<TokenCredentialsProperties?>? credentials,
+
   /// The name of the container registry.
-  final pulumi.Input<String> registryName;
+  required final pulumi.Input<String> registryName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The resource ID of the scope map to which the token will be associated with.
-  final pulumi.Input<String?>? scopeMapId;
+  final pulumi.Input<String?>? scopeMapId,
+
   /// The status of the token example enabled or disabled.
-  final pulumi.Input<dynamic>? status;
+  final pulumi.Input<dynamic>? status,
+
   /// The name of the token.
-  final pulumi.Input<String?>? tokenName;
-
-  /// Creates a new [TokenArgs].
-  /// [credentials] The credentials that can be used for authenticating the token.
-  /// [registryName] The name of the container registry.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [scopeMapId] The resource ID of the scope map to which the token will be associated with.
-  /// [status] The status of the token example enabled or disabled.
-  /// [tokenName] The name of the token.
-  const TokenArgs({
-    this.credentials,
-    required this.registryName,
-    required this.resourceGroupName,
-    this.scopeMapId,
-    this.status,
-    this.tokenName,
-  });
-
+  final pulumi.Input<String?>? tokenName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'credentials': ?pulumi.Input.mapOptionalInputValue<TokenCredentialsProperties, Map<String, dynamic>>(credentials, (value) => value.toMap()),
+      'credentials':
+          ?pulumi.Input.mapOptionalInputValue<
+            TokenCredentialsProperties,
+            Map<String, dynamic>
+          >(credentials, (value) => value.toMap()),
       'registryName': registryName,
       'resourceGroupName': resourceGroupName,
       'scopeMapId': ?scopeMapId,
@@ -48,14 +42,29 @@ class TokenArgs {
     };
   }
 
-  factory TokenArgs.fromMap(Map<String, dynamic> map) {
-    return TokenArgs(
-      credentials: (() { final guardedValue = map['credentials']; if (guardedValue == null) return null; return pulumi.Input.fromValue(TokenCredentialsProperties.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      registryName: pulumi.Input.fromValue(map['registryName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      scopeMapId: (() { final guardedValue = map['scopeMapId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      tokenName: (() { final guardedValue = map['tokenName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      credentials: pulumi.decodeOptionalObjectInput(
+        map['credentials'],
+        TokenCredentialsProperties.fromMap,
+      ),
+      registryName: pulumi.decodeInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      scopeMapId: pulumi.decodeOptionalInput(
+        map['scopeMapId'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], (value) => value),
+      tokenName: pulumi.decodeOptionalInput(
+        map['tokenName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

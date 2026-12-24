@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSaasSubscriptionLevel.
 /// {@endtemplate}
 /// {@macro pulumi_saas_get_saas_subscription_level_args_doc}
-class GetSaasSubscriptionLevelArgs {
+class const GetSaasSubscriptionLevelArgs({
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the resource.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetSaasSubscriptionLevelArgs].
-  /// [resourceGroupName] The name of the resource group.
-  /// [resourceName] The name of the resource.
-  const GetSaasSubscriptionLevelArgs({
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSaasSubscriptionLevelArgs {
     };
   }
 
-  factory GetSaasSubscriptionLevelArgs.fromMap(Map<String, dynamic> map) {
-    return GetSaasSubscriptionLevelArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -3,25 +3,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource pool model
-class ResourcePool {
+class const ResourcePool({
   /// resource pool id (privateCloudId:vsphereId)
-  final pulumi.Input<String> id;
-
-  /// Creates a new [ResourcePool].
-  /// [id] resource pool id (privateCloudId:vsphereId)
-  const ResourcePool({
-    required this.id,
-  });
-
+  required final pulumi.Input<String> id,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'id': id,
-    };
+    return <String, dynamic>{'id': id};
   }
 
-  factory ResourcePool.fromMap(Map<String, dynamic> map) {
-    return ResourcePool(
-      id: pulumi.Input.fromValue(map['id'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(id: pulumi.decodeInput(map['id'], pulumi.decodeString));
   }
 }

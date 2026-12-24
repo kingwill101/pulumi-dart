@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSpringbootsite.
 /// {@endtemplate}
 /// {@macro pulumi_offazurespringboot_get_springbootsite_args_doc}
-class GetSpringbootsiteArgs {
+class const GetSpringbootsiteArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The springbootsites name.
-  final pulumi.Input<String> springbootsitesName;
-
-  /// Creates a new [GetSpringbootsiteArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [springbootsitesName] The springbootsites name.
-  const GetSpringbootsiteArgs({
-    required this.resourceGroupName,
-    required this.springbootsitesName,
-  });
-
+  required final pulumi.Input<String> springbootsitesName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetSpringbootsiteArgs {
     };
   }
 
-  factory GetSpringbootsiteArgs.fromMap(Map<String, dynamic> map) {
-    return GetSpringbootsiteArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      springbootsitesName: pulumi.Input.fromValue(map['springbootsitesName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      springbootsitesName: pulumi.decodeInput(
+        map['springbootsitesName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

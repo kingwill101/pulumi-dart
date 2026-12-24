@@ -2,30 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class PipeTargetParametersBatchJobParametersContainerOverridesEnvironment {
+class const PipeTargetParametersBatchJobParametersContainerOverridesEnvironment({
   /// Name of the pipe. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
-  final pulumi.Input<String?>? name;
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [PipeTargetParametersBatchJobParametersContainerOverridesEnvironment].
-  /// [name] Name of the pipe. If omitted, the provider will assign a random, unique name. Conflicts with `namePrefix`.
-  /// [value] Optional.
-  const PipeTargetParametersBatchJobParametersContainerOverridesEnvironment({
-    this.name,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? name,
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'value': ?value,
-    };
+    return <String, dynamic>{'name': ?name, 'value': ?value};
   }
 
-  factory PipeTargetParametersBatchJobParametersContainerOverridesEnvironment.fromMap(Map<String, dynamic> map) {
-    return PipeTargetParametersBatchJobParametersContainerOverridesEnvironment(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

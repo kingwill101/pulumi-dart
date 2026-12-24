@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TrainingJobInputDataConfigDataSourceS3DataSourceModelAccessConfig {
+class const TrainingJobInputDataConfigDataSourceS3DataSourceModelAccessConfig({
   /// Whether to accept the model EULA.
-  final pulumi.Input<bool> acceptEula;
-
-  /// Creates a new [TrainingJobInputDataConfigDataSourceS3DataSourceModelAccessConfig].
-  /// [acceptEula] Whether to accept the model EULA.
-  const TrainingJobInputDataConfigDataSourceS3DataSourceModelAccessConfig({
-    required this.acceptEula,
-  });
-
+  required final pulumi.Input<bool> acceptEula,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'acceptEula': acceptEula,
-    };
+    return <String, dynamic>{'acceptEula': acceptEula};
   }
 
-  factory TrainingJobInputDataConfigDataSourceS3DataSourceModelAccessConfig.fromMap(Map<String, dynamic> map) {
-    return TrainingJobInputDataConfigDataSourceS3DataSourceModelAccessConfig(
-      acceptEula: pulumi.Input.fromValue(map['acceptEula'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      acceptEula: pulumi.decodeInput(map['acceptEula'], pulumi.decodeBool),
     );
   }
 }

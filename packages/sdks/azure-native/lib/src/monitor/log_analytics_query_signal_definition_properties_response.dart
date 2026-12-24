@@ -1,31 +1,42 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'evaluation_rule_response.dart';
 
 /// Log Analytics Query Signal Definition properties
 class LogAnalyticsQuerySignalDefinitionPropertiesResponse {
   /// Unit of the signal result (e.g. Bytes, MilliSeconds, Percent, Count))
   final pulumi.Input<String?>? dataUnit;
+
   /// Date when the signal definition was (soft-)deleted
   final pulumi.Input<String> deletionDate;
+
   /// Display name
   final pulumi.Input<String?>? displayName;
+
   /// Evaluation rules for the signal definition
   final pulumi.Input<EvaluationRuleResponse> evaluationRules;
+
   /// The status of the last operation.
   final pulumi.Input<String> provisioningState;
+
   /// Query text in KQL syntax
   final pulumi.Input<String> queryText;
+
   /// Interval in which the signal is being evaluated. Defaults to PT1M (1 minute).
   final pulumi.Input<String?>? refreshInterval;
+
   /// Supported signal kinds as discriminator
   /// Expected value is 'LogAnalyticsQuery'.
   final pulumi.Input<String> signalKind;
+
   /// Optional set of labels (key-value pairs)
   final pulumi.Input<Map<String, String>?>? tags;
+
   /// Time range of signal. ISO duration format like PT10M. If not specified, the KQL query must define a time range.
   final pulumi.Input<String?>? timeGrain;
+
   /// Name of the column in the result set to evaluate against the thresholds. Defaults to the first column in the result set if not specified. The column must be numeric.
   final pulumi.Input<String?>? valueColumnName;
 
@@ -41,7 +52,7 @@ class LogAnalyticsQuerySignalDefinitionPropertiesResponse {
   /// [tags] Optional set of labels (key-value pairs)
   /// [timeGrain] Time range of signal. ISO duration format like PT10M. If not specified, the KQL query must define a time range.
   /// [valueColumnName] Name of the column in the result set to evaluate against the thresholds. Defaults to the first column in the result set if not specified. The column must be numeric.
-  LogAnalyticsQuerySignalDefinitionPropertiesResponse({
+  new({
     this.dataUnit,
     required this.deletionDate,
     this.displayName,
@@ -60,7 +71,11 @@ class LogAnalyticsQuerySignalDefinitionPropertiesResponse {
       'dataUnit': ?dataUnit,
       'deletionDate': deletionDate,
       'displayName': ?displayName,
-      'evaluationRules': pulumi.Input.mapInputValue<EvaluationRuleResponse, Map<String, dynamic>>(evaluationRules, (value) => value.toMap()),
+      'evaluationRules':
+          pulumi.Input.mapInputValue<
+            EvaluationRuleResponse,
+            Map<String, dynamic>
+          >(evaluationRules, (value) => value.toMap()),
       'provisioningState': provisioningState,
       'queryText': queryText,
       'refreshInterval': ?refreshInterval,
@@ -71,19 +86,46 @@ class LogAnalyticsQuerySignalDefinitionPropertiesResponse {
     };
   }
 
-  factory LogAnalyticsQuerySignalDefinitionPropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return LogAnalyticsQuerySignalDefinitionPropertiesResponse(
-      dataUnit: (() { final guardedValue = map['dataUnit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deletionDate: pulumi.Input.fromValue(map['deletionDate'] as String),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      evaluationRules: pulumi.Input.fromValue(EvaluationRuleResponse.fromMap((map['evaluationRules']! as Map).cast<String, dynamic>())),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      queryText: pulumi.Input.fromValue(map['queryText'] as String),
-      refreshInterval: (() { final guardedValue = map['refreshInterval']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      signalKind: pulumi.Input.fromValue(map['signalKind'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      timeGrain: (() { final guardedValue = map['timeGrain']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      valueColumnName: (() { final guardedValue = map['valueColumnName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dataUnit: pulumi.decodeOptionalInput(
+        map['dataUnit'],
+        pulumi.decodeString,
+      ),
+      deletionDate: pulumi.decodeInput(
+        map['deletionDate'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptionalInput(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      evaluationRules: pulumi.decodeObjectInput(
+        map['evaluationRules'],
+        EvaluationRuleResponse.fromMap,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      queryText: pulumi.decodeInput(map['queryText'], pulumi.decodeString),
+      refreshInterval: pulumi.decodeOptionalInput(
+        map['refreshInterval'],
+        pulumi.decodeString,
+      ),
+      signalKind: pulumi.decodeInput(map['signalKind'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      timeGrain: pulumi.decodeOptionalInput(
+        map['timeGrain'],
+        pulumi.decodeString,
+      ),
+      valueColumnName: pulumi.decodeOptionalInput(
+        map['valueColumnName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

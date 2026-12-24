@@ -3,26 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies Windows operating system settings on the virtual machine.
-class WindowsConfiguration {
+class const WindowsConfiguration({
   /// The OS Type
   /// Expected value is 'Windows'.
-  final pulumi.Input<String> osType;
-
-  /// Creates a new [WindowsConfiguration].
-  /// [osType] The OS Type
-  const WindowsConfiguration({
-    required this.osType,
-  });
-
+  required final pulumi.Input<String> osType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'osType': osType,
-    };
+    return <String, dynamic>{'osType': osType};
   }
 
-  factory WindowsConfiguration.fromMap(Map<String, dynamic> map) {
-    return WindowsConfiguration(
-      osType: pulumi.Input.fromValue(map['osType'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(osType: pulumi.decodeInput(map['osType'], pulumi.decodeString));
   }
 }

@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InventoryFilter {
+class const InventoryFilter({
   /// Prefix that an object must have to be included in the inventory results.
-  final pulumi.Input<String?>? prefix;
-
-  /// Creates a new [InventoryFilter].
-  /// [prefix] Prefix that an object must have to be included in the inventory results.
-  const InventoryFilter({
-    this.prefix,
-  });
-
+  final pulumi.Input<String?>? prefix,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'prefix': ?prefix,
-    };
+    return <String, dynamic>{'prefix': ?prefix};
   }
 
-  factory InventoryFilter.fromMap(Map<String, dynamic> map) {
-    return InventoryFilter(
-      prefix: (() { final guardedValue = map['prefix']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      prefix: pulumi.decodeOptionalInput(map['prefix'], pulumi.decodeString),
     );
   }
 }

@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreHarnessToolConfigAgentcoreCodeInterpreter {
+class const AgentcoreHarnessToolConfigAgentcoreCodeInterpreter({
   /// ARN of the AgentCore code interpreter resource.
-  final pulumi.Input<String?>? codeInterpreterArn;
-
-  /// Creates a new [AgentcoreHarnessToolConfigAgentcoreCodeInterpreter].
-  /// [codeInterpreterArn] ARN of the AgentCore code interpreter resource.
-  const AgentcoreHarnessToolConfigAgentcoreCodeInterpreter({
-    this.codeInterpreterArn,
-  });
-
+  final pulumi.Input<String?>? codeInterpreterArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'codeInterpreterArn': ?codeInterpreterArn,
-    };
+    return <String, dynamic>{'codeInterpreterArn': ?codeInterpreterArn};
   }
 
-  factory AgentcoreHarnessToolConfigAgentcoreCodeInterpreter.fromMap(Map<String, dynamic> map) {
-    return AgentcoreHarnessToolConfigAgentcoreCodeInterpreter(
-      codeInterpreterArn: (() { final guardedValue = map['codeInterpreterArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      codeInterpreterArn: pulumi.decodeOptionalInput(
+        map['codeInterpreterArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

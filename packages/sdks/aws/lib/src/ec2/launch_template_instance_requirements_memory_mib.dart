@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LaunchTemplateInstanceRequirementsMemoryMib {
+class const LaunchTemplateInstanceRequirementsMemoryMib({
   /// Maximum.
-  final pulumi.Input<int?>? max;
+  final pulumi.Input<int?>? max,
+
   /// Minimum.
-  final pulumi.Input<int> min;
-
-  /// Creates a new [LaunchTemplateInstanceRequirementsMemoryMib].
-  /// [max] Maximum.
-  /// [min] Minimum.
-  const LaunchTemplateInstanceRequirementsMemoryMib({
-    this.max,
-    required this.min,
-  });
-
+  required final pulumi.Input<int> min,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'max': ?max,
-      'min': min,
-    };
+    return <String, dynamic>{'max': ?max, 'min': min};
   }
 
-  factory LaunchTemplateInstanceRequirementsMemoryMib.fromMap(Map<String, dynamic> map) {
-    return LaunchTemplateInstanceRequirementsMemoryMib(
-      max: (() { final guardedValue = map['max']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      min: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['min'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      max: pulumi.decodeOptionalInput(map['max'], pulumi.decodeInt),
+      min: pulumi.decodeInput(map['min'], pulumi.decodeInt),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cluster_node_pool_args.dart';
 import 'get_cluster_node_pool_result.dart';
 import 'get_fleet_manager_args.dart';
@@ -178,11 +179,13 @@ pulumi.Output<GetClusterNodePoolResult> getClusterNodePoolOutput(
   GetClusterNodePoolArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:containerservice/getClusterNodePool:getClusterNodePool',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterNodePoolResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:containerservice/getClusterNodePool:getClusterNodePool',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterNodePoolResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Kubernetes Fleet Manager.
@@ -336,11 +339,13 @@ pulumi.Output<GetFleetManagerResult> getFleetManagerOutput(
   GetFleetManagerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:containerservice/getFleetManager:getFleetManager',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetFleetManagerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:containerservice/getFleetManager:getFleetManager',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetFleetManagerResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Container Group instance.
@@ -512,11 +517,13 @@ pulumi.Output<GetGroupResult> getGroupOutput(
   GetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:containerservice/getGroup:getGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:containerservice/getGroup:getGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Managed Kubernetes Cluster (AKS).
@@ -656,11 +663,13 @@ pulumi.Output<GetKubernetesClusterResult> getKubernetesClusterOutput(
   GetKubernetesClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:containerservice/getKubernetesCluster:getKubernetesCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKubernetesClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:containerservice/getKubernetesCluster:getKubernetesCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKubernetesClusterResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Kubernetes Node Pool Snapshot.
@@ -796,15 +805,18 @@ Future<GetKubernetesNodePoolSnapshotResult> getKubernetesNodePoolSnapshot(
   return GetKubernetesNodePoolSnapshotResult.fromMap(result);
 }
 
-pulumi.Output<GetKubernetesNodePoolSnapshotResult> getKubernetesNodePoolSnapshotOutput(
+pulumi.Output<GetKubernetesNodePoolSnapshotResult>
+getKubernetesNodePoolSnapshotOutput(
   GetKubernetesNodePoolSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:containerservice/getKubernetesNodePoolSnapshot:getKubernetesNodePoolSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKubernetesNodePoolSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:containerservice/getKubernetesNodePoolSnapshot:getKubernetesNodePoolSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKubernetesNodePoolSnapshotResult.fromMap);
 }
 
 /// Use this data source to retrieve the version of Kubernetes supported by Azure Kubernetes Service.
@@ -956,15 +968,18 @@ Future<GetKubernetesServiceVersionsResult> getKubernetesServiceVersions(
   return GetKubernetesServiceVersionsResult.fromMap(result);
 }
 
-pulumi.Output<GetKubernetesServiceVersionsResult> getKubernetesServiceVersionsOutput(
+pulumi.Output<GetKubernetesServiceVersionsResult>
+getKubernetesServiceVersionsOutput(
   GetKubernetesServiceVersionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:containerservice/getKubernetesServiceVersions:getKubernetesServiceVersions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetKubernetesServiceVersionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:containerservice/getKubernetesServiceVersions:getKubernetesServiceVersions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetKubernetesServiceVersionsResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Container Registry.
@@ -1118,11 +1133,13 @@ pulumi.Output<GetRegistryResult> getRegistryOutput(
   GetRegistryArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:containerservice/getRegistry:getRegistry',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistryResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:containerservice/getRegistry:getRegistry',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistryResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Container Registry Cache Rule.
@@ -1276,11 +1293,13 @@ pulumi.Output<GetRegistryCacheRuleResult> getRegistryCacheRuleOutput(
   GetRegistryCacheRuleArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:containerservice/getRegistryCacheRule:getRegistryCacheRule',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistryCacheRuleResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:containerservice/getRegistryCacheRule:getRegistryCacheRule',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistryCacheRuleResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Container Registry scope map.
@@ -1441,11 +1460,13 @@ pulumi.Output<GetRegistryScopeMapResult> getRegistryScopeMapOutput(
   GetRegistryScopeMapArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:containerservice/getRegistryScopeMap:getRegistryScopeMap',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistryScopeMapResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:containerservice/getRegistryScopeMap:getRegistryScopeMap',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistryScopeMapResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Container Registry token.
@@ -1606,9 +1627,11 @@ pulumi.Output<GetRegistryTokenResult> getRegistryTokenOutput(
   GetRegistryTokenArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:containerservice/getRegistryToken:getRegistryToken',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRegistryTokenResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:containerservice/getRegistryToken:getRegistryToken',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRegistryTokenResult.fromMap);
 }

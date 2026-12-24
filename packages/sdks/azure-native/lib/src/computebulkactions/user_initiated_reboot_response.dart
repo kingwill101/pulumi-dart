@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies Reboot related Scheduled Event related configurations.
-class UserInitiatedRebootResponse {
+class const UserInitiatedRebootResponse({
   /// Specifies Reboot Scheduled Event related configurations.
-  final pulumi.Input<bool?>? automaticallyApprove;
-
-  /// Creates a new [UserInitiatedRebootResponse].
-  /// [automaticallyApprove] Specifies Reboot Scheduled Event related configurations.
-  const UserInitiatedRebootResponse({
-    this.automaticallyApprove,
-  });
-
+  final pulumi.Input<bool?>? automaticallyApprove,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'automaticallyApprove': ?automaticallyApprove,
-    };
+    return <String, dynamic>{'automaticallyApprove': ?automaticallyApprove};
   }
 
-  factory UserInitiatedRebootResponse.fromMap(Map<String, dynamic> map) {
-    return UserInitiatedRebootResponse(
-      automaticallyApprove: (() { final guardedValue = map['automaticallyApprove']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      automaticallyApprove: pulumi.decodeOptionalInput(
+        map['automaticallyApprove'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

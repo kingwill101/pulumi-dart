@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sync_agent_args.dart';
 
 /// An Azure SQL Database sync agent.
@@ -301,20 +302,28 @@ import 'sync_agent_args.dart';
 class SyncAgent extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Expiration time of the sync agent version.
   late final pulumi.Output<String> expiryTime;
+
   /// If the sync agent version is up to date.
   late final pulumi.Output<bool> isUpToDate;
+
   /// Last alive time of the sync agent.
   late final pulumi.Output<String> lastAliveTime;
+
   /// Resource name.
   late final pulumi.Output<String> name;
+
   /// State of the sync agent.
   late final pulumi.Output<String> state;
+
   /// ARM resource id of the sync database in the sync agent.
   late final pulumi.Output<String?> syncDatabaseId;
+
   /// Resource type.
   late final pulumi.Output<String> type;
+
   /// Version of the sync agent.
   late final pulumi.Output<String> version;
 
@@ -327,11 +336,11 @@ class SyncAgent extends pulumi.CustomResource {
     SyncAgentArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:sql:SyncAgent',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:sql:SyncAgent',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     expiryTime = registerOutput<String>('expiryTime');
     isUpToDate = registerOutput<bool>('isUpToDate');
@@ -356,7 +365,7 @@ class SyncAgent extends pulumi.CustomResource {
     expiryTime = registerOutput<String>('expiryTime');
     isUpToDate = registerOutput<bool>('isUpToDate');
     lastAliveTime = registerOutput<String>('lastAliveTime');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     state = registerOutput<String>('state');
     syncDatabaseId = registerOutput<String?>('syncDatabaseId');
     type = registerOutput<String>('type');

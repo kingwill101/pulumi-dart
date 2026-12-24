@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPacketCapture.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_packet_capture_args_doc}
-class GetPacketCaptureArgs {
+class const GetPacketCaptureArgs({
   /// The name of the network watcher.
-  final pulumi.Input<String> networkWatcherName;
+  required final pulumi.Input<String> networkWatcherName,
+
   /// The name of the packet capture session.
-  final pulumi.Input<String> packetCaptureName;
+  required final pulumi.Input<String> packetCaptureName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetPacketCaptureArgs].
-  /// [networkWatcherName] The name of the network watcher.
-  /// [packetCaptureName] The name of the packet capture session.
-  /// [resourceGroupName] The name of the resource group.
-  const GetPacketCaptureArgs({
-    required this.networkWatcherName,
-    required this.packetCaptureName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'networkWatcherName': networkWatcherName,
@@ -32,11 +24,20 @@ class GetPacketCaptureArgs {
     };
   }
 
-  factory GetPacketCaptureArgs.fromMap(Map<String, dynamic> map) {
-    return GetPacketCaptureArgs(
-      networkWatcherName: pulumi.Input.fromValue(map['networkWatcherName'] as String),
-      packetCaptureName: pulumi.Input.fromValue(map['packetCaptureName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      networkWatcherName: pulumi.decodeInput(
+        map['networkWatcherName'],
+        pulumi.decodeString,
+      ),
+      packetCaptureName: pulumi.decodeInput(
+        map['packetCaptureName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

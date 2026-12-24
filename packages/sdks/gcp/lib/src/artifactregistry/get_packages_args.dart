@@ -6,28 +6,19 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPackages.
 /// {@endtemplate}
 /// {@macro pulumi_artifactregistry_get_packages_get_packages_args_doc}
-class GetPackagesArgs {
+class const GetPackagesArgs({
   /// An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are `name` and `annotations`. Further information can be found in the [REST API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.packages/list#query-parameters).
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// The location of the Artifact Registry repository.
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The project ID in which the resource belongs. If it is not provided, the provider project is used.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// The last part of the repository name to fetch from.
-  final pulumi.Input<String> repositoryId;
-
-  /// Creates a new [GetPackagesArgs].
-  /// [filter] An expression for filtering the results of the request. Filter rules are case insensitive. The fields eligible for filtering are `name` and `annotations`. Further information can be found in the [REST API](https://cloud.google.com/artifact-registry/docs/reference/rest/v1/projects.locations.repositories.packages/list#query-parameters).
-  /// [location] The location of the Artifact Registry repository.
-  /// [project] The project ID in which the resource belongs. If it is not provided, the provider project is used.
-  /// [repositoryId] The last part of the repository name to fetch from.
-  const GetPackagesArgs({
-    this.filter,
-    required this.location,
-    this.project,
-    required this.repositoryId,
-  });
-
+  required final pulumi.Input<String> repositoryId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filter': ?filter,
@@ -37,12 +28,15 @@ class GetPackagesArgs {
     };
   }
 
-  factory GetPackagesArgs.fromMap(Map<String, dynamic> map) {
-    return GetPackagesArgs(
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      repositoryId: pulumi.Input.fromValue(map['repositoryId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      repositoryId: pulumi.decodeInput(
+        map['repositoryId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

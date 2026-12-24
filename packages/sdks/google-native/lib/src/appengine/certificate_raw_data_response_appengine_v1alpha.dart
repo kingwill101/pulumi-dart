@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An SSL certificate obtained from a certificate authority.
-class CertificateRawDataResponseAppengineV1alpha {
+class const CertificateRawDataResponseAppengineV1alpha({
   /// Unencrypted PEM encoded RSA private key. This field is set once on certificate creation and then encrypted. The key size must be 2048 bits or fewer. Must include the header and footer. Example: -----BEGIN RSA PRIVATE KEY----- -----END RSA PRIVATE KEY----- @InputOnly
-  final pulumi.Input<String> privateKey;
+  required final pulumi.Input<String> privateKey,
+
   /// PEM encoded x.509 public key certificate. This field is set once on certificate creation. Must include the header and footer. Example: -----BEGIN CERTIFICATE----- -----END CERTIFICATE-----
-  final pulumi.Input<String> publicCertificate;
-
-  /// Creates a new [CertificateRawDataResponseAppengineV1alpha].
-  /// [privateKey] Unencrypted PEM encoded RSA private key. This field is set once on certificate creation and then encrypted. The key size must be 2048 bits or fewer. Must include the header and footer. Example: -----BEGIN RSA PRIVATE KEY----- -----END RSA PRIVATE KEY----- @InputOnly
-  /// [publicCertificate] PEM encoded x.509 public key certificate. This field is set once on certificate creation. Must include the header and footer. Example: -----BEGIN CERTIFICATE----- -----END CERTIFICATE-----
-  const CertificateRawDataResponseAppengineV1alpha({
-    required this.privateKey,
-    required this.publicCertificate,
-  });
-
+  required final pulumi.Input<String> publicCertificate,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'privateKey': privateKey,
@@ -24,10 +17,13 @@ class CertificateRawDataResponseAppengineV1alpha {
     };
   }
 
-  factory CertificateRawDataResponseAppengineV1alpha.fromMap(Map<String, dynamic> map) {
-    return CertificateRawDataResponseAppengineV1alpha(
-      privateKey: pulumi.Input.fromValue(map['privateKey'] as String),
-      publicCertificate: pulumi.Input.fromValue(map['publicCertificate'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      privateKey: pulumi.decodeInput(map['privateKey'], pulumi.decodeString),
+      publicCertificate: pulumi.decodeInput(
+        map['publicCertificate'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TrafficPolicyPolicyStatementConditionBooleanExpressionEvaluateIsInAddressList {
+class const TrafficPolicyPolicyStatementConditionBooleanExpressionEvaluateIsInAddressList({
   /// List containing exactly one address list ARN to check membership against.
-  final pulumi.Input<List<String>> addressLists;
+  required final pulumi.Input<List<String>> addressLists,
+
   /// Email attribute to check against the address list.
-  final pulumi.Input<String> attribute;
-
-  /// Creates a new [TrafficPolicyPolicyStatementConditionBooleanExpressionEvaluateIsInAddressList].
-  /// [addressLists] List containing exactly one address list ARN to check membership against.
-  /// [attribute] Email attribute to check against the address list.
-  const TrafficPolicyPolicyStatementConditionBooleanExpressionEvaluateIsInAddressList({
-    required this.addressLists,
-    required this.attribute,
-  });
-
+  required final pulumi.Input<String> attribute,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressLists': addressLists,
@@ -23,10 +16,13 @@ class TrafficPolicyPolicyStatementConditionBooleanExpressionEvaluateIsInAddressL
     };
   }
 
-  factory TrafficPolicyPolicyStatementConditionBooleanExpressionEvaluateIsInAddressList.fromMap(Map<String, dynamic> map) {
-    return TrafficPolicyPolicyStatementConditionBooleanExpressionEvaluateIsInAddressList(
-      addressLists: pulumi.Input.fromValue((map['addressLists'] as List).cast<String>()),
-      attribute: pulumi.Input.fromValue(map['attribute'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressLists: pulumi.decodeInput(
+        map['addressLists'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      attribute: pulumi.decodeInput(map['attribute'], pulumi.decodeString),
     );
   }
 }

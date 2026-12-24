@@ -3,32 +3,22 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// MonitorLog configurations
-class MonitorLogResponse {
+class const MonitorLogResponse({
   /// Resource ID of MonitorLog
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// Primary Key value for Monitor
-  final pulumi.Input<String?>? primaryKey;
+  final pulumi.Input<String?>? primaryKey,
+
   /// Secondary Key value for Monitor
-  final pulumi.Input<String?>? secondaryKey;
+  final pulumi.Input<String?>? secondaryKey,
+
   /// Subscription Id
-  final pulumi.Input<String?>? subscriptionId;
+  final pulumi.Input<String?>? subscriptionId,
+
   /// MonitorLog workspace
-  final pulumi.Input<String?>? workspace;
-
-  /// Creates a new [MonitorLogResponse].
-  /// [id] Resource ID of MonitorLog
-  /// [primaryKey] Primary Key value for Monitor
-  /// [secondaryKey] Secondary Key value for Monitor
-  /// [subscriptionId] Subscription Id
-  /// [workspace] MonitorLog workspace
-  const MonitorLogResponse({
-    this.id,
-    this.primaryKey,
-    this.secondaryKey,
-    this.subscriptionId,
-    this.workspace,
-  });
-
+  final pulumi.Input<String?>? workspace,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': ?id,
@@ -39,13 +29,25 @@ class MonitorLogResponse {
     };
   }
 
-  factory MonitorLogResponse.fromMap(Map<String, dynamic> map) {
-    return MonitorLogResponse(
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryKey: (() { final guardedValue = map['primaryKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      secondaryKey: (() { final guardedValue = map['secondaryKey']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      workspace: (() { final guardedValue = map['workspace']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      primaryKey: pulumi.decodeOptionalInput(
+        map['primaryKey'],
+        pulumi.decodeString,
+      ),
+      secondaryKey: pulumi.decodeOptionalInput(
+        map['secondaryKey'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
+      workspace: pulumi.decodeOptionalInput(
+        map['workspace'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

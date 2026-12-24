@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// State of the private endpoint connection.
-class PrivateLinkServiceConnectionStatePropertyResponse {
+class const PrivateLinkServiceConnectionStatePropertyResponse({
   /// The actions required for private link service connection.
-  final pulumi.Input<String> actionsRequired;
+  required final pulumi.Input<String> actionsRequired,
+
   /// The private link service connection description.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// The private link service connection status.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [PrivateLinkServiceConnectionStatePropertyResponse].
-  /// [actionsRequired] The actions required for private link service connection.
-  /// [description] The private link service connection description.
-  /// [status] The private link service connection status.
-  const PrivateLinkServiceConnectionStatePropertyResponse({
-    required this.actionsRequired,
-    required this.description,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionsRequired': actionsRequired,
@@ -29,11 +21,14 @@ class PrivateLinkServiceConnectionStatePropertyResponse {
     };
   }
 
-  factory PrivateLinkServiceConnectionStatePropertyResponse.fromMap(Map<String, dynamic> map) {
-    return PrivateLinkServiceConnectionStatePropertyResponse(
-      actionsRequired: pulumi.Input.fromValue(map['actionsRequired'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionsRequired: pulumi.decodeInput(
+        map['actionsRequired'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'origin_cloud_region_args.dart';
 import 'origin_cloud_region_state.dart';
 
@@ -138,13 +139,17 @@ import 'origin_cloud_region_state.dart';
 class OriginCloudRegion extends pulumi.CustomResource {
   /// Time this mapping was last modified.
   late final pulumi.Output<String> modifiedOn;
+
   /// Origin IP address (IPv4 or IPv6). For the single PUT endpoint (`PUT /origin/cloud_regions/{origin_ip}`), this field must match the path parameter or the request will be rejected with a 400 error. For the batch PUT endpoint, this field identifies which mapping to upsert.
   late final pulumi.Output<String> originIp;
+
   /// Cloud vendor region identifier. Must be a valid region for the specified vendor as returned by the supportedRegions endpoint.
   late final pulumi.Output<String> region;
+
   /// Cloud vendor hosting the origin. Must be one of the supported vendors.
   /// Available values: "aws", "azure", "gcp", "oci".
   late final pulumi.Output<String> vendor;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -157,11 +162,11 @@ class OriginCloudRegion extends pulumi.CustomResource {
     OriginCloudRegionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/originCloudRegion:OriginCloudRegion',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/originCloudRegion:OriginCloudRegion',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     modifiedOn = registerOutput<String>('modifiedOn');
     originIp = registerOutput<String>('originIp');
     region = registerOutput<String>('region');
@@ -188,11 +193,11 @@ class OriginCloudRegion extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/originCloudRegion:OriginCloudRegion',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/originCloudRegion:OriginCloudRegion',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     modifiedOn = registerOutput<String>('modifiedOn');
     originIp = registerOutput<String>('originIp');
     region = registerOutput<String>('region');

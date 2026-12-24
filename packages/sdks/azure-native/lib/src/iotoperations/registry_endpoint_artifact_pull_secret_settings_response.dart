@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// RegistryEndpoint Artifact Pull Secret authentication properties
-class RegistryEndpointArtifactPullSecretSettingsResponse {
+class const RegistryEndpointArtifactPullSecretSettingsResponse({
   /// The name of the kubernetes secret that contains the artifact pull secret.
-  final pulumi.Input<String> secretRef;
-
-  /// Creates a new [RegistryEndpointArtifactPullSecretSettingsResponse].
-  /// [secretRef] The name of the kubernetes secret that contains the artifact pull secret.
-  const RegistryEndpointArtifactPullSecretSettingsResponse({
-    required this.secretRef,
-  });
-
+  required final pulumi.Input<String> secretRef,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secretRef': secretRef,
-    };
+    return <String, dynamic>{'secretRef': secretRef};
   }
 
-  factory RegistryEndpointArtifactPullSecretSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return RegistryEndpointArtifactPullSecretSettingsResponse(
-      secretRef: pulumi.Input.fromValue(map['secretRef'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secretRef: pulumi.decodeInput(map['secretRef'], pulumi.decodeString),
     );
   }
 }

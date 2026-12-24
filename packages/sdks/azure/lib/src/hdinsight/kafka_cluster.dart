@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'kafka_cluster_args.dart';
 import 'kafka_cluster_component_version.dart';
 import 'kafka_cluster_compute_isolation.dart';
@@ -548,54 +549,79 @@ import 'kafka_cluster_storage_account_gen2.dart';
 class KafkaCluster extends pulumi.CustomResource {
   /// Specifies the Version of HDInsights which should be used for this Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String> clusterVersion;
+
   /// A `componentVersion` block as defined below.
   late final pulumi.Output<KafkaClusterComponentVersion> componentVersion;
+
   /// A `computeIsolation` block as defined below.
   late final pulumi.Output<KafkaClusterComputeIsolation?> computeIsolation;
+
   /// One or more `diskEncryption` block as defined below.
   ///
   /// &gt; **Note:** Starting on June 30, 2020, Azure HDInsight will enforce TLS 1.2 or later versions for all HTTPS connections. For more information, see [Azure HDInsight TLS 1.2 Enforcement](https://azure.microsoft.com/en-us/updates/azure-hdinsight-tls-12-enforcement/).
   late final pulumi.Output<List<KafkaClusterDiskEncryption>?> diskEncryptions;
+
   /// Whether encryption in transit is enabled for this HDInsight Kafka Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<bool?> encryptionInTransitEnabled;
+
   /// An `extension` block as defined below.
   late final pulumi.Output<KafkaClusterExtension?> extension;
+
   /// A `gateway` block as defined below.
   late final pulumi.Output<KafkaClusterGateway> gateway;
+
   /// The HTTPS Connectivity Endpoint for this HDInsight Kafka Cluster.
   late final pulumi.Output<String> httpsEndpoint;
+
   /// The Kafka Rest Proxy Endpoint for this HDInsight Kafka Cluster.
   late final pulumi.Output<String> kafkaRestProxyEndpoint;
+
   /// Specifies the Azure Region which this HDInsight Kafka Cluster should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// A `metastores` block as defined below.
   late final pulumi.Output<KafkaClusterMetastores?> metastores;
+
   /// A `monitor` block as defined below.
   late final pulumi.Output<KafkaClusterMonitor?> monitor;
+
   /// Specifies the name for this HDInsight Kafka Cluster. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// A `network` block as defined below.
   late final pulumi.Output<KafkaClusterNetwork?> network;
+
   /// A `privateLinkConfiguration` block as defined below.
-  late final pulumi.Output<KafkaClusterPrivateLinkConfiguration?> privateLinkConfiguration;
+  late final pulumi.Output<KafkaClusterPrivateLinkConfiguration?>
+  privateLinkConfiguration;
+
   /// Specifies the name of the Resource Group in which this HDInsight Kafka Cluster should exist. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `restProxy` block as defined below.
   late final pulumi.Output<KafkaClusterRestProxy?> restProxy;
+
   /// A `roles` block as defined below.
   late final pulumi.Output<KafkaClusterRoles> roles;
+
   /// A `securityProfile` block as defined below. Changing this forces a new resource to be created.
   late final pulumi.Output<KafkaClusterSecurityProfile?> securityProfile;
+
   /// The SSH Connectivity Endpoint for this HDInsight Kafka Cluster.
   late final pulumi.Output<String> sshEndpoint;
+
   /// A `storageAccountGen2` block as defined below.
   late final pulumi.Output<KafkaClusterStorageAccountGen2?> storageAccountGen2;
+
   /// One or more `storageAccount` block as defined below.
   late final pulumi.Output<List<KafkaClusterStorageAccount>?> storageAccounts;
+
   /// A map of Tags which should be assigned to this HDInsight Kafka Cluster.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Specifies the Tier which should be used for this HDInsight Kafka Cluster. Possible values are `Standard` or `Premium`. Changing this forces a new resource to be created.
   late final pulumi.Output<String> tier;
+
   /// The minimal supported TLS version. Possible values are `1.0`, `1.1` or `1.2`. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> tlsMinVersion;
 
@@ -608,34 +634,113 @@ class KafkaCluster extends pulumi.CustomResource {
     KafkaClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:hdinsight/kafkaCluster:KafkaCluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:hdinsight/kafkaCluster:KafkaCluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     clusterVersion = registerOutput<String>('clusterVersion');
-    componentVersion = registerOutput<KafkaClusterComponentVersion>('componentVersion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterComponentVersion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    computeIsolation = registerOutput<KafkaClusterComputeIsolation?>('computeIsolation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterComputeIsolation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    diskEncryptions = registerOutput<List<KafkaClusterDiskEncryption>?>('diskEncryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KafkaClusterDiskEncryption>(guardedValue, (value) => KafkaClusterDiskEncryption.fromMap((value as Map).cast<String, dynamic>())); });
-    encryptionInTransitEnabled = registerOutput<bool?>('encryptionInTransitEnabled');
-    extension = registerOutput<KafkaClusterExtension?>('extension', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterExtension.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gateway = registerOutput<KafkaClusterGateway>('gateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterGateway.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    componentVersion = registerOutput<KafkaClusterComponentVersion>(
+      'componentVersion',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KafkaClusterComponentVersion.fromMap,
+      ),
+    );
+    computeIsolation = registerOutput<KafkaClusterComputeIsolation?>(
+      'computeIsolation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KafkaClusterComputeIsolation.fromMap,
+      ),
+    );
+    diskEncryptions = registerOutput<List<KafkaClusterDiskEncryption>?>(
+      'diskEncryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KafkaClusterDiskEncryption.fromMap),
+      ),
+    );
+    encryptionInTransitEnabled = registerOutput<bool?>(
+      'encryptionInTransitEnabled',
+    );
+    extension = registerOutput<KafkaClusterExtension?>(
+      'extension',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterExtension.fromMap),
+    );
+    gateway = registerOutput<KafkaClusterGateway>(
+      'gateway',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterGateway.fromMap),
+    );
     httpsEndpoint = registerOutput<String>('httpsEndpoint');
     kafkaRestProxyEndpoint = registerOutput<String>('kafkaRestProxyEndpoint');
     location = registerOutput<String>('location');
-    metastores = registerOutput<KafkaClusterMetastores?>('metastores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterMetastores.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    monitor = registerOutput<KafkaClusterMonitor?>('monitor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterMonitor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metastores = registerOutput<KafkaClusterMetastores?>(
+      'metastores',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterMetastores.fromMap),
+    );
+    monitor = registerOutput<KafkaClusterMonitor?>(
+      'monitor',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterMonitor.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    network = registerOutput<KafkaClusterNetwork?>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkConfiguration = registerOutput<KafkaClusterPrivateLinkConfiguration?>('privateLinkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterPrivateLinkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    network = registerOutput<KafkaClusterNetwork?>(
+      'network',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterNetwork.fromMap),
+    );
+    privateLinkConfiguration =
+        registerOutput<KafkaClusterPrivateLinkConfiguration?>(
+          'privateLinkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KafkaClusterPrivateLinkConfiguration.fromMap,
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    restProxy = registerOutput<KafkaClusterRestProxy?>('restProxy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterRestProxy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    roles = registerOutput<KafkaClusterRoles>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterRoles.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityProfile = registerOutput<KafkaClusterSecurityProfile?>('securityProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterSecurityProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restProxy = registerOutput<KafkaClusterRestProxy?>(
+      'restProxy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterRestProxy.fromMap),
+    );
+    roles = registerOutput<KafkaClusterRoles>(
+      'roles',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterRoles.fromMap),
+    );
+    securityProfile = registerOutput<KafkaClusterSecurityProfile?>(
+      'securityProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterSecurityProfile.fromMap),
+    );
     sshEndpoint = registerOutput<String>('sshEndpoint');
-    storageAccountGen2 = registerOutput<KafkaClusterStorageAccountGen2?>('storageAccountGen2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterStorageAccountGen2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccounts = registerOutput<List<KafkaClusterStorageAccount>?>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KafkaClusterStorageAccount>(guardedValue, (value) => KafkaClusterStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageAccountGen2 = registerOutput<KafkaClusterStorageAccountGen2?>(
+      'storageAccountGen2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KafkaClusterStorageAccountGen2.fromMap,
+      ),
+    );
+    storageAccounts = registerOutput<List<KafkaClusterStorageAccount>?>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KafkaClusterStorageAccount.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String>('tier');
     tlsMinVersion = registerOutput<String?>('tlsMinVersion');
   }
@@ -659,34 +764,113 @@ class KafkaCluster extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:hdinsight/kafkaCluster:KafkaCluster',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:hdinsight/kafkaCluster:KafkaCluster',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     clusterVersion = registerOutput<String>('clusterVersion');
-    componentVersion = registerOutput<KafkaClusterComponentVersion>('componentVersion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterComponentVersion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    computeIsolation = registerOutput<KafkaClusterComputeIsolation?>('computeIsolation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterComputeIsolation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    diskEncryptions = registerOutput<List<KafkaClusterDiskEncryption>?>('diskEncryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KafkaClusterDiskEncryption>(guardedValue, (value) => KafkaClusterDiskEncryption.fromMap((value as Map).cast<String, dynamic>())); });
-    encryptionInTransitEnabled = registerOutput<bool?>('encryptionInTransitEnabled');
-    extension = registerOutput<KafkaClusterExtension?>('extension', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterExtension.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gateway = registerOutput<KafkaClusterGateway>('gateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterGateway.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    componentVersion = registerOutput<KafkaClusterComponentVersion>(
+      'componentVersion',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KafkaClusterComponentVersion.fromMap,
+      ),
+    );
+    computeIsolation = registerOutput<KafkaClusterComputeIsolation?>(
+      'computeIsolation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KafkaClusterComputeIsolation.fromMap,
+      ),
+    );
+    diskEncryptions = registerOutput<List<KafkaClusterDiskEncryption>?>(
+      'diskEncryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KafkaClusterDiskEncryption.fromMap),
+      ),
+    );
+    encryptionInTransitEnabled = registerOutput<bool?>(
+      'encryptionInTransitEnabled',
+    );
+    extension = registerOutput<KafkaClusterExtension?>(
+      'extension',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterExtension.fromMap),
+    );
+    gateway = registerOutput<KafkaClusterGateway>(
+      'gateway',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterGateway.fromMap),
+    );
     httpsEndpoint = registerOutput<String>('httpsEndpoint');
     kafkaRestProxyEndpoint = registerOutput<String>('kafkaRestProxyEndpoint');
     location = registerOutput<String>('location');
-    metastores = registerOutput<KafkaClusterMetastores?>('metastores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterMetastores.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    monitor = registerOutput<KafkaClusterMonitor?>('monitor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterMonitor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metastores = registerOutput<KafkaClusterMetastores?>(
+      'metastores',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterMetastores.fromMap),
+    );
+    monitor = registerOutput<KafkaClusterMonitor?>(
+      'monitor',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterMonitor.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    network = registerOutput<KafkaClusterNetwork?>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkConfiguration = registerOutput<KafkaClusterPrivateLinkConfiguration?>('privateLinkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterPrivateLinkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    network = registerOutput<KafkaClusterNetwork?>(
+      'network',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterNetwork.fromMap),
+    );
+    privateLinkConfiguration =
+        registerOutput<KafkaClusterPrivateLinkConfiguration?>(
+          'privateLinkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KafkaClusterPrivateLinkConfiguration.fromMap,
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    restProxy = registerOutput<KafkaClusterRestProxy?>('restProxy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterRestProxy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    roles = registerOutput<KafkaClusterRoles>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterRoles.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityProfile = registerOutput<KafkaClusterSecurityProfile?>('securityProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterSecurityProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restProxy = registerOutput<KafkaClusterRestProxy?>(
+      'restProxy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterRestProxy.fromMap),
+    );
+    roles = registerOutput<KafkaClusterRoles>(
+      'roles',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterRoles.fromMap),
+    );
+    securityProfile = registerOutput<KafkaClusterSecurityProfile?>(
+      'securityProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterSecurityProfile.fromMap),
+    );
     sshEndpoint = registerOutput<String>('sshEndpoint');
-    storageAccountGen2 = registerOutput<KafkaClusterStorageAccountGen2?>('storageAccountGen2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterStorageAccountGen2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccounts = registerOutput<List<KafkaClusterStorageAccount>?>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KafkaClusterStorageAccount>(guardedValue, (value) => KafkaClusterStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageAccountGen2 = registerOutput<KafkaClusterStorageAccountGen2?>(
+      'storageAccountGen2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KafkaClusterStorageAccountGen2.fromMap,
+      ),
+    );
+    storageAccounts = registerOutput<List<KafkaClusterStorageAccount>?>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KafkaClusterStorageAccount.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String>('tier');
     tlsMinVersion = registerOutput<String?>('tlsMinVersion');
   }
@@ -701,28 +885,107 @@ class KafkaCluster extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     clusterVersion = registerOutput<String>('clusterVersion');
-    componentVersion = registerOutput<KafkaClusterComponentVersion>('componentVersion', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterComponentVersion.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    computeIsolation = registerOutput<KafkaClusterComputeIsolation?>('computeIsolation', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterComputeIsolation.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    diskEncryptions = registerOutput<List<KafkaClusterDiskEncryption>?>('diskEncryptions', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KafkaClusterDiskEncryption>(guardedValue, (value) => KafkaClusterDiskEncryption.fromMap((value as Map).cast<String, dynamic>())); });
-    encryptionInTransitEnabled = registerOutput<bool?>('encryptionInTransitEnabled');
-    extension = registerOutput<KafkaClusterExtension?>('extension', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterExtension.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    gateway = registerOutput<KafkaClusterGateway>('gateway', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterGateway.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    componentVersion = registerOutput<KafkaClusterComponentVersion>(
+      'componentVersion',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KafkaClusterComponentVersion.fromMap,
+      ),
+    );
+    computeIsolation = registerOutput<KafkaClusterComputeIsolation?>(
+      'computeIsolation',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KafkaClusterComputeIsolation.fromMap,
+      ),
+    );
+    diskEncryptions = registerOutput<List<KafkaClusterDiskEncryption>?>(
+      'diskEncryptions',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KafkaClusterDiskEncryption.fromMap),
+      ),
+    );
+    encryptionInTransitEnabled = registerOutput<bool?>(
+      'encryptionInTransitEnabled',
+    );
+    extension = registerOutput<KafkaClusterExtension?>(
+      'extension',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterExtension.fromMap),
+    );
+    gateway = registerOutput<KafkaClusterGateway>(
+      'gateway',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterGateway.fromMap),
+    );
     httpsEndpoint = registerOutput<String>('httpsEndpoint');
     kafkaRestProxyEndpoint = registerOutput<String>('kafkaRestProxyEndpoint');
     location = registerOutput<String>('location');
-    metastores = registerOutput<KafkaClusterMetastores?>('metastores', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterMetastores.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    monitor = registerOutput<KafkaClusterMonitor?>('monitor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterMonitor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    network = registerOutput<KafkaClusterNetwork?>('network', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterNetwork.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    privateLinkConfiguration = registerOutput<KafkaClusterPrivateLinkConfiguration?>('privateLinkConfiguration', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterPrivateLinkConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metastores = registerOutput<KafkaClusterMetastores?>(
+      'metastores',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterMetastores.fromMap),
+    );
+    monitor = registerOutput<KafkaClusterMonitor?>(
+      'monitor',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterMonitor.fromMap),
+    );
+    name = registerOutput<String>('name');
+    network = registerOutput<KafkaClusterNetwork?>(
+      'network',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterNetwork.fromMap),
+    );
+    privateLinkConfiguration =
+        registerOutput<KafkaClusterPrivateLinkConfiguration?>(
+          'privateLinkConfiguration',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            KafkaClusterPrivateLinkConfiguration.fromMap,
+          ),
+        );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    restProxy = registerOutput<KafkaClusterRestProxy?>('restProxy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterRestProxy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    roles = registerOutput<KafkaClusterRoles>('roles', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterRoles.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    securityProfile = registerOutput<KafkaClusterSecurityProfile?>('securityProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterSecurityProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    restProxy = registerOutput<KafkaClusterRestProxy?>(
+      'restProxy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterRestProxy.fromMap),
+    );
+    roles = registerOutput<KafkaClusterRoles>(
+      'roles',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterRoles.fromMap),
+    );
+    securityProfile = registerOutput<KafkaClusterSecurityProfile?>(
+      'securityProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KafkaClusterSecurityProfile.fromMap),
+    );
     sshEndpoint = registerOutput<String>('sshEndpoint');
-    storageAccountGen2 = registerOutput<KafkaClusterStorageAccountGen2?>('storageAccountGen2', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KafkaClusterStorageAccountGen2.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    storageAccounts = registerOutput<List<KafkaClusterStorageAccount>?>('storageAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<KafkaClusterStorageAccount>(guardedValue, (value) => KafkaClusterStorageAccount.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    storageAccountGen2 = registerOutput<KafkaClusterStorageAccountGen2?>(
+      'storageAccountGen2',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        KafkaClusterStorageAccountGen2.fromMap,
+      ),
+    );
+    storageAccounts = registerOutput<List<KafkaClusterStorageAccount>?>(
+      'storageAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, KafkaClusterStorageAccount.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String>('tier');
     tlsMinVersion = registerOutput<String?>('tlsMinVersion');
   }

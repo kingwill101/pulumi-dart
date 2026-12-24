@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegistryDataContainer.
 /// {@endtemplate}
 /// {@macro pulumi_machinelearningservices_get_registry_data_container_args_doc}
-class GetRegistryDataContainerArgs {
+class const GetRegistryDataContainerArgs({
   /// Container name.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Name of Azure Machine Learning registry. This is case-insensitive
-  final pulumi.Input<String> registryName;
+  required final pulumi.Input<String> registryName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetRegistryDataContainerArgs].
-  /// [name] Container name.
-  /// [registryName] Name of Azure Machine Learning registry. This is case-insensitive
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetRegistryDataContainerArgs({
-    required this.name,
-    required this.registryName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -32,11 +24,17 @@ class GetRegistryDataContainerArgs {
     };
   }
 
-  factory GetRegistryDataContainerArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegistryDataContainerArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      registryName: pulumi.Input.fromValue(map['registryName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      registryName: pulumi.decodeInput(
+        map['registryName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

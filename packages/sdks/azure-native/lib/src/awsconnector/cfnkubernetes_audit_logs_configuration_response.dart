@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of CFNKubernetesAuditLogsConfiguration
-class CFNKubernetesAuditLogsConfigurationResponse {
+class const CFNKubernetesAuditLogsConfigurationResponse({
   /// Property enable
-  final pulumi.Input<bool?>? enable;
-
-  /// Creates a new [CFNKubernetesAuditLogsConfigurationResponse].
-  /// [enable] Property enable
-  const CFNKubernetesAuditLogsConfigurationResponse({
-    this.enable,
-  });
-
+  final pulumi.Input<bool?>? enable,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enable': ?enable,
-    };
+    return <String, dynamic>{'enable': ?enable};
   }
 
-  factory CFNKubernetesAuditLogsConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return CFNKubernetesAuditLogsConfigurationResponse(
-      enable: (() { final guardedValue = map['enable']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enable: pulumi.decodeOptionalInput(map['enable'], pulumi.decodeBool),
     );
   }
 }

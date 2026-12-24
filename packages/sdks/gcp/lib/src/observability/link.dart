@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'link_args.dart';
 import 'link_state.dart';
 
@@ -28,10 +29,13 @@ import 'link_state.dart';
 class Link extends pulumi.CustomResource {
   /// The bucket of the link.
   late final pulumi.Output<String> bucket;
+
   /// Output only. Create timestamp.
   late final pulumi.Output<String> createTime;
+
   /// The dataset of the link.
   late final pulumi.Output<String> dataset;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -39,16 +43,22 @@ class Link extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of the link.
   late final pulumi.Output<String?> description;
+
   /// User friendly display name.
   late final pulumi.Output<String?> displayName;
+
   /// The client-assigned identifier for the link.
   late final pulumi.Output<String> linkId;
+
   /// The location of the link.
   late final pulumi.Output<String> location;
+
   /// Identifier. Name of the link. The format is: projects/[PROJECT_ID]/locations/[LOCATION]/buckets/[BUCKET_ID]/datasets/[DATASET_ID]/links/[LINK_ID]
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
@@ -57,16 +67,13 @@ class Link extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Link]. {@macro pulumi_observability_link_link_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Link(
-    String name, {
-    LinkArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:observability/link:Link',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+  Link(String name, {LinkArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:observability/link:Link',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
     bucket = registerOutput<String>('bucket');
     createTime = registerOutput<String>('createTime');
     dataset = registerOutput<String>('dataset');
@@ -98,11 +105,11 @@ class Link extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:observability/link:Link',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:observability/link:Link',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     bucket = registerOutput<String>('bucket');
     createTime = registerOutput<String>('createTime');
     dataset = registerOutput<String>('dataset');
@@ -132,7 +139,7 @@ class Link extends pulumi.CustomResource {
     displayName = registerOutput<String?>('displayName');
     linkId = registerOutput<String>('linkId');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
   }
 }

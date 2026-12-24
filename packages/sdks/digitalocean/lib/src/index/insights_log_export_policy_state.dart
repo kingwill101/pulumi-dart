@@ -3,48 +3,35 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering InsightsLogExportPolicy resources.
-class InsightsLogExportPolicyState {
+class const InsightsLogExportPolicyState({
   /// The time the policy was created.
-  final pulumi.Input<String?>? createdAt;
+  final pulumi.Input<String?>? createdAt,
+
   /// The UUID of the log export destination that receives the logs.
-  final pulumi.Input<String?>? destinationUuid;
+  final pulumi.Input<String?>? destinationUuid,
+
   /// Whether logs are exported by this policy. Defaults to `true`.
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// The policy's display name. Must be unique within the team.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The region whose logs are exported. Changing this forces a new resource.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Resource URNs whose logs are exported (for example
   /// `do:droplet:12345`). Empty selects all logs of the team in the region. At most 100 URNs.
   ///
   /// &gt; On update, `resourceUrns` always replaces the stored list. Clearing it selects
   /// all logs in the region.
-  final pulumi.Input<List<String>?>? resourceUrns;
+  final pulumi.Input<List<String>?>? resourceUrns,
+
   /// The time the policy was last updated.
-  final pulumi.Input<String?>? updatedAt;
+  final pulumi.Input<String?>? updatedAt,
+
   /// The UUID of the policy.
-  final pulumi.Input<String?>? uuid;
-
-  /// Creates a new [InsightsLogExportPolicyState].
-  /// [createdAt] The time the policy was created.
-  /// [destinationUuid] The UUID of the log export destination that receives the logs.
-  /// [enabled] Whether logs are exported by this policy. Defaults to `true`.
-  /// [name] The policy's display name. Must be unique within the team.
-  /// [region] The region whose logs are exported. Changing this forces a new resource.
-  /// [resourceUrns] Resource URNs whose logs are exported (for example
-  /// [updatedAt] The time the policy was last updated.
-  /// [uuid] The UUID of the policy.
-  const InsightsLogExportPolicyState({
-    this.createdAt,
-    this.destinationUuid,
-    this.enabled,
-    this.name,
-    this.region,
-    this.resourceUrns,
-    this.updatedAt,
-    this.uuid,
-  });
-
+  final pulumi.Input<String?>? uuid,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': ?createdAt,
@@ -58,16 +45,28 @@ class InsightsLogExportPolicyState {
     };
   }
 
-  factory InsightsLogExportPolicyState.fromMap(Map<String, dynamic> map) {
-    return InsightsLogExportPolicyState(
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      destinationUuid: (() { final guardedValue = map['destinationUuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceUrns: (() { final guardedValue = map['resourceUrns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      updatedAt: (() { final guardedValue = map['updatedAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      uuid: (() { final guardedValue = map['uuid']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeOptionalInput(
+        map['createdAt'],
+        pulumi.decodeString,
+      ),
+      destinationUuid: pulumi.decodeOptionalInput(
+        map['destinationUuid'],
+        pulumi.decodeString,
+      ),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      resourceUrns: pulumi.decodeOptionalInput(
+        map['resourceUrns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      updatedAt: pulumi.decodeOptionalInput(
+        map['updatedAt'],
+        pulumi.decodeString,
+      ),
+      uuid: pulumi.decodeOptionalInput(map['uuid'], pulumi.decodeString),
     );
   }
 }

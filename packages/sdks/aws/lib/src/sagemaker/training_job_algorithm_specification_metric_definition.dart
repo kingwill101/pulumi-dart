@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class TrainingJobAlgorithmSpecificationMetricDefinition {
+class const TrainingJobAlgorithmSpecificationMetricDefinition({
   /// Name of the metric.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Regular expression that searches the output of the training job and captures the value of the metric.
-  final pulumi.Input<String> regex;
-
-  /// Creates a new [TrainingJobAlgorithmSpecificationMetricDefinition].
-  /// [name] Name of the metric.
-  /// [regex] Regular expression that searches the output of the training job and captures the value of the metric.
-  const TrainingJobAlgorithmSpecificationMetricDefinition({
-    required this.name,
-    required this.regex,
-  });
-
+  required final pulumi.Input<String> regex,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-      'regex': regex,
-    };
+    return <String, dynamic>{'name': name, 'regex': regex};
   }
 
-  factory TrainingJobAlgorithmSpecificationMetricDefinition.fromMap(Map<String, dynamic> map) {
-    return TrainingJobAlgorithmSpecificationMetricDefinition(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      regex: pulumi.Input.fromValue(map['regex'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      regex: pulumi.decodeInput(map['regex'], pulumi.decodeString),
     );
   }
 }

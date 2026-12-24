@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Contains encryption settings for a data disk image.
-class DataDiskImageEncryption {
+class const DataDiskImageEncryption({
   /// A relative URI containing the resource ID of the disk encryption set.
-  final pulumi.Input<String?>? diskEncryptionSetId;
+  final pulumi.Input<String?>? diskEncryptionSetId,
+
   /// This property specifies the logical unit number of the data disk. This value is used to identify data disks within the Virtual Machine and therefore must be unique for each data disk attached to the Virtual Machine.
-  final pulumi.Input<int> lun;
-
-  /// Creates a new [DataDiskImageEncryption].
-  /// [diskEncryptionSetId] A relative URI containing the resource ID of the disk encryption set.
-  /// [lun] This property specifies the logical unit number of the data disk. This value is used to identify data disks within the Virtual Machine and therefore must be unique for each data disk attached to the Virtual Machine.
-  const DataDiskImageEncryption({
-    this.diskEncryptionSetId,
-    required this.lun,
-  });
-
+  required final pulumi.Input<int> lun,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'diskEncryptionSetId': ?diskEncryptionSetId,
@@ -24,10 +17,13 @@ class DataDiskImageEncryption {
     };
   }
 
-  factory DataDiskImageEncryption.fromMap(Map<String, dynamic> map) {
-    return DataDiskImageEncryption(
-      diskEncryptionSetId: (() { final guardedValue = map['diskEncryptionSetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lun: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['lun'])),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      diskEncryptionSetId: pulumi.decodeOptionalInput(
+        map['diskEncryptionSetId'],
+        pulumi.decodeString,
+      ),
+      lun: pulumi.decodeInput(map['lun'], pulumi.decodeInt),
     );
   }
 }

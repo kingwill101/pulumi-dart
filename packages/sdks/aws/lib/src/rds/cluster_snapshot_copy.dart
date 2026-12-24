@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_snapshot_copy_args.dart';
 import 'cluster_snapshot_copy_state.dart';
 import 'cluster_snapshot_copy_timeouts.dart';
@@ -236,43 +237,61 @@ import 'cluster_snapshot_copy_timeouts.dart';
 class ClusterSnapshotCopy extends pulumi.CustomResource {
   /// Allocated storage size in gigabytes (GB).
   late final pulumi.Output<int> allocatedStorage;
+
   /// Whether to copy existing tags. Defaults to `false`.
   late final pulumi.Output<bool?> copyTags;
+
   /// ARN for the DB cluster snapshot.
   late final pulumi.Output<String> dbClusterSnapshotArn;
+
   /// Destination region to place the snapshot copy.
   late final pulumi.Output<String?> destinationRegion;
+
   /// Name of the database engine.
   late final pulumi.Output<String> engine;
+
   /// Version of the database engine.
   late final pulumi.Output<String> engineVersion;
+
   /// KMS key ID.
   late final pulumi.Output<String?> kmsKeyId;
+
   /// License model information for the restored DB instance.
   late final pulumi.Output<String> licenseModel;
+
   /// URL that contains a Signature Version 4 signed request.
   late final pulumi.Output<String?> presignedUrl;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of AWS Account IDs to share the snapshot with. Use `all` to make the snapshot public.
   late final pulumi.Output<List<String>?> sharedAccounts;
+
   /// Type of the DB cluster snapshot.
   late final pulumi.Output<String> snapshotType;
+
   /// Identifier of the source snapshot.
   late final pulumi.Output<String> sourceDbClusterSnapshotIdentifier;
+
   /// Whether the DB cluster snapshot is encrypted.
   late final pulumi.Output<bool> storageEncrypted;
+
   /// Storage type associated with DB cluster snapshot.
   late final pulumi.Output<String> storageType;
+
   /// Key-value map of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Identifier for the snapshot.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> targetDbClusterSnapshotIdentifier;
   late final pulumi.Output<ClusterSnapshotCopyTimeouts?> timeouts;
+
   /// Provides the VPC ID associated with the DB cluster snapshot.
   late final pulumi.Output<String> vpcId;
 
@@ -285,11 +304,11 @@ class ClusterSnapshotCopy extends pulumi.CustomResource {
     ClusterSnapshotCopyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/clusterSnapshotCopy:ClusterSnapshotCopy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:rds/clusterSnapshotCopy:ClusterSnapshotCopy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
     copyTags = registerOutput<bool?>('copyTags');
     dbClusterSnapshotArn = registerOutput<String>('dbClusterSnapshotArn');
@@ -300,15 +319,41 @@ class ClusterSnapshotCopy extends pulumi.CustomResource {
     licenseModel = registerOutput<String>('licenseModel');
     presignedUrl = registerOutput<String?>('presignedUrl');
     region = registerOutput<String>('region');
-    sharedAccounts = registerOutput<List<String>?>('sharedAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sharedAccounts = registerOutput<List<String>?>(
+      'sharedAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotType = registerOutput<String>('snapshotType');
-    sourceDbClusterSnapshotIdentifier = registerOutput<String>('sourceDbClusterSnapshotIdentifier');
+    sourceDbClusterSnapshotIdentifier = registerOutput<String>(
+      'sourceDbClusterSnapshotIdentifier',
+    );
     storageEncrypted = registerOutput<bool>('storageEncrypted');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetDbClusterSnapshotIdentifier = registerOutput<String>('targetDbClusterSnapshotIdentifier');
-    timeouts = registerOutput<ClusterSnapshotCopyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSnapshotCopyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetDbClusterSnapshotIdentifier = registerOutput<String>(
+      'targetDbClusterSnapshotIdentifier',
+    );
+    timeouts = registerOutput<ClusterSnapshotCopyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterSnapshotCopyTimeouts.fromMap),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -331,11 +376,11 @@ class ClusterSnapshotCopy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/clusterSnapshotCopy:ClusterSnapshotCopy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:rds/clusterSnapshotCopy:ClusterSnapshotCopy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allocatedStorage = registerOutput<int>('allocatedStorage');
     copyTags = registerOutput<bool?>('copyTags');
     dbClusterSnapshotArn = registerOutput<String>('dbClusterSnapshotArn');
@@ -346,15 +391,41 @@ class ClusterSnapshotCopy extends pulumi.CustomResource {
     licenseModel = registerOutput<String>('licenseModel');
     presignedUrl = registerOutput<String?>('presignedUrl');
     region = registerOutput<String>('region');
-    sharedAccounts = registerOutput<List<String>?>('sharedAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sharedAccounts = registerOutput<List<String>?>(
+      'sharedAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotType = registerOutput<String>('snapshotType');
-    sourceDbClusterSnapshotIdentifier = registerOutput<String>('sourceDbClusterSnapshotIdentifier');
+    sourceDbClusterSnapshotIdentifier = registerOutput<String>(
+      'sourceDbClusterSnapshotIdentifier',
+    );
     storageEncrypted = registerOutput<bool>('storageEncrypted');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetDbClusterSnapshotIdentifier = registerOutput<String>('targetDbClusterSnapshotIdentifier');
-    timeouts = registerOutput<ClusterSnapshotCopyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSnapshotCopyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetDbClusterSnapshotIdentifier = registerOutput<String>(
+      'targetDbClusterSnapshotIdentifier',
+    );
+    timeouts = registerOutput<ClusterSnapshotCopyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterSnapshotCopyTimeouts.fromMap),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 
@@ -377,15 +448,41 @@ class ClusterSnapshotCopy extends pulumi.CustomResource {
     licenseModel = registerOutput<String>('licenseModel');
     presignedUrl = registerOutput<String?>('presignedUrl');
     region = registerOutput<String>('region');
-    sharedAccounts = registerOutput<List<String>?>('sharedAccounts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    sharedAccounts = registerOutput<List<String>?>(
+      'sharedAccounts',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     snapshotType = registerOutput<String>('snapshotType');
-    sourceDbClusterSnapshotIdentifier = registerOutput<String>('sourceDbClusterSnapshotIdentifier');
+    sourceDbClusterSnapshotIdentifier = registerOutput<String>(
+      'sourceDbClusterSnapshotIdentifier',
+    );
     storageEncrypted = registerOutput<bool>('storageEncrypted');
     storageType = registerOutput<String>('storageType');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetDbClusterSnapshotIdentifier = registerOutput<String>('targetDbClusterSnapshotIdentifier');
-    timeouts = registerOutput<ClusterSnapshotCopyTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSnapshotCopyTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetDbClusterSnapshotIdentifier = registerOutput<String>(
+      'targetDbClusterSnapshotIdentifier',
+    );
+    timeouts = registerOutput<ClusterSnapshotCopyTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterSnapshotCopyTimeouts.fromMap),
+    );
     vpcId = registerOutput<String>('vpcId');
   }
 }

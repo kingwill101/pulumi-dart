@@ -6,32 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for SsoConnector.
 /// {@endtemplate}
 /// {@macro pulumi_index_sso_connector_sso_connector_args_doc}
-class SsoConnectorArgs {
+class const SsoConnectorArgs({
   /// Account identifier tag.
-  final pulumi.Input<String> accountId;
+  required final pulumi.Input<String> accountId,
+
   /// Begin the verification process after creation
-  final pulumi.Input<bool?>? beginVerification;
+  final pulumi.Input<bool?>? beginVerification,
+
   /// Email domain of the new SSO connector
-  final pulumi.Input<String> emailDomain;
+  required final pulumi.Input<String> emailDomain,
+
   /// SSO Connector enabled state
-  final pulumi.Input<bool?>? enabled;
+  final pulumi.Input<bool?>? enabled,
+
   /// Controls the display of FedRAMP language to the user during SSO login
-  final pulumi.Input<bool?>? useFedrampLanguage;
-
-  /// Creates a new [SsoConnectorArgs].
-  /// [accountId] Account identifier tag.
-  /// [beginVerification] Begin the verification process after creation
-  /// [emailDomain] Email domain of the new SSO connector
-  /// [enabled] SSO Connector enabled state
-  /// [useFedrampLanguage] Controls the display of FedRAMP language to the user during SSO login
-  const SsoConnectorArgs({
-    required this.accountId,
-    this.beginVerification,
-    required this.emailDomain,
-    this.enabled,
-    this.useFedrampLanguage,
-  });
-
+  final pulumi.Input<bool?>? useFedrampLanguage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -42,13 +32,19 @@ class SsoConnectorArgs {
     };
   }
 
-  factory SsoConnectorArgs.fromMap(Map<String, dynamic> map) {
-    return SsoConnectorArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      beginVerification: (() { final guardedValue = map['beginVerification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      emailDomain: pulumi.Input.fromValue(map['emailDomain'] as String),
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      useFedrampLanguage: (() { final guardedValue = map['useFedrampLanguage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      beginVerification: pulumi.decodeOptionalInput(
+        map['beginVerification'],
+        pulumi.decodeBool,
+      ),
+      emailDomain: pulumi.decodeInput(map['emailDomain'], pulumi.decodeString),
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
+      useFedrampLanguage: pulumi.decodeOptionalInput(
+        map['useFedrampLanguage'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

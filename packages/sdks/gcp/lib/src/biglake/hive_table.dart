@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'hive_table_args.dart';
 import 'hive_table_partition_key.dart';
 import 'hive_table_state.dart';
@@ -696,10 +697,13 @@ import 'hive_table_storage_descriptor.dart';
 class HiveTable extends pulumi.CustomResource {
   /// The Hive catalog where the table is located.
   late final pulumi.Output<String> catalog;
+
   /// Output only. The creation time of the table.
   late final pulumi.Output<String> createTime;
+
   /// The Hive database where the table is located.
   late final pulumi.Output<String> database;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -707,29 +711,40 @@ class HiveTable extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Description of the table.
   late final pulumi.Output<String?> description;
+
   /// Output only. Last access time of the table.
   late final pulumi.Output<String> lastAccessTime;
+
   /// The name of the table.
   late final pulumi.Output<String> name;
+
   /// Additional parameters associated with the table.
   late final pulumi.Output<Map<String, String>?> parameters;
+
   /// Partition keys of the table.
   /// Structure is documented below.
   late final pulumi.Output<List<HiveTablePartitionKey>?> partitionKeys;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Storage descriptor of the table.
   /// Structure is documented below.
   late final pulumi.Output<HiveTableStorageDescriptor> storageDescriptor;
+
   /// Output only. The type of the table.
   late final pulumi.Output<String> tableType;
+
   /// Output only. The update time of the table
   late final pulumi.Output<String> updateTime;
+
   /// Expanded view text for Hive views. Empty for non-view.
   late final pulumi.Output<String?> viewExpandedText;
+
   /// Original view text for Hive views. Empty for non-view.
   late final pulumi.Output<String?> viewOriginalText;
 
@@ -742,11 +757,11 @@ class HiveTable extends pulumi.CustomResource {
     HiveTableArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:biglake/hiveTable:HiveTable',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:biglake/hiveTable:HiveTable',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     catalog = registerOutput<String>('catalog');
     createTime = registerOutput<String>('createTime');
     database = registerOutput<String>('database');
@@ -754,10 +769,27 @@ class HiveTable extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     lastAccessTime = registerOutput<String>('lastAccessTime');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    partitionKeys = registerOutput<List<HiveTablePartitionKey>?>('partitionKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HiveTablePartitionKey>(guardedValue, (value) => HiveTablePartitionKey.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    partitionKeys = registerOutput<List<HiveTablePartitionKey>?>(
+      'partitionKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HiveTablePartitionKey.fromMap),
+      ),
+    );
     project = registerOutput<String>('project');
-    storageDescriptor = registerOutput<HiveTableStorageDescriptor>('storageDescriptor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HiveTableStorageDescriptor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageDescriptor = registerOutput<HiveTableStorageDescriptor>(
+      'storageDescriptor',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HiveTableStorageDescriptor.fromMap),
+    );
     tableType = registerOutput<String>('tableType');
     updateTime = registerOutput<String>('updateTime');
     viewExpandedText = registerOutput<String?>('viewExpandedText');
@@ -783,11 +815,11 @@ class HiveTable extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:biglake/hiveTable:HiveTable',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:biglake/hiveTable:HiveTable',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     catalog = registerOutput<String>('catalog');
     createTime = registerOutput<String>('createTime');
     database = registerOutput<String>('database');
@@ -795,10 +827,27 @@ class HiveTable extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     lastAccessTime = registerOutput<String>('lastAccessTime');
     this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    partitionKeys = registerOutput<List<HiveTablePartitionKey>?>('partitionKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HiveTablePartitionKey>(guardedValue, (value) => HiveTablePartitionKey.fromMap((value as Map).cast<String, dynamic>())); });
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    partitionKeys = registerOutput<List<HiveTablePartitionKey>?>(
+      'partitionKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HiveTablePartitionKey.fromMap),
+      ),
+    );
     project = registerOutput<String>('project');
-    storageDescriptor = registerOutput<HiveTableStorageDescriptor>('storageDescriptor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HiveTableStorageDescriptor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageDescriptor = registerOutput<HiveTableStorageDescriptor>(
+      'storageDescriptor',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HiveTableStorageDescriptor.fromMap),
+    );
     tableType = registerOutput<String>('tableType');
     updateTime = registerOutput<String>('updateTime');
     viewExpandedText = registerOutput<String?>('viewExpandedText');
@@ -820,11 +869,28 @@ class HiveTable extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
     lastAccessTime = registerOutput<String>('lastAccessTime');
-    this.name = registerOutput<String>('name');
-    parameters = registerOutput<Map<String, String>?>('parameters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    partitionKeys = registerOutput<List<HiveTablePartitionKey>?>('partitionKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<HiveTablePartitionKey>(guardedValue, (value) => HiveTablePartitionKey.fromMap((value as Map).cast<String, dynamic>())); });
+    name = registerOutput<String>('name');
+    parameters = registerOutput<Map<String, String>?>(
+      'parameters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    partitionKeys = registerOutput<List<HiveTablePartitionKey>?>(
+      'partitionKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, HiveTablePartitionKey.fromMap),
+      ),
+    );
     project = registerOutput<String>('project');
-    storageDescriptor = registerOutput<HiveTableStorageDescriptor>('storageDescriptor', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return HiveTableStorageDescriptor.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    storageDescriptor = registerOutput<HiveTableStorageDescriptor>(
+      'storageDescriptor',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, HiveTableStorageDescriptor.fromMap),
+    );
     tableType = registerOutput<String>('tableType');
     updateTime = registerOutput<String>('updateTime');
     viewExpandedText = registerOutput<String?>('viewExpandedText');

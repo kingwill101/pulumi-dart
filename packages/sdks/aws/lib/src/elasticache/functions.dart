@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_cluster_args.dart';
 import 'get_cluster_result.dart';
 import 'get_replication_group_args.dart';
@@ -138,11 +139,13 @@ pulumi.Output<GetClusterResult> getClusterOutput(
   GetClusterArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:elasticache/getCluster:getCluster',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetClusterResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:elasticache/getCluster:getCluster',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetClusterResult.fromMap);
 }
 
 /// Use this data source to get information about an ElastiCache Replication Group.
@@ -267,11 +270,13 @@ pulumi.Output<GetReplicationGroupResult> getReplicationGroupOutput(
   GetReplicationGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:elasticache/getReplicationGroup:getReplicationGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:elasticache/getReplicationGroup:getReplicationGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationGroupResult.fromMap);
 }
 
 /// Information about a single ElastiCache Reserved Cache Node Offering.
@@ -413,15 +418,18 @@ Future<GetReservedCacheNodeOfferingResult> getReservedCacheNodeOffering(
   return GetReservedCacheNodeOfferingResult.fromMap(result);
 }
 
-pulumi.Output<GetReservedCacheNodeOfferingResult> getReservedCacheNodeOfferingOutput(
+pulumi.Output<GetReservedCacheNodeOfferingResult>
+getReservedCacheNodeOfferingOutput(
   GetReservedCacheNodeOfferingArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:elasticache/getReservedCacheNodeOffering:getReservedCacheNodeOffering',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReservedCacheNodeOfferingResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:elasticache/getReservedCacheNodeOffering:getReservedCacheNodeOffering',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReservedCacheNodeOfferingResult.fromMap);
 }
 
 /// Use this data source to get information about an ElastiCache Serverless Cache.
@@ -546,11 +554,13 @@ pulumi.Output<GetServerlessCacheResult> getServerlessCacheOutput(
   GetServerlessCacheArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:elasticache/getServerlessCache:getServerlessCache',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServerlessCacheResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:elasticache/getServerlessCache:getServerlessCache',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServerlessCacheResult.fromMap);
 }
 
 /// Provides details about an AWS ElastiCache Service Update Actions for a given Cache Cluster or Replication Group.
@@ -694,11 +704,13 @@ pulumi.Output<GetServiceUpdateActionsResult> getServiceUpdateActionsOutput(
   GetServiceUpdateActionsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:elasticache/getServiceUpdateActions:getServiceUpdateActions',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceUpdateActionsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:elasticache/getServiceUpdateActions:getServiceUpdateActions',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceUpdateActionsResult.fromMap);
 }
 
 /// Provides details about AWS ElastiCache Service Updates.
@@ -831,11 +843,13 @@ pulumi.Output<GetServiceUpdatesResult> getServiceUpdatesOutput(
   GetServiceUpdatesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:elasticache/getServiceUpdates:getServiceUpdates',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetServiceUpdatesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:elasticache/getServiceUpdates:getServiceUpdates',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetServiceUpdatesResult.fromMap);
 }
 
 /// Provides information about a ElastiCache Subnet Group.
@@ -960,11 +974,13 @@ pulumi.Output<GetSubnetGroupResult> getSubnetGroupOutput(
   GetSubnetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:elasticache/getSubnetGroup:getSubnetGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSubnetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:elasticache/getSubnetGroup:getSubnetGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSubnetGroupResult.fromMap);
 }
 
 /// Use this data source to get information about an ElastiCache User.
@@ -1089,9 +1105,11 @@ pulumi.Output<GetUserResult> getUserOutput(
   GetUserArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:elasticache/getUser:getUser',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetUserResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:elasticache/getUser:getUser',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetUserResult.fromMap);
 }

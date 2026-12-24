@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'migration_project_args.dart';
 import 'migration_project_schema_conversion_application_attributes.dart';
 import 'migration_project_source_data_provider_descriptor.dart';
@@ -439,31 +440,48 @@ import 'migration_project_timeouts.dart';
 class MigrationProject extends pulumi.CustomResource {
   /// ARN of the migration project.
   late final pulumi.Output<String> arn;
+
   /// Time the migration project was created, in RFC3339 format.
   late final pulumi.Output<String> creationTime;
+
   /// User-friendly description of the migration project.
   late final pulumi.Output<String?> description;
+
   /// ARN of the instance profile associated with the migration project.
   late final pulumi.Output<String> instanceProfileArn;
+
   /// Name of the associated instance profile.
   late final pulumi.Output<String> instanceProfileName;
+
   /// User-friendly name for the migration project.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Schema conversion application attributes, including the S3 bucket path and S3 role ARN. See `schemaConversionApplicationAttributes` Block below.
-  late final pulumi.Output<MigrationProjectSchemaConversionApplicationAttributes?> schemaConversionApplicationAttributes;
+  late final pulumi.Output<
+    MigrationProjectSchemaConversionApplicationAttributes?
+  >
+  schemaConversionApplicationAttributes;
+
   /// Information about the source data provider. See `sourceDataProviderDescriptor` Block below.
-  late final pulumi.Output<List<MigrationProjectSourceDataProviderDescriptor>> sourceDataProviderDescriptors;
+  late final pulumi.Output<List<MigrationProjectSourceDataProviderDescriptor>>
+  sourceDataProviderDescriptors;
+
   /// Map of tags assigned to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Information about the target data provider. See `targetDataProviderDescriptor` Block below.
   ///
   /// The following arguments are optional:
-  late final pulumi.Output<List<MigrationProjectTargetDataProviderDescriptor>> targetDataProviderDescriptors;
+  late final pulumi.Output<List<MigrationProjectTargetDataProviderDescriptor>>
+  targetDataProviderDescriptors;
   late final pulumi.Output<MigrationProjectTimeouts?> timeouts;
+
   /// JSON string that specifies the transformation rules for the migration project. Homogeneous data migrations do not support transformation rules.
   late final pulumi.Output<String?> transformationRules;
 
@@ -476,11 +494,11 @@ class MigrationProject extends pulumi.CustomResource {
     MigrationProjectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dms/migrationProject:MigrationProject',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:dms/migrationProject:MigrationProject',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
@@ -488,12 +506,55 @@ class MigrationProject extends pulumi.CustomResource {
     instanceProfileName = registerOutput<String>('instanceProfileName');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    schemaConversionApplicationAttributes = registerOutput<MigrationProjectSchemaConversionApplicationAttributes?>('schemaConversionApplicationAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationProjectSchemaConversionApplicationAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sourceDataProviderDescriptors = registerOutput<List<MigrationProjectSourceDataProviderDescriptor>>('sourceDataProviderDescriptors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MigrationProjectSourceDataProviderDescriptor>(guardedValue, (value) => MigrationProjectSourceDataProviderDescriptor.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetDataProviderDescriptors = registerOutput<List<MigrationProjectTargetDataProviderDescriptor>>('targetDataProviderDescriptors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MigrationProjectTargetDataProviderDescriptor>(guardedValue, (value) => MigrationProjectTargetDataProviderDescriptor.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<MigrationProjectTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationProjectTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schemaConversionApplicationAttributes =
+        registerOutput<MigrationProjectSchemaConversionApplicationAttributes?>(
+          'schemaConversionApplicationAttributes',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MigrationProjectSchemaConversionApplicationAttributes.fromMap,
+          ),
+        );
+    sourceDataProviderDescriptors =
+        registerOutput<List<MigrationProjectSourceDataProviderDescriptor>>(
+          'sourceDataProviderDescriptors',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MigrationProjectSourceDataProviderDescriptor.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetDataProviderDescriptors =
+        registerOutput<List<MigrationProjectTargetDataProviderDescriptor>>(
+          'targetDataProviderDescriptors',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MigrationProjectTargetDataProviderDescriptor.fromMap,
+            ),
+          ),
+        );
+    timeouts = registerOutput<MigrationProjectTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MigrationProjectTimeouts.fromMap),
+    );
     transformationRules = registerOutput<String?>('transformationRules');
   }
 
@@ -516,11 +577,11 @@ class MigrationProject extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:dms/migrationProject:MigrationProject',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:dms/migrationProject:MigrationProject',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     creationTime = registerOutput<String>('creationTime');
     description = registerOutput<String?>('description');
@@ -528,12 +589,55 @@ class MigrationProject extends pulumi.CustomResource {
     instanceProfileName = registerOutput<String>('instanceProfileName');
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    schemaConversionApplicationAttributes = registerOutput<MigrationProjectSchemaConversionApplicationAttributes?>('schemaConversionApplicationAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationProjectSchemaConversionApplicationAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sourceDataProviderDescriptors = registerOutput<List<MigrationProjectSourceDataProviderDescriptor>>('sourceDataProviderDescriptors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MigrationProjectSourceDataProviderDescriptor>(guardedValue, (value) => MigrationProjectSourceDataProviderDescriptor.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetDataProviderDescriptors = registerOutput<List<MigrationProjectTargetDataProviderDescriptor>>('targetDataProviderDescriptors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MigrationProjectTargetDataProviderDescriptor>(guardedValue, (value) => MigrationProjectTargetDataProviderDescriptor.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<MigrationProjectTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationProjectTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schemaConversionApplicationAttributes =
+        registerOutput<MigrationProjectSchemaConversionApplicationAttributes?>(
+          'schemaConversionApplicationAttributes',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MigrationProjectSchemaConversionApplicationAttributes.fromMap,
+          ),
+        );
+    sourceDataProviderDescriptors =
+        registerOutput<List<MigrationProjectSourceDataProviderDescriptor>>(
+          'sourceDataProviderDescriptors',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MigrationProjectSourceDataProviderDescriptor.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetDataProviderDescriptors =
+        registerOutput<List<MigrationProjectTargetDataProviderDescriptor>>(
+          'targetDataProviderDescriptors',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MigrationProjectTargetDataProviderDescriptor.fromMap,
+            ),
+          ),
+        );
+    timeouts = registerOutput<MigrationProjectTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MigrationProjectTimeouts.fromMap),
+    );
     transformationRules = registerOutput<String?>('transformationRules');
   }
 
@@ -551,14 +655,57 @@ class MigrationProject extends pulumi.CustomResource {
     description = registerOutput<String?>('description');
     instanceProfileArn = registerOutput<String>('instanceProfileArn');
     instanceProfileName = registerOutput<String>('instanceProfileName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
-    schemaConversionApplicationAttributes = registerOutput<MigrationProjectSchemaConversionApplicationAttributes?>('schemaConversionApplicationAttributes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationProjectSchemaConversionApplicationAttributes.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sourceDataProviderDescriptors = registerOutput<List<MigrationProjectSourceDataProviderDescriptor>>('sourceDataProviderDescriptors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MigrationProjectSourceDataProviderDescriptor>(guardedValue, (value) => MigrationProjectSourceDataProviderDescriptor.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    targetDataProviderDescriptors = registerOutput<List<MigrationProjectTargetDataProviderDescriptor>>('targetDataProviderDescriptors', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<MigrationProjectTargetDataProviderDescriptor>(guardedValue, (value) => MigrationProjectTargetDataProviderDescriptor.fromMap((value as Map).cast<String, dynamic>())); });
-    timeouts = registerOutput<MigrationProjectTimeouts?>('timeouts', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MigrationProjectTimeouts.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    schemaConversionApplicationAttributes =
+        registerOutput<MigrationProjectSchemaConversionApplicationAttributes?>(
+          'schemaConversionApplicationAttributes',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            MigrationProjectSchemaConversionApplicationAttributes.fromMap,
+          ),
+        );
+    sourceDataProviderDescriptors =
+        registerOutput<List<MigrationProjectSourceDataProviderDescriptor>>(
+          'sourceDataProviderDescriptors',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MigrationProjectSourceDataProviderDescriptor.fromMap,
+            ),
+          ),
+        );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    targetDataProviderDescriptors =
+        registerOutput<List<MigrationProjectTargetDataProviderDescriptor>>(
+          'targetDataProviderDescriptors',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              MigrationProjectTargetDataProviderDescriptor.fromMap,
+            ),
+          ),
+        );
+    timeouts = registerOutput<MigrationProjectTimeouts?>(
+      'timeouts',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, MigrationProjectTimeouts.fromMap),
+    );
     transformationRules = registerOutput<String?>('transformationRules');
   }
 }

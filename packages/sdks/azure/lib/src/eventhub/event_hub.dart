@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'event_hub_args.dart';
 import 'event_hub_capture_description.dart';
 import 'event_hub_retention_description.dart';
@@ -271,26 +272,33 @@ import 'event_hub_state.dart';
 class EventHub extends pulumi.CustomResource {
   /// A `captureDescription` block as defined below.
   late final pulumi.Output<EventHubCaptureDescription?> captureDescription;
+
   /// Specifies the number of days to retain the events for this Event Hub.
   ///
   /// &gt; **Note:** When using a dedicated Event Hubs cluster, maximum value of `messageRetention` is 90 days. When using a shared parent EventHub Namespace, maximum value is 7 days; or 1 day when using a Basic SKU for the shared parent EventHub Namespace.
   late final pulumi.Output<int> messageRetention;
+
   /// Specifies the name of the EventHub resource. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// Specifies the ID of the EventHub Namespace.
   late final pulumi.Output<String> namespaceId;
   late final pulumi.Output<String> namespaceName;
+
   /// Specifies the current number of shards on the Event Hub.
   ///
   /// &gt; **Note:** When using a shared parent EventHub Namespace, `partitionCount` cannot be changed unless the Eventhub Namespace SKU is `Premium`. When using a dedicated Event Hubs cluster, this restriction doesn't apply. In either case though, the `partitionCount` cannot be decreased.
   ///
   /// &gt; **Note:** When using a dedicated Event Hubs cluster, maximum value of `partitionCount` is 1024. When using a shared parent EventHub Namespace, maximum value is 32.
   late final pulumi.Output<int> partitionCount;
+
   /// The identifiers for partitions created for Event Hubs.
   late final pulumi.Output<List<String>> partitionIds;
   late final pulumi.Output<String> resourceGroupName;
+
   /// A `retentionDescription` block as defined below.
   late final pulumi.Output<EventHubRetentionDescription> retentionDescription;
+
   /// Specifies the status of the Event Hub resource. Possible values are `Active`, `Disabled` and `SendDisabled`. Defaults to `Active`.
   late final pulumi.Output<String?> status;
 
@@ -303,20 +311,36 @@ class EventHub extends pulumi.CustomResource {
     EventHubArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventhub/eventHub:EventHub',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    captureDescription = registerOutput<EventHubCaptureDescription?>('captureDescription', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventHubCaptureDescription.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:eventhub/eventHub:EventHub',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    captureDescription = registerOutput<EventHubCaptureDescription?>(
+      'captureDescription',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventHubCaptureDescription.fromMap),
+    );
     messageRetention = registerOutput<int>('messageRetention');
     this.name = registerOutput<String>('name');
     namespaceId = registerOutput<String>('namespaceId');
     namespaceName = registerOutput<String>('namespaceName');
     partitionCount = registerOutput<int>('partitionCount');
-    partitionIds = registerOutput<List<String>>('partitionIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    partitionIds = registerOutput<List<String>>(
+      'partitionIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    retentionDescription = registerOutput<EventHubRetentionDescription>('retentionDescription', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventHubRetentionDescription.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retentionDescription = registerOutput<EventHubRetentionDescription>(
+      'retentionDescription',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventHubRetentionDescription.fromMap,
+      ),
+    );
     status = registerOutput<String?>('status');
   }
 
@@ -339,20 +363,36 @@ class EventHub extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:eventhub/eventHub:EventHub',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    captureDescription = registerOutput<EventHubCaptureDescription?>('captureDescription', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventHubCaptureDescription.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:eventhub/eventHub:EventHub',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    captureDescription = registerOutput<EventHubCaptureDescription?>(
+      'captureDescription',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventHubCaptureDescription.fromMap),
+    );
     messageRetention = registerOutput<int>('messageRetention');
     this.name = registerOutput<String>('name');
     namespaceId = registerOutput<String>('namespaceId');
     namespaceName = registerOutput<String>('namespaceName');
     partitionCount = registerOutput<int>('partitionCount');
-    partitionIds = registerOutput<List<String>>('partitionIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    partitionIds = registerOutput<List<String>>(
+      'partitionIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    retentionDescription = registerOutput<EventHubRetentionDescription>('retentionDescription', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventHubRetentionDescription.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retentionDescription = registerOutput<EventHubRetentionDescription>(
+      'retentionDescription',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventHubRetentionDescription.fromMap,
+      ),
+    );
     status = registerOutput<String?>('status');
   }
 
@@ -365,15 +405,31 @@ class EventHub extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    captureDescription = registerOutput<EventHubCaptureDescription?>('captureDescription', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventHubCaptureDescription.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    captureDescription = registerOutput<EventHubCaptureDescription?>(
+      'captureDescription',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, EventHubCaptureDescription.fromMap),
+    );
     messageRetention = registerOutput<int>('messageRetention');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     namespaceId = registerOutput<String>('namespaceId');
     namespaceName = registerOutput<String>('namespaceName');
     partitionCount = registerOutput<int>('partitionCount');
-    partitionIds = registerOutput<List<String>>('partitionIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    partitionIds = registerOutput<List<String>>(
+      'partitionIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    retentionDescription = registerOutput<EventHubRetentionDescription>('retentionDescription', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return EventHubRetentionDescription.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    retentionDescription = registerOutput<EventHubRetentionDescription>(
+      'retentionDescription',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        EventHubRetentionDescription.fromMap,
+      ),
+    );
     status = registerOutput<String?>('status');
   }
 }

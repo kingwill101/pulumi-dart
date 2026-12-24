@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'replicator_args.dart';
 import 'replicator_kafka_cluster.dart';
 import 'replicator_log_delivery.dart';
@@ -1270,24 +1271,34 @@ import 'replicator_state.dart';
 class Replicator extends pulumi.CustomResource {
   /// ARN of the Replicator.
   late final pulumi.Output<String> arn;
+
   /// Current version of the MSK Replicator.
   late final pulumi.Output<String> currentVersion;
+
   /// Summary description of the replicator.
   late final pulumi.Output<String?> description;
+
   /// Source and target Kafka clusters for the replicator. Exactly two blocks are required. See `kafkaCluster` Block below.
   late final pulumi.Output<List<ReplicatorKafkaCluster>> kafkaClusters;
+
   /// Configuration block for delivering replicator logs to customer destinations. See `logDelivery` Block below.
   late final pulumi.Output<ReplicatorLogDelivery?> logDelivery;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of replication configurations, where each configuration targets a given source cluster to target cluster replication flow. See `replicationInfoList` Block below.
   late final pulumi.Output<ReplicatorReplicationInfoList> replicationInfoList;
+
   /// Name of the replicator.
   late final pulumi.Output<String> replicatorName;
+
   /// ARN of the IAM role used by the replicator to access resources in the customer's account (e.g source and target clusters).
   late final pulumi.Output<String> serviceExecutionRoleArn;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -1300,22 +1311,51 @@ class Replicator extends pulumi.CustomResource {
     ReplicatorArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:msk/replicator:Replicator',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:msk/replicator:Replicator',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
     currentVersion = registerOutput<String>('currentVersion');
     description = registerOutput<String?>('description');
-    kafkaClusters = registerOutput<List<ReplicatorKafkaCluster>>('kafkaClusters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicatorKafkaCluster>(guardedValue, (value) => ReplicatorKafkaCluster.fromMap((value as Map).cast<String, dynamic>())); });
-    logDelivery = registerOutput<ReplicatorLogDelivery?>('logDelivery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicatorLogDelivery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kafkaClusters = registerOutput<List<ReplicatorKafkaCluster>>(
+      'kafkaClusters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReplicatorKafkaCluster.fromMap),
+      ),
+    );
+    logDelivery = registerOutput<ReplicatorLogDelivery?>(
+      'logDelivery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReplicatorLogDelivery.fromMap),
+    );
     region = registerOutput<String>('region');
-    replicationInfoList = registerOutput<ReplicatorReplicationInfoList>('replicationInfoList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicatorReplicationInfoList.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    replicationInfoList = registerOutput<ReplicatorReplicationInfoList>(
+      'replicationInfoList',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ReplicatorReplicationInfoList.fromMap,
+      ),
+    );
     replicatorName = registerOutput<String>('replicatorName');
     serviceExecutionRoleArn = registerOutput<String>('serviceExecutionRoleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Replicator] resource's state with the given [name] and [id].
@@ -1337,22 +1377,51 @@ class Replicator extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:msk/replicator:Replicator',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:msk/replicator:Replicator',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     currentVersion = registerOutput<String>('currentVersion');
     description = registerOutput<String?>('description');
-    kafkaClusters = registerOutput<List<ReplicatorKafkaCluster>>('kafkaClusters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicatorKafkaCluster>(guardedValue, (value) => ReplicatorKafkaCluster.fromMap((value as Map).cast<String, dynamic>())); });
-    logDelivery = registerOutput<ReplicatorLogDelivery?>('logDelivery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicatorLogDelivery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kafkaClusters = registerOutput<List<ReplicatorKafkaCluster>>(
+      'kafkaClusters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReplicatorKafkaCluster.fromMap),
+      ),
+    );
+    logDelivery = registerOutput<ReplicatorLogDelivery?>(
+      'logDelivery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReplicatorLogDelivery.fromMap),
+    );
     region = registerOutput<String>('region');
-    replicationInfoList = registerOutput<ReplicatorReplicationInfoList>('replicationInfoList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicatorReplicationInfoList.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    replicationInfoList = registerOutput<ReplicatorReplicationInfoList>(
+      'replicationInfoList',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ReplicatorReplicationInfoList.fromMap,
+      ),
+    );
     replicatorName = registerOutput<String>('replicatorName');
     serviceExecutionRoleArn = registerOutput<String>('serviceExecutionRoleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Replicator] resource.
@@ -1367,13 +1436,42 @@ class Replicator extends pulumi.CustomResource {
     arn = registerOutput<String>('arn');
     currentVersion = registerOutput<String>('currentVersion');
     description = registerOutput<String?>('description');
-    kafkaClusters = registerOutput<List<ReplicatorKafkaCluster>>('kafkaClusters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ReplicatorKafkaCluster>(guardedValue, (value) => ReplicatorKafkaCluster.fromMap((value as Map).cast<String, dynamic>())); });
-    logDelivery = registerOutput<ReplicatorLogDelivery?>('logDelivery', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicatorLogDelivery.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    kafkaClusters = registerOutput<List<ReplicatorKafkaCluster>>(
+      'kafkaClusters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, ReplicatorKafkaCluster.fromMap),
+      ),
+    );
+    logDelivery = registerOutput<ReplicatorLogDelivery?>(
+      'logDelivery',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ReplicatorLogDelivery.fromMap),
+    );
     region = registerOutput<String>('region');
-    replicationInfoList = registerOutput<ReplicatorReplicationInfoList>('replicationInfoList', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ReplicatorReplicationInfoList.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    replicationInfoList = registerOutput<ReplicatorReplicationInfoList>(
+      'replicationInfoList',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ReplicatorReplicationInfoList.fromMap,
+      ),
+    );
     replicatorName = registerOutput<String>('replicatorName');
     serviceExecutionRoleArn = registerOutput<String>('serviceExecutionRoleArn');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

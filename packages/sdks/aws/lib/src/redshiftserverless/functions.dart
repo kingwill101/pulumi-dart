@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_credentials_args.dart';
 import 'get_credentials_result.dart';
 import 'get_namespace_args.dart';
@@ -128,11 +129,13 @@ pulumi.Output<GetCredentialsResult> getCredentialsOutput(
   GetCredentialsArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:redshiftserverless/getCredentials:getCredentials',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCredentialsResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:redshiftserverless/getCredentials:getCredentials',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCredentialsResult.fromMap);
 }
 
 /// Data source for managing an AWS Redshift Serverless Namespace.
@@ -257,11 +260,13 @@ pulumi.Output<GetNamespaceResult> getNamespaceOutput(
   GetNamespaceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:redshiftserverless/getNamespace:getNamespace',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetNamespaceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:redshiftserverless/getNamespace:getNamespace',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetNamespaceResult.fromMap);
 }
 
 /// Data source for managing an AWS Redshift Serverless Workgroup.
@@ -388,9 +393,11 @@ pulumi.Output<GetWorkgroupResult> getWorkgroupOutput(
   GetWorkgroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:redshiftserverless/getWorkgroup:getWorkgroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWorkgroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:redshiftserverless/getWorkgroup:getWorkgroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWorkgroupResult.fromMap);
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'token_validation_rules_args.dart';
 import 'token_validation_rules_position.dart';
 import 'token_validation_rules_selector.dart';
@@ -266,21 +267,28 @@ class TokenValidationRules extends pulumi.CustomResource {
   /// Available values: "log", "block".
   late final pulumi.Output<String> action;
   late final pulumi.Output<String> createdAt;
+
   /// A human-readable description that gives more details than `title`.
   late final pulumi.Output<String> description;
+
   /// Toggle rule on or off.
   late final pulumi.Output<bool> enabled;
+
   /// Rule expression. Requests that fail to match this expression will be subject to `action`.
   late final pulumi.Output<String> expression;
   late final pulumi.Output<String> lastUpdated;
+
   /// Update rule order among zone rules.
   late final pulumi.Output<TokenValidationRulesPosition?> position;
+
   /// Select operations covered by this rule.
   ///
   /// For details on selectors, see the [Cloudflare Docs](https://developers.cloudflare.com/api-shield/security/jwt-validation/).
   late final pulumi.Output<TokenValidationRulesSelector> selector;
+
   /// A human-readable name for the rule.
   late final pulumi.Output<String> title;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -293,19 +301,31 @@ class TokenValidationRules extends pulumi.CustomResource {
     TokenValidationRulesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/tokenValidationRules:TokenValidationRules',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/tokenValidationRules:TokenValidationRules',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     action = registerOutput<String>('action');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String>('description');
     enabled = registerOutput<bool>('enabled');
     expression = registerOutput<String>('expression');
     lastUpdated = registerOutput<String>('lastUpdated');
-    position = registerOutput<TokenValidationRulesPosition?>('position', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TokenValidationRulesPosition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    selector = registerOutput<TokenValidationRulesSelector>('selector', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TokenValidationRulesSelector.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    position = registerOutput<TokenValidationRulesPosition?>(
+      'position',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TokenValidationRulesPosition.fromMap,
+      ),
+    );
+    selector = registerOutput<TokenValidationRulesSelector>(
+      'selector',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TokenValidationRulesSelector.fromMap,
+      ),
+    );
     title = registerOutput<String>('title');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -329,19 +349,31 @@ class TokenValidationRules extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/tokenValidationRules:TokenValidationRules',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/tokenValidationRules:TokenValidationRules',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     action = registerOutput<String>('action');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String>('description');
     enabled = registerOutput<bool>('enabled');
     expression = registerOutput<String>('expression');
     lastUpdated = registerOutput<String>('lastUpdated');
-    position = registerOutput<TokenValidationRulesPosition?>('position', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TokenValidationRulesPosition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    selector = registerOutput<TokenValidationRulesSelector>('selector', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TokenValidationRulesSelector.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    position = registerOutput<TokenValidationRulesPosition?>(
+      'position',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TokenValidationRulesPosition.fromMap,
+      ),
+    );
+    selector = registerOutput<TokenValidationRulesSelector>(
+      'selector',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TokenValidationRulesSelector.fromMap,
+      ),
+    );
     title = registerOutput<String>('title');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -361,8 +393,20 @@ class TokenValidationRules extends pulumi.CustomResource {
     enabled = registerOutput<bool>('enabled');
     expression = registerOutput<String>('expression');
     lastUpdated = registerOutput<String>('lastUpdated');
-    position = registerOutput<TokenValidationRulesPosition?>('position', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TokenValidationRulesPosition.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    selector = registerOutput<TokenValidationRulesSelector>('selector', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TokenValidationRulesSelector.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    position = registerOutput<TokenValidationRulesPosition?>(
+      'position',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TokenValidationRulesPosition.fromMap,
+      ),
+    );
+    selector = registerOutput<TokenValidationRulesSelector>(
+      'selector',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        TokenValidationRulesSelector.fromMap,
+      ),
+    );
     title = registerOutput<String>('title');
     zoneId = registerOutput<String>('zoneId');
   }

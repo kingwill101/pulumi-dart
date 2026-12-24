@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering ApplicationPreAuthorized resources.
-class ApplicationPreAuthorizedState {
+class const ApplicationPreAuthorizedState({
   /// The resource ID of the application for which permissions are being authorized. Changing this field forces a new resource to be created.
-  final pulumi.Input<String?>? applicationId;
+  final pulumi.Input<String?>? applicationId,
+
   /// The client ID of the application being authorized. Changing this field forces a new resource to be created.
-  final pulumi.Input<String?>? authorizedClientId;
+  final pulumi.Input<String?>? authorizedClientId,
+
   /// A set of permission scope IDs required by the authorized application.
-  final pulumi.Input<List<String>?>? permissionIds;
-
-  /// Creates a new [ApplicationPreAuthorizedState].
-  /// [applicationId] The resource ID of the application for which permissions are being authorized. Changing this field forces a new resource to be created.
-  /// [authorizedClientId] The client ID of the application being authorized. Changing this field forces a new resource to be created.
-  /// [permissionIds] A set of permission scope IDs required by the authorized application.
-  const ApplicationPreAuthorizedState({
-    this.applicationId,
-    this.authorizedClientId,
-    this.permissionIds,
-  });
-
+  final pulumi.Input<List<String>?>? permissionIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'applicationId': ?applicationId,
@@ -29,11 +21,20 @@ class ApplicationPreAuthorizedState {
     };
   }
 
-  factory ApplicationPreAuthorizedState.fromMap(Map<String, dynamic> map) {
-    return ApplicationPreAuthorizedState(
-      applicationId: (() { final guardedValue = map['applicationId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authorizedClientId: (() { final guardedValue = map['authorizedClientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      permissionIds: (() { final guardedValue = map['permissionIds']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      applicationId: pulumi.decodeOptionalInput(
+        map['applicationId'],
+        pulumi.decodeString,
+      ),
+      authorizedClientId: pulumi.decodeOptionalInput(
+        map['authorizedClientId'],
+        pulumi.decodeString,
+      ),
+      permissionIds: pulumi.decodeOptionalInput(
+        map['permissionIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

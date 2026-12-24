@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class InstanceGroupManagerTargetSizePolicy {
+class const InstanceGroupManagerTargetSizePolicy({
   /// The mode of target size policy based on which the MIG creates its VMs individually or all at once. Values: "BULK", "INDIVIDUAL".
-  final pulumi.Input<String> mode;
-
-  /// Creates a new [InstanceGroupManagerTargetSizePolicy].
-  /// [mode] The mode of target size policy based on which the MIG creates its VMs individually or all at once. Values: "BULK", "INDIVIDUAL".
-  const InstanceGroupManagerTargetSizePolicy({
-    required this.mode,
-  });
-
+  required final pulumi.Input<String> mode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'mode': mode,
-    };
+    return <String, dynamic>{'mode': mode};
   }
 
-  factory InstanceGroupManagerTargetSizePolicy.fromMap(Map<String, dynamic> map) {
-    return InstanceGroupManagerTargetSizePolicy(
-      mode: pulumi.Input.fromValue(map['mode'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(mode: pulumi.decodeInput(map['mode'], pulumi.decodeString));
   }
 }

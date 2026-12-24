@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetServiceDeploymentConfigurationLifecycleHookTimeoutConfiguration {
+class const GetServiceDeploymentConfigurationLifecycleHookTimeoutConfiguration({
   /// Action ECS takes when the pause hook times out (`CONTINUE` or `ROLLBACK`)
-  final pulumi.Input<String> action;
+  required final pulumi.Input<String> action,
+
   /// Time until ECS executes the timeout action
-  final pulumi.Input<String> timeoutInMinutes;
-
-  /// Creates a new [GetServiceDeploymentConfigurationLifecycleHookTimeoutConfiguration].
-  /// [action] Action ECS takes when the pause hook times out (`CONTINUE` or `ROLLBACK`)
-  /// [timeoutInMinutes] Time until ECS executes the timeout action
-  const GetServiceDeploymentConfigurationLifecycleHookTimeoutConfiguration({
-    required this.action,
-    required this.timeoutInMinutes,
-  });
-
+  required final pulumi.Input<String> timeoutInMinutes,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': action,
@@ -23,10 +16,13 @@ class GetServiceDeploymentConfigurationLifecycleHookTimeoutConfiguration {
     };
   }
 
-  factory GetServiceDeploymentConfigurationLifecycleHookTimeoutConfiguration.fromMap(Map<String, dynamic> map) {
-    return GetServiceDeploymentConfigurationLifecycleHookTimeoutConfiguration(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      timeoutInMinutes: pulumi.Input.fromValue(map['timeoutInMinutes'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      timeoutInMinutes: pulumi.decodeInput(
+        map['timeoutInMinutes'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

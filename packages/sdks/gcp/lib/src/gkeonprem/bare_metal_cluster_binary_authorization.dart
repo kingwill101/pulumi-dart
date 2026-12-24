@@ -2,27 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BareMetalClusterBinaryAuthorization {
+class const BareMetalClusterBinaryAuthorization({
   /// Mode of operation for binauthz policy evaluation. If unspecified,
   /// defaults to DISABLED.
   /// Possible values are: `DISABLED`, `PROJECT_SINGLETON_POLICY_ENFORCE`.
-  final pulumi.Input<String?>? evaluationMode;
-
-  /// Creates a new [BareMetalClusterBinaryAuthorization].
-  /// [evaluationMode] Mode of operation for binauthz policy evaluation. If unspecified,
-  const BareMetalClusterBinaryAuthorization({
-    this.evaluationMode,
-  });
-
+  final pulumi.Input<String?>? evaluationMode,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'evaluationMode': ?evaluationMode,
-    };
+    return <String, dynamic>{'evaluationMode': ?evaluationMode};
   }
 
-  factory BareMetalClusterBinaryAuthorization.fromMap(Map<String, dynamic> map) {
-    return BareMetalClusterBinaryAuthorization(
-      evaluationMode: (() { final guardedValue = map['evaluationMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      evaluationMode: pulumi.decodeOptionalInput(
+        map['evaluationMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

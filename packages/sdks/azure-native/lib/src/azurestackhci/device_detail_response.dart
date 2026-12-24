@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Device details.
-class DeviceDetailResponse {
+class const DeviceDetailResponse({
   /// Resource Id of group device belongs to.
-  final pulumi.Input<String> claimedBy;
+  required final pulumi.Input<String> claimedBy,
+
   /// Resource Id of the device.
-  final pulumi.Input<String?>? deviceResourceId;
-
-  /// Creates a new [DeviceDetailResponse].
-  /// [claimedBy] Resource Id of group device belongs to.
-  /// [deviceResourceId] Resource Id of the device.
-  const DeviceDetailResponse({
-    required this.claimedBy,
-    this.deviceResourceId,
-  });
-
+  final pulumi.Input<String?>? deviceResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'claimedBy': claimedBy,
@@ -24,10 +17,13 @@ class DeviceDetailResponse {
     };
   }
 
-  factory DeviceDetailResponse.fromMap(Map<String, dynamic> map) {
-    return DeviceDetailResponse(
-      claimedBy: pulumi.Input.fromValue(map['claimedBy'] as String),
-      deviceResourceId: (() { final guardedValue = map['deviceResourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      claimedBy: pulumi.decodeInput(map['claimedBy'], pulumi.decodeString),
+      deviceResourceId: pulumi.decodeOptionalInput(
+        map['deviceResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

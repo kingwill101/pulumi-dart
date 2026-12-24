@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'aad_diagnostic_setting_args.dart';
 import 'aad_diagnostic_setting_enabled_log.dart';
 import 'aad_diagnostic_setting_state.dart';
@@ -339,16 +340,21 @@ import 'aad_diagnostic_setting_state.dart';
 class AadDiagnosticSetting extends pulumi.CustomResource {
   /// One or more `enabledLog` blocks as defined below.
   late final pulumi.Output<List<AadDiagnosticSettingEnabledLog>?> enabledLogs;
+
   /// Specifies the ID of an Event Hub Namespace Authorization Rule used to send Diagnostics Data. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** This can be sourced from the `azure.eventhub.EventHubNamespaceAuthorizationRule` resource and is different from a `azure.eventhub.AuthorizationRule` resource.
   late final pulumi.Output<String?> eventhubAuthorizationRuleId;
+
   /// Specifies the name of the Event Hub where Diagnostics Data should be sent. If not specified, the default Event Hub will be used. Changing this forces a new resource to be created.
   late final pulumi.Output<String?> eventhubName;
+
   /// Specifies the ID of a Log Analytics Workspace where Diagnostics Data should be sent.
   late final pulumi.Output<String?> logAnalyticsWorkspaceId;
+
   /// The name which should be used for this Monitor Azure Active Directory Diagnostic Setting. Changing this forces a new Monitor Azure Active Directory Diagnostic Setting to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the Storage Account where logs should be sent. Changing this forces a new resource to be created.
   ///
   /// &gt; **Note:** One of `eventhubAuthorizationRuleId`, `logAnalyticsWorkspaceId` and `storageAccountId` must be specified.
@@ -363,15 +369,28 @@ class AadDiagnosticSetting extends pulumi.CustomResource {
     AadDiagnosticSettingArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:monitoring/aadDiagnosticSetting:AadDiagnosticSetting',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    enabledLogs = registerOutput<List<AadDiagnosticSettingEnabledLog>?>('enabledLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AadDiagnosticSettingEnabledLog>(guardedValue, (value) => AadDiagnosticSettingEnabledLog.fromMap((value as Map).cast<String, dynamic>())); });
-    eventhubAuthorizationRuleId = registerOutput<String?>('eventhubAuthorizationRuleId');
+         'azure:monitoring/aadDiagnosticSetting:AadDiagnosticSetting',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    enabledLogs = registerOutput<List<AadDiagnosticSettingEnabledLog>?>(
+      'enabledLogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AadDiagnosticSettingEnabledLog.fromMap,
+        ),
+      ),
+    );
+    eventhubAuthorizationRuleId = registerOutput<String?>(
+      'eventhubAuthorizationRuleId',
+    );
     eventhubName = registerOutput<String?>('eventhubName');
-    logAnalyticsWorkspaceId = registerOutput<String?>('logAnalyticsWorkspaceId');
+    logAnalyticsWorkspaceId = registerOutput<String?>(
+      'logAnalyticsWorkspaceId',
+    );
     this.name = registerOutput<String>('name');
     storageAccountId = registerOutput<String?>('storageAccountId');
   }
@@ -395,15 +414,28 @@ class AadDiagnosticSetting extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:monitoring/aadDiagnosticSetting:AadDiagnosticSetting',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    enabledLogs = registerOutput<List<AadDiagnosticSettingEnabledLog>?>('enabledLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AadDiagnosticSettingEnabledLog>(guardedValue, (value) => AadDiagnosticSettingEnabledLog.fromMap((value as Map).cast<String, dynamic>())); });
-    eventhubAuthorizationRuleId = registerOutput<String?>('eventhubAuthorizationRuleId');
+         'azure:monitoring/aadDiagnosticSetting:AadDiagnosticSetting',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    enabledLogs = registerOutput<List<AadDiagnosticSettingEnabledLog>?>(
+      'enabledLogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AadDiagnosticSettingEnabledLog.fromMap,
+        ),
+      ),
+    );
+    eventhubAuthorizationRuleId = registerOutput<String?>(
+      'eventhubAuthorizationRuleId',
+    );
     eventhubName = registerOutput<String?>('eventhubName');
-    logAnalyticsWorkspaceId = registerOutput<String?>('logAnalyticsWorkspaceId');
+    logAnalyticsWorkspaceId = registerOutput<String?>(
+      'logAnalyticsWorkspaceId',
+    );
     this.name = registerOutput<String>('name');
     storageAccountId = registerOutput<String?>('storageAccountId');
   }
@@ -417,11 +449,24 @@ class AadDiagnosticSetting extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    enabledLogs = registerOutput<List<AadDiagnosticSettingEnabledLog>?>('enabledLogs', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AadDiagnosticSettingEnabledLog>(guardedValue, (value) => AadDiagnosticSettingEnabledLog.fromMap((value as Map).cast<String, dynamic>())); });
-    eventhubAuthorizationRuleId = registerOutput<String?>('eventhubAuthorizationRuleId');
+    enabledLogs = registerOutput<List<AadDiagnosticSettingEnabledLog>?>(
+      'enabledLogs',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          AadDiagnosticSettingEnabledLog.fromMap,
+        ),
+      ),
+    );
+    eventhubAuthorizationRuleId = registerOutput<String?>(
+      'eventhubAuthorizationRuleId',
+    );
     eventhubName = registerOutput<String?>('eventhubName');
-    logAnalyticsWorkspaceId = registerOutput<String?>('logAnalyticsWorkspaceId');
-    this.name = registerOutput<String>('name');
+    logAnalyticsWorkspaceId = registerOutput<String?>(
+      'logAnalyticsWorkspaceId',
+    );
+    name = registerOutput<String>('name');
     storageAccountId = registerOutput<String?>('storageAccountId');
   }
 }

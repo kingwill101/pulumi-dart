@@ -3,25 +3,17 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Definition of ContributorInsightsSpecification
-class ContributorInsightsSpecification {
+class const ContributorInsightsSpecification({
   /// Indicates whether CloudWatch Contributor Insights are to be enabled (true) or disabled (false).
-  final pulumi.Input<bool?>? enabled;
-
-  /// Creates a new [ContributorInsightsSpecification].
-  /// [enabled] Indicates whether CloudWatch Contributor Insights are to be enabled (true) or disabled (false).
-  const ContributorInsightsSpecification({
-    this.enabled,
-  });
-
+  final pulumi.Input<bool?>? enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': ?enabled,
-    };
+    return <String, dynamic>{'enabled': ?enabled};
   }
 
-  factory ContributorInsightsSpecification.fromMap(Map<String, dynamic> map) {
-    return ContributorInsightsSpecification(
-      enabled: (() { final guardedValue = map['enabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enabled: pulumi.decodeOptionalInput(map['enabled'], pulumi.decodeBool),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'lf_tag_args.dart';
 import 'lf_tag_state.dart';
 
@@ -150,10 +151,13 @@ import 'lf_tag_state.dart';
 class LfTag extends pulumi.CustomResource {
   /// ID of the Data Catalog to create the tag in. If omitted, this defaults to the AWS Account ID.
   late final pulumi.Output<String> catalogId;
+
   /// Key-name for the tag.
   late final pulumi.Output<String> key;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of possible values an attribute can take.
   late final pulumi.Output<List<String>> values;
 
@@ -161,20 +165,23 @@ class LfTag extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [LfTag]. {@macro pulumi_lakeformation_lf_tag_lf_tag_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  LfTag(
-    String name, {
-    LfTagArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:lakeformation/lfTag:LfTag',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  LfTag(String name, {LfTagArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:lakeformation/lfTag:LfTag',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     catalogId = registerOutput<String>('catalogId');
     key = registerOutput<String>('key');
     region = registerOutput<String>('region');
-    values = registerOutput<List<String>>('values', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    values = registerOutput<List<String>>(
+      'values',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [LfTag] resource's state with the given [name] and [id].
@@ -196,15 +203,21 @@ class LfTag extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:lakeformation/lfTag:LfTag',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:lakeformation/lfTag:LfTag',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     catalogId = registerOutput<String>('catalogId');
     key = registerOutput<String>('key');
     region = registerOutput<String>('region');
-    values = registerOutput<List<String>>('values', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    values = registerOutput<List<String>>(
+      'values',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LfTag] resource.
@@ -219,6 +232,12 @@ class LfTag extends pulumi.CustomResource {
     catalogId = registerOutput<String>('catalogId');
     key = registerOutput<String>('key');
     region = registerOutput<String>('region');
-    values = registerOutput<List<String>>('values', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    values = registerOutput<List<String>>(
+      'values',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

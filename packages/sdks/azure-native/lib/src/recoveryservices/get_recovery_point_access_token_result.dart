@@ -1,42 +1,32 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'workload_crr_access_token_response.dart';
 
 /// Result data returned by getRecoveryPointAccessToken.
-class GetRecoveryPointAccessTokenResult {
+class const GetRecoveryPointAccessTokenResult({
   /// Optional ETag.
-  final String? eTag;
+  final String? eTag,
+
   /// Resource Id represents the complete path to the resource.
-  final String? id;
+  final String? id,
+
   /// Resource location.
-  final String? location;
+  final String? location,
+
   /// Resource name associated with the resource.
-  final String? name;
+  final String? name,
+
   /// CrrAccessTokenResource properties
-  final WorkloadCrrAccessTokenResponse? properties;
+  final WorkloadCrrAccessTokenResponse? properties,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// Resource type represents the complete path of the form Namespace/ResourceType/ResourceType/...
-  final String? type;
-
-  /// Creates a new [GetRecoveryPointAccessTokenResult].
-  /// [eTag] Optional ETag.
-  /// [id] Resource Id represents the complete path to the resource.
-  /// [location] Resource location.
-  /// [name] Resource name associated with the resource.
-  /// [properties] CrrAccessTokenResource properties
-  /// [tags] Resource tags.
-  /// [type] Resource type represents the complete path of the form Namespace/ResourceType/ResourceType/...
-  const GetRecoveryPointAccessTokenResult({
-    this.eTag,
-    this.id,
-    this.location,
-    this.name,
-    this.properties,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eTag': ?eTag,
@@ -49,15 +39,21 @@ class GetRecoveryPointAccessTokenResult {
     };
   }
 
-  factory GetRecoveryPointAccessTokenResult.fromMap(Map<String, dynamic> map) {
-    return GetRecoveryPointAccessTokenResult(
-      eTag: (() { final guardedValue = map['eTag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return WorkloadCrrAccessTokenResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eTag: pulumi.decodeOptional(map['eTag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        WorkloadCrrAccessTokenResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

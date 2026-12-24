@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getQueuedResource.
 /// {@endtemplate}
 /// {@macro pulumi_tpu_v2alpha1_get_queued_resource_args_doc}
-class GetQueuedResourceArgs {
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> queuedResourceId;
-
-  /// Creates a new [GetQueuedResourceArgs].
-  /// [location] Required.
-  /// [project] Optional.
-  /// [queuedResourceId] Required.
-  const GetQueuedResourceArgs({
-    required this.location,
-    this.project,
-    required this.queuedResourceId,
-  });
-
+class const GetQueuedResourceArgs({
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> queuedResourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -29,11 +19,14 @@ class GetQueuedResourceArgs {
     };
   }
 
-  factory GetQueuedResourceArgs.fromMap(Map<String, dynamic> map) {
-    return GetQueuedResourceArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      queuedResourceId: pulumi.Input.fromValue(map['queuedResourceId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      queuedResourceId: pulumi.decodeInput(
+        map['queuedResourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

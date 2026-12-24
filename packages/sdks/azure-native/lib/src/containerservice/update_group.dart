@@ -3,26 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A group to be updated.
-class UpdateGroup {
+class const UpdateGroup({
   /// Name of the group.
   /// It must match a group name of an existing fleet member.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [UpdateGroup].
-  /// [name] Name of the group.
-  const UpdateGroup({
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': name,
-    };
+    return <String, dynamic>{'name': name};
   }
 
-  factory UpdateGroup.fromMap(Map<String, dynamic> map) {
-    return UpdateGroup(
-      name: pulumi.Input.fromValue(map['name'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(name: pulumi.decodeInput(map['name'], pulumi.decodeString));
   }
 }

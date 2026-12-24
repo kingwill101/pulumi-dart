@@ -1,7 +1,9 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines a schedule that runs on specific days of the week. Specify one or more days. The following options are available: MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY.
-enum ResourcePolicyWeeklyCycleDayOfWeekDayComputeBeta implements pulumi.PulumiEnum<String> {
+enum ResourcePolicyWeeklyCycleDayOfWeekDayComputeBeta(
+  @override final String wireValue,
+) implements pulumi.PulumiEnum<String> {
   friday("FRIDAY"),
   invalid("INVALID"),
   monday("MONDAY"),
@@ -11,16 +13,19 @@ enum ResourcePolicyWeeklyCycleDayOfWeekDayComputeBeta implements pulumi.PulumiEn
   tuesday("TUESDAY"),
   wednesday("WEDNESDAY");
 
-  const ResourcePolicyWeeklyCycleDayOfWeekDayComputeBeta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ResourcePolicyWeeklyCycleDayOfWeekDayComputeBeta fromValue(String value) {
-    for (final item in ResourcePolicyWeeklyCycleDayOfWeekDayComputeBeta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ResourcePolicyWeeklyCycleDayOfWeekDayComputeBeta value: $value');
-  }
+  static ResourcePolicyWeeklyCycleDayOfWeekDayComputeBeta fromValue(
+    String value,
+  ) => switch (value) {
+    "FRIDAY" => .friday,
+    "INVALID" => .invalid,
+    "MONDAY" => .monday,
+    "SATURDAY" => .saturday,
+    "SUNDAY" => .sunday,
+    "THURSDAY" => .thursday,
+    "TUESDAY" => .tuesday,
+    "WEDNESDAY" => .wednesday,
+    _ => throw ArgumentError(
+      'Unknown ResourcePolicyWeeklyCycleDayOfWeekDayComputeBeta value: $value',
+    ),
+  };
 }

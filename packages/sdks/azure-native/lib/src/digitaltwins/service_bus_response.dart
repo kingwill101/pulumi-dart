@@ -1,60 +1,45 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'managed_identity_reference_response.dart';
 
 /// Properties related to ServiceBus.
-class ServiceBusResponse {
+class const ServiceBusResponse({
   /// Specifies the authentication type being used for connecting to the endpoint. Defaults to 'KeyBased'. If 'KeyBased' is selected, a connection string must be specified (at least the primary connection string). If 'IdentityBased' is select, the endpointUri and entityPath properties must be specified.
-  final pulumi.Input<String?>? authenticationType;
+  final pulumi.Input<String?>? authenticationType,
+
   /// Time when the Endpoint was added to DigitalTwinsInstance.
-  final pulumi.Input<String> createdTime;
+  required final pulumi.Input<String> createdTime,
+
   /// Dead letter storage secret for key-based authentication. Will be obfuscated during read.
-  final pulumi.Input<String?>? deadLetterSecret;
+  final pulumi.Input<String?>? deadLetterSecret,
+
   /// Dead letter storage URL for identity-based authentication.
-  final pulumi.Input<String?>? deadLetterUri;
+  final pulumi.Input<String?>? deadLetterUri,
+
   /// The type of Digital Twins endpoint
   /// Expected value is 'ServiceBus'.
-  final pulumi.Input<String> endpointType;
+  required final pulumi.Input<String> endpointType,
+
   /// The URL of the ServiceBus namespace for identity-based authentication. It must include the protocol 'sb://'.
-  final pulumi.Input<String?>? endpointUri;
+  final pulumi.Input<String?>? endpointUri,
+
   /// The ServiceBus Topic name for identity-based authentication.
-  final pulumi.Input<String?>? entityPath;
+  final pulumi.Input<String?>? entityPath,
+
   /// Managed identity properties for the endpoint.
-  final pulumi.Input<ManagedIdentityReferenceResponse?>? identity;
+  final pulumi.Input<ManagedIdentityReferenceResponse?>? identity,
+
   /// PrimaryConnectionString of the endpoint for key-based authentication. Will be obfuscated during read.
-  final pulumi.Input<String?>? primaryConnectionString;
+  final pulumi.Input<String?>? primaryConnectionString,
+
   /// The provisioning state.
-  final pulumi.Input<String> provisioningState;
+  required final pulumi.Input<String> provisioningState,
+
   /// SecondaryConnectionString of the endpoint for key-based authentication. Will be obfuscated during read.
-  final pulumi.Input<String?>? secondaryConnectionString;
-
-  /// Creates a new [ServiceBusResponse].
-  /// [authenticationType] Specifies the authentication type being used for connecting to the endpoint. Defaults to 'KeyBased'. If 'KeyBased' is selected, a connection string must be specified (at least the primary connection string). If 'IdentityBased' is select, the endpointUri and entityPath properties must be specified.
-  /// [createdTime] Time when the Endpoint was added to DigitalTwinsInstance.
-  /// [deadLetterSecret] Dead letter storage secret for key-based authentication. Will be obfuscated during read.
-  /// [deadLetterUri] Dead letter storage URL for identity-based authentication.
-  /// [endpointType] The type of Digital Twins endpoint
-  /// [endpointUri] The URL of the ServiceBus namespace for identity-based authentication. It must include the protocol 'sb://'.
-  /// [entityPath] The ServiceBus Topic name for identity-based authentication.
-  /// [identity] Managed identity properties for the endpoint.
-  /// [primaryConnectionString] PrimaryConnectionString of the endpoint for key-based authentication. Will be obfuscated during read.
-  /// [provisioningState] The provisioning state.
-  /// [secondaryConnectionString] SecondaryConnectionString of the endpoint for key-based authentication. Will be obfuscated during read.
-  const ServiceBusResponse({
-    this.authenticationType,
-    required this.createdTime,
-    this.deadLetterSecret,
-    this.deadLetterUri,
-    required this.endpointType,
-    this.endpointUri,
-    this.entityPath,
-    this.identity,
-    this.primaryConnectionString,
-    required this.provisioningState,
-    this.secondaryConnectionString,
-  });
-
+  final pulumi.Input<String?>? secondaryConnectionString,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'authenticationType': ?authenticationType,
@@ -64,26 +49,60 @@ class ServiceBusResponse {
       'endpointType': endpointType,
       'endpointUri': ?endpointUri,
       'entityPath': ?entityPath,
-      'identity': ?pulumi.Input.mapOptionalInputValue<ManagedIdentityReferenceResponse, Map<String, dynamic>>(identity, (value) => value.toMap()),
+      'identity':
+          ?pulumi.Input.mapOptionalInputValue<
+            ManagedIdentityReferenceResponse,
+            Map<String, dynamic>
+          >(identity, (value) => value.toMap()),
       'primaryConnectionString': ?primaryConnectionString,
       'provisioningState': provisioningState,
       'secondaryConnectionString': ?secondaryConnectionString,
     };
   }
 
-  factory ServiceBusResponse.fromMap(Map<String, dynamic> map) {
-    return ServiceBusResponse(
-      authenticationType: (() { final guardedValue = map['authenticationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createdTime: pulumi.Input.fromValue(map['createdTime'] as String),
-      deadLetterSecret: (() { final guardedValue = map['deadLetterSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deadLetterUri: (() { final guardedValue = map['deadLetterUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      endpointType: pulumi.Input.fromValue(map['endpointType'] as String),
-      endpointUri: (() { final guardedValue = map['endpointUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      entityPath: (() { final guardedValue = map['entityPath']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(ManagedIdentityReferenceResponse.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      primaryConnectionString: (() { final guardedValue = map['primaryConnectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      provisioningState: pulumi.Input.fromValue(map['provisioningState'] as String),
-      secondaryConnectionString: (() { final guardedValue = map['secondaryConnectionString']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      authenticationType: pulumi.decodeOptionalInput(
+        map['authenticationType'],
+        pulumi.decodeString,
+      ),
+      createdTime: pulumi.decodeInput(map['createdTime'], pulumi.decodeString),
+      deadLetterSecret: pulumi.decodeOptionalInput(
+        map['deadLetterSecret'],
+        pulumi.decodeString,
+      ),
+      deadLetterUri: pulumi.decodeOptionalInput(
+        map['deadLetterUri'],
+        pulumi.decodeString,
+      ),
+      endpointType: pulumi.decodeInput(
+        map['endpointType'],
+        pulumi.decodeString,
+      ),
+      endpointUri: pulumi.decodeOptionalInput(
+        map['endpointUri'],
+        pulumi.decodeString,
+      ),
+      entityPath: pulumi.decodeOptionalInput(
+        map['entityPath'],
+        pulumi.decodeString,
+      ),
+      identity: pulumi.decodeOptionalObjectInput(
+        map['identity'],
+        ManagedIdentityReferenceResponse.fromMap,
+      ),
+      primaryConnectionString: pulumi.decodeOptionalInput(
+        map['primaryConnectionString'],
+        pulumi.decodeString,
+      ),
+      provisioningState: pulumi.decodeInput(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      secondaryConnectionString: pulumi.decodeOptionalInput(
+        map['secondaryConnectionString'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

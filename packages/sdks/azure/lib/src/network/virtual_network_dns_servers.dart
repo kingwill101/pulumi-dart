@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'virtual_network_dns_servers_args.dart';
 import 'virtual_network_dns_servers_state.dart';
 
@@ -295,6 +296,7 @@ import 'virtual_network_dns_servers_state.dart';
 class VirtualNetworkDnsServers extends pulumi.CustomResource {
   /// List of IP addresses of DNS servers
   late final pulumi.Output<List<String>?> dnsServers;
+
   /// The ID of the Virtual Network that should be linked to the DNS Zone. Changing this forces a new resource to be created.
   late final pulumi.Output<String> virtualNetworkId;
 
@@ -307,12 +309,18 @@ class VirtualNetworkDnsServers extends pulumi.CustomResource {
     VirtualNetworkDnsServersArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/virtualNetworkDnsServers:VirtualNetworkDnsServers',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/virtualNetworkDnsServers:VirtualNetworkDnsServers',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     virtualNetworkId = registerOutput<String>('virtualNetworkId');
   }
 
@@ -335,12 +343,18 @@ class VirtualNetworkDnsServers extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:network/virtualNetworkDnsServers:VirtualNetworkDnsServers',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+         'azure:network/virtualNetworkDnsServers:VirtualNetworkDnsServers',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     virtualNetworkId = registerOutput<String>('virtualNetworkId');
   }
 
@@ -353,7 +367,13 @@ class VirtualNetworkDnsServers extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    dnsServers = registerOutput<List<String>?>('dnsServers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dnsServers = registerOutput<List<String>?>(
+      'dnsServers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     virtualNetworkId = registerOutput<String>('virtualNetworkId');
   }
 }

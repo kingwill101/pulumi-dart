@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum WebFunctionRuntime implements pulumi.PulumiEnum<String> {
+enum WebFunctionRuntime(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   nodeJS24X("nodejs24.x"),
   nODEJSLATEST("nodejs-latest");
 
-  const WebFunctionRuntime(this.wireValue);
-  @override
-  final String wireValue;
-
-  static WebFunctionRuntime fromValue(String value) {
-    for (final item in WebFunctionRuntime.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown WebFunctionRuntime value: $value');
-  }
+  static WebFunctionRuntime fromValue(String value) => switch (value) {
+    "nodejs24.x" => .nodeJS24X,
+    "nodejs-latest" => .nODEJSLATEST,
+    _ => throw ArgumentError('Unknown WebFunctionRuntime value: $value'),
+  };
 }

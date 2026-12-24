@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'repository_args.dart';
 import 'repository_git_remote_settings.dart';
 import 'repository_state.dart';
@@ -520,39 +521,52 @@ class Repository extends pulumi.CustomResource {
   ///
   /// Possible values: `DELETE`, `FORCE`, 'PREVENT', 'ABANDON'. Defaults to `DELETE`.
   late final pulumi.Output<String> deletionPolicy;
+
   /// Optional. The repository's user-friendly name.
   late final pulumi.Output<String?> displayName;
+
   /// All of labels (key/value pairs) present on the resource in GCP, including the labels configured through Pulumi, other clients and services.
   late final pulumi.Output<Map<String, String>> effectiveLabels;
+
   /// Optional. If set, configures this repository to be linked to a Git remote.
   /// Structure is documented below.
   late final pulumi.Output<RepositoryGitRemoteSettings?> gitRemoteSettings;
+
   /// Optional. The reference to a KMS encryption key. If provided, it will be used to encrypt user data in the repository and all child resources.
   /// It is not possible to add or update the encryption key after the repository is created. Example projects/[kmsProjectId]/locations/[region]/keyRings/[keyRegion]/cryptoKeys/[key]
   late final pulumi.Output<String?> kmsKeyName;
+
   /// Optional. Repository user labels.
   /// An object containing a list of "key": value pairs. Example: { "name": "wrench", "mass": "1.3kg", "count": "3" }.
   ///
   /// **Note**: This field is non-authoritative, and will only manage the labels present in your configuration.
   /// Please refer to the field `effectiveLabels` for all of the labels present on the resource.
   late final pulumi.Output<Map<String, String>?> labels;
+
   /// The repository's name.
   late final pulumi.Output<String> name;
+
   /// Optional. The name of the Secret Manager secret version to be used to interpolate variables into the .npmrc file for package installation operations. Must be in the format projects/*/secrets/*/versions/*. The file itself must be in a JSON format.
   late final pulumi.Output<String?> npmrcEnvironmentVariablesSecretVersion;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The combination of labels configured directly on the resource
   /// and default labels configured on the provider.
   late final pulumi.Output<Map<String, String>> pulumiLabels;
+
   /// A reference to the region
   late final pulumi.Output<String> region;
+
   /// The service account to run workflow invocations under.
   late final pulumi.Output<String?> serviceAccount;
+
   /// If set, fields of workspaceCompilationOverrides override the default compilation settings that are specified in dataform.json when creating workspace-scoped compilation results.
   /// Structure is documented below.
-  late final pulumi.Output<RepositoryWorkspaceCompilationOverrides?> workspaceCompilationOverrides;
+  late final pulumi.Output<RepositoryWorkspaceCompilationOverrides?>
+  workspaceCompilationOverrides;
 
   /// Creates a new [Repository].
   /// [name] The Pulumi resource name.
@@ -563,25 +577,58 @@ class Repository extends pulumi.CustomResource {
     RepositoryArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataform/repository:Repository',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
-        ) {
+         'gcp:dataform/repository:Repository',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+         additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gitRemoteSettings = registerOutput<RepositoryGitRemoteSettings?>('gitRemoteSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryGitRemoteSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gitRemoteSettings = registerOutput<RepositoryGitRemoteSettings?>(
+      'gitRemoteSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryGitRemoteSettings.fromMap),
+    );
     kmsKeyName = registerOutput<String?>('kmsKeyName');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    npmrcEnvironmentVariablesSecretVersion = registerOutput<String?>('npmrcEnvironmentVariablesSecretVersion');
+    npmrcEnvironmentVariablesSecretVersion = registerOutput<String?>(
+      'npmrcEnvironmentVariablesSecretVersion',
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
     serviceAccount = registerOutput<String?>('serviceAccount');
-    workspaceCompilationOverrides = registerOutput<RepositoryWorkspaceCompilationOverrides?>('workspaceCompilationOverrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryWorkspaceCompilationOverrides.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workspaceCompilationOverrides =
+        registerOutput<RepositoryWorkspaceCompilationOverrides?>(
+          'workspaceCompilationOverrides',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RepositoryWorkspaceCompilationOverrides.fromMap,
+          ),
+        );
   }
 
   /// Gets an existing [Repository] resource's state with the given [name] and [id].
@@ -603,24 +650,57 @@ class Repository extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:dataform/repository:Repository',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:dataform/repository:Repository',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gitRemoteSettings = registerOutput<RepositoryGitRemoteSettings?>('gitRemoteSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryGitRemoteSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gitRemoteSettings = registerOutput<RepositoryGitRemoteSettings?>(
+      'gitRemoteSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryGitRemoteSettings.fromMap),
+    );
     kmsKeyName = registerOutput<String?>('kmsKeyName');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
-    npmrcEnvironmentVariablesSecretVersion = registerOutput<String?>('npmrcEnvironmentVariablesSecretVersion');
+    npmrcEnvironmentVariablesSecretVersion = registerOutput<String?>(
+      'npmrcEnvironmentVariablesSecretVersion',
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
     serviceAccount = registerOutput<String?>('serviceAccount');
-    workspaceCompilationOverrides = registerOutput<RepositoryWorkspaceCompilationOverrides?>('workspaceCompilationOverrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryWorkspaceCompilationOverrides.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workspaceCompilationOverrides =
+        registerOutput<RepositoryWorkspaceCompilationOverrides?>(
+          'workspaceCompilationOverrides',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RepositoryWorkspaceCompilationOverrides.fromMap,
+          ),
+        );
   }
 
   /// Creates a typed reference to an existing [Repository] resource.
@@ -630,21 +710,54 @@ class Repository extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
+        additionalSecretOutputs: const ['effectiveLabels', 'pulumiLabels'],
         isResourceReference: true,
       ) {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String?>('displayName');
-    effectiveLabels = registerOutput<Map<String, String>>('effectiveLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
-    gitRemoteSettings = registerOutput<RepositoryGitRemoteSettings?>('gitRemoteSettings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryGitRemoteSettings.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    effectiveLabels = registerOutput<Map<String, String>>(
+      'effectiveLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
+    gitRemoteSettings = registerOutput<RepositoryGitRemoteSettings?>(
+      'gitRemoteSettings',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RepositoryGitRemoteSettings.fromMap),
+    );
     kmsKeyName = registerOutput<String?>('kmsKeyName');
-    labels = registerOutput<Map<String, String>?>('labels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    this.name = registerOutput<String>('name');
-    npmrcEnvironmentVariablesSecretVersion = registerOutput<String?>('npmrcEnvironmentVariablesSecretVersion');
+    labels = registerOutput<Map<String, String>?>(
+      'labels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
+    npmrcEnvironmentVariablesSecretVersion = registerOutput<String?>(
+      'npmrcEnvironmentVariablesSecretVersion',
+    );
     project = registerOutput<String>('project');
-    pulumiLabels = registerOutput<Map<String, String>>('pulumiLabels', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); }, isSecret: true);
+    pulumiLabels = registerOutput<Map<String, String>>(
+      'pulumiLabels',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     region = registerOutput<String>('region');
     serviceAccount = registerOutput<String?>('serviceAccount');
-    workspaceCompilationOverrides = registerOutput<RepositoryWorkspaceCompilationOverrides?>('workspaceCompilationOverrides', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RepositoryWorkspaceCompilationOverrides.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    workspaceCompilationOverrides =
+        registerOutput<RepositoryWorkspaceCompilationOverrides?>(
+          'workspaceCompilationOverrides',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            RepositoryWorkspaceCompilationOverrides.fromMap,
+          ),
+        );
   }
 }

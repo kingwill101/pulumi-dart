@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_policy_approval_group.dart';
 import 'access_policy_args.dart';
 import 'access_policy_connection_rules.dart';
@@ -527,35 +528,49 @@ import 'access_policy_state.dart';
 class AccessPolicy extends pulumi.CustomResource {
   /// Identifier.
   late final pulumi.Output<String> accountId;
+
   /// Administrators who can approve a temporary authentication request.
   late final pulumi.Output<List<AccessPolicyApprovalGroup>?> approvalGroups;
+
   /// Requires the user to request access from an administrator at the start of each session.
   late final pulumi.Output<bool?> approvalRequired;
+
   /// The rules that define how users may connect to targets secured by your application.
   late final pulumi.Output<AccessPolicyConnectionRules?> connectionRules;
   late final pulumi.Output<String> createdAt;
+
   /// The action Access will take if a user matches this policy. Infrastructure application policies can only use the Allow action.
   /// Available values: "allow", "deny", "nonIdentity", "bypass".
   late final pulumi.Output<String> decision;
+
   /// Rules evaluated with a NOT logical operator. To match the policy, a user cannot meet any of the Exclude rules.
   late final pulumi.Output<List<AccessPolicyExclude>> excludes;
+
   /// Rules evaluated with an OR logical operator. A user needs to meet only one of the Include rules.
   late final pulumi.Output<List<AccessPolicyInclude>> includes;
+
   /// Require this application to be served in an isolated browser for users matching this policy. 'Client Web Isolation' must be on for the account in order to use this feature.
   late final pulumi.Output<bool?> isolationRequired;
+
   /// Configures multi-factor authentication (MFA) settings.
   late final pulumi.Output<AccessPolicyMfaConfig?> mfaConfig;
+
   /// The name of the Access policy.
   late final pulumi.Output<String> name;
+
   /// The account ID used to resolve policy resources and identity for cross-account WARP authentication. The account must be trusted by the account that owns this policy.
   late final pulumi.Output<String?> policyResolutionAccountId;
+
   /// A custom message that will appear on the purpose justification screen.
   late final pulumi.Output<String?> purposeJustificationPrompt;
+
   /// Require users to enter a justification when they log in to the application.
   late final pulumi.Output<bool?> purposeJustificationRequired;
+
   /// Rules evaluated with an AND logical operator. To match the policy, a user must meet all of the Require rules.
   late final pulumi.Output<List<AccessPolicyRequire>> requires;
   late final pulumi.Output<bool> reusable;
+
   /// The amount of time that tokens issued for the application will be valid. Must be in the format `300ms` or `2h45m`. Valid time units are: ns, us (or µs), ms, s, m, h.
   late final pulumi.Output<String?> sessionDuration;
   late final pulumi.Output<String> updatedAt;
@@ -569,26 +584,65 @@ class AccessPolicy extends pulumi.CustomResource {
     AccessPolicyArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessPolicy:AccessPolicy',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/accessPolicy:AccessPolicy',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
-    approvalGroups = registerOutput<List<AccessPolicyApprovalGroup>?>('approvalGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessPolicyApprovalGroup>(guardedValue, (value) => AccessPolicyApprovalGroup.fromMap((value as Map).cast<String, dynamic>())); });
+    approvalGroups = registerOutput<List<AccessPolicyApprovalGroup>?>(
+      'approvalGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccessPolicyApprovalGroup.fromMap),
+      ),
+    );
     approvalRequired = registerOutput<bool?>('approvalRequired');
-    connectionRules = registerOutput<AccessPolicyConnectionRules?>('connectionRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPolicyConnectionRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectionRules = registerOutput<AccessPolicyConnectionRules?>(
+      'connectionRules',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessPolicyConnectionRules.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
     decision = registerOutput<String>('decision');
-    excludes = registerOutput<List<AccessPolicyExclude>>('excludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessPolicyExclude>(guardedValue, (value) => AccessPolicyExclude.fromMap((value as Map).cast<String, dynamic>())); });
-    includes = registerOutput<List<AccessPolicyInclude>>('includes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessPolicyInclude>(guardedValue, (value) => AccessPolicyInclude.fromMap((value as Map).cast<String, dynamic>())); });
+    excludes = registerOutput<List<AccessPolicyExclude>>(
+      'excludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessPolicyExclude.fromMap),
+      ),
+    );
+    includes = registerOutput<List<AccessPolicyInclude>>(
+      'includes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessPolicyInclude.fromMap),
+      ),
+    );
     isolationRequired = registerOutput<bool?>('isolationRequired');
-    mfaConfig = registerOutput<AccessPolicyMfaConfig?>('mfaConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPolicyMfaConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mfaConfig = registerOutput<AccessPolicyMfaConfig?>(
+      'mfaConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessPolicyMfaConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    policyResolutionAccountId = registerOutput<String?>('policyResolutionAccountId');
-    purposeJustificationPrompt = registerOutput<String?>('purposeJustificationPrompt');
-    purposeJustificationRequired = registerOutput<bool?>('purposeJustificationRequired');
-    requires = registerOutput<List<AccessPolicyRequire>>('requires', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessPolicyRequire>(guardedValue, (value) => AccessPolicyRequire.fromMap((value as Map).cast<String, dynamic>())); });
+    policyResolutionAccountId = registerOutput<String?>(
+      'policyResolutionAccountId',
+    );
+    purposeJustificationPrompt = registerOutput<String?>(
+      'purposeJustificationPrompt',
+    );
+    purposeJustificationRequired = registerOutput<bool?>(
+      'purposeJustificationRequired',
+    );
+    requires = registerOutput<List<AccessPolicyRequire>>(
+      'requires',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessPolicyRequire.fromMap),
+      ),
+    );
     reusable = registerOutput<bool>('reusable');
     sessionDuration = registerOutput<String?>('sessionDuration');
     updatedAt = registerOutput<String>('updatedAt');
@@ -613,26 +667,65 @@ class AccessPolicy extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/accessPolicy:AccessPolicy',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/accessPolicy:AccessPolicy',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
-    approvalGroups = registerOutput<List<AccessPolicyApprovalGroup>?>('approvalGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessPolicyApprovalGroup>(guardedValue, (value) => AccessPolicyApprovalGroup.fromMap((value as Map).cast<String, dynamic>())); });
+    approvalGroups = registerOutput<List<AccessPolicyApprovalGroup>?>(
+      'approvalGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccessPolicyApprovalGroup.fromMap),
+      ),
+    );
     approvalRequired = registerOutput<bool?>('approvalRequired');
-    connectionRules = registerOutput<AccessPolicyConnectionRules?>('connectionRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPolicyConnectionRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectionRules = registerOutput<AccessPolicyConnectionRules?>(
+      'connectionRules',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessPolicyConnectionRules.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
     decision = registerOutput<String>('decision');
-    excludes = registerOutput<List<AccessPolicyExclude>>('excludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessPolicyExclude>(guardedValue, (value) => AccessPolicyExclude.fromMap((value as Map).cast<String, dynamic>())); });
-    includes = registerOutput<List<AccessPolicyInclude>>('includes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessPolicyInclude>(guardedValue, (value) => AccessPolicyInclude.fromMap((value as Map).cast<String, dynamic>())); });
+    excludes = registerOutput<List<AccessPolicyExclude>>(
+      'excludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessPolicyExclude.fromMap),
+      ),
+    );
+    includes = registerOutput<List<AccessPolicyInclude>>(
+      'includes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessPolicyInclude.fromMap),
+      ),
+    );
     isolationRequired = registerOutput<bool?>('isolationRequired');
-    mfaConfig = registerOutput<AccessPolicyMfaConfig?>('mfaConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPolicyMfaConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    mfaConfig = registerOutput<AccessPolicyMfaConfig?>(
+      'mfaConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessPolicyMfaConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    policyResolutionAccountId = registerOutput<String?>('policyResolutionAccountId');
-    purposeJustificationPrompt = registerOutput<String?>('purposeJustificationPrompt');
-    purposeJustificationRequired = registerOutput<bool?>('purposeJustificationRequired');
-    requires = registerOutput<List<AccessPolicyRequire>>('requires', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessPolicyRequire>(guardedValue, (value) => AccessPolicyRequire.fromMap((value as Map).cast<String, dynamic>())); });
+    policyResolutionAccountId = registerOutput<String?>(
+      'policyResolutionAccountId',
+    );
+    purposeJustificationPrompt = registerOutput<String?>(
+      'purposeJustificationPrompt',
+    );
+    purposeJustificationRequired = registerOutput<bool?>(
+      'purposeJustificationRequired',
+    );
+    requires = registerOutput<List<AccessPolicyRequire>>(
+      'requires',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessPolicyRequire.fromMap),
+      ),
+    );
     reusable = registerOutput<bool>('reusable');
     sessionDuration = registerOutput<String?>('sessionDuration');
     updatedAt = registerOutput<String>('updatedAt');
@@ -648,20 +741,59 @@ class AccessPolicy extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     accountId = registerOutput<String>('accountId');
-    approvalGroups = registerOutput<List<AccessPolicyApprovalGroup>?>('approvalGroups', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessPolicyApprovalGroup>(guardedValue, (value) => AccessPolicyApprovalGroup.fromMap((value as Map).cast<String, dynamic>())); });
+    approvalGroups = registerOutput<List<AccessPolicyApprovalGroup>?>(
+      'approvalGroups',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccessPolicyApprovalGroup.fromMap),
+      ),
+    );
     approvalRequired = registerOutput<bool?>('approvalRequired');
-    connectionRules = registerOutput<AccessPolicyConnectionRules?>('connectionRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPolicyConnectionRules.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    connectionRules = registerOutput<AccessPolicyConnectionRules?>(
+      'connectionRules',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessPolicyConnectionRules.fromMap),
+    );
     createdAt = registerOutput<String>('createdAt');
     decision = registerOutput<String>('decision');
-    excludes = registerOutput<List<AccessPolicyExclude>>('excludes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessPolicyExclude>(guardedValue, (value) => AccessPolicyExclude.fromMap((value as Map).cast<String, dynamic>())); });
-    includes = registerOutput<List<AccessPolicyInclude>>('includes', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessPolicyInclude>(guardedValue, (value) => AccessPolicyInclude.fromMap((value as Map).cast<String, dynamic>())); });
+    excludes = registerOutput<List<AccessPolicyExclude>>(
+      'excludes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessPolicyExclude.fromMap),
+      ),
+    );
+    includes = registerOutput<List<AccessPolicyInclude>>(
+      'includes',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessPolicyInclude.fromMap),
+      ),
+    );
     isolationRequired = registerOutput<bool?>('isolationRequired');
-    mfaConfig = registerOutput<AccessPolicyMfaConfig?>('mfaConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPolicyMfaConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    policyResolutionAccountId = registerOutput<String?>('policyResolutionAccountId');
-    purposeJustificationPrompt = registerOutput<String?>('purposeJustificationPrompt');
-    purposeJustificationRequired = registerOutput<bool?>('purposeJustificationRequired');
-    requires = registerOutput<List<AccessPolicyRequire>>('requires', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessPolicyRequire>(guardedValue, (value) => AccessPolicyRequire.fromMap((value as Map).cast<String, dynamic>())); });
+    mfaConfig = registerOutput<AccessPolicyMfaConfig?>(
+      'mfaConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessPolicyMfaConfig.fromMap),
+    );
+    name = registerOutput<String>('name');
+    policyResolutionAccountId = registerOutput<String?>(
+      'policyResolutionAccountId',
+    );
+    purposeJustificationPrompt = registerOutput<String?>(
+      'purposeJustificationPrompt',
+    );
+    purposeJustificationRequired = registerOutput<bool?>(
+      'purposeJustificationRequired',
+    );
+    requires = registerOutput<List<AccessPolicyRequire>>(
+      'requires',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, AccessPolicyRequire.fromMap),
+      ),
+    );
     reusable = registerOutput<bool>('reusable');
     sessionDuration = registerOutput<String?>('sessionDuration');
     updatedAt = registerOutput<String>('updatedAt');

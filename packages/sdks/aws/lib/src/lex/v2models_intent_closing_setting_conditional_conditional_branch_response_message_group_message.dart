@@ -1,48 +1,84 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'v2models_intent_closing_setting_conditional_conditional_branch_response_message_group_message_custom_payload.dart';
 import 'v2models_intent_closing_setting_conditional_conditional_branch_response_message_group_message_image_response_card.dart';
 import 'v2models_intent_closing_setting_conditional_conditional_branch_response_message_group_message_plain_text_message.dart';
 import 'v2models_intent_closing_setting_conditional_conditional_branch_response_message_group_message_ssml_message.dart';
 
-class V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessage {
+class const V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessage({
   /// Configuration block for a message in a custom format defined by the client application. See `customPayload`.
-  final pulumi.Input<V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageCustomPayload?>? customPayload;
+  final pulumi.Input<
+    V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageCustomPayload?
+  >?
+  customPayload,
+
   /// Configuration block for a message that defines a response card that the client application can show to the user. See `imageResponseCard`.
-  final pulumi.Input<V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageImageResponseCard?>? imageResponseCard;
+  final pulumi.Input<
+    V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageImageResponseCard?
+  >?
+  imageResponseCard,
+
   /// Configuration block for a message in plain text format. See `plainTextMessage`.
-  final pulumi.Input<V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessagePlainTextMessage?>? plainTextMessage;
+  final pulumi.Input<
+    V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessagePlainTextMessage?
+  >?
+  plainTextMessage,
+
   /// Configuration block for a message in Speech Synthesis Markup Language (SSML). See `ssmlMessage`.
-  final pulumi.Input<V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageSsmlMessage?>? ssmlMessage;
-
-  /// Creates a new [V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessage].
-  /// [customPayload] Configuration block for a message in a custom format defined by the client application. See `customPayload`.
-  /// [imageResponseCard] Configuration block for a message that defines a response card that the client application can show to the user. See `imageResponseCard`.
-  /// [plainTextMessage] Configuration block for a message in plain text format. See `plainTextMessage`.
-  /// [ssmlMessage] Configuration block for a message in Speech Synthesis Markup Language (SSML). See `ssmlMessage`.
-  const V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessage({
-    this.customPayload,
-    this.imageResponseCard,
-    this.plainTextMessage,
-    this.ssmlMessage,
-  });
-
+  final pulumi.Input<
+    V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageSsmlMessage?
+  >?
+  ssmlMessage,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'customPayload': ?pulumi.Input.mapOptionalInputValue<V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageCustomPayload, Map<String, dynamic>>(customPayload, (value) => value.toMap()),
-      'imageResponseCard': ?pulumi.Input.mapOptionalInputValue<V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageImageResponseCard, Map<String, dynamic>>(imageResponseCard, (value) => value.toMap()),
-      'plainTextMessage': ?pulumi.Input.mapOptionalInputValue<V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessagePlainTextMessage, Map<String, dynamic>>(plainTextMessage, (value) => value.toMap()),
-      'ssmlMessage': ?pulumi.Input.mapOptionalInputValue<V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageSsmlMessage, Map<String, dynamic>>(ssmlMessage, (value) => value.toMap()),
+      'customPayload':
+          ?pulumi.Input.mapOptionalInputValue<
+            V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageCustomPayload,
+            Map<String, dynamic>
+          >(customPayload, (value) => value.toMap()),
+      'imageResponseCard':
+          ?pulumi.Input.mapOptionalInputValue<
+            V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageImageResponseCard,
+            Map<String, dynamic>
+          >(imageResponseCard, (value) => value.toMap()),
+      'plainTextMessage':
+          ?pulumi.Input.mapOptionalInputValue<
+            V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessagePlainTextMessage,
+            Map<String, dynamic>
+          >(plainTextMessage, (value) => value.toMap()),
+      'ssmlMessage':
+          ?pulumi.Input.mapOptionalInputValue<
+            V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageSsmlMessage,
+            Map<String, dynamic>
+          >(ssmlMessage, (value) => value.toMap()),
     };
   }
 
-  factory V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessage.fromMap(Map<String, dynamic> map) {
-    return V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessage(
-      customPayload: (() { final guardedValue = map['customPayload']; if (guardedValue == null) return null; return pulumi.Input.fromValue(V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageCustomPayload.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      imageResponseCard: (() { final guardedValue = map['imageResponseCard']; if (guardedValue == null) return null; return pulumi.Input.fromValue(V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageImageResponseCard.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      plainTextMessage: (() { final guardedValue = map['plainTextMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessagePlainTextMessage.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      ssmlMessage: (() { final guardedValue = map['ssmlMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageSsmlMessage.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      customPayload: pulumi.decodeOptionalObjectInput(
+        map['customPayload'],
+        V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageCustomPayload
+            .fromMap,
+      ),
+      imageResponseCard: pulumi.decodeOptionalObjectInput(
+        map['imageResponseCard'],
+        V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageImageResponseCard
+            .fromMap,
+      ),
+      plainTextMessage: pulumi.decodeOptionalObjectInput(
+        map['plainTextMessage'],
+        V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessagePlainTextMessage
+            .fromMap,
+      ),
+      ssmlMessage: pulumi.decodeOptionalObjectInput(
+        map['ssmlMessage'],
+        V2modelsIntentClosingSettingConditionalConditionalBranchResponseMessageGroupMessageSsmlMessage
+            .fromMap,
+      ),
     );
   }
 }

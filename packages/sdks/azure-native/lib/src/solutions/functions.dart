@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_application_args.dart';
 import 'get_application_definition_args.dart';
 import 'get_application_definition_result.dart';
@@ -34,11 +35,13 @@ pulumi.Output<GetApplicationResult> getApplicationOutput(
   GetApplicationArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:solutions:getApplication',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:solutions:getApplication',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationResult.fromMap);
 }
 
 /// Gets the managed application definition.
@@ -65,11 +68,13 @@ pulumi.Output<GetApplicationDefinitionResult> getApplicationDefinitionOutput(
   GetApplicationDefinitionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:solutions:getApplicationDefinition',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetApplicationDefinitionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:solutions:getApplicationDefinition',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetApplicationDefinitionResult.fromMap);
 }
 
 /// Gets the JIT request.
@@ -96,11 +101,13 @@ pulumi.Output<GetJitRequestResult> getJitRequestOutput(
   GetJitRequestArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:solutions:getJitRequest',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetJitRequestResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:solutions:getJitRequest',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetJitRequestResult.fromMap);
 }
 
 /// List allowed upgrade plans for application.
@@ -110,7 +117,8 @@ pulumi.Output<GetJitRequestResult> getJitRequestOutput(
 /// Other available API versions: 2023-12-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native solutions [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_solutions_list_application_allowed_upgrade_plans_args_doc}
 /// [options] Invoke options controlling this call.
-Future<ListApplicationAllowedUpgradePlansResult> listApplicationAllowedUpgradePlans(
+Future<ListApplicationAllowedUpgradePlansResult>
+listApplicationAllowedUpgradePlans(
   ListApplicationAllowedUpgradePlansArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -123,15 +131,18 @@ Future<ListApplicationAllowedUpgradePlansResult> listApplicationAllowedUpgradePl
   return ListApplicationAllowedUpgradePlansResult.fromMap(result);
 }
 
-pulumi.Output<ListApplicationAllowedUpgradePlansResult> listApplicationAllowedUpgradePlansOutput(
+pulumi.Output<ListApplicationAllowedUpgradePlansResult>
+listApplicationAllowedUpgradePlansOutput(
   ListApplicationAllowedUpgradePlansArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:solutions:listApplicationAllowedUpgradePlans',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListApplicationAllowedUpgradePlansResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:solutions:listApplicationAllowedUpgradePlans',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListApplicationAllowedUpgradePlansResult.fromMap);
 }
 
 /// List tokens for application.
@@ -158,9 +169,11 @@ pulumi.Output<ListApplicationTokensResult> listApplicationTokensOutput(
   ListApplicationTokensArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:solutions:listApplicationTokens',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(ListApplicationTokensResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:solutions:listApplicationTokens',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(ListApplicationTokensResult.fromMap);
 }

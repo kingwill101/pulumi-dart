@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNodeType.
 /// {@endtemplate}
 /// {@macro pulumi_servicefabric_get_node_type_args_doc}
-class GetNodeTypeArgs {
+class const GetNodeTypeArgs({
   /// The name of the cluster resource.
-  final pulumi.Input<String> clusterName;
+  required final pulumi.Input<String> clusterName,
+
   /// The name of the node type.
-  final pulumi.Input<String> nodeTypeName;
+  required final pulumi.Input<String> nodeTypeName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNodeTypeArgs].
-  /// [clusterName] The name of the cluster resource.
-  /// [nodeTypeName] The name of the node type.
-  /// [resourceGroupName] The name of the resource group.
-  const GetNodeTypeArgs({
-    required this.clusterName,
-    required this.nodeTypeName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clusterName': clusterName,
@@ -32,11 +24,17 @@ class GetNodeTypeArgs {
     };
   }
 
-  factory GetNodeTypeArgs.fromMap(Map<String, dynamic> map) {
-    return GetNodeTypeArgs(
-      clusterName: pulumi.Input.fromValue(map['clusterName'] as String),
-      nodeTypeName: pulumi.Input.fromValue(map['nodeTypeName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clusterName: pulumi.decodeInput(map['clusterName'], pulumi.decodeString),
+      nodeTypeName: pulumi.decodeInput(
+        map['nodeTypeName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

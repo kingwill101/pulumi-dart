@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'parameter_args.dart';
 import 'parameter_state.dart';
 
@@ -393,43 +394,60 @@ import 'parameter_state.dart';
 class Parameter extends pulumi.CustomResource {
   /// Regular expression used to validate the parameter value.
   late final pulumi.Output<String?> allowedPattern;
+
   /// ARN of the parameter.
   late final pulumi.Output<String> arn;
+
   /// Data type of the parameter. Valid values: `text`, `aws:ssm:integration` and `aws:ec2:image` for AMI format, see the [Native parameter support for AMI IDs](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-ec2-aliases.html).
   late final pulumi.Output<String> dataType;
+
   /// Description of the parameter.
   late final pulumi.Output<String?> description;
+
   /// Indicates whether the resource has a `valueWo` set.
   late final pulumi.Output<bool> hasValueWo;
+
   /// Value of the parameter. **Use caution:** This value is _never_ marked as sensitive in the pulumi preview output. This argument is not valid with a `type` of `SecureString`.
   late final pulumi.Output<String> insecureValue;
+
   /// KMS key ID or ARN for encrypting a SecureString.
   late final pulumi.Output<String> keyId;
+
   /// Name of the parameter. If the name contains a path (e.g., any forward slashes (`/`)), it must be fully qualified with a leading forward slash (`/`). For additional requirements and constraints, see the [AWS SSM User Guide](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-parameter-name-constraints.html).
   late final pulumi.Output<String> name;
+
   /// Overwrite an existing parameter. If not specified, defaults to `false` during create operations to avoid overwriting existing resources and then `true` for all subsequent operations once the resource is managed by IAC. Lifecycle rules should be used to manage non-standard update behavior.
   late final pulumi.Output<bool?> overwrite;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the object. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Parameter tier to assign to the parameter. If not specified, will use the default parameter tier for the region. Valid tiers are `Standard`, `Advanced`, and `Intelligent-Tiering`. Downgrading an `Advanced` tier parameter to `Standard` will recreate the resource. For more information on parameter tiers, see the [AWS SSM Parameter tier comparison and guide](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html).
   late final pulumi.Output<String> tier;
+
   /// Type of the parameter. Valid types are `String`, `StringList` and `SecureString`.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> type;
+
   /// Value of the parameter. This value is always marked as sensitive in the pulumi preview output, regardless of `type
   late final pulumi.Output<String> value;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// Value of the parameter. This value is always marked as sensitive in the pulumi preview output, regardless of `type`. Additionally, `write-only` values are never stored to state. If set, requires `valueWoVersion`.
   late final pulumi.Output<String?> valueWo;
+
   /// Required when `valueWo` is set. Changing this value triggers an update to `valueWo`.
   ///
   /// &gt; **NOTE:** `aws:ssm:integration` dataType parameters must be of the type `SecureString` and the name must start with the prefix `/d9d01087-4a3f-49e0-b0b4-d568d7826553/ssm/integrations/webhook/`. See [here](https://docs.aws.amazon.com/systems-manager/latest/userguide/creating-integrations.html) for information on the usage of `aws:ssm:integration` parameters.
   late final pulumi.Output<int?> valueWoVersion;
+
   /// Version of the parameter.
   late final pulumi.Output<int> version;
 
@@ -442,12 +460,12 @@ class Parameter extends pulumi.CustomResource {
     ParameterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/parameter:Parameter',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['value', 'valueWo'],
-        ) {
+         'aws:ssm/parameter:Parameter',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+         additionalSecretOutputs: const ['value', 'valueWo'],
+       ) {
     allowedPattern = registerOutput<String?>('allowedPattern');
     arn = registerOutput<String>('arn');
     dataType = registerOutput<String>('dataType');
@@ -458,8 +476,20 @@ class Parameter extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     overwrite = registerOutput<bool?>('overwrite');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String>('tier');
     type = registerOutput<String>('type');
     value = registerOutput<String>('value', isSecret: true);
@@ -487,11 +517,11 @@ class Parameter extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/parameter:Parameter',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:ssm/parameter:Parameter',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     allowedPattern = registerOutput<String?>('allowedPattern');
     arn = registerOutput<String>('arn');
     dataType = registerOutput<String>('dataType');
@@ -502,8 +532,20 @@ class Parameter extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     overwrite = registerOutput<bool?>('overwrite');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String>('tier');
     type = registerOutput<String>('type');
     value = registerOutput<String>('value', isSecret: true);
@@ -519,7 +561,7 @@ class Parameter extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['value', 'valueWo'],
+        additionalSecretOutputs: const ['value', 'valueWo'],
         isResourceReference: true,
       ) {
     allowedPattern = registerOutput<String?>('allowedPattern');
@@ -529,11 +571,23 @@ class Parameter extends pulumi.CustomResource {
     hasValueWo = registerOutput<bool>('hasValueWo');
     insecureValue = registerOutput<String>('insecureValue');
     keyId = registerOutput<String>('keyId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     overwrite = registerOutput<bool?>('overwrite');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     tier = registerOutput<String>('tier');
     type = registerOutput<String>('type');
     value = registerOutput<String>('value', isSecret: true);

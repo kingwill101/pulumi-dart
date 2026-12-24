@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies vSphere CSI components deployment config in the VMware user cluster.
-class VmwareStorageConfigResponse {
+class const VmwareStorageConfigResponse({
   /// Whether or not to deploy vSphere CSI components in the VMware user cluster. Enabled by default.
-  final pulumi.Input<bool> vsphereCsiDisabled;
-
-  /// Creates a new [VmwareStorageConfigResponse].
-  /// [vsphereCsiDisabled] Whether or not to deploy vSphere CSI components in the VMware user cluster. Enabled by default.
-  const VmwareStorageConfigResponse({
-    required this.vsphereCsiDisabled,
-  });
-
+  required final pulumi.Input<bool> vsphereCsiDisabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'vsphereCsiDisabled': vsphereCsiDisabled,
-    };
+    return <String, dynamic>{'vsphereCsiDisabled': vsphereCsiDisabled};
   }
 
-  factory VmwareStorageConfigResponse.fromMap(Map<String, dynamic> map) {
-    return VmwareStorageConfigResponse(
-      vsphereCsiDisabled: pulumi.Input.fromValue(map['vsphereCsiDisabled'] as bool),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      vsphereCsiDisabled: pulumi.decodeInput(
+        map['vsphereCsiDisabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

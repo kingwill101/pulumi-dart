@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_endpoint_args.dart';
 import 'cluster_endpoint_state.dart';
 
@@ -521,22 +522,31 @@ import 'cluster_endpoint_state.dart';
 class ClusterEndpoint extends pulumi.CustomResource {
   /// ARN of cluster
   late final pulumi.Output<String> arn;
+
   /// Identifier to use for the new endpoint. This parameter is stored as a lowercase string.
   late final pulumi.Output<String> clusterEndpointIdentifier;
+
   /// Cluster identifier.
   late final pulumi.Output<String> clusterIdentifier;
+
   /// Type of the endpoint. One of: READER , ANY .
   late final pulumi.Output<String> customEndpointType;
+
   /// Custom endpoint for the Aurora cluster
   late final pulumi.Output<String> endpoint;
+
   /// List of DB instance identifiers that aren't part of the custom endpoint group. All other eligible instances are reachable through the custom endpoint. Only relevant if the list of static members is empty. Conflicts with `staticMembers`.
   late final pulumi.Output<List<String>?> excludedMembers;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of DB instance identifiers that are part of the custom endpoint group. Conflicts with `excludedMembers`.
   late final pulumi.Output<List<String>?> staticMembers;
+
   /// Key-value map of resource tags. .If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -549,21 +559,47 @@ class ClusterEndpoint extends pulumi.CustomResource {
     ClusterEndpointArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/clusterEndpoint:ClusterEndpoint',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:rds/clusterEndpoint:ClusterEndpoint',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    clusterEndpointIdentifier = registerOutput<String>('clusterEndpointIdentifier');
+    clusterEndpointIdentifier = registerOutput<String>(
+      'clusterEndpointIdentifier',
+    );
     clusterIdentifier = registerOutput<String>('clusterIdentifier');
     customEndpointType = registerOutput<String>('customEndpointType');
     endpoint = registerOutput<String>('endpoint');
-    excludedMembers = registerOutput<List<String>?>('excludedMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    excludedMembers = registerOutput<List<String>?>(
+      'excludedMembers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    staticMembers = registerOutput<List<String>?>('staticMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    staticMembers = registerOutput<List<String>?>(
+      'staticMembers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [ClusterEndpoint] resource's state with the given [name] and [id].
@@ -585,21 +621,47 @@ class ClusterEndpoint extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:rds/clusterEndpoint:ClusterEndpoint',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:rds/clusterEndpoint:ClusterEndpoint',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    clusterEndpointIdentifier = registerOutput<String>('clusterEndpointIdentifier');
+    clusterEndpointIdentifier = registerOutput<String>(
+      'clusterEndpointIdentifier',
+    );
     clusterIdentifier = registerOutput<String>('clusterIdentifier');
     customEndpointType = registerOutput<String>('customEndpointType');
     endpoint = registerOutput<String>('endpoint');
-    excludedMembers = registerOutput<List<String>?>('excludedMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    excludedMembers = registerOutput<List<String>?>(
+      'excludedMembers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    staticMembers = registerOutput<List<String>?>('staticMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    staticMembers = registerOutput<List<String>?>(
+      'staticMembers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [ClusterEndpoint] resource.
@@ -612,14 +674,40 @@ class ClusterEndpoint extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    clusterEndpointIdentifier = registerOutput<String>('clusterEndpointIdentifier');
+    clusterEndpointIdentifier = registerOutput<String>(
+      'clusterEndpointIdentifier',
+    );
     clusterIdentifier = registerOutput<String>('clusterIdentifier');
     customEndpointType = registerOutput<String>('customEndpointType');
     endpoint = registerOutput<String>('endpoint');
-    excludedMembers = registerOutput<List<String>?>('excludedMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    excludedMembers = registerOutput<List<String>?>(
+      'excludedMembers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     region = registerOutput<String>('region');
-    staticMembers = registerOutput<List<String>?>('staticMembers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    staticMembers = registerOutput<List<String>?>(
+      'staticMembers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

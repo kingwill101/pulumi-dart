@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'associated_workspace_response.dart';
 import 'capacity_reservation_properties_response.dart';
 import 'cluster_args.dart';
@@ -206,37 +207,55 @@ import 'managed_service_identity_response.dart';
 /// ```
 class Cluster extends pulumi.CustomResource {
   /// The list of Log Analytics workspaces associated with the cluster
-  late final pulumi.Output<List<AssociatedWorkspaceResponse>?> associatedWorkspaces;
+  late final pulumi.Output<List<AssociatedWorkspaceResponse>?>
+  associatedWorkspaces;
+
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// The cluster's billing type.
   late final pulumi.Output<String?> billingType;
+
   /// Additional properties for capacity reservation
-  late final pulumi.Output<CapacityReservationPropertiesResponse?> capacityReservationProperties;
+  late final pulumi.Output<CapacityReservationPropertiesResponse?>
+  capacityReservationProperties;
+
   /// The ID associated with the cluster.
   late final pulumi.Output<String> clusterId;
+
   /// The cluster creation time
   late final pulumi.Output<String> createdDate;
+
   /// Resource's identity.
   late final pulumi.Output<ManagedServiceIdentityResponse?> identity;
+
   /// Sets whether the cluster will support availability zones. This can be set as true only in regions where Azure Data Explorer support Availability Zones. This Property can not be modified after cluster creation. Default value is 'true' if region supports Availability Zones.
   late final pulumi.Output<bool?> isAvailabilityZonesEnabled;
+
   /// Configures whether cluster will use double encryption. This Property can not be modified after cluster creation. Default value is 'true'
   late final pulumi.Output<bool?> isDoubleEncryptionEnabled;
+
   /// The associated key properties.
   late final pulumi.Output<KeyVaultPropertiesResponse?> keyVaultProperties;
+
   /// The last time the cluster was updated.
   late final pulumi.Output<String> lastModifiedDate;
+
   /// The geo-location where the resource lives
   late final pulumi.Output<String> location;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// The provisioning state of the cluster.
   late final pulumi.Output<String> provisioningState;
+
   /// The sku properties.
   late final pulumi.Output<ClusterSkuResponse?> sku;
+
   /// Resource tags.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -249,27 +268,65 @@ class Cluster extends pulumi.CustomResource {
     ClusterArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:operationalinsights:Cluster',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    associatedWorkspaces = registerOutput<List<AssociatedWorkspaceResponse>?>('associatedWorkspaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssociatedWorkspaceResponse>(guardedValue, (value) => AssociatedWorkspaceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+         'azure-native:operationalinsights:Cluster',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    associatedWorkspaces = registerOutput<List<AssociatedWorkspaceResponse>?>(
+      'associatedWorkspaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AssociatedWorkspaceResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     billingType = registerOutput<String?>('billingType');
-    capacityReservationProperties = registerOutput<CapacityReservationPropertiesResponse?>('capacityReservationProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityReservationPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capacityReservationProperties =
+        registerOutput<CapacityReservationPropertiesResponse?>(
+          'capacityReservationProperties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CapacityReservationPropertiesResponse.fromMap,
+          ),
+        );
     clusterId = registerOutput<String>('clusterId');
     createdDate = registerOutput<String>('createdDate');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    isAvailabilityZonesEnabled = registerOutput<bool?>('isAvailabilityZonesEnabled');
-    isDoubleEncryptionEnabled = registerOutput<bool?>('isDoubleEncryptionEnabled');
-    keyVaultProperties = registerOutput<KeyVaultPropertiesResponse?>('keyVaultProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyVaultPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
+    isAvailabilityZonesEnabled = registerOutput<bool?>(
+      'isAvailabilityZonesEnabled',
+    );
+    isDoubleEncryptionEnabled = registerOutput<bool?>(
+      'isDoubleEncryptionEnabled',
+    );
+    keyVaultProperties = registerOutput<KeyVaultPropertiesResponse?>(
+      'keyVaultProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KeyVaultPropertiesResponse.fromMap),
+    );
     lastModifiedDate = registerOutput<String>('lastModifiedDate');
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    sku = registerOutput<ClusterSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<ClusterSkuResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterSkuResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -282,22 +339,60 @@ class Cluster extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    associatedWorkspaces = registerOutput<List<AssociatedWorkspaceResponse>?>('associatedWorkspaces', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AssociatedWorkspaceResponse>(guardedValue, (value) => AssociatedWorkspaceResponse.fromMap((value as Map).cast<String, dynamic>())); });
+    associatedWorkspaces = registerOutput<List<AssociatedWorkspaceResponse>?>(
+      'associatedWorkspaces',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AssociatedWorkspaceResponse.fromMap),
+      ),
+    );
     azureApiVersion = registerOutput<String>('azureApiVersion');
     billingType = registerOutput<String?>('billingType');
-    capacityReservationProperties = registerOutput<CapacityReservationPropertiesResponse?>('capacityReservationProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return CapacityReservationPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    capacityReservationProperties =
+        registerOutput<CapacityReservationPropertiesResponse?>(
+          'capacityReservationProperties',
+          decoder: (raw) => pulumi.decodeNullableObject(
+            raw,
+            CapacityReservationPropertiesResponse.fromMap,
+          ),
+        );
     clusterId = registerOutput<String>('clusterId');
     createdDate = registerOutput<String>('createdDate');
-    identity = registerOutput<ManagedServiceIdentityResponse?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    isAvailabilityZonesEnabled = registerOutput<bool?>('isAvailabilityZonesEnabled');
-    isDoubleEncryptionEnabled = registerOutput<bool?>('isDoubleEncryptionEnabled');
-    keyVaultProperties = registerOutput<KeyVaultPropertiesResponse?>('keyVaultProperties', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return KeyVaultPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    identity = registerOutput<ManagedServiceIdentityResponse?>(
+      'identity',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+    );
+    isAvailabilityZonesEnabled = registerOutput<bool?>(
+      'isAvailabilityZonesEnabled',
+    );
+    isDoubleEncryptionEnabled = registerOutput<bool?>(
+      'isDoubleEncryptionEnabled',
+    );
+    keyVaultProperties = registerOutput<KeyVaultPropertiesResponse?>(
+      'keyVaultProperties',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, KeyVaultPropertiesResponse.fromMap),
+    );
     lastModifiedDate = registerOutput<String>('lastModifiedDate');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     provisioningState = registerOutput<String>('provisioningState');
-    sku = registerOutput<ClusterSkuResponse?>('sku', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ClusterSkuResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sku = registerOutput<ClusterSkuResponse?>(
+      'sku',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ClusterSkuResponse.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     type = registerOutput<String>('type');
   }
 }

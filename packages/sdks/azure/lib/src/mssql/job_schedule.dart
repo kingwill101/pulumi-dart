@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'job_schedule_args.dart';
 import 'job_schedule_state.dart';
 
@@ -468,14 +469,19 @@ class JobSchedule extends pulumi.CustomResource {
   ///
   /// &gt; **Note:** When `type` is set to `Once` and `enabled` is set to `true`, it's recommended to add `enabled` to `ignoreChanges`. This is because Azure will set `enabled` to `false` once the job has executed.
   late final pulumi.Output<bool> enabled;
+
   /// The end time of the schedule. Must be in RFC3339 format.
   late final pulumi.Output<String> endTime;
+
   /// The interval between job executions. Must be in ISO8601 duration format.
   late final pulumi.Output<String?> interval;
+
   /// The ID of the Elastic Job. Changing this forces a new Elastic Job Schedule to be created.
   late final pulumi.Output<String> jobId;
+
   /// The start time of the schedule. Must be in RFC3339 format.
   late final pulumi.Output<String> startTime;
+
   /// The type of schedule. Possible values are `Once` and `Recurring`.
   late final pulumi.Output<String> type;
 
@@ -488,11 +494,11 @@ class JobSchedule extends pulumi.CustomResource {
     JobScheduleArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/jobSchedule:JobSchedule',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:mssql/jobSchedule:JobSchedule',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     enabled = registerOutput<bool>('enabled');
     endTime = registerOutput<String>('endTime');
     interval = registerOutput<String?>('interval');
@@ -520,11 +526,11 @@ class JobSchedule extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:mssql/jobSchedule:JobSchedule',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:mssql/jobSchedule:JobSchedule',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     enabled = registerOutput<bool>('enabled');
     endTime = registerOutput<String>('endTime');
     interval = registerOutput<String?>('interval');

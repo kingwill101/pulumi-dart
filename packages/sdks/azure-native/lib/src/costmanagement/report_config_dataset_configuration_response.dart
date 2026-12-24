@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The configuration of dataset in the report.
-class ReportConfigDatasetConfigurationResponse {
+class const ReportConfigDatasetConfigurationResponse({
   /// Array of column names to be included in the report. Any valid report column name is allowed. If not provided, then report includes all columns.
-  final pulumi.Input<List<String>?>? columns;
-
-  /// Creates a new [ReportConfigDatasetConfigurationResponse].
-  /// [columns] Array of column names to be included in the report. Any valid report column name is allowed. If not provided, then report includes all columns.
-  const ReportConfigDatasetConfigurationResponse({
-    this.columns,
-  });
-
+  final pulumi.Input<List<String>?>? columns,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'columns': ?columns,
-    };
+    return <String, dynamic>{'columns': ?columns};
   }
 
-  factory ReportConfigDatasetConfigurationResponse.fromMap(Map<String, dynamic> map) {
-    return ReportConfigDatasetConfigurationResponse(
-      columns: (() { final guardedValue = map['columns']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columns: pulumi.decodeOptionalInput(
+        map['columns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

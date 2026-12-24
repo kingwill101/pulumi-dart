@@ -6,40 +6,29 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for Subscription.
 /// {@endtemplate}
 /// {@macro pulumi_core_subscription_subscription_args_doc}
-class SubscriptionArgs {
+class const SubscriptionArgs({
   /// The Alias name for the subscription. This provider will generate a new GUID if this is not supplied. Changing this forces a new Subscription to be created.
-  final pulumi.Input<String?>? alias;
+  final pulumi.Input<String?>? alias,
+
   /// The Azure Billing Scope ID. Can be a Microsoft Customer Account Billing Scope ID, a Microsoft Partner Account Billing Scope ID or an Enrollment Billing Scope ID.
-  final pulumi.Input<String?>? billingScopeId;
+  final pulumi.Input<String?>? billingScopeId,
+
   /// The ID of the Subscription. Changing this forces a new Subscription to be created.
   ///
   /// &gt; **NOTE:** This value can be specified only for adopting control of an existing Subscription, it cannot be used to provide a custom Subscription ID.
   ///
   /// &gt; **NOTE:** Either `billingScopeId` or `subscriptionId` has to be specified.
-  final pulumi.Input<String?>? subscriptionId;
+  final pulumi.Input<String?>? subscriptionId,
+
   /// The Name of the Subscription. This is the Display Name in the portal.
-  final pulumi.Input<String> subscriptionName;
+  required final pulumi.Input<String> subscriptionName,
+
   /// A mapping of tags to assign to the Subscription.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// The workload type of the Subscription. Possible values are `Production` (default) and `DevTest`. Changing this forces a new Subscription to be created.
-  final pulumi.Input<String?>? workload;
-
-  /// Creates a new [SubscriptionArgs].
-  /// [alias] The Alias name for the subscription. This provider will generate a new GUID if this is not supplied. Changing this forces a new Subscription to be created.
-  /// [billingScopeId] The Azure Billing Scope ID. Can be a Microsoft Customer Account Billing Scope ID, a Microsoft Partner Account Billing Scope ID or an Enrollment Billing Scope ID.
-  /// [subscriptionId] The ID of the Subscription. Changing this forces a new Subscription to be created.
-  /// [subscriptionName] The Name of the Subscription. This is the Display Name in the portal.
-  /// [tags] A mapping of tags to assign to the Subscription.
-  /// [workload] The workload type of the Subscription. Possible values are `Production` (default) and `DevTest`. Changing this forces a new Subscription to be created.
-  const SubscriptionArgs({
-    this.alias,
-    this.billingScopeId,
-    this.subscriptionId,
-    required this.subscriptionName,
-    this.tags,
-    this.workload,
-  });
-
+  final pulumi.Input<String?>? workload,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alias': ?alias,
@@ -51,14 +40,29 @@ class SubscriptionArgs {
     };
   }
 
-  factory SubscriptionArgs.fromMap(Map<String, dynamic> map) {
-    return SubscriptionArgs(
-      alias: (() { final guardedValue = map['alias']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      billingScopeId: (() { final guardedValue = map['billingScopeId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionId: (() { final guardedValue = map['subscriptionId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subscriptionName: pulumi.Input.fromValue(map['subscriptionName'] as String),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      workload: (() { final guardedValue = map['workload']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alias: pulumi.decodeOptionalInput(map['alias'], pulumi.decodeString),
+      billingScopeId: pulumi.decodeOptionalInput(
+        map['billingScopeId'],
+        pulumi.decodeString,
+      ),
+      subscriptionId: pulumi.decodeOptionalInput(
+        map['subscriptionId'],
+        pulumi.decodeString,
+      ),
+      subscriptionName: pulumi.decodeInput(
+        map['subscriptionName'],
+        pulumi.decodeString,
+      ),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      workload: pulumi.decodeOptionalInput(
+        map['workload'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

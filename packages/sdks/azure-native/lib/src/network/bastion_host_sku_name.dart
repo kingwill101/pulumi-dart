@@ -1,22 +1,18 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The name of the sku of this Bastion Host.
-enum BastionHostSkuName implements pulumi.PulumiEnum<String> {
+enum BastionHostSkuName(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueBasic("Basic"),
   valueStandard("Standard"),
   valueDeveloper("Developer"),
   valuePremium("Premium");
 
-  const BastionHostSkuName(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BastionHostSkuName fromValue(String value) {
-    for (final item in BastionHostSkuName.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BastionHostSkuName value: $value');
-  }
+  static BastionHostSkuName fromValue(String value) => switch (value) {
+    "Basic" => .valueBasic,
+    "Standard" => .valueStandard,
+    "Developer" => .valueDeveloper,
+    "Premium" => .valuePremium,
+    _ => throw ArgumentError('Unknown BastionHostSkuName value: $value'),
+  };
 }

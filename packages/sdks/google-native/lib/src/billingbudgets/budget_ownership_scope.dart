@@ -1,20 +1,15 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum BudgetOwnershipScope implements pulumi.PulumiEnum<String> {
+enum BudgetOwnershipScope(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   ownershipScopeUnspecified("OWNERSHIP_SCOPE_UNSPECIFIED"),
   allUsers("ALL_USERS"),
   billingAccount("BILLING_ACCOUNT");
 
-  const BudgetOwnershipScope(this.wireValue);
-  @override
-  final String wireValue;
-
-  static BudgetOwnershipScope fromValue(String value) {
-    for (final item in BudgetOwnershipScope.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown BudgetOwnershipScope value: $value');
-  }
+  static BudgetOwnershipScope fromValue(String value) => switch (value) {
+    "OWNERSHIP_SCOPE_UNSPECIFIED" => .ownershipScopeUnspecified,
+    "ALL_USERS" => .allUsers,
+    "BILLING_ACCOUNT" => .billingAccount,
+    _ => throw ArgumentError('Unknown BudgetOwnershipScope value: $value'),
+  };
 }

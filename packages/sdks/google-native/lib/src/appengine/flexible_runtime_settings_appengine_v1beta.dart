@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Runtime settings for the App Engine flexible environment.
-class FlexibleRuntimeSettingsAppengineV1beta {
+class const FlexibleRuntimeSettingsAppengineV1beta({
   /// The operating system of the application runtime.
-  final pulumi.Input<String?>? operatingSystem;
+  final pulumi.Input<String?>? operatingSystem,
+
   /// The runtime version of an App Engine flexible application.
-  final pulumi.Input<String?>? runtimeVersion;
-
-  /// Creates a new [FlexibleRuntimeSettingsAppengineV1beta].
-  /// [operatingSystem] The operating system of the application runtime.
-  /// [runtimeVersion] The runtime version of an App Engine flexible application.
-  const FlexibleRuntimeSettingsAppengineV1beta({
-    this.operatingSystem,
-    this.runtimeVersion,
-  });
-
+  final pulumi.Input<String?>? runtimeVersion,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'operatingSystem': ?operatingSystem,
@@ -24,10 +17,16 @@ class FlexibleRuntimeSettingsAppengineV1beta {
     };
   }
 
-  factory FlexibleRuntimeSettingsAppengineV1beta.fromMap(Map<String, dynamic> map) {
-    return FlexibleRuntimeSettingsAppengineV1beta(
-      operatingSystem: (() { final guardedValue = map['operatingSystem']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      runtimeVersion: (() { final guardedValue = map['runtimeVersion']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operatingSystem: pulumi.decodeOptionalInput(
+        map['operatingSystem'],
+        pulumi.decodeString,
+      ),
+      runtimeVersion: pulumi.decodeOptionalInput(
+        map['runtimeVersion'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_retention_policy_args.dart';
 import 'get_retention_policy_result.dart';
 import 'get_scheduler_args.dart';
@@ -32,11 +33,13 @@ pulumi.Output<GetRetentionPolicyResult> getRetentionPolicyOutput(
   GetRetentionPolicyArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:durabletask:getRetentionPolicy',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetRetentionPolicyResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:durabletask:getRetentionPolicy',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetRetentionPolicyResult.fromMap);
 }
 
 /// Get a Scheduler
@@ -63,11 +66,13 @@ pulumi.Output<GetSchedulerResult> getSchedulerOutput(
   GetSchedulerArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:durabletask:getScheduler',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchedulerResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:durabletask:getScheduler',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchedulerResult.fromMap);
 }
 
 /// Get a private endpoint connection for the durable task scheduler
@@ -77,7 +82,8 @@ pulumi.Output<GetSchedulerResult> getSchedulerOutput(
 /// Other available API versions: 2026-05-01-preview. These can be accessed by generating a local SDK package using the CLI command `pulumi package add azure-native durabletask [ApiVersion]`. See the [version guide](../../../version-guide/#accessing-any-api-version-via-local-packages) for details.
 /// [args] Arguments passed to this invoke. {@macro pulumi_durabletask_get_scheduler_private_endpoint_connection_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetSchedulerPrivateEndpointConnectionResult> getSchedulerPrivateEndpointConnection(
+Future<GetSchedulerPrivateEndpointConnectionResult>
+getSchedulerPrivateEndpointConnection(
   GetSchedulerPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOptions? options,
 }) async {
@@ -90,15 +96,18 @@ Future<GetSchedulerPrivateEndpointConnectionResult> getSchedulerPrivateEndpointC
   return GetSchedulerPrivateEndpointConnectionResult.fromMap(result);
 }
 
-pulumi.Output<GetSchedulerPrivateEndpointConnectionResult> getSchedulerPrivateEndpointConnectionOutput(
+pulumi.Output<GetSchedulerPrivateEndpointConnectionResult>
+getSchedulerPrivateEndpointConnectionOutput(
   GetSchedulerPrivateEndpointConnectionArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:durabletask:getSchedulerPrivateEndpointConnection',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetSchedulerPrivateEndpointConnectionResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:durabletask:getSchedulerPrivateEndpointConnection',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetSchedulerPrivateEndpointConnectionResult.fromMap);
 }
 
 /// Get a Task Hub
@@ -125,9 +134,11 @@ pulumi.Output<GetTaskHubResult> getTaskHubOutput(
   GetTaskHubArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure-native:durabletask:getTaskHub',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetTaskHubResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure-native:durabletask:getTaskHub',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetTaskHubResult.fromMap);
 }

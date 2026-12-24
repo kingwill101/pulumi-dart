@@ -1,55 +1,59 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'group_insights_configuration.dart';
 
 /// {@template pulumi_xray_group_group_args_doc}
 /// The set of arguments for Group.
 /// {@endtemplate}
 /// {@macro pulumi_xray_group_group_args_doc}
-class GroupArgs {
+class const GroupArgs({
   /// Filter expression defining criteria by which to group traces. More info can be found in official [docs](https://docs.aws.amazon.com/xray/latest/devguide/xray-console-filters.html).
-  final pulumi.Input<String> filterExpression;
+  required final pulumi.Input<String> filterExpression,
+
   /// Name of the group.
-  final pulumi.Input<String> groupName;
+  required final pulumi.Input<String> groupName,
+
   /// Configuration options for enabling insights.
-  final pulumi.Input<GroupInsightsConfiguration?>? insightsConfiguration;
+  final pulumi.Input<GroupInsightsConfiguration?>? insightsConfiguration,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level
-  final pulumi.Input<Map<String, String>?>? tags;
-
-  /// Creates a new [GroupArgs].
-  /// [filterExpression] Filter expression defining criteria by which to group traces. More info can be found in official [docs](https://docs.aws.amazon.com/xray/latest/devguide/xray-console-filters.html).
-  /// [groupName] Name of the group.
-  /// [insightsConfiguration] Configuration options for enabling insights.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [tags] Key-value mapping of resource tags. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level
-  const GroupArgs({
-    required this.filterExpression,
-    required this.groupName,
-    this.insightsConfiguration,
-    this.region,
-    this.tags,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tags,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'filterExpression': filterExpression,
       'groupName': groupName,
-      'insightsConfiguration': ?pulumi.Input.mapOptionalInputValue<GroupInsightsConfiguration, Map<String, dynamic>>(insightsConfiguration, (value) => value.toMap()),
+      'insightsConfiguration':
+          ?pulumi.Input.mapOptionalInputValue<
+            GroupInsightsConfiguration,
+            Map<String, dynamic>
+          >(insightsConfiguration, (value) => value.toMap()),
       'region': ?region,
       'tags': ?tags,
     };
   }
 
-  factory GroupArgs.fromMap(Map<String, dynamic> map) {
-    return GroupArgs(
-      filterExpression: pulumi.Input.fromValue(map['filterExpression'] as String),
-      groupName: pulumi.Input.fromValue(map['groupName'] as String),
-      insightsConfiguration: (() { final guardedValue = map['insightsConfiguration']; if (guardedValue == null) return null; return pulumi.Input.fromValue(GroupInsightsConfiguration.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      filterExpression: pulumi.decodeInput(
+        map['filterExpression'],
+        pulumi.decodeString,
+      ),
+      groupName: pulumi.decodeInput(map['groupName'], pulumi.decodeString),
+      insightsConfiguration: pulumi.decodeOptionalObjectInput(
+        map['insightsConfiguration'],
+        GroupInsightsConfiguration.fromMap,
+      ),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

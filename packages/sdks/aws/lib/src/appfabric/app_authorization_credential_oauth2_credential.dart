@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AppAuthorizationCredentialOauth2Credential {
+class const AppAuthorizationCredentialOauth2Credential({
   /// Client ID of the client application.
-  final pulumi.Input<String> clientId;
+  required final pulumi.Input<String> clientId,
+
   /// Client secret of the client application.
-  final pulumi.Input<String> clientSecret;
-
-  /// Creates a new [AppAuthorizationCredentialOauth2Credential].
-  /// [clientId] Client ID of the client application.
-  /// [clientSecret] Client secret of the client application.
-  const AppAuthorizationCredentialOauth2Credential({
-    required this.clientId,
-    required this.clientSecret,
-  });
-
+  required final pulumi.Input<String> clientSecret,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': clientId,
@@ -23,10 +16,13 @@ class AppAuthorizationCredentialOauth2Credential {
     };
   }
 
-  factory AppAuthorizationCredentialOauth2Credential.fromMap(Map<String, dynamic> map) {
-    return AppAuthorizationCredentialOauth2Credential(
-      clientId: pulumi.Input.fromValue(map['clientId'] as String),
-      clientSecret: pulumi.Input.fromValue(map['clientSecret'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeInput(map['clientId'], pulumi.decodeString),
+      clientSecret: pulumi.decodeInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

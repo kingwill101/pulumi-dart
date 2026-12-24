@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The debug setting.
-class DebugSetting {
+class const DebugSetting({
   /// Specifies the type of information to log for debugging. The permitted values are none, requestContent, responseContent, or both requestContent and responseContent separated by a comma. The default is none. When setting this value, carefully consider the type of information you are passing in during deployment. By logging information about the request or response, you could potentially expose sensitive data that is retrieved through the deployment operations.
-  final pulumi.Input<String?>? detailLevel;
-
-  /// Creates a new [DebugSetting].
-  /// [detailLevel] Specifies the type of information to log for debugging. The permitted values are none, requestContent, responseContent, or both requestContent and responseContent separated by a comma. The default is none. When setting this value, carefully consider the type of information you are passing in during deployment. By logging information about the request or response, you could potentially expose sensitive data that is retrieved through the deployment operations.
-  const DebugSetting({
-    this.detailLevel,
-  });
-
+  final pulumi.Input<String?>? detailLevel,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'detailLevel': ?detailLevel,
-    };
+    return <String, dynamic>{'detailLevel': ?detailLevel};
   }
 
-  factory DebugSetting.fromMap(Map<String, dynamic> map) {
-    return DebugSetting(
-      detailLevel: (() { final guardedValue = map['detailLevel']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      detailLevel: pulumi.decodeOptionalInput(
+        map['detailLevel'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

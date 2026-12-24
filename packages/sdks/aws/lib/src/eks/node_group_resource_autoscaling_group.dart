@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class NodeGroupResourceAutoscalingGroup {
+class const NodeGroupResourceAutoscalingGroup({
   /// Name of the Auto Scaling group.
-  final pulumi.Input<String?>? name;
-
-  /// Creates a new [NodeGroupResourceAutoscalingGroup].
-  /// [name] Name of the Auto Scaling group.
-  const NodeGroupResourceAutoscalingGroup({
-    this.name,
-  });
-
+  final pulumi.Input<String?>? name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-    };
+    return <String, dynamic>{'name': ?name};
   }
 
-  factory NodeGroupResourceAutoscalingGroup.fromMap(Map<String, dynamic> map) {
-    return NodeGroupResourceAutoscalingGroup(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
     );
   }
 }

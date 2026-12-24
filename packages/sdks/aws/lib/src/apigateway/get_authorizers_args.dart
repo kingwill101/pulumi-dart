@@ -6,31 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAuthorizers.
 /// {@endtemplate}
 /// {@macro pulumi_apigateway_get_authorizers_get_authorizers_args_doc}
-class GetAuthorizersArgs {
+class const GetAuthorizersArgs({
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// ID of the associated REST API.
-  final pulumi.Input<String> restApiId;
-
-  /// Creates a new [GetAuthorizersArgs].
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [restApiId] ID of the associated REST API.
-  const GetAuthorizersArgs({
-    this.region,
-    required this.restApiId,
-  });
-
+  required final pulumi.Input<String> restApiId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'region': ?region,
-      'restApiId': restApiId,
-    };
+    return <String, dynamic>{'region': ?region, 'restApiId': restApiId};
   }
 
-  factory GetAuthorizersArgs.fromMap(Map<String, dynamic> map) {
-    return GetAuthorizersArgs(
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restApiId: pulumi.Input.fromValue(map['restApiId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      restApiId: pulumi.decodeInput(map['restApiId'], pulumi.decodeString),
     );
   }
 }

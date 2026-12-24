@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// OAuth Client ID depending on the Workforce Identity i.e. either 1p or 3p,
-class WorkforceIdentityBasedOAuth2ClientIDResponse {
+class const WorkforceIdentityBasedOAuth2ClientIDResponse({
   /// First party OAuth Client ID for Google Identities.
-  final pulumi.Input<String> firstPartyOauth2ClientId;
+  required final pulumi.Input<String> firstPartyOauth2ClientId,
+
   /// Third party OAuth Client ID for External Identity Providers.
-  final pulumi.Input<String> thirdPartyOauth2ClientId;
-
-  /// Creates a new [WorkforceIdentityBasedOAuth2ClientIDResponse].
-  /// [firstPartyOauth2ClientId] First party OAuth Client ID for Google Identities.
-  /// [thirdPartyOauth2ClientId] Third party OAuth Client ID for External Identity Providers.
-  const WorkforceIdentityBasedOAuth2ClientIDResponse({
-    required this.firstPartyOauth2ClientId,
-    required this.thirdPartyOauth2ClientId,
-  });
-
+  required final pulumi.Input<String> thirdPartyOauth2ClientId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firstPartyOauth2ClientId': firstPartyOauth2ClientId,
@@ -24,10 +17,16 @@ class WorkforceIdentityBasedOAuth2ClientIDResponse {
     };
   }
 
-  factory WorkforceIdentityBasedOAuth2ClientIDResponse.fromMap(Map<String, dynamic> map) {
-    return WorkforceIdentityBasedOAuth2ClientIDResponse(
-      firstPartyOauth2ClientId: pulumi.Input.fromValue(map['firstPartyOauth2ClientId'] as String),
-      thirdPartyOauth2ClientId: pulumi.Input.fromValue(map['thirdPartyOauth2ClientId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firstPartyOauth2ClientId: pulumi.decodeInput(
+        map['firstPartyOauth2ClientId'],
+        pulumi.decodeString,
+      ),
+      thirdPartyOauth2ClientId: pulumi.decodeInput(
+        map['thirdPartyOauth2ClientId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

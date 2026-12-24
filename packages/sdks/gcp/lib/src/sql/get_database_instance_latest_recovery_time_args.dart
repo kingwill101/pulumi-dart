@@ -6,23 +6,14 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getDatabaseInstanceLatestRecoveryTime.
 /// {@endtemplate}
 /// {@macro pulumi_sql_get_database_instance_latest_recovery_time_get_database_instance_latest_recovery_time_args_doc}
-class GetDatabaseInstanceLatestRecoveryTimeArgs {
+class const GetDatabaseInstanceLatestRecoveryTimeArgs({
   /// The name of the instance.
-  final pulumi.Input<String> instance;
+  required final pulumi.Input<String> instance,
+
   /// The ID of the project in which the resource belongs.
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String?>? sourceInstanceDeletionTime;
-
-  /// Creates a new [GetDatabaseInstanceLatestRecoveryTimeArgs].
-  /// [instance] The name of the instance.
-  /// [project] The ID of the project in which the resource belongs.
-  /// [sourceInstanceDeletionTime] Optional.
-  const GetDatabaseInstanceLatestRecoveryTimeArgs({
-    required this.instance,
-    this.project,
-    this.sourceInstanceDeletionTime,
-  });
-
+  final pulumi.Input<String?>? project,
+  final pulumi.Input<String?>? sourceInstanceDeletionTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'instance': instance,
@@ -31,11 +22,14 @@ class GetDatabaseInstanceLatestRecoveryTimeArgs {
     };
   }
 
-  factory GetDatabaseInstanceLatestRecoveryTimeArgs.fromMap(Map<String, dynamic> map) {
-    return GetDatabaseInstanceLatestRecoveryTimeArgs(
-      instance: pulumi.Input.fromValue(map['instance'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceInstanceDeletionTime: (() { final guardedValue = map['sourceInstanceDeletionTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      instance: pulumi.decodeInput(map['instance'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      sourceInstanceDeletionTime: pulumi.decodeOptionalInput(
+        map['sourceInstanceDeletionTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

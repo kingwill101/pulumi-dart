@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getBillingRoleAssignmentByEnrollmentAccount.
 /// {@endtemplate}
 /// {@macro pulumi_billing_get_billing_role_assignment_by_enrollment_account_args_doc}
-class GetBillingRoleAssignmentByEnrollmentAccountArgs {
+class const GetBillingRoleAssignmentByEnrollmentAccountArgs({
   /// The ID that uniquely identifies a billing account.
-  final pulumi.Input<String> billingAccountName;
+  required final pulumi.Input<String> billingAccountName,
+
   /// The ID that uniquely identifies a role assignment.
-  final pulumi.Input<String> billingRoleAssignmentName;
+  required final pulumi.Input<String> billingRoleAssignmentName,
+
   /// The name of the enrollment account.
-  final pulumi.Input<String> enrollmentAccountName;
-
-  /// Creates a new [GetBillingRoleAssignmentByEnrollmentAccountArgs].
-  /// [billingAccountName] The ID that uniquely identifies a billing account.
-  /// [billingRoleAssignmentName] The ID that uniquely identifies a role assignment.
-  /// [enrollmentAccountName] The name of the enrollment account.
-  const GetBillingRoleAssignmentByEnrollmentAccountArgs({
-    required this.billingAccountName,
-    required this.billingRoleAssignmentName,
-    required this.enrollmentAccountName,
-  });
-
+  required final pulumi.Input<String> enrollmentAccountName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'billingAccountName': billingAccountName,
@@ -32,11 +24,20 @@ class GetBillingRoleAssignmentByEnrollmentAccountArgs {
     };
   }
 
-  factory GetBillingRoleAssignmentByEnrollmentAccountArgs.fromMap(Map<String, dynamic> map) {
-    return GetBillingRoleAssignmentByEnrollmentAccountArgs(
-      billingAccountName: pulumi.Input.fromValue(map['billingAccountName'] as String),
-      billingRoleAssignmentName: pulumi.Input.fromValue(map['billingRoleAssignmentName'] as String),
-      enrollmentAccountName: pulumi.Input.fromValue(map['enrollmentAccountName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      billingAccountName: pulumi.decodeInput(
+        map['billingAccountName'],
+        pulumi.decodeString,
+      ),
+      billingRoleAssignmentName: pulumi.decodeInput(
+        map['billingRoleAssignmentName'],
+        pulumi.decodeString,
+      ),
+      enrollmentAccountName: pulumi.decodeInput(
+        map['enrollmentAccountName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

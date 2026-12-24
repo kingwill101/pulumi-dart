@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SharedflowMetaData {
+class const SharedflowMetaData({
   /// Time at which the shared flow was created, in milliseconds since epoch.
-  final pulumi.Input<String?>? createdAt;
+  final pulumi.Input<String?>? createdAt,
+
   /// Time at which the shared flow was most recently modified, in milliseconds since epoch.
-  final pulumi.Input<String?>? lastModifiedAt;
+  final pulumi.Input<String?>? lastModifiedAt,
+
   /// The type of entity described
-  final pulumi.Input<String?>? subType;
-
-  /// Creates a new [SharedflowMetaData].
-  /// [createdAt] Time at which the shared flow was created, in milliseconds since epoch.
-  /// [lastModifiedAt] Time at which the shared flow was most recently modified, in milliseconds since epoch.
-  /// [subType] The type of entity described
-  const SharedflowMetaData({
-    this.createdAt,
-    this.lastModifiedAt,
-    this.subType,
-  });
-
+  final pulumi.Input<String?>? subType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'createdAt': ?createdAt,
@@ -28,11 +20,17 @@ class SharedflowMetaData {
     };
   }
 
-  factory SharedflowMetaData.fromMap(Map<String, dynamic> map) {
-    return SharedflowMetaData(
-      createdAt: (() { final guardedValue = map['createdAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      lastModifiedAt: (() { final guardedValue = map['lastModifiedAt']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      subType: (() { final guardedValue = map['subType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      createdAt: pulumi.decodeOptionalInput(
+        map['createdAt'],
+        pulumi.decodeString,
+      ),
+      lastModifiedAt: pulumi.decodeOptionalInput(
+        map['lastModifiedAt'],
+        pulumi.decodeString,
+      ),
+      subType: pulumi.decodeOptionalInput(map['subType'], pulumi.decodeString),
     );
   }
 }

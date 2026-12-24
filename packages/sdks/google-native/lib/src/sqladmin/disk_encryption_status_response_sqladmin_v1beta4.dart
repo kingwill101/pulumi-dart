@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Disk encryption status for an instance.
-class DiskEncryptionStatusResponseSqladminV1beta4 {
+class const DiskEncryptionStatusResponseSqladminV1beta4({
   /// This is always `sql#diskEncryptionStatus`.
-  final pulumi.Input<String> kind;
+  required final pulumi.Input<String> kind,
+
   /// KMS key version used to encrypt the Cloud SQL instance resource
-  final pulumi.Input<String> kmsKeyVersionName;
-
-  /// Creates a new [DiskEncryptionStatusResponseSqladminV1beta4].
-  /// [kind] This is always `sql#diskEncryptionStatus`.
-  /// [kmsKeyVersionName] KMS key version used to encrypt the Cloud SQL instance resource
-  const DiskEncryptionStatusResponseSqladminV1beta4({
-    required this.kind,
-    required this.kmsKeyVersionName,
-  });
-
+  required final pulumi.Input<String> kmsKeyVersionName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'kind': kind,
@@ -24,10 +17,13 @@ class DiskEncryptionStatusResponseSqladminV1beta4 {
     };
   }
 
-  factory DiskEncryptionStatusResponseSqladminV1beta4.fromMap(Map<String, dynamic> map) {
-    return DiskEncryptionStatusResponseSqladminV1beta4(
-      kind: pulumi.Input.fromValue(map['kind'] as String),
-      kmsKeyVersionName: pulumi.Input.fromValue(map['kmsKeyVersionName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeInput(map['kind'], pulumi.decodeString),
+      kmsKeyVersionName: pulumi.decodeInput(
+        map['kmsKeyVersionName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

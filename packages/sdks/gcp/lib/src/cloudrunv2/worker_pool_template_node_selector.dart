@@ -2,25 +2,17 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkerPoolTemplateNodeSelector {
+class const WorkerPoolTemplateNodeSelector({
   /// The GPU to attach to an instance. See https://cloud.google.com/run/docs/configuring/services/gpu for configuring GPU.
-  final pulumi.Input<String> accelerator;
-
-  /// Creates a new [WorkerPoolTemplateNodeSelector].
-  /// [accelerator] The GPU to attach to an instance. See https://cloud.google.com/run/docs/configuring/services/gpu for configuring GPU.
-  const WorkerPoolTemplateNodeSelector({
-    required this.accelerator,
-  });
-
+  required final pulumi.Input<String> accelerator,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'accelerator': accelerator,
-    };
+    return <String, dynamic>{'accelerator': accelerator};
   }
 
-  factory WorkerPoolTemplateNodeSelector.fromMap(Map<String, dynamic> map) {
-    return WorkerPoolTemplateNodeSelector(
-      accelerator: pulumi.Input.fromValue(map['accelerator'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accelerator: pulumi.decodeInput(map['accelerator'], pulumi.decodeString),
     );
   }
 }

@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class WorkspaceManagedDiskIdentity {
+class const WorkspaceManagedDiskIdentity({
   /// The principal UUID for the internal databricks storage account needed to provide access to the workspace for enabling Customer Managed Keys.
-  final pulumi.Input<String?>? principalId;
+  final pulumi.Input<String?>? principalId,
+
   /// The UUID of the tenant where the internal databricks storage account was created.
-  final pulumi.Input<String?>? tenantId;
+  final pulumi.Input<String?>? tenantId,
+
   /// The type of the internal databricks storage account.
-  final pulumi.Input<String?>? type;
-
-  /// Creates a new [WorkspaceManagedDiskIdentity].
-  /// [principalId] The principal UUID for the internal databricks storage account needed to provide access to the workspace for enabling Customer Managed Keys.
-  /// [tenantId] The UUID of the tenant where the internal databricks storage account was created.
-  /// [type] The type of the internal databricks storage account.
-  const WorkspaceManagedDiskIdentity({
-    this.principalId,
-    this.tenantId,
-    this.type,
-  });
-
+  final pulumi.Input<String?>? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'principalId': ?principalId,
@@ -28,11 +20,17 @@ class WorkspaceManagedDiskIdentity {
     };
   }
 
-  factory WorkspaceManagedDiskIdentity.fromMap(Map<String, dynamic> map) {
-    return WorkspaceManagedDiskIdentity(
-      principalId: (() { final guardedValue = map['principalId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tenantId: (() { final guardedValue = map['tenantId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      principalId: pulumi.decodeOptionalInput(
+        map['principalId'],
+        pulumi.decodeString,
+      ),
+      tenantId: pulumi.decodeOptionalInput(
+        map['tenantId'],
+        pulumi.decodeString,
+      ),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
     );
   }
 }

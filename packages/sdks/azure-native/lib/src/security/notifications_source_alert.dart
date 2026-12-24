@@ -3,21 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Alert notification source
-class NotificationsSourceAlert {
+class const NotificationsSourceAlert({
   /// Defines the minimal alert severity which will be sent as email notifications
-  final pulumi.Input<dynamic>? minimalSeverity;
+  final pulumi.Input<dynamic>? minimalSeverity,
+
   /// The source type that will trigger the notification
   /// Expected value is 'Alert'.
-  final pulumi.Input<String> sourceType;
-
-  /// Creates a new [NotificationsSourceAlert].
-  /// [minimalSeverity] Defines the minimal alert severity which will be sent as email notifications
-  /// [sourceType] The source type that will trigger the notification
-  const NotificationsSourceAlert({
-    this.minimalSeverity,
-    required this.sourceType,
-  });
-
+  required final pulumi.Input<String> sourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'minimalSeverity': ?minimalSeverity,
@@ -25,10 +18,13 @@ class NotificationsSourceAlert {
     };
   }
 
-  factory NotificationsSourceAlert.fromMap(Map<String, dynamic> map) {
-    return NotificationsSourceAlert(
-      minimalSeverity: (() { final guardedValue = map['minimalSeverity']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      sourceType: pulumi.Input.fromValue(map['sourceType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      minimalSeverity: pulumi.decodeOptionalInput(
+        map['minimalSeverity'],
+        (value) => value,
+      ),
+      sourceType: pulumi.decodeInput(map['sourceType'], pulumi.decodeString),
     );
   }
 }

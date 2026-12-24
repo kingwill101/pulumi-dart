@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DomainDevicesFilesystemSourceMount {
+class const DomainDevicesFilesystemSourceMount({
   /// Sets the directory used as the mount point for the filesystem source.
-  final pulumi.Input<String?>? dir;
+  final pulumi.Input<String?>? dir,
+
   /// Indicates if the mount point is a socket.
-  final pulumi.Input<String?>? socket;
-
-  /// Creates a new [DomainDevicesFilesystemSourceMount].
-  /// [dir] Sets the directory used as the mount point for the filesystem source.
-  /// [socket] Indicates if the mount point is a socket.
-  const DomainDevicesFilesystemSourceMount({
-    this.dir,
-    this.socket,
-  });
-
+  final pulumi.Input<String?>? socket,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'dir': ?dir,
-      'socket': ?socket,
-    };
+    return <String, dynamic>{'dir': ?dir, 'socket': ?socket};
   }
 
-  factory DomainDevicesFilesystemSourceMount.fromMap(Map<String, dynamic> map) {
-    return DomainDevicesFilesystemSourceMount(
-      dir: (() { final guardedValue = map['dir']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      socket: (() { final guardedValue = map['socket']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dir: pulumi.decodeOptionalInput(map['dir'], pulumi.decodeString),
+      socket: pulumi.decodeOptionalInput(map['socket'], pulumi.decodeString),
     );
   }
 }

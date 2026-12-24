@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DistributionPolicyZoneConfigurationResponseComputeV1 {
+class const DistributionPolicyZoneConfigurationResponseComputeV1({
   /// The URL of the zone. The zone must exist in the region where the managed instance group is located.
-  final pulumi.Input<String> zone;
-
-  /// Creates a new [DistributionPolicyZoneConfigurationResponseComputeV1].
-  /// [zone] The URL of the zone. The zone must exist in the region where the managed instance group is located.
-  const DistributionPolicyZoneConfigurationResponseComputeV1({
-    required this.zone,
-  });
-
+  required final pulumi.Input<String> zone,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'zone': zone,
-    };
+    return <String, dynamic>{'zone': zone};
   }
 
-  factory DistributionPolicyZoneConfigurationResponseComputeV1.fromMap(Map<String, dynamic> map) {
-    return DistributionPolicyZoneConfigurationResponseComputeV1(
-      zone: pulumi.Input.fromValue(map['zone'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(zone: pulumi.decodeInput(map['zone'], pulumi.decodeString));
   }
 }

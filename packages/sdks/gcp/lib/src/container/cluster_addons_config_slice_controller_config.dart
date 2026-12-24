@@ -2,24 +2,14 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ClusterAddonsConfigSliceControllerConfig {
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [ClusterAddonsConfigSliceControllerConfig].
-  /// [enabled] Required.
-  const ClusterAddonsConfigSliceControllerConfig({
-    required this.enabled,
-  });
-
+class const ClusterAddonsConfigSliceControllerConfig({
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory ClusterAddonsConfigSliceControllerConfig.fromMap(Map<String, dynamic> map) {
-    return ClusterAddonsConfigSliceControllerConfig(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

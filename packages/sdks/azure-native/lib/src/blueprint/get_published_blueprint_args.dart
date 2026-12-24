@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPublishedBlueprint.
 /// {@endtemplate}
 /// {@macro pulumi_blueprint_get_published_blueprint_args_doc}
-class GetPublishedBlueprintArgs {
+class const GetPublishedBlueprintArgs({
   /// Name of the blueprint definition.
-  final pulumi.Input<String> blueprintName;
+  required final pulumi.Input<String> blueprintName,
+
   /// The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}').
-  final pulumi.Input<String> resourceScope;
+  required final pulumi.Input<String> resourceScope,
+
   /// Version of the published blueprint definition.
-  final pulumi.Input<String> versionId;
-
-  /// Creates a new [GetPublishedBlueprintArgs].
-  /// [blueprintName] Name of the blueprint definition.
-  /// [resourceScope] The scope of the resource. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}').
-  /// [versionId] Version of the published blueprint definition.
-  const GetPublishedBlueprintArgs({
-    required this.blueprintName,
-    required this.resourceScope,
-    required this.versionId,
-  });
-
+  required final pulumi.Input<String> versionId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'blueprintName': blueprintName,
@@ -32,11 +24,17 @@ class GetPublishedBlueprintArgs {
     };
   }
 
-  factory GetPublishedBlueprintArgs.fromMap(Map<String, dynamic> map) {
-    return GetPublishedBlueprintArgs(
-      blueprintName: pulumi.Input.fromValue(map['blueprintName'] as String),
-      resourceScope: pulumi.Input.fromValue(map['resourceScope'] as String),
-      versionId: pulumi.Input.fromValue(map['versionId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      blueprintName: pulumi.decodeInput(
+        map['blueprintName'],
+        pulumi.decodeString,
+      ),
+      resourceScope: pulumi.decodeInput(
+        map['resourceScope'],
+        pulumi.decodeString,
+      ),
+      versionId: pulumi.decodeInput(map['versionId'], pulumi.decodeString),
     );
   }
 }

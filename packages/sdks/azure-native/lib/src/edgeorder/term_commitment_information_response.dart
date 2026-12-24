@@ -6,8 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class TermCommitmentInformationResponse {
   /// Number of Days Pending for Term Commitment
   final pulumi.Input<int> pendingDaysForTerm;
+
   /// Term Commitment Type
   final pulumi.Input<String> termCommitmentType;
+
   /// Term Commitment Duration. Currently Supporting P365D, P1095D
   final pulumi.Input<String> termCommitmentTypeDuration;
 
@@ -15,7 +17,7 @@ class TermCommitmentInformationResponse {
   /// [pendingDaysForTerm] Number of Days Pending for Term Commitment
   /// [termCommitmentType] Term Commitment Type
   /// [termCommitmentTypeDuration] Term Commitment Duration. Currently Supporting P365D, P1095D
-  TermCommitmentInformationResponse({
+  new({
     pulumi.Input<int>? pendingDaysForTerm,
     required this.termCommitmentType,
     required this.termCommitmentTypeDuration,
@@ -29,11 +31,20 @@ class TermCommitmentInformationResponse {
     };
   }
 
-  factory TermCommitmentInformationResponse.fromMap(Map<String, dynamic> map) {
-    return TermCommitmentInformationResponse(
-      pendingDaysForTerm: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['pendingDaysForTerm'])),
-      termCommitmentType: pulumi.Input.fromValue(map['termCommitmentType'] as String),
-      termCommitmentTypeDuration: pulumi.Input.fromValue(map['termCommitmentTypeDuration'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      pendingDaysForTerm: pulumi.decodeInput(
+        map['pendingDaysForTerm'],
+        pulumi.decodeInt,
+      ),
+      termCommitmentType: pulumi.decodeInput(
+        map['termCommitmentType'],
+        pulumi.decodeString,
+      ),
+      termCommitmentTypeDuration: pulumi.decodeInput(
+        map['termCommitmentTypeDuration'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

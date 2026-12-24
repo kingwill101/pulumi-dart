@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Configuration for a secret environment variable. It has the information necessary to fetch the secret value from secret manager and expose it as an environment variable.
-class SecretEnvVarResponseCloudfunctionsV2alpha {
+class const SecretEnvVarResponseCloudfunctionsV2alpha({
   /// Name of the environment variable.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Project identifier (preferably project number but can also be the project ID) of the project that contains the secret. If not set, it is assumed that the secret is in the same project as the function.
-  final pulumi.Input<String> project;
+  required final pulumi.Input<String> project,
+
   /// Name of the secret in secret manager (not the full resource name).
-  final pulumi.Input<String> secret;
+  required final pulumi.Input<String> secret,
+
   /// Version of the secret (version number or the string 'latest'). It is recommended to use a numeric version for secret environment variables as any updates to the secret value is not reflected until new instances start.
-  final pulumi.Input<String> version;
-
-  /// Creates a new [SecretEnvVarResponseCloudfunctionsV2alpha].
-  /// [key] Name of the environment variable.
-  /// [project] Project identifier (preferably project number but can also be the project ID) of the project that contains the secret. If not set, it is assumed that the secret is in the same project as the function.
-  /// [secret] Name of the secret in secret manager (not the full resource name).
-  /// [version] Version of the secret (version number or the string 'latest'). It is recommended to use a numeric version for secret environment variables as any updates to the secret value is not reflected until new instances start.
-  const SecretEnvVarResponseCloudfunctionsV2alpha({
-    required this.key,
-    required this.project,
-    required this.secret,
-    required this.version,
-  });
-
+  required final pulumi.Input<String> version,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': key,
@@ -34,12 +25,12 @@ class SecretEnvVarResponseCloudfunctionsV2alpha {
     };
   }
 
-  factory SecretEnvVarResponseCloudfunctionsV2alpha.fromMap(Map<String, dynamic> map) {
-    return SecretEnvVarResponseCloudfunctionsV2alpha(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      project: pulumi.Input.fromValue(map['project'] as String),
-      secret: pulumi.Input.fromValue(map['secret'] as String),
-      version: pulumi.Input.fromValue(map['version'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      project: pulumi.decodeInput(map['project'], pulumi.decodeString),
+      secret: pulumi.decodeInput(map['secret'], pulumi.decodeString),
+      version: pulumi.decodeInput(map['version'], pulumi.decodeString),
     );
   }
 }

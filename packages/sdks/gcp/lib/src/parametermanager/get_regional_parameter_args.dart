@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRegionalParameter.
 /// {@endtemplate}
 /// {@macro pulumi_parametermanager_get_regional_parameter_get_regional_parameter_args_doc}
-class GetRegionalParameterArgs {
+class const GetRegionalParameterArgs({
   /// The location of the regional parameter. eg us-central1
-  final pulumi.Input<String> location;
+  required final pulumi.Input<String> location,
+
   /// The name of the regional parameter.
-  final pulumi.Input<String> parameterId;
+  required final pulumi.Input<String> parameterId,
+
   /// The ID of the project in which the resource belongs.
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetRegionalParameterArgs].
-  /// [location] The location of the regional parameter. eg us-central1
-  /// [parameterId] The name of the regional parameter.
-  /// [project] The ID of the project in which the resource belongs.
-  const GetRegionalParameterArgs({
-    required this.location,
-    required this.parameterId,
-    this.project,
-  });
-
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'location': location,
@@ -32,11 +24,11 @@ class GetRegionalParameterArgs {
     };
   }
 
-  factory GetRegionalParameterArgs.fromMap(Map<String, dynamic> map) {
-    return GetRegionalParameterArgs(
-      location: pulumi.Input.fromValue(map['location'] as String),
-      parameterId: pulumi.Input.fromValue(map['parameterId'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      parameterId: pulumi.decodeInput(map['parameterId'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

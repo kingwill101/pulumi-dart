@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'chat_engine_args.dart';
 import 'chat_engine_chat_engine_config.dart';
 import 'chat_engine_chat_engine_metadata.dart';
@@ -742,18 +743,25 @@ class ChatEngine extends pulumi.CustomResource {
   /// Configurations for a chat Engine.
   /// Structure is documented below.
   late final pulumi.Output<ChatEngineChatEngineConfig> chatEngineConfig;
+
   /// Additional information of the Chat Engine.
   /// Structure is documented below.
-  late final pulumi.Output<List<ChatEngineChatEngineMetadata>> chatEngineMetadatas;
+  late final pulumi.Output<List<ChatEngineChatEngineMetadata>>
+  chatEngineMetadatas;
+
   /// The collection ID.
   late final pulumi.Output<String> collectionId;
+
   /// Common config spec that specifies the metadata of the engine.
   /// Structure is documented below.
   late final pulumi.Output<ChatEngineCommonConfig?> commonConfig;
+
   /// Timestamp the Engine was created at.
   late final pulumi.Output<String> createTime;
+
   /// The data stores associated with this engine. Multiple DataStores in the same Collection can be associated here. All listed DataStores must be `SOLUTION_TYPE_CHAT`.
   late final pulumi.Output<List<String>> dataStoreIds;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -761,24 +769,31 @@ class ChatEngine extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The display name of the engine. Should be human readable. UTF-8 encoded string with limit of 1024 characters.
   late final pulumi.Output<String> displayName;
+
   /// The ID to use for chat engine.
   late final pulumi.Output<String> engineId;
+
   /// The industry vertical that the chat engine registers. Vertical on Engine has to match vertical of the DataStore linked to the engine.
   /// Default value is `GENERIC`.
   /// Possible values are: `GENERIC`.
   late final pulumi.Output<String?> industryVertical;
+
   /// Location.
   late final pulumi.Output<String> location;
+
   /// The unique full resource name of the chat engine. Values are of the format
   /// `projects/{project}/locations/{location}/collections/{collection_id}/engines/{engine_id}`.
   /// This field must be a UTF-8 encoded string with a length limit of 1024
   /// characters.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Timestamp the Engine was last updated.
   late final pulumi.Output<String> updateTime;
 
@@ -791,17 +806,40 @@ class ChatEngine extends pulumi.CustomResource {
     ChatEngineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:discoveryengine/chatEngine:ChatEngine',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    chatEngineConfig = registerOutput<ChatEngineChatEngineConfig>('chatEngineConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChatEngineChatEngineConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    chatEngineMetadatas = registerOutput<List<ChatEngineChatEngineMetadata>>('chatEngineMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChatEngineChatEngineMetadata>(guardedValue, (value) => ChatEngineChatEngineMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:discoveryengine/chatEngine:ChatEngine',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
+    chatEngineConfig = registerOutput<ChatEngineChatEngineConfig>(
+      'chatEngineConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChatEngineChatEngineConfig.fromMap),
+    );
+    chatEngineMetadatas = registerOutput<List<ChatEngineChatEngineMetadata>>(
+      'chatEngineMetadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ChatEngineChatEngineMetadata.fromMap,
+        ),
+      ),
+    );
     collectionId = registerOutput<String>('collectionId');
-    commonConfig = registerOutput<ChatEngineCommonConfig?>('commonConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChatEngineCommonConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    commonConfig = registerOutput<ChatEngineCommonConfig?>(
+      'commonConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChatEngineCommonConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
-    dataStoreIds = registerOutput<List<String>>('dataStoreIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataStoreIds = registerOutput<List<String>>(
+      'dataStoreIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     engineId = registerOutput<String>('engineId');
@@ -831,17 +869,40 @@ class ChatEngine extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:discoveryengine/chatEngine:ChatEngine',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    chatEngineConfig = registerOutput<ChatEngineChatEngineConfig>('chatEngineConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChatEngineChatEngineConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    chatEngineMetadatas = registerOutput<List<ChatEngineChatEngineMetadata>>('chatEngineMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChatEngineChatEngineMetadata>(guardedValue, (value) => ChatEngineChatEngineMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+         'gcp:discoveryengine/chatEngine:ChatEngine',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    chatEngineConfig = registerOutput<ChatEngineChatEngineConfig>(
+      'chatEngineConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChatEngineChatEngineConfig.fromMap),
+    );
+    chatEngineMetadatas = registerOutput<List<ChatEngineChatEngineMetadata>>(
+      'chatEngineMetadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ChatEngineChatEngineMetadata.fromMap,
+        ),
+      ),
+    );
     collectionId = registerOutput<String>('collectionId');
-    commonConfig = registerOutput<ChatEngineCommonConfig?>('commonConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChatEngineCommonConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    commonConfig = registerOutput<ChatEngineCommonConfig?>(
+      'commonConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChatEngineCommonConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
-    dataStoreIds = registerOutput<List<String>>('dataStoreIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataStoreIds = registerOutput<List<String>>(
+      'dataStoreIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     engineId = registerOutput<String>('engineId');
@@ -861,18 +922,41 @@ class ChatEngine extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    chatEngineConfig = registerOutput<ChatEngineChatEngineConfig>('chatEngineConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChatEngineChatEngineConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    chatEngineMetadatas = registerOutput<List<ChatEngineChatEngineMetadata>>('chatEngineMetadatas', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<ChatEngineChatEngineMetadata>(guardedValue, (value) => ChatEngineChatEngineMetadata.fromMap((value as Map).cast<String, dynamic>())); });
+    chatEngineConfig = registerOutput<ChatEngineChatEngineConfig>(
+      'chatEngineConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChatEngineChatEngineConfig.fromMap),
+    );
+    chatEngineMetadatas = registerOutput<List<ChatEngineChatEngineMetadata>>(
+      'chatEngineMetadatas',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(
+          value,
+          ChatEngineChatEngineMetadata.fromMap,
+        ),
+      ),
+    );
     collectionId = registerOutput<String>('collectionId');
-    commonConfig = registerOutput<ChatEngineCommonConfig?>('commonConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ChatEngineCommonConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    commonConfig = registerOutput<ChatEngineCommonConfig?>(
+      'commonConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ChatEngineCommonConfig.fromMap),
+    );
     createTime = registerOutput<String>('createTime');
-    dataStoreIds = registerOutput<List<String>>('dataStoreIds', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    dataStoreIds = registerOutput<List<String>>(
+      'dataStoreIds',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     engineId = registerOutput<String>('engineId');
     industryVertical = registerOutput<String?>('industryVertical');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     updateTime = registerOutput<String>('updateTime');
   }

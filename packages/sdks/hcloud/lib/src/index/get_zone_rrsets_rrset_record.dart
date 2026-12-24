@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetZoneRrsetsRrsetRecord {
+class const GetZoneRrsetsRrsetRecord({
   /// Comment of the record.
-  final pulumi.Input<String> comment;
+  required final pulumi.Input<String> comment,
+
   /// Value of the record.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetZoneRrsetsRrsetRecord].
-  /// [comment] Comment of the record.
-  /// [value] Value of the record.
-  const GetZoneRrsetsRrsetRecord({
-    required this.comment,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'comment': comment,
-      'value': value,
-    };
+    return <String, dynamic>{'comment': comment, 'value': value};
   }
 
-  factory GetZoneRrsetsRrsetRecord.fromMap(Map<String, dynamic> map) {
-    return GetZoneRrsetsRrsetRecord(
-      comment: pulumi.Input.fromValue(map['comment'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comment: pulumi.decodeInput(map['comment'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

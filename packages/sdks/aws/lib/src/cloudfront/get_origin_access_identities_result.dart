@@ -1,32 +1,23 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getOriginAccessIdentities.
-class GetOriginAccessIdentitiesResult {
-  final List<String>? comments;
+class const GetOriginAccessIdentitiesResult({
+  final List<String>? comments,
+
   /// Set of ARNs of the matched origin access identities.
-  final List<String>? iamArns;
+  final List<String>? iamArns,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
+  final String? id,
+
   /// Set of IDs of the matched origin access identities.
-  final List<String>? ids;
+  final List<String>? ids,
+
   /// Set of S3 canonical user IDs of the matched origin access identities.
-  final List<String>? s3CanonicalUserIds;
-
-  /// Creates a new [GetOriginAccessIdentitiesResult].
-  /// [comments] Optional.
-  /// [iamArns] Set of ARNs of the matched origin access identities.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [ids] Set of IDs of the matched origin access identities.
-  /// [s3CanonicalUserIds] Set of S3 canonical user IDs of the matched origin access identities.
-  const GetOriginAccessIdentitiesResult({
-    this.comments,
-    this.iamArns,
-    this.id,
-    this.ids,
-    this.s3CanonicalUserIds,
-  });
-
+  final List<String>? s3CanonicalUserIds,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'comments': ?comments,
@@ -37,13 +28,25 @@ class GetOriginAccessIdentitiesResult {
     };
   }
 
-  factory GetOriginAccessIdentitiesResult.fromMap(Map<String, dynamic> map) {
-    return GetOriginAccessIdentitiesResult(
-      comments: (() { final guardedValue = map['comments']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      iamArns: (() { final guardedValue = map['iamArns']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      ids: (() { final guardedValue = map['ids']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      s3CanonicalUserIds: (() { final guardedValue = map['s3CanonicalUserIds']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      comments: pulumi.decodeOptional(
+        map['comments'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      iamArns: pulumi.decodeOptional(
+        map['iamArns'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      ids: pulumi.decodeOptional(
+        map['ids'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      s3CanonicalUserIds: pulumi.decodeOptional(
+        map['s3CanonicalUserIds'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

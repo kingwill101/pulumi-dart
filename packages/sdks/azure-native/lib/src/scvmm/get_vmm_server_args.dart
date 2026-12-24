@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getVmmServer.
 /// {@endtemplate}
 /// {@macro pulumi_scvmm_get_vmm_server_args_doc}
-class GetVmmServerArgs {
+class const GetVmmServerArgs({
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the VMMServer.
-  final pulumi.Input<String> vmmServerName;
-
-  /// Creates a new [GetVmmServerArgs].
-  /// [resourceGroupName] The name of the resource group.
-  /// [vmmServerName] Name of the VMMServer.
-  const GetVmmServerArgs({
-    required this.resourceGroupName,
-    required this.vmmServerName,
-  });
-
+  required final pulumi.Input<String> vmmServerName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetVmmServerArgs {
     };
   }
 
-  factory GetVmmServerArgs.fromMap(Map<String, dynamic> map) {
-    return GetVmmServerArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      vmmServerName: pulumi.Input.fromValue(map['vmmServerName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      vmmServerName: pulumi.decodeInput(
+        map['vmmServerName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

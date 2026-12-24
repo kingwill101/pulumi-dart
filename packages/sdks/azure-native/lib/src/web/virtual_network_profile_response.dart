@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specification for using a Virtual Network.
-class VirtualNetworkProfileResponse {
+class const VirtualNetworkProfileResponse({
   /// Resource id of the Virtual Network.
-  final pulumi.Input<String> id;
+  required final pulumi.Input<String> id,
+
   /// Name of the Virtual Network (read-only).
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Subnet within the Virtual Network.
-  final pulumi.Input<String?>? subnet;
+  final pulumi.Input<String?>? subnet,
+
   /// Resource type of the Virtual Network (read-only).
-  final pulumi.Input<String> type;
-
-  /// Creates a new [VirtualNetworkProfileResponse].
-  /// [id] Resource id of the Virtual Network.
-  /// [name] Name of the Virtual Network (read-only).
-  /// [subnet] Subnet within the Virtual Network.
-  /// [type] Resource type of the Virtual Network (read-only).
-  const VirtualNetworkProfileResponse({
-    required this.id,
-    required this.name,
-    this.subnet,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'id': id,
@@ -34,12 +25,12 @@ class VirtualNetworkProfileResponse {
     };
   }
 
-  factory VirtualNetworkProfileResponse.fromMap(Map<String, dynamic> map) {
-    return VirtualNetworkProfileResponse(
-      id: pulumi.Input.fromValue(map['id'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      subnet: (() { final guardedValue = map['subnet']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      id: pulumi.decodeInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      subnet: pulumi.decodeOptionalInput(map['subnet'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

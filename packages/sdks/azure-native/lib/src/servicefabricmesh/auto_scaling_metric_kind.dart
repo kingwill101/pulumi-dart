@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The type of auto scaling metric
-enum AutoScalingMetricKind implements pulumi.PulumiEnum<String> {
+enum AutoScalingMetricKind(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueResource("Resource");
 
-  const AutoScalingMetricKind(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AutoScalingMetricKind fromValue(String value) {
-    for (final item in AutoScalingMetricKind.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AutoScalingMetricKind value: $value');
-  }
+  static AutoScalingMetricKind fromValue(String value) => switch (value) {
+    "Resource" => .valueResource,
+    _ => throw ArgumentError('Unknown AutoScalingMetricKind value: $value'),
+  };
 }

@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class StaticWebAppBasicAuth {
+class const StaticWebAppBasicAuth({
   /// The Environment types to use the Basic Auth for access. Possible values include `AllEnvironments` and `StagingEnvironments`.
-  final pulumi.Input<String> environments;
+  required final pulumi.Input<String> environments,
+
   /// The password for the basic authentication access.
-  final pulumi.Input<String> password;
-
-  /// Creates a new [StaticWebAppBasicAuth].
-  /// [environments] The Environment types to use the Basic Auth for access. Possible values include `AllEnvironments` and `StagingEnvironments`.
-  /// [password] The password for the basic authentication access.
-  const StaticWebAppBasicAuth({
-    required this.environments,
-    required this.password,
-  });
-
+  required final pulumi.Input<String> password,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'environments': environments,
@@ -23,10 +16,13 @@ class StaticWebAppBasicAuth {
     };
   }
 
-  factory StaticWebAppBasicAuth.fromMap(Map<String, dynamic> map) {
-    return StaticWebAppBasicAuth(
-      environments: pulumi.Input.fromValue(map['environments'] as String),
-      password: pulumi.Input.fromValue(map['password'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      environments: pulumi.decodeInput(
+        map['environments'],
+        pulumi.decodeString,
+      ),
+      password: pulumi.decodeInput(map['password'], pulumi.decodeString),
     );
   }
 }

@@ -1,69 +1,53 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'dev_center_project_catalog_settings_response.dart';
 import 'encryption_response.dart';
 import 'managed_service_identity_response.dart';
 import 'system_data_response.dart';
 
 /// Result data returned by getDevCenter.
-class GetDevCenterResult {
+class const GetDevCenterResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// The URI of the Dev Center.
-  final String? devCenterUri;
+  final String? devCenterUri,
+
   /// The display name of the devcenter.
-  final String? displayName;
+  final String? displayName,
+
   /// Encryption settings to be used for server-side encryption for proprietary content (such as catalogs, logs, customizations).
-  final EncryptionResponse? encryption;
+  final EncryptionResponse? encryption,
+
   /// Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  final String? id;
+  final String? id,
+
   /// Managed identity properties
-  final ManagedServiceIdentityResponse? identity;
+  final ManagedServiceIdentityResponse? identity,
+
   /// The geo-location where the resource lives
-  final String? location;
+  final String? location,
+
   /// The name of the resource
-  final String? name;
+  final String? name,
+
   /// Dev Center settings to be used when associating a project with a catalog.
-  final DevCenterProjectCatalogSettingsResponse? projectCatalogSettings;
+  final DevCenterProjectCatalogSettingsResponse? projectCatalogSettings,
+
   /// The provisioning state of the resource.
-  final String? provisioningState;
+  final String? provisioningState,
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  final SystemDataResponse? systemData;
+  final SystemDataResponse? systemData,
+
   /// Resource tags.
-  final Map<String, String>? tags;
+  final Map<String, String>? tags,
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  final String? type;
-
-  /// Creates a new [GetDevCenterResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [devCenterUri] The URI of the Dev Center.
-  /// [displayName] The display name of the devcenter.
-  /// [encryption] Encryption settings to be used for server-side encryption for proprietary content (such as catalogs, logs, customizations).
-  /// [id] Fully qualified resource ID for the resource. E.g. "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/{resourceType}/{resourceName}"
-  /// [identity] Managed identity properties
-  /// [location] The geo-location where the resource lives
-  /// [name] The name of the resource
-  /// [projectCatalogSettings] Dev Center settings to be used when associating a project with a catalog.
-  /// [provisioningState] The provisioning state of the resource.
-  /// [systemData] Azure Resource Manager metadata containing createdBy and modifiedBy information.
-  /// [tags] Resource tags.
-  /// [type] The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
-  const GetDevCenterResult({
-    this.azureApiVersion,
-    this.devCenterUri,
-    this.displayName,
-    this.encryption,
-    this.id,
-    this.identity,
-    this.location,
-    this.name,
-    this.projectCatalogSettings,
-    this.provisioningState,
-    this.systemData,
-    this.tags,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -82,21 +66,48 @@ class GetDevCenterResult {
     };
   }
 
-  factory GetDevCenterResult.fromMap(Map<String, dynamic> map) {
-    return GetDevCenterResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      devCenterUri: (() { final guardedValue = map['devCenterUri']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      displayName: (() { final guardedValue = map['displayName']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      encryption: (() { final guardedValue = map['encryption']; if (guardedValue == null) return null; return EncryptionResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      identity: (() { final guardedValue = map['identity']; if (guardedValue == null) return null; return ManagedServiceIdentityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      location: (() { final guardedValue = map['location']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      projectCatalogSettings: (() { final guardedValue = map['projectCatalogSettings']; if (guardedValue == null) return null; return DevCenterProjectCatalogSettingsResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      provisioningState: (() { final guardedValue = map['provisioningState']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      systemData: (() { final guardedValue = map['systemData']; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      devCenterUri: pulumi.decodeOptional(
+        map['devCenterUri'],
+        pulumi.decodeString,
+      ),
+      displayName: pulumi.decodeOptional(
+        map['displayName'],
+        pulumi.decodeString,
+      ),
+      encryption: pulumi.decodeNullableObject(
+        map['encryption'],
+        EncryptionResponse.fromMap,
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      identity: pulumi.decodeNullableObject(
+        map['identity'],
+        ManagedServiceIdentityResponse.fromMap,
+      ),
+      location: pulumi.decodeOptional(map['location'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      projectCatalogSettings: pulumi.decodeNullableObject(
+        map['projectCatalogSettings'],
+        DevCenterProjectCatalogSettingsResponse.fromMap,
+      ),
+      provisioningState: pulumi.decodeOptional(
+        map['provisioningState'],
+        pulumi.decodeString,
+      ),
+      systemData: pulumi.decodeNullableObject(
+        map['systemData'],
+        SystemDataResponse.fromMap,
+      ),
+      tags: pulumi.decodeOptional(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

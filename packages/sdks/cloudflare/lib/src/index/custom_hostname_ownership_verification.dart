@@ -2,38 +2,26 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class CustomHostnameOwnershipVerification {
+class const CustomHostnameOwnershipVerification({
   /// DNS Name for record.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// DNS Record type.
   /// Available values: "txt".
-  final pulumi.Input<String?>? type;
+  final pulumi.Input<String?>? type,
+
   /// Content for the record.
-  final pulumi.Input<String?>? value;
-
-  /// Creates a new [CustomHostnameOwnershipVerification].
-  /// [name] DNS Name for record.
-  /// [type] DNS Record type.
-  /// [value] Content for the record.
-  const CustomHostnameOwnershipVerification({
-    this.name,
-    this.type,
-    this.value,
-  });
-
+  final pulumi.Input<String?>? value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'name': ?name,
-      'type': ?type,
-      'value': ?value,
-    };
+    return <String, dynamic>{'name': ?name, 'type': ?type, 'value': ?value};
   }
 
-  factory CustomHostnameOwnershipVerification.fromMap(Map<String, dynamic> map) {
-    return CustomHostnameOwnershipVerification(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      value: (() { final guardedValue = map['value']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      type: pulumi.decodeOptionalInput(map['type'], pulumi.decodeString),
+      value: pulumi.decodeOptionalInput(map['value'], pulumi.decodeString),
     );
   }
 }

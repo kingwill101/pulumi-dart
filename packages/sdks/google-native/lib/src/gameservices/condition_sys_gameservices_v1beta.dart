@@ -1,23 +1,23 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Trusted attributes supplied by any service that owns resources and uses the IAM system for access control.
-enum ConditionSysGameservicesV1beta implements pulumi.PulumiEnum<String> {
+enum ConditionSysGameservicesV1beta(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   noAttr("NO_ATTR"),
   region("REGION"),
   service("SERVICE"),
   name("NAME"),
   ip("IP");
 
-  const ConditionSysGameservicesV1beta(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ConditionSysGameservicesV1beta fromValue(String value) {
-    for (final item in ConditionSysGameservicesV1beta.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ConditionSysGameservicesV1beta value: $value');
-  }
+  static ConditionSysGameservicesV1beta fromValue(String value) =>
+      switch (value) {
+        "NO_ATTR" => .noAttr,
+        "REGION" => .region,
+        "SERVICE" => .service,
+        "NAME" => .name,
+        "IP" => .ip,
+        _ => throw ArgumentError(
+          'Unknown ConditionSysGameservicesV1beta value: $value',
+        ),
+      };
 }

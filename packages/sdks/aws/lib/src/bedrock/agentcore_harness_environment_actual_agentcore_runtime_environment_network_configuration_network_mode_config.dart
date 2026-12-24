@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class AgentcoreHarnessEnvironmentActualAgentcoreRuntimeEnvironmentNetworkConfigurationNetworkModeConfig {
+class const AgentcoreHarnessEnvironmentActualAgentcoreRuntimeEnvironmentNetworkConfigurationNetworkModeConfig({
   /// Whether an S3 endpoint is required for the service in the VPC.
-  final pulumi.Input<bool> requireServiceS3Endpoint;
+  required final pulumi.Input<bool> requireServiceS3Endpoint,
+
   /// Security groups for the VPC.
-  final pulumi.Input<List<String>> securityGroups;
+  required final pulumi.Input<List<String>> securityGroups,
+
   /// Subnets for the VPC.
-  final pulumi.Input<List<String>> subnets;
-
-  /// Creates a new [AgentcoreHarnessEnvironmentActualAgentcoreRuntimeEnvironmentNetworkConfigurationNetworkModeConfig].
-  /// [requireServiceS3Endpoint] Whether an S3 endpoint is required for the service in the VPC.
-  /// [securityGroups] Security groups for the VPC.
-  /// [subnets] Subnets for the VPC.
-  const AgentcoreHarnessEnvironmentActualAgentcoreRuntimeEnvironmentNetworkConfigurationNetworkModeConfig({
-    required this.requireServiceS3Endpoint,
-    required this.securityGroups,
-    required this.subnets,
-  });
-
+  required final pulumi.Input<List<String>> subnets,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'requireServiceS3Endpoint': requireServiceS3Endpoint,
@@ -28,11 +20,20 @@ class AgentcoreHarnessEnvironmentActualAgentcoreRuntimeEnvironmentNetworkConfigu
     };
   }
 
-  factory AgentcoreHarnessEnvironmentActualAgentcoreRuntimeEnvironmentNetworkConfigurationNetworkModeConfig.fromMap(Map<String, dynamic> map) {
-    return AgentcoreHarnessEnvironmentActualAgentcoreRuntimeEnvironmentNetworkConfigurationNetworkModeConfig(
-      requireServiceS3Endpoint: pulumi.Input.fromValue(map['requireServiceS3Endpoint'] as bool),
-      securityGroups: pulumi.Input.fromValue((map['securityGroups'] as List).cast<String>()),
-      subnets: pulumi.Input.fromValue((map['subnets'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      requireServiceS3Endpoint: pulumi.decodeInput(
+        map['requireServiceS3Endpoint'],
+        pulumi.decodeBool,
+      ),
+      securityGroups: pulumi.decodeInput(
+        map['securityGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      subnets: pulumi.decodeInput(
+        map['subnets'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

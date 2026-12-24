@@ -3,24 +3,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Api key object for connection credential.
-class ConnectionApiKey {
-  final pulumi.Input<String?>? key;
-
-  /// Creates a new [ConnectionApiKey].
-  /// [key] Optional.
-  const ConnectionApiKey({
-    this.key,
-  });
-
+class const ConnectionApiKey({final pulumi.Input<String?>? key}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'key': ?key,
-    };
+    return <String, dynamic>{'key': ?key};
   }
 
-  factory ConnectionApiKey.fromMap(Map<String, dynamic> map) {
-    return ConnectionApiKey(
-      key: (() { final guardedValue = map['key']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeOptionalInput(map['key'], pulumi.decodeString),
     );
   }
 }

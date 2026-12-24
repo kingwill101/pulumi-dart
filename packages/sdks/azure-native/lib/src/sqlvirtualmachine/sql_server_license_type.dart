@@ -1,21 +1,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SQL Server license type.
-enum SqlServerLicenseType implements pulumi.PulumiEnum<String> {
+enum SqlServerLicenseType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   pAYG("PAYG"),
   aHUB("AHUB"),
   dR("DR");
 
-  const SqlServerLicenseType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static SqlServerLicenseType fromValue(String value) {
-    for (final item in SqlServerLicenseType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown SqlServerLicenseType value: $value');
-  }
+  static SqlServerLicenseType fromValue(String value) => switch (value) {
+    "PAYG" => .pAYG,
+    "AHUB" => .aHUB,
+    "DR" => .dR,
+    _ => throw ArgumentError('Unknown SqlServerLicenseType value: $value'),
+  };
 }

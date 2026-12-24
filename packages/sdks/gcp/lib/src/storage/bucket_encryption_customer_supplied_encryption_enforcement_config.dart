@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class BucketEncryptionCustomerSuppliedEncryptionEnforcementConfig {
+class const BucketEncryptionCustomerSuppliedEncryptionEnforcementConfig({
   /// Time from which the config was effective.
-  final pulumi.Input<String?>? effectiveTime;
+  final pulumi.Input<String?>? effectiveTime,
+
   /// Whether Customer Supplied Encryption (CSEK) is restricted for new objects within the bucket. If FullyRestricted, new objects can't be created using CSEK encryption. If NotRestricted or unset, creation of new objects with CSEK encryption is allowed.
-  final pulumi.Input<String> restrictionMode;
-
-  /// Creates a new [BucketEncryptionCustomerSuppliedEncryptionEnforcementConfig].
-  /// [effectiveTime] Time from which the config was effective.
-  /// [restrictionMode] Whether Customer Supplied Encryption (CSEK) is restricted for new objects within the bucket. If FullyRestricted, new objects can't be created using CSEK encryption. If NotRestricted or unset, creation of new objects with CSEK encryption is allowed.
-  const BucketEncryptionCustomerSuppliedEncryptionEnforcementConfig({
-    this.effectiveTime,
-    required this.restrictionMode,
-  });
-
+  required final pulumi.Input<String> restrictionMode,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'effectiveTime': ?effectiveTime,
@@ -23,10 +16,16 @@ class BucketEncryptionCustomerSuppliedEncryptionEnforcementConfig {
     };
   }
 
-  factory BucketEncryptionCustomerSuppliedEncryptionEnforcementConfig.fromMap(Map<String, dynamic> map) {
-    return BucketEncryptionCustomerSuppliedEncryptionEnforcementConfig(
-      effectiveTime: (() { final guardedValue = map['effectiveTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      restrictionMode: pulumi.Input.fromValue(map['restrictionMode'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      effectiveTime: pulumi.decodeOptionalInput(
+        map['effectiveTime'],
+        pulumi.decodeString,
+      ),
+      restrictionMode: pulumi.decodeInput(
+        map['restrictionMode'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

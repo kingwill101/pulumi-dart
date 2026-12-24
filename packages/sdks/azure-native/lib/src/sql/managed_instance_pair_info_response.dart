@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Pairs of Managed Instances in the failover group.
-class ManagedInstancePairInfoResponse {
+class const ManagedInstancePairInfoResponse({
   /// Id of Partner Managed Instance in pair.
-  final pulumi.Input<String?>? partnerManagedInstanceId;
+  final pulumi.Input<String?>? partnerManagedInstanceId,
+
   /// Id of Primary Managed Instance in pair.
-  final pulumi.Input<String?>? primaryManagedInstanceId;
-
-  /// Creates a new [ManagedInstancePairInfoResponse].
-  /// [partnerManagedInstanceId] Id of Partner Managed Instance in pair.
-  /// [primaryManagedInstanceId] Id of Primary Managed Instance in pair.
-  const ManagedInstancePairInfoResponse({
-    this.partnerManagedInstanceId,
-    this.primaryManagedInstanceId,
-  });
-
+  final pulumi.Input<String?>? primaryManagedInstanceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'partnerManagedInstanceId': ?partnerManagedInstanceId,
@@ -24,10 +17,16 @@ class ManagedInstancePairInfoResponse {
     };
   }
 
-  factory ManagedInstancePairInfoResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedInstancePairInfoResponse(
-      partnerManagedInstanceId: (() { final guardedValue = map['partnerManagedInstanceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      primaryManagedInstanceId: (() { final guardedValue = map['primaryManagedInstanceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partnerManagedInstanceId: pulumi.decodeOptionalInput(
+        map['partnerManagedInstanceId'],
+        pulumi.decodeString,
+      ),
+      primaryManagedInstanceId: pulumi.decodeOptionalInput(
+        map['primaryManagedInstanceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

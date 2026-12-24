@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// An External Reference allows a Package to reference an external source of additional information, metadata, enumerations, asset identifiers, or downloadable content believed to be relevant to the Package
-class ExternalRefResponse {
+class const ExternalRefResponse({
   /// An External Reference allows a Package to reference an external source of additional information, metadata, enumerations, asset identifiers, or downloadable content believed to be relevant to the Package
-  final pulumi.Input<String> category;
+  required final pulumi.Input<String> category,
+
   /// Human-readable information about the purpose and target of the reference
-  final pulumi.Input<String> comment;
+  required final pulumi.Input<String> comment,
+
   /// The unique string with no spaces necessary to access the package-specific information, metadata, or content within the target location
-  final pulumi.Input<String> locator;
+  required final pulumi.Input<String> locator,
+
   /// Type of category (e.g. 'npm' for the PACKAGE_MANAGER category)
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ExternalRefResponse].
-  /// [category] An External Reference allows a Package to reference an external source of additional information, metadata, enumerations, asset identifiers, or downloadable content believed to be relevant to the Package
-  /// [comment] Human-readable information about the purpose and target of the reference
-  /// [locator] The unique string with no spaces necessary to access the package-specific information, metadata, or content within the target location
-  /// [type] Type of category (e.g. 'npm' for the PACKAGE_MANAGER category)
-  const ExternalRefResponse({
-    required this.category,
-    required this.comment,
-    required this.locator,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'category': category,
@@ -34,12 +25,12 @@ class ExternalRefResponse {
     };
   }
 
-  factory ExternalRefResponse.fromMap(Map<String, dynamic> map) {
-    return ExternalRefResponse(
-      category: pulumi.Input.fromValue(map['category'] as String),
-      comment: pulumi.Input.fromValue(map['comment'] as String),
-      locator: pulumi.Input.fromValue(map['locator'] as String),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      category: pulumi.decodeInput(map['category'], pulumi.decodeString),
+      comment: pulumi.decodeInput(map['comment'], pulumi.decodeString),
+      locator: pulumi.decodeInput(map['locator'], pulumi.decodeString),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

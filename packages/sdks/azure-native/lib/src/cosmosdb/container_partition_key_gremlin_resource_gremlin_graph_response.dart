@@ -6,10 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class ContainerPartitionKeyGremlinResourceGremlinGraphResponse {
   /// Indicates the kind of algorithm used for partitioning. For MultiHash, multiple partition keys (upto three maximum) are supported for container create
   final pulumi.Input<String?>? kind;
+
   /// List of paths using which data within the container can be partitioned
   final pulumi.Input<List<String>?>? paths;
+
   /// Indicates if the container is using a system generated partition key
   final pulumi.Input<bool> systemKey;
+
   /// Indicates the version of the partition key definition
   final pulumi.Input<int?>? version;
 
@@ -18,7 +21,7 @@ class ContainerPartitionKeyGremlinResourceGremlinGraphResponse {
   /// [paths] List of paths using which data within the container can be partitioned
   /// [systemKey] Indicates if the container is using a system generated partition key
   /// [version] Indicates the version of the partition key definition
-  ContainerPartitionKeyGremlinResourceGremlinGraphResponse({
+  new({
     pulumi.Input<String?>? kind,
     this.paths,
     required this.systemKey,
@@ -34,12 +37,15 @@ class ContainerPartitionKeyGremlinResourceGremlinGraphResponse {
     };
   }
 
-  factory ContainerPartitionKeyGremlinResourceGremlinGraphResponse.fromMap(Map<String, dynamic> map) {
-    return ContainerPartitionKeyGremlinResourceGremlinGraphResponse(
-      kind: (() { final guardedValue = map['kind']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      paths: (() { final guardedValue = map['paths']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      systemKey: pulumi.Input.fromValue(map['systemKey'] as bool),
-      version: (() { final guardedValue = map['version']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      kind: pulumi.decodeOptionalInput(map['kind'], pulumi.decodeString),
+      paths: pulumi.decodeOptionalInput(
+        map['paths'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      systemKey: pulumi.decodeInput(map['systemKey'], pulumi.decodeBool),
+      version: pulumi.decodeOptionalInput(map['version'], pulumi.decodeInt),
     );
   }
 }

@@ -6,25 +6,17 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getHierarchySetting.
 /// {@endtemplate}
 /// {@macro pulumi_management_get_hierarchy_setting_args_doc}
-class GetHierarchySettingArgs {
+class const GetHierarchySettingArgs({
   /// Management Group ID.
-  final pulumi.Input<String> groupId;
-
-  /// Creates a new [GetHierarchySettingArgs].
-  /// [groupId] Management Group ID.
-  const GetHierarchySettingArgs({
-    required this.groupId,
-  });
-
+  required final pulumi.Input<String> groupId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'groupId': groupId,
-    };
+    return <String, dynamic>{'groupId': groupId};
   }
 
-  factory GetHierarchySettingArgs.fromMap(Map<String, dynamic> map) {
-    return GetHierarchySettingArgs(
-      groupId: pulumi.Input.fromValue(map['groupId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      groupId: pulumi.decodeInput(map['groupId'], pulumi.decodeString),
     );
   }
 }

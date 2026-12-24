@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getSchema.
 /// {@endtemplate}
 /// {@macro pulumi_edge_get_schema_args_doc}
-class GetSchemaArgs {
+class const GetSchemaArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the Schema
-  final pulumi.Input<String> schemaName;
-
-  /// Creates a new [GetSchemaArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [schemaName] The name of the Schema
-  const GetSchemaArgs({
-    required this.resourceGroupName,
-    required this.schemaName,
-  });
-
+  required final pulumi.Input<String> schemaName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,13 @@ class GetSchemaArgs {
     };
   }
 
-  factory GetSchemaArgs.fromMap(Map<String, dynamic> map) {
-    return GetSchemaArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      schemaName: pulumi.Input.fromValue(map['schemaName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      schemaName: pulumi.decodeInput(map['schemaName'], pulumi.decodeString),
     );
   }
 }

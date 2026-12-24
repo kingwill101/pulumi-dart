@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getStandbyVirtualMachinePool.
 /// {@endtemplate}
 /// {@macro pulumi_standbypool_get_standby_virtual_machine_pool_args_doc}
-class GetStandbyVirtualMachinePoolArgs {
+class const GetStandbyVirtualMachinePoolArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// Name of the standby virtual machine pool
-  final pulumi.Input<String> standbyVirtualMachinePoolName;
-
-  /// Creates a new [GetStandbyVirtualMachinePoolArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [standbyVirtualMachinePoolName] Name of the standby virtual machine pool
-  const GetStandbyVirtualMachinePoolArgs({
-    required this.resourceGroupName,
-    required this.standbyVirtualMachinePoolName,
-  });
-
+  required final pulumi.Input<String> standbyVirtualMachinePoolName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetStandbyVirtualMachinePoolArgs {
     };
   }
 
-  factory GetStandbyVirtualMachinePoolArgs.fromMap(Map<String, dynamic> map) {
-    return GetStandbyVirtualMachinePoolArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      standbyVirtualMachinePoolName: pulumi.Input.fromValue(map['standbyVirtualMachinePoolName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      standbyVirtualMachinePoolName: pulumi.decodeInput(
+        map['standbyVirtualMachinePoolName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

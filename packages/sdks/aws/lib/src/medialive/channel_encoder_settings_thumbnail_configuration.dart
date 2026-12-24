@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class ChannelEncoderSettingsThumbnailConfiguration {
+class const ChannelEncoderSettingsThumbnailConfiguration({
   /// Enables the thumbnail feature, which generates thumbnails of the incoming video in each pipeline in the channel. Valid values are `AUTO` and `DISABLED`.
-  final pulumi.Input<String> state;
-
-  /// Creates a new [ChannelEncoderSettingsThumbnailConfiguration].
-  /// [state] Enables the thumbnail feature, which generates thumbnails of the incoming video in each pipeline in the channel. Valid values are `AUTO` and `DISABLED`.
-  const ChannelEncoderSettingsThumbnailConfiguration({
-    required this.state,
-  });
-
+  required final pulumi.Input<String> state,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'state': state,
-    };
+    return <String, dynamic>{'state': state};
   }
 
-  factory ChannelEncoderSettingsThumbnailConfiguration.fromMap(Map<String, dynamic> map) {
-    return ChannelEncoderSettingsThumbnailConfiguration(
-      state: pulumi.Input.fromValue(map['state'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(state: pulumi.decodeInput(map['state'], pulumi.decodeString));
   }
 }

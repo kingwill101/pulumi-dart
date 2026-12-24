@@ -6,24 +6,12 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getAttribute.
 /// {@endtemplate}
 /// {@macro pulumi_dataplex_v1_get_attribute_args_doc}
-class GetAttributeArgs {
-  final pulumi.Input<String> attributeId;
-  final pulumi.Input<String> dataTaxonomyId;
-  final pulumi.Input<String> location;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetAttributeArgs].
-  /// [attributeId] Required.
-  /// [dataTaxonomyId] Required.
-  /// [location] Required.
-  /// [project] Optional.
-  const GetAttributeArgs({
-    required this.attributeId,
-    required this.dataTaxonomyId,
-    required this.location,
-    this.project,
-  });
-
+class const GetAttributeArgs({
+  required final pulumi.Input<String> attributeId,
+  required final pulumi.Input<String> dataTaxonomyId,
+  required final pulumi.Input<String> location,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attributeId': attributeId,
@@ -33,12 +21,15 @@ class GetAttributeArgs {
     };
   }
 
-  factory GetAttributeArgs.fromMap(Map<String, dynamic> map) {
-    return GetAttributeArgs(
-      attributeId: pulumi.Input.fromValue(map['attributeId'] as String),
-      dataTaxonomyId: pulumi.Input.fromValue(map['dataTaxonomyId'] as String),
-      location: pulumi.Input.fromValue(map['location'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attributeId: pulumi.decodeInput(map['attributeId'], pulumi.decodeString),
+      dataTaxonomyId: pulumi.decodeInput(
+        map['dataTaxonomyId'],
+        pulumi.decodeString,
+      ),
+      location: pulumi.decodeInput(map['location'], pulumi.decodeString),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

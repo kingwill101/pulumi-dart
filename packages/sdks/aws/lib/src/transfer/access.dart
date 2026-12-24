@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'access_args.dart';
 import 'access_home_directory_mapping.dart';
 import 'access_posix_profile.dart';
@@ -303,20 +304,29 @@ import 'access_state.dart';
 class Access extends pulumi.CustomResource {
   /// SID of a group in the directory connected to the Transfer Server (e.g., `S-1-1-12-1234567890-123456789-1234567890-1234`)
   late final pulumi.Output<String> externalId;
+
   /// Landing directory (folder) for a user when they log in to the server using their SFTP client.  It should begin with a `/`.  The first item in the path is the name of the home bucket (accessible as `${Transfer:HomeBucket}` in the policy) and the rest is the home directory (accessible as `${Transfer:HomeDirectory}` in the policy). For example, `/example-bucket-1234/username` would set the home bucket to `example-bucket-1234` and the home directory to `username`.
   late final pulumi.Output<String?> homeDirectory;
+
   /// Logical directory mappings that specify what S3 paths and keys should be visible to your user and how you want to make them visible. See `homeDirectoryMappings` Block below.
-  late final pulumi.Output<List<AccessHomeDirectoryMapping>?> homeDirectoryMappings;
+  late final pulumi.Output<List<AccessHomeDirectoryMapping>?>
+  homeDirectoryMappings;
+
   /// Type of landing directory (folder) you mapped for your users' home directory. Valid values are `PATH` and `LOGICAL`.
   late final pulumi.Output<String?> homeDirectoryType;
+
   /// IAM JSON policy document that scopes down user access to portions of their Amazon S3 bucket. IAM variables you can use inside this policy include `${Transfer:UserName}`, `${Transfer:HomeDirectory}`, and `${Transfer:HomeBucket}`. These are evaluated on-the-fly when navigating the bucket.
   late final pulumi.Output<String?> policy;
+
   /// Full POSIX identity, including user ID (Uid), group ID (Gid), and any secondary groups IDs (SecondaryGids), that controls your users' access to your Amazon EFS file systems. See `posixProfile` Block below.
   late final pulumi.Output<AccessPosixProfile?> posixProfile;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// ARN of an IAM role that allows the service to controls your user’s access to your Amazon S3 bucket.
   late final pulumi.Output<String?> role;
+
   /// Server ID of the Transfer Server (e.g., `s-12345678`)
   late final pulumi.Output<String> serverId;
 
@@ -324,22 +334,30 @@ class Access extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Access]. {@macro pulumi_transfer_access_access_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Access(
-    String name, {
-    AccessArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:transfer/access:Access',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Access(String name, {AccessArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:transfer/access:Access',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     externalId = registerOutput<String>('externalId');
     homeDirectory = registerOutput<String?>('homeDirectory');
-    homeDirectoryMappings = registerOutput<List<AccessHomeDirectoryMapping>?>('homeDirectoryMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessHomeDirectoryMapping>(guardedValue, (value) => AccessHomeDirectoryMapping.fromMap((value as Map).cast<String, dynamic>())); });
+    homeDirectoryMappings = registerOutput<List<AccessHomeDirectoryMapping>?>(
+      'homeDirectoryMappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccessHomeDirectoryMapping.fromMap),
+      ),
+    );
     homeDirectoryType = registerOutput<String?>('homeDirectoryType');
     policy = registerOutput<String?>('policy');
-    posixProfile = registerOutput<AccessPosixProfile?>('posixProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPosixProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    posixProfile = registerOutput<AccessPosixProfile?>(
+      'posixProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessPosixProfile.fromMap),
+    );
     region = registerOutput<String>('region');
     role = registerOutput<String?>('role');
     serverId = registerOutput<String>('serverId');
@@ -364,17 +382,28 @@ class Access extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:transfer/access:Access',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:transfer/access:Access',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     externalId = registerOutput<String>('externalId');
     homeDirectory = registerOutput<String?>('homeDirectory');
-    homeDirectoryMappings = registerOutput<List<AccessHomeDirectoryMapping>?>('homeDirectoryMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessHomeDirectoryMapping>(guardedValue, (value) => AccessHomeDirectoryMapping.fromMap((value as Map).cast<String, dynamic>())); });
+    homeDirectoryMappings = registerOutput<List<AccessHomeDirectoryMapping>?>(
+      'homeDirectoryMappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccessHomeDirectoryMapping.fromMap),
+      ),
+    );
     homeDirectoryType = registerOutput<String?>('homeDirectoryType');
     policy = registerOutput<String?>('policy');
-    posixProfile = registerOutput<AccessPosixProfile?>('posixProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPosixProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    posixProfile = registerOutput<AccessPosixProfile?>(
+      'posixProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessPosixProfile.fromMap),
+    );
     region = registerOutput<String>('region');
     role = registerOutput<String?>('role');
     serverId = registerOutput<String>('serverId');
@@ -391,10 +420,21 @@ class Access extends pulumi.CustomResource {
       ) {
     externalId = registerOutput<String>('externalId');
     homeDirectory = registerOutput<String?>('homeDirectory');
-    homeDirectoryMappings = registerOutput<List<AccessHomeDirectoryMapping>?>('homeDirectoryMappings', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<AccessHomeDirectoryMapping>(guardedValue, (value) => AccessHomeDirectoryMapping.fromMap((value as Map).cast<String, dynamic>())); });
+    homeDirectoryMappings = registerOutput<List<AccessHomeDirectoryMapping>?>(
+      'homeDirectoryMappings',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, AccessHomeDirectoryMapping.fromMap),
+      ),
+    );
     homeDirectoryType = registerOutput<String?>('homeDirectoryType');
     policy = registerOutput<String?>('policy');
-    posixProfile = registerOutput<AccessPosixProfile?>('posixProfile', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccessPosixProfile.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    posixProfile = registerOutput<AccessPosixProfile?>(
+      'posixProfile',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccessPosixProfile.fromMap),
+    );
     region = registerOutput<String>('region');
     role = registerOutput<String?>('role');
     serverId = registerOutput<String>('serverId');

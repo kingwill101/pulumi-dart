@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Gets or sets private link service connection state.
-class VaultPrivateLinkServiceConnectionStateResponse {
+class const VaultPrivateLinkServiceConnectionStateResponse({
   /// Gets or sets actions required.
-  final pulumi.Input<String> actionsRequired;
+  required final pulumi.Input<String> actionsRequired,
+
   /// Gets or sets description.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Gets or sets the status.
-  final pulumi.Input<String> status;
-
-  /// Creates a new [VaultPrivateLinkServiceConnectionStateResponse].
-  /// [actionsRequired] Gets or sets actions required.
-  /// [description] Gets or sets description.
-  /// [status] Gets or sets the status.
-  const VaultPrivateLinkServiceConnectionStateResponse({
-    required this.actionsRequired,
-    required this.description,
-    required this.status,
-  });
-
+  required final pulumi.Input<String> status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'actionsRequired': actionsRequired,
@@ -29,11 +21,14 @@ class VaultPrivateLinkServiceConnectionStateResponse {
     };
   }
 
-  factory VaultPrivateLinkServiceConnectionStateResponse.fromMap(Map<String, dynamic> map) {
-    return VaultPrivateLinkServiceConnectionStateResponse(
-      actionsRequired: pulumi.Input.fromValue(map['actionsRequired'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      status: pulumi.Input.fromValue(map['status'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actionsRequired: pulumi.decodeInput(
+        map['actionsRequired'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      status: pulumi.decodeInput(map['status'], pulumi.decodeString),
     );
   }
 }

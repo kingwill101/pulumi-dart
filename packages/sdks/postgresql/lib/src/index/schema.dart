@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'schema_args.dart';
 import 'schema_policy.dart';
 import 'schema_state.dart';
@@ -500,15 +501,20 @@ import 'schema_state.dart';
 class Schema extends pulumi.CustomResource {
   /// The DATABASE in which where this schema will be created. (Default: The database used by your `provider` configuration)
   late final pulumi.Output<String> database;
+
   /// When true, will also drop all the objects that are contained in the schema. (Default: false)
   late final pulumi.Output<bool?> dropCascade;
+
   /// When true, use the existing schema if it exists. (Default: true)
   late final pulumi.Output<bool?> ifNotExists;
+
   /// The name of the schema. Must be unique in the PostgreSQL
   /// database instance where it is configured.
   late final pulumi.Output<String> name;
+
   /// The ROLE who owns the schema.
   late final pulumi.Output<String> owner;
+
   /// Can be specified multiple times for each policy.  Each
   /// policy block supports fields documented below.
   late final pulumi.Output<List<SchemaPolicy>> policies;
@@ -517,22 +523,25 @@ class Schema extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Schema]. {@macro pulumi_index_schema_schema_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Schema(
-    String name, {
-    SchemaArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'postgresql:index/schema:Schema',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '3.18.3').merge(options),
-        ) {
+  Schema(String name, {SchemaArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'postgresql:index/schema:Schema',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '3.18.3').merge(options),
+      ) {
     database = registerOutput<String>('database');
     dropCascade = registerOutput<bool?>('dropCascade');
     ifNotExists = registerOutput<bool?>('ifNotExists');
     this.name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
-    policies = registerOutput<List<SchemaPolicy>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SchemaPolicy>(guardedValue, (value) => SchemaPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    policies = registerOutput<List<SchemaPolicy>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SchemaPolicy.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [Schema] resource's state with the given [name] and [id].
@@ -554,17 +563,23 @@ class Schema extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'postgresql:index/schema:Schema',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'postgresql:index/schema:Schema',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     database = registerOutput<String>('database');
     dropCascade = registerOutput<bool?>('dropCascade');
     ifNotExists = registerOutput<bool?>('ifNotExists');
     this.name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
-    policies = registerOutput<List<SchemaPolicy>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SchemaPolicy>(guardedValue, (value) => SchemaPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    policies = registerOutput<List<SchemaPolicy>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SchemaPolicy.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Schema] resource.
@@ -579,8 +594,14 @@ class Schema extends pulumi.CustomResource {
     database = registerOutput<String>('database');
     dropCascade = registerOutput<bool?>('dropCascade');
     ifNotExists = registerOutput<bool?>('ifNotExists');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     owner = registerOutput<String>('owner');
-    policies = registerOutput<List<SchemaPolicy>>('policies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<SchemaPolicy>(guardedValue, (value) => SchemaPolicy.fromMap((value as Map).cast<String, dynamic>())); });
+    policies = registerOutput<List<SchemaPolicy>>(
+      'policies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, SchemaPolicy.fromMap),
+      ),
+    );
   }
 }

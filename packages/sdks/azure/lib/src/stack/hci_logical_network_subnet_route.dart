@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HciLogicalNetworkSubnetRoute {
+class const HciLogicalNetworkSubnetRoute({
   /// The Address in CIDR notation. Changing this forces a new resource to be created.
-  final pulumi.Input<String> addressPrefix;
+  required final pulumi.Input<String> addressPrefix,
+
   /// The name of the route. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The IPv4 address of the next hop. Changing this forces a new resource to be created.
-  final pulumi.Input<String> nextHopIpAddress;
-
-  /// Creates a new [HciLogicalNetworkSubnetRoute].
-  /// [addressPrefix] The Address in CIDR notation. Changing this forces a new resource to be created.
-  /// [name] The name of the route. Changing this forces a new resource to be created.
-  /// [nextHopIpAddress] The IPv4 address of the next hop. Changing this forces a new resource to be created.
-  const HciLogicalNetworkSubnetRoute({
-    required this.addressPrefix,
-    this.name,
-    required this.nextHopIpAddress,
-  });
-
+  required final pulumi.Input<String> nextHopIpAddress,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'addressPrefix': addressPrefix,
@@ -28,11 +20,17 @@ class HciLogicalNetworkSubnetRoute {
     };
   }
 
-  factory HciLogicalNetworkSubnetRoute.fromMap(Map<String, dynamic> map) {
-    return HciLogicalNetworkSubnetRoute(
-      addressPrefix: pulumi.Input.fromValue(map['addressPrefix'] as String),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      nextHopIpAddress: pulumi.Input.fromValue(map['nextHopIpAddress'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      addressPrefix: pulumi.decodeInput(
+        map['addressPrefix'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      nextHopIpAddress: pulumi.decodeInput(
+        map['nextHopIpAddress'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

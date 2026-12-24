@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Environment information of attached environments. Scoring an environment is enabled only if it is attached to a security profile.
-class GoogleCloudApigeeV1SecurityProfileEnvironmentResponse {
+class const GoogleCloudApigeeV1SecurityProfileEnvironmentResponse({
   /// Time at which environment was attached to the security profile.
-  final pulumi.Input<String> attachTime;
+  required final pulumi.Input<String> attachTime,
+
   /// Name of the environment.
-  final pulumi.Input<String> environment;
-
-  /// Creates a new [GoogleCloudApigeeV1SecurityProfileEnvironmentResponse].
-  /// [attachTime] Time at which environment was attached to the security profile.
-  /// [environment] Name of the environment.
-  const GoogleCloudApigeeV1SecurityProfileEnvironmentResponse({
-    required this.attachTime,
-    required this.environment,
-  });
-
+  required final pulumi.Input<String> environment,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'attachTime': attachTime,
@@ -24,10 +17,10 @@ class GoogleCloudApigeeV1SecurityProfileEnvironmentResponse {
     };
   }
 
-  factory GoogleCloudApigeeV1SecurityProfileEnvironmentResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudApigeeV1SecurityProfileEnvironmentResponse(
-      attachTime: pulumi.Input.fromValue(map['attachTime'] as String),
-      environment: pulumi.Input.fromValue(map['environment'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      attachTime: pulumi.decodeInput(map['attachTime'], pulumi.decodeString),
+      environment: pulumi.decodeInput(map['environment'], pulumi.decodeString),
     );
   }
 }

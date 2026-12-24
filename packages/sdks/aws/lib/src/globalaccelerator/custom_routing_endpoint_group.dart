@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'custom_routing_endpoint_group_args.dart';
 import 'custom_routing_endpoint_group_destination_configuration.dart';
 import 'custom_routing_endpoint_group_endpoint_configuration.dart';
@@ -203,12 +204,22 @@ import 'custom_routing_endpoint_group_state.dart';
 class CustomRoutingEndpointGroup extends pulumi.CustomResource {
   /// ARN of the custom routing endpoint group.
   late final pulumi.Output<String> arn;
+
   /// Port ranges and protocols for all endpoints in a custom routing endpoint group to accept client traffic on. See `destinationConfiguration` below.
-  late final pulumi.Output<List<CustomRoutingEndpointGroupDestinationConfiguration>> destinationConfigurations;
+  late final pulumi.Output<
+    List<CustomRoutingEndpointGroupDestinationConfiguration>
+  >
+  destinationConfigurations;
+
   /// Endpoint objects. See `endpointConfiguration` below.
-  late final pulumi.Output<List<CustomRoutingEndpointGroupEndpointConfiguration>?> endpointConfigurations;
+  late final pulumi.Output<
+    List<CustomRoutingEndpointGroupEndpointConfiguration>?
+  >
+  endpointConfigurations;
+
   /// AWS Region where the custom routing endpoint group is located.
   late final pulumi.Output<String> endpointGroupRegion;
+
   /// ARN of the custom routing listener.
   late final pulumi.Output<String> listenerArn;
 
@@ -221,14 +232,36 @@ class CustomRoutingEndpointGroup extends pulumi.CustomResource {
     CustomRoutingEndpointGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:globalaccelerator/customRoutingEndpointGroup:CustomRoutingEndpointGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:globalaccelerator/customRoutingEndpointGroup:CustomRoutingEndpointGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     arn = registerOutput<String>('arn');
-    destinationConfigurations = registerOutput<List<CustomRoutingEndpointGroupDestinationConfiguration>>('destinationConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRoutingEndpointGroupDestinationConfiguration>(guardedValue, (value) => CustomRoutingEndpointGroupDestinationConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    endpointConfigurations = registerOutput<List<CustomRoutingEndpointGroupEndpointConfiguration>?>('endpointConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRoutingEndpointGroupEndpointConfiguration>(guardedValue, (value) => CustomRoutingEndpointGroupEndpointConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    destinationConfigurations =
+        registerOutput<
+          List<CustomRoutingEndpointGroupDestinationConfiguration>
+        >(
+          'destinationConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CustomRoutingEndpointGroupDestinationConfiguration.fromMap,
+            ),
+          ),
+        );
+    endpointConfigurations =
+        registerOutput<List<CustomRoutingEndpointGroupEndpointConfiguration>?>(
+          'endpointConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CustomRoutingEndpointGroupEndpointConfiguration.fromMap,
+            ),
+          ),
+        );
     endpointGroupRegion = registerOutput<String>('endpointGroupRegion');
     listenerArn = registerOutput<String>('listenerArn');
   }
@@ -252,14 +285,36 @@ class CustomRoutingEndpointGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:globalaccelerator/customRoutingEndpointGroup:CustomRoutingEndpointGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:globalaccelerator/customRoutingEndpointGroup:CustomRoutingEndpointGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
-    destinationConfigurations = registerOutput<List<CustomRoutingEndpointGroupDestinationConfiguration>>('destinationConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRoutingEndpointGroupDestinationConfiguration>(guardedValue, (value) => CustomRoutingEndpointGroupDestinationConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    endpointConfigurations = registerOutput<List<CustomRoutingEndpointGroupEndpointConfiguration>?>('endpointConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRoutingEndpointGroupEndpointConfiguration>(guardedValue, (value) => CustomRoutingEndpointGroupEndpointConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    destinationConfigurations =
+        registerOutput<
+          List<CustomRoutingEndpointGroupDestinationConfiguration>
+        >(
+          'destinationConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CustomRoutingEndpointGroupDestinationConfiguration.fromMap,
+            ),
+          ),
+        );
+    endpointConfigurations =
+        registerOutput<List<CustomRoutingEndpointGroupEndpointConfiguration>?>(
+          'endpointConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CustomRoutingEndpointGroupEndpointConfiguration.fromMap,
+            ),
+          ),
+        );
     endpointGroupRegion = registerOutput<String>('endpointGroupRegion');
     listenerArn = registerOutput<String>('listenerArn');
   }
@@ -274,8 +329,30 @@ class CustomRoutingEndpointGroup extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     arn = registerOutput<String>('arn');
-    destinationConfigurations = registerOutput<List<CustomRoutingEndpointGroupDestinationConfiguration>>('destinationConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRoutingEndpointGroupDestinationConfiguration>(guardedValue, (value) => CustomRoutingEndpointGroupDestinationConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
-    endpointConfigurations = registerOutput<List<CustomRoutingEndpointGroupEndpointConfiguration>?>('endpointConfigurations', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<CustomRoutingEndpointGroupEndpointConfiguration>(guardedValue, (value) => CustomRoutingEndpointGroupEndpointConfiguration.fromMap((value as Map).cast<String, dynamic>())); });
+    destinationConfigurations =
+        registerOutput<
+          List<CustomRoutingEndpointGroupDestinationConfiguration>
+        >(
+          'destinationConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CustomRoutingEndpointGroupDestinationConfiguration.fromMap,
+            ),
+          ),
+        );
+    endpointConfigurations =
+        registerOutput<List<CustomRoutingEndpointGroupEndpointConfiguration>?>(
+          'endpointConfigurations',
+          decoder: (raw) => pulumi.decodeOptional(
+            raw,
+            (value) => pulumi.decodeObjectList(
+              value,
+              CustomRoutingEndpointGroupEndpointConfiguration.fromMap,
+            ),
+          ),
+        );
     endpointGroupRegion = registerOutput<String>('endpointGroupRegion');
     listenerArn = registerOutput<String>('listenerArn');
   }

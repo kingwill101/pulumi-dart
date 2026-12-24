@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Defines a desired runtime component.
-class ComponentProperties {
+class const ComponentProperties({
   /// Component dependencies.
-  final pulumi.Input<List<String>?>? dependencies;
+  final pulumi.Input<List<String>?>? dependencies,
+
   /// Name of the component.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// Properties of the component.
-  final pulumi.Input<dynamic>? properties;
+  final pulumi.Input<dynamic>? properties,
+
   /// Component type.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [ComponentProperties].
-  /// [dependencies] Component dependencies.
-  /// [name] Name of the component.
-  /// [properties] Properties of the component.
-  /// [type] Component type.
-  const ComponentProperties({
-    this.dependencies,
-    required this.name,
-    this.properties,
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'dependencies': ?dependencies,
@@ -34,12 +25,18 @@ class ComponentProperties {
     };
   }
 
-  factory ComponentProperties.fromMap(Map<String, dynamic> map) {
-    return ComponentProperties(
-      dependencies: (() { final guardedValue = map['dependencies']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      type: pulumi.Input.fromValue(map['type'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      dependencies: pulumi.decodeOptionalInput(
+        map['dependencies'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeOptionalInput(
+        map['properties'],
+        (value) => value,
+      ),
+      type: pulumi.decodeInput(map['type'], pulumi.decodeString),
     );
   }
 }

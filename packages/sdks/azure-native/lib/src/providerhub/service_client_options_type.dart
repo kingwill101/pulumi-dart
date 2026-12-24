@@ -1,19 +1,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-enum ServiceClientOptionsType implements pulumi.PulumiEnum<String> {
+enum ServiceClientOptionsType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   notSpecified("NotSpecified"),
   disableAutomaticDecompression("DisableAutomaticDecompression");
 
-  const ServiceClientOptionsType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static ServiceClientOptionsType fromValue(String value) {
-    for (final item in ServiceClientOptionsType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown ServiceClientOptionsType value: $value');
-  }
+  static ServiceClientOptionsType fromValue(String value) => switch (value) {
+    "NotSpecified" => .notSpecified,
+    "DisableAutomaticDecompression" => .disableAutomaticDecompression,
+    _ => throw ArgumentError('Unknown ServiceClientOptionsType value: $value'),
+  };
 }

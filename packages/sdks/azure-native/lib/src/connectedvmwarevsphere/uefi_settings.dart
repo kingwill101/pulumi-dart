@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the security settings like secure boot used while creating the virtual machine.
-class UefiSettings {
+class const UefiSettings({
   /// Specifies whether secure boot should be enabled on the virtual machine.
-  final pulumi.Input<bool?>? secureBootEnabled;
-
-  /// Creates a new [UefiSettings].
-  /// [secureBootEnabled] Specifies whether secure boot should be enabled on the virtual machine.
-  const UefiSettings({
-    this.secureBootEnabled,
-  });
-
+  final pulumi.Input<bool?>? secureBootEnabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'secureBootEnabled': ?secureBootEnabled,
-    };
+    return <String, dynamic>{'secureBootEnabled': ?secureBootEnabled};
   }
 
-  factory UefiSettings.fromMap(Map<String, dynamic> map) {
-    return UefiSettings(
-      secureBootEnabled: (() { final guardedValue = map['secureBootEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secureBootEnabled: pulumi.decodeOptionalInput(
+        map['secureBootEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

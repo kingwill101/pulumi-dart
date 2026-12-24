@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMaintenanceConfiguration.
 /// {@endtemplate}
 /// {@macro pulumi_maintenance_get_maintenance_configuration_args_doc}
-class GetMaintenanceConfigurationArgs {
+class const GetMaintenanceConfigurationArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the MaintenanceConfiguration
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetMaintenanceConfigurationArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [resourceName] The name of the MaintenanceConfiguration
-  const GetMaintenanceConfigurationArgs({
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetMaintenanceConfigurationArgs {
     };
   }
 
-  factory GetMaintenanceConfigurationArgs.fromMap(Map<String, dynamic> map) {
-    return GetMaintenanceConfigurationArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

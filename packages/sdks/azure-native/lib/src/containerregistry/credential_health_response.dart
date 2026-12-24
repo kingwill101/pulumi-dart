@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The health of the auth credential.
-class CredentialHealthResponse {
+class const CredentialHealthResponse({
   /// Error code representing the health check error.
-  final pulumi.Input<String?>? errorCode;
+  final pulumi.Input<String?>? errorCode,
+
   /// Descriptive message representing the health check error.
-  final pulumi.Input<String?>? errorMessage;
+  final pulumi.Input<String?>? errorMessage,
+
   /// The health status of credential.
-  final pulumi.Input<String?>? status;
-
-  /// Creates a new [CredentialHealthResponse].
-  /// [errorCode] Error code representing the health check error.
-  /// [errorMessage] Descriptive message representing the health check error.
-  /// [status] The health status of credential.
-  const CredentialHealthResponse({
-    this.errorCode,
-    this.errorMessage,
-    this.status,
-  });
-
+  final pulumi.Input<String?>? status,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'errorCode': ?errorCode,
@@ -29,11 +21,17 @@ class CredentialHealthResponse {
     };
   }
 
-  factory CredentialHealthResponse.fromMap(Map<String, dynamic> map) {
-    return CredentialHealthResponse(
-      errorCode: (() { final guardedValue = map['errorCode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      errorMessage: (() { final guardedValue = map['errorMessage']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      errorCode: pulumi.decodeOptionalInput(
+        map['errorCode'],
+        pulumi.decodeString,
+      ),
+      errorMessage: pulumi.decodeOptionalInput(
+        map['errorMessage'],
+        pulumi.decodeString,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
     );
   }
 }

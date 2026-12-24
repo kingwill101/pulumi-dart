@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'account_active_directory.dart';
 import 'account_args.dart';
 import 'account_identity.dart';
@@ -353,14 +354,19 @@ import 'account_state.dart';
 class Account extends pulumi.CustomResource {
   /// A `activeDirectory` block as defined below.
   late final pulumi.Output<AccountActiveDirectory?> activeDirectory;
+
   /// The `identity` block where it is used when customer managed keys based encryption will be enabled as defined below.
   late final pulumi.Output<AccountIdentity?> identity;
+
   /// Specifies the supported Azure location where the resource exists. Changing this forces a new resource to be created.
   late final pulumi.Output<String> location;
+
   /// The name of the NetApp Account. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The name of the resource group where the NetApp Account should be created. Changing this forces a new resource to be created.
   late final pulumi.Output<String> resourceGroupName;
+
   /// A mapping of tags to assign to the resource.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -373,17 +379,31 @@ class Account extends pulumi.CustomResource {
     AccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:netapp/account:Account',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    activeDirectory = registerOutput<AccountActiveDirectory?>('activeDirectory', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountActiveDirectory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<AccountIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:netapp/account:Account',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    activeDirectory = registerOutput<AccountActiveDirectory?>(
+      'activeDirectory',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountActiveDirectory.fromMap),
+    );
+    identity = registerOutput<AccountIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Account] resource's state with the given [name] and [id].
@@ -405,17 +425,31 @@ class Account extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:netapp/account:Account',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    activeDirectory = registerOutput<AccountActiveDirectory?>('activeDirectory', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountActiveDirectory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<AccountIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'azure:netapp/account:Account',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    activeDirectory = registerOutput<AccountActiveDirectory?>(
+      'activeDirectory',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountActiveDirectory.fromMap),
+    );
+    identity = registerOutput<AccountIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
     this.name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Account] resource.
@@ -427,11 +461,25 @@ class Account extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    activeDirectory = registerOutput<AccountActiveDirectory?>('activeDirectory', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountActiveDirectory.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<AccountIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return AccountIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    activeDirectory = registerOutput<AccountActiveDirectory?>(
+      'activeDirectory',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountActiveDirectory.fromMap),
+    );
+    identity = registerOutput<AccountIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, AccountIdentity.fromMap),
+    );
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     resourceGroupName = registerOutput<String>('resourceGroupName');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

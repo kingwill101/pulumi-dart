@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// A node selector requirement is a selector that contains values, a key, and an operator that relates the key and values.
-class NodeSelectorRequirement {
+class const NodeSelectorRequirement({
   /// The label key that the selector applies to.
-  final pulumi.Input<String> key;
+  required final pulumi.Input<String> key,
+
   /// Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
-  final pulumi.Input<List<String>?>? values;
-
-  /// Creates a new [NodeSelectorRequirement].
-  /// [key] The label key that the selector applies to.
-  /// [operator] Represents a key's relationship to a set of values. Valid operators are In, NotIn, Exists, DoesNotExist. Gt, and Lt.
-  /// [values] An array of string values. If the operator is In or NotIn, the values array must be non-empty. If the operator is Exists or DoesNotExist, the values array must be empty. If the operator is Gt or Lt, the values array must have a single element, which will be interpreted as an integer. This array is replaced during a strategic merge patch.
-  const NodeSelectorRequirement({
-    required this.key,
-    required this.operator,
-    this.values,
-  });
-
+  final pulumi.Input<List<String>?>? values,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'key': key,
@@ -29,11 +21,14 @@ class NodeSelectorRequirement {
     };
   }
 
-  factory NodeSelectorRequirement.fromMap(Map<String, dynamic> map) {
-    return NodeSelectorRequirement(
-      key: pulumi.Input.fromValue(map['key'] as String),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      values: (() { final guardedValue = map['values']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      key: pulumi.decodeInput(map['key'], pulumi.decodeString),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      values: pulumi.decodeOptionalInput(
+        map['values'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

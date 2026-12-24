@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Kubernetes role compute resource
-class KubernetesRoleComputeResponse {
+class const KubernetesRoleComputeResponse({
   /// Memory in bytes
-  final pulumi.Input<double> memoryInBytes;
+  required final pulumi.Input<double> memoryInBytes,
+
   /// Processor count
-  final pulumi.Input<int> processorCount;
+  required final pulumi.Input<int> processorCount,
+
   /// VM profile
-  final pulumi.Input<String> vmProfile;
-
-  /// Creates a new [KubernetesRoleComputeResponse].
-  /// [memoryInBytes] Memory in bytes
-  /// [processorCount] Processor count
-  /// [vmProfile] VM profile
-  const KubernetesRoleComputeResponse({
-    required this.memoryInBytes,
-    required this.processorCount,
-    required this.vmProfile,
-  });
-
+  required final pulumi.Input<String> vmProfile,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'memoryInBytes': memoryInBytes,
@@ -29,11 +21,17 @@ class KubernetesRoleComputeResponse {
     };
   }
 
-  factory KubernetesRoleComputeResponse.fromMap(Map<String, dynamic> map) {
-    return KubernetesRoleComputeResponse(
-      memoryInBytes: pulumi.Input.fromValue((map['memoryInBytes'] as num).toDouble()),
-      processorCount: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['processorCount'])),
-      vmProfile: pulumi.Input.fromValue(map['vmProfile'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      memoryInBytes: pulumi.decodeInput(
+        map['memoryInBytes'],
+        pulumi.decodeNumber,
+      ),
+      processorCount: pulumi.decodeInput(
+        map['processorCount'],
+        pulumi.decodeInt,
+      ),
+      vmProfile: pulumi.decodeInput(map['vmProfile'], pulumi.decodeString),
     );
   }
 }

@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getContentType.
 /// {@endtemplate}
 /// {@macro pulumi_apimanagement_get_content_type_args_doc}
-class GetContentTypeArgs {
+class const GetContentTypeArgs({
   /// Content type identifier.
-  final pulumi.Input<String> contentTypeId;
+  required final pulumi.Input<String> contentTypeId,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the API Management service.
-  final pulumi.Input<String> serviceName;
-
-  /// Creates a new [GetContentTypeArgs].
-  /// [contentTypeId] Content type identifier.
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serviceName] The name of the API Management service.
-  const GetContentTypeArgs({
-    required this.contentTypeId,
-    required this.resourceGroupName,
-    required this.serviceName,
-  });
-
+  required final pulumi.Input<String> serviceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'contentTypeId': contentTypeId,
@@ -32,11 +24,17 @@ class GetContentTypeArgs {
     };
   }
 
-  factory GetContentTypeArgs.fromMap(Map<String, dynamic> map) {
-    return GetContentTypeArgs(
-      contentTypeId: pulumi.Input.fromValue(map['contentTypeId'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serviceName: pulumi.Input.fromValue(map['serviceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contentTypeId: pulumi.decodeInput(
+        map['contentTypeId'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serviceName: pulumi.decodeInput(map['serviceName'], pulumi.decodeString),
     );
   }
 }

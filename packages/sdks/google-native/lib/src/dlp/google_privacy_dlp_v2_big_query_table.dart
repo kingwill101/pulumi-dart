@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Message defining the location of a BigQuery table. A table is uniquely identified by its project_id, dataset_id, and table_name. Within a query a table is often referenced with a string in the format of: `:.` or `..`.
-class GooglePrivacyDlpV2BigQueryTable {
+class const GooglePrivacyDlpV2BigQueryTable({
   /// Dataset ID of the table.
-  final pulumi.Input<String?>? datasetId;
+  final pulumi.Input<String?>? datasetId,
+
   /// The Google Cloud Platform project ID of the project containing the table. If omitted, project ID is inferred from the API call.
-  final pulumi.Input<String?>? project;
+  final pulumi.Input<String?>? project,
+
   /// Name of the table.
-  final pulumi.Input<String?>? tableId;
-
-  /// Creates a new [GooglePrivacyDlpV2BigQueryTable].
-  /// [datasetId] Dataset ID of the table.
-  /// [project] The Google Cloud Platform project ID of the project containing the table. If omitted, project ID is inferred from the API call.
-  /// [tableId] Name of the table.
-  const GooglePrivacyDlpV2BigQueryTable({
-    this.datasetId,
-    this.project,
-    this.tableId,
-  });
-
+  final pulumi.Input<String?>? tableId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'datasetId': ?datasetId,
@@ -29,11 +21,14 @@ class GooglePrivacyDlpV2BigQueryTable {
     };
   }
 
-  factory GooglePrivacyDlpV2BigQueryTable.fromMap(Map<String, dynamic> map) {
-    return GooglePrivacyDlpV2BigQueryTable(
-      datasetId: (() { final guardedValue = map['datasetId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tableId: (() { final guardedValue = map['tableId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      datasetId: pulumi.decodeOptionalInput(
+        map['datasetId'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      tableId: pulumi.decodeOptionalInput(map['tableId'], pulumi.decodeString),
     );
   }
 }

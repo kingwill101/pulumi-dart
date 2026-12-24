@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetApplicationProvidersApplicationProviderDisplayData {
+class const GetApplicationProvidersApplicationProviderDisplayData({
   /// Description of the application provider.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// Name of the application provider.
-  final pulumi.Input<String> displayName;
+  required final pulumi.Input<String> displayName,
+
   /// URL that points to an icon that represents the application provider.
-  final pulumi.Input<String> iconUrl;
-
-  /// Creates a new [GetApplicationProvidersApplicationProviderDisplayData].
-  /// [description] Description of the application provider.
-  /// [displayName] Name of the application provider.
-  /// [iconUrl] URL that points to an icon that represents the application provider.
-  const GetApplicationProvidersApplicationProviderDisplayData({
-    required this.description,
-    required this.displayName,
-    required this.iconUrl,
-  });
-
+  required final pulumi.Input<String> iconUrl,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -28,11 +20,11 @@ class GetApplicationProvidersApplicationProviderDisplayData {
     };
   }
 
-  factory GetApplicationProvidersApplicationProviderDisplayData.fromMap(Map<String, dynamic> map) {
-    return GetApplicationProvidersApplicationProviderDisplayData(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      displayName: pulumi.Input.fromValue(map['displayName'] as String),
-      iconUrl: pulumi.Input.fromValue(map['iconUrl'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      displayName: pulumi.decodeInput(map['displayName'], pulumi.decodeString),
+      iconUrl: pulumi.decodeInput(map['iconUrl'], pulumi.decodeString),
     );
   }
 }

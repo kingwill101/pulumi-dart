@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getRaiToolLabel.
 /// {@endtemplate}
 /// {@macro pulumi_cognitiveservices_get_rai_tool_label_args_doc}
-class GetRaiToolLabelArgs {
+class const GetRaiToolLabelArgs({
   /// The name of Cognitive Services account.
-  final pulumi.Input<String> accountName;
+  required final pulumi.Input<String> accountName,
+
   /// The name of the Rai Tool Label
-  final pulumi.Input<String> raiToolConnectionName;
+  required final pulumi.Input<String> raiToolConnectionName,
+
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetRaiToolLabelArgs].
-  /// [accountName] The name of Cognitive Services account.
-  /// [raiToolConnectionName] The name of the Rai Tool Label
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  const GetRaiToolLabelArgs({
-    required this.accountName,
-    required this.raiToolConnectionName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountName': accountName,
@@ -32,11 +24,17 @@ class GetRaiToolLabelArgs {
     };
   }
 
-  factory GetRaiToolLabelArgs.fromMap(Map<String, dynamic> map) {
-    return GetRaiToolLabelArgs(
-      accountName: pulumi.Input.fromValue(map['accountName'] as String),
-      raiToolConnectionName: pulumi.Input.fromValue(map['raiToolConnectionName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountName: pulumi.decodeInput(map['accountName'], pulumi.decodeString),
+      raiToolConnectionName: pulumi.decodeInput(
+        map['raiToolConnectionName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

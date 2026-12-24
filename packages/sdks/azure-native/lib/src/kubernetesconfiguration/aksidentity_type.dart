@@ -1,20 +1,14 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The identity type.
-enum AKSIdentityType implements pulumi.PulumiEnum<String> {
+enum AKSIdentityType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   valueSystemAssigned("SystemAssigned"),
   valueUserAssigned("UserAssigned");
 
-  const AKSIdentityType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static AKSIdentityType fromValue(String value) {
-    for (final item in AKSIdentityType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown AKSIdentityType value: $value');
-  }
+  static AKSIdentityType fromValue(String value) => switch (value) {
+    "SystemAssigned" => .valueSystemAssigned,
+    "UserAssigned" => .valueUserAssigned,
+    _ => throw ArgumentError('Unknown AKSIdentityType value: $value'),
+  };
 }

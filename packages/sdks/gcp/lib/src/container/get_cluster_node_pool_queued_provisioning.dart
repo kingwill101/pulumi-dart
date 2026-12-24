@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterNodePoolQueuedProvisioning {
+class const GetClusterNodePoolQueuedProvisioning({
   /// Whether nodes in this node pool are obtainable solely through the ProvisioningRequest API
-  final pulumi.Input<bool> enabled;
-
-  /// Creates a new [GetClusterNodePoolQueuedProvisioning].
-  /// [enabled] Whether nodes in this node pool are obtainable solely through the ProvisioningRequest API
-  const GetClusterNodePoolQueuedProvisioning({
-    required this.enabled,
-  });
-
+  required final pulumi.Input<bool> enabled,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enabled': enabled,
-    };
+    return <String, dynamic>{'enabled': enabled};
   }
 
-  factory GetClusterNodePoolQueuedProvisioning.fromMap(Map<String, dynamic> map) {
-    return GetClusterNodePoolQueuedProvisioning(
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool));
   }
 }

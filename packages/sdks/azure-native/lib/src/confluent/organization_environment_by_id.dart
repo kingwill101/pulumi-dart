@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'organization_environment_by_id_args.dart';
 import 'scmetadata_entity_response.dart';
 import 'stream_governance_config_response.dart';
@@ -179,16 +180,23 @@ import 'system_data_response.dart';
 class OrganizationEnvironmentById extends pulumi.CustomResource {
   /// The Azure API version of the resource.
   late final pulumi.Output<String> azureApiVersion;
+
   /// Type of environment
   late final pulumi.Output<String?> kind;
+
   /// Metadata of the record
   late final pulumi.Output<SCMetadataEntityResponse?> metadata;
+
   /// The name of the resource
   late final pulumi.Output<String> name;
+
   /// Stream governance configuration
-  late final pulumi.Output<StreamGovernanceConfigResponse?> streamGovernanceConfig;
+  late final pulumi.Output<StreamGovernanceConfigResponse?>
+  streamGovernanceConfig;
+
   /// Azure Resource Manager metadata containing createdBy and modifiedBy information.
   late final pulumi.Output<SystemDataResponse> systemData;
+
   /// The type of the resource. E.g. "Microsoft.Compute/virtualMachines" or "Microsoft.Storage/storageAccounts"
   late final pulumi.Output<String> type;
 
@@ -201,17 +209,31 @@ class OrganizationEnvironmentById extends pulumi.CustomResource {
     OrganizationEnvironmentByIdArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure-native:confluent:OrganizationEnvironmentById',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure-native:confluent:OrganizationEnvironmentById',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<SCMetadataEntityResponse?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SCMetadataEntityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<SCMetadataEntityResponse?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SCMetadataEntityResponse.fromMap),
+    );
     this.name = registerOutput<String>('name');
-    streamGovernanceConfig = registerOutput<StreamGovernanceConfigResponse?>('streamGovernanceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamGovernanceConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    streamGovernanceConfig = registerOutput<StreamGovernanceConfigResponse?>(
+      'streamGovernanceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StreamGovernanceConfigResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 
@@ -226,10 +248,24 @@ class OrganizationEnvironmentById extends pulumi.CustomResource {
       ) {
     azureApiVersion = registerOutput<String>('azureApiVersion');
     kind = registerOutput<String?>('kind');
-    metadata = registerOutput<SCMetadataEntityResponse?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SCMetadataEntityResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
-    streamGovernanceConfig = registerOutput<StreamGovernanceConfigResponse?>('streamGovernanceConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return StreamGovernanceConfigResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    systemData = registerOutput<SystemDataResponse>('systemData', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return SystemDataResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    metadata = registerOutput<SCMetadataEntityResponse?>(
+      'metadata',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SCMetadataEntityResponse.fromMap),
+    );
+    name = registerOutput<String>('name');
+    streamGovernanceConfig = registerOutput<StreamGovernanceConfigResponse?>(
+      'streamGovernanceConfig',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        StreamGovernanceConfigResponse.fromMap,
+      ),
+    );
+    systemData = registerOutput<SystemDataResponse>(
+      'systemData',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, SystemDataResponse.fromMap),
+    );
     type = registerOutput<String>('type');
   }
 }

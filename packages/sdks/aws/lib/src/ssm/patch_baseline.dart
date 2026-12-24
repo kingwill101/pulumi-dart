@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'patch_baseline_approval_rule.dart';
 import 'patch_baseline_args.dart';
 import 'patch_baseline_global_filter.dart';
@@ -1306,38 +1307,54 @@ import 'patch_baseline_state.dart';
 class PatchBaseline extends pulumi.CustomResource {
   /// Set of rules used to include patches in the baseline. Up to 10 approval rules can be specified. See `approvalRule` below.
   late final pulumi.Output<List<PatchBaselineApprovalRule>?> approvalRules;
+
   /// List of explicitly approved patches for the baseline. Cannot be specified with `approvalRule`.
   late final pulumi.Output<List<String>?> approvedPatches;
+
   /// Compliance level for approved patches. This means that if an approved patch is reported as missing, this is the severity of the compliance violation. Valid values are `CRITICAL`, `HIGH`, `MEDIUM`, `LOW`, `INFORMATIONAL`, `UNSPECIFIED`. The default value is `UNSPECIFIED`.
   late final pulumi.Output<String?> approvedPatchesComplianceLevel;
+
   /// Whether the list of approved patches includes non-security updates that should be applied to the instances. Applies to Linux instances only.
   late final pulumi.Output<bool?> approvedPatchesEnableNonSecurity;
+
   /// ARN of the baseline.
   late final pulumi.Output<String> arn;
+
   /// Indicates the compliance status of managed nodes for which security-related patches are available but were not approved. Supported for Windows Server managed nodes only. Valid values are `COMPLIANT`, `NON_COMPLIANT`.
   late final pulumi.Output<String> availableSecurityUpdatesComplianceStatus;
+
   /// Description of the patch baseline.
   late final pulumi.Output<String?> description;
+
   /// Set of global filters used to exclude patches from the baseline. Up to 4 global filters can be specified using Key/Value pairs. Valid Keys are `PRODUCT`, `CLASSIFICATION`, `MSRC_SEVERITY`, and `PATCH_ID`.
   late final pulumi.Output<List<PatchBaselineGlobalFilter>?> globalFilters;
+
   /// JSON definition of the baseline.
   late final pulumi.Output<String> json;
+
   /// Name of the patch baseline.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Operating system the patch baseline applies to. Valid values are `ALMA_LINUX`, `AMAZON_LINUX`, `AMAZON_LINUX_2`, `AMAZON_LINUX_2022`, `AMAZON_LINUX_2023`, `CENTOS`, `DEBIAN`, `MACOS`, `ORACLE_LINUX`, `RASPBIAN`, `REDHAT_ENTERPRISE_LINUX`, `ROCKY_LINUX`, `SUSE`, `UBUNTU`, and `WINDOWS`. The default value is `WINDOWS`.
   late final pulumi.Output<String?> operatingSystem;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// List of rejected patches.
   late final pulumi.Output<List<String>?> rejectedPatches;
+
   /// Action for Patch Manager to take on patches included in the `rejectedPatches` list. Valid values are `ALLOW_AS_DEPENDENCY` and `BLOCK`.
   late final pulumi.Output<String> rejectedPatchesAction;
+
   /// Configuration block with alternate sources for patches. Applies to Linux instances only. See `source` below.
   late final pulumi.Output<List<PatchBaselineSource>?> sources;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -1350,28 +1367,78 @@ class PatchBaseline extends pulumi.CustomResource {
     PatchBaselineArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/patchBaseline:PatchBaseline',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
-    approvalRules = registerOutput<List<PatchBaselineApprovalRule>?>('approvalRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PatchBaselineApprovalRule>(guardedValue, (value) => PatchBaselineApprovalRule.fromMap((value as Map).cast<String, dynamic>())); });
-    approvedPatches = registerOutput<List<String>?>('approvedPatches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    approvedPatchesComplianceLevel = registerOutput<String?>('approvedPatchesComplianceLevel');
-    approvedPatchesEnableNonSecurity = registerOutput<bool?>('approvedPatchesEnableNonSecurity');
+         'aws:ssm/patchBaseline:PatchBaseline',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
+    approvalRules = registerOutput<List<PatchBaselineApprovalRule>?>(
+      'approvalRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PatchBaselineApprovalRule.fromMap),
+      ),
+    );
+    approvedPatches = registerOutput<List<String>?>(
+      'approvedPatches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    approvedPatchesComplianceLevel = registerOutput<String?>(
+      'approvedPatchesComplianceLevel',
+    );
+    approvedPatchesEnableNonSecurity = registerOutput<bool?>(
+      'approvedPatchesEnableNonSecurity',
+    );
     arn = registerOutput<String>('arn');
-    availableSecurityUpdatesComplianceStatus = registerOutput<String>('availableSecurityUpdatesComplianceStatus');
+    availableSecurityUpdatesComplianceStatus = registerOutput<String>(
+      'availableSecurityUpdatesComplianceStatus',
+    );
     description = registerOutput<String?>('description');
-    globalFilters = registerOutput<List<PatchBaselineGlobalFilter>?>('globalFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PatchBaselineGlobalFilter>(guardedValue, (value) => PatchBaselineGlobalFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    globalFilters = registerOutput<List<PatchBaselineGlobalFilter>?>(
+      'globalFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PatchBaselineGlobalFilter.fromMap),
+      ),
+    );
     json = registerOutput<String>('json');
     this.name = registerOutput<String>('name');
     operatingSystem = registerOutput<String?>('operatingSystem');
     region = registerOutput<String>('region');
-    rejectedPatches = registerOutput<List<String>?>('rejectedPatches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    rejectedPatches = registerOutput<List<String>?>(
+      'rejectedPatches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     rejectedPatchesAction = registerOutput<String>('rejectedPatchesAction');
-    sources = registerOutput<List<PatchBaselineSource>?>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PatchBaselineSource>(guardedValue, (value) => PatchBaselineSource.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sources = registerOutput<List<PatchBaselineSource>?>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PatchBaselineSource.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [PatchBaseline] resource's state with the given [name] and [id].
@@ -1393,28 +1460,78 @@ class PatchBaseline extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:ssm/patchBaseline:PatchBaseline',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    approvalRules = registerOutput<List<PatchBaselineApprovalRule>?>('approvalRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PatchBaselineApprovalRule>(guardedValue, (value) => PatchBaselineApprovalRule.fromMap((value as Map).cast<String, dynamic>())); });
-    approvedPatches = registerOutput<List<String>?>('approvedPatches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    approvedPatchesComplianceLevel = registerOutput<String?>('approvedPatchesComplianceLevel');
-    approvedPatchesEnableNonSecurity = registerOutput<bool?>('approvedPatchesEnableNonSecurity');
+         'aws:ssm/patchBaseline:PatchBaseline',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    approvalRules = registerOutput<List<PatchBaselineApprovalRule>?>(
+      'approvalRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PatchBaselineApprovalRule.fromMap),
+      ),
+    );
+    approvedPatches = registerOutput<List<String>?>(
+      'approvedPatches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    approvedPatchesComplianceLevel = registerOutput<String?>(
+      'approvedPatchesComplianceLevel',
+    );
+    approvedPatchesEnableNonSecurity = registerOutput<bool?>(
+      'approvedPatchesEnableNonSecurity',
+    );
     arn = registerOutput<String>('arn');
-    availableSecurityUpdatesComplianceStatus = registerOutput<String>('availableSecurityUpdatesComplianceStatus');
+    availableSecurityUpdatesComplianceStatus = registerOutput<String>(
+      'availableSecurityUpdatesComplianceStatus',
+    );
     description = registerOutput<String?>('description');
-    globalFilters = registerOutput<List<PatchBaselineGlobalFilter>?>('globalFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PatchBaselineGlobalFilter>(guardedValue, (value) => PatchBaselineGlobalFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    globalFilters = registerOutput<List<PatchBaselineGlobalFilter>?>(
+      'globalFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PatchBaselineGlobalFilter.fromMap),
+      ),
+    );
     json = registerOutput<String>('json');
     this.name = registerOutput<String>('name');
     operatingSystem = registerOutput<String?>('operatingSystem');
     region = registerOutput<String>('region');
-    rejectedPatches = registerOutput<List<String>?>('rejectedPatches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    rejectedPatches = registerOutput<List<String>?>(
+      'rejectedPatches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     rejectedPatchesAction = registerOutput<String>('rejectedPatchesAction');
-    sources = registerOutput<List<PatchBaselineSource>?>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PatchBaselineSource>(guardedValue, (value) => PatchBaselineSource.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sources = registerOutput<List<PatchBaselineSource>?>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PatchBaselineSource.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [PatchBaseline] resource.
@@ -1426,22 +1543,72 @@ class PatchBaseline extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    approvalRules = registerOutput<List<PatchBaselineApprovalRule>?>('approvalRules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PatchBaselineApprovalRule>(guardedValue, (value) => PatchBaselineApprovalRule.fromMap((value as Map).cast<String, dynamic>())); });
-    approvedPatches = registerOutput<List<String>?>('approvedPatches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    approvedPatchesComplianceLevel = registerOutput<String?>('approvedPatchesComplianceLevel');
-    approvedPatchesEnableNonSecurity = registerOutput<bool?>('approvedPatchesEnableNonSecurity');
+    approvalRules = registerOutput<List<PatchBaselineApprovalRule>?>(
+      'approvalRules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PatchBaselineApprovalRule.fromMap),
+      ),
+    );
+    approvedPatches = registerOutput<List<String>?>(
+      'approvedPatches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    approvedPatchesComplianceLevel = registerOutput<String?>(
+      'approvedPatchesComplianceLevel',
+    );
+    approvedPatchesEnableNonSecurity = registerOutput<bool?>(
+      'approvedPatchesEnableNonSecurity',
+    );
     arn = registerOutput<String>('arn');
-    availableSecurityUpdatesComplianceStatus = registerOutput<String>('availableSecurityUpdatesComplianceStatus');
+    availableSecurityUpdatesComplianceStatus = registerOutput<String>(
+      'availableSecurityUpdatesComplianceStatus',
+    );
     description = registerOutput<String?>('description');
-    globalFilters = registerOutput<List<PatchBaselineGlobalFilter>?>('globalFilters', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PatchBaselineGlobalFilter>(guardedValue, (value) => PatchBaselineGlobalFilter.fromMap((value as Map).cast<String, dynamic>())); });
+    globalFilters = registerOutput<List<PatchBaselineGlobalFilter>?>(
+      'globalFilters',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, PatchBaselineGlobalFilter.fromMap),
+      ),
+    );
     json = registerOutput<String>('json');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     operatingSystem = registerOutput<String?>('operatingSystem');
     region = registerOutput<String>('region');
-    rejectedPatches = registerOutput<List<String>?>('rejectedPatches', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    rejectedPatches = registerOutput<List<String>?>(
+      'rejectedPatches',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     rejectedPatchesAction = registerOutput<String>('rejectedPatchesAction');
-    sources = registerOutput<List<PatchBaselineSource>?>('sources', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<PatchBaselineSource>(guardedValue, (value) => PatchBaselineSource.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    sources = registerOutput<List<PatchBaselineSource>?>(
+      'sources',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, PatchBaselineSource.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

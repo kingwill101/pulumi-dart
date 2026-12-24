@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'bucket_object_args.dart';
 import 'bucket_object_state.dart';
 
@@ -1134,60 +1135,87 @@ import 'bucket_object_state.dart';
 class BucketObject extends pulumi.CustomResource {
   /// [Canned ACL](https://docs.aws.amazon.com/AmazonS3/latest/dev/acl-overview.html#canned-acl) to apply. Valid values are `private`, `public-read`, `public-read-write`, `aws-exec-read`, `authenticated-read`, `bucket-owner-read`, and `bucket-owner-full-control`. Defaults to `private`.
   late final pulumi.Output<String?> acl;
+
   /// ARN of the object.
   late final pulumi.Output<String> arn;
+
   /// Name of the bucket to put the file in. Alternatively, an [S3 access point](https://docs.aws.amazon.com/AmazonS3/latest/dev/using-access-points.html) ARN can be specified. Use the `aws.s3.BucketObjectv2` resource instead.
   late final pulumi.Output<String> bucket;
+
   /// Whether or not to use [Amazon S3 Bucket Keys](https://docs.aws.amazon.com/AmazonS3/latest/dev/bucket-key.html) for SSE-KMS.
   late final pulumi.Output<bool> bucketKeyEnabled;
+
   /// Caching behavior along the request/reply chain Read [w3c cacheControl](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.9) for further details.
   late final pulumi.Output<String?> cacheControl;
+
   /// Literal string value to use as the object content, which will be uploaded as UTF-8-encoded text.
   late final pulumi.Output<String?> content;
+
   /// Base64-encoded data that will be decoded and uploaded as raw bytes for the object content. This allows safely uploading non-UTF8 binary data, but is recommended only for small content such as the result of the `gzipbase64` function with small text strings. For larger objects, use `source` to stream the content from a disk file.
   late final pulumi.Output<String?> contentBase64;
+
   /// Presentational information for the object. Read [w3c contentDisposition](http://www.w3.org/Protocols/rfc2616/rfc2616-sec19.html#sec19.5.1) for further information.
   late final pulumi.Output<String?> contentDisposition;
+
   /// Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [w3c content encoding](http://www.w3.org/Protocols/rfc2616/rfc2616-sec14.html#sec14.11) for further information.
   late final pulumi.Output<String?> contentEncoding;
+
   /// Language the content is in e.g., en-US or en-GB.
   late final pulumi.Output<String?> contentLanguage;
+
   /// Standard MIME type describing the format of the object data, e.g., application/octet-stream. All Valid MIME Types are valid for this input.
   late final pulumi.Output<String> contentType;
+
   /// Triggers updates when the value changes. This attribute is not compatible with KMS encryption, `kmsKeyId` or `serverSideEncryption = "aws:kms"` (see `sourceHash` instead). The exported value is the ETag generated for the object: an MD5 sum of the object content for plaintext objects or objects encrypted with an AWS-managed key; for objects encrypted with a KMS key or created by the Multipart Upload or Part Copy operations, it is not an MD5 digest. See [Common Response Headers](https://docs.aws.amazon.com/AmazonS3/latest/API/RESTCommonResponseHeaders.html) for possible values.
   late final pulumi.Output<String> etag;
+
   /// Whether to allow the object to be deleted by removing any legal hold on any object version. Default is `false`. This value should be set to `true` only if the bucket has S3 object lock enabled.
   late final pulumi.Output<bool?> forceDestroy;
+
   /// Name of the object once it is in the bucket. Use the `aws.s3.BucketObjectv2` resource instead.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> key;
+
   /// ARN of the KMS Key to use for object encryption. If the S3 Bucket has server-side encryption enabled, that value will automatically be used. If referencing the `aws.kms.Key` resource, use the `arn` attribute. If referencing the `aws.kms.Alias` data source or resource, use the `targetKeyArn` attribute. The provider will only perform drift detection if a configuration value is provided.
   late final pulumi.Output<String> kmsKeyId;
+
   /// Map of keys/values to provision metadata (will be automatically prefixed by `x-amz-meta-`, note that only lowercase label are currently supported by the AWS Go API).
   late final pulumi.Output<Map<String, String>?> metadata;
+
   /// [Legal hold](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-legal-holds) status that you want to apply to the specified object. Valid values are `ON` and `OFF`.
   late final pulumi.Output<String?> objectLockLegalHoldStatus;
+
   /// Object lock [retention mode](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-modes) that you want to apply to this object. Valid values are `GOVERNANCE` and `COMPLIANCE`.
   late final pulumi.Output<String?> objectLockMode;
+
   /// Date and time, in [RFC3339 format](https://tools.ietf.org/html/rfc3339#section-5.8), when this object's object lock will [expire](https://docs.aws.amazon.com/AmazonS3/latest/dev/object-lock-overview.html#object-lock-retention-periods).
   late final pulumi.Output<String?> objectLockRetainUntilDate;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Server-side encryption of the object in S3. Valid values are "`AES256`" and "`aws:kms`".
   late final pulumi.Output<String> serverSideEncryption;
+
   /// Path to a file that will be read and uploaded as raw bytes for the object content.
   late final pulumi.Output<dynamic> source;
+
   /// Triggers updates like `etag` but useful to address `etag` encryption limitations.
   late final pulumi.Output<String?> sourceHash;
+
   /// [Storage Class](https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html#AmazonS3-PutObject-request-header-StorageClass) for the object. Defaults to "`STANDARD`".
   late final pulumi.Output<String> storageClass;
+
   /// Map of tags to assign to the object. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// Unique version ID value for the object, if bucket versioning is enabled.
   late final pulumi.Output<String> versionId;
+
   /// Target URL for [website redirect](http://docs.aws.amazon.com/AmazonS3/latest/dev/how-to-page-redirect.html).
   ///
   /// &gt; **Note:** If you specify `contentEncoding` you are responsible for encoding the body appropriately. `source`, `content`, and `contentBase64` all expect already encoded/compressed bytes.
@@ -1202,11 +1230,11 @@ class BucketObject extends pulumi.CustomResource {
     BucketObjectArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketObject:BucketObject',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:s3/bucketObject:BucketObject',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     acl = registerOutput<String?>('acl');
     arn = registerOutput<String>('arn');
     bucket = registerOutput<String>('bucket');
@@ -1222,17 +1250,39 @@ class BucketObject extends pulumi.CustomResource {
     forceDestroy = registerOutput<bool?>('forceDestroy');
     key = registerOutput<String>('key');
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    objectLockLegalHoldStatus = registerOutput<String?>('objectLockLegalHoldStatus');
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    objectLockLegalHoldStatus = registerOutput<String?>(
+      'objectLockLegalHoldStatus',
+    );
     objectLockMode = registerOutput<String?>('objectLockMode');
-    objectLockRetainUntilDate = registerOutput<String?>('objectLockRetainUntilDate');
+    objectLockRetainUntilDate = registerOutput<String?>(
+      'objectLockRetainUntilDate',
+    );
     region = registerOutput<String>('region');
     serverSideEncryption = registerOutput<String>('serverSideEncryption');
     source = registerOutput<dynamic>('source');
     sourceHash = registerOutput<String?>('sourceHash');
     storageClass = registerOutput<String>('storageClass');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     versionId = registerOutput<String>('versionId');
     websiteRedirect = registerOutput<String?>('websiteRedirect');
   }
@@ -1256,11 +1306,11 @@ class BucketObject extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:s3/bucketObject:BucketObject',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:s3/bucketObject:BucketObject',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     acl = registerOutput<String?>('acl');
     arn = registerOutput<String>('arn');
     bucket = registerOutput<String>('bucket');
@@ -1276,17 +1326,39 @@ class BucketObject extends pulumi.CustomResource {
     forceDestroy = registerOutput<bool?>('forceDestroy');
     key = registerOutput<String>('key');
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    objectLockLegalHoldStatus = registerOutput<String?>('objectLockLegalHoldStatus');
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    objectLockLegalHoldStatus = registerOutput<String?>(
+      'objectLockLegalHoldStatus',
+    );
     objectLockMode = registerOutput<String?>('objectLockMode');
-    objectLockRetainUntilDate = registerOutput<String?>('objectLockRetainUntilDate');
+    objectLockRetainUntilDate = registerOutput<String?>(
+      'objectLockRetainUntilDate',
+    );
     region = registerOutput<String>('region');
     serverSideEncryption = registerOutput<String>('serverSideEncryption');
     source = registerOutput<dynamic>('source');
     sourceHash = registerOutput<String?>('sourceHash');
     storageClass = registerOutput<String>('storageClass');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     versionId = registerOutput<String>('versionId');
     websiteRedirect = registerOutput<String?>('websiteRedirect');
   }
@@ -1315,17 +1387,39 @@ class BucketObject extends pulumi.CustomResource {
     forceDestroy = registerOutput<bool?>('forceDestroy');
     key = registerOutput<String>('key');
     kmsKeyId = registerOutput<String>('kmsKeyId');
-    metadata = registerOutput<Map<String, String>?>('metadata', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    objectLockLegalHoldStatus = registerOutput<String?>('objectLockLegalHoldStatus');
+    metadata = registerOutput<Map<String, String>?>(
+      'metadata',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    objectLockLegalHoldStatus = registerOutput<String?>(
+      'objectLockLegalHoldStatus',
+    );
     objectLockMode = registerOutput<String?>('objectLockMode');
-    objectLockRetainUntilDate = registerOutput<String?>('objectLockRetainUntilDate');
+    objectLockRetainUntilDate = registerOutput<String?>(
+      'objectLockRetainUntilDate',
+    );
     region = registerOutput<String>('region');
     serverSideEncryption = registerOutput<String>('serverSideEncryption');
     source = registerOutput<dynamic>('source');
     sourceHash = registerOutput<String?>('sourceHash');
     storageClass = registerOutput<String>('storageClass');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     versionId = registerOutput<String>('versionId');
     websiteRedirect = registerOutput<String?>('websiteRedirect');
   }

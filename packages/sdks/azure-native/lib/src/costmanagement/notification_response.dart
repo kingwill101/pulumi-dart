@@ -10,26 +10,32 @@ class NotificationResponse {
   ///
   /// Supported for CategoryType(s): Cost, ReservationUtilization.
   final pulumi.Input<List<String>> contactEmails;
+
   /// Subscription or Resource Group scopes only. Action groups to send the notification to when the threshold is exceeded. Must be provided as a fully qualified Azure resource id.
   ///
   /// Supported for CategoryType(s): Cost.
   final pulumi.Input<List<String>?>? contactGroups;
+
   /// Subscription or Resource Group scopes only. Contact roles to send the notification to when the threshold is breached.
   ///
   /// Supported for CategoryType(s): Cost.
   final pulumi.Input<List<String>?>? contactRoles;
+
   /// The notification is enabled or not.
   ///
   /// Supported for CategoryType(s): Cost, ReservationUtilization.
   final pulumi.Input<bool> enabled;
+
   /// Frequency of a notification. Represents how long the notification will be silent after triggering an alert for a threshold breach. If not specified, the frequency will be set by default based on the timeGrain (Weekly when timeGrain: Last7Days, Monthly when timeGrain: Last30Days).
   ///
   /// Supported for CategoryType(s): ReservationUtilization.
   final pulumi.Input<String?>? frequency;
+
   /// Language in which the recipient will receive the notification,
   ///
   /// Supported for CategoryType(s): Cost, ReservationUtilization.
   final pulumi.Input<String?>? locale;
+
   /// The comparison operator.
   ///
   /// Supported for CategoryType(s): Cost, ReservationUtilization.
@@ -41,6 +47,7 @@ class NotificationResponse {
   /// Supported operators for **CategoryType: ReservationUtilization**
   /// - LessThan
   final pulumi.Input<String> operator;
+
   /// Threshold value associated with a notification. It is always percent with a maximum of 2 decimal places.
   ///
   /// Supported for CategoryType(s): Cost, ReservationUtilization.
@@ -49,6 +56,7 @@ class NotificationResponse {
   ///
   /// **CategoryType: ReservationUtilization** - Must be between 0 and 100. Notification is sent when a reservation has a utilization percentage below the threshold.
   final pulumi.Input<double> threshold;
+
   /// The type of threshold.
   ///
   /// Supported for CategoryType(s): Cost.
@@ -64,7 +72,7 @@ class NotificationResponse {
   /// [operator] The comparison operator.
   /// [threshold] Threshold value associated with a notification. It is always percent with a maximum of 2 decimal places.
   /// [thresholdType] The type of threshold.
-  NotificationResponse({
+  new({
     required this.contactEmails,
     this.contactGroups,
     this.contactRoles,
@@ -90,17 +98,32 @@ class NotificationResponse {
     };
   }
 
-  factory NotificationResponse.fromMap(Map<String, dynamic> map) {
-    return NotificationResponse(
-      contactEmails: pulumi.Input.fromValue((map['contactEmails'] as List).cast<String>()),
-      contactGroups: (() { final guardedValue = map['contactGroups']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      contactRoles: (() { final guardedValue = map['contactRoles']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      enabled: pulumi.Input.fromValue(map['enabled'] as bool),
-      frequency: (() { final guardedValue = map['frequency']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      locale: (() { final guardedValue = map['locale']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      threshold: pulumi.Input.fromValue((map['threshold'] as num).toDouble()),
-      thresholdType: (() { final guardedValue = map['thresholdType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      contactEmails: pulumi.decodeInput(
+        map['contactEmails'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      contactGroups: pulumi.decodeOptionalInput(
+        map['contactGroups'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      contactRoles: pulumi.decodeOptionalInput(
+        map['contactRoles'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      enabled: pulumi.decodeInput(map['enabled'], pulumi.decodeBool),
+      frequency: pulumi.decodeOptionalInput(
+        map['frequency'],
+        pulumi.decodeString,
+      ),
+      locale: pulumi.decodeOptionalInput(map['locale'], pulumi.decodeString),
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      threshold: pulumi.decodeInput(map['threshold'], pulumi.decodeNumber),
+      thresholdType: pulumi.decodeOptionalInput(
+        map['thresholdType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

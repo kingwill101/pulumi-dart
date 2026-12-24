@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for NetworkMapping.
 /// {@endtemplate}
 /// {@macro pulumi_siterecovery_network_mapping_network_mapping_args_doc}
-class NetworkMappingArgs {
+class const NetworkMappingArgs({
   /// The name of the network mapping. Changing this forces a new resource to be created.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The name of the vault that should be updated. Changing this forces a new resource to be created.
-  final pulumi.Input<String> recoveryVaultName;
+  required final pulumi.Input<String> recoveryVaultName,
+
   /// Name of the resource group where the vault that should be updated is located. Changing this forces a new resource to be created.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The id of the primary network. Changing this forces a new resource to be created.
-  final pulumi.Input<String> sourceNetworkId;
+  required final pulumi.Input<String> sourceNetworkId,
+
   /// Specifies the ASR fabric where mapping should be created. Changing this forces a new resource to be created.
-  final pulumi.Input<String> sourceRecoveryFabricName;
+  required final pulumi.Input<String> sourceRecoveryFabricName,
+
   /// The id of the recovery network. Changing this forces a new resource to be created.
-  final pulumi.Input<String> targetNetworkId;
+  required final pulumi.Input<String> targetNetworkId,
+
   /// The Azure Site Recovery fabric object corresponding to the recovery Azure region. Changing this forces a new resource to be created.
-  final pulumi.Input<String> targetRecoveryFabricName;
-
-  /// Creates a new [NetworkMappingArgs].
-  /// [name] The name of the network mapping. Changing this forces a new resource to be created.
-  /// [recoveryVaultName] The name of the vault that should be updated. Changing this forces a new resource to be created.
-  /// [resourceGroupName] Name of the resource group where the vault that should be updated is located. Changing this forces a new resource to be created.
-  /// [sourceNetworkId] The id of the primary network. Changing this forces a new resource to be created.
-  /// [sourceRecoveryFabricName] Specifies the ASR fabric where mapping should be created. Changing this forces a new resource to be created.
-  /// [targetNetworkId] The id of the recovery network. Changing this forces a new resource to be created.
-  /// [targetRecoveryFabricName] The Azure Site Recovery fabric object corresponding to the recovery Azure region. Changing this forces a new resource to be created.
-  const NetworkMappingArgs({
-    this.name,
-    required this.recoveryVaultName,
-    required this.resourceGroupName,
-    required this.sourceNetworkId,
-    required this.sourceRecoveryFabricName,
-    required this.targetNetworkId,
-    required this.targetRecoveryFabricName,
-  });
-
+  required final pulumi.Input<String> targetRecoveryFabricName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': ?name,
@@ -52,15 +40,33 @@ class NetworkMappingArgs {
     };
   }
 
-  factory NetworkMappingArgs.fromMap(Map<String, dynamic> map) {
-    return NetworkMappingArgs(
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      recoveryVaultName: pulumi.Input.fromValue(map['recoveryVaultName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      sourceNetworkId: pulumi.Input.fromValue(map['sourceNetworkId'] as String),
-      sourceRecoveryFabricName: pulumi.Input.fromValue(map['sourceRecoveryFabricName'] as String),
-      targetNetworkId: pulumi.Input.fromValue(map['targetNetworkId'] as String),
-      targetRecoveryFabricName: pulumi.Input.fromValue(map['targetRecoveryFabricName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      recoveryVaultName: pulumi.decodeInput(
+        map['recoveryVaultName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      sourceNetworkId: pulumi.decodeInput(
+        map['sourceNetworkId'],
+        pulumi.decodeString,
+      ),
+      sourceRecoveryFabricName: pulumi.decodeInput(
+        map['sourceRecoveryFabricName'],
+        pulumi.decodeString,
+      ),
+      targetNetworkId: pulumi.decodeInput(
+        map['targetNetworkId'],
+        pulumi.decodeString,
+      ),
+      targetRecoveryFabricName: pulumi.decodeInput(
+        map['targetRecoveryFabricName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

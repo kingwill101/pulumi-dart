@@ -3,28 +3,19 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Error definition for managed integration runtime.
-class ManagedIntegrationRuntimeErrorResponse {
+class const ManagedIntegrationRuntimeErrorResponse({
   /// Error code.
-  final pulumi.Input<String> code;
+  required final pulumi.Input<String> code,
+
   /// Error message.
-  final pulumi.Input<String> message;
+  required final pulumi.Input<String> message,
+
   /// Managed integration runtime error parameters.
-  final pulumi.Input<List<String>> parameters;
+  required final pulumi.Input<List<String>> parameters,
+
   /// The time when the error occurred.
-  final pulumi.Input<String> time;
-
-  /// Creates a new [ManagedIntegrationRuntimeErrorResponse].
-  /// [code] Error code.
-  /// [message] Error message.
-  /// [parameters] Managed integration runtime error parameters.
-  /// [time] The time when the error occurred.
-  const ManagedIntegrationRuntimeErrorResponse({
-    required this.code,
-    required this.message,
-    required this.parameters,
-    required this.time,
-  });
-
+  required final pulumi.Input<String> time,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'code': code,
@@ -34,12 +25,15 @@ class ManagedIntegrationRuntimeErrorResponse {
     };
   }
 
-  factory ManagedIntegrationRuntimeErrorResponse.fromMap(Map<String, dynamic> map) {
-    return ManagedIntegrationRuntimeErrorResponse(
-      code: pulumi.Input.fromValue(map['code'] as String),
-      message: pulumi.Input.fromValue(map['message'] as String),
-      parameters: pulumi.Input.fromValue((map['parameters'] as List).cast<String>()),
-      time: pulumi.Input.fromValue(map['time'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      code: pulumi.decodeInput(map['code'], pulumi.decodeString),
+      message: pulumi.decodeInput(map['message'], pulumi.decodeString),
+      parameters: pulumi.decodeInput(
+        map['parameters'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      time: pulumi.decodeInput(map['time'], pulumi.decodeString),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'key_group_args.dart';
 import 'key_group_state.dart';
 
@@ -214,10 +215,13 @@ import 'key_group_state.dart';
 class KeyGroup extends pulumi.CustomResource {
   /// A comment to describe the key group..
   late final pulumi.Output<String?> comment;
+
   /// The identifier for this version of the key group.
   late final pulumi.Output<String> etag;
+
   /// A list of the identifiers of the public keys in the key group.
   late final pulumi.Output<List<String>> items;
+
   /// A name to identify the key group.
   late final pulumi.Output<String> name;
 
@@ -230,14 +234,20 @@ class KeyGroup extends pulumi.CustomResource {
     KeyGroupArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/keyGroup:KeyGroup',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+         'aws:cloudfront/keyGroup:KeyGroup',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+       ) {
     comment = registerOutput<String?>('comment');
     etag = registerOutput<String>('etag');
-    items = registerOutput<List<String>>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    items = registerOutput<List<String>>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -260,14 +270,20 @@ class KeyGroup extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:cloudfront/keyGroup:KeyGroup',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:cloudfront/keyGroup:KeyGroup',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     comment = registerOutput<String?>('comment');
     etag = registerOutput<String>('etag');
-    items = registerOutput<List<String>>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    items = registerOutput<List<String>>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
     this.name = registerOutput<String>('name');
   }
 
@@ -282,7 +298,13 @@ class KeyGroup extends pulumi.CustomResource {
       ) {
     comment = registerOutput<String?>('comment');
     etag = registerOutput<String>('etag');
-    items = registerOutput<List<String>>('items', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
-    this.name = registerOutput<String>('name');
+    items = registerOutput<List<String>>(
+      'items',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
+    name = registerOutput<String>('name');
   }
 }

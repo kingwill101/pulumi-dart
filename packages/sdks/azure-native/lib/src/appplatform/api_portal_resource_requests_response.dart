@@ -3,31 +3,21 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource requests of the API portal
-class ApiPortalResourceRequestsResponse {
+class const ApiPortalResourceRequestsResponse({
   /// Cpu allocated to each API portal instance
-  final pulumi.Input<String> cpu;
+  required final pulumi.Input<String> cpu,
+
   /// Memory allocated to each API portal instance
-  final pulumi.Input<String> memory;
-
-  /// Creates a new [ApiPortalResourceRequestsResponse].
-  /// [cpu] Cpu allocated to each API portal instance
-  /// [memory] Memory allocated to each API portal instance
-  const ApiPortalResourceRequestsResponse({
-    required this.cpu,
-    required this.memory,
-  });
-
+  required final pulumi.Input<String> memory,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'cpu': cpu,
-      'memory': memory,
-    };
+    return <String, dynamic>{'cpu': cpu, 'memory': memory};
   }
 
-  factory ApiPortalResourceRequestsResponse.fromMap(Map<String, dynamic> map) {
-    return ApiPortalResourceRequestsResponse(
-      cpu: pulumi.Input.fromValue(map['cpu'] as String),
-      memory: pulumi.Input.fromValue(map['memory'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      cpu: pulumi.decodeInput(map['cpu'], pulumi.decodeString),
+      memory: pulumi.decodeInput(map['memory'], pulumi.decodeString),
     );
   }
 }

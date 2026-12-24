@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Import disk details
-class ImportDiskDetails {
+class const ImportDiskDetails({
   /// BitLocker key used to encrypt the disk.
-  final pulumi.Input<String> bitLockerKey;
+  required final pulumi.Input<String> bitLockerKey,
+
   /// The relative path of the manifest file on the disk.
-  final pulumi.Input<String> manifestFile;
+  required final pulumi.Input<String> manifestFile,
+
   /// The Base16-encoded MD5 hash of the manifest file on the disk.
-  final pulumi.Input<String> manifestHash;
-
-  /// Creates a new [ImportDiskDetails].
-  /// [bitLockerKey] BitLocker key used to encrypt the disk.
-  /// [manifestFile] The relative path of the manifest file on the disk.
-  /// [manifestHash] The Base16-encoded MD5 hash of the manifest file on the disk.
-  const ImportDiskDetails({
-    required this.bitLockerKey,
-    required this.manifestFile,
-    required this.manifestHash,
-  });
-
+  required final pulumi.Input<String> manifestHash,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bitLockerKey': bitLockerKey,
@@ -29,11 +21,20 @@ class ImportDiskDetails {
     };
   }
 
-  factory ImportDiskDetails.fromMap(Map<String, dynamic> map) {
-    return ImportDiskDetails(
-      bitLockerKey: pulumi.Input.fromValue(map['bitLockerKey'] as String),
-      manifestFile: pulumi.Input.fromValue(map['manifestFile'] as String),
-      manifestHash: pulumi.Input.fromValue(map['manifestHash'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bitLockerKey: pulumi.decodeInput(
+        map['bitLockerKey'],
+        pulumi.decodeString,
+      ),
+      manifestFile: pulumi.decodeInput(
+        map['manifestFile'],
+        pulumi.decodeString,
+      ),
+      manifestHash: pulumi.decodeInput(
+        map['manifestHash'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

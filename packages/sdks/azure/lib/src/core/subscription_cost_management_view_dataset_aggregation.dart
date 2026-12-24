@@ -2,31 +2,21 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class SubscriptionCostManagementViewDatasetAggregation {
+class const SubscriptionCostManagementViewDatasetAggregation({
   /// The name of the column to aggregate. Changing this forces a new Cost Management View for a Subscription to be created.
-  final pulumi.Input<String> columnName;
+  required final pulumi.Input<String> columnName,
+
   /// The name which should be used for this aggregation. Changing this forces a new Cost Management View for a Subscription to be created.
-  final pulumi.Input<String> name;
-
-  /// Creates a new [SubscriptionCostManagementViewDatasetAggregation].
-  /// [columnName] The name of the column to aggregate. Changing this forces a new Cost Management View for a Subscription to be created.
-  /// [name] The name which should be used for this aggregation. Changing this forces a new Cost Management View for a Subscription to be created.
-  const SubscriptionCostManagementViewDatasetAggregation({
-    required this.columnName,
-    required this.name,
-  });
-
+  required final pulumi.Input<String> name,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'columnName': columnName,
-      'name': name,
-    };
+    return <String, dynamic>{'columnName': columnName, 'name': name};
   }
 
-  factory SubscriptionCostManagementViewDatasetAggregation.fromMap(Map<String, dynamic> map) {
-    return SubscriptionCostManagementViewDatasetAggregation(
-      columnName: pulumi.Input.fromValue(map['columnName'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      columnName: pulumi.decodeInput(map['columnName'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
     );
   }
 }

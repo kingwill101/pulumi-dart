@@ -2,13 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class HealthCheckTcpHealthCheck {
+class const HealthCheckTcpHealthCheck({
   /// The TCP port number for the TCP health check request.
   /// The default value is 443.
-  final pulumi.Input<int?>? port;
+  final pulumi.Input<int?>? port,
+
   /// Port name as defined in InstanceGroup#NamedPort#name. If both port and
   /// portName are defined, port takes precedence.
-  final pulumi.Input<String?>? portName;
+  final pulumi.Input<String?>? portName,
+
   /// Specifies how port is selected for health checking, can be one of the
   /// following values:
   /// * `USE_FIXED_PORT`: The port number in `port` is used for health checking.
@@ -20,38 +22,25 @@ class HealthCheckTcpHealthCheck {
   /// If not specified, TCP health check follows behavior specified in `port` and
   /// `portName` fields.
   /// Possible values are: `USE_FIXED_PORT`, `USE_NAMED_PORT`, `USE_SERVING_PORT`.
-  final pulumi.Input<String?>? portSpecification;
+  final pulumi.Input<String?>? portSpecification,
+
   /// Specifies the type of proxy header to append before sending data to the
   /// backend.
   /// Default value is `NONE`.
   /// Possible values are: `NONE`, `PROXY_V1`.
-  final pulumi.Input<String?>? proxyHeader;
+  final pulumi.Input<String?>? proxyHeader,
+
   /// The application data to send once the TCP connection has been
   /// established (default value is empty). If both request and response are
   /// empty, the connection establishment alone will indicate health. The request
   /// data can only be ASCII.
-  final pulumi.Input<String?>? request;
+  final pulumi.Input<String?>? request,
+
   /// The bytes to match against the beginning of the response data. If left empty
   /// (the default value), any response will indicate health. The response data
   /// can only be ASCII.
-  final pulumi.Input<String?>? response;
-
-  /// Creates a new [HealthCheckTcpHealthCheck].
-  /// [port] The TCP port number for the TCP health check request.
-  /// [portName] Port name as defined in InstanceGroup#NamedPort#name. If both port and
-  /// [portSpecification] Specifies how port is selected for health checking, can be one of the
-  /// [proxyHeader] Specifies the type of proxy header to append before sending data to the
-  /// [request] The application data to send once the TCP connection has been
-  /// [response] The bytes to match against the beginning of the response data. If left empty
-  const HealthCheckTcpHealthCheck({
-    this.port,
-    this.portName,
-    this.portSpecification,
-    this.proxyHeader,
-    this.request,
-    this.response,
-  });
-
+  final pulumi.Input<String?>? response,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'port': ?port,
@@ -63,14 +52,26 @@ class HealthCheckTcpHealthCheck {
     };
   }
 
-  factory HealthCheckTcpHealthCheck.fromMap(Map<String, dynamic> map) {
-    return HealthCheckTcpHealthCheck(
-      port: (() { final guardedValue = map['port']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      portName: (() { final guardedValue = map['portName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      portSpecification: (() { final guardedValue = map['portSpecification']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      proxyHeader: (() { final guardedValue = map['proxyHeader']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      request: (() { final guardedValue = map['request']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      response: (() { final guardedValue = map['response']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      port: pulumi.decodeOptionalInput(map['port'], pulumi.decodeInt),
+      portName: pulumi.decodeOptionalInput(
+        map['portName'],
+        pulumi.decodeString,
+      ),
+      portSpecification: pulumi.decodeOptionalInput(
+        map['portSpecification'],
+        pulumi.decodeString,
+      ),
+      proxyHeader: pulumi.decodeOptionalInput(
+        map['proxyHeader'],
+        pulumi.decodeString,
+      ),
+      request: pulumi.decodeOptionalInput(map['request'], pulumi.decodeString),
+      response: pulumi.decodeOptionalInput(
+        map['response'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'api_args.dart';
 import 'api_event_config.dart';
 import 'api_state.dart';
@@ -815,26 +816,36 @@ import 'api_state.dart';
 class Api extends pulumi.CustomResource {
   /// ARN of the Event API.
   late final pulumi.Output<String> apiArn;
+
   /// ID of the Event API.
   late final pulumi.Output<String> apiId;
+
   /// DNS configuration for the Event API.
   late final pulumi.Output<Map<String, String>> dns;
+
   /// Configuration for the Event API. See `eventConfig` Block below.
   late final pulumi.Output<ApiEventConfig> eventConfig;
+
   /// Name of the Event API.
   ///
   /// The following arguments are optional:
   late final pulumi.Output<String> name;
+
   /// Contact information for the owner of the Event API.
   late final pulumi.Output<String?> ownerContact;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// ARN of the associated WAF web ACL.
   late final pulumi.Output<String> wafWebAclArn;
+
   /// Whether X-Ray tracing is enabled for the Event API.
   late final pulumi.Output<bool> xrayEnabled;
 
@@ -842,25 +853,44 @@ class Api extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Api]. {@macro pulumi_appsync_api_api_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Api(
-    String name, {
-    ApiArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:appsync/api:Api',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Api(String name, {ApiArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:appsync/api:Api',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     apiArn = registerOutput<String>('apiArn');
     apiId = registerOutput<String>('apiId');
-    dns = registerOutput<Map<String, String>>('dns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    eventConfig = registerOutput<ApiEventConfig>('eventConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiEventConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dns = registerOutput<Map<String, String>>(
+      'dns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    eventConfig = registerOutput<ApiEventConfig>(
+      'eventConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiEventConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     ownerContact = registerOutput<String?>('ownerContact');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     wafWebAclArn = registerOutput<String>('wafWebAclArn');
     xrayEnabled = registerOutput<bool>('xrayEnabled');
   }
@@ -884,20 +914,42 @@ class Api extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appsync/api:Api',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:appsync/api:Api',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     apiArn = registerOutput<String>('apiArn');
     apiId = registerOutput<String>('apiId');
-    dns = registerOutput<Map<String, String>>('dns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    eventConfig = registerOutput<ApiEventConfig>('eventConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiEventConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dns = registerOutput<Map<String, String>>(
+      'dns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    eventConfig = registerOutput<ApiEventConfig>(
+      'eventConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiEventConfig.fromMap),
+    );
     this.name = registerOutput<String>('name');
     ownerContact = registerOutput<String?>('ownerContact');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     wafWebAclArn = registerOutput<String>('wafWebAclArn');
     xrayEnabled = registerOutput<bool>('xrayEnabled');
   }
@@ -913,13 +965,35 @@ class Api extends pulumi.CustomResource {
       ) {
     apiArn = registerOutput<String>('apiArn');
     apiId = registerOutput<String>('apiId');
-    dns = registerOutput<Map<String, String>>('dns', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    eventConfig = registerOutput<ApiEventConfig>('eventConfig', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return ApiEventConfig.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    this.name = registerOutput<String>('name');
+    dns = registerOutput<Map<String, String>>(
+      'dns',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    eventConfig = registerOutput<ApiEventConfig>(
+      'eventConfig',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, ApiEventConfig.fromMap),
+    );
+    name = registerOutput<String>('name');
     ownerContact = registerOutput<String?>('ownerContact');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     wafWebAclArn = registerOutput<String>('wafWebAclArn');
     xrayEnabled = registerOutput<bool>('xrayEnabled');
   }

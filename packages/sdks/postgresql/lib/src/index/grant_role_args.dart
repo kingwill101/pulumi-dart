@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for GrantRole.
 /// {@endtemplate}
 /// {@macro pulumi_index_grant_role_grant_role_args_doc}
-class GrantRoleArgs {
+class const GrantRoleArgs({
   /// The name of the role that is added to `role`.
-  final pulumi.Input<String> grantRole;
+  required final pulumi.Input<String> grantRole,
+
   /// The name of the role that is granted a new membership.
-  final pulumi.Input<String> role;
+  required final pulumi.Input<String> role,
+
   /// Giving ability to grant membership to others or not for `role`. (Default: false)
-  final pulumi.Input<bool?>? withAdminOption;
-
-  /// Creates a new [GrantRoleArgs].
-  /// [grantRole] The name of the role that is added to `role`.
-  /// [role] The name of the role that is granted a new membership.
-  /// [withAdminOption] Giving ability to grant membership to others or not for `role`. (Default: false)
-  const GrantRoleArgs({
-    required this.grantRole,
-    required this.role,
-    this.withAdminOption,
-  });
-
+  final pulumi.Input<bool?>? withAdminOption,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'grantRole': grantRole,
@@ -32,11 +24,14 @@ class GrantRoleArgs {
     };
   }
 
-  factory GrantRoleArgs.fromMap(Map<String, dynamic> map) {
-    return GrantRoleArgs(
-      grantRole: pulumi.Input.fromValue(map['grantRole'] as String),
-      role: pulumi.Input.fromValue(map['role'] as String),
-      withAdminOption: (() { final guardedValue = map['withAdminOption']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      grantRole: pulumi.decodeInput(map['grantRole'], pulumi.decodeString),
+      role: pulumi.decodeInput(map['role'], pulumi.decodeString),
+      withAdminOption: pulumi.decodeOptionalInput(
+        map['withAdminOption'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

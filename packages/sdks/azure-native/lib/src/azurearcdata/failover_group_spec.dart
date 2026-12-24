@@ -6,16 +6,22 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 class FailoverGroupSpec {
   /// The name of the partner SQL managed instance.
   final pulumi.Input<String?>? partnerMI;
+
   /// The mirroring endpoint public certificate for the partner SQL managed instance. Only PEM format is supported.
   final pulumi.Input<String?>? partnerMirroringCert;
+
   /// The mirroring endpoint URL of the partner SQL managed instance.
   final pulumi.Input<String?>? partnerMirroringURL;
+
   /// The partner sync mode of the SQL managed instance.
   final pulumi.Input<dynamic>? partnerSyncMode;
+
   /// The role of the SQL managed instance in this failover group.
   final pulumi.Input<dynamic> role;
+
   /// The shared name of the failover group for this SQL managed instance. Both SQL managed instance and its partner have to use the same shared name.
   final pulumi.Input<String?>? sharedName;
+
   /// The name of the SQL managed instance with this failover group role.
   final pulumi.Input<String?>? sourceMI;
 
@@ -27,7 +33,7 @@ class FailoverGroupSpec {
   /// [role] The role of the SQL managed instance in this failover group.
   /// [sharedName] The shared name of the failover group for this SQL managed instance. Both SQL managed instance and its partner have to use the same shared name.
   /// [sourceMI] The name of the SQL managed instance with this failover group role.
-  FailoverGroupSpec({
+  new({
     this.partnerMI,
     this.partnerMirroringCert,
     this.partnerMirroringURL,
@@ -35,7 +41,8 @@ class FailoverGroupSpec {
     pulumi.Input<dynamic>? role,
     this.sharedName,
     this.sourceMI,
-  }) : partnerSyncMode = partnerSyncMode ?? pulumi.Input.fromValue('async'), role = role ?? pulumi.Input.fromValue('primary');
+  }) : partnerSyncMode = partnerSyncMode ?? pulumi.Input.fromValue('async'),
+       role = role ?? pulumi.Input.fromValue('primary');
 
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
@@ -49,15 +56,33 @@ class FailoverGroupSpec {
     };
   }
 
-  factory FailoverGroupSpec.fromMap(Map<String, dynamic> map) {
-    return FailoverGroupSpec(
-      partnerMI: (() { final guardedValue = map['partnerMI']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      partnerMirroringCert: (() { final guardedValue = map['partnerMirroringCert']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      partnerMirroringURL: (() { final guardedValue = map['partnerMirroringURL']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      partnerSyncMode: (() { final guardedValue = map['partnerSyncMode']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      role: pulumi.Input.fromValue(map['role']),
-      sharedName: (() { final guardedValue = map['sharedName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      sourceMI: (() { final guardedValue = map['sourceMI']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      partnerMI: pulumi.decodeOptionalInput(
+        map['partnerMI'],
+        pulumi.decodeString,
+      ),
+      partnerMirroringCert: pulumi.decodeOptionalInput(
+        map['partnerMirroringCert'],
+        pulumi.decodeString,
+      ),
+      partnerMirroringURL: pulumi.decodeOptionalInput(
+        map['partnerMirroringURL'],
+        pulumi.decodeString,
+      ),
+      partnerSyncMode: pulumi.decodeOptionalInput(
+        map['partnerSyncMode'],
+        (value) => value,
+      ),
+      role: pulumi.decodeInput(map['role'], (value) => value),
+      sharedName: pulumi.decodeOptionalInput(
+        map['sharedName'],
+        pulumi.decodeString,
+      ),
+      sourceMI: pulumi.decodeOptionalInput(
+        map['sourceMI'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

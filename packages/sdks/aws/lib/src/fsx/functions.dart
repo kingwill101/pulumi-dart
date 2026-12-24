@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_ontap_file_system_args.dart';
 import 'get_ontap_file_system_result.dart';
 import 'get_ontap_storage_virtual_machine_args.dart';
@@ -134,11 +135,13 @@ pulumi.Output<GetOntapFileSystemResult> getOntapFileSystemOutput(
   GetOntapFileSystemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:fsx/getOntapFileSystem:getOntapFileSystem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOntapFileSystemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:fsx/getOntapFileSystem:getOntapFileSystem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOntapFileSystemResult.fromMap);
 }
 
 /// Retrieve information on FSx ONTAP Storage Virtual Machine (SVM).
@@ -399,15 +402,18 @@ Future<GetOntapStorageVirtualMachineResult> getOntapStorageVirtualMachine(
   return GetOntapStorageVirtualMachineResult.fromMap(result);
 }
 
-pulumi.Output<GetOntapStorageVirtualMachineResult> getOntapStorageVirtualMachineOutput(
+pulumi.Output<GetOntapStorageVirtualMachineResult>
+getOntapStorageVirtualMachineOutput(
   GetOntapStorageVirtualMachineArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:fsx/getOntapStorageVirtualMachine:getOntapStorageVirtualMachine',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOntapStorageVirtualMachineResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:fsx/getOntapStorageVirtualMachine:getOntapStorageVirtualMachine',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOntapStorageVirtualMachineResult.fromMap);
 }
 
 /// This resource can be useful for getting back a set of FSx ONTAP Storage Virtual Machine (SVM) IDs.
@@ -563,15 +569,18 @@ Future<GetOntapStorageVirtualMachinesResult> getOntapStorageVirtualMachines(
   return GetOntapStorageVirtualMachinesResult.fromMap(result);
 }
 
-pulumi.Output<GetOntapStorageVirtualMachinesResult> getOntapStorageVirtualMachinesOutput(
+pulumi.Output<GetOntapStorageVirtualMachinesResult>
+getOntapStorageVirtualMachinesOutput(
   GetOntapStorageVirtualMachinesArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:fsx/getOntapStorageVirtualMachines:getOntapStorageVirtualMachines',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOntapStorageVirtualMachinesResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:fsx/getOntapStorageVirtualMachines:getOntapStorageVirtualMachines',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOntapStorageVirtualMachinesResult.fromMap);
 }
 
 /// Use this data source to get information about an Amazon FSx for OpenZFS Snapshot for use when provisioning new Volumes.
@@ -738,11 +747,13 @@ pulumi.Output<GetOpenZfsSnapshotResult> getOpenZfsSnapshotOutput(
   GetOpenZfsSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:fsx/getOpenZfsSnapshot:getOpenZfsSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetOpenZfsSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:fsx/getOpenZfsSnapshot:getOpenZfsSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetOpenZfsSnapshotResult.fromMap);
 }
 
 /// Retrieve information on FSx Windows File System.
@@ -869,9 +880,11 @@ pulumi.Output<GetWindowsFileSystemResult> getWindowsFileSystemOutput(
   GetWindowsFileSystemArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:fsx/getWindowsFileSystem:getWindowsFileSystem',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetWindowsFileSystemResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:fsx/getWindowsFileSystem:getWindowsFileSystem',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetWindowsFileSystemResult.fromMap);
 }

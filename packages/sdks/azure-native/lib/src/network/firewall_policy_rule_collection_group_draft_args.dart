@@ -6,40 +6,28 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for FirewallPolicyRuleCollectionGroupDraft.
 /// {@endtemplate}
 /// {@macro pulumi_network_firewall_policy_rule_collection_group_draft_args_doc}
-class FirewallPolicyRuleCollectionGroupDraftArgs {
+class const FirewallPolicyRuleCollectionGroupDraftArgs({
   /// The name of the Firewall Policy.
-  final pulumi.Input<String> firewallPolicyName;
+  required final pulumi.Input<String> firewallPolicyName,
+
   /// Resource ID.
-  final pulumi.Input<String?>? id;
+  final pulumi.Input<String?>? id,
+
   /// The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Priority of the Firewall Policy Rule Collection Group resource.
-  final pulumi.Input<int?>? priority;
+  final pulumi.Input<int?>? priority,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the FirewallPolicyRuleCollectionGroup.
-  final pulumi.Input<String> ruleCollectionGroupName;
+  required final pulumi.Input<String> ruleCollectionGroupName,
+
   /// Group of Firewall Policy rule collections.
-  final pulumi.Input<List<dynamic>?>? ruleCollections;
-
-  /// Creates a new [FirewallPolicyRuleCollectionGroupDraftArgs].
-  /// [firewallPolicyName] The name of the Firewall Policy.
-  /// [id] Resource ID.
-  /// [name] The name of the resource that is unique within a resource group. This name can be used to access the resource.
-  /// [priority] Priority of the Firewall Policy Rule Collection Group resource.
-  /// [resourceGroupName] The name of the resource group.
-  /// [ruleCollectionGroupName] The name of the FirewallPolicyRuleCollectionGroup.
-  /// [ruleCollections] Group of Firewall Policy rule collections.
-  const FirewallPolicyRuleCollectionGroupDraftArgs({
-    required this.firewallPolicyName,
-    this.id,
-    this.name,
-    this.priority,
-    required this.resourceGroupName,
-    required this.ruleCollectionGroupName,
-    this.ruleCollections,
-  });
-
+  final pulumi.Input<List<dynamic>?>? ruleCollections,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'firewallPolicyName': firewallPolicyName,
@@ -52,15 +40,27 @@ class FirewallPolicyRuleCollectionGroupDraftArgs {
     };
   }
 
-  factory FirewallPolicyRuleCollectionGroupDraftArgs.fromMap(Map<String, dynamic> map) {
-    return FirewallPolicyRuleCollectionGroupDraftArgs(
-      firewallPolicyName: pulumi.Input.fromValue(map['firewallPolicyName'] as String),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      priority: (() { final guardedValue = map['priority']; if (guardedValue == null) return null; return pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(guardedValue)); })(),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      ruleCollectionGroupName: pulumi.Input.fromValue(map['ruleCollectionGroupName'] as String),
-      ruleCollections: (() { final guardedValue = map['ruleCollections']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<dynamic>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      firewallPolicyName: pulumi.decodeInput(
+        map['firewallPolicyName'],
+        pulumi.decodeString,
+      ),
+      id: pulumi.decodeOptionalInput(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      priority: pulumi.decodeOptionalInput(map['priority'], pulumi.decodeInt),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      ruleCollectionGroupName: pulumi.decodeInput(
+        map['ruleCollectionGroupName'],
+        pulumi.decodeString,
+      ),
+      ruleCollections: pulumi.decodeOptionalInput(
+        map['ruleCollections'],
+        (value) => pulumi.decodeList(value, (value) => value),
+      ),
     );
   }
 }

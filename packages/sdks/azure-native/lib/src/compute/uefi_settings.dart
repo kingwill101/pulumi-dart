@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the security settings like secure boot and vTPM used while creating the virtual machine. Minimum api-version: 2020-12-01.
-class UefiSettings {
+class const UefiSettings({
   /// Specifies whether secure boot should be enabled on the virtual machine. Minimum api-version: 2020-12-01.
-  final pulumi.Input<bool?>? secureBootEnabled;
+  final pulumi.Input<bool?>? secureBootEnabled,
+
   /// Specifies whether vTPM should be enabled on the virtual machine. Minimum api-version: 2020-12-01.
-  final pulumi.Input<bool?>? vTpmEnabled;
-
-  /// Creates a new [UefiSettings].
-  /// [secureBootEnabled] Specifies whether secure boot should be enabled on the virtual machine. Minimum api-version: 2020-12-01.
-  /// [vTpmEnabled] Specifies whether vTPM should be enabled on the virtual machine. Minimum api-version: 2020-12-01.
-  const UefiSettings({
-    this.secureBootEnabled,
-    this.vTpmEnabled,
-  });
-
+  final pulumi.Input<bool?>? vTpmEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'secureBootEnabled': ?secureBootEnabled,
@@ -24,10 +17,16 @@ class UefiSettings {
     };
   }
 
-  factory UefiSettings.fromMap(Map<String, dynamic> map) {
-    return UefiSettings(
-      secureBootEnabled: (() { final guardedValue = map['secureBootEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      vTpmEnabled: (() { final guardedValue = map['vTpmEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      secureBootEnabled: pulumi.decodeOptionalInput(
+        map['secureBootEnabled'],
+        pulumi.decodeBool,
+      ),
+      vTpmEnabled: pulumi.decodeOptionalInput(
+        map['vTpmEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

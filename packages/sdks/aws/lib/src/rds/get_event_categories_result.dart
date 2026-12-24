@@ -1,27 +1,17 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getEventCategories.
-class GetEventCategoriesResult {
+class const GetEventCategoriesResult({
   /// List of the event categories.
-  final List<String>? eventCategories;
+  final List<String>? eventCategories,
+
   /// The provider-assigned unique ID for this managed resource.
-  final String? id;
-  final String? region;
-  final String? sourceType;
-
-  /// Creates a new [GetEventCategoriesResult].
-  /// [eventCategories] List of the event categories.
-  /// [id] The provider-assigned unique ID for this managed resource.
-  /// [region] Optional.
-  /// [sourceType] Optional.
-  const GetEventCategoriesResult({
-    this.eventCategories,
-    this.id,
-    this.region,
-    this.sourceType,
-  });
-
+  final String? id,
+  final String? region,
+  final String? sourceType,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'eventCategories': ?eventCategories,
@@ -31,12 +21,15 @@ class GetEventCategoriesResult {
     };
   }
 
-  factory GetEventCategoriesResult.fromMap(Map<String, dynamic> map) {
-    return GetEventCategoriesResult(
-      eventCategories: (() { final guardedValue = map['eventCategories']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      sourceType: (() { final guardedValue = map['sourceType']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      eventCategories: pulumi.decodeOptional(
+        map['eventCategories'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      region: pulumi.decodeOptional(map['region'], pulumi.decodeString),
+      sourceType: pulumi.decodeOptional(map['sourceType'], pulumi.decodeString),
     );
   }
 }

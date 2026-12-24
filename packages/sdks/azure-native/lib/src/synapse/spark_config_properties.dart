@@ -3,24 +3,16 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// SparkConfig Properties for a Big Data pool powered by Apache Spark
-class SparkConfigProperties {
+class const SparkConfigProperties({
   /// The type of the spark config properties file.
-  final pulumi.Input<dynamic>? configurationType;
+  final pulumi.Input<dynamic>? configurationType,
+
   /// The spark config properties.
-  final pulumi.Input<String?>? content;
+  final pulumi.Input<String?>? content,
+
   /// The filename of the spark config properties file.
-  final pulumi.Input<String?>? filename;
-
-  /// Creates a new [SparkConfigProperties].
-  /// [configurationType] The type of the spark config properties file.
-  /// [content] The spark config properties.
-  /// [filename] The filename of the spark config properties file.
-  const SparkConfigProperties({
-    this.configurationType,
-    this.content,
-    this.filename,
-  });
-
+  final pulumi.Input<String?>? filename,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'configurationType': ?configurationType,
@@ -29,11 +21,17 @@ class SparkConfigProperties {
     };
   }
 
-  factory SparkConfigProperties.fromMap(Map<String, dynamic> map) {
-    return SparkConfigProperties(
-      configurationType: (() { final guardedValue = map['configurationType']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      content: (() { final guardedValue = map['content']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filename: (() { final guardedValue = map['filename']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      configurationType: pulumi.decodeOptionalInput(
+        map['configurationType'],
+        (value) => value,
+      ),
+      content: pulumi.decodeOptionalInput(map['content'], pulumi.decodeString),
+      filename: pulumi.decodeOptionalInput(
+        map['filename'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -2,28 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DestinationTablePropertiesResponse {
+class const DestinationTablePropertiesResponse({
   /// [Optional] The description for the destination table. This will only be used if the destination table is newly created. If the table already exists and a value different than the current description is provided, the job will fail.
-  final pulumi.Input<String> description;
+  required final pulumi.Input<String> description,
+
   /// [Internal] This field is for Google internal use only.
-  final pulumi.Input<String> expirationTime;
+  required final pulumi.Input<String> expirationTime,
+
   /// [Optional] The friendly name for the destination table. This will only be used if the destination table is newly created. If the table already exists and a value different than the current friendly name is provided, the job will fail.
-  final pulumi.Input<String> friendlyName;
+  required final pulumi.Input<String> friendlyName,
+
   /// [Optional] The labels associated with this table. You can use these to organize and group your tables. This will only be used if the destination table is newly created. If the table already exists and labels are different than the current labels are provided, the job will fail.
-  final pulumi.Input<Map<String, String>> labels;
-
-  /// Creates a new [DestinationTablePropertiesResponse].
-  /// [description] [Optional] The description for the destination table. This will only be used if the destination table is newly created. If the table already exists and a value different than the current description is provided, the job will fail.
-  /// [expirationTime] [Internal] This field is for Google internal use only.
-  /// [friendlyName] [Optional] The friendly name for the destination table. This will only be used if the destination table is newly created. If the table already exists and a value different than the current friendly name is provided, the job will fail.
-  /// [labels] [Optional] The labels associated with this table. You can use these to organize and group your tables. This will only be used if the destination table is newly created. If the table already exists and labels are different than the current labels are provided, the job will fail.
-  const DestinationTablePropertiesResponse({
-    required this.description,
-    required this.expirationTime,
-    required this.friendlyName,
-    required this.labels,
-  });
-
+  required final pulumi.Input<Map<String, String>> labels,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'description': description,
@@ -33,12 +24,21 @@ class DestinationTablePropertiesResponse {
     };
   }
 
-  factory DestinationTablePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return DestinationTablePropertiesResponse(
-      description: pulumi.Input.fromValue(map['description'] as String),
-      expirationTime: pulumi.Input.fromValue(map['expirationTime'] as String),
-      friendlyName: pulumi.Input.fromValue(map['friendlyName'] as String),
-      labels: pulumi.Input.fromValue((map['labels'] as Map).cast<String, String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      expirationTime: pulumi.decodeInput(
+        map['expirationTime'],
+        pulumi.decodeString,
+      ),
+      friendlyName: pulumi.decodeInput(
+        map['friendlyName'],
+        pulumi.decodeString,
+      ),
+      labels: pulumi.decodeInput(
+        map['labels'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

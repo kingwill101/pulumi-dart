@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource health details
-class HealthResponse {
+class const HealthResponse({
   /// Health state of the resource
-  final pulumi.Input<String> healthState;
+  required final pulumi.Input<String> healthState,
+
   /// Reasons impacting health state
-  final pulumi.Input<String> impactingReasons;
-
-  /// Creates a new [HealthResponse].
-  /// [healthState] Health state of the resource
-  /// [impactingReasons] Reasons impacting health state
-  const HealthResponse({
-    required this.healthState,
-    required this.impactingReasons,
-  });
-
+  required final pulumi.Input<String> impactingReasons,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'healthState': healthState,
@@ -24,10 +17,13 @@ class HealthResponse {
     };
   }
 
-  factory HealthResponse.fromMap(Map<String, dynamic> map) {
-    return HealthResponse(
-      healthState: pulumi.Input.fromValue(map['healthState'] as String),
-      impactingReasons: pulumi.Input.fromValue(map['impactingReasons'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      healthState: pulumi.decodeInput(map['healthState'], pulumi.decodeString),
+      impactingReasons: pulumi.decodeInput(
+        map['impactingReasons'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

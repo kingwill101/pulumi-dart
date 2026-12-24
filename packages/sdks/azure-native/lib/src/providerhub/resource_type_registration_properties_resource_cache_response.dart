@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Resource cache options.
-class ResourceTypeRegistrationPropertiesResourceCacheResponse {
+class const ResourceTypeRegistrationPropertiesResourceCacheResponse({
   /// Enable resource cache.
-  final pulumi.Input<bool?>? enableResourceCache;
+  final pulumi.Input<bool?>? enableResourceCache,
+
   /// Resource cache expiration timespan. This is a TimeSpan property.
-  final pulumi.Input<String?>? resourceCacheExpirationTimespan;
-
-  /// Creates a new [ResourceTypeRegistrationPropertiesResourceCacheResponse].
-  /// [enableResourceCache] Enable resource cache.
-  /// [resourceCacheExpirationTimespan] Resource cache expiration timespan. This is a TimeSpan property.
-  const ResourceTypeRegistrationPropertiesResourceCacheResponse({
-    this.enableResourceCache,
-    this.resourceCacheExpirationTimespan,
-  });
-
+  final pulumi.Input<String?>? resourceCacheExpirationTimespan,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'enableResourceCache': ?enableResourceCache,
@@ -24,10 +17,16 @@ class ResourceTypeRegistrationPropertiesResourceCacheResponse {
     };
   }
 
-  factory ResourceTypeRegistrationPropertiesResourceCacheResponse.fromMap(Map<String, dynamic> map) {
-    return ResourceTypeRegistrationPropertiesResourceCacheResponse(
-      enableResourceCache: (() { final guardedValue = map['enableResourceCache']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      resourceCacheExpirationTimespan: (() { final guardedValue = map['resourceCacheExpirationTimespan']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableResourceCache: pulumi.decodeOptionalInput(
+        map['enableResourceCache'],
+        pulumi.decodeBool,
+      ),
+      resourceCacheExpirationTimespan: pulumi.decodeOptionalInput(
+        map['resourceCacheExpirationTimespan'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,21 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// STATIC - Static route set on the app only
 ///
 /// These values will be used for syncing an app's routes with those from a Virtual Network.
-enum RouteType implements pulumi.PulumiEnum<String> {
+enum RouteType(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   dEFAULT("DEFAULT"),
   iNHERITED("INHERITED"),
   sTATIC("STATIC");
 
-  const RouteType(this.wireValue);
-  @override
-  final String wireValue;
-
-  static RouteType fromValue(String value) {
-    for (final item in RouteType.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown RouteType value: $value');
-  }
+  static RouteType fromValue(String value) => switch (value) {
+    "DEFAULT" => .dEFAULT,
+    "INHERITED" => .iNHERITED,
+    "STATIC" => .sTATIC,
+    _ => throw ArgumentError('Unknown RouteType value: $value'),
+  };
 }

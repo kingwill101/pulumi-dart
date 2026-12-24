@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'registry_task_agent_setting.dart';
 import 'registry_task_args.dart';
 import 'registry_task_base_image_trigger.dart';
@@ -310,40 +311,53 @@ import 'registry_task_timer_trigger.dart';
 class RegistryTask extends pulumi.CustomResource {
   /// The name of the dedicated Container Registry Agent Pool for this Container Registry Task.
   late final pulumi.Output<String?> agentPoolName;
+
   /// A `agentSetting` block as defined below.
   ///
   /// &gt; **Note:** Only one of `agentPoolName` and `agentSetting` can be specified.
   late final pulumi.Output<RegistryTaskAgentSetting?> agentSetting;
+
   /// A `baseImageTrigger` block as defined below.
   late final pulumi.Output<RegistryTaskBaseImageTrigger?> baseImageTrigger;
+
   /// The ID of the Container Registry that this Container Registry Task resides in. Changing this forces a new Container Registry Task to be created.
   late final pulumi.Output<String> containerRegistryId;
+
   /// A `dockerStep` block as defined below.
   late final pulumi.Output<RegistryTaskDockerStep?> dockerStep;
+
   /// Should this Container Registry Task be enabled? Defaults to `true`.
   late final pulumi.Output<bool?> enabled;
+
   /// A `encodedStep` block as defined below.
   late final pulumi.Output<RegistryTaskEncodedStep?> encodedStep;
+
   /// A `fileStep` block as defined below.
   ///
   /// &gt; **Note:** For non-system task (when `isSystemTask` is set to `false`), one and only one of the `dockerStep`, `encodedStep` and `fileStep` should be specified.
   late final pulumi.Output<RegistryTaskFileStep?> fileStep;
+
   /// An `identity` block as defined below.
   late final pulumi.Output<RegistryTaskIdentity?> identity;
+
   /// Whether this Container Registry Task is a system task. Changing this forces a new Container Registry Task to be created. Defaults to `false`.
   late final pulumi.Output<bool?> isSystemTask;
   late final pulumi.Output<String?> logTemplate;
+
   /// The name which should be used for this Container Registry Task. Changing this forces a new Container Registry Task to be created.
   late final pulumi.Output<String> name;
+
   /// A `platform` block as defined below.
   ///
   /// &gt; **Note:** The `platform` is required for non-system task (when `isSystemTask` is set to `false`).
   late final pulumi.Output<RegistryTaskPlatform?> platform;
   late final pulumi.Output<RegistryTaskRegistryCredential?> registryCredential;
+
   /// One or more `sourceTrigger` blocks as defined below.
   late final pulumi.Output<List<RegistryTaskSourceTrigger>?> sourceTriggers;
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<int?> timeoutInSeconds;
+
   /// One or more `timerTrigger` blocks as defined below.
   late final pulumi.Output<List<RegistryTaskTimerTrigger>?> timerTriggers;
 
@@ -356,29 +370,85 @@ class RegistryTask extends pulumi.CustomResource {
     RegistryTaskArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/registryTask:RegistryTask',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:containerservice/registryTask:RegistryTask',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     agentPoolName = registerOutput<String?>('agentPoolName');
-    agentSetting = registerOutput<RegistryTaskAgentSetting?>('agentSetting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskAgentSetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    baseImageTrigger = registerOutput<RegistryTaskBaseImageTrigger?>('baseImageTrigger', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskBaseImageTrigger.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    agentSetting = registerOutput<RegistryTaskAgentSetting?>(
+      'agentSetting',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskAgentSetting.fromMap),
+    );
+    baseImageTrigger = registerOutput<RegistryTaskBaseImageTrigger?>(
+      'baseImageTrigger',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistryTaskBaseImageTrigger.fromMap,
+      ),
+    );
     containerRegistryId = registerOutput<String>('containerRegistryId');
-    dockerStep = registerOutput<RegistryTaskDockerStep?>('dockerStep', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskDockerStep.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dockerStep = registerOutput<RegistryTaskDockerStep?>(
+      'dockerStep',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskDockerStep.fromMap),
+    );
     enabled = registerOutput<bool?>('enabled');
-    encodedStep = registerOutput<RegistryTaskEncodedStep?>('encodedStep', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskEncodedStep.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fileStep = registerOutput<RegistryTaskFileStep?>('fileStep', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskFileStep.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<RegistryTaskIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encodedStep = registerOutput<RegistryTaskEncodedStep?>(
+      'encodedStep',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskEncodedStep.fromMap),
+    );
+    fileStep = registerOutput<RegistryTaskFileStep?>(
+      'fileStep',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskFileStep.fromMap),
+    );
+    identity = registerOutput<RegistryTaskIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskIdentity.fromMap),
+    );
     isSystemTask = registerOutput<bool?>('isSystemTask');
     logTemplate = registerOutput<String?>('logTemplate');
     this.name = registerOutput<String>('name');
-    platform = registerOutput<RegistryTaskPlatform?>('platform', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskPlatform.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    registryCredential = registerOutput<RegistryTaskRegistryCredential?>('registryCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskRegistryCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sourceTriggers = registerOutput<List<RegistryTaskSourceTrigger>?>('sourceTriggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegistryTaskSourceTrigger>(guardedValue, (value) => RegistryTaskSourceTrigger.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    platform = registerOutput<RegistryTaskPlatform?>(
+      'platform',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskPlatform.fromMap),
+    );
+    registryCredential = registerOutput<RegistryTaskRegistryCredential?>(
+      'registryCredential',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistryTaskRegistryCredential.fromMap,
+      ),
+    );
+    sourceTriggers = registerOutput<List<RegistryTaskSourceTrigger>?>(
+      'sourceTriggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegistryTaskSourceTrigger.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeoutInSeconds = registerOutput<int?>('timeoutInSeconds');
-    timerTriggers = registerOutput<List<RegistryTaskTimerTrigger>?>('timerTriggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegistryTaskTimerTrigger>(guardedValue, (value) => RegistryTaskTimerTrigger.fromMap((value as Map).cast<String, dynamic>())); });
+    timerTriggers = registerOutput<List<RegistryTaskTimerTrigger>?>(
+      'timerTriggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegistryTaskTimerTrigger.fromMap),
+      ),
+    );
   }
 
   /// Gets an existing [RegistryTask] resource's state with the given [name] and [id].
@@ -400,29 +470,85 @@ class RegistryTask extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:containerservice/registryTask:RegistryTask',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:containerservice/registryTask:RegistryTask',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     agentPoolName = registerOutput<String?>('agentPoolName');
-    agentSetting = registerOutput<RegistryTaskAgentSetting?>('agentSetting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskAgentSetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    baseImageTrigger = registerOutput<RegistryTaskBaseImageTrigger?>('baseImageTrigger', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskBaseImageTrigger.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    agentSetting = registerOutput<RegistryTaskAgentSetting?>(
+      'agentSetting',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskAgentSetting.fromMap),
+    );
+    baseImageTrigger = registerOutput<RegistryTaskBaseImageTrigger?>(
+      'baseImageTrigger',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistryTaskBaseImageTrigger.fromMap,
+      ),
+    );
     containerRegistryId = registerOutput<String>('containerRegistryId');
-    dockerStep = registerOutput<RegistryTaskDockerStep?>('dockerStep', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskDockerStep.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dockerStep = registerOutput<RegistryTaskDockerStep?>(
+      'dockerStep',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskDockerStep.fromMap),
+    );
     enabled = registerOutput<bool?>('enabled');
-    encodedStep = registerOutput<RegistryTaskEncodedStep?>('encodedStep', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskEncodedStep.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fileStep = registerOutput<RegistryTaskFileStep?>('fileStep', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskFileStep.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<RegistryTaskIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encodedStep = registerOutput<RegistryTaskEncodedStep?>(
+      'encodedStep',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskEncodedStep.fromMap),
+    );
+    fileStep = registerOutput<RegistryTaskFileStep?>(
+      'fileStep',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskFileStep.fromMap),
+    );
+    identity = registerOutput<RegistryTaskIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskIdentity.fromMap),
+    );
     isSystemTask = registerOutput<bool?>('isSystemTask');
     logTemplate = registerOutput<String?>('logTemplate');
     this.name = registerOutput<String>('name');
-    platform = registerOutput<RegistryTaskPlatform?>('platform', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskPlatform.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    registryCredential = registerOutput<RegistryTaskRegistryCredential?>('registryCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskRegistryCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sourceTriggers = registerOutput<List<RegistryTaskSourceTrigger>?>('sourceTriggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegistryTaskSourceTrigger>(guardedValue, (value) => RegistryTaskSourceTrigger.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    platform = registerOutput<RegistryTaskPlatform?>(
+      'platform',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskPlatform.fromMap),
+    );
+    registryCredential = registerOutput<RegistryTaskRegistryCredential?>(
+      'registryCredential',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistryTaskRegistryCredential.fromMap,
+      ),
+    );
+    sourceTriggers = registerOutput<List<RegistryTaskSourceTrigger>?>(
+      'sourceTriggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegistryTaskSourceTrigger.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeoutInSeconds = registerOutput<int?>('timeoutInSeconds');
-    timerTriggers = registerOutput<List<RegistryTaskTimerTrigger>?>('timerTriggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegistryTaskTimerTrigger>(guardedValue, (value) => RegistryTaskTimerTrigger.fromMap((value as Map).cast<String, dynamic>())); });
+    timerTriggers = registerOutput<List<RegistryTaskTimerTrigger>?>(
+      'timerTriggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegistryTaskTimerTrigger.fromMap),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [RegistryTask] resource.
@@ -435,22 +561,78 @@ class RegistryTask extends pulumi.CustomResource {
         isResourceReference: true,
       ) {
     agentPoolName = registerOutput<String?>('agentPoolName');
-    agentSetting = registerOutput<RegistryTaskAgentSetting?>('agentSetting', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskAgentSetting.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    baseImageTrigger = registerOutput<RegistryTaskBaseImageTrigger?>('baseImageTrigger', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskBaseImageTrigger.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    agentSetting = registerOutput<RegistryTaskAgentSetting?>(
+      'agentSetting',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskAgentSetting.fromMap),
+    );
+    baseImageTrigger = registerOutput<RegistryTaskBaseImageTrigger?>(
+      'baseImageTrigger',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistryTaskBaseImageTrigger.fromMap,
+      ),
+    );
     containerRegistryId = registerOutput<String>('containerRegistryId');
-    dockerStep = registerOutput<RegistryTaskDockerStep?>('dockerStep', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskDockerStep.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    dockerStep = registerOutput<RegistryTaskDockerStep?>(
+      'dockerStep',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskDockerStep.fromMap),
+    );
     enabled = registerOutput<bool?>('enabled');
-    encodedStep = registerOutput<RegistryTaskEncodedStep?>('encodedStep', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskEncodedStep.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    fileStep = registerOutput<RegistryTaskFileStep?>('fileStep', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskFileStep.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    identity = registerOutput<RegistryTaskIdentity?>('identity', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskIdentity.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    encodedStep = registerOutput<RegistryTaskEncodedStep?>(
+      'encodedStep',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskEncodedStep.fromMap),
+    );
+    fileStep = registerOutput<RegistryTaskFileStep?>(
+      'fileStep',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskFileStep.fromMap),
+    );
+    identity = registerOutput<RegistryTaskIdentity?>(
+      'identity',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskIdentity.fromMap),
+    );
     isSystemTask = registerOutput<bool?>('isSystemTask');
     logTemplate = registerOutput<String?>('logTemplate');
-    this.name = registerOutput<String>('name');
-    platform = registerOutput<RegistryTaskPlatform?>('platform', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskPlatform.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    registryCredential = registerOutput<RegistryTaskRegistryCredential?>('registryCredential', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return RegistryTaskRegistryCredential.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    sourceTriggers = registerOutput<List<RegistryTaskSourceTrigger>?>('sourceTriggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegistryTaskSourceTrigger>(guardedValue, (value) => RegistryTaskSourceTrigger.fromMap((value as Map).cast<String, dynamic>())); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    name = registerOutput<String>('name');
+    platform = registerOutput<RegistryTaskPlatform?>(
+      'platform',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, RegistryTaskPlatform.fromMap),
+    );
+    registryCredential = registerOutput<RegistryTaskRegistryCredential?>(
+      'registryCredential',
+      decoder: (raw) => pulumi.decodeNullableObject(
+        raw,
+        RegistryTaskRegistryCredential.fromMap,
+      ),
+    );
+    sourceTriggers = registerOutput<List<RegistryTaskSourceTrigger>?>(
+      'sourceTriggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegistryTaskSourceTrigger.fromMap),
+      ),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     timeoutInSeconds = registerOutput<int?>('timeoutInSeconds');
-    timerTriggers = registerOutput<List<RegistryTaskTimerTrigger>?>('timerTriggers', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<RegistryTaskTimerTrigger>(guardedValue, (value) => RegistryTaskTimerTrigger.fromMap((value as Map).cast<String, dynamic>())); });
+    timerTriggers = registerOutput<List<RegistryTaskTimerTrigger>?>(
+      'timerTriggers',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) =>
+            pulumi.decodeObjectList(value, RegistryTaskTimerTrigger.fromMap),
+      ),
+    );
   }
 }

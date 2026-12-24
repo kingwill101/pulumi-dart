@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'mesh_args.dart';
 import 'mesh_spec.dart';
 import 'mesh_state.dart';
@@ -263,22 +264,31 @@ import 'mesh_state.dart';
 class Mesh extends pulumi.CustomResource {
   /// ARN of the service mesh.
   late final pulumi.Output<String> arn;
+
   /// Creation date of the service mesh.
   late final pulumi.Output<String> createdDate;
+
   /// Last update date of the service mesh.
   late final pulumi.Output<String> lastUpdatedDate;
+
   /// AWS account ID of the service mesh's owner.
   late final pulumi.Output<String> meshOwner;
+
   /// Name to use for the service mesh. Must be between 1 and 255 characters in length.
   late final pulumi.Output<String> name;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// Resource owner's AWS account ID.
   late final pulumi.Output<String> resourceOwner;
+
   /// Service mesh specification to apply. See `spec` Block for details.
   late final pulumi.Output<MeshSpec?> spec;
+
   /// Map of tags to assign to the resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
   late final pulumi.Output<Map<String, String>?> tags;
+
   /// Map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
   late final pulumi.Output<Map<String, String>> tagsAll;
 
@@ -286,16 +296,13 @@ class Mesh extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Mesh]. {@macro pulumi_appmesh_mesh_mesh_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Mesh(
-    String name, {
-    MeshArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:appmesh/mesh:Mesh',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-        ) {
+  Mesh(String name, {MeshArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:appmesh/mesh:Mesh',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+      ) {
     arn = registerOutput<String>('arn');
     createdDate = registerOutput<String>('createdDate');
     lastUpdatedDate = registerOutput<String>('lastUpdatedDate');
@@ -303,9 +310,24 @@ class Mesh extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     resourceOwner = registerOutput<String>('resourceOwner');
-    spec = registerOutput<MeshSpec?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MeshSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    spec = registerOutput<MeshSpec?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MeshSpec.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Mesh] resource's state with the given [name] and [id].
@@ -327,11 +349,11 @@ class Mesh extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:appmesh/mesh:Mesh',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:appmesh/mesh:Mesh',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     arn = registerOutput<String>('arn');
     createdDate = registerOutput<String>('createdDate');
     lastUpdatedDate = registerOutput<String>('lastUpdatedDate');
@@ -339,9 +361,24 @@ class Mesh extends pulumi.CustomResource {
     this.name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     resourceOwner = registerOutput<String>('resourceOwner');
-    spec = registerOutput<MeshSpec?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MeshSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    spec = registerOutput<MeshSpec?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MeshSpec.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Mesh] resource.
@@ -357,11 +394,26 @@ class Mesh extends pulumi.CustomResource {
     createdDate = registerOutput<String>('createdDate');
     lastUpdatedDate = registerOutput<String>('lastUpdatedDate');
     meshOwner = registerOutput<String>('meshOwner');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     region = registerOutput<String>('region');
     resourceOwner = registerOutput<String>('resourceOwner');
-    spec = registerOutput<MeshSpec?>('spec', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return MeshSpec.fromMap((guardedValue as Map).cast<String, dynamic>()); });
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    spec = registerOutput<MeshSpec?>(
+      'spec',
+      decoder: (raw) => pulumi.decodeNullableObject(raw, MeshSpec.fromMap),
+    );
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

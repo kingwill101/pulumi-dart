@@ -2,24 +2,19 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetPipelineStreamHttpCors {
-  final pulumi.Input<List<String>> origins;
-
-  /// Creates a new [GetPipelineStreamHttpCors].
-  /// [origins] Required.
-  const GetPipelineStreamHttpCors({
-    required this.origins,
-  });
-
+class const GetPipelineStreamHttpCors({
+  required final pulumi.Input<List<String>> origins,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'origins': origins,
-    };
+    return <String, dynamic>{'origins': origins};
   }
 
-  factory GetPipelineStreamHttpCors.fromMap(Map<String, dynamic> map) {
-    return GetPipelineStreamHttpCors(
-      origins: pulumi.Input.fromValue((map['origins'] as List).cast<String>()),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      origins: pulumi.decodeInput(
+        map['origins'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

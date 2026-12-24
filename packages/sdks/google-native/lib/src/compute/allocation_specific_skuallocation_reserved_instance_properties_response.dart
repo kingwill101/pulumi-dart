@@ -1,48 +1,67 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'accelerator_config_response.dart';
 import 'allocation_specific_skuallocation_allocated_instance_properties_reserved_disk_response.dart';
 
 /// Properties of the SKU instances being reserved. Next ID: 9
-class AllocationSpecificSKUAllocationReservedInstancePropertiesResponse {
+class const AllocationSpecificSKUAllocationReservedInstancePropertiesResponse({
   /// Specifies accelerator type and count.
-  final pulumi.Input<List<AcceleratorConfigResponse>> guestAccelerators;
+  required final pulumi.Input<List<AcceleratorConfigResponse>>
+  guestAccelerators,
+
   /// Specifies amount of local ssd to reserve with each instance. The type of disk is local-ssd.
-  final pulumi.Input<List<AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDiskResponse>> localSsds;
+  required final pulumi.Input<
+    List<
+      AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDiskResponse
+    >
+  >
+  localSsds,
+
   /// An opaque location hint used to place the allocation close to other resources. This field is for use by internal tools that use the public API.
-  final pulumi.Input<String> locationHint;
+  required final pulumi.Input<String> locationHint,
+
   /// Specifies type of machine (name only) which has fixed number of vCPUs and fixed amount of memory. This also includes specifying custom machine type following custom-NUMBER_OF_CPUS-AMOUNT_OF_MEMORY pattern.
-  final pulumi.Input<String> machineType;
+  required final pulumi.Input<String> machineType,
+
   /// Specifies the number of hours after reservation creation where instances using the reservation won't be scheduled for maintenance.
-  final pulumi.Input<int> maintenanceFreezeDurationHours;
+  required final pulumi.Input<int> maintenanceFreezeDurationHours,
+
   /// Specifies the frequency of planned maintenance events. The accepted values are: `PERIODIC`.
-  final pulumi.Input<String> maintenanceInterval;
+  required final pulumi.Input<String> maintenanceInterval,
+
   /// Minimum cpu platform the reservation.
-  final pulumi.Input<String> minCpuPlatform;
-
-  /// Creates a new [AllocationSpecificSKUAllocationReservedInstancePropertiesResponse].
-  /// [guestAccelerators] Specifies accelerator type and count.
-  /// [localSsds] Specifies amount of local ssd to reserve with each instance. The type of disk is local-ssd.
-  /// [locationHint] An opaque location hint used to place the allocation close to other resources. This field is for use by internal tools that use the public API.
-  /// [machineType] Specifies type of machine (name only) which has fixed number of vCPUs and fixed amount of memory. This also includes specifying custom machine type following custom-NUMBER_OF_CPUS-AMOUNT_OF_MEMORY pattern.
-  /// [maintenanceFreezeDurationHours] Specifies the number of hours after reservation creation where instances using the reservation won't be scheduled for maintenance.
-  /// [maintenanceInterval] Specifies the frequency of planned maintenance events. The accepted values are: `PERIODIC`.
-  /// [minCpuPlatform] Minimum cpu platform the reservation.
-  const AllocationSpecificSKUAllocationReservedInstancePropertiesResponse({
-    required this.guestAccelerators,
-    required this.localSsds,
-    required this.locationHint,
-    required this.machineType,
-    required this.maintenanceFreezeDurationHours,
-    required this.maintenanceInterval,
-    required this.minCpuPlatform,
-  });
-
+  required final pulumi.Input<String> minCpuPlatform,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
-      'guestAccelerators': pulumi.Input.mapInputValue<List<AcceleratorConfigResponse>, List<Map<String, dynamic>>>(guestAccelerators, (value) => pulumi.Input.encodeList<AcceleratorConfigResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
-      'localSsds': pulumi.Input.mapInputValue<List<AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDiskResponse>, List<Map<String, dynamic>>>(localSsds, (value) => pulumi.Input.encodeList<AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDiskResponse, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'guestAccelerators':
+          pulumi.Input.mapInputValue<
+            List<AcceleratorConfigResponse>,
+            List<Map<String, dynamic>>
+          >(
+            guestAccelerators,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AcceleratorConfigResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
+      'localSsds':
+          pulumi.Input.mapInputValue<
+            List<
+              AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDiskResponse
+            >,
+            List<Map<String, dynamic>>
+          >(
+            localSsds,
+            (value) =>
+                pulumi.Input.encodeList<
+                  AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDiskResponse,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'locationHint': locationHint,
       'machineType': machineType,
       'maintenanceFreezeDurationHours': maintenanceFreezeDurationHours,
@@ -51,15 +70,38 @@ class AllocationSpecificSKUAllocationReservedInstancePropertiesResponse {
     };
   }
 
-  factory AllocationSpecificSKUAllocationReservedInstancePropertiesResponse.fromMap(Map<String, dynamic> map) {
-    return AllocationSpecificSKUAllocationReservedInstancePropertiesResponse(
-      guestAccelerators: pulumi.Input.fromValue(pulumi.Input.decodeList<AcceleratorConfigResponse>(map['guestAccelerators']!, (value) => AcceleratorConfigResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      localSsds: pulumi.Input.fromValue(pulumi.Input.decodeList<AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDiskResponse>(map['localSsds']!, (value) => AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDiskResponse.fromMap((value as Map).cast<String, dynamic>()))),
-      locationHint: pulumi.Input.fromValue(map['locationHint'] as String),
-      machineType: pulumi.Input.fromValue(map['machineType'] as String),
-      maintenanceFreezeDurationHours: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['maintenanceFreezeDurationHours'])),
-      maintenanceInterval: pulumi.Input.fromValue(map['maintenanceInterval'] as String),
-      minCpuPlatform: pulumi.Input.fromValue(map['minCpuPlatform'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      guestAccelerators: pulumi.decodeInput(
+        map['guestAccelerators'],
+        (value) =>
+            pulumi.decodeObjectList(value, AcceleratorConfigResponse.fromMap),
+      ),
+      localSsds: pulumi.decodeInput(
+        map['localSsds'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          AllocationSpecificSKUAllocationAllocatedInstancePropertiesReservedDiskResponse
+              .fromMap,
+        ),
+      ),
+      locationHint: pulumi.decodeInput(
+        map['locationHint'],
+        pulumi.decodeString,
+      ),
+      machineType: pulumi.decodeInput(map['machineType'], pulumi.decodeString),
+      maintenanceFreezeDurationHours: pulumi.decodeInput(
+        map['maintenanceFreezeDurationHours'],
+        pulumi.decodeInt,
+      ),
+      maintenanceInterval: pulumi.decodeInput(
+        map['maintenanceInterval'],
+        pulumi.decodeString,
+      ),
+      minCpuPlatform: pulumi.decodeInput(
+        map['minCpuPlatform'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

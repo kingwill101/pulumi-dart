@@ -6,19 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getLoadBalancerMonitorGroup.
 /// {@endtemplate}
 /// {@macro pulumi_index_get_load_balancer_monitor_group_get_load_balancer_monitor_group_args_doc}
-class GetLoadBalancerMonitorGroupArgs {
+class const GetLoadBalancerMonitorGroupArgs({
   /// Identifier.
-  final pulumi.Input<String> accountId;
-  final pulumi.Input<String> monitorGroupId;
-
-  /// Creates a new [GetLoadBalancerMonitorGroupArgs].
-  /// [accountId] Identifier.
-  /// [monitorGroupId] Required.
-  const GetLoadBalancerMonitorGroupArgs({
-    required this.accountId,
-    required this.monitorGroupId,
-  });
-
+  required final pulumi.Input<String> accountId,
+  required final pulumi.Input<String> monitorGroupId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'accountId': accountId,
@@ -26,10 +18,13 @@ class GetLoadBalancerMonitorGroupArgs {
     };
   }
 
-  factory GetLoadBalancerMonitorGroupArgs.fromMap(Map<String, dynamic> map) {
-    return GetLoadBalancerMonitorGroupArgs(
-      accountId: pulumi.Input.fromValue(map['accountId'] as String),
-      monitorGroupId: pulumi.Input.fromValue(map['monitorGroupId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      accountId: pulumi.decodeInput(map['accountId'], pulumi.decodeString),
+      monitorGroupId: pulumi.decodeInput(
+        map['monitorGroupId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

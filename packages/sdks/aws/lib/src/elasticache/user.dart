@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'user_args.dart';
 import 'user_authentication_mode.dart';
 import 'user_state.dart';
@@ -615,28 +616,39 @@ import 'user_state.dart';
 class User extends pulumi.CustomResource {
   /// Access permissions string used for this user. See [Specifying Permissions Using an Access String](https://docs.aws.amazon.com/AmazonElastiCache/latest/red-ug/Clusters.RBAC.html#Access-string) for more details.
   late final pulumi.Output<String> accessString;
+
   /// The ARN of the created ElastiCache User.
   late final pulumi.Output<String> arn;
+
   /// Denotes the user's authentication properties. Detailed below.
   late final pulumi.Output<UserAuthenticationMode> authenticationMode;
+
   /// The current supported values are `redis`, `valkey` (case insensitive).
   late final pulumi.Output<String> engine;
+
   /// Indicates a password is not required for this user.
   late final pulumi.Output<bool?> noPasswordRequired;
+
   /// Passwords used for this user. You can create up to two passwords for each user.
   late final pulumi.Output<List<String>?> passwords;
+
   /// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
   /// Write-only password for this user. This argument is not stored in state. Conflicts with `passwords` and `authenticationMode`. If set, requires `passwordsWoVersion` to be set.
   late final pulumi.Output<String?> passwordsWo;
+
   /// Required when `passwordsWo` is set. Changing this value triggers an update to `passwordsWo`.
   late final pulumi.Output<int?> passwordsWoVersion;
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
   late final pulumi.Output<String> region;
+
   /// A list of tags to be added to this resource. A tag is a key-value pair.
   late final pulumi.Output<Map<String, String>?> tags;
   late final pulumi.Output<Map<String, String>> tagsAll;
+
   /// The ID of the user.
   late final pulumi.Output<String> userId;
+
   /// The username of the user. For IAM authentication, this value must match `userId`.
   ///
   /// The following arguments are optional:
@@ -646,28 +658,48 @@ class User extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [User]. {@macro pulumi_elasticache_user_user_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  User(
-    String name, {
-    UserArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'aws:elasticache/user:User',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
-          additionalSecretOutputs: const ['passwords', 'passwordsWo'],
-        ) {
+  User(String name, {UserArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'aws:elasticache/user:User',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '7.58.0').merge(options),
+        additionalSecretOutputs: const ['passwords', 'passwordsWo'],
+      ) {
     accessString = registerOutput<String>('accessString');
     arn = registerOutput<String>('arn');
-    authenticationMode = registerOutput<UserAuthenticationMode>('authenticationMode', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserAuthenticationMode.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authenticationMode = registerOutput<UserAuthenticationMode>(
+      'authenticationMode',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UserAuthenticationMode.fromMap),
+    );
     engine = registerOutput<String>('engine');
     noPasswordRequired = registerOutput<bool?>('noPasswordRequired');
-    passwords = registerOutput<List<String>?>('passwords', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); }, isSecret: true);
+    passwords = registerOutput<List<String>?>(
+      'passwords',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     passwordsWo = registerOutput<String?>('passwordsWo', isSecret: true);
     passwordsWoVersion = registerOutput<int?>('passwordsWoVersion');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     userId = registerOutput<String>('userId');
     userName = registerOutput<String>('userName');
   }
@@ -691,22 +723,45 @@ class User extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'aws:elasticache/user:User',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'aws:elasticache/user:User',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accessString = registerOutput<String>('accessString');
     arn = registerOutput<String>('arn');
-    authenticationMode = registerOutput<UserAuthenticationMode>('authenticationMode', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserAuthenticationMode.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authenticationMode = registerOutput<UserAuthenticationMode>(
+      'authenticationMode',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UserAuthenticationMode.fromMap),
+    );
     engine = registerOutput<String>('engine');
     noPasswordRequired = registerOutput<bool?>('noPasswordRequired');
-    passwords = registerOutput<List<String>?>('passwords', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); }, isSecret: true);
+    passwords = registerOutput<List<String>?>(
+      'passwords',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     passwordsWo = registerOutput<String?>('passwordsWo', isSecret: true);
     passwordsWoVersion = registerOutput<int?>('passwordsWoVersion');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     userId = registerOutput<String>('userId');
     userName = registerOutput<String>('userName');
   }
@@ -718,20 +773,43 @@ class User extends pulumi.CustomResource {
         pulumi.parseUrn(urn).urnName,
         const <String, pulumi.Input<dynamic>>{},
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
-          additionalSecretOutputs: const ['passwords', 'passwordsWo'],
+        additionalSecretOutputs: const ['passwords', 'passwordsWo'],
         isResourceReference: true,
       ) {
     accessString = registerOutput<String>('accessString');
     arn = registerOutput<String>('arn');
-    authenticationMode = registerOutput<UserAuthenticationMode>('authenticationMode', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return UserAuthenticationMode.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    authenticationMode = registerOutput<UserAuthenticationMode>(
+      'authenticationMode',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, UserAuthenticationMode.fromMap),
+    );
     engine = registerOutput<String>('engine');
     noPasswordRequired = registerOutput<bool?>('noPasswordRequired');
-    passwords = registerOutput<List<String>?>('passwords', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); }, isSecret: true);
+    passwords = registerOutput<List<String>?>(
+      'passwords',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      isSecret: true,
+    );
     passwordsWo = registerOutput<String?>('passwordsWo', isSecret: true);
     passwordsWoVersion = registerOutput<int?>('passwordsWoVersion');
     region = registerOutput<String>('region');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
-    tagsAll = registerOutput<Map<String, String>>('tagsAll', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
+    tagsAll = registerOutput<Map<String, String>>(
+      'tagsAll',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
     userId = registerOutput<String>('userId');
     userName = registerOutput<String>('userName');
   }

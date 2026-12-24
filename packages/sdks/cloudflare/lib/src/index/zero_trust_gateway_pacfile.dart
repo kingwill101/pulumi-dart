@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'zero_trust_gateway_pacfile_args.dart';
 import 'zero_trust_gateway_pacfile_state.dart';
 
@@ -150,16 +151,21 @@ import 'zero_trust_gateway_pacfile_state.dart';
 class ZeroTrustGatewayPacfile extends pulumi.CustomResource {
   /// Specify the Cloudflare account identifier.
   late final pulumi.Output<String> accountId;
+
   /// Actual contents of the PAC file
   late final pulumi.Output<String> contents;
   late final pulumi.Output<String> createdAt;
+
   /// Detailed description of the PAC file.
   late final pulumi.Output<String?> description;
+
   /// Name of the PAC file.
   late final pulumi.Output<String> name;
+
   /// URL-friendly version of the PAC file name. If not provided, it will be auto-generated
   late final pulumi.Output<String?> slug;
   late final pulumi.Output<String> updatedAt;
+
   /// Unique URL to download the PAC file.
   late final pulumi.Output<String> url;
 
@@ -172,11 +178,11 @@ class ZeroTrustGatewayPacfile extends pulumi.CustomResource {
     ZeroTrustGatewayPacfileArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustGatewayPacfile:ZeroTrustGatewayPacfile',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
+         'cloudflare:index/zeroTrustGatewayPacfile:ZeroTrustGatewayPacfile',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
     accountId = registerOutput<String>('accountId');
     contents = registerOutput<String>('contents');
     createdAt = registerOutput<String>('createdAt');
@@ -206,11 +212,11 @@ class ZeroTrustGatewayPacfile extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/zeroTrustGatewayPacfile:ZeroTrustGatewayPacfile',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'cloudflare:index/zeroTrustGatewayPacfile:ZeroTrustGatewayPacfile',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     accountId = registerOutput<String>('accountId');
     contents = registerOutput<String>('contents');
     createdAt = registerOutput<String>('createdAt');
@@ -234,7 +240,7 @@ class ZeroTrustGatewayPacfile extends pulumi.CustomResource {
     contents = registerOutput<String>('contents');
     createdAt = registerOutput<String>('createdAt');
     description = registerOutput<String?>('description');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     slug = registerOutput<String?>('slug');
     updatedAt = registerOutput<String>('updatedAt');
     url = registerOutput<String>('url');

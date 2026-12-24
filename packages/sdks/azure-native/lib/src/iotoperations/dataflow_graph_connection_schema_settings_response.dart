@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// DataflowGraph connection node output schema settings.
-class DataflowGraphConnectionSchemaSettingsResponse {
+class const DataflowGraphConnectionSchemaSettingsResponse({
   /// Reference to the schema that describes the output of the transformation.
-  final pulumi.Input<String?>? schemaRef;
+  final pulumi.Input<String?>? schemaRef,
+
   /// Output serialization format.
-  final pulumi.Input<String?>? serializationFormat;
-
-  /// Creates a new [DataflowGraphConnectionSchemaSettingsResponse].
-  /// [schemaRef] Reference to the schema that describes the output of the transformation.
-  /// [serializationFormat] Output serialization format.
-  const DataflowGraphConnectionSchemaSettingsResponse({
-    this.schemaRef,
-    this.serializationFormat,
-  });
-
+  final pulumi.Input<String?>? serializationFormat,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'schemaRef': ?schemaRef,
@@ -24,10 +17,16 @@ class DataflowGraphConnectionSchemaSettingsResponse {
     };
   }
 
-  factory DataflowGraphConnectionSchemaSettingsResponse.fromMap(Map<String, dynamic> map) {
-    return DataflowGraphConnectionSchemaSettingsResponse(
-      schemaRef: (() { final guardedValue = map['schemaRef']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      serializationFormat: (() { final guardedValue = map['serializationFormat']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      schemaRef: pulumi.decodeOptionalInput(
+        map['schemaRef'],
+        pulumi.decodeString,
+      ),
+      serializationFormat: pulumi.decodeOptionalInput(
+        map['serializationFormat'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

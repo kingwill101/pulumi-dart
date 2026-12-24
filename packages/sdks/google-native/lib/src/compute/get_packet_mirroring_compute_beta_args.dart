@@ -6,21 +6,11 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPacketMirroring.
 /// {@endtemplate}
 /// {@macro pulumi_compute_beta_get_packet_mirroring_compute_beta_args_doc}
-class GetPacketMirroringComputeBetaArgs {
-  final pulumi.Input<String> packetMirroring;
-  final pulumi.Input<String?>? project;
-  final pulumi.Input<String> region;
-
-  /// Creates a new [GetPacketMirroringComputeBetaArgs].
-  /// [packetMirroring] Required.
-  /// [project] Optional.
-  /// [region] Required.
-  const GetPacketMirroringComputeBetaArgs({
-    required this.packetMirroring,
-    this.project,
-    required this.region,
-  });
-
+class const GetPacketMirroringComputeBetaArgs({
+  required final pulumi.Input<String> packetMirroring,
+  final pulumi.Input<String?>? project,
+  required final pulumi.Input<String> region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'packetMirroring': packetMirroring,
@@ -29,11 +19,14 @@ class GetPacketMirroringComputeBetaArgs {
     };
   }
 
-  factory GetPacketMirroringComputeBetaArgs.fromMap(Map<String, dynamic> map) {
-    return GetPacketMirroringComputeBetaArgs(
-      packetMirroring: pulumi.Input.fromValue(map['packetMirroring'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: pulumi.Input.fromValue(map['region'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      packetMirroring: pulumi.decodeInput(
+        map['packetMirroring'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
+      region: pulumi.decodeInput(map['region'], pulumi.decodeString),
     );
   }
 }

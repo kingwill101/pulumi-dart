@@ -1,38 +1,29 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'solution_properties_response.dart';
 
 /// Result data returned by getSolution.
-class GetSolutionResult {
+class const GetSolutionResult({
   /// The Azure API version of the resource.
-  final String? azureApiVersion;
+  final String? azureApiVersion,
+
   /// Gets or sets the ETAG for optimistic concurrency control.
-  final String? etag;
+  final String? etag,
+
   /// Gets the relative URL to get to this REST resource.
-  final String? id;
+  final String? id,
+
   /// Gets the name of this REST resource.
-  final String? name;
+  final String? name,
+
   /// Gets or sets the properties of the solution.
-  final SolutionPropertiesResponse? properties;
+  final SolutionPropertiesResponse? properties,
+
   /// Gets the type of this REST resource.
-  final String? type;
-
-  /// Creates a new [GetSolutionResult].
-  /// [azureApiVersion] The Azure API version of the resource.
-  /// [etag] Gets or sets the ETAG for optimistic concurrency control.
-  /// [id] Gets the relative URL to get to this REST resource.
-  /// [name] Gets the name of this REST resource.
-  /// [properties] Gets or sets the properties of the solution.
-  /// [type] Gets the type of this REST resource.
-  const GetSolutionResult({
-    this.azureApiVersion,
-    this.etag,
-    this.id,
-    this.name,
-    this.properties,
-    this.type,
-  });
-
+  final String? type,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'azureApiVersion': ?azureApiVersion,
@@ -44,14 +35,20 @@ class GetSolutionResult {
     };
   }
 
-  factory GetSolutionResult.fromMap(Map<String, dynamic> map) {
-    return GetSolutionResult(
-      azureApiVersion: (() { final guardedValue = map['azureApiVersion']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      etag: (() { final guardedValue = map['etag']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      id: (() { final guardedValue = map['id']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return guardedValue as String; })(),
-      properties: (() { final guardedValue = map['properties']; if (guardedValue == null) return null; return SolutionPropertiesResponse.fromMap((guardedValue as Map).cast<String, dynamic>()); })(),
-      type: (() { final guardedValue = map['type']; if (guardedValue == null) return null; return guardedValue as String; })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      azureApiVersion: pulumi.decodeOptional(
+        map['azureApiVersion'],
+        pulumi.decodeString,
+      ),
+      etag: pulumi.decodeOptional(map['etag'], pulumi.decodeString),
+      id: pulumi.decodeOptional(map['id'], pulumi.decodeString),
+      name: pulumi.decodeOptional(map['name'], pulumi.decodeString),
+      properties: pulumi.decodeNullableObject(
+        map['properties'],
+        SolutionPropertiesResponse.fromMap,
+      ),
+      type: pulumi.decodeOptional(map['type'], pulumi.decodeString),
     );
   }
 }

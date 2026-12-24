@@ -2,24 +2,16 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetAppTemplateInitContainerEnv {
+class const GetAppTemplateInitContainerEnv({
   /// The name of the Container App.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the secret that contains the value for this environment variable.
-  final pulumi.Input<String> secretName;
+  required final pulumi.Input<String> secretName,
+
   /// The HTTP Header value.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetAppTemplateInitContainerEnv].
-  /// [name] The name of the Container App.
-  /// [secretName] The name of the secret that contains the value for this environment variable.
-  /// [value] The HTTP Header value.
-  const GetAppTemplateInitContainerEnv({
-    required this.name,
-    required this.secretName,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -28,11 +20,11 @@ class GetAppTemplateInitContainerEnv {
     };
   }
 
-  factory GetAppTemplateInitContainerEnv.fromMap(Map<String, dynamic> map) {
-    return GetAppTemplateInitContainerEnv(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      secretName: pulumi.Input.fromValue(map['secretName'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      secretName: pulumi.decodeInput(map['secretName'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

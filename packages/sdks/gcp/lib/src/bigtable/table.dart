@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'table_args.dart';
 import 'table_automated_backup_policy.dart';
 import 'table_column_family.dart';
@@ -461,10 +462,13 @@ import 'table_state.dart';
 class Table extends pulumi.CustomResource {
   /// Defines an automated backup policy for a table, specified by `retentionPeriod` and `frequency`. To create a table with automated backup disabled, either omit the `automatedBackupPolicy` argument or set both `retentionPeriod` and `frequency` to "0". To disable automated backup on an existing table that has automated backup enabled, set both `retentionPeriod` and `frequency` to "0". When updating an existing table, change the `retentionPeriod` or `frequency` by setting the respective property to a non-zero value. The policy also accepts an optional `locations` list to specify backup storage locations; if `locations` is omitted, the policy defaults to all clusters in the instance. If the `automatedBackupPolicy` argument is not provided on update, the resource's automated backup policy will not be modified. Structure is documented below.
   late final pulumi.Output<TableAutomatedBackupPolicy> automatedBackupPolicy;
+
   /// Duration to retain change stream data for the table. Set to 0 to disable. Must be between 1 and 7 days.
   late final pulumi.Output<String> changeStreamRetention;
+
   /// A group of columns within a table which share a common configuration. This can be specified multiple times. Structure is documented below.
   late final pulumi.Output<List<TableColumnFamily>?> columnFamilies;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to "DELETE".
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -474,15 +478,20 @@ class Table extends pulumi.CustomResource {
   ///
   /// -----
   late final pulumi.Output<String> deletionPolicy;
+
   /// A field to make the table protected against data loss i.e. when set to PROTECTED, deleting the table, the column families in the table, and the instance containing the table would be prohibited. If not provided, deletion protection will be set to UNPROTECTED.
   late final pulumi.Output<String> deletionProtection;
+
   /// The name of the Bigtable instance.
   late final pulumi.Output<String> instanceName;
+
   /// The name of the table. Must be 1-50 characters and must only contain hyphens, underscores, periods, letters and numbers.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs. If it
   /// is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// Defines the row key schema of a table. To create or update a table with a row key schema, specify this argument.
   /// Note that in-place update is not supported, and any in-place modification to the schema will lead to failure.
   /// To update a schema, please clear it (by omitting the field), and update the resource again with a new schema.\n
@@ -490,6 +499,7 @@ class Table extends pulumi.CustomResource {
   /// The schema must be a valid JSON encoded string representing a Type's struct protobuf message. Note that for bytes sequence (like delimited_bytes.delimiter)
   /// the delimiter must be base64 encoded. For example, if you want to set a delimiter to a single byte character "#", it should be set to "Iw==", which is the base64 encoding of the byte sequence "#".
   late final pulumi.Output<String?> rowKeySchema;
+
   /// A list of predefined keys to split the table on.
   /// &gt; **Warning:** Modifying the `splitKeys` of an existing table will cause the provider
   /// to delete/recreate the entire `gcp.bigtable.Table` resource.
@@ -499,26 +509,39 @@ class Table extends pulumi.CustomResource {
   /// [name] The Pulumi resource name.
   /// [args] Arguments used to configure this [Table]. {@macro pulumi_bigtable_table_table_args_doc}
   /// [options] Resource options controlling this resource's behavior.
-  Table(
-    String name, {
-    TableArgs? args,
-    pulumi.CustomResourceOptions? options,
-  }) : super(
-          'gcp:bigtable/table:Table',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
-    automatedBackupPolicy = registerOutput<TableAutomatedBackupPolicy>('automatedBackupPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableAutomatedBackupPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+  Table(String name, {TableArgs? args, pulumi.CustomResourceOptions? options})
+    : super(
+        'gcp:bigtable/table:Table',
+        name,
+        pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+        pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+      ) {
+    automatedBackupPolicy = registerOutput<TableAutomatedBackupPolicy>(
+      'automatedBackupPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableAutomatedBackupPolicy.fromMap),
+    );
     changeStreamRetention = registerOutput<String>('changeStreamRetention');
-    columnFamilies = registerOutput<List<TableColumnFamily>?>('columnFamilies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableColumnFamily>(guardedValue, (value) => TableColumnFamily.fromMap((value as Map).cast<String, dynamic>())); });
+    columnFamilies = registerOutput<List<TableColumnFamily>?>(
+      'columnFamilies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TableColumnFamily.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<String>('deletionProtection');
     instanceName = registerOutput<String>('instanceName');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     rowKeySchema = registerOutput<String?>('rowKeySchema');
-    splitKeys = registerOutput<List<String>?>('splitKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    splitKeys = registerOutput<List<String>?>(
+      'splitKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [Table] resource's state with the given [name] and [id].
@@ -540,21 +563,37 @@ class Table extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:bigtable/table:Table',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    automatedBackupPolicy = registerOutput<TableAutomatedBackupPolicy>('automatedBackupPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableAutomatedBackupPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+         'gcp:bigtable/table:Table',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    automatedBackupPolicy = registerOutput<TableAutomatedBackupPolicy>(
+      'automatedBackupPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableAutomatedBackupPolicy.fromMap),
+    );
     changeStreamRetention = registerOutput<String>('changeStreamRetention');
-    columnFamilies = registerOutput<List<TableColumnFamily>?>('columnFamilies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableColumnFamily>(guardedValue, (value) => TableColumnFamily.fromMap((value as Map).cast<String, dynamic>())); });
+    columnFamilies = registerOutput<List<TableColumnFamily>?>(
+      'columnFamilies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TableColumnFamily.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<String>('deletionProtection');
     instanceName = registerOutput<String>('instanceName');
     this.name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     rowKeySchema = registerOutput<String?>('rowKeySchema');
-    splitKeys = registerOutput<List<String>?>('splitKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    splitKeys = registerOutput<List<String>?>(
+      'splitKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [Table] resource.
@@ -566,15 +605,31 @@ class Table extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    automatedBackupPolicy = registerOutput<TableAutomatedBackupPolicy>('automatedBackupPolicy', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return TableAutomatedBackupPolicy.fromMap((guardedValue as Map).cast<String, dynamic>()); });
+    automatedBackupPolicy = registerOutput<TableAutomatedBackupPolicy>(
+      'automatedBackupPolicy',
+      decoder: (raw) =>
+          pulumi.decodeNullableObject(raw, TableAutomatedBackupPolicy.fromMap),
+    );
     changeStreamRetention = registerOutput<String>('changeStreamRetention');
-    columnFamilies = registerOutput<List<TableColumnFamily>?>('columnFamilies', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<TableColumnFamily>(guardedValue, (value) => TableColumnFamily.fromMap((value as Map).cast<String, dynamic>())); });
+    columnFamilies = registerOutput<List<TableColumnFamily>?>(
+      'columnFamilies',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, TableColumnFamily.fromMap),
+      ),
+    );
     deletionPolicy = registerOutput<String>('deletionPolicy');
     deletionProtection = registerOutput<String>('deletionProtection');
     instanceName = registerOutput<String>('instanceName');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     rowKeySchema = registerOutput<String?>('rowKeySchema');
-    splitKeys = registerOutput<List<String>?>('splitKeys', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); });
+    splitKeys = registerOutput<List<String>?>(
+      'splitKeys',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+    );
   }
 }

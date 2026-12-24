@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'sub_account_args.dart';
 import 'sub_account_state.dart';
 
@@ -132,6 +133,7 @@ import 'sub_account_state.dart';
 class SubAccount extends pulumi.CustomResource {
   /// The billing account id.
   late final pulumi.Output<String> billingAccountId;
+
   /// If set to "RENAME_ON_DESTROY" the billing account displayName
   /// will be changed to "Destroyed" along with a timestamp.  If set to "" this will not occur.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
@@ -142,13 +144,17 @@ class SubAccount extends pulumi.CustomResource {
   ///
   /// Possible values: RENAME_ON_DESTROY, PREVENT, ABANDON, DELETE.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The display name of the billing account.
   late final pulumi.Output<String> displayName;
+
   /// The name of the master billing account that the subaccount
   /// will be created under in the form `{billing_account_id}` or `billingAccounts/{billing_account_id}`.
   late final pulumi.Output<String> masterBillingAccount;
+
   /// The resource name of the billing account in the form `billingAccounts/{billing_account_id}`.
   late final pulumi.Output<String> name;
+
   /// `true` if the billing account is open, `false` if the billing account is closed.
   late final pulumi.Output<bool> open;
 
@@ -161,11 +167,11 @@ class SubAccount extends pulumi.CustomResource {
     SubAccountArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:billing/subAccount:SubAccount',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:billing/subAccount:SubAccount',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     billingAccountId = registerOutput<String>('billingAccountId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
@@ -193,11 +199,11 @@ class SubAccount extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:billing/subAccount:SubAccount',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:billing/subAccount:SubAccount',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     billingAccountId = registerOutput<String>('billingAccountId');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
@@ -219,7 +225,7 @@ class SubAccount extends pulumi.CustomResource {
     deletionPolicy = registerOutput<String>('deletionPolicy');
     displayName = registerOutput<String>('displayName');
     masterBillingAccount = registerOutput<String>('masterBillingAccount');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     open = registerOutput<bool>('open');
   }
 }

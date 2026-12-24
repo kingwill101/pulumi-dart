@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getMySQLServer.
 /// {@endtemplate}
 /// {@macro pulumi_mysqldiscovery_get_my_sqlserver_args_doc}
-class GetMySQLServerArgs {
+class const GetMySQLServerArgs({
   /// The name of the resource group. The name is case insensitive.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of Server
-  final pulumi.Input<String> serverName;
+  required final pulumi.Input<String> serverName,
+
   /// The name of Site
-  final pulumi.Input<String> siteName;
-
-  /// Creates a new [GetMySQLServerArgs].
-  /// [resourceGroupName] The name of the resource group. The name is case insensitive.
-  /// [serverName] The name of Server
-  /// [siteName] The name of Site
-  const GetMySQLServerArgs({
-    required this.resourceGroupName,
-    required this.serverName,
-    required this.siteName,
-  });
-
+  required final pulumi.Input<String> siteName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -32,11 +24,14 @@ class GetMySQLServerArgs {
     };
   }
 
-  factory GetMySQLServerArgs.fromMap(Map<String, dynamic> map) {
-    return GetMySQLServerArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      serverName: pulumi.Input.fromValue(map['serverName'] as String),
-      siteName: pulumi.Input.fromValue(map['siteName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      serverName: pulumi.decodeInput(map['serverName'], pulumi.decodeString),
+      siteName: pulumi.decodeInput(map['siteName'], pulumi.decodeString),
     );
   }
 }

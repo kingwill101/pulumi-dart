@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_certificate_args.dart';
 import 'get_certificate_result.dart';
 import 'get_endpoint_args.dart';
@@ -134,11 +135,13 @@ pulumi.Output<GetCertificateResult> getCertificateOutput(
   GetCertificateArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:dms/getCertificate:getCertificate',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetCertificateResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:dms/getCertificate:getCertificate',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetCertificateResult.fromMap);
 }
 
 /// Data source for managing an AWS DMS (Database Migration) Endpoint.
@@ -265,11 +268,13 @@ pulumi.Output<GetEndpointResult> getEndpointOutput(
   GetEndpointArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:dms/getEndpoint:getEndpoint',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetEndpointResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:dms/getEndpoint:getEndpoint',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetEndpointResult.fromMap);
 }
 
 /// Data source for managing an AWS DMS (Database Migration) Replication Instance.
@@ -394,11 +399,13 @@ pulumi.Output<GetReplicationInstanceResult> getReplicationInstanceOutput(
   GetReplicationInstanceArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:dms/getReplicationInstance:getReplicationInstance',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationInstanceResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:dms/getReplicationInstance:getReplicationInstance',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationInstanceResult.fromMap);
 }
 
 /// Data source for managing an AWS DMS (Database Migration) Replication Subnet Group.
@@ -525,11 +532,13 @@ pulumi.Output<GetReplicationSubnetGroupResult> getReplicationSubnetGroupOutput(
   GetReplicationSubnetGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:dms/getReplicationSubnetGroup:getReplicationSubnetGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationSubnetGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:dms/getReplicationSubnetGroup:getReplicationSubnetGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationSubnetGroupResult.fromMap);
 }
 
 /// Data source for managing an AWS DMS (Database Migration) Replication Task.
@@ -656,9 +665,11 @@ pulumi.Output<GetReplicationTaskResult> getReplicationTaskOutput(
   GetReplicationTaskArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'aws:dms/getReplicationTask:getReplicationTask',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetReplicationTaskResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'aws:dms/getReplicationTask:getReplicationTask',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetReplicationTaskResult.fromMap);
 }

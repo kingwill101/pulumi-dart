@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getOrchestratedVirtualMachineScaleSet.
 /// {@endtemplate}
 /// {@macro pulumi_compute_get_orchestrated_virtual_machine_scale_set_get_orchestrated_virtual_machine_scale_set_args_doc}
-class GetOrchestratedVirtualMachineScaleSetArgs {
+class const GetOrchestratedVirtualMachineScaleSetArgs({
   /// The name of this Orchestrated Virtual Machine Scale Set.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The name of the Resource Group where the Orchestrated Virtual Machine Scale Set exists.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetOrchestratedVirtualMachineScaleSetArgs].
-  /// [name] The name of this Orchestrated Virtual Machine Scale Set.
-  /// [resourceGroupName] The name of the Resource Group where the Orchestrated Virtual Machine Scale Set exists.
-  const GetOrchestratedVirtualMachineScaleSetArgs({
-    required this.name,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'name': name,
@@ -27,10 +20,13 @@ class GetOrchestratedVirtualMachineScaleSetArgs {
     };
   }
 
-  factory GetOrchestratedVirtualMachineScaleSetArgs.fromMap(Map<String, dynamic> map) {
-    return GetOrchestratedVirtualMachineScaleSetArgs(
-      name: pulumi.Input.fromValue(map['name'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

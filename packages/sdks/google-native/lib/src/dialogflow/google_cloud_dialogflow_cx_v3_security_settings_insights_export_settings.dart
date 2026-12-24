@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Settings for exporting conversations to [Insights](https://cloud.google.com/contact-center/insights/docs).
-class GoogleCloudDialogflowCxV3SecuritySettingsInsightsExportSettings {
+class const GoogleCloudDialogflowCxV3SecuritySettingsInsightsExportSettings({
   /// If enabled, we will automatically exports conversations to Insights and Insights runs its analyzers.
-  final pulumi.Input<bool?>? enableInsightsExport;
-
-  /// Creates a new [GoogleCloudDialogflowCxV3SecuritySettingsInsightsExportSettings].
-  /// [enableInsightsExport] If enabled, we will automatically exports conversations to Insights and Insights runs its analyzers.
-  const GoogleCloudDialogflowCxV3SecuritySettingsInsightsExportSettings({
-    this.enableInsightsExport,
-  });
-
+  final pulumi.Input<bool?>? enableInsightsExport,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'enableInsightsExport': ?enableInsightsExport,
-    };
+    return <String, dynamic>{'enableInsightsExport': ?enableInsightsExport};
   }
 
-  factory GoogleCloudDialogflowCxV3SecuritySettingsInsightsExportSettings.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowCxV3SecuritySettingsInsightsExportSettings(
-      enableInsightsExport: (() { final guardedValue = map['enableInsightsExport']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      enableInsightsExport: pulumi.decodeOptionalInput(
+        map['enableInsightsExport'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

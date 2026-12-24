@@ -6,29 +6,21 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getInterconnect.
 /// {@endtemplate}
 /// {@macro pulumi_compute_alpha_get_interconnect_args_doc}
-class GetInterconnectArgs {
-  final pulumi.Input<String> interconnect;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetInterconnectArgs].
-  /// [interconnect] Required.
-  /// [project] Optional.
-  const GetInterconnectArgs({
-    required this.interconnect,
-    this.project,
-  });
-
+class const GetInterconnectArgs({
+  required final pulumi.Input<String> interconnect,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'interconnect': interconnect,
-      'project': ?project,
-    };
+    return <String, dynamic>{'interconnect': interconnect, 'project': ?project};
   }
 
-  factory GetInterconnectArgs.fromMap(Map<String, dynamic> map) {
-    return GetInterconnectArgs(
-      interconnect: pulumi.Input.fromValue(map['interconnect'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      interconnect: pulumi.decodeInput(
+        map['interconnect'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

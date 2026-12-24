@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class LogDeliveryDestinationDeliveryDestinationConfiguration {
+class const LogDeliveryDestinationDeliveryDestinationConfiguration({
   /// The ARN of the AWS destination that this delivery destination represents. Required when `deliveryDestinationConfiguration` is specified.
-  final pulumi.Input<String?>? destinationResourceArn;
-
-  /// Creates a new [LogDeliveryDestinationDeliveryDestinationConfiguration].
-  /// [destinationResourceArn] The ARN of the AWS destination that this delivery destination represents. Required when `deliveryDestinationConfiguration` is specified.
-  const LogDeliveryDestinationDeliveryDestinationConfiguration({
-    this.destinationResourceArn,
-  });
-
+  final pulumi.Input<String?>? destinationResourceArn,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'destinationResourceArn': ?destinationResourceArn,
-    };
+    return <String, dynamic>{'destinationResourceArn': ?destinationResourceArn};
   }
 
-  factory LogDeliveryDestinationDeliveryDestinationConfiguration.fromMap(Map<String, dynamic> map) {
-    return LogDeliveryDestinationDeliveryDestinationConfiguration(
-      destinationResourceArn: (() { final guardedValue = map['destinationResourceArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      destinationResourceArn: pulumi.decodeOptionalInput(
+        map['destinationResourceArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

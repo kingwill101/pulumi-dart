@@ -2,25 +2,20 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class DeliveryPipelineSerialPipelineStageStrategyCanaryCustomCanaryDeploymentPhaseConfigPredeploy {
+class const DeliveryPipelineSerialPipelineStageStrategyCanaryCustomCanaryDeploymentPhaseConfigPredeploy({
   /// Optional. A sequence of skaffold custom actions to invoke during execution of the predeploy job.
-  final pulumi.Input<List<String>?>? actions;
-
-  /// Creates a new [DeliveryPipelineSerialPipelineStageStrategyCanaryCustomCanaryDeploymentPhaseConfigPredeploy].
-  /// [actions] Optional. A sequence of skaffold custom actions to invoke during execution of the predeploy job.
-  const DeliveryPipelineSerialPipelineStageStrategyCanaryCustomCanaryDeploymentPhaseConfigPredeploy({
-    this.actions,
-  });
-
+  final pulumi.Input<List<String>?>? actions,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'actions': ?actions,
-    };
+    return <String, dynamic>{'actions': ?actions};
   }
 
-  factory DeliveryPipelineSerialPipelineStageStrategyCanaryCustomCanaryDeploymentPhaseConfigPredeploy.fromMap(Map<String, dynamic> map) {
-    return DeliveryPipelineSerialPipelineStageStrategyCanaryCustomCanaryDeploymentPhaseConfigPredeploy(
-      actions: (() { final guardedValue = map['actions']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      actions: pulumi.decodeOptionalInput(
+        map['actions'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

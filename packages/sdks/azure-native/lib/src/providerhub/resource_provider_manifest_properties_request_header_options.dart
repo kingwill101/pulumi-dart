@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The request header options.
-class ResourceProviderManifestPropertiesRequestHeaderOptions {
+class const ResourceProviderManifestPropertiesRequestHeaderOptions({
   /// The opt in headers.
-  final pulumi.Input<dynamic>? optInHeaders;
+  final pulumi.Input<dynamic>? optInHeaders,
+
   /// The opt out headers.
-  final pulumi.Input<dynamic>? optOutHeaders;
-
-  /// Creates a new [ResourceProviderManifestPropertiesRequestHeaderOptions].
-  /// [optInHeaders] The opt in headers.
-  /// [optOutHeaders] The opt out headers.
-  const ResourceProviderManifestPropertiesRequestHeaderOptions({
-    this.optInHeaders,
-    this.optOutHeaders,
-  });
-
+  final pulumi.Input<dynamic>? optOutHeaders,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'optInHeaders': ?optInHeaders,
@@ -24,10 +17,16 @@ class ResourceProviderManifestPropertiesRequestHeaderOptions {
     };
   }
 
-  factory ResourceProviderManifestPropertiesRequestHeaderOptions.fromMap(Map<String, dynamic> map) {
-    return ResourceProviderManifestPropertiesRequestHeaderOptions(
-      optInHeaders: (() { final guardedValue = map['optInHeaders']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
-      optOutHeaders: (() { final guardedValue = map['optOutHeaders']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      optInHeaders: pulumi.decodeOptionalInput(
+        map['optInHeaders'],
+        (value) => value,
+      ),
+      optOutHeaders: pulumi.decodeOptionalInput(
+        map['optOutHeaders'],
+        (value) => value,
+      ),
     );
   }
 }

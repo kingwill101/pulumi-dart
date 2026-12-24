@@ -6,26 +6,18 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// The set of arguments for KeyAlias.
 /// {@endtemplate}
 /// {@macro pulumi_paymentcryptography_key_alias_key_alias_args_doc}
-class KeyAliasArgs {
+class const KeyAliasArgs({
   /// Name of the Key Alias.
   ///
   /// The following arguments are optional:
-  final pulumi.Input<String> aliasName;
+  required final pulumi.Input<String> aliasName,
+
   /// ARN of the key.
-  final pulumi.Input<String?>? keyArn;
+  final pulumi.Input<String?>? keyArn,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
-
-  /// Creates a new [KeyAliasArgs].
-  /// [aliasName] Name of the Key Alias.
-  /// [keyArn] ARN of the key.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  const KeyAliasArgs({
-    required this.aliasName,
-    this.keyArn,
-    this.region,
-  });
-
+  final pulumi.Input<String?>? region,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'aliasName': aliasName,
@@ -34,11 +26,11 @@ class KeyAliasArgs {
     };
   }
 
-  factory KeyAliasArgs.fromMap(Map<String, dynamic> map) {
-    return KeyAliasArgs(
-      aliasName: pulumi.Input.fromValue(map['aliasName'] as String),
-      keyArn: (() { final guardedValue = map['keyArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      aliasName: pulumi.decodeInput(map['aliasName'], pulumi.decodeString),
+      keyArn: pulumi.decodeOptionalInput(map['keyArn'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
     );
   }
 }

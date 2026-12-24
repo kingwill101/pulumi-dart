@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// The user owned AML account for Cognitive Services account.
-class UserOwnedAmlWorkspace {
+class const UserOwnedAmlWorkspace({
   /// Identity Client id of a AML account resource.
-  final pulumi.Input<String?>? identityClientId;
+  final pulumi.Input<String?>? identityClientId,
+
   /// Full resource id of a AML account resource.
-  final pulumi.Input<String?>? resourceId;
-
-  /// Creates a new [UserOwnedAmlWorkspace].
-  /// [identityClientId] Identity Client id of a AML account resource.
-  /// [resourceId] Full resource id of a AML account resource.
-  const UserOwnedAmlWorkspace({
-    this.identityClientId,
-    this.resourceId,
-  });
-
+  final pulumi.Input<String?>? resourceId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'identityClientId': ?identityClientId,
@@ -24,10 +17,16 @@ class UserOwnedAmlWorkspace {
     };
   }
 
-  factory UserOwnedAmlWorkspace.fromMap(Map<String, dynamic> map) {
-    return UserOwnedAmlWorkspace(
-      identityClientId: (() { final guardedValue = map['identityClientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      resourceId: (() { final guardedValue = map['resourceId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      identityClientId: pulumi.decodeOptionalInput(
+        map['identityClientId'],
+        pulumi.decodeString,
+      ),
+      resourceId: pulumi.decodeOptionalInput(
+        map['resourceId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

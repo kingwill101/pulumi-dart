@@ -1,26 +1,22 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
+import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Result data returned by getServices.
-class GetServicesResult {
+class const GetServicesResult({
   /// List of AWS service identifiers available in UXC.
-  final List<String>? services;
-
-  /// Creates a new [GetServicesResult].
-  /// [services] List of AWS service identifiers available in UXC.
-  const GetServicesResult({
-    this.services,
-  });
-
+  final List<String>? services,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'services': ?services,
-    };
+    return <String, dynamic>{'services': ?services};
   }
 
-  factory GetServicesResult.fromMap(Map<String, dynamic> map) {
-    return GetServicesResult(
-      services: (() { final guardedValue = map['services']; if (guardedValue == null) return null; return (guardedValue as List).cast<String>(); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      services: pulumi.decodeOptional(
+        map['services'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
     );
   }
 }

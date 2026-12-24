@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getIotHubResource.
 /// {@endtemplate}
 /// {@macro pulumi_iothub_get_iot_hub_resource_args_doc}
-class GetIotHubResourceArgs {
+class const GetIotHubResourceArgs({
   /// The name of the resource group that contains the IoT hub.
-  final pulumi.Input<String> resourceGroupName;
+  required final pulumi.Input<String> resourceGroupName,
+
   /// The name of the IoT hub.
-  final pulumi.Input<String> resourceName;
-
-  /// Creates a new [GetIotHubResourceArgs].
-  /// [resourceGroupName] The name of the resource group that contains the IoT hub.
-  /// [resourceName] The name of the IoT hub.
-  const GetIotHubResourceArgs({
-    required this.resourceGroupName,
-    required this.resourceName,
-  });
-
+  required final pulumi.Input<String> resourceName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'resourceGroupName': resourceGroupName,
@@ -27,10 +20,16 @@ class GetIotHubResourceArgs {
     };
   }
 
-  factory GetIotHubResourceArgs.fromMap(Map<String, dynamic> map) {
-    return GetIotHubResourceArgs(
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
-      resourceName: pulumi.Input.fromValue(map['resourceName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
+      resourceName: pulumi.decodeInput(
+        map['resourceName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

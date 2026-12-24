@@ -3,20 +3,13 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Options of a Hive database.
-class HiveDatabaseOptions {
+class const HiveDatabaseOptions({
   /// Cloud Storage folder URI where the database data is stored, starting with "gs://".
-  final pulumi.Input<String?>? locationUri;
+  final pulumi.Input<String?>? locationUri,
+
   /// Stores user supplied Hive database parameters.
-  final pulumi.Input<Map<String, String>?>? parameters;
-
-  /// Creates a new [HiveDatabaseOptions].
-  /// [locationUri] Cloud Storage folder URI where the database data is stored, starting with "gs://".
-  /// [parameters] Stores user supplied Hive database parameters.
-  const HiveDatabaseOptions({
-    this.locationUri,
-    this.parameters,
-  });
-
+  final pulumi.Input<Map<String, String>?>? parameters,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'locationUri': ?locationUri,
@@ -24,10 +17,16 @@ class HiveDatabaseOptions {
     };
   }
 
-  factory HiveDatabaseOptions.fromMap(Map<String, dynamic> map) {
-    return HiveDatabaseOptions(
-      locationUri: (() { final guardedValue = map['locationUri']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      parameters: (() { final guardedValue = map['parameters']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      locationUri: pulumi.decodeOptionalInput(
+        map['locationUri'],
+        pulumi.decodeString,
+      ),
+      parameters: pulumi.decodeOptionalInput(
+        map['parameters'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

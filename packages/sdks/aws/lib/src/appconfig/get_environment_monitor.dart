@@ -2,20 +2,13 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetEnvironmentMonitor {
+class const GetEnvironmentMonitor({
   /// ARN of the Amazon CloudWatch alarm.
-  final pulumi.Input<String> alarmArn;
+  required final pulumi.Input<String> alarmArn,
+
   /// ARN of an IAM role for AWS AppConfig to monitor.
-  final pulumi.Input<String> alarmRoleArn;
-
-  /// Creates a new [GetEnvironmentMonitor].
-  /// [alarmArn] ARN of the Amazon CloudWatch alarm.
-  /// [alarmRoleArn] ARN of an IAM role for AWS AppConfig to monitor.
-  const GetEnvironmentMonitor({
-    required this.alarmArn,
-    required this.alarmRoleArn,
-  });
-
+  required final pulumi.Input<String> alarmRoleArn,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'alarmArn': alarmArn,
@@ -23,10 +16,13 @@ class GetEnvironmentMonitor {
     };
   }
 
-  factory GetEnvironmentMonitor.fromMap(Map<String, dynamic> map) {
-    return GetEnvironmentMonitor(
-      alarmArn: pulumi.Input.fromValue(map['alarmArn'] as String),
-      alarmRoleArn: pulumi.Input.fromValue(map['alarmRoleArn'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      alarmArn: pulumi.decodeInput(map['alarmArn'], pulumi.decodeString),
+      alarmRoleArn: pulumi.decodeInput(
+        map['alarmRoleArn'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

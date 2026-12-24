@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_args.dart';
 import 'get_result.dart';
 import 'get_volume_group_args.dart';
@@ -140,10 +141,7 @@ import 'get_volume_snapshot_result.dart';
 /// * `Microsoft.ElasticSan` - 2023-01-01
 /// [args] Arguments passed to this invoke. {@macro pulumi_elasticsan_get_get_args_doc}
 /// [options] Invoke options controlling this call.
-Future<GetResult> get(
-  GetArgs args, {
-  pulumi.InvokeOptions? options,
-}) async {
+Future<GetResult> get(GetArgs args, {pulumi.InvokeOptions? options}) async {
   final deployment = pulumi.Deployment.instance;
   final result = await deployment.invoke<Map<String, dynamic>>(
     'azure:elasticsan/get:get',
@@ -157,11 +155,13 @@ pulumi.Output<GetResult> getOutput(
   GetArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:elasticsan/get:get',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:elasticsan/get:get',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Elastic SAN Volume Group.
@@ -350,11 +350,13 @@ pulumi.Output<GetVolumeGroupResult> getVolumeGroupOutput(
   GetVolumeGroupArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:elasticsan/getVolumeGroup:getVolumeGroup',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeGroupResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:elasticsan/getVolumeGroup:getVolumeGroup',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeGroupResult.fromMap);
 }
 
 /// Use this data source to access information about an existing Elastic SAN Volume Snapshot.
@@ -578,9 +580,11 @@ pulumi.Output<GetVolumeSnapshotResult> getVolumeSnapshotOutput(
   GetVolumeSnapshotArgs args, {
   pulumi.InvokeOutputOptions? options,
 }) {
-  return pulumi.invokeOutput<Map<String, dynamic>>(
-    'azure:elasticsan/getVolumeSnapshot:getVolumeSnapshot',
-    pulumi.Input.mapToInputs(args.toMap()),
-    options: options,
-  ).apply(GetVolumeSnapshotResult.fromMap);
+  return pulumi
+      .invokeOutput<Map<String, dynamic>>(
+        'azure:elasticsan/getVolumeSnapshot:getVolumeSnapshot',
+        pulumi.Input.mapToInputs(args.toMap()),
+        options: options,
+      )
+      .apply(GetVolumeSnapshotResult.fromMap);
 }

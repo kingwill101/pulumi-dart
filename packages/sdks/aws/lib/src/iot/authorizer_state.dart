@@ -3,56 +3,40 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering Authorizer resources.
-class AuthorizerState {
+class const AuthorizerState({
   /// The ARN of the authorizer.
-  final pulumi.Input<String?>? arn;
+  final pulumi.Input<String?>? arn,
+
   /// The ARN of the authorizer's Lambda function.
-  final pulumi.Input<String?>? authorizerFunctionArn;
+  final pulumi.Input<String?>? authorizerFunctionArn,
+
   /// Specifies whether the HTTP caching is enabled or not. Default: `false`.
-  final pulumi.Input<bool?>? enableCachingForHttp;
+  final pulumi.Input<bool?>? enableCachingForHttp,
+
   /// The name of the authorizer.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  final pulumi.Input<String?>? region;
+  final pulumi.Input<String?>? region,
+
   /// Specifies whether AWS IoT validates the token signature in an authorization request. Default: `false`.
-  final pulumi.Input<bool?>? signingDisabled;
+  final pulumi.Input<bool?>? signingDisabled,
+
   /// The status of Authorizer request at creation. Valid values: `ACTIVE`, `INACTIVE`. Default: `ACTIVE`.
-  final pulumi.Input<String?>? status;
+  final pulumi.Input<String?>? status,
+
   /// Map of tags to assign to this resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  final pulumi.Input<Map<String, String>?>? tags;
+  final pulumi.Input<Map<String, String>?>? tags,
+
   /// A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  final pulumi.Input<Map<String, String>?>? tagsAll;
+  final pulumi.Input<Map<String, String>?>? tagsAll,
+
   /// The name of the token key used to extract the token from the HTTP headers. This value is required if signing is enabled in your authorizer.
-  final pulumi.Input<String?>? tokenKeyName;
+  final pulumi.Input<String?>? tokenKeyName,
+
   /// The public keys used to verify the digital signature returned by your custom authentication service. This value is required if signing is enabled in your authorizer.
-  final pulumi.Input<Map<String, String>?>? tokenSigningPublicKeys;
-
-  /// Creates a new [AuthorizerState].
-  /// [arn] The ARN of the authorizer.
-  /// [authorizerFunctionArn] The ARN of the authorizer's Lambda function.
-  /// [enableCachingForHttp] Specifies whether the HTTP caching is enabled or not. Default: `false`.
-  /// [name] The name of the authorizer.
-  /// [region] Region where this resource will be [managed](https://docs.aws.amazon.com/general/latest/gr/rande.html#regional-endpoints). Defaults to the Region set in the provider configuration.
-  /// [signingDisabled] Specifies whether AWS IoT validates the token signature in an authorization request. Default: `false`.
-  /// [status] The status of Authorizer request at creation. Valid values: `ACTIVE`, `INACTIVE`. Default: `ACTIVE`.
-  /// [tags] Map of tags to assign to this resource. If configured with a provider `defaultTags` configuration block present, tags with matching keys will overwrite those defined at the provider-level.
-  /// [tagsAll] A map of tags assigned to the resource, including those inherited from the provider `defaultTags` configuration block.
-  /// [tokenKeyName] The name of the token key used to extract the token from the HTTP headers. This value is required if signing is enabled in your authorizer.
-  /// [tokenSigningPublicKeys] The public keys used to verify the digital signature returned by your custom authentication service. This value is required if signing is enabled in your authorizer.
-  const AuthorizerState({
-    this.arn,
-    this.authorizerFunctionArn,
-    this.enableCachingForHttp,
-    this.name,
-    this.region,
-    this.signingDisabled,
-    this.status,
-    this.tags,
-    this.tagsAll,
-    this.tokenKeyName,
-    this.tokenSigningPublicKeys,
-  });
-
+  final pulumi.Input<Map<String, String>?>? tokenSigningPublicKeys,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'arn': ?arn,
@@ -69,19 +53,40 @@ class AuthorizerState {
     };
   }
 
-  factory AuthorizerState.fromMap(Map<String, dynamic> map) {
-    return AuthorizerState(
-      arn: (() { final guardedValue = map['arn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      authorizerFunctionArn: (() { final guardedValue = map['authorizerFunctionArn']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      enableCachingForHttp: (() { final guardedValue = map['enableCachingForHttp']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      region: (() { final guardedValue = map['region']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      signingDisabled: (() { final guardedValue = map['signingDisabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      status: (() { final guardedValue = map['status']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tags: (() { final guardedValue = map['tags']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tagsAll: (() { final guardedValue = map['tagsAll']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      tokenKeyName: (() { final guardedValue = map['tokenKeyName']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tokenSigningPublicKeys: (() { final guardedValue = map['tokenSigningPublicKeys']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      arn: pulumi.decodeOptionalInput(map['arn'], pulumi.decodeString),
+      authorizerFunctionArn: pulumi.decodeOptionalInput(
+        map['authorizerFunctionArn'],
+        pulumi.decodeString,
+      ),
+      enableCachingForHttp: pulumi.decodeOptionalInput(
+        map['enableCachingForHttp'],
+        pulumi.decodeBool,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      region: pulumi.decodeOptionalInput(map['region'], pulumi.decodeString),
+      signingDisabled: pulumi.decodeOptionalInput(
+        map['signingDisabled'],
+        pulumi.decodeBool,
+      ),
+      status: pulumi.decodeOptionalInput(map['status'], pulumi.decodeString),
+      tags: pulumi.decodeOptionalInput(
+        map['tags'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tagsAll: pulumi.decodeOptionalInput(
+        map['tagsAll'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      tokenKeyName: pulumi.decodeOptionalInput(
+        map['tokenKeyName'],
+        pulumi.decodeString,
+      ),
+      tokenSigningPublicKeys: pulumi.decodeOptionalInput(
+        map['tokenSigningPublicKeys'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
     );
   }
 }

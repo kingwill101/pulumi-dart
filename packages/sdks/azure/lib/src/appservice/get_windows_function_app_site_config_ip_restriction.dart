@@ -1,50 +1,51 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'get_windows_function_app_site_config_ip_restriction_header.dart';
 
-class GetWindowsFunctionAppSiteConfigIpRestriction {
+class const GetWindowsFunctionAppSiteConfigIpRestriction({
   /// The action to take.
-  final pulumi.Input<String> action;
+  required final pulumi.Input<String> action,
+
   /// The description of the ip restriction rule.
-  final pulumi.Input<String> description;
-  final pulumi.Input<List<GetWindowsFunctionAppSiteConfigIpRestrictionHeader>> headers;
+  required final pulumi.Input<String> description,
+  required final pulumi.Input<
+    List<GetWindowsFunctionAppSiteConfigIpRestrictionHeader>
+  >
+  headers,
+
   /// The CIDR notation of the IP or IP Range to match.
-  final pulumi.Input<String> ipAddress;
+  required final pulumi.Input<String> ipAddress,
+
   /// The name of this Windows Function App.
-  final pulumi.Input<String> name;
+  required final pulumi.Input<String> name,
+
   /// The priority value of this `ipRestriction`.
-  final pulumi.Input<int> priority;
+  required final pulumi.Input<int> priority,
+
   /// The Service Tag used for this IP Restriction.
-  final pulumi.Input<String> serviceTag;
+  required final pulumi.Input<String> serviceTag,
+
   /// The subnet id which the Windows Function App is vNet Integrated with.
-  final pulumi.Input<String> virtualNetworkSubnetId;
-
-  /// Creates a new [GetWindowsFunctionAppSiteConfigIpRestriction].
-  /// [action] The action to take.
-  /// [description] The description of the ip restriction rule.
-  /// [headers] Required.
-  /// [ipAddress] The CIDR notation of the IP or IP Range to match.
-  /// [name] The name of this Windows Function App.
-  /// [priority] The priority value of this `ipRestriction`.
-  /// [serviceTag] The Service Tag used for this IP Restriction.
-  /// [virtualNetworkSubnetId] The subnet id which the Windows Function App is vNet Integrated with.
-  const GetWindowsFunctionAppSiteConfigIpRestriction({
-    required this.action,
-    required this.description,
-    required this.headers,
-    required this.ipAddress,
-    required this.name,
-    required this.priority,
-    required this.serviceTag,
-    required this.virtualNetworkSubnetId,
-  });
-
+  required final pulumi.Input<String> virtualNetworkSubnetId,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'action': action,
       'description': description,
-      'headers': pulumi.Input.mapInputValue<List<GetWindowsFunctionAppSiteConfigIpRestrictionHeader>, List<Map<String, dynamic>>>(headers, (value) => pulumi.Input.encodeList<GetWindowsFunctionAppSiteConfigIpRestrictionHeader, Map<String, dynamic>>(value, (value) => value.toMap())),
+      'headers':
+          pulumi.Input.mapInputValue<
+            List<GetWindowsFunctionAppSiteConfigIpRestrictionHeader>,
+            List<Map<String, dynamic>>
+          >(
+            headers,
+            (value) =>
+                pulumi.Input.encodeList<
+                  GetWindowsFunctionAppSiteConfigIpRestrictionHeader,
+                  Map<String, dynamic>
+                >(value, (value) => value.toMap()),
+          ),
       'ipAddress': ipAddress,
       'name': name,
       'priority': priority,
@@ -53,16 +54,25 @@ class GetWindowsFunctionAppSiteConfigIpRestriction {
     };
   }
 
-  factory GetWindowsFunctionAppSiteConfigIpRestriction.fromMap(Map<String, dynamic> map) {
-    return GetWindowsFunctionAppSiteConfigIpRestriction(
-      action: pulumi.Input.fromValue(map['action'] as String),
-      description: pulumi.Input.fromValue(map['description'] as String),
-      headers: pulumi.Input.fromValue(pulumi.Input.decodeList<GetWindowsFunctionAppSiteConfigIpRestrictionHeader>(map['headers']!, (value) => GetWindowsFunctionAppSiteConfigIpRestrictionHeader.fromMap((value as Map).cast<String, dynamic>()))),
-      ipAddress: pulumi.Input.fromValue(map['ipAddress'] as String),
-      name: pulumi.Input.fromValue(map['name'] as String),
-      priority: pulumi.Input.fromValue(((value) { final number = value as num; final integer = number.toInt(); if (number != integer) { throw FormatException('Expected an integer, got $number.'); } return integer; })(map['priority'])),
-      serviceTag: pulumi.Input.fromValue(map['serviceTag'] as String),
-      virtualNetworkSubnetId: pulumi.Input.fromValue(map['virtualNetworkSubnetId'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      action: pulumi.decodeInput(map['action'], pulumi.decodeString),
+      description: pulumi.decodeInput(map['description'], pulumi.decodeString),
+      headers: pulumi.decodeInput(
+        map['headers'],
+        (value) => pulumi.decodeObjectList(
+          value,
+          GetWindowsFunctionAppSiteConfigIpRestrictionHeader.fromMap,
+        ),
+      ),
+      ipAddress: pulumi.decodeInput(map['ipAddress'], pulumi.decodeString),
+      name: pulumi.decodeInput(map['name'], pulumi.decodeString),
+      priority: pulumi.decodeInput(map['priority'], pulumi.decodeInt),
+      serviceTag: pulumi.decodeInput(map['serviceTag'], pulumi.decodeString),
+      virtualNetworkSubnetId: pulumi.decodeInput(
+        map['virtualNetworkSubnetId'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

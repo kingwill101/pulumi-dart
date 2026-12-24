@@ -2,7 +2,7 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetRegionSecurityPolicyRulePreconfiguredWafConfigExclusionRequestHeader {
+class const GetRegionSecurityPolicyRulePreconfiguredWafConfigExclusionRequestHeader({
   /// You can specify an exact match or a partial match by using a field operator and a field value.
   /// Available options:
   /// EQUALS: The operator matches if the field value equals the specified value.
@@ -10,30 +10,20 @@ class GetRegionSecurityPolicyRulePreconfiguredWafConfigExclusionRequestHeader {
   /// ENDS_WITH: The operator matches if the field value ends with the specified value.
   /// CONTAINS: The operator matches if the field value contains the specified value.
   /// EQUALS_ANY: The operator matches if the field value is any value. Possible values: ["CONTAINS", "ENDS_WITH", "EQUALS", "EQUALS_ANY", "STARTS_WITH"]
-  final pulumi.Input<String> operator;
+  required final pulumi.Input<String> operator,
+
   /// A request field matching the specified value will be excluded from inspection during preconfigured WAF evaluation.
   /// The field value must be given if the field operator is not EQUALS_ANY, and cannot be given if the field operator is EQUALS_ANY.
-  final pulumi.Input<String> value;
-
-  /// Creates a new [GetRegionSecurityPolicyRulePreconfiguredWafConfigExclusionRequestHeader].
-  /// [operator] You can specify an exact match or a partial match by using a field operator and a field value.
-  /// [value] A request field matching the specified value will be excluded from inspection during preconfigured WAF evaluation.
-  const GetRegionSecurityPolicyRulePreconfiguredWafConfigExclusionRequestHeader({
-    required this.operator,
-    required this.value,
-  });
-
+  required final pulumi.Input<String> value,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'operator': operator,
-      'value': value,
-    };
+    return <String, dynamic>{'operator': operator, 'value': value};
   }
 
-  factory GetRegionSecurityPolicyRulePreconfiguredWafConfigExclusionRequestHeader.fromMap(Map<String, dynamic> map) {
-    return GetRegionSecurityPolicyRulePreconfiguredWafConfigExclusionRequestHeader(
-      operator: pulumi.Input.fromValue(map['operator'] as String),
-      value: pulumi.Input.fromValue(map['value'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      operator: pulumi.decodeInput(map['operator'], pulumi.decodeString),
+      value: pulumi.decodeInput(map['value'], pulumi.decodeString),
     );
   }
 }

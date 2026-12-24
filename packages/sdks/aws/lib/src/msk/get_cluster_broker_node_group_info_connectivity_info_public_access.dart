@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GetClusterBrokerNodeGroupInfoConnectivityInfoPublicAccess {
+class const GetClusterBrokerNodeGroupInfoConnectivityInfoPublicAccess({
   /// Public access type.
-  final pulumi.Input<String> type;
-
-  /// Creates a new [GetClusterBrokerNodeGroupInfoConnectivityInfoPublicAccess].
-  /// [type] Public access type.
-  const GetClusterBrokerNodeGroupInfoConnectivityInfoPublicAccess({
-    required this.type,
-  });
-
+  required final pulumi.Input<String> type,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'type': type,
-    };
+    return <String, dynamic>{'type': type};
   }
 
-  factory GetClusterBrokerNodeGroupInfoConnectivityInfoPublicAccess.fromMap(Map<String, dynamic> map) {
-    return GetClusterBrokerNodeGroupInfoConnectivityInfoPublicAccess(
-      type: pulumi.Input.fromValue(map['type'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(type: pulumi.decodeInput(map['type'], pulumi.decodeString));
   }
 }

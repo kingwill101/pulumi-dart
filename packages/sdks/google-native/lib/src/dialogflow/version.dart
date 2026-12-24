@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'version_args.dart';
 
 /// Creates an agent version. The new version points to the agent instance in the "default" environment.
@@ -6,14 +7,18 @@ import 'version_args.dart';
 class Version extends pulumi.CustomResource {
   /// The creation time of this version. This field is read-only, i.e., it cannot be set by create and update methods.
   late final pulumi.Output<String> createTime;
+
   /// Optional. The developer-provided description of this version.
   late final pulumi.Output<String> description;
   late final pulumi.Output<String> location;
+
   /// The unique identifier of this agent version. Supported formats: - `projects//agent/versions/` - `projects//locations//agent/versions/`
   late final pulumi.Output<String> name;
   late final pulumi.Output<String> project;
+
   /// The status of this version. This field is read-only and cannot be set by create and update methods.
   late final pulumi.Output<String> status;
+
   /// The sequential number of this version. This field is read-only which means it cannot be set by create and update methods.
   late final pulumi.Output<int> versionNumber;
 
@@ -26,11 +31,14 @@ class Version extends pulumi.CustomResource {
     VersionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'google-native:dialogflow/v2:Version',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '0.32.0', replaceOnChanges: ['location', 'project']).merge(options),
-        ) {
+         'google-native:dialogflow/v2:Version',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(
+           version: '0.32.0',
+           replaceOnChanges: ['location', 'project'],
+         ).merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     description = registerOutput<String>('description');
     location = registerOutput<String>('location');
@@ -52,7 +60,7 @@ class Version extends pulumi.CustomResource {
     createTime = registerOutput<String>('createTime');
     description = registerOutput<String>('description');
     location = registerOutput<String>('location');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     status = registerOutput<String>('status');
     versionNumber = registerOutput<int>('versionNumber');

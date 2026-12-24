@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'cluster_token_auth_user_args.dart';
 import 'cluster_token_auth_user_state.dart';
 
@@ -220,6 +221,7 @@ import 'cluster_token_auth_user_state.dart';
 class ClusterTokenAuthUser extends pulumi.CustomResource {
   /// The name or resource ID of the Redis cluster.
   late final pulumi.Output<String> cluster;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -227,15 +229,20 @@ class ClusterTokenAuthUser extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// The full resource name of the Token Auth User.
   late final pulumi.Output<String> name;
+
   /// The ID of the project in which the resource belongs.
   /// If it is not provided, the provider project is used.
   late final pulumi.Output<String> project;
+
   /// The name of the region of the Redis cluster.
   late final pulumi.Output<String> region;
+
   /// The current state of the Token Auth User.
   late final pulumi.Output<String> state;
+
   /// The unique ID (username) of the Token Auth User.
   /// The `default` user cannot be managed with this resource.
   late final pulumi.Output<String> userId;
@@ -249,11 +256,11 @@ class ClusterTokenAuthUser extends pulumi.CustomResource {
     ClusterTokenAuthUserArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:redis/clusterTokenAuthUser:ClusterTokenAuthUser',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:redis/clusterTokenAuthUser:ClusterTokenAuthUser',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     cluster = registerOutput<String>('cluster');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
@@ -282,11 +289,11 @@ class ClusterTokenAuthUser extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:redis/clusterTokenAuthUser:ClusterTokenAuthUser',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:redis/clusterTokenAuthUser:ClusterTokenAuthUser',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     cluster = registerOutput<String>('cluster');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     this.name = registerOutput<String>('name');
@@ -307,7 +314,7 @@ class ClusterTokenAuthUser extends pulumi.CustomResource {
       ) {
     cluster = registerOutput<String>('cluster');
     deletionPolicy = registerOutput<String>('deletionPolicy');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     project = registerOutput<String>('project');
     region = registerOutput<String>('region');
     state = registerOutput<String>('state');

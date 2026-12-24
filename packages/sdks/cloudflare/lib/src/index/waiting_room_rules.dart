@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'waiting_room_rules_args.dart';
 import 'waiting_room_rules_rule.dart';
 import 'waiting_room_rules_state.dart';
@@ -178,6 +179,7 @@ import 'waiting_room_rules_state.dart';
 class WaitingRoomRules extends pulumi.CustomResource {
   late final pulumi.Output<List<WaitingRoomRulesRule>> rules;
   late final pulumi.Output<String> waitingRoomId;
+
   /// Identifier.
   late final pulumi.Output<String> zoneId;
 
@@ -190,12 +192,18 @@ class WaitingRoomRules extends pulumi.CustomResource {
     WaitingRoomRulesArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/waitingRoomRules:WaitingRoomRules',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
-        ) {
-    rules = registerOutput<List<WaitingRoomRulesRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WaitingRoomRulesRule>(guardedValue, (value) => WaitingRoomRulesRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/waitingRoomRules:WaitingRoomRules',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.25.0').merge(options),
+       ) {
+    rules = registerOutput<List<WaitingRoomRulesRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WaitingRoomRulesRule.fromMap),
+      ),
+    );
     waitingRoomId = registerOutput<String>('waitingRoomId');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -219,12 +227,18 @@ class WaitingRoomRules extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'cloudflare:index/waitingRoomRules:WaitingRoomRules',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    rules = registerOutput<List<WaitingRoomRulesRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WaitingRoomRulesRule>(guardedValue, (value) => WaitingRoomRulesRule.fromMap((value as Map).cast<String, dynamic>())); });
+         'cloudflare:index/waitingRoomRules:WaitingRoomRules',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    rules = registerOutput<List<WaitingRoomRulesRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WaitingRoomRulesRule.fromMap),
+      ),
+    );
     waitingRoomId = registerOutput<String>('waitingRoomId');
     zoneId = registerOutput<String>('zoneId');
   }
@@ -238,7 +252,13 @@ class WaitingRoomRules extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    rules = registerOutput<List<WaitingRoomRulesRule>>('rules', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return pulumi.Input.decodeList<WaitingRoomRulesRule>(guardedValue, (value) => WaitingRoomRulesRule.fromMap((value as Map).cast<String, dynamic>())); });
+    rules = registerOutput<List<WaitingRoomRulesRule>>(
+      'rules',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeObjectList(value, WaitingRoomRulesRule.fromMap),
+      ),
+    );
     waitingRoomId = registerOutput<String>('waitingRoomId');
     zoneId = registerOutput<String>('zoneId');
   }

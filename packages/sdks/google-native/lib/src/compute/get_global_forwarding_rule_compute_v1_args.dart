@@ -6,18 +6,10 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getGlobalForwardingRule.
 /// {@endtemplate}
 /// {@macro pulumi_compute_v1_get_global_forwarding_rule_compute_v1_args_doc}
-class GetGlobalForwardingRuleComputeV1Args {
-  final pulumi.Input<String> forwardingRule;
-  final pulumi.Input<String?>? project;
-
-  /// Creates a new [GetGlobalForwardingRuleComputeV1Args].
-  /// [forwardingRule] Required.
-  /// [project] Optional.
-  const GetGlobalForwardingRuleComputeV1Args({
-    required this.forwardingRule,
-    this.project,
-  });
-
+class const GetGlobalForwardingRuleComputeV1Args({
+  required final pulumi.Input<String> forwardingRule,
+  final pulumi.Input<String?>? project,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'forwardingRule': forwardingRule,
@@ -25,10 +17,13 @@ class GetGlobalForwardingRuleComputeV1Args {
     };
   }
 
-  factory GetGlobalForwardingRuleComputeV1Args.fromMap(Map<String, dynamic> map) {
-    return GetGlobalForwardingRuleComputeV1Args(
-      forwardingRule: pulumi.Input.fromValue(map['forwardingRule'] as String),
-      project: (() { final guardedValue = map['project']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      forwardingRule: pulumi.decodeInput(
+        map['forwardingRule'],
+        pulumi.decodeString,
+      ),
+      project: pulumi.decodeOptionalInput(map['project'], pulumi.decodeString),
     );
   }
 }

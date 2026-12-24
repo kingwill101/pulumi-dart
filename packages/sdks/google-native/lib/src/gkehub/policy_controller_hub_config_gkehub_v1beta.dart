@@ -1,84 +1,114 @@
 // ignore_for_file: unused_element, unnecessary_cast
 
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'policy_controller_hub_config_install_spec_gkehub_v1beta.dart';
 import 'policy_controller_monitoring_config_gkehub_v1beta.dart';
 import 'policy_controller_policy_content_spec_gkehub_v1beta.dart';
 
 /// Configuration for Policy Controller
-class PolicyControllerHubConfigGkehubV1beta {
+class const PolicyControllerHubConfigGkehubV1beta({
   /// Sets the interval for Policy Controller Audit Scans (in seconds). When set to 0, this disables audit functionality altogether.
-  final pulumi.Input<String?>? auditIntervalSeconds;
+  final pulumi.Input<String?>? auditIntervalSeconds,
+
   /// The maximum number of audit violations to be stored in a constraint. If not set, the internal default (currently 20) will be used.
-  final pulumi.Input<String?>? constraintViolationLimit;
+  final pulumi.Input<String?>? constraintViolationLimit,
+
   /// Map of deployment configs to deployments ("admission", "audit", "mutation').
-  final pulumi.Input<Map<String, String>?>? deploymentConfigs;
+  final pulumi.Input<Map<String, String>?>? deploymentConfigs,
+
   /// The set of namespaces that are excluded from Policy Controller checks. Namespaces do not need to currently exist on the cluster.
-  final pulumi.Input<List<String>?>? exemptableNamespaces;
+  final pulumi.Input<List<String>?>? exemptableNamespaces,
+
   /// The install_spec represents the intended state specified by the latest request that mutated install_spec in the feature spec, not the lifecycle state of the feature observed by the Hub feature controller that is reported in the feature state.
-  final pulumi.Input<PolicyControllerHubConfigInstallSpecGkehubV1beta?>? installSpec;
+  final pulumi.Input<PolicyControllerHubConfigInstallSpecGkehubV1beta?>?
+  installSpec,
+
   /// Logs all denies and dry run failures.
-  final pulumi.Input<bool?>? logDeniesEnabled;
+  final pulumi.Input<bool?>? logDeniesEnabled,
+
   /// Monitoring specifies the configuration of monitoring.
-  final pulumi.Input<PolicyControllerMonitoringConfigGkehubV1beta?>? monitoring;
+  final pulumi.Input<PolicyControllerMonitoringConfigGkehubV1beta?>? monitoring,
+
   /// Enables the ability to mutate resources using Policy Controller.
-  final pulumi.Input<bool?>? mutationEnabled;
+  final pulumi.Input<bool?>? mutationEnabled,
+
   /// Specifies the desired policy content on the cluster
-  final pulumi.Input<PolicyControllerPolicyContentSpecGkehubV1beta?>? policyContent;
+  final pulumi.Input<PolicyControllerPolicyContentSpecGkehubV1beta?>?
+  policyContent,
+
   /// Enables the ability to use Constraint Templates that reference to objects other than the object currently being evaluated.
-  final pulumi.Input<bool?>? referentialRulesEnabled;
-
-  /// Creates a new [PolicyControllerHubConfigGkehubV1beta].
-  /// [auditIntervalSeconds] Sets the interval for Policy Controller Audit Scans (in seconds). When set to 0, this disables audit functionality altogether.
-  /// [constraintViolationLimit] The maximum number of audit violations to be stored in a constraint. If not set, the internal default (currently 20) will be used.
-  /// [deploymentConfigs] Map of deployment configs to deployments ("admission", "audit", "mutation').
-  /// [exemptableNamespaces] The set of namespaces that are excluded from Policy Controller checks. Namespaces do not need to currently exist on the cluster.
-  /// [installSpec] The install_spec represents the intended state specified by the latest request that mutated install_spec in the feature spec, not the lifecycle state of the feature observed by the Hub feature controller that is reported in the feature state.
-  /// [logDeniesEnabled] Logs all denies and dry run failures.
-  /// [monitoring] Monitoring specifies the configuration of monitoring.
-  /// [mutationEnabled] Enables the ability to mutate resources using Policy Controller.
-  /// [policyContent] Specifies the desired policy content on the cluster
-  /// [referentialRulesEnabled] Enables the ability to use Constraint Templates that reference to objects other than the object currently being evaluated.
-  const PolicyControllerHubConfigGkehubV1beta({
-    this.auditIntervalSeconds,
-    this.constraintViolationLimit,
-    this.deploymentConfigs,
-    this.exemptableNamespaces,
-    this.installSpec,
-    this.logDeniesEnabled,
-    this.monitoring,
-    this.mutationEnabled,
-    this.policyContent,
-    this.referentialRulesEnabled,
-  });
-
+  final pulumi.Input<bool?>? referentialRulesEnabled,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'auditIntervalSeconds': ?auditIntervalSeconds,
       'constraintViolationLimit': ?constraintViolationLimit,
       'deploymentConfigs': ?deploymentConfigs,
       'exemptableNamespaces': ?exemptableNamespaces,
-      'installSpec': ?pulumi.Input.mapOptionalInputValue<PolicyControllerHubConfigInstallSpecGkehubV1beta, String>(installSpec, (value) => value.wireValue),
+      'installSpec':
+          ?pulumi.Input.mapOptionalInputValue<
+            PolicyControllerHubConfigInstallSpecGkehubV1beta,
+            String
+          >(installSpec, (value) => value.wireValue),
       'logDeniesEnabled': ?logDeniesEnabled,
-      'monitoring': ?pulumi.Input.mapOptionalInputValue<PolicyControllerMonitoringConfigGkehubV1beta, Map<String, dynamic>>(monitoring, (value) => value.toMap()),
+      'monitoring':
+          ?pulumi.Input.mapOptionalInputValue<
+            PolicyControllerMonitoringConfigGkehubV1beta,
+            Map<String, dynamic>
+          >(monitoring, (value) => value.toMap()),
       'mutationEnabled': ?mutationEnabled,
-      'policyContent': ?pulumi.Input.mapOptionalInputValue<PolicyControllerPolicyContentSpecGkehubV1beta, Map<String, dynamic>>(policyContent, (value) => value.toMap()),
+      'policyContent':
+          ?pulumi.Input.mapOptionalInputValue<
+            PolicyControllerPolicyContentSpecGkehubV1beta,
+            Map<String, dynamic>
+          >(policyContent, (value) => value.toMap()),
       'referentialRulesEnabled': ?referentialRulesEnabled,
     };
   }
 
-  factory PolicyControllerHubConfigGkehubV1beta.fromMap(Map<String, dynamic> map) {
-    return PolicyControllerHubConfigGkehubV1beta(
-      auditIntervalSeconds: (() { final guardedValue = map['auditIntervalSeconds']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      constraintViolationLimit: (() { final guardedValue = map['constraintViolationLimit']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deploymentConfigs: (() { final guardedValue = map['deploymentConfigs']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as Map).cast<String, String>()); })(),
-      exemptableNamespaces: (() { final guardedValue = map['exemptableNamespaces']; if (guardedValue == null) return null; return pulumi.Input.fromValue((guardedValue as List).cast<String>()); })(),
-      installSpec: (() { final guardedValue = map['installSpec']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PolicyControllerHubConfigInstallSpecGkehubV1beta.fromValue(guardedValue as String)); })(),
-      logDeniesEnabled: (() { final guardedValue = map['logDeniesEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      monitoring: (() { final guardedValue = map['monitoring']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PolicyControllerMonitoringConfigGkehubV1beta.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      mutationEnabled: (() { final guardedValue = map['mutationEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      policyContent: (() { final guardedValue = map['policyContent']; if (guardedValue == null) return null; return pulumi.Input.fromValue(PolicyControllerPolicyContentSpecGkehubV1beta.fromMap((guardedValue as Map).cast<String, dynamic>())); })(),
-      referentialRulesEnabled: (() { final guardedValue = map['referentialRulesEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      auditIntervalSeconds: pulumi.decodeOptionalInput(
+        map['auditIntervalSeconds'],
+        pulumi.decodeString,
+      ),
+      constraintViolationLimit: pulumi.decodeOptionalInput(
+        map['constraintViolationLimit'],
+        pulumi.decodeString,
+      ),
+      deploymentConfigs: pulumi.decodeOptionalInput(
+        map['deploymentConfigs'],
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+      exemptableNamespaces: pulumi.decodeOptionalInput(
+        map['exemptableNamespaces'],
+        (value) => pulumi.decodeList(value, pulumi.decodeString),
+      ),
+      installSpec: pulumi.decodeEnumOptionalInput(
+        map['installSpec'],
+        PolicyControllerHubConfigInstallSpecGkehubV1beta.fromValue,
+      ),
+      logDeniesEnabled: pulumi.decodeOptionalInput(
+        map['logDeniesEnabled'],
+        pulumi.decodeBool,
+      ),
+      monitoring: pulumi.decodeOptionalObjectInput(
+        map['monitoring'],
+        PolicyControllerMonitoringConfigGkehubV1beta.fromMap,
+      ),
+      mutationEnabled: pulumi.decodeOptionalInput(
+        map['mutationEnabled'],
+        pulumi.decodeBool,
+      ),
+      policyContent: pulumi.decodeOptionalObjectInput(
+        map['policyContent'],
+        PolicyControllerPolicyContentSpecGkehubV1beta.fromMap,
+      ),
+      referentialRulesEnabled: pulumi.decodeOptionalInput(
+        map['referentialRulesEnabled'],
+        pulumi.decodeBool,
+      ),
     );
   }
 }

@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'lication_load_balancer_subnet_association_args.dart';
 import 'lication_load_balancer_subnet_association_state.dart';
 
@@ -412,12 +413,15 @@ import 'lication_load_balancer_subnet_association_state.dart';
 class LicationLoadBalancerSubnetAssociation extends pulumi.CustomResource {
   /// The ID of the Application Gateway for Containers. Changing this forces a new resource to be created.
   late final pulumi.Output<String> applicationLoadBalancerId;
+
   /// The name which should be used for this Application Gateway for Containers Association. Changing this forces a new resource to be created.
   late final pulumi.Output<String> name;
+
   /// The ID of the subnet which the Application Gateway for Containers associated to.
   ///
   /// &gt; **Note:** The subnet to be used must have a delegation for  `Microsoft.ServiceNetworking/trafficControllers` as shown in the example above.
   late final pulumi.Output<String> subnetId;
+
   /// A mapping of tags which should be assigned to the Application Gateway for Containers Association.
   late final pulumi.Output<Map<String, String>?> tags;
 
@@ -430,15 +434,23 @@ class LicationLoadBalancerSubnetAssociation extends pulumi.CustomResource {
     LicationLoadBalancerSubnetAssociationArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appconfiguration/licationLoadBalancerSubnetAssociation:LicationLoadBalancerSubnetAssociation',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
-    applicationLoadBalancerId = registerOutput<String>('applicationLoadBalancerId');
+         'azure:appconfiguration/licationLoadBalancerSubnetAssociation:LicationLoadBalancerSubnetAssociation',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
+    applicationLoadBalancerId = registerOutput<String>(
+      'applicationLoadBalancerId',
+    );
     this.name = registerOutput<String>('name');
     subnetId = registerOutput<String>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Gets an existing [LicationLoadBalancerSubnetAssociation] resource's state with the given [name] and [id].
@@ -460,15 +472,23 @@ class LicationLoadBalancerSubnetAssociation extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appconfiguration/licationLoadBalancerSubnetAssociation:LicationLoadBalancerSubnetAssociation',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
-    applicationLoadBalancerId = registerOutput<String>('applicationLoadBalancerId');
+         'azure:appconfiguration/licationLoadBalancerSubnetAssociation:LicationLoadBalancerSubnetAssociation',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
+    applicationLoadBalancerId = registerOutput<String>(
+      'applicationLoadBalancerId',
+    );
     this.name = registerOutput<String>('name');
     subnetId = registerOutput<String>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 
   /// Creates a typed reference to an existing [LicationLoadBalancerSubnetAssociation] resource.
@@ -480,9 +500,17 @@ class LicationLoadBalancerSubnetAssociation extends pulumi.CustomResource {
         pulumi.CustomResourceOptions(urn: pulumi.input(urn)),
         isResourceReference: true,
       ) {
-    applicationLoadBalancerId = registerOutput<String>('applicationLoadBalancerId');
-    this.name = registerOutput<String>('name');
+    applicationLoadBalancerId = registerOutput<String>(
+      'applicationLoadBalancerId',
+    );
+    name = registerOutput<String>('name');
     subnetId = registerOutput<String>('subnetId');
-    tags = registerOutput<Map<String, String>?>('tags', decoder: (raw) { final guardedValue = raw; if (guardedValue == null) return null; return (guardedValue as Map).cast<String, String>(); });
+    tags = registerOutput<Map<String, String>?>(
+      'tags',
+      decoder: (raw) => pulumi.decodeOptional(
+        raw,
+        (value) => pulumi.decodeMap(value, pulumi.decodeString),
+      ),
+    );
   }
 }

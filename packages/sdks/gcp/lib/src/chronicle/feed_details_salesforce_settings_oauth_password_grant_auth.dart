@@ -2,32 +2,22 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class FeedDetailsSalesforceSettingsOauthPasswordGrantAuth {
+class const FeedDetailsSalesforceSettingsOauthPasswordGrantAuth({
   /// Client ID.
-  final pulumi.Input<String?>? clientId;
+  final pulumi.Input<String?>? clientId,
+
   /// Client secret.
-  final pulumi.Input<String?>? clientSecret;
+  final pulumi.Input<String?>? clientSecret,
+
   /// Password.
-  final pulumi.Input<String?>? password;
+  final pulumi.Input<String?>? password,
+
   /// Token endpoint to get the OAuth token from.
-  final pulumi.Input<String?>? tokenEndpoint;
+  final pulumi.Input<String?>? tokenEndpoint,
+
   /// Username.
-  final pulumi.Input<String?>? user;
-
-  /// Creates a new [FeedDetailsSalesforceSettingsOauthPasswordGrantAuth].
-  /// [clientId] Client ID.
-  /// [clientSecret] Client secret.
-  /// [password] Password.
-  /// [tokenEndpoint] Token endpoint to get the OAuth token from.
-  /// [user] Username.
-  const FeedDetailsSalesforceSettingsOauthPasswordGrantAuth({
-    this.clientId,
-    this.clientSecret,
-    this.password,
-    this.tokenEndpoint,
-    this.user,
-  });
-
+  final pulumi.Input<String?>? user,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'clientId': ?clientId,
@@ -38,13 +28,25 @@ class FeedDetailsSalesforceSettingsOauthPasswordGrantAuth {
     };
   }
 
-  factory FeedDetailsSalesforceSettingsOauthPasswordGrantAuth.fromMap(Map<String, dynamic> map) {
-    return FeedDetailsSalesforceSettingsOauthPasswordGrantAuth(
-      clientId: (() { final guardedValue = map['clientId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      clientSecret: (() { final guardedValue = map['clientSecret']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      password: (() { final guardedValue = map['password']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      tokenEndpoint: (() { final guardedValue = map['tokenEndpoint']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      user: (() { final guardedValue = map['user']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      clientId: pulumi.decodeOptionalInput(
+        map['clientId'],
+        pulumi.decodeString,
+      ),
+      clientSecret: pulumi.decodeOptionalInput(
+        map['clientSecret'],
+        pulumi.decodeString,
+      ),
+      password: pulumi.decodeOptionalInput(
+        map['password'],
+        pulumi.decodeString,
+      ),
+      tokenEndpoint: pulumi.decodeOptionalInput(
+        map['tokenEndpoint'],
+        pulumi.decodeString,
+      ),
+      user: pulumi.decodeOptionalInput(map['user'], pulumi.decodeString),
     );
   }
 }

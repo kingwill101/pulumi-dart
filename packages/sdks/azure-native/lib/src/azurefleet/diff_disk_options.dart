@@ -1,19 +1,12 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Specifies the ephemeral disk settings for operating system disk.
-enum DiffDiskOptions implements pulumi.PulumiEnum<String> {
+enum DiffDiskOptions(@override final String wireValue)
+    implements pulumi.PulumiEnum<String> {
   local("Local");
 
-  const DiffDiskOptions(this.wireValue);
-  @override
-  final String wireValue;
-
-  static DiffDiskOptions fromValue(String value) {
-    for (final item in DiffDiskOptions.values) {
-      if (item.wireValue == value) {
-        return item;
-      }
-    }
-    throw ArgumentError('Unknown DiffDiskOptions value: $value');
-  }
+  static DiffDiskOptions fromValue(String value) => switch (value) {
+    "Local" => .local,
+    _ => throw ArgumentError('Unknown DiffDiskOptions value: $value'),
+  };
 }

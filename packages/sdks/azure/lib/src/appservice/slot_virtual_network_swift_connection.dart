@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'slot_virtual_network_swift_connection_args.dart';
 import 'slot_virtual_network_swift_connection_state.dart';
 
@@ -555,8 +556,10 @@ import 'slot_virtual_network_swift_connection_state.dart';
 class SlotVirtualNetworkSwiftConnection extends pulumi.CustomResource {
   /// The ID of the App Service or Function App to associate to the VNet. Changing this forces a new resource to be created.
   late final pulumi.Output<String> appServiceId;
+
   /// The name of the App Service Slot or Function App Slot. Changing this forces a new resource to be created.
   late final pulumi.Output<String> slotName;
+
   /// The ID of the subnet the app service will be associated to (the subnet must have a `serviceDelegation` configured for `Microsoft.Web/serverFarms`).
   late final pulumi.Output<String> subnetId;
 
@@ -569,11 +572,11 @@ class SlotVirtualNetworkSwiftConnection extends pulumi.CustomResource {
     SlotVirtualNetworkSwiftConnectionArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/slotVirtualNetworkSwiftConnection:SlotVirtualNetworkSwiftConnection',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
-        ) {
+         'azure:appservice/slotVirtualNetworkSwiftConnection:SlotVirtualNetworkSwiftConnection',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '6.40.2').merge(options),
+       ) {
     appServiceId = registerOutput<String>('appServiceId');
     slotName = registerOutput<String>('slotName');
     subnetId = registerOutput<String>('subnetId');
@@ -598,11 +601,11 @@ class SlotVirtualNetworkSwiftConnection extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'azure:appservice/slotVirtualNetworkSwiftConnection:SlotVirtualNetworkSwiftConnection',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'azure:appservice/slotVirtualNetworkSwiftConnection:SlotVirtualNetworkSwiftConnection',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     appServiceId = registerOutput<String>('appServiceId');
     slotName = registerOutput<String>('slotName');
     subnetId = registerOutput<String>('subnetId');

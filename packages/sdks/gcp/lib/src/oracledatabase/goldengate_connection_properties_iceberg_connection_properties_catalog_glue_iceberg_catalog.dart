@@ -2,25 +2,15 @@
 
 import 'package:pulumi/pulumi.dart' as pulumi;
 
-class GoldengateConnectionPropertiesIcebergConnectionPropertiesCatalogGlueIcebergCatalog {
+class const GoldengateConnectionPropertiesIcebergConnectionPropertiesCatalogGlueIcebergCatalog({
   /// The catalog ID of Glue.
-  final pulumi.Input<String> glueId;
-
-  /// Creates a new [GoldengateConnectionPropertiesIcebergConnectionPropertiesCatalogGlueIcebergCatalog].
-  /// [glueId] The catalog ID of Glue.
-  const GoldengateConnectionPropertiesIcebergConnectionPropertiesCatalogGlueIcebergCatalog({
-    required this.glueId,
-  });
-
+  required final pulumi.Input<String> glueId,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'glueId': glueId,
-    };
+    return <String, dynamic>{'glueId': glueId};
   }
 
-  factory GoldengateConnectionPropertiesIcebergConnectionPropertiesCatalogGlueIcebergCatalog.fromMap(Map<String, dynamic> map) {
-    return GoldengateConnectionPropertiesIcebergConnectionPropertiesCatalogGlueIcebergCatalog(
-      glueId: pulumi.Input.fromValue(map['glueId'] as String),
-    );
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(glueId: pulumi.decodeInput(map['glueId'], pulumi.decodeString));
   }
 }

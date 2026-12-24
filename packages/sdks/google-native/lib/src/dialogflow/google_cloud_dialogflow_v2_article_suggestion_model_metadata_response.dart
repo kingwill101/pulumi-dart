@@ -3,25 +3,20 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Metadata for article suggestion models.
-class GoogleCloudDialogflowV2ArticleSuggestionModelMetadataResponse {
+class const GoogleCloudDialogflowV2ArticleSuggestionModelMetadataResponse({
   /// Optional. Type of the article suggestion model. If not provided, model_type is used.
-  final pulumi.Input<String> trainingModelType;
-
-  /// Creates a new [GoogleCloudDialogflowV2ArticleSuggestionModelMetadataResponse].
-  /// [trainingModelType] Optional. Type of the article suggestion model. If not provided, model_type is used.
-  const GoogleCloudDialogflowV2ArticleSuggestionModelMetadataResponse({
-    required this.trainingModelType,
-  });
-
+  required final pulumi.Input<String> trainingModelType,
+}) {
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
-      'trainingModelType': trainingModelType,
-    };
+    return <String, dynamic>{'trainingModelType': trainingModelType};
   }
 
-  factory GoogleCloudDialogflowV2ArticleSuggestionModelMetadataResponse.fromMap(Map<String, dynamic> map) {
-    return GoogleCloudDialogflowV2ArticleSuggestionModelMetadataResponse(
-      trainingModelType: pulumi.Input.fromValue(map['trainingModelType'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      trainingModelType: pulumi.decodeInput(
+        map['trainingModelType'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

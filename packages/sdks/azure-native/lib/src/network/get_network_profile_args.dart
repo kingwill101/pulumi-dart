@@ -6,24 +6,16 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getNetworkProfile.
 /// {@endtemplate}
 /// {@macro pulumi_network_get_network_profile_args_doc}
-class GetNetworkProfileArgs {
+class const GetNetworkProfileArgs({
   /// Expands referenced resources.
-  final pulumi.Input<String?>? expand;
+  final pulumi.Input<String?>? expand,
+
   /// The name of the public IP prefix.
-  final pulumi.Input<String> networkProfileName;
+  required final pulumi.Input<String> networkProfileName,
+
   /// The name of the resource group.
-  final pulumi.Input<String> resourceGroupName;
-
-  /// Creates a new [GetNetworkProfileArgs].
-  /// [expand] Expands referenced resources.
-  /// [networkProfileName] The name of the public IP prefix.
-  /// [resourceGroupName] The name of the resource group.
-  const GetNetworkProfileArgs({
-    this.expand,
-    required this.networkProfileName,
-    required this.resourceGroupName,
-  });
-
+  required final pulumi.Input<String> resourceGroupName,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'expand': ?expand,
@@ -32,11 +24,17 @@ class GetNetworkProfileArgs {
     };
   }
 
-  factory GetNetworkProfileArgs.fromMap(Map<String, dynamic> map) {
-    return GetNetworkProfileArgs(
-      expand: (() { final guardedValue = map['expand']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      networkProfileName: pulumi.Input.fromValue(map['networkProfileName'] as String),
-      resourceGroupName: pulumi.Input.fromValue(map['resourceGroupName'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      expand: pulumi.decodeOptionalInput(map['expand'], pulumi.decodeString),
+      networkProfileName: pulumi.decodeInput(
+        map['networkProfileName'],
+        pulumi.decodeString,
+      ),
+      resourceGroupName: pulumi.decodeInput(
+        map['resourceGroupName'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

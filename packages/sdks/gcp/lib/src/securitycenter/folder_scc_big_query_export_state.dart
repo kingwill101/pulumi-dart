@@ -3,28 +3,34 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
 
 /// Input properties used for looking up and filtering FolderSccBigQueryExport resources.
-class FolderSccBigQueryExportState {
+class const FolderSccBigQueryExportState({
   /// This must be unique within the organization.
-  final pulumi.Input<String?>? bigQueryExportId;
+  final pulumi.Input<String?>? bigQueryExportId,
+
   /// The time at which the BigQuery export was created.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits.
   /// Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
-  final pulumi.Input<String?>? createTime;
+  final pulumi.Input<String?>? createTime,
+
   /// The dataset to write findings' updates to.
   /// Its format is "projects/[projectId]/datasets/[bigqueryDatasetId]".
   /// BigQuery Dataset unique ID must contain only letters (a-z, A-Z), numbers (0-9), or underscores (_).
-  final pulumi.Input<String?>? dataset;
+  final pulumi.Input<String?>? dataset,
+
   /// Indicates whether the notifications will be sent for deleted findings.
-  final pulumi.Input<bool?>? deletionNotificationsEnabled;
+  final pulumi.Input<bool?>? deletionNotificationsEnabled,
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
   /// When set to "ABANDON", the command will remove the resource from Terraform
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
-  final pulumi.Input<String?>? deletionPolicy;
+  final pulumi.Input<String?>? deletionPolicy,
+
   /// The description of the export (max of 1024 characters).
-  final pulumi.Input<String?>? description;
+  final pulumi.Input<String?>? description,
+
   /// Expression that defines the filter to apply across create/update
   /// events of findings. The
   /// expression is a list of zero or more restrictions combined via
@@ -44,51 +50,28 @@ class FolderSccBigQueryExportState {
   /// See
   /// [Filtering notifications](https://cloud.google.com/security-command-center/docs/how-to-api-filter-notifications)
   /// for information on how to write a filter.
-  final pulumi.Input<String?>? filter;
+  final pulumi.Input<String?>? filter,
+
   /// The folder where Cloud Security Command Center Big Query Export
   /// Config lives in.
-  final pulumi.Input<String?>? folder;
+  final pulumi.Input<String?>? folder,
+
   /// Email address of the user who last edited the BigQuery export.
-  final pulumi.Input<String?>? mostRecentEditor;
+  final pulumi.Input<String?>? mostRecentEditor,
+
   /// The resource name of this export, in the format
   /// `projects/{{project}}/bigQueryExports/{{big_query_export_id}}`.
   /// This field is provided in responses, and is ignored when provided in create requests.
-  final pulumi.Input<String?>? name;
+  final pulumi.Input<String?>? name,
+
   /// The service account that needs permission to create table and upload data to the BigQuery dataset.
-  final pulumi.Input<String?>? principal;
+  final pulumi.Input<String?>? principal,
+
   /// The most recent time at which the BigQuery export was updated.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to nine fractional digits.
   /// Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
-  final pulumi.Input<String?>? updateTime;
-
-  /// Creates a new [FolderSccBigQueryExportState].
-  /// [bigQueryExportId] This must be unique within the organization.
-  /// [createTime] The time at which the BigQuery export was created.
-  /// [dataset] The dataset to write findings' updates to.
-  /// [deletionNotificationsEnabled] Indicates whether the notifications will be sent for deleted findings.
-  /// [deletionPolicy] Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
-  /// [description] The description of the export (max of 1024 characters).
-  /// [filter] Expression that defines the filter to apply across create/update
-  /// [folder] The folder where Cloud Security Command Center Big Query Export
-  /// [mostRecentEditor] Email address of the user who last edited the BigQuery export.
-  /// [name] The resource name of this export, in the format
-  /// [principal] The service account that needs permission to create table and upload data to the BigQuery dataset.
-  /// [updateTime] The most recent time at which the BigQuery export was updated.
-  const FolderSccBigQueryExportState({
-    this.bigQueryExportId,
-    this.createTime,
-    this.dataset,
-    this.deletionNotificationsEnabled,
-    this.deletionPolicy,
-    this.description,
-    this.filter,
-    this.folder,
-    this.mostRecentEditor,
-    this.name,
-    this.principal,
-    this.updateTime,
-  });
-
+  final pulumi.Input<String?>? updateTime,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'bigQueryExportId': ?bigQueryExportId,
@@ -106,20 +89,44 @@ class FolderSccBigQueryExportState {
     };
   }
 
-  factory FolderSccBigQueryExportState.fromMap(Map<String, dynamic> map) {
-    return FolderSccBigQueryExportState(
-      bigQueryExportId: (() { final guardedValue = map['bigQueryExportId']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      createTime: (() { final guardedValue = map['createTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      dataset: (() { final guardedValue = map['dataset']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      deletionNotificationsEnabled: (() { final guardedValue = map['deletionNotificationsEnabled']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as bool); })(),
-      deletionPolicy: (() { final guardedValue = map['deletionPolicy']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      description: (() { final guardedValue = map['description']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      filter: (() { final guardedValue = map['filter']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      folder: (() { final guardedValue = map['folder']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      mostRecentEditor: (() { final guardedValue = map['mostRecentEditor']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      name: (() { final guardedValue = map['name']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      principal: (() { final guardedValue = map['principal']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
-      updateTime: (() { final guardedValue = map['updateTime']; if (guardedValue == null) return null; return pulumi.Input.fromValue(guardedValue as String); })(),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      bigQueryExportId: pulumi.decodeOptionalInput(
+        map['bigQueryExportId'],
+        pulumi.decodeString,
+      ),
+      createTime: pulumi.decodeOptionalInput(
+        map['createTime'],
+        pulumi.decodeString,
+      ),
+      dataset: pulumi.decodeOptionalInput(map['dataset'], pulumi.decodeString),
+      deletionNotificationsEnabled: pulumi.decodeOptionalInput(
+        map['deletionNotificationsEnabled'],
+        pulumi.decodeBool,
+      ),
+      deletionPolicy: pulumi.decodeOptionalInput(
+        map['deletionPolicy'],
+        pulumi.decodeString,
+      ),
+      description: pulumi.decodeOptionalInput(
+        map['description'],
+        pulumi.decodeString,
+      ),
+      filter: pulumi.decodeOptionalInput(map['filter'], pulumi.decodeString),
+      folder: pulumi.decodeOptionalInput(map['folder'], pulumi.decodeString),
+      mostRecentEditor: pulumi.decodeOptionalInput(
+        map['mostRecentEditor'],
+        pulumi.decodeString,
+      ),
+      name: pulumi.decodeOptionalInput(map['name'], pulumi.decodeString),
+      principal: pulumi.decodeOptionalInput(
+        map['principal'],
+        pulumi.decodeString,
+      ),
+      updateTime: pulumi.decodeOptionalInput(
+        map['updateTime'],
+        pulumi.decodeString,
+      ),
     );
   }
 }

@@ -6,20 +6,13 @@ import 'package:pulumi/pulumi.dart' as pulumi;
 /// Arguments for getPolicyExemption.
 /// {@endtemplate}
 /// {@macro pulumi_authorization_get_policy_exemption_args_doc}
-class GetPolicyExemptionArgs {
+class const GetPolicyExemptionArgs({
   /// The name of the policy exemption to delete.
-  final pulumi.Input<String> policyExemptionName;
+  required final pulumi.Input<String> policyExemptionName,
+
   /// The scope of the policy exemption. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}'), resource group (format: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}', or resource (format: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/[{parentResourcePath}/]{resourceType}/{resourceName}'
-  final pulumi.Input<String> scope;
-
-  /// Creates a new [GetPolicyExemptionArgs].
-  /// [policyExemptionName] The name of the policy exemption to delete.
-  /// [scope] The scope of the policy exemption. Valid scopes are: management group (format: '/providers/Microsoft.Management/managementGroups/{managementGroup}'), subscription (format: '/subscriptions/{subscriptionId}'), resource group (format: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}', or resource (format: '/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/{resourceProviderNamespace}/[{parentResourcePath}/]{resourceType}/{resourceName}'
-  const GetPolicyExemptionArgs({
-    required this.policyExemptionName,
-    required this.scope,
-  });
-
+  required final pulumi.Input<String> scope,
+}) {
   Map<String, dynamic> toMap() {
     return <String, dynamic>{
       'policyExemptionName': policyExemptionName,
@@ -27,10 +20,13 @@ class GetPolicyExemptionArgs {
     };
   }
 
-  factory GetPolicyExemptionArgs.fromMap(Map<String, dynamic> map) {
-    return GetPolicyExemptionArgs(
-      policyExemptionName: pulumi.Input.fromValue(map['policyExemptionName'] as String),
-      scope: pulumi.Input.fromValue(map['scope'] as String),
+  factory fromMap(Map<String, dynamic> map) {
+    return .new(
+      policyExemptionName: pulumi.decodeInput(
+        map['policyExemptionName'],
+        pulumi.decodeString,
+      ),
+      scope: pulumi.decodeInput(map['scope'], pulumi.decodeString),
     );
   }
 }

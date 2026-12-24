@@ -1,4 +1,5 @@
 import 'package:pulumi/pulumi.dart' as pulumi;
+
 import 'mute_config_args.dart';
 import 'mute_config_state.dart';
 
@@ -173,6 +174,7 @@ class MuteConfig extends pulumi.CustomResource {
   /// The time at which the mute config was created. This field is set by
   /// the server and will be ignored if provided on config creation.
   late final pulumi.Output<String> createTime;
+
   /// Whether Terraform will be prevented from destroying the resource. Defaults to DELETE.
   /// When a 'terraform destroy' or 'pulumi up' would delete the resource,
   /// the command will fail if this field is set to "PREVENT" in Terraform state.
@@ -180,38 +182,47 @@ class MuteConfig extends pulumi.CustomResource {
   /// management without updating or deleting the resource in the API.
   /// When set to "DELETE", deleting the resource is allowed.
   late final pulumi.Output<String> deletionPolicy;
+
   /// A description of the mute config.
   late final pulumi.Output<String?> description;
+
   /// Optional. The expiry of the mute config. Only applicable for dynamic configs.
   /// If the expiry is set, when the config expires, it is removed from all findings.
   /// A timestamp in RFC3339 UTC "Zulu" format, with nanosecond resolution and up to
   /// nine fractional digits. Examples: "2014-10-02T15:01:23Z" and "2014-10-02T15:01:23.045123456Z".
   late final pulumi.Output<String?> expiryTime;
+
   /// An expression that defines the filter to apply across create/update
   /// events of findings. While creating a filter string, be mindful of
   /// the scope in which the mute configuration is being created. E.g.,
   /// If a filter contains project = X but is created under the
   /// project = Y scope, it might not match any findings.
   late final pulumi.Output<String> filter;
+
   /// Email address of the user who last edited the mute config. This
   /// field is set by the server and will be ignored if provided on
   /// config creation or update.
   late final pulumi.Output<String> mostRecentEditor;
+
   /// Unique identifier provided by the client within the parent scope.
   late final pulumi.Output<String> muteConfigId;
+
   /// Name of the mute config. Its format is
   /// organizations/{organization}/muteConfigs/{configId},
   /// folders/{folder}/muteConfigs/{configId},
   /// or projects/{project}/muteConfigs/{configId}
   late final pulumi.Output<String> name;
+
   /// Resource name of the new mute configs's parent. Its format is
   /// "organizations/[organizationId]", "folders/[folderId]", or
   /// "projects/[projectId]".
   late final pulumi.Output<String> parent;
+
   /// The type of the mute config, which determines what type of mute state the config affects.
   /// Default value is `DYNAMIC`.
   /// Possible values are: `MUTE_CONFIG_TYPE_UNSPECIFIED`, `STATIC`, `DYNAMIC`.
   late final pulumi.Output<String?> type;
+
   /// Output only. The most recent time at which the mute config was
   /// updated. This field is set by the server and will be ignored if
   /// provided on config creation or update.
@@ -226,11 +237,11 @@ class MuteConfig extends pulumi.CustomResource {
     MuteConfigArgs? args,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/muteConfig:MuteConfig',
-          name,
-          pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
-          pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
-        ) {
+         'gcp:securitycenter/muteConfig:MuteConfig',
+         name,
+         pulumi.Input.mapToInputs(args?.toMap() ?? const {}),
+         pulumi.CustomResourceOptions(version: '10.6.0').merge(options),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -263,11 +274,11 @@ class MuteConfig extends pulumi.CustomResource {
     Map<String, dynamic>? state,
     pulumi.CustomResourceOptions? options,
   }) : super(
-          'gcp:securitycenter/muteConfig:MuteConfig',
-          name,
-          pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
-          options ?? pulumi.CustomResourceOptions(),
-        ) {
+         'gcp:securitycenter/muteConfig:MuteConfig',
+         name,
+         pulumi.Input.mapToInputs(state ?? const <String, dynamic>{}),
+         options ?? pulumi.CustomResourceOptions(),
+       ) {
     createTime = registerOutput<String>('createTime');
     deletionPolicy = registerOutput<String>('deletionPolicy');
     description = registerOutput<String?>('description');
@@ -297,7 +308,7 @@ class MuteConfig extends pulumi.CustomResource {
     filter = registerOutput<String>('filter');
     mostRecentEditor = registerOutput<String>('mostRecentEditor');
     muteConfigId = registerOutput<String>('muteConfigId');
-    this.name = registerOutput<String>('name');
+    name = registerOutput<String>('name');
     parent = registerOutput<String>('parent');
     type = registerOutput<String?>('type');
     updateTime = registerOutput<String>('updateTime');
